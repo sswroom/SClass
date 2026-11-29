@@ -17,7 +17,7 @@
 #include "Text/JSONBuilder.h"
 #include "Text/SpreadSheet/Workbook.h"
 
-#define VERBOSE
+//#define VERBOSE
 
 Bool AI::AIReadDBTool::IsNumeric(DB::DBUtil::ColType type)
 {

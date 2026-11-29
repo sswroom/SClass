@@ -28,6 +28,8 @@ Math::Geometry::VectorImage::VectorImage(UInt32 srid, NN<Media::SharedImage> img
 		this->tl = tl.Min(br);
 		this->br = tl.Max(br);
 	}
+	this->tr = Math::Coord2DDbl(br.x, tl.y);
+	this->bl = Math::Coord2DDbl(tl.x, br.y);
 	this->scnCoord = scnCoord;
 	this->hasHeight = false;
 	this->height = 0;
