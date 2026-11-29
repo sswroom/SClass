@@ -25,8 +25,9 @@ This is a C++ framework support multi-platform and minimum dependencies.
 - Do not std::vector unless calling required third-party functions. Use ArrayList* instead.
 
 ## Commands
-* smake all: Build all programs and do self test
-* smake test: Build all test objects
+* smake all: Build all programs and run all self-tests
+* smake console: Build console programs and run all self-tests
+* smake test: Build and run all self-tests
 
 ## Build System
 The build system uses `smake` which loads `SMake.cfg` in the current directory first, then includes other files specified in it.
@@ -57,6 +58,7 @@ The two key configuration files are `smake_common` and `smake_objects` (typicall
 3. Objects are only compiled if referenced in code or explicitly requested via `smake ObjectName`
 
 ## Testing
-* Run `smake test` to build all test objects
+* Programs listed under `test:` in `build/inc/smake_common` are self-tests. They must take no arguments, must not read specific files or paths, should not print status messages, and must return a non-zero exit code on failure.
+* Run `smake test`, `smake console`, or `smake all` to compile and run all self-tests.
 * After building, programs are located at ./bin/, object files are located at ./obj/ (relative to the build directory)
 * Individual test programs can be run directly from the ./bin/ directory after building

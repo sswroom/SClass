@@ -2446,14 +2446,18 @@ Bool Media::EXIFData::GetGeoBounds(Math::Size2D<UIntOS> imgSize, OutParam<UInt32
 	UInt32 fileSRID = 0;
 	NN<Media::EXIFData::EXIFItem> item;
 	NN<Media::EXIFData::EXIFItem> item2;
-	if (this->exifMap.Get(34735).SetTo(item2))
+	if (this->exifMap.Get(34735).SetTo(item2) && item2->type == ET_UINT16 && item2->cnt >= 4)
 	{
 		UInt16 *keyBuff = item2->dataBuff.GetOpt<UInt16>().OrNull();
 		UIntOS keyCnt = item2->cnt >> 2;
 		UIntOS i = 1;
 		while (i < keyCnt)
 		{
-			if (keyBuff[(i << 2)] == 3072)
+			if (keyBuff[(i << 2)] == 3072 && keyBuff[(i << 2) + 1] == 0)
+			{
+				fileSRID = keyBuff[(i << 2) + 3];
+			}
+			else if (keyBuff[(i << 2)] == 2048 && keyBuff[(i << 2) + 1] == 0 && fileSRID == 0)
 			{
 				fileSRID = keyBuff[(i << 2) + 3];
 			}
@@ -2461,7 +2465,8 @@ Bool Media::EXIFData::GetGeoBounds(Math::Size2D<UIntOS> imgSize, OutParam<UInt32
 		}
 	}
 
-	if (this->exifMap.Get(33922).SetTo(item) && this->exifMap.Get(33550).SetTo(item2))
+	if (this->exifMap.Get(33922).SetTo(item) && item->type == ET_DOUBLE && item->cnt >= 6 &&
+		this->exifMap.Get(33550).SetTo(item2) && item2->type == ET_DOUBLE && item2->cnt >= 2)
 	{
 		srid.Set(fileSRID);
 		Double *ptr = item->dataBuff.GetOpt<Double>().OrNull();
@@ -2486,7 +2491,7 @@ Bool Media::EXIFData::GetGeoBounds(Math::Size2D<UIntOS> imgSize, OutParam<UInt32
 
 	if (this->exifMap.Get(34264).SetTo(item))
 	{
-		if (item->cnt == 16)
+		if (item->type == ET_DOUBLE && item->cnt == 16)
 		{
 			Math::Size2DDbl dimgSize = imgSize.ToDouble();
 			Double *transfMatrix = item->dataBuff.GetOpt<Double>().OrNull();
@@ -5442,6 +5447,12 @@ Optional<Media::EXIFData> Media::EXIFData::ParseIFD(NN<IO::StreamData> fd, UInt6
 			{
 				Data::ByteBuffer tmpBuff(fcnt << 3);
 				fd->GetRealData(bo->GetUInt32(&ifdEntries[ifdOfst + 8]) + readBase, fcnt << 3, tmpBuff);
+				j = fcnt << 3;
+				while (j > 0)
+				{
+					j -= 8;
+					*(Double*)&tmpBuff[j] = bo->GetFloat64(&tmpBuff[j]);
+				}
 				exif->AddDouble(tag, fcnt, (Double*)tmpBuff.Arr().Ptr());
 			}
 			break;
@@ -5789,7 +5800,7 @@ Optional<Media::EXIFData> Media::EXIFData::ParseIFD64(NN<IO::StreamData> fd, UIn
 		ifdOfst += 20;
 		i++;
 	}
-	nextOfst.Set(bo->GetUInt32(&ifdEntries[(UIntOS)(ifdCnt * 12)]));
+	nextOfst.Set(bo->GetUInt64(&ifdEntries[(UIntOS)(ifdCnt * 20)]));
 	return exif;
 }
 

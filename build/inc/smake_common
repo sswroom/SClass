@@ -213,6 +213,7 @@ console:
 @PhotoInfoTest
 @PrinterTest
 #@RASPStillCaptureTest
+@TIFFTileMapTest
 @VideoCaptureTest
 @WebPParserTest
 @MemCopyTest
@@ -829,6 +830,9 @@ PrinterTest:
 @ConsoleStartup.o
 RASPStillCaptureTest:
 @RASPStillCaptureTest.o
+@ConsoleStartup.o
+TIFFTileMapTest:
+@TIFFTileMapTest.o
 @ConsoleStartup.o
 VideoCaptureTest:
 @VideoCaptureTest.o
@@ -1488,6 +1492,7 @@ OCRTest.o: ../../main/Media/OCRTest.cpp
 PhotoInfoTest.o: ../../main/Media/PhotoInfoTest.cpp
 PrinterTest.o: ../../main/Media/PrinterTest.cpp
 RASPStillCaptureTest.o: ../../main/Media/RASPStillCaptureTest.cpp
+TIFFTileMapTest.o: ../../main/Media/TIFFTileMapTest.cpp
 VideoCaptureTest.o: ../../main/Media/VideoCaptureTest.cpp
 VideoCheckMain.o: ../../main/Media/VideoCheckMain.cpp
 !-lavformat

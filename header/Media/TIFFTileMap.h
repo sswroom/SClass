@@ -1,6 +1,7 @@
 #ifndef _SM_MEDIA_TIFFTILEMAP
 #define _SM_MEDIA_TIFFTILEMAP
 #include "Map/TileMap.h"
+#include "Media/EXIFData.h"
 
 namespace Media
 {
@@ -9,16 +10,27 @@ namespace Media
 	private:
 		struct LayerInfo
 		{
-
+			NN<Media::EXIFData> exif;
+			UIntOS width;
+			UIntOS height;
+			UIntOS tileWidth;
+			UIntOS tileHeight;
+			UIntOS columns;
+			UIntOS rows;
+			UInt32 compression;
+			UIntOS bytesPerSample;
 		};
 	private:
 		Data::ArrayListNN<LayerInfo> layers;
-		UIntOS tileWidth;
-		UIntOS tileHeight;
+		NN<IO::StreamData> data;
+		Math::RectAreaDbl bounds;
 		NN<Math::CSys::CoordinateSystem> csys;
+		Bool bigEndian;
 
+		static Bool EXIFGetValue(NN<Media::EXIFData> exif, UInt32 tag, UIntOS index, OutParam<UInt64> value);
+		static UInt64 EXIFValue(NN<Media::EXIFData> exif, UInt32 tag, UInt64 defVal);
 	public:
-		TIFFTileMap(UIntOS tileWidth, UIntOS tileHeight);
+		TIFFTileMap(NN<IO::StreamData> data, Math::RectAreaDbl bounds, NN<Math::CSys::CoordinateSystem> csys, Bool bigEndian);
 		virtual ~TIFFTileMap();
 
 		virtual Text::CStringNN GetName() const;
@@ -44,6 +56,8 @@ namespace Media
 		virtual Optional<IO::StreamData> LoadTileImageData(UIntOS level, Math::Coord2D<Int32> tileId, OutParam<Math::RectAreaDbl> bounds, Bool localOnly, OptOut<TileFormat> format);
 
 		UIntOS GetLayerCount() const;
+		// Takes ownership of exif only on success.
+		Bool AddLayer(NN<Media::EXIFData> exif);
 	};
 }
 #endif

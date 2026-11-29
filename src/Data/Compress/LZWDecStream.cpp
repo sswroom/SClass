@@ -49,6 +49,8 @@ Data::Compress::LZWDecStream::LZWDecStream(NN<IO::Stream> stm, Bool lsb, UIntOS 
 		NEW_CLASSNN(this->reader, IO::BitReaderMSB(stm));
 	}
 	this->toRelease = true;
+	this->error = false;
+	this->ended = false;
 	ResetTable();
 }
 
@@ -65,6 +67,8 @@ Data::Compress::LZWDecStream::LZWDecStream(NN<IO::BitReader> reader, Bool toRele
 	this->endCode = this->resetCode + 1;
 	this->reader = reader;
 	this->toRelease = toRelease;
+	this->error = false;
+	this->ended = false;
 	ResetTable();
 }
 
@@ -88,6 +92,8 @@ UIntOS Data::Compress::LZWDecStream::Read(const Data::ByteArray &buff)
 	UIntOS writeSize = 0;
 	UInt32 code;
 	Data::ByteArray myBuff = buff;
+	if (this->error || this->ended)
+		return 0;
 
 	if (this->decBuffSize > 0)
 	{
@@ -117,6 +123,7 @@ UIntOS Data::Compress::LZWDecStream::Read(const Data::ByteArray &buff)
 	{
 		if (code == this->endCode)
 		{
+			this->ended = true;
 			break;
 		}
 		else if (code == this->resetCode)
@@ -125,9 +132,10 @@ UIntOS Data::Compress::LZWDecStream::Read(const Data::ByteArray &buff)
 		}
 		else
 		{
-			if (code > this->currTableSize)
+			if (code > this->currTableSize || (this->localCode == (UInt32)-1 && code >= this->resetCode))
 			{
 				printf("LZWDecStream: Invalid code %u\n", code);
+				this->error = true;
 				break;
 				////////////////////////
 			}
@@ -145,6 +153,7 @@ UIntOS Data::Compress::LZWDecStream::Read(const Data::ByteArray &buff)
 				}
 				else if (this->currTableSize >= this->nextTableSize)
 				{
+					this->error = true;
 					break;
 				}
 				else
@@ -229,4 +238,14 @@ Bool Data::Compress::LZWDecStream::Recover()
 IO::StreamType Data::Compress::LZWDecStream::GetStreamType() const
 {
 	return IO::StreamType::LZWDec;
+}
+
+Bool Data::Compress::LZWDecStream::IsError() const
+{
+	return this->error;
+}
+
+Bool Data::Compress::LZWDecStream::IsEnd() const
+{
+	return this->ended;
 }

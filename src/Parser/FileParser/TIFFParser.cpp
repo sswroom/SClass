@@ -15,6 +15,7 @@
 #include "IO/StreamReader.h"
 #include "IO/StmData/MemoryDataRef.h"
 #include "Map/VectorLayer.h"
+#include "Map/TileMapLayer.h"
 #include "Math/Math_C.h"
 #include "Math/CSys/CoordinateSystemManager.h"
 #include "Math/Geometry/VectorImage.h"
@@ -131,6 +132,99 @@ Optional<IO::ParsedObject> Parser::FileParser::TIFFParser::ParseFileHdr(NN<IO::S
 			optTileMap.Delete();
 			bo.Delete();
 			return nullptr;
+		}
+
+		NN<Parser::ParserList> parserList;
+		NN<Media::EXIFData::EXIFItem> tileOffsets;
+		if (imgList->GetCount() == 0 && targetType != IO::ParserType::ImageList &&
+			this->parsers.SetTo(parserList) && nnexif->GetExifItem(324).SetTo(tileOffsets))
+		{
+			UInt32 width = GetUInt(nnexif, 256);
+			UInt32 height = GetUInt(nnexif, 257);
+			UInt32 srid;
+			Double minX, minY, maxX, maxY;
+			if (width && height && nnexif->GetGeoBounds(Math::Size2D<UIntOS>(width, height), srid, minX, minY, maxX, maxY) &&
+				minX < maxX && minY < maxY)
+			{
+				NN<Media::EXIFData::EXIFItem> transform;
+				if (nnexif->GetExifItem(34264).SetTo(transform) && transform->type == Media::EXIFData::ET_DOUBLE && transform->cnt == 16)
+				{
+					NN<Double> matrix;
+					if (!transform->dataBuff.GetOpt<Double>().SetTo(matrix) || matrix.Ptr()[1] != 0 || matrix.Ptr()[4] != 0 ||
+						matrix.Ptr()[0] <= 0 || matrix.Ptr()[5] >= 0)
+					{
+						printf("TIFFParser: Rotated or flipped tiled TIFF is not supported\n");
+						nnexif.Delete();
+						imgList.Delete();
+						bo.Delete();
+						return nullptr;
+					}
+				}
+				NN<Math::CSys::CoordinateSystem> csys;
+				if (srid == 0 || srid == 32767)
+					csys = Math::CSys::CoordinateSystemManager::CreateCsysByCoord(Math::Coord2DDbl((minX + maxX) * 0.5, (minY + maxY) * 0.5));
+				else
+					csys = Math::CSys::CoordinateSystemManager::SRCreateCSysOrDef(srid);
+				NEW_CLASSNN(nntileMap, Media::TIFFTileMap(fd, Math::RectAreaDbl(Math::Coord2DDbl(minX, minY), Math::Coord2DDbl(maxX, maxY)), csys, bo->IsBigEndian()));
+				if (!nntileMap->AddLayer(nnexif))
+				{
+					printf("TIFFParser: Unsupported or invalid tiled TIFF image\n");
+					nnexif.Delete();
+					nntileMap.Delete();
+					imgList.Delete();
+					bo.Delete();
+					return nullptr;
+				}
+				Data::ArrayListNative<UInt64> visited;
+				while (nextOfst)
+				{
+					if (visited.IndexOf(nextOfst) != INVALID_INDEX)
+					{
+						printf("TIFFParser: Cyclic TIFF directory chain\n");
+						nntileMap.Delete();
+						imgList.Delete();
+						bo.Delete();
+						return nullptr;
+					}
+					visited.Add(nextOfst);
+					if (fmt == 42)
+						exif = Media::EXIFData::ParseIFD(fd, nextOfst, bo, nextOfst, 0);
+					else
+						exif = Media::EXIFData::ParseIFD64(fd, nextOfst, bo, nextOfst, 0);
+					if (!exif.SetTo(nnexif))
+					{
+						nntileMap.Delete();
+						imgList.Delete();
+						bo.Delete();
+						return nullptr;
+					}
+					UInt32 subfileType = GetUInt(nnexif, 254);
+					if ((subfileType & 4) != 0)
+					{
+						nnexif.Delete();
+						continue;
+					}
+					if ((subfileType & 1) == 0)
+					{
+						nnexif.Delete();
+						break;
+					}
+					if (!nntileMap->AddLayer(nnexif))
+					{
+						printf("TIFFParser: Unsupported or invalid tiled TIFF overview\n");
+						nnexif.Delete();
+						nntileMap.Delete();
+						imgList.Delete();
+						bo.Delete();
+						return nullptr;
+					}
+				}
+				NN<Map::TileMapLayer> tileLayer;
+				NEW_CLASSNN(tileLayer, Map::TileMapLayer(nntileMap, parserList));
+				imgList.Delete();
+				bo.Delete();
+				return tileLayer;
+			}
 		}
 
 		Bool valid = true;

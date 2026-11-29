@@ -322,7 +322,10 @@ UIntOS Map::TileMapLayer::GetAllObjectIds(NN<Data::ArrayListInt64> outArr, OptOu
 	UIntOS level = this->tileMap->GetNearestLevel(scale);
 	nameArr.Set(nullptr);
 	Data::ArrayListT<Math::Coord2D<Int32>> idArr;
-	retCnt = this->tileMap->GetTileImageIDs(level, Math::RectAreaDbl(Math::Coord2DDbl(-180, -90), Math::Coord2DDbl(180, 90)), idArr);
+	Math::RectAreaDbl bounds;
+	if (!this->tileMap->GetBounds(bounds))
+		bounds = Math::RectAreaDbl(Math::Coord2DDbl(-180, -90), Math::Coord2DDbl(180, 90));
+	retCnt = this->tileMap->GetTileImageIDs(level, bounds, idArr);
 	UIntOS i = 0;
 	while (i < retCnt)
 	{

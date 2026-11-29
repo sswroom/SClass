@@ -25,6 +25,8 @@ namespace Data
 			UInt32 localCode;
 			NN<IO::BitReader> reader;
 			Bool toRelease;
+			Bool error;
+			Bool ended;
 
 		private:
 			void ResetTable();
@@ -41,6 +43,8 @@ namespace Data
 			virtual void Close();
 			virtual Bool Recover();
 			virtual IO::StreamType GetStreamType() const;
+			Bool IsError() const;
+			Bool IsEnd() const;
 		};
 	}
 }
