@@ -42,7 +42,7 @@ test:
 @TestDateTime
 @TestFastStringMap
 @TestFloat16
-@TestBigFloatLn
+@TestBigFloat
 @TestBigInt
 @TestCoord
 @TestFloat
@@ -191,7 +191,6 @@ console:
 @MapSearchTest
 @OruxMapTest
 @SpeedLimitTest
-@BigFloatDivTest
 @BigFloatFactorialTest
 @BigFloatMulTest
 @BigFloatPITest
@@ -741,9 +740,6 @@ SpeedLimitTest:
 @ConsoleStartup.o
 
 #Math
-BigFloatDivTest:
-@BigFloatDivTest.o
-@ConsoleStartup.o
 BigFloatFactorialTest:
 @BigFloatFactorialTest.o
 @ConsoleStartup.o
@@ -1185,8 +1181,8 @@ TestFastStringMap:
 TestFloat16:
 @TestFloat16.o
 @ConsoleStartup.o
-TestBigFloatLn:
-@TestBigFloatLn.o
+TestBigFloat:
+@TestBigFloat.o
 @ConsoleStartup.o
 TestBigInt:
 @TestBigInt.o
@@ -1478,7 +1474,6 @@ GoogleWSSearcherJSONTest.o: ../../main/Map/GoogleWSSearcherJSONTest.cpp
 MapSearchTest.o: ../../main/Map/MapSearchTest.cpp
 OruxMapTest.o: ../../main/Map/OruxMapTest.cpp
 SpeedLimitTest.o: ../../main/Map/SpeedLimitTest.cpp
-BigFloatDivTest.o: ../../main/Math/BigFloatDivTest.cpp
 BigFloatFactorialTest.o: ../../main/Math/BigFloatFactorialTest.cpp
 BigFloatMulTest.o: ../../main/Math/BigFloatMulTest.cpp
 BigFloatPITest.o: ../../main/Math/BigFloatPITest.cpp
@@ -1622,7 +1617,7 @@ TestAStruct.o: ../../main/Test/Data/TestAStruct.cpp
 TestDateTime.o: ../../main/Test/Data/TestDateTime.cpp
 TestFastStringMap.o: ../../main/Test/Data/TestFastStringMap.cpp
 TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
-TestBigFloatLn.o: ../../main/Test/Math/TestBigFloatLn.cpp
+TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
 TestCoord.o: ../../main/Test/Math/TestCoord.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
