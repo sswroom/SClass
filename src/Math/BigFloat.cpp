@@ -54,6 +54,56 @@ UIntOS Math::BigFloat::DivideUInt(UnsafeArray<UIntOS> val, UIntOS valCnt, UIntOS
 	return remainder;
 }
 
+Int64 Math::BigFloat::DecimalDigits()
+{
+	MemCopyNO(this->tmpArr.Ptr(), this->valArr.Ptr(), this->valCnt * sizeof(UIntOS));
+	UIntOS count = this->valCnt;
+	Int64 digits = 0;
+	while (count > 0 && this->tmpArr[count - 1] == 0)
+		count--;
+	while (count > 0)
+	{
+		DivideUInt(this->tmpArr, count, 10);
+		digits++;
+		while (count > 0 && this->tmpArr[count - 1] == 0)
+			count--;
+	}
+	return digits;
+}
+
+void Math::BigFloat::AssignWork(NN<BigFloat> val)
+{
+	MemCopyNO(val->tmpArr.Ptr(), val->valArr.Ptr(), val->valCnt * sizeof(UIntOS));
+	val->tmpIndex = val->valIndex;
+	UIntOS count = val->valCnt;
+	while (count > 0 && val->tmpArr[count - 1] == 0)
+		count--;
+	UIntOS discarded = 0;
+	while (count > this->valCnt || (count == this->valCnt && (val->tmpArr[count - 1] >> (sizeof(UIntOS) * 8 - 1)) != 0))
+	{
+		discarded = DivideUInt(val->tmpArr, count, 10);
+		val->tmpIndex++;
+		while (count > 0 && val->tmpArr[count - 1] == 0)
+			count--;
+	}
+	if (discarded >= 5)
+		BigIntUtil::LSBAddUOS(val->tmpArr, val->valCnt, 1);
+	MemCopyNO(this->valArr.Ptr(), val->tmpArr.Ptr(), this->valCnt * sizeof(UIntOS));
+	this->valIndex = val->tmpIndex;
+	this->neg = val->neg;
+	this->nanVal = 0.0;
+	this->RemZero();
+}
+
+void Math::BigFloat::PadSignificand()
+{
+	while (this->valArr[this->valCnt - 1] == 0)
+	{
+		BigIntUtil::LSBMulUOS(this->valArr, this->valCnt, 10);
+		this->valIndex--;
+	}
+}
+
 void Math::BigFloat::RemZero()
 {
 	UnsafeArray<UIntOS> tarr;
@@ -1107,6 +1157,256 @@ NN<Math::BigFloat> Math::BigFloat::SetTan(NN<const Math::BigFloat> val)
 	tmpVal.SetCos(val);
 	this->SetSin(val);
 	return *this /= tmpVal;
+}
+
+NN<Math::BigFloat> Math::BigFloat::ToSqrt()
+{
+	if (this->IsNaN() || (this->neg && !this->IsZero()))
+	{
+		this->SetNaN();
+		return *this;
+	}
+	if (this->IsZero())
+	{
+		*this = (IntOS)0;
+		return *this;
+	}
+
+	UIntOS workSize = this->GetSize() + 16;
+	Math::BigFloat scaled(workSize);
+	scaled = NN<const BigFloat>::FromPtr(this);
+	Int64 digits = scaled.DecimalDigits();
+	Int64 order = (Int64)scaled.valIndex + digits - 1;
+	Int64 halfOrder = order / 2;
+	if (order < 0 && order % 2 != 0)
+		halfOrder--;
+	scaled.valIndex = (Int32)(order - 2 * halfOrder + 1 - digits);
+	Math::BigFloat estimate(workSize, (IntOS)(order - 2 * halfOrder == 0 ? 1 : 10));
+	Math::BigFloat next(workSize);
+	Math::BigFloat difference(workSize);
+	UIntOS iterations = 16;
+	UIntOS precision = workSize * 8;
+	while (precision > 1)
+	{
+		precision >>= 1;
+		iterations++;
+	}
+	Bool converged = false;
+	while (iterations-- > 0)
+	{
+		next = NN<const BigFloat>::FromPtr(&scaled);
+		// Division needs similarly sized significands to retain fractional digits.
+		next.PadSignificand();
+		next /= estimate;
+		next += estimate;
+		next /= (UIntOS)2;
+		difference = NN<const BigFloat>::FromPtr(&next);
+		difference -= estimate;
+		if (difference.IsZero() || (Int64)difference.valIndex + difference.DecimalDigits() - next.valIndex - next.DecimalDigits() < -(Int64)(this->GetSize() * 8 * 30103 / 100000) - 5)
+		{
+			converged = true;
+			break;
+		}
+		estimate = NN<const BigFloat>::FromPtr(&next);
+	}
+	if (!converged)
+	{
+		this->SetNaN();
+		return *this;
+	}
+	Int64 index = (Int64)next.valIndex + halfOrder;
+	if (index < -2147483648LL || index > 2147483647LL - (Int64)(workSize * 3))
+	{
+		this->SetNaN();
+		return *this;
+	}
+	next.valIndex = (Int32)index;
+	this->AssignWork(next);
+	return *this;
+}
+
+NN<Math::BigFloat> Math::BigFloat::CalcPow(NN<const BigFloat> val)
+{
+	if (this->IsNaN() || val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
+	UIntOS workSize = (this->valCnt > val->valCnt ? this->valCnt : val->valCnt) * sizeof(UIntOS) + 32;
+	Math::BigFloat exponent(workSize);
+	exponent = val;
+	exponent.RemZero();
+	if (exponent.IsZero())
+	{
+		*this = (IntOS)1;
+		return *this;
+	}
+	if (this->IsZero())
+	{
+		if (exponent.neg)
+			this->SetNaN();
+		else
+			*this = (IntOS)0;
+		return *this;
+	}
+	Bool integerExponent = exponent.valIndex >= 0;
+	Bool resultNeg = this->neg && integerExponent && exponent.valIndex == 0 && (exponent.valArr[0] & 1) != 0;
+	if (this->neg && !integerExponent)
+	{
+		this->SetNaN();
+		return *this;
+	}
+	if (!integerExponent && exponent.valIndex == -1 && exponent.valArr[0] == 5 && IsZeroUInt(exponent.valArr + 1, exponent.valCnt - 1))
+	{
+		Math::BigFloat root(workSize);
+		root = NN<const BigFloat>::FromPtr(this);
+		root.ToSqrt();
+		if (root.IsNaN())
+		{
+			this->SetNaN();
+		}
+		else if (exponent.neg)
+		{
+			Math::BigFloat reciprocal(workSize, (IntOS)1);
+			reciprocal.PadSignificand();
+			reciprocal /= root;
+			this->AssignWork(reciprocal);
+		}
+		else
+		{
+			this->AssignWork(root);
+		}
+		return *this;
+	}
+	Math::BigFloat base(workSize);
+	base = NN<const BigFloat>::FromPtr(this);
+	base.neg = false;
+	base.RemZero();
+	if (base.valIndex == 0 && base.valArr[0] == 1 && IsZeroUInt(base.valArr + 1, base.valCnt - 1))
+	{
+		*this = resultNeg ? (IntOS)-1 : (IntOS)1;
+		return *this;
+	}
+
+	// Small integer powers retain exact results and avoid logarithm cancellation.
+	Int64 expDigits = exponent.DecimalDigits() + exponent.valIndex;
+	if (integerExponent && expDigits <= 5 && base.valIndex > -100000 && base.valIndex < 100000)
+	{
+		UIntOS power = exponent.valArr[0];
+		Int32 zeros = exponent.valIndex;
+		while (zeros-- > 0)
+			power *= 10;
+		if (power <= 10000)
+		{
+			Math::BigFloat result(workSize, (IntOS)1);
+			if (exponent.neg)
+			{
+				result.PadSignificand();
+				result /= base;
+				base = NN<const BigFloat>::FromPtr(&result);
+				result = (IntOS)1;
+			}
+			while (power > 0)
+			{
+				if (power & 1)
+					result *= base;
+				power >>= 1;
+				if (power)
+					base *= base;
+			}
+			result.neg = resultNeg;
+			this->AssignWork(result);
+			return *this;
+		}
+	}
+
+	Math::BigFloat logarithm(workSize);
+	logarithm.SetLn(base);
+	if (logarithm.IsZero() || (Int64)logarithm.valIndex + logarithm.DecimalDigits() + expDigits < -(Int64)(workSize * 3) - 10)
+	{
+		*this = resultNeg ? (IntOS)-1 : (IntOS)1;
+		return *this;
+	}
+	Int64 productIndex = (Int64)logarithm.valIndex + exponent.valIndex;
+	if (productIndex < -2147483648LL || productIndex > 2147483647LL - (Int64)(workSize * 6))
+	{
+		this->SetNaN();
+		return *this;
+	}
+	logarithm *= exponent;
+	if (logarithm.IsZero())
+	{
+		*this = resultNeg ? (IntOS)-1 : (IntOS)1;
+		return *this;
+	}
+	if ((Int64)logarithm.valIndex + logarithm.DecimalDigits() > 10)
+	{
+		this->SetNaN();
+		return *this;
+	}
+
+	Math::BigFloat ten(workSize, (IntOS)10);
+	Math::BigFloat lnTen(workSize);
+	lnTen.SetLn(ten);
+	Math::BigFloat quotient(workSize);
+	quotient = NN<const BigFloat>::FromPtr(&logarithm);
+	quotient /= lnTen;
+	Int64 quotientDigits = quotient.DecimalDigits() + quotient.valIndex;
+	if (quotientDigits > 10)
+	{
+		this->SetNaN();
+		return *this;
+	}
+	quotient.RemZero();
+	Int64 scale = 0;
+	if (quotientDigits > 0)
+	{
+		MemCopyNO(quotient.tmpArr.Ptr(), quotient.valArr.Ptr(), quotient.valCnt * sizeof(UIntOS));
+		Int32 index = quotient.valIndex;
+		while (index < 0)
+		{
+			DivideUInt(quotient.tmpArr, quotient.valCnt, 10);
+			index++;
+		}
+		Int64 multiplier = 1;
+		while (!IsZeroUInt(quotient.tmpArr, quotient.valCnt))
+		{
+			scale += (Int64)DivideUInt(quotient.tmpArr, quotient.valCnt, 10) * multiplier;
+			multiplier *= 10;
+		}
+		while (index-- > 0)
+			scale *= 10;
+		if (quotient.neg)
+			scale = -scale;
+	}
+	if (scale < -2147483648LL + (Int64)(workSize * 6) || scale > 2147483647LL - (Int64)(workSize * 6))
+	{
+		this->SetNaN();
+		return *this;
+	}
+	Math::BigFloat factor(workSize, (IntOS)scale);
+	lnTen *= factor;
+	logarithm -= lnTen;
+	Math::BigFloat result(workSize, (IntOS)1);
+	Math::BigFloat term(workSize, (IntOS)1);
+	Math::BigFloat previous(workSize);
+	Math::BigFloat difference(workSize);
+	UIntOS divisor = 1;
+	while (true)
+	{
+		term *= logarithm;
+		term /= divisor++;
+		previous = NN<const BigFloat>::FromPtr(&result);
+		result += term;
+		difference = NN<const BigFloat>::FromPtr(&result);
+		difference -= previous;
+		if (difference.IsZero() || term.IsZero())
+			break;
+	}
+	result.valIndex = (Int32)((Int64)result.valIndex + scale);
+	result.neg = resultNeg;
+	this->AssignWork(result);
+	return *this;
 }
 
 UIntOS Math::BigFloat::GetSize()

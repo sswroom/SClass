@@ -123,6 +123,185 @@ static Bool CheckValue(NN<Math::BigFloat> val, const Char *expected)
 	return strcmp((const Char*)buff, expected) == 0;
 }
 
+static Bool CheckPrefix(NN<Math::BigFloat> val, const Char *expected)
+{
+	UTF8Char buff[2048];
+	val->ToString(buff);
+	return strncmp((const Char*)buff, expected, strlen(expected)) == 0;
+}
+
+static Int32 TestPowerAndSqrt()
+{
+	Math::BigFloat val(64, CSTR("2"));
+	Math::BigFloat exponent(64, CSTR("10"));
+	val.CalcPow(exponent);
+	if (!CheckValue(val, "1024"))
+		return 1;
+	val = CSTR("-2");
+	exponent = CSTR("3");
+	val.CalcPow(exponent);
+	if (!CheckValue(val, "-8"))
+		return 2;
+	val = CSTR("-2");
+	exponent = CSTR("-4");
+	val.CalcPow(exponent);
+	if (!CheckValue(val, "0.0625"))
+		return 3;
+	val = CSTR("-2");
+	exponent = CSTR("0.5");
+	val.CalcPow(exponent);
+	if (!val.IsNaN())
+		return 4;
+	val = CSTR("9");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "3.000000000000000000000000000000") && !CheckValue(val, "3"))
+		return 5;
+	val = CSTR("2");
+	exponent = CSTR("0.5");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850387534327641572735013846230912297024924836055850737"))
+		return 6;
+	val = CSTR("2");
+	exponent = CSTR("-0.5");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "0.70710678118654752440084436210484903928483593768847403658833986899"))
+		return 7;
+	val = CSTR("0");
+	exponent = CSTR("0");
+	val.CalcPow(exponent);
+	if (!CheckValue(val, "1"))
+		return 8;
+	val = CSTR("0");
+	exponent = CSTR("-1");
+	val.CalcPow(exponent);
+	if (!val.IsNaN())
+		return 9;
+	val = CSTR("3");
+	val.CalcPow(val);
+	if (!CheckValue(val, "27"))
+		return 10;
+	val = CSTR("2");
+	val.ToSqrt();
+	if (!CheckPrefix(val, "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850387534327641572735013846230912297024924836055850737"))
+		return 11;
+	val = CSTR("0.0004");
+	val.ToSqrt();
+	if (!CheckValue(val, "0.02"))
+		return 12;
+	val = CSTR("1+1000");
+	val.ToSqrt();
+	if (!CheckValue(val, "1+500"))
+		return 13;
+	val = CSTR("1-1001");
+	val.ToSqrt();
+	if (!CheckPrefix(val, "3.16227766016837933199889354443271853371955513932521682685750485279"))
+		return 14;
+	UTF8Char buff[2048];
+	val.ToString(buff);
+	UIntOS len = strlen((const Char*)buff);
+	if (len < 4 || strcmp((const Char*)buff + len - 4, "-501") != 0)
+		return 35;
+	val = CSTR("-1");
+	val.ToSqrt();
+	if (!val.IsNaN())
+		return 15;
+	val = CSTR("NaN");
+	val.ToSqrt();
+	if (!val.IsNaN())
+		return 16;
+	val = CSTR("0");
+	val.ToSqrt();
+	if (!CheckValue(val, "0"))
+		return 17;
+	val = CSTR("1.0001");
+	exponent = CSTR("10001");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "2.718417741417907386524068441380"))
+		return 18;
+	exponent = CSTR("NaN");
+	val.CalcPow(exponent);
+	if (!val.IsNaN())
+		return 19;
+	Math::BigFloat small(16, CSTR("2"));
+	Math::BigFloat largeExp(128, CSTR("0.5"));
+	small.CalcPow(largeExp);
+	if (small.GetSize() != 16 || !CheckPrefix(small, "1.4142135623730950488016887242"))
+		return 20;
+	val = CSTR("2");
+	exponent = CSTR("1.5");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "2.828427124746190097603377448419396157139343750753896146353359475981464956924214077700775068655283145470027692461824594049849672111701474"))
+		return 21;
+	val = CSTR("0.1");
+	exponent = CSTR("0.25");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "0.562341325190349080394951039776481231468251043098691664"))
+		return 22;
+	val = CSTR("-1");
+	exponent = CSTR("1000000000000000000000000000000000000001");
+	val.CalcPow(exponent);
+	if (!CheckValue(val, "-1"))
+		return 23;
+	val = CSTR("2");
+	exponent = CSTR("1-1000000000");
+	val.CalcPow(exponent);
+	if (!CheckValue(val, "1"))
+		return 24;
+	val = CSTR("2");
+	exponent = CSTR("1+100");
+	val.CalcPow(exponent);
+	if (!val.IsNaN())
+		return 25;
+	val = CSTR("NaN");
+	exponent = CSTR("0");
+	val.CalcPow(exponent);
+	if (!val.IsNaN())
+		return 26;
+	val = CSTR("9");
+	val.ToSqrt();
+	if (!CheckValue(val, "3"))
+		return 27;
+	val = CSTR("2");
+	exponent = CSTR("-3.25");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "0.105112051906714317878890684529151861880004282794598063851653260746865594369237779976790500524911567021600196717939885635023609540522244"))
+		return 28;
+	val = CSTR("-2");
+	exponent = CSTR("10001");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "-3.990126233761516769767484325367170167646993663772384909704017899705887766044389326383992336807238919579866225884641824854311298269882756"))
+		return 29;
+	val.ToString(buff);
+	len = strlen((const Char*)buff);
+	if (len < 5 || strcmp((const Char*)buff + len - 5, "+3010") != 0)
+		return 30;
+	val = CSTR("1+1000000");
+	exponent = CSTR("0.25");
+	val.CalcPow(exponent);
+	if (!CheckValue(val, "1+250000"))
+		return 31;
+	val = CSTR("3");
+	exponent = CSTR("-1");
+	val.CalcPow(exponent);
+	if (!CheckPrefix(val, "0.333333333333333333333333333333333333333333333333333333333333"))
+		return 32;
+	Math::BigFloat highPrecision(128, CSTR("2"));
+	highPrecision.ToSqrt();
+	if (!CheckPrefix(highPrecision, "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850387534327641572735013846230912297024924836055850737212644121497099935831413222665927505592"))
+		return 33;
+	small = CSTR("2");
+	largeExp = CSTR("-0.5");
+	small.CalcPow(largeExp);
+	if (small.GetSize() != 16 || !CheckPrefix(small, "0.7071067811865475244008443621048490"))
+		return 34;
+	val = CSTR("0");
+	exponent = CSTR("0.25");
+	val.CalcPow(exponent);
+	if (!CheckValue(val, "0"))
+		return 36;
+	return 0;
+}
+
 static Int32 TestArithmetic()
 {
 	Math::BigFloat val(128, CSTR("12.5"));
@@ -288,7 +467,10 @@ static Int32 TestDivisionAndPI()
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Int32 result = TestArithmetic();
+	Int32 result = TestPowerAndSqrt();
+	if (result != 0)
+		return 90 + result;
+	result = TestArithmetic();
 	if (result != 0)
 		return 60 + result;
 	result = TestDivisionAndPI();

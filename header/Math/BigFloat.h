@@ -21,6 +21,9 @@ namespace Math
 		static void SubtractUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt);
 		static UIntOS DivideUInt(UnsafeArray<UIntOS> val, UIntOS valCnt, UIntOS divisor);
 		static void LnSeries(NN<BigFloat> result, NN<const BigFloat> val);
+		Int64 DecimalDigits();
+		void AssignWork(NN<BigFloat> val);
+		void PadSignificand();
 		void SetNaN();
 		void RemZero();
 		void PrepareTmpBuff(UIntOS tmpCnt);
@@ -65,8 +68,11 @@ namespace Math
 		NN<BigFloat> SetCos(NN<const BigFloat> val);
 		NN<BigFloat> SetTan(NN<const BigFloat> val);
 
-		NN<BigFloat> CalcPow(NN<const BigFloat> val); ///////////////////////////////////////////
-		NN<BigFloat> ToSqrt(); //////////////////////////////////
+		// Negative bases require an integer exponent; 0^0 is 1.
+		// Undefined results or results outside the supported exponent range are NaN.
+		NN<BigFloat> CalcPow(NN<const BigFloat> val);
+		// Negative inputs and NaN produce NaN.
+		NN<BigFloat> ToSqrt();
 
 		UIntOS GetSize();
 		UnsafeArray<UTF8Char> ToString(UnsafeArray<UTF8Char> buff);
