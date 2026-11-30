@@ -334,12 +334,14 @@ SQLFileDB.o: ../../src/DB/SQL/SQLFileDB.cpp
 SQLFileDBReader.o: ../../src/DB/SQL/SQLFileDBReader.cpp
 SQLFunctionValue.o: ../../src/DB/SQL/SQLFunctionValue.cpp
 SQLInsertCommand.o: ../../src/DB/SQL/SQLInsertCommand.cpp
+SQLLockTableCommand.o: ../../src/DB/SQL/SQLLockTableCommand.cpp
 SQLMetaCommand.o: ../../src/DB/SQL/SQLMetaCommand.cpp
 SQLObjectPath.o: ../../src/DB/SQL/SQLObjectPath.cpp
 SQLSelectCommand.o: ../../src/DB/SQL/SQLSelectCommand.cpp
 SQLSetConfigCommand.o: ../../src/DB/SQL/SQLSetConfigCommand.cpp
 SQLShowDatabasesCommand.o: ../../src/DB/SQL/SQLShowDatabasesCommand.cpp
 SQLStringReader.o: ../../src/DB/SQL/SQLStringReader.cpp
+SQLUnlockTableCommand.o: ../../src/DB/SQL/SQLUnlockTableCommand.cpp
 SQLUseCommand.o: ../../src/DB/SQL/SQLUseCommand.cpp
 SQLUtil.o: ../../src/DB/SQL/SQLUtil.cpp
 SQLValueBool.o: ../../src/DB/SQL/SQLValueBool.cpp

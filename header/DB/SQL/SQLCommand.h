@@ -17,7 +17,9 @@ namespace DB
 			SetConfig,
 			Select,
 			Insert,
-			DropTable
+			DropTable,
+			LockTable,
+			UnlockTable
 		};
 		class SQLCommand
 		{

@@ -2393,10 +2393,30 @@ DB::DBUtil::ColType DB::DBUtil::ParseColType(DB::SQLType sqlType, UnsafeArray<co
 			colSize.Set(1);
 			return DB::DBUtil::CT_Bool;
 		}
+		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("bit(1)")))
+		{
+			colSize.Set(1);
+			return DB::DBUtil::CT_Bool;
+		}
+		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("bit")))
+		{
+			colSize.Set(1);
+			return DB::DBUtil::CT_Bool;
+		}
 		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("tinyint(3) unsigned")))
 		{
 			colSize.Set(3);
 			return DB::DBUtil::CT_Byte;
+		}
+		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("tinyint(2)")))
+		{
+			colSize.Set(2);
+			return DB::DBUtil::CT_Byte;
+		}
+		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("tinyint(3)")))
+		{
+			colSize.Set(3);
+			return DB::DBUtil::CT_Int16;
 		}
 		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("tinyint(4)")))
 		{

@@ -152,7 +152,14 @@ UnsafeArray<const UTF8Char> DB::SQL::SQLUtil::ParseNextWord(UnsafeArray<const UT
 			if (strStart.IsNull())
 			{
 				strStart = sql - 1;
-				isNumber = (c >= '0' && c <= '9');
+				if (c == '-' && *sql >= '0' && *sql <= '9')
+				{
+					isNumber = true;
+				}
+				else
+				{
+					isNumber = (c >= '0' && c <= '9');
+				}
 				if (c == '\'')
 				{
 					endChar = '\'';
