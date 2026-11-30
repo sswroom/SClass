@@ -12,7 +12,7 @@ namespace AI
 
 		static Bool GetNumber(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<Double> value);
 		static Bool GetUInt32(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<UInt32> value);
-		static Bool SetData(NN<Data::VariObject> output, NN<Text::JSONBuilder> json);
+		static Bool SetData(NN<AISession> session, NN<Text::JSONBuilder> json);
 	public:
 		AICSysTool();
 		virtual ~AICSysTool();
@@ -20,7 +20,7 @@ namespace AI
 		virtual void GetDescription(NN<Text::StringBuilderUTF8> sb) const;
 		virtual void GetParameters(NN<Net::OpenAIToolParameters> parameters) const;
 		virtual void SetMaxToolSize(UIntOS maxToolSize);
-		virtual Bool Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<Data::VariObject> output);
+		virtual Bool Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session);
 	};
 }
 #endif

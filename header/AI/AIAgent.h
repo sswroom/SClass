@@ -12,6 +12,7 @@ namespace AI
 		UIntOS maxToolSize;
 	private:
 		Data::ArrayListNN<AITool> tools;
+		Optional<Text::String> attachmentPath;
 
 	public:
 		AIAgent();
@@ -24,8 +25,10 @@ namespace AI
 		Optional<AITool> RemoveTool(Text::CStringNN name);
 		UIntOS GetToolCount() const;
 		Optional<AITool> GetTool(UIntOS index) const;
-		Bool InvokeTool(Text::CStringNN name, Text::CStringNN sessionId, NN<Data::VariObject> input, NN<Data::VariObject> output) const;
+		Bool InvokeTool(Text::CStringNN name, Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> output) const;
 		void SetMaxToolSize(UIntOS maxToolSize);
+		// Applied to existing tools and to tools added later.
+		void SetAttachmentPath(Text::CString path);
 	};
 }
 #endif

@@ -1,4 +1,5 @@
 #include "Stdafx.h"
+#include "AI/AISession.h"
 #include "AI/AINowTool.h"
 
 AI::AINowTool::AINowTool()
@@ -23,13 +24,11 @@ void AI::AINowTool::GetParameters(NN<Net::OpenAIToolParameters> parameters) cons
 {
 }
 
-Bool AI::AINowTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<Data::VariObject> output)
+Bool AI::AINowTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr = Data::Timestamp::Now().ToString(sbuff);
-	NN<Text::String> data = Text::String::NewP(sbuff, sptr);
-	output->SetItemStr(U8STR("data"), data);
-	data->Release();
+	session->SetDataText(CSTRP(sbuff, sptr));
 	return true;
 }
 

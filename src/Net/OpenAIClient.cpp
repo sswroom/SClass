@@ -266,6 +266,9 @@ Net::OpenAIMessage::OpenAIMessage(NN<OpenAIMessage> msg)
 		this->next = nullptr;
 	this->rawMessage = Text::String::CopyOrNull(msg->rawMessage);
 	this->toolCallId = Text::String::CopyOrNull(msg->toolCallId);
+	this->fileName = Text::String::CopyOrNull(msg->fileName);
+	this->fileData = Text::String::CopyOrNull(msg->fileData);
+	this->imageFile = msg->imageFile;
 }
 
 Net::OpenAIMessage::OpenAIMessage(OpenAIMessageRole role, Text::CStringNN content)
@@ -275,6 +278,9 @@ Net::OpenAIMessage::OpenAIMessage(OpenAIMessageRole role, Text::CStringNN conten
 	this->next = nullptr;
 	this->rawMessage = nullptr;
 	this->toolCallId = nullptr;
+	this->fileName = nullptr;
+	this->fileData = nullptr;
+	this->imageFile = false;
 }
 
 Net::OpenAIMessage::OpenAIMessage(Text::CStringNN rawMessage)
@@ -284,6 +290,9 @@ Net::OpenAIMessage::OpenAIMessage(Text::CStringNN rawMessage)
 	this->next = nullptr;
 	this->rawMessage = Text::String::New(rawMessage);
 	this->toolCallId = nullptr;
+	this->fileName = nullptr;
+	this->fileData = nullptr;
+	this->imageFile = false;
 }
 
 Net::OpenAIMessage::OpenAIMessage(Text::CStringNN toolCallId, Text::CStringNN content)
@@ -293,6 +302,21 @@ Net::OpenAIMessage::OpenAIMessage(Text::CStringNN toolCallId, Text::CStringNN co
 	this->next = nullptr;
 	this->rawMessage = nullptr;
 	this->toolCallId = Text::String::New(toolCallId);
+	this->fileName = nullptr;
+	this->fileData = nullptr;
+	this->imageFile = false;
+}
+
+Net::OpenAIMessage::OpenAIMessage(Text::CStringNN content, Text::CStringNN fileName, Text::CStringNN fileData, Bool imageFile)
+{
+	this->role = OpenAIMessageRole::User;
+	this->content = Text::String::New(content);
+	this->next = nullptr;
+	this->rawMessage = nullptr;
+	this->toolCallId = nullptr;
+	this->fileName = Text::String::New(fileName);
+	this->fileData = Text::String::New(fileData);
+	this->imageFile = imageFile;
 }
 
 Net::OpenAIMessage::~OpenAIMessage()
@@ -300,6 +324,8 @@ Net::OpenAIMessage::~OpenAIMessage()
 	this->content->Release();
 	OPTSTR_DEL(this->rawMessage);
 	OPTSTR_DEL(this->toolCallId);
+	OPTSTR_DEL(this->fileName);
+	OPTSTR_DEL(this->fileData);
 	this->next.Delete();
 }
 
@@ -373,6 +399,28 @@ void Net::OpenAIMessage::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 		sb->Append(CSTR(","));
 	}
 	sb->Append(CSTR("\"content\":"));
+	NN<Text::String> fileData;
+	NN<Text::String> fileName;
+	if (this->fileData.SetTo(fileData) && this->fileName.SetTo(fileName))
+	{
+		sb->Append(CSTR("[{\"type\":\"text\",\"text\":"));
+		Text::JSText::ToJSTextDQuote(sb, this->content->v);
+		if (this->imageFile)
+		{
+			sb->Append(CSTR("},{\"type\":\"image_url\",\"image_url\":{\"url\":"));
+			Text::JSText::ToJSTextDQuote(sb, fileData->v);
+			sb->Append(CSTR("}}]}"));
+		}
+		else
+		{
+			sb->Append(CSTR("},{\"type\":\"file\",\"file\":{\"filename\":"));
+			Text::JSText::ToJSTextDQuote(sb, fileName->v);
+			sb->Append(CSTR(",\"file_data\":"));
+			Text::JSText::ToJSTextDQuote(sb, fileData->v);
+			sb->Append(CSTR("}}]}"));
+		}
+		return;
+	}
 	Text::JSText::ToJSTextDQuote(sb, this->content->v);
 	sb->AppendUTF8Char('}');
 }

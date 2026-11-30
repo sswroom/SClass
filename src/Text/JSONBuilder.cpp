@@ -4,6 +4,7 @@
 #include "Math/Geometry/CurvePolygon.h"
 #include "Math/Geometry/LineString.h"
 #include "Math/Geometry/Point.h"
+#include "Math/Geometry/MultiPoint.h"
 #include "Math/Geometry/MultiPolygon.h"
 #include "Text/JSONBuilder.h"
 #include "Text/MyStringFloat.h"
@@ -292,6 +293,22 @@ Bool Text::JSONBuilder::AppendGeometry(NN<Math::Geometry::Vector2D> vec)
 		this->sb.AppendC(UTF8STRC("{\"type\":\"Point\",\"coordinates\":"));
 		this->AppendCoord2D(pt->GetCenter());
 		this->sb.AppendUTF8Char('}');
+	}
+	else if (vecType == Math::Geometry::Vector2D::VectorType::MultiPoint)
+	{
+		NN<Math::Geometry::MultiPoint> points = NN<Math::Geometry::MultiPoint>::ConvertFrom(vec);
+		this->sb.AppendC(UTF8STRC("{\"type\":\"MultiPoint\",\"coordinates\":["));
+		Data::ArrayIterator<NN<Math::Geometry::Point>> it = points->Iterator();
+		if (it.HasNext())
+		{
+			this->AppendCoord2D(it.Next()->GetCenter());
+			while (it.HasNext())
+			{
+				this->sb.AppendUTF8Char(',');
+				this->AppendCoord2D(it.Next()->GetCenter());
+			}
+		}
+		this->sb.AppendC(UTF8STRC("]}"));
 	}
 	else if (vecType == Math::Geometry::Vector2D::VectorType::LineString)
 	{

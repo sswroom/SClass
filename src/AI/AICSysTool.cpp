@@ -1,4 +1,5 @@
 #include "Stdafx.h"
+#include "AI/AISession.h"
 #include "AI/AICSysTool.h"
 #include "Math/Math_C.h"
 #include "Math/CSys/CoordinateSystemManager.h"
@@ -55,11 +56,9 @@ Bool AI::AICSysTool::GetUInt32(NN<Data::VariObject> input, UnsafeArray<const UTF
 	return true;
 }
 
-Bool AI::AICSysTool::SetData(NN<Data::VariObject> output, NN<Text::JSONBuilder> json)
+Bool AI::AICSysTool::SetData(NN<AISession> session, NN<Text::JSONBuilder> json)
 {
-	NN<Text::String> data = Text::String::New(json->Build());
-	output->SetItemStr(U8STR("data"), data);
-	data->Release();
+	session->SetDataText(json->Build());
 	return true;
 }
 
@@ -78,7 +77,7 @@ Text::CStringNN AI::AICSysTool::GetName() const
 
 void AI::AICSysTool::GetDescription(NN<Text::StringBuilderUTF8> sb) const
 {
-	sb->Append(CSTR("List supported coordinate systems, get information by SRID, or convert a point. Results are JSON in data. list_srids returns systems and nextOffset (null on the last page); get_info returns name, type, unit and details; convert_point returns sourceSrid, targetSrid, x and y. The convertible field identifies systems usable for conversion; Cassini-Soldner conversion is unavailable. Coordinates use X=longitude/easting and Y=latitude/northing, regardless of EPSG axis order. Geographic coordinates are in degrees; projected coordinates use the system's units. Conversions use the framework's built-in definitions and do not check areas of use."));
+	sb->Append(CSTR("List supported coordinate systems, get information by SRID, or convert a point. Results are JSON. list_srids returns systems and nextOffset (null on the last page); get_info returns name, type, unit and details; convert_point returns sourceSrid, targetSrid, x and y. The convertible field identifies systems usable for conversion; Cassini-Soldner conversion is unavailable. Coordinates use X=longitude/easting and Y=latitude/northing, regardless of EPSG axis order. Geographic coordinates are in degrees; projected coordinates use the system's units. Conversions use the framework's built-in definitions and do not check areas of use."));
 }
 
 void AI::AICSysTool::GetParameters(NN<Net::OpenAIToolParameters> parameters) const
@@ -98,7 +97,7 @@ void AI::AICSysTool::SetMaxToolSize(UIntOS maxToolSize)
 	this->maxToolSize = maxToolSize;
 }
 
-Bool AI::AICSysTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<Data::VariObject> output)
+Bool AI::AICSysTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> actionItem;
 	NN<Text::String> action;
@@ -147,7 +146,7 @@ Bool AI::AICSysTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> inpu
 				csys.Delete();
 				json.ArrayEnd();
 				json.ObjectAddUInt64(CSTR("nextOffset"), (UInt64)offset + added);
-				return SetData(output, json);
+				return SetData(session, json);
 			}
 			json.ArrayBeginObject();
 			json.ObjectAddUInt64(CSTR("srid"), ref->srid);
@@ -160,7 +159,7 @@ Bool AI::AICSysTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> inpu
 		}
 		json.ArrayEnd();
 		json.ObjectAddNull(CSTR("nextOffset"));
-		return SetData(output, json);
+		return SetData(session, json);
 	}
 
 	if (info)
@@ -203,7 +202,7 @@ Bool AI::AICSysTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> inpu
 		json.ObjectAddStr(CSTR("unit"), unitName);
 		json.ObjectAddStr(CSTR("details"), details.ToCString());
 		csys.Delete();
-		return SetData(output, json);
+		return SetData(session, json);
 	}
 
 	if (convert)
@@ -278,7 +277,7 @@ Bool AI::AICSysTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> inpu
 		json.ObjectAddUInt64(CSTR("targetSrid"), targetSrid);
 		json.ObjectAddFloat64(CSTR("x"), result.x);
 		json.ObjectAddFloat64(CSTR("y"), result.y);
-		return SetData(output, json);
+		return SetData(session, json);
 	}
 
 	printf("AICSysTool: action is invalid\n");

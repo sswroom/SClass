@@ -9,6 +9,7 @@ mcu:
 @MCU_SIM7000
 
 test:
+@AIAttachmentToolTest
 @TestAdler32
 @TestAES128
 @TestAES192
@@ -45,6 +46,7 @@ test:
 @TestFloat
 @TestMyString
 @TestPunycode
+@TestJSONBuilder
 @TestStrCompareICase
 @TestStrConcat
 @TestStrConcatF
@@ -336,6 +338,9 @@ AIAgentTest:
 @ConsoleStartup.o
 AICSysToolTest:
 @AICSysToolTest.o
+@ConsoleStartup.o
+AIAttachmentToolTest:
+@AIAttachmentToolTest.o
 @ConsoleStartup.o
 AIReadDBToolTest:
 @AIReadDBToolTest.o
@@ -1190,6 +1195,9 @@ TestMyString:
 TestPunycode:
 @TestPunycode.o
 @ConsoleStartup.o
+TestJSONBuilder:
+@TestJSONBuilder.o
+@ConsoleStartup.o
 TestStrCompareICase:
 @TestStrCompareICase.o
 @ConsoleStartup.o
@@ -1334,6 +1342,7 @@ GUITest9:
 AIAgentMain.o: ../../main/AI/AIAgentMain.cpp
 AIAgentTest.o: ../../main/AI/AIAgentTest.cpp
 AICSysToolTest.o: ../../main/AI/AICSysToolTest.cpp
+AIAttachmentToolTest.o: ../../main/AI/AIAttachmentToolTest.cpp
 AIReadDBToolTest.o: ../../main/AI/AIReadDBToolTest.cpp
 Adler32Speed.o: ../../main/CryptoTest/Adler32Speed.cpp
 Adler32Test.o: ../../main/CryptoTest/Adler32Test.cpp
@@ -1609,6 +1618,7 @@ TestCoord.o: ../../main/Test/Math/TestCoord.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
 TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp
+TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
 TestStrCompareICase.o: ../../main/Test/Text/TestStrCompareICase.cpp
 TestStrConcat.o: ../../main/Test/Text/TestStrConcat.cpp
 TestStrConcatF.o: ../../main/Test/Text/TestStrConcatF.cpp
@@ -1674,6 +1684,8 @@ AI/AIAgent.h:
 @AIAgent.o
 AI/AIAgentHandler.h:
 @AIAgentHandler.o
+AI/AIAttachmentTool.h:
+@AIAttachmentTool.o
 AI/AICSysTool.h:
 @AICSysTool.o
 AI/AINowTool.h:
@@ -1683,6 +1695,7 @@ AI/AIReadDBTool.h:
 AI/AIReadMDTool.h:
 @AIReadMDTool.o
 AI/AISession.h:
+@SimpleAIAgent.o
 AI/AITool.h:
 @AITool.o
 AI/SimpleAIAgent.h:

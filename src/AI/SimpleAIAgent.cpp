@@ -34,6 +34,7 @@ void AI::AISession::AddAttachment(NN<Text::String> attachment)
 
 AI::AISession::AISession(Text::CStringNN modelName, Text::CStringNN systemPrompt) : sessionId(NewAISessionId()), modelName(Text::String::New(modelName))
 {
+	this->dataText = nullptr;
 	NEW_CLASSNN(this->chat, Net::OpenAIChatCompletion(this->modelName->ToCString()));
 	if (systemPrompt.leng > 0)
 	{
@@ -44,6 +45,8 @@ AI::AISession::AISession(Text::CStringNN modelName, Text::CStringNN systemPrompt
 AI::AISession::~AISession()
 {
 	this->chat.Delete();
+	OPTSTR_DEL(this->dataText);
+	this->pendingFiles.DeleteAll();
 	this->sessionId->Release();
 	this->sessionLines.FreeAll();
 	this->attachments.FreeAll();
@@ -107,6 +110,48 @@ Optional<Text::String> AI::AISession::GetAttachment(UIntOS index) const
 	if (index >= this->attachments.GetCount())
 		return nullptr;
 	return this->attachments.GetItemNoCheck(index);
+}
+
+Bool AI::AISession::RemoveAttachment(UIntOS index)
+{
+	NN<Text::String> attachment;
+	if (!this->attachments.RemoveAt(index).SetTo(attachment))
+		return false;
+	attachment->Release();
+	return true;
+}
+
+Optional<Text::String> AI::AISession::GetDataText() const
+{
+	return this->dataText;
+}
+
+void AI::AISession::SetDataText(Text::CStringNN text)
+{
+	NN<Text::String> newText = Text::String::New(text);
+	OPTSTR_DEL(this->dataText);
+	this->dataText = newText;
+}
+
+void AI::AISession::ClearDataText()
+{
+	OPTSTR_DEL(this->dataText);
+}
+
+void AI::AISession::QueueFileMessage(NN<Net::OpenAIMessage> message)
+{
+	this->pendingFiles.Add(message);
+}
+
+void AI::AISession::FlushFileMessages()
+{
+	UIntOS i = 0;
+	while (i < this->pendingFiles.GetCount())
+	{
+		this->chat->AddMessage(this->pendingFiles.GetItemNoCheck(i));
+		i++;
+	}
+	this->pendingFiles.Clear();
 }
 
 UIntOS AI::SimpleAIAgent::GetUTF8PrefixLength(UnsafeArray<const UTF8Char> text, UIntOS maxLen)
@@ -192,6 +237,7 @@ Bool AI::SimpleAIAgent::SetArgs(NN<Data::VariObject> input, NN<Text::JSONObject>
 
 Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Text::CStringNN question)
 {
+	session->pendingFiles.DeleteAll();
 	NN<Net::OpenAIChatCompletion> chat = session->chat;
 	chat->AddMessage(Net::OpenAIMessageRole::User, question);
 	UIntOS toolRound = 0;
@@ -264,6 +310,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 				!function->GetObjectString(CSTR("arguments")).SetTo(arguments))
 			{
 				printf("SimpleAIAgent: malformed tool call: %s\n", result->GetResponseText()->v.Ptr());
+				session->pendingFiles.DeleteAll();
 				response->EndUse();
 				result.Delete();
 				return nullptr;
@@ -274,6 +321,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			if (!Text::JSONBase::ParseJSONStr(arguments->ToCString()).SetTo(argJSON))
 			{
 				printf("SimpleAIAgent: invalid tool arguments: %s\n", arguments->v.Ptr());
+				session->pendingFiles.DeleteAll();
 				response->EndUse();
 				result.Delete();
 				return nullptr;
@@ -281,6 +329,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			if (argJSON->GetType() != Text::JSONType::Object)
 			{
 				printf("SimpleAIAgent: tool arguments are not a JSON object: %s\n", arguments->v.Ptr());
+				session->pendingFiles.DeleteAll();
 				argJSON->EndUse();
 				response->EndUse();
 				result.Delete();
@@ -288,9 +337,9 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			}
 			argObject = NN<Text::JSONObject>::ConvertFrom(argJSON);
 			Data::VariObject input(Data::VariObject::NameType::Field);
-			Data::VariObject output(Data::VariObject::NameType::Field);
+			session->ClearDataText();
 			Bool invoked = SimpleAIAgent::SetArgs(input, argObject) &&
-				this->InvokeTool(functionName->ToCString(), session->GetSessionId(), input, output);
+				this->InvokeTool(functionName->ToCString(), session->GetSessionId(), input, session);
 			Text::StringBuilderUTF8 toolOutput;
 			if (!invoked)
 			{
@@ -298,21 +347,14 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			}
 			else
 			{
-				NN<Data::VariItem> dataItem;
 				NN<Text::String> data;
-				if (output.GetItem(U8STR("data")).SetTo(dataItem) && dataItem->GetAsNewString().SetTo(data))
+				if (session->GetDataText().SetTo(data))
 				{
 					toolOutput.Append(data);
-					data->Release();
 				}
 				else
 				{
-					output.ToString(toolOutput);
-				}
-				if (output.GetItem(U8STR("attachment")).SetTo(dataItem) && dataItem->GetAsNewString().SetTo(data))
-				{
-					session->AddAttachment(data);
-					data->Release();
+					toolOutput.Append(CSTR("{}"));
 				}
 			}
 			if (toolOutput.GetLength() > this->maxToolSize)
@@ -333,6 +375,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			argJSON->EndUse();
 			callIndex++;
 		}
+		session->FlushFileMessages();
 
 		response->EndUse();
 		result.Delete();

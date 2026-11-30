@@ -1,4 +1,5 @@
 #include "Stdafx.h"
+#include "AI/AISession.h"
 #include "AI/AIReadDBTool.h"
 #include "Data/ChartPlotter.h"
 #include "DB/ColDef.h"
@@ -67,13 +68,6 @@ Bool AI::AIReadDBTool::SafeFilePart(Text::CStringNN name)
 	return true;
 }
 
-void AI::AIReadDBTool::ChartResult(NN<Data::VariObject> output, Text::CStringNN message)
-{
-	NN<Text::String> s = Text::String::New(message);
-	output->SetItemStr(U8STR("data"), s);
-	s->Release();
-}
-
 Bool AI::AIReadDBTool::SaveChart(NN<Media::DrawEngine> engine, NN<Data::ChartPlotter> chart, Text::CStringNN fileName)
 {
 	NN<Media::DrawImage> image;
@@ -112,13 +106,13 @@ Bool AI::AIReadDBTool::SaveChart(NN<Media::DrawEngine> engine, NN<Data::ChartPlo
 	return saved;
 }
 
-void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBReader> r, Text::CStringNN sessionId, Text::CStringNN path, NN<Data::VariObject> input, NN<Data::VariObject> output)
+void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBReader> r, Text::CStringNN sessionId, Text::CStringNN path, NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> item;
 	NN<Text::String> fileName;
 	if (!input->GetItem(U8STR("fileName")).SetTo(item) || !item->GetAsNewString().SetTo(fileName))
 	{
-		ChartResult(output, CSTR("sql2chart requires a fileName"));
+		session->SetDataText(CSTR("sql2chart requires a fileName"));
 		return;
 	}
 	Bool validName = SafeFilePart(fileName->ToCString()) && SafeFilePart(sessionId);
@@ -129,13 +123,13 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 	fileName->Release();
 	if (!validName)
 	{
-		ChartResult(output, CSTR("sql2chart: invalid fileName or sessionId"));
+		session->SetDataText(CSTR("sql2chart: invalid fileName or sessionId"));
 		return;
 	}
 	NN<Text::String> chartType;
 	if (!input->GetItem(U8STR("chartType")).SetTo(item) || !item->GetAsNewString().SetTo(chartType))
 	{
-		ChartResult(output, CSTR("sql2chart requires chartType: line, filledLine or scatter"));
+		session->SetDataText(CSTR("sql2chart requires chartType: line, filledLine or scatter"));
 		return;
 	}
 	Bool filled = chartType->Equals(UTF8STRC("filledLine"));
@@ -144,7 +138,7 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 	chartType->Release();
 	if (!validType)
 	{
-		ChartResult(output, CSTR("sql2chart: chartType must be line, filledLine or scatter"));
+		session->SetDataText(CSTR("sql2chart: chartType must be line, filledLine or scatter"));
 		return;
 	}
 	Data::ChartPlotter chart(nullptr);
@@ -157,13 +151,13 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 	{
 		if (!item->GetAsNewString().SetTo(style))
 		{
-			ChartResult(output, CSTR("sql2chart: invalid dateStyle"));
+			session->SetDataText(CSTR("sql2chart: invalid dateStyle"));
 			return;
 		}
 		if (style->leng == 0 || style->leng > 32)
 		{
 			style->Release();
-			ChartResult(output, CSTR("sql2chart: invalid dateStyle"));
+			session->SetDataText(CSTR("sql2chart: invalid dateStyle"));
 			return;
 		}
 		chart.SetDateFormat(style->ToCString());
@@ -173,13 +167,13 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 	{
 		if (!item->GetAsNewString().SetTo(style))
 		{
-			ChartResult(output, CSTR("sql2chart: invalid timeStyle"));
+			session->SetDataText(CSTR("sql2chart: invalid timeStyle"));
 			return;
 		}
 		if (style->leng == 0 || style->leng > 32)
 		{
 			style->Release();
-			ChartResult(output, CSTR("sql2chart: invalid timeStyle"));
+			session->SetDataText(CSTR("sql2chart: invalid timeStyle"));
 			return;
 		}
 		chart.SetTimeFormat(style->ToCString());
@@ -188,19 +182,19 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 	UIntOS colCount = r->ColCount();
 	if (colCount < 2)
 	{
-		ChartResult(output, CSTR("sql2chart requires an X column and at least one numeric Y column"));
+		session->SetDataText(CSTR("sql2chart requires an X column and at least one numeric Y column"));
 		return;
 	}
 	if (!r->ReadNext())
 	{
-		ChartResult(output, CSTR("sql2chart: query returned no rows"));
+		session->SetDataText(CSTR("sql2chart: query returned no rows"));
 		return;
 	}
 	DB::DBUtil::ColType xType = r->GetColType(0, nullptr);
 	Bool timeX = xType == DB::DBUtil::CT_Date || xType == DB::DBUtil::CT_DateTime || xType == DB::DBUtil::CT_DateTimeTZ;
 	if (!timeX && !IsNumeric(xType))
 	{
-		ChartResult(output, CSTR("sql2chart: X column must be numeric or a date/time"));
+		session->SetDataText(CSTR("sql2chart: X column must be numeric or a date/time"));
 		return;
 	}
 	Data::ArrayListStringNN names;
@@ -383,31 +377,31 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 			sb.Append(CSTR(".png added to user with "));
 			sb.AppendUIntOS(values.GetItemNoCheck(0)->GetCount());
 			sb.Append(CSTR(" records"));
-			ChartResult(output, sb.ToCString());
+			session->SetDataText(sb.ToCString());
 			sb.ClearStr();
 			sb.AppendTS(fileTime, "yyyyMMdd");
 			sb.AppendUTF8Char('/');
 			sb.Append(exportFileName.ToCString());
 			sb.Append(CSTR(".png"));
 			NN<Text::String> attachment = Text::String::New(sb.ToCString());
-			output->SetItemStr(U8STR("attachment"), attachment);
+			session->AddAttachment(attachment);
 			attachment->Release();
 		}
 	}
 	UnsafeArray<const UTF8Char> errorText;
 	if (error.v.SetTo(errorText))
-		ChartResult(output, Text::CStringNN(errorText, error.leng));
+		session->SetDataText(Text::CStringNN(errorText, error.leng));
 	names.FreeAll();
 	values.DeleteAll();
 }
 
-void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId, Text::CStringNN path, NN<Data::VariObject> input, NN<Data::VariObject> output)
+void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId, Text::CStringNN path, NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> item;
 	NN<Text::String> fileName;
 	if (!input->GetItem(U8STR("fileName")).SetTo(item) || !item->GetAsNewString().SetTo(fileName))
 	{
-		ChartResult(output, CSTR("sql2geojson requires a fileName"));
+		session->SetDataText(CSTR("sql2geojson requires a fileName"));
 		return;
 	}
 	Bool validName = SafeFilePart(fileName->ToCString()) && SafeFilePart(sessionId);
@@ -419,7 +413,7 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 	fileName->Release();
 	if (!validName)
 	{
-		ChartResult(output, CSTR("sql2geojson: invalid fileName or sessionId"));
+		session->SetDataText(CSTR("sql2geojson: invalid fileName or sessionId"));
 		return;
 	}
 
@@ -565,14 +559,14 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 	{
 		UnsafeArray<const UTF8Char> errorText;
 		if (error.v.SetTo(errorText))
-			ChartResult(output, Text::CStringNN(errorText, error.leng));
+			session->SetDataText(Text::CStringNN(errorText, error.leng));
 		return;
 	}
 	if (NN<DB::DBConn>::ConvertFrom(this->db)->GetLastDataError() != DB::DBConn::DataError::NoError)
 	{
 		Text::StringBuilderUTF8 sbError;
 		this->db->GetLastErrorMsg(sbError);
-		ChartResult(output, sbError.ToCString());
+		session->SetDataText(sbError.ToCString());
 		return;
 	}
 	json.ArrayEnd();
@@ -594,7 +588,7 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 	}
 	if (!saved)
 	{
-		ChartResult(output, CSTR("sql2geojson: failed to export GeoJSON"));
+		session->SetDataText(CSTR("sql2geojson: failed to export GeoJSON"));
 		return;
 	}
 	Text::StringBuilderUTF8 result;
@@ -603,24 +597,29 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 	result.Append(CSTR(" added to user with "));
 	result.AppendUIntOS(recCount);
 	result.AppendC(UTF8STRC(" rows."));
-	ChartResult(output, result.ToCString());
+	session->SetDataText(result.ToCString());
 	result.ClearStr();
 	result.AppendTS(fileTime, "yyyyMMdd");
 	result.AppendUTF8Char('/');
 	result.Append(exportName.ToCString());
 	NN<Text::String> attachment = Text::String::New(result.ToCString());
-	output->SetItemStr(U8STR("attachment"), attachment);
+	session->AddAttachment(attachment);
 	attachment->Release();
 }
 
-AI::AIReadDBTool::AIReadDBTool(NN<DB::ReadingDB> db, Text::CStringNN schemaName, Text::CString filePath, Bool allowXlsx, Optional<Media::DrawEngine> drawEngine)
+AI::AIReadDBTool::AIReadDBTool(NN<DB::ReadingDB> db, Text::CStringNN schemaName, Bool allowXlsx, Optional<Media::DrawEngine> drawEngine)
 {
 	this->db = db;
 	this->schemaName = Text::String::New(schemaName);
-	this->filePath = Text::String::NewOrNull(filePath);
+	this->filePath = nullptr;
 	this->allowXlsx = allowXlsx;
 	this->drawEngine = drawEngine;
 	this->maxToolSize = 8192;
+}
+
+AI::AIReadDBTool::AIReadDBTool(NN<DB::ReadingDB> db, Text::CStringNN schemaName, Text::CString filePath, Bool allowXlsx, Optional<Media::DrawEngine> drawEngine) : AIReadDBTool(db, schemaName, allowXlsx, drawEngine)
+{
+	this->SetAttachmentPath(filePath);
 }
 
 AI::AIReadDBTool::~AIReadDBTool()
@@ -658,7 +657,7 @@ void AI::AIReadDBTool::GetParameters(NN<Net::OpenAIToolParameters> parameters) c
 		if (this->filePath.NotNull())
 		{
 			sbParam.AppendC(UTF8STRC(", sql2geojson"));
-			sbSQL.Append(CSTR(", sql2geojson (select exactly one geometry column and any property columns; known SRIDs are converted to EPSG:4326, unknown SRIDs must be transformed in SQL; supports Point, LineString, MultiLineString, Polygon, MultiPolygon and CurvePolygon; CurvePolygon is converted to Polygon, and coordinates are exported in 2D)"));
+			sbSQL.Append(CSTR(", sql2geojson (select exactly one geometry column and any property columns; known SRIDs are converted to EPSG:4326, unknown SRIDs must be transformed in SQL; supports Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon and CurvePolygon; CurvePolygon is converted to Polygon, and coordinates are exported in 2D)"));
 			if (this->allowXlsx)
 			{
 				sbParam.AppendC(UTF8STRC(", sql2xlsx"));
@@ -744,13 +743,13 @@ void AI::AIReadDBTool::CloseReader(NN<DB::DBReader> reader) const
 	this->db->CloseReader(reader);
 }
 
-Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<Data::VariObject> output)
+Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> actionItem;
 	NN<Text::String> action;
 	if (!input->GetItem(U8STR("action")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(action))
 	{
-		ChartResult(output, CSTR("action not specified or invalid"));
+		session->SetDataText(CSTR("action not specified or invalid"));
 		return true;
 	}
 
@@ -777,9 +776,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 			i++;
 		}
 		names.FreeAll();
-		NN<Text::String> dataStr = Text::String::New(json.Build());
-		output->SetItemStr(U8STR("data"), dataStr);
-		dataStr->Release();
+		session->SetDataText(json.Build());
 		return true;
 	}
 
@@ -788,17 +785,17 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		NN<Media::DrawEngine> drawEngine;
 		if (sql2geojson && this->filePath.IsNull())
 		{
-			ChartResult(output, CSTR("sql2geojson is not enabled"));
+			session->SetDataText(CSTR("sql2geojson is not enabled"));
 			return true;
 		}
 		if (sql2chart && (!this->drawEngine.SetTo(drawEngine) || this->filePath.IsNull()))
 		{
-			ChartResult(output, CSTR("sql2chart is not enabled"));
+			session->SetDataText(CSTR("sql2chart is not enabled"));
 			return true;
 		}
 		if (!this->db->IsFullConn())
 		{
-			ChartResult(output, CSTR("SQL actions is not supported"));
+			session->SetDataText(CSTR("SQL actions is not supported"));
 			return true;
 		}
 		NN<DB::DBConn> conn = NN<DB::DBConn>::ConvertFrom(this->db);
@@ -806,13 +803,13 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		NN<Data::VariItem> sqlItem;
 		if (!input->GetItem(U8STR("sql")).SetTo(sqlItem) || !sqlItem->GetAsNewString().SetTo(sql))
 		{
-			ChartResult(output, CSTR("sql is not specified or invalid"));
+			session->SetDataText(CSTR("sql is not specified or invalid"));
 			return true;
 		}
 		if (!sql->StartsWithICase(CSTR("SELECT")))
 		{
 			sql->Release();
-			ChartResult(output, CSTR("sql is not specified or invalid"));
+			session->SetDataText(CSTR("sql is not specified or invalid"));
 			return true;
 		}
 #ifdef VERBOSE
@@ -824,9 +821,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 			Text::StringBuilderUTF8 sb;
 			sb.Append(CSTR("Failed to execute SQL: "));
 			conn->GetLastErrorMsg(sb);
-			NN<Text::String> dataStr = Text::String::New(sb.ToCString());
-			output->SetItemStr(U8STR("data"), dataStr);
-			dataStr->Release();
+			session->SetDataText(sb.ToCString());
 			sql->Release();
 #ifdef VERBOSE
 			printf("AIReadDBTool: %s\n", sb.v.Ptr());
@@ -840,14 +835,14 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 			if (!input->GetItem(U8STR("fileName")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(fileName))
 			{
 				sql->Release();
-				ChartResult(output, CSTR("fileName is not specified"));
+				session->SetDataText(CSTR("fileName is not specified"));
 				return true;
 			}
 			if (!input->GetItem(U8STR("sheetName")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(sheetName))
 			{
 				sql->Release();
 				fileName->Release();
-				ChartResult(output, CSTR("sheetName is not specified"));
+				session->SetDataText(CSTR("sheetName is not specified"));
 				return true;
 			}
 			Text::SpreadSheet::Workbook workbook;
@@ -955,9 +950,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 				sb.Append(CSTR("Failed to export to "));
 				sb.Append(exportFileName.ToCString());
 				sb.Append(CSTR(".xlsx file"));
-				s = Text::String::New(sb.ToCString());
-				output->SetItemStr(U8STR("data"), s);
-				s->Release();
+				session->SetDataText(sb.ToCString());
 			}
 			else
 			{
@@ -967,9 +960,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 				sb.Append(CSTR(".xlsx added to user with "));
 				sb.AppendUIntOS(recCount);
 				sb.Append(CSTR(" rows."));
-				s = Text::String::New(sb.ToCString());
-				output->SetItemStr(U8STR("data"), s);
-				s->Release();
+				session->SetDataText(sb.ToCString());
 
 				sb.ClearStr();
 				sb.AppendTS(fileTime, "yyyyMMdd");
@@ -977,7 +968,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 				sb.Append(exportFileName.ToCString());
 				sb.Append(CSTR(".xlsx"));
 				s = Text::String::New(sb.ToCString());
-				output->SetItemStr(U8STR("attachment"), s);
+				session->AddAttachment(s);
 				s->Release();
 			}
 
@@ -991,9 +982,9 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		{
 			NN<Text::String> geoPath;
 			if (this->filePath.SetTo(geoPath))
-				MakeGeoJSON(r, sessionId, geoPath->ToCString(), input, output);
+				MakeGeoJSON(r, sessionId, geoPath->ToCString(), input, session);
 			else
-				ChartResult(output, CSTR("sql2geojson is not enabled"));
+				session->SetDataText(CSTR("sql2geojson is not enabled"));
 			sql->Release();
 			conn->CloseReader(r);
 			return true;
@@ -1002,9 +993,9 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		{
 			NN<Text::String> chartPath;
 			if (this->filePath.SetTo(chartPath) && this->drawEngine.SetTo(drawEngine))
-				MakeChart(drawEngine, r, sessionId, chartPath->ToCString(), input, output);
+				MakeChart(drawEngine, r, sessionId, chartPath->ToCString(), input, session);
 			else
-				ChartResult(output, CSTR("sql2chart is not enabled"));
+				session->SetDataText(CSTR("sql2chart is not enabled"));
 			sql->Release();
 			conn->CloseReader(r);
 			return true;
@@ -1039,10 +1030,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 				json.ObjectEnd();
 			}
 			conn->CloseReader(r);
-			NN<Text::String> dataStr;
-			dataStr = Text::String::New(json.Build());
-			output->SetItemStr(U8STR("data"), dataStr);
-			dataStr->Release();
+			session->SetDataText(json.Build());
 			sql->Release();
 			return true;
 		}
@@ -1050,7 +1038,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 
 	if (!readTable)
 	{
-		ChartResult(output, CSTR("action is not specified or invalid"));
+		session->SetDataText(CSTR("action is not specified or invalid"));
 		return true;
 	}
 
@@ -1060,7 +1048,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 	Text::StringBuilderUTF8 orderingSb;
 	if (!input->GetItem(U8STR("tableName")).SetTo(tableNameItem) || !tableNameItem->GetAsNewString().SetTo(tableName))
 	{
-		ChartResult(output, CSTR("tableName not specified or invalid"));
+		session->SetDataText(CSTR("tableName not specified or invalid"));
 		return true;
 	}
 
@@ -1079,7 +1067,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 	if (!GetUIntOSInput(input, U8STR("offset"), 0, dataOfst) || !GetUIntOSInput(input, U8STR("maxCount"), 20, maxCnt) || maxCnt == 0 || maxCnt > 100)
 	{
 		tableName->Release();
-		ChartResult(output, CSTR("invalid offset or maxCount"));
+		session->SetDataText(CSTR("invalid offset or maxCount"));
 		return true;
 	}
 
@@ -1092,14 +1080,14 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		if (!conditionItem->GetAsNewString().SetTo(conditionText))
 		{
 			tableName->Release();
-			ChartResult(output, CSTR("condition is not a valid string"));
+			session->SetDataText(CSTR("condition is not a valid string"));
 			return true;
 		}
 		if (!this->GetTableDef(tableName->ToCString()).SetTo(tableDef))
 		{
 			conditionText->Release();
 			tableName->Release();
-			ChartResult(output, CSTR("table not found"));
+			session->SetDataText(CSTR("table not found"));
 			return true;
 		}
 		condition = Data::QueryConditions::ParseStr(conditionText->ToCString(), tableDef->GetSQLType(), this->db->GetTzQhr());
@@ -1108,7 +1096,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		if (condition.IsNull())
 		{
 			tableName->Release();
-			ChartResult(output, CSTR("failed to parse condition"));
+			session->SetDataText(CSTR("failed to parse condition"));
 			return true;
 		}
 	}
@@ -1118,7 +1106,7 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 	{
 		condition.Delete();
 		tableName->Release();
-		ChartResult(output, CSTR("failed to query table data"));
+		session->SetDataText(CSTR("failed to query table data"));
 		return true;
 	}
 	condition.Delete();
@@ -1156,14 +1144,17 @@ Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		}
 	}
 	this->CloseReader(reader);
-	NN<Text::String> dataStr;
-	dataStr = Text::String::New(json.Build());
-	output->SetItemStr(U8STR("data"), dataStr);
-	dataStr->Release();
+	session->SetDataText(json.Build());
 	return true;
 }
 
 void AI::AIReadDBTool::SetMaxToolSize(UIntOS maxToolSize)
 {
 	this->maxToolSize = maxToolSize;
+}
+
+void AI::AIReadDBTool::SetAttachmentPath(Text::CString path)
+{
+	OPTSTR_DEL(this->filePath);
+	this->filePath = Text::String::NewOrNull(path);
 }

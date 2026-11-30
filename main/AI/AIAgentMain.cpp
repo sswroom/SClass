@@ -1,5 +1,6 @@
 #include "Stdafx.h"
 #include "AI/AIAgentHandler.h"
+#include "AI/AIAttachmentTool.h"
 #include "AI/AICSysTool.h"
 #include "AI/AINowTool.h"
 #include "AI/AIReadDBTool.h"
@@ -120,8 +121,11 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrConcatC(sptr, UTF8STRC("attach"));
 		AI::SimpleAIAgent agent(openAI, modelName->ToCString());
-		AI::AIReadDBTool readDBTool(db->GetDBConn(), schema->ToCString(), CSTRP(sbuff, sptr), true, drawEngine);
+		agent.SetAttachmentPath(CSTRP(sbuff, sptr));
+		AI::AIReadDBTool readDBTool(db->GetDBConn(), schema->ToCString(), true, drawEngine);
 		agent.AddTool(readDBTool);
+		AI::AIAttachmentTool attachmentTool;
+		agent.AddTool(attachmentTool);
 		if (cfg->GetValue(CSTR("app.ai.md-path")).SetTo(s))
 		{
 			NN<AI::AIReadMDTool> readMDTool;

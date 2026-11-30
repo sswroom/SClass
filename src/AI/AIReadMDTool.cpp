@@ -1,4 +1,5 @@
 #include "Stdafx.h"
+#include "AI/AISession.h"
 #include "AI/AIReadMDTool.h"
 #include "IO/FileStream.h"
 #include "IO/Path.h"
@@ -52,7 +53,7 @@ void AI::AIReadMDTool::GetParameters(NN<Net::OpenAIToolParameters> parameters) c
 	parameters->AddParameter(CSTR("count"), CSTR("Maximum number of lines to read; defaults to all remaining lines"), Net::OpenAIToolParameterType::Integer, false);
 }
 
-Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<Data::VariObject> output)
+Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
 {
 	if (this->directory->leng == 0 || IO::Path::GetPathType(this->directory->ToCString()) != IO::Path::PathType::Directory)
 	{
@@ -78,8 +79,8 @@ Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		AppendDirectoryPath(searchPath, this->directory);
 		searchPath.AppendC(UTF8STRC("*.md"));
 
-		NN<IO::Path::FindFileSession> session;
-		if (!IO::Path::FindFile(searchPath.ToCString()).SetTo(session))
+		NN<IO::Path::FindFileSession> findSession;
+		if (!IO::Path::FindFile(searchPath.ToCString()).SetTo(findSession))
 		{
 			printf("AIReadMDTool: failed to list Markdown files\n");
 			return false;
@@ -89,18 +90,16 @@ Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		UTF8Char fileName[4096];
 		UnsafeArray<UTF8Char> fileNameEnd;
 		IO::Path::PathType pathType;
-		while (IO::Path::FindNextFile(fileName, session, 0, pathType, 0).SetTo(fileNameEnd))
+		while (IO::Path::FindNextFile(fileName, findSession, 0, pathType, 0).SetTo(fileNameEnd))
 		{
 			if (pathType == IO::Path::PathType::File && Text::StrEndsWithC(fileName, (UIntOS)(fileNameEnd - fileName), UTF8STRC(".md")))
 			{
 				json.ArrayAddStr(CSTRP(fileName, fileNameEnd));
 			}
 		}
-		IO::Path::FindFileClose(session);
+		IO::Path::FindFileClose(findSession);
 
-		NN<Text::String> data = Text::String::New(json.Build());
-		output->SetItemStr(U8STR("data"), data);
-		data->Release();
+		session->SetDataText(json.Build());
 		return true;
 	}
 
@@ -118,8 +117,8 @@ Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		AppendDirectoryPath(searchPath, this->directory);
 		searchPath.AppendC(UTF8STRC("*.md"));
 
-		NN<IO::Path::FindFileSession> session;
-		if (!IO::Path::FindFile(searchPath.ToCString()).SetTo(session))
+		NN<IO::Path::FindFileSession> findSession;
+		if (!IO::Path::FindFile(searchPath.ToCString()).SetTo(findSession))
 		{
 			keyword->Release();
 			printf("AIReadMDTool: failed to search Markdown files\n");
@@ -130,7 +129,7 @@ Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		UTF8Char fileNameBuff[4096];
 		UnsafeArray<UTF8Char> fileNameEnd;
 		IO::Path::PathType pathType;
-		while (IO::Path::FindNextFile(fileNameBuff, session, 0, pathType, 0).SetTo(fileNameEnd))
+		while (IO::Path::FindNextFile(fileNameBuff, findSession, 0, pathType, 0).SetTo(fileNameEnd))
 		{
 			if (pathType != IO::Path::PathType::File ||
 				!Text::StrEndsWithC(fileNameBuff, (UIntOS)(fileNameEnd - fileNameBuff), UTF8STRC(".md")))
@@ -144,7 +143,7 @@ Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 			IO::FileStream fs(filePath.ToCString(), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			if (fs.IsError())
 			{
-				IO::Path::FindFileClose(session);
+				IO::Path::FindFileClose(findSession);
 				keyword->Release();
 				printf("AIReadMDTool: failed to open Markdown file during search\n");
 				return false;
@@ -186,7 +185,7 @@ Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 			}
 			if (fs.IsError())
 			{
-				IO::Path::FindFileClose(session);
+				IO::Path::FindFileClose(findSession);
 				keyword->Release();
 				printf("AIReadMDTool: failed to read Markdown file during search\n");
 				return false;
@@ -196,12 +195,10 @@ Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 				break;
 			}
 		}
-		IO::Path::FindFileClose(session);
+		IO::Path::FindFileClose(findSession);
 		keyword->Release();
 
-		NN<Text::String> data = Text::String::New(json.Build());
-		output->SetItemStr(U8STR("data"), data);
-		data->Release();
+		session->SetDataText(json.Build());
 		return true;
 	}
 
@@ -281,9 +278,7 @@ Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> in
 		return false;
 	}
 
-	NN<Text::String> data = Text::String::New(content.ToCString());
-	output->SetItemStr(U8STR("data"), data);
-	data->Release();
+	session->SetDataText(content.ToCString());
 	return true;
 }
 
