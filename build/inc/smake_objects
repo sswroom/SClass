@@ -324,6 +324,7 @@ WorkbookDB.o: ../../src/DB/WorkbookDB.cpp
 SQLCommand.o: ../../src/DB/SQL/SQLCommand.cpp
 SQLComment.o: ../../src/DB/SQL/SQLComment.cpp
 SQLCreateTableCommand.o: ../../src/DB/SQL/SQLCreateTableCommand.cpp
+SQLDropTableCommand.o: ../../src/DB/SQL/SQLDropTableCommand.cpp
 SQLEmbeddedReader.o: ../../src/DB/SQL/SQLEmbeddedReader.cpp
 SQLEngine.o: ../../src/DB/SQL/SQLEngine.cpp
 SQLEngineActionReader.o: ../../src/DB/SQL/SQLEngineActionReader.cpp

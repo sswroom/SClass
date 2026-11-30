@@ -15,6 +15,7 @@ namespace DB
 			static Optional<SQLValue> ParseNativeValue(Text::CStringNN val, DB::SQLType sqlType);
 			static Optional<SQLValue> ParseValueAndNext(InOutParam<UnsafeArray<const UTF8Char>> sql, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
 			static void ParseColumnWord(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
+			static Bool IsReservedWord(Text::CStringNN word, DB::SQLType sqlType);
 		};
 	}
 }

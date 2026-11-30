@@ -13,6 +13,7 @@ namespace DB
 			{
 				DoubleDash,
 				Sharp,
+				// MySQL executable comment bodies are preserved, not interpreted.
 				BlockComment
 			};
 		private:

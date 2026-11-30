@@ -49,6 +49,7 @@ test:
 @TestMyString
 @TestPunycode
 @TestJSONBuilder
+@TestSQLParser
 @TestStrCompareICase
 @TestStrConcat
 @TestStrConcatF
@@ -253,6 +254,7 @@ console:
 @ELFFuncTest
 @KMLParserTest
 @PDFParserTest
+@SQLParserTest
 @AIDemo
 @ArgsTest
 @AVIReadWeb
@@ -962,6 +964,9 @@ KMLParserTest:
 PDFParserTest:
 @PDFParserTest.o
 @ConsoleStartup.o
+SQLParserTest:
+@SQLParserTest.o
+@ConsoleStartup.o
 
 #SSWR
 AIDemo:
@@ -1201,6 +1206,9 @@ TestPunycode:
 @ConsoleStartup.o
 TestJSONBuilder:
 @TestJSONBuilder.o
+@ConsoleStartup.o
+TestSQLParser:
+@TestSQLParser.o
 @ConsoleStartup.o
 TestStrCompareICase:
 @TestStrCompareICase.o
@@ -1545,6 +1553,7 @@ OpenCVFaceDetectMain.o: ../../main/OpenCV/OpenCVFaceDetectMain.cpp
 ELFFuncTest.o: ../../main/Parser/ELFFuncTest.cpp
 KMLParserTest.o: ../../main/Parser/KMLParserTest.cpp
 PDFParserTest.o: ../../main/Parser/PDFParserTest.cpp
+SQLParserTest.o: ../../main/Parser/SQLParserTest.cpp
 AIDemoMain.o: ../../main/SSWR/AIDemoMain.cpp
 ArgsTestMain.o: ../../main/SSWR/ArgsTestMain.cpp
 AVIReadWebMain.o: ../../main/SSWR/AVIReadWebMain.cpp
@@ -1624,6 +1633,7 @@ TestFloat.o: ../../main/Test/Math/TestFloat.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
 TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp
 TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
+TestSQLParser.o: ../../main/Test/Parser/TestSQLParser.cpp
 TestStrCompareICase.o: ../../main/Test/Text/TestStrCompareICase.cpp
 TestStrConcat.o: ../../main/Test/Text/TestStrConcat.cpp
 TestStrConcatF.o: ../../main/Test/Text/TestStrConcatF.cpp
@@ -2208,6 +2218,8 @@ DB/SQL/SQLComment.h:
 @SQLComment.o
 DB/SQL/SQLCreateTableCommand.h:
 @SQLCreateTableCommand.o
+DB/SQL/SQLDropTableCommand.h:
+@SQLDropTableCommand.o
 DB/SQL/SQLEmbeddedReader.h:
 @SQLEmbeddedReader.o
 DB/SQL/SQLEngine.h:

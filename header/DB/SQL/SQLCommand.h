@@ -16,7 +16,8 @@ namespace DB
 			MetaCommand,
 			SetConfig,
 			Select,
-			Insert
+			Insert,
+			DropTable
 		};
 		class SQLCommand
 		{

@@ -2,6 +2,7 @@
 #include "MyMemory.h"
 #include "DB/SQL/SQLCommand.h"
 #include "DB/SQL/SQLCreateTableCommand.h"
+#include "DB/SQL/SQLDropTableCommand.h"
 #include "DB/SQL/SQLInsertCommand.h"
 #include "DB/SQL/SQLSelectCommand.h"
 #include "DB/SQL/SQLSetConfigCommand.h"
@@ -717,6 +718,43 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 				cmd.Delete();
 				return nullptr;
 			}
+		}
+	}
+	else if (sb.EqualsICase(UTF8STRC("DROP")))
+	{
+		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		if (sb.EqualsICase(UTF8STRC("TABLE")))
+		{
+			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			Bool ifExists = false;
+			if (sb.EqualsICase(UTF8STRC("IF")))
+			{
+				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				if (sb.EqualsICase(UTF8STRC("EXISTS")))
+				{
+					ifExists = true;
+					sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				}
+				else
+				{
+					printf("SQLCommand: Expected 'EXISTS' after 'IF', now is %s\r\n", sb.ToPtr());
+					return nullptr;
+				}
+			}
+			if (SQLUtil::IsReservedWord(sb.ToCString(), sqlType))
+			{
+				printf("SQLCommand: Unexpected reserved word: %s\r\n", sb.ToPtr());
+				return nullptr;
+			}
+			SQLUtil::ParseColumnWord(sb, sqlType);
+			NN<SQLDropTableCommand> dropCmd;
+			NEW_CLASSNN(dropCmd, SQLDropTableCommand(sb.ToCString(), ifExists));
+			return dropCmd;
+		}
+		else
+		{
+			printf("SQLCommand: Expected 'TABLE' after 'DROP', now is %s\r\n", sb.ToPtr());
+			return nullptr;
 		}
 	}
 	else

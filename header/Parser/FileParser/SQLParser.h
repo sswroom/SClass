@@ -1,6 +1,9 @@
 
 #ifndef _SM_PARSER_FILEPARSER_SQLPARSER
 #define _SM_PARSER_FILEPARSER_SQLPARSER
+#include "DB/DBUtil.h"
+#include "DB/SQL/SQLComment.h"
+#include "DB/SQL/SQLFile.h"
 #include "IO/FileParser.h"
 
 namespace Parser
@@ -11,6 +14,9 @@ namespace Parser
 		{
 		private:
 			DB::SQLType defSQLType;
+
+			static Bool ParseSQLStatement(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
+			static void AddSQLLineComment(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> comment, DB::SQL::SQLComment::CommentType type, DB::SQLType &sqlType);
 		public:
 			SQLParser();
 			virtual ~SQLParser();

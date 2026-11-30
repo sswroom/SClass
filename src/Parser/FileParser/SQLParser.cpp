@@ -8,6 +8,40 @@
 #include "Parser/FileParser/SQLParser.h"
 #include "Text/UTF8Reader.h"
 
+Bool Parser::FileParser::SQLParser::ParseSQLStatement(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType)
+{
+	sb->TrimWSCRLF();
+	if (sb->GetLength() == 0)
+		return true;
+	// SQLCommand expects a terminator even for the final statement at EOF.
+	sb->AppendUTF8Char(';');
+	NN<DB::SQL::SQLCommand> sql;
+	if (!DB::SQL::SQLCommand::Parse(sb->v, sqlType).SetTo(sql))
+	{
+		printf("SQLParser: Unknown SQL command: %s\r\n", sb->ToPtr());
+		return false;
+	}
+	sqlFile->AddSQL(sql);
+	sb->ClearStr();
+	return true;
+}
+
+void Parser::FileParser::SQLParser::AddSQLLineComment(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> comment, DB::SQL::SQLComment::CommentType type, DB::SQLType &sqlType)
+{
+	comment->RTrim();
+	if (type == DB::SQL::SQLComment::CommentType::DoubleDash)
+	{
+		if (comment->Equals(CSTR(" PostgreSQL database dump")))
+			sqlType = DB::SQLType::PostgreSQL;
+		else if (comment->Equals(CSTR(" MySQL dump")))
+			sqlType = DB::SQLType::MySQL;
+	}
+	NN<DB::SQL::SQLCommand> sql;
+	NEW_CLASSNN(sql, DB::SQL::SQLComment(comment->ToCString(), type));
+	sqlFile->AddSQL(sql);
+	comment->ClearStr();
+}
+
 Parser::FileParser::SQLParser::SQLParser()
 {
 	this->defSQLType = DB::SQLType::Unknown;
@@ -47,67 +81,176 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLParser::ParseFileHdr(NN<IO::St
 	Text::UTF8Reader reader(stm);
 	NN<DB::SQL::SQLCommand> sql;
 	DB::SQLType sqlType = this->defSQLType;
-	UIntOS contLine = 0;
 	Text::StringBuilderUTF8 sb;
-	while (reader.ReadLine(sb, 4096))
+	Text::StringBuilderUTF8 line;
+	Text::StringBuilderUTF8 comment;
+	Bool inBlockComment = false;
+	Bool inLineComment = false;
+	Bool inMetaCommand = false;
+	DB::SQL::SQLComment::CommentType lineCommentType = DB::SQL::SQLComment::CommentType::DoubleDash;
+	UTF8Char quote = 0;
+	while (reader.ReadLine(line, 4096))
 	{
-		if (contLine == 0)
+		UIntOS i = 0;
+		while (i < line.GetLength())
 		{
-			sb.Trim();
-		}
-		else
-		{
-			sb.RTrim();
-		}
-		if (sb.GetLength() == 0)
-		{
-		}
-		else if (sb.StartsWith(CSTR("--")))
-		{
-			if (sb.Equals(CSTR("-- PostgreSQL database dump")))
+			UTF8Char c = line.v[i];
+			if (!inLineComment && !inMetaCommand && i + 1 == line.GetLength() && !reader.IsLineBreak() &&
+				((inBlockComment && c == '*') ||
+				(!inBlockComment && quote == 0 && (c == '/' || c == '-')) ||
+				(quote != 0 && (c == quote || (c == '\\' && sqlType == DB::SQLType::MySQL)))))
 			{
-				sqlType = DB::SQLType::PostgreSQL;
+				UTF32Char next = reader.Peek();
+				if ((inBlockComment && c == '*' && next == '/') ||
+					(!inBlockComment && quote == 0 && ((c == '/' && next == '*') || (c == '-' && next == '-'))) ||
+					(quote != 0 && (next == quote || (c == '\\' && next > 0 && next < 128 && next != '\r' && next != '\n'))))
+				{
+					line.AppendUTF8Char((UTF8Char)reader.Read());
+				}
 			}
-			else if (sb.Equals(CSTR("-- MySQL dump")))
+			if (inLineComment || inMetaCommand)
 			{
-				sqlType = DB::SQLType::MySQL;
+				comment.AppendC(line.v + i, line.GetLength() - i);
+				break;
 			}
-			NEW_CLASSNN(sql, DB::SQL::SQLComment(sb.ToCString().Substring(2), DB::SQL::SQLComment::CommentType::DoubleDash));
-			sqlFile->AddSQL(sql);
-			sb.ClearStr();
-		}
-		else if (sb.StartsWith('#') && sqlType == DB::SQLType::MySQL)
-		{
-			NEW_CLASSNN(sql, DB::SQL::SQLComment(sb.ToCString().Substring(1), DB::SQL::SQLComment::CommentType::Sharp));
-			sqlFile->AddSQL(sql);
-			sb.ClearStr();
-		}
-		else if (sb.StartsWith('\\') && sqlType == DB::SQLType::PostgreSQL)
-		{
-			NEW_CLASSNN(sql, DB::SQL::SQLMetaCommand(sb.ToCString().Substring(1)));
-			sqlFile->AddSQL(sql);
-			sb.ClearStr();
-		}
-		else
-		{
-			if (DB::SQL::SQLCommand::Parse(sb.v, sqlType).SetTo(sql))
+			else if (inBlockComment)
 			{
-				sqlFile->AddSQL(sql);
-				sb.ClearStr();
-				contLine = 0;
+				if (c == '*' && i + 1 < line.GetLength() && line.v[i + 1] == '/')
+				{
+					NEW_CLASSNN(sql, DB::SQL::SQLComment(comment.ToCString(), DB::SQL::SQLComment::CommentType::BlockComment));
+					sqlFile->AddSQL(sql);
+					comment.ClearStr();
+					inBlockComment = false;
+					i += 2;
+				}
+				else
+				{
+					comment.AppendUTF8Char(c);
+					i++;
+				}
 			}
-			else if (sb.StartsWithICase(CSTR("INSERT INTO ")) && contLine < 5)
+			else if (quote != 0)
 			{
-				contLine += 1;
-				reader.GetLastLineBreak(sb);
+				sb.AppendUTF8Char(c);
+				i++;
+				if (c == '\\' && sqlType == DB::SQLType::MySQL && i < line.GetLength())
+				{
+					sb.AppendUTF8Char(line.v[i++]);
+				}
+				else if (c == quote)
+				{
+					if (i < line.GetLength() && line.v[i] == quote)
+					{
+						sb.AppendUTF8Char(line.v[i++]);
+					}
+					else
+					{
+						quote = 0;
+					}
+				}
+			}
+			else if (c == '/' && i + 1 < line.GetLength() && line.v[i + 1] == '*')
+			{
+				inBlockComment = true;
+				sb.AppendUTF8Char(' ');
+				i += 2;
+			}
+			else if ((c == '-' && i + 1 < line.GetLength() && line.v[i + 1] == '-') ||
+				(c == '#' && sqlType == DB::SQLType::MySQL))
+			{
+				inLineComment = true;
+				lineCommentType = c == '#' ? DB::SQL::SQLComment::CommentType::Sharp : DB::SQL::SQLComment::CommentType::DoubleDash;
+				i += c == '#' ? 1 : 2;
+				sb.AppendUTF8Char(' ');
+			}
+			else if (c == ';')
+			{
+				if (!ParseSQLStatement(sqlFile, sb, sqlType))
+				{
+					sqlFile.Delete();
+					return nullptr;
+				}
+				i++;
+			}
+			else if (c == '\\' && sqlType == DB::SQLType::PostgreSQL)
+			{
+				sb.TrimWSCRLF();
+				if (sb.GetLength() == 0)
+				{
+					inMetaCommand = true;
+					i++;
+				}
+				else
+				{
+					sb.AppendUTF8Char(c);
+					i++;
+				}
 			}
 			else
 			{
-				printf("SQLParser: Unknown SQL command: %s\r\n", sb.ToPtr());
-				sqlFile.Delete();
-				return nullptr;
+				sb.AppendUTF8Char(c);
+				if (c == '[' && sqlType == DB::SQLType::MSSQL)
+				{
+					quote = ']';
+				}
+				else if (c == '\'' || c == '"' || (c == '`' && sqlType == DB::SQLType::MySQL))
+				{
+					quote = c;
+				}
+				i++;
 			}
 		}
+		line.ClearStr();
+		if (reader.IsLineBreak())
+		{
+			if (inBlockComment)
+			{
+				reader.GetLastLineBreak(comment);
+			}
+			else if (inLineComment)
+			{
+				AddSQLLineComment(sqlFile, comment, lineCommentType, sqlType);
+				inLineComment = false;
+				reader.GetLastLineBreak(sb);
+			}
+			else if (inMetaCommand)
+			{
+				comment.RTrim();
+				NEW_CLASSNN(sql, DB::SQL::SQLMetaCommand(comment.ToCString()));
+				sqlFile->AddSQL(sql);
+				comment.ClearStr();
+				inMetaCommand = false;
+			}
+			else
+			{
+				reader.GetLastLineBreak(sb);
+			}
+		}
+	}
+	if (inBlockComment)
+	{
+		printf("SQLParser: Unterminated block comment\r\n");
+		sqlFile.Delete();
+		return nullptr;
+	}
+	if (quote != 0)
+	{
+		printf("SQLParser: Unterminated quoted value\r\n");
+		sqlFile.Delete();
+		return nullptr;
+	}
+	if (inLineComment)
+		AddSQLLineComment(sqlFile, comment, lineCommentType, sqlType);
+	else if (inMetaCommand)
+	{
+		comment.RTrim();
+		NEW_CLASSNN(sql, DB::SQL::SQLMetaCommand(comment.ToCString()));
+		sqlFile->AddSQL(sql);
+	}
+	if (!ParseSQLStatement(sqlFile, sb, sqlType))
+	{
+		sqlFile.Delete();
+		return nullptr;
 	}
 	if (targetType == IO::ParserType::Unknown || targetType == IO::ParserType::ReadingDB)
 	{
