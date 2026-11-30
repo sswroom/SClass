@@ -53,7 +53,7 @@ void AI::AIReadMDTool::GetParameters(NN<Net::OpenAIToolParameters> parameters) c
 	parameters->AddParameter(CSTR("count"), CSTR("Maximum number of lines to read; defaults to all remaining lines"), Net::OpenAIToolParameterType::Integer, false);
 }
 
-Bool AI::AIReadMDTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
+Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 {
 	if (this->directory->leng == 0 || IO::Path::GetPathType(this->directory->ToCString()) != IO::Path::PathType::Directory)
 	{

@@ -22,7 +22,7 @@ namespace AI
 		virtual void SetMaxToolSize(UIntOS maxToolSize) = 0;
 		virtual void SetAttachmentPath(Text::CString path) {}
 		// SetDataText supplies the tool result; AddAttachment adds an attachment to the session.
-		virtual Bool Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> output) = 0;
+		virtual Bool Invoke(NN<Data::VariObject> input, NN<AISession> session) = 0;
 	};
 
 }

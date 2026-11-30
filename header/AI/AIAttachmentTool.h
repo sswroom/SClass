@@ -16,7 +16,7 @@ namespace AI
 		virtual void GetParameters(NN<Net::OpenAIToolParameters> parameters) const;
 		virtual void SetMaxToolSize(UIntOS maxToolSize);
 		virtual void SetAttachmentPath(Text::CString path);
-		virtual Bool Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session);
+		virtual Bool Invoke(NN<Data::VariObject> input, NN<AISession> session);
 	};
 }
 #endif

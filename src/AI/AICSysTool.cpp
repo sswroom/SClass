@@ -46,7 +46,7 @@ void AI::AICSysTool::SetMaxToolSize(UIntOS maxToolSize)
 	this->maxToolSize = maxToolSize;
 }
 
-Bool AI::AICSysTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
+Bool AI::AICSysTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> actionItem;
 	NN<Text::String> action;

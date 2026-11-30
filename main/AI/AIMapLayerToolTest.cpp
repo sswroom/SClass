@@ -33,7 +33,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	AI::AISession session(CSTR("test"), CSTR(""));
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	input.SetItemStr(U8STR("action"), U8STR("list_layers"));
-	CHECK(tool.Invoke(session.GetSessionId(), input, session));
+	CHECK(tool.Invoke(input, session));
 	NN<Text::String> text;
 	NN<Text::JSONBase> json;
 	NN<Text::JSONArray> layers;
@@ -45,7 +45,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	CHECK(json->GetValueAsInt64(CSTR("nextOffset")) == 1);
 	json->EndUse();
 	input.SetItemU32(U8STR("offset"), 1);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueType(CSTR("nextOffset")) == Text::JSONType::Null);
 	json->EndUse();
@@ -56,22 +56,22 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	input.SetItemF64(U8STR("maxX"), 1);
 	input.SetItemF64(U8STR("minY"), -1);
 	input.SetItemF64(U8STR("maxY"), 1);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(session.GetAttachmentCount() == 0);
 	tool.SetAttachmentPath(dir);
 	input.SetItemF64(U8STR("maxY"), -1);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 0);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 0);
 	input.SetItemF64(U8STR("maxY"), 1);
 	input.SetItemI32(U8STR("layer"), -1);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 0);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 0);
 	input.SetItemU32(U8STR("layer"), 0);
 	input.SetItemF64(U8STR("srid"), 4326.5);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 0);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 0);
 	input.SetItemU32(U8STR("srid"), 4326);
 	input.SetItemF64(U8STR("minX"), Math::GetInfinity());
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 0);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 0);
 	input.SetItemF64(U8STR("minX"), -1);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(session.GetAttachmentCount() == 1);
 	NN<Text::String> attachment;
 	CHECK(session.GetAttachment(0).SetTo(attachment));
@@ -90,7 +90,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	Data::VariObject submit(Data::VariObject::NameType::Field);
 	submit.SetItemStr(U8STR("action"), U8STR("submit"));
 	submit.SetItemU32(U8STR("index"), 0);
-	CHECK(attachmentTool.Invoke(session.GetSessionId(), submit, session));
+	CHECK(attachmentTool.Invoke(submit, session));
 	CHECK(session.GetDataText().SetTo(text) && text->Equals(UTF8STRC("Attachment will be submitted in the next message.")));
 	CHECK(IO::Path::DeleteFile(filePath.ToString()));
 
@@ -99,7 +99,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	input.SetItemF64(U8STR("maxX"), 100000);
 	input.SetItemF64(U8STR("minY"), -100000);
 	input.SetItemF64(U8STR("maxY"), 100000);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 2);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 2);
 	CHECK(session.GetAttachment(1).SetTo(attachment));
 	filePath.ClearStr();
 	filePath.Append(dir);
@@ -117,17 +117,17 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	input.SetItemF64(U8STR("minY"), -0.1);
 	input.SetItemF64(U8STR("maxY"), 0.1);
 	input.SetItemU32(U8STR("width"), 0);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 2);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 2);
 	CHECK(session.GetDataText().SetTo(text) && text->Equals(UTF8STRC("Image width and height must be integers from 1 to 4096 pixels.")));
 	input.SetItemF64(U8STR("width"), 400.5);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 2);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 2);
 	input.SetItemU32(U8STR("width"), 400);
 	input.SetItemI32(U8STR("height"), -1);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 2);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 2);
 	input.SetItemU32(U8STR("height"), 4097);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 2);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 2);
 	input.SetItemU32(U8STR("height"), 200);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 3);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 3);
 	CHECK(session.GetAttachment(2).SetTo(attachment));
 	filePath.ClearStr();
 	filePath.Append(dir);
@@ -144,7 +144,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	input.SetItemU32(U8STR("height"), 400);
 	input.SetItemF64(U8STR("minY"), -1);
 	input.SetItemF64(U8STR("maxY"), 1);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 4);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 4);
 	CHECK(session.GetAttachment(3).SetTo(attachment));
 	filePath.ClearStr();
 	filePath.Append(dir);
@@ -166,7 +166,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	widthOnly.SetItemF64(U8STR("minY"), -1);
 	widthOnly.SetItemF64(U8STR("maxY"), 1);
 	widthOnly.SetItemU32(U8STR("width"), 300);
-	CHECK(tool.Invoke(session.GetSessionId(), widthOnly, session) && session.GetAttachmentCount() == 5);
+	CHECK(tool.Invoke(widthOnly, session) && session.GetAttachmentCount() == 5);
 	CHECK(session.GetAttachment(4).SetTo(attachment));
 	filePath.ClearStr();
 	filePath.Append(dir);
@@ -182,7 +182,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	tool.AddLayer(datumLayer);
 	input.SetItemU32(U8STR("layer"), 2);
 	input.SetItemU32(U8STR("srid"), 4236);
-	CHECK(tool.Invoke(session.GetSessionId(), input, session) && session.GetAttachmentCount() == 5);
+	CHECK(tool.Invoke(input, session) && session.GetAttachmentCount() == 5);
 	CHECK(session.GetDataText().SetTo(text) && text->Equals(UTF8STRC("The layer's coordinate conversion is not supported.")));
 	return true;
 }

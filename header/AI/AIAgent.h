@@ -25,7 +25,7 @@ namespace AI
 		Optional<AITool> RemoveTool(Text::CStringNN name);
 		UIntOS GetToolCount() const;
 		Optional<AITool> GetTool(UIntOS index) const;
-		Bool InvokeTool(Text::CStringNN name, Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> output) const;
+		Bool InvokeTool(Text::CStringNN name, NN<Data::VariObject> input, NN<AISession> session) const;
 		void SetMaxToolSize(UIntOS maxToolSize);
 		// Applied to existing tools and to tools added later.
 		void SetAttachmentPath(Text::CString path);

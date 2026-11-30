@@ -35,7 +35,7 @@ public:
 	virtual void GetDescription(NN<Text::StringBuilderUTF8> sb) const {}
 	virtual void GetParameters(NN<Net::OpenAIToolParameters> parameters) const {}
 	virtual void SetMaxToolSize(UIntOS maxToolSize) {}
-	virtual Bool Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AI::AISession> session)
+	virtual Bool Invoke(NN<Data::VariObject> input, NN<AI::AISession> session)
 	{
 		if (input->HasItem(U8STR("write")))
 		{
@@ -58,7 +58,7 @@ static Bool TestOutput()
 	CHECK(session.GetDataText().IsNull());
 	session.SetDataText(CSTR("old"));
 	input.SetItemBool(U8STR("write"), true);
-	CHECK(agent.InvokeTool(CSTR("test_output"), CSTR("test"), input, session));
+	CHECK(agent.InvokeTool(CSTR("test_output"), input, session));
 	NN<Text::String> text;
 	NN<Text::String> attachment;
 	CHECK(session.GetDataText().SetTo(text) && text->Equals(UTF8STRC("result")));
@@ -66,7 +66,7 @@ static Bool TestOutput()
 	session.SetDataText(text->ToCString());
 	CHECK(session.GetDataText().SetTo(text) && text->Equals(UTF8STRC("result")));
 	Data::VariObject emptyInput(Data::VariObject::NameType::Field);
-	CHECK(agent.InvokeTool(CSTR("test_output"), CSTR("test"), emptyInput, session));
+	CHECK(agent.InvokeTool(CSTR("test_output"), emptyInput, session));
 	CHECK(session.GetDataText().IsNull() && session.GetAttachmentCount() == 1);
 	session.SetDataText(CSTR(""));
 	CHECK(session.GetDataText().SetTo(text) && text->leng == 0);
@@ -85,10 +85,14 @@ static Bool TestDBOutput(Text::CStringNN path)
 	input.SetItemStr(U8STR("sql"), U8STR("SELECT 42 AS value"));
 	input.SetItemStr(U8STR("fileName"), U8STR("report"));
 	input.SetItemStr(U8STR("sheetName"), U8STR("Sheet1"));
-	Bool ok = tool.Invoke(CSTR("test"), input, session);
+	Bool ok = tool.Invoke(input, session);
+	Text::StringBuilderUTF8 expected;
+	expected.Append(CSTR("Attachment "));
+	expected.Append(session.GetSessionId());
+	expected.Append(CSTR("_report.xlsx added to user with 1 rows."));
 	NN<Text::String> text;
 	NN<Text::String> attachment;
-	ok = ok && session.GetDataText().SetTo(text) && text->Equals(UTF8STRC("Attachment test_report.xlsx added to user with 1 rows."));
+	ok = ok && session.GetDataText().SetTo(text) && text->Equals(expected.ToCString());
 	CHECK(session.GetAttachment(0).SetTo(attachment));
 	ok = ok && session.GetAttachmentCount() == 1;
 	Text::CStringNN relativePath = attachment->ToCString();
@@ -126,11 +130,11 @@ static Bool TestMarkdownOutput(Text::CStringNN path)
 		Data::VariObject input(Data::VariObject::NameType::Field);
 		input.SetItemStr(U8STR("action"), U8STR("list_files"));
 		NN<Text::String> text;
-		ok = tool.Invoke(CSTR("test"), input, session) && session.GetDataText().SetTo(text) &&
+		ok = tool.Invoke(input, session) && session.GetDataText().SetTo(text) &&
 			text->Equals(UTF8STRC("[\"note.md\"]"));
 		input.SetItemStr(U8STR("action"), U8STR("search"));
 		input.SetItemStr(U8STR("keyword"), U8STR("needle"));
-		ok = ok && tool.Invoke(CSTR("test"), input, session) && session.GetDataText().SetTo(text) &&
+		ok = ok && tool.Invoke(input, session) && session.GetDataText().SetTo(text) &&
 			Text::StrIndexOf(text->v, U8STR("\"line\":\"needle\"")) != INVALID_INDEX;
 	}
 	Bool removed = IO::Path::DeleteFile(filePath.ToString());
@@ -190,7 +194,7 @@ static Bool TestAttachment(Text::CStringNN path)
 
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	input.SetItemStr(U8STR("action"), U8STR("list"));
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	NN<Text::String> list;
 	CHECK(session.GetDataText().SetTo(list));
 	NN<Text::JSONBase> json;
@@ -204,34 +208,34 @@ static Bool TestAttachment(Text::CStringNN path)
 
 	input.SetItemStr(U8STR("action"), U8STR("submit"));
 	input.SetItemI32(U8STR("index"), -1);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Invalid attachment index; list attachments first.")));
 	input.SetItemF64(U8STR("index"), 0.5);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Invalid attachment index; list attachments first.")));
 	input.SetItemI32(U8STR("index"), 2);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Unsupported attachment type; only PNG, JPEG, GIF, WebP, and PDF can be submitted.")));
 	input.SetItemI32(U8STR("index"), 3);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Invalid attachment path.")));
 	input.SetItemI32(U8STR("index"), 4);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Cannot read attachment, or it is empty or exceeds 20 MiB.")));
 	input.SetItemI32(U8STR("index"), 5);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Cannot open attachment.")));
 	CHECK(session.GetMessageCount() == 0);
 
 	input.SetItemI32(U8STR("index"), 0);
 	agent.SetAttachmentPath(nullptr);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Attachment directory is not configured.")));
 	agent.SetAttachmentPath(path);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Attachment will be submitted in the next message.")));
 	input.SetItemI32(U8STR("index"), 1);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Attachment will be submitted in the next message.")));
 	CHECK(session.GetMessageCount() == 0);
 	session.FlushFileMessages();
@@ -252,7 +256,7 @@ static Bool TestAttachment(Text::CStringNN path)
 	json->EndUse();
 	input.SetItemStr(U8STR("action"), U8STR("remove"));
 	input.SetItemI32(U8STR("index"), 0);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(session.GetAttachmentCount() == 5);
 	CHECK(session.GetAttachment(0).SetTo(name) && name->Equals(UTF8STRC("doc.pdf")));
 	Text::StringBuilderUTF8 imagePath;
@@ -260,7 +264,7 @@ static Bool TestAttachment(Text::CStringNN path)
 	imagePath.Append(CSTR("/image.png"));
 	CHECK(IO::Path::GetPathType(imagePath.ToCString()) == IO::Path::PathType::File);
 	input.SetItemI32(U8STR("index"), 9);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Invalid attachment index; list attachments first.")));
 	CHECK(session.GetAttachmentCount() == 5);
 	Text::StringBuilderUTF8 largePath;
@@ -269,7 +273,7 @@ static Bool TestAttachment(Text::CStringNN path)
 	CHECK(WriteLargeFile(largePath.ToCString(), 20 * 1024 * 1024));
 	input.SetItemStr(U8STR("action"), U8STR("submit"));
 	input.SetItemI32(U8STR("index"), 3);
-	CHECK(tool.Invoke(CSTR("test"), input, session));
+	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Attachment will be submitted in the next message.")));
 	return true;
 }

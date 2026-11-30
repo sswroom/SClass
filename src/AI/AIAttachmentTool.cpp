@@ -44,7 +44,7 @@ void AI::AIAttachmentTool::SetAttachmentPath(Text::CString path)
 	this->path = Text::String::NewOrNull(path);
 }
 
-Bool AI::AIAttachmentTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
+Bool AI::AIAttachmentTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> item;
 	NN<Text::String> action;

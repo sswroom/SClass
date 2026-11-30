@@ -339,7 +339,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			Data::VariObject input(Data::VariObject::NameType::Field);
 			session->ClearDataText();
 			Bool invoked = SimpleAIAgent::SetArgs(input, argObject) &&
-				this->InvokeTool(functionName->ToCString(), session->GetSessionId(), input, session);
+				this->InvokeTool(functionName->ToCString(), input, session);
 			Text::StringBuilderUTF8 toolOutput;
 			if (!invoked)
 			{

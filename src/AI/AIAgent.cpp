@@ -47,15 +47,15 @@ Optional<AI::AITool> AI::AIAgent::GetTool(UIntOS index) const
 	return this->tools.GetItem(index);
 }
 
-Bool AI::AIAgent::InvokeTool(Text::CStringNN name, Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> output) const
+Bool AI::AIAgent::InvokeTool(Text::CStringNN name, NN<Data::VariObject> input, NN<AISession> session) const
 {
-	output->ClearDataText();
+	session->ClearDataText();
 	UIntOS i = this->tools.GetCount();
 	while (i-- > 0)
 	{
 		NN<AITool> tool = this->tools.GetItemNoCheck(i);
 		if (tool->GetName().Equals(name))
-			return tool->Invoke(sessionId, input, output);
+			return tool->Invoke(input, session);
 	}
 
 	printf("AIAgent: tool not found: %s\n", name.v.Ptr());

@@ -743,8 +743,9 @@ void AI::AIReadDBTool::CloseReader(NN<DB::DBReader> reader) const
 	this->db->CloseReader(reader);
 }
 
-Bool AI::AIReadDBTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
+Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 {
+	Text::CStringNN sessionId = session->GetSessionId();
 	NN<Data::VariItem> actionItem;
 	NN<Text::String> action;
 	if (!input->GetItem(U8STR("action")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(action))

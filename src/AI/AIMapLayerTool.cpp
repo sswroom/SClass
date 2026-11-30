@@ -61,7 +61,7 @@ void AI::AIMapLayerTool::SetAttachmentPath(Text::CString path)
 	this->path = Text::String::NewOrNull(path);
 }
 
-Bool AI::AIMapLayerTool::Invoke(Text::CStringNN sessionId, NN<Data::VariObject> input, NN<AISession> session)
+Bool AI::AIMapLayerTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 {
 	Sync::MutexUsage usage(this->mut);
 	NN<Data::VariItem> item;

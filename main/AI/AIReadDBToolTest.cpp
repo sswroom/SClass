@@ -180,7 +180,7 @@ static Bool CheckGeoJSON(NN<AI::AIReadDBTool> tool, Text::CStringNN path, Text::
 	expectedPath.Append(CSTR("/test_map.geojson"));
 	if (IO::Path::GetPathType(expectedPath.ToCString()) != IO::Path::PathType::Unknown)
 		return false;
-	if (!tool->Invoke(CSTR("test"), input, session))
+	if (!tool->Invoke(input, session))
 		return false;
 	if (!session.GetAttachment(0).SetTo(s))
 	{
@@ -244,7 +244,7 @@ static Bool CheckGeoError(NN<AI::AIReadDBTool> tool, Text::CStringNN sql, Text::
 	s = Text::String::New(fileName);
 	input.SetItemStr(U8STR("fileName"), s);
 	s->Release();
-	if (!tool->Invoke(CSTR("test"), input, session) || session.GetAttachmentCount() != 0)
+	if (!tool->Invoke(input, session) || session.GetAttachmentCount() != 0)
 		return false;
 	if (!session.GetDataText().SetTo(s))
 		return false;
@@ -275,7 +275,7 @@ static Bool CheckChart(NN<Media::DrawEngine> engine, NN<AI::AIReadDBTool> tool, 
 	expectedPath.Append(CSTR("/test_chart.png"));
 	if (IO::Path::GetPathType(expectedPath.ToCString()) != IO::Path::PathType::Unknown)
 		return false;
-	if (!tool->Invoke(CSTR("test"), input, session))
+	if (!tool->Invoke(input, session))
 		return false;
 	NN<Text::String> attachment;
 	if (!session.GetAttachment(0).SetTo(attachment))
@@ -395,7 +395,7 @@ static Bool CheckError(NN<AI::AIReadDBTool> tool, Text::CStringNN sql, Text::CSt
 	s = Text::String::New(chartType);
 	input.SetItemStr(U8STR("chartType"), s);
 	s->Release();
-	if (!tool->Invoke(CSTR("test"), input, session) || session.GetAttachmentCount() != 0)
+	if (!tool->Invoke(input, session) || session.GetAttachmentCount() != 0)
 		return false;
 	if (!session.GetDataText().SetTo(s))
 		return false;
