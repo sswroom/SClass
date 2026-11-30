@@ -12,6 +12,8 @@ namespace AI
 	{
 	public:
 		static Bool GetUIntOSInput(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, UIntOS defaultValue, OutParam<UIntOS> value);
+		static Bool GetNumber(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<Double> value);
+		static Bool GetUInt32(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<UInt32> value);
 	public:
 		virtual ~AITool() {};
 		virtual Text::CStringNN GetName() const = 0;

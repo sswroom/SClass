@@ -10,6 +10,7 @@ mcu:
 
 test:
 @AIAttachmentToolTest
+@AIMapLayerToolTest
 @TestAdler32
 @TestAES128
 @TestAES192
@@ -338,6 +339,9 @@ AIAgentTest:
 @ConsoleStartup.o
 AICSysToolTest:
 @AICSysToolTest.o
+@ConsoleStartup.o
+AIMapLayerToolTest:
+@AIMapLayerToolTest.o
 @ConsoleStartup.o
 AIAttachmentToolTest:
 @AIAttachmentToolTest.o
@@ -1342,6 +1346,7 @@ GUITest9:
 AIAgentMain.o: ../../main/AI/AIAgentMain.cpp
 AIAgentTest.o: ../../main/AI/AIAgentTest.cpp
 AICSysToolTest.o: ../../main/AI/AICSysToolTest.cpp
+AIMapLayerToolTest.o: ../../main/AI/AIMapLayerToolTest.cpp
 AIAttachmentToolTest.o: ../../main/AI/AIAttachmentToolTest.cpp
 AIReadDBToolTest.o: ../../main/AI/AIReadDBToolTest.cpp
 Adler32Speed.o: ../../main/CryptoTest/Adler32Speed.cpp
@@ -1688,6 +1693,8 @@ AI/AIAttachmentTool.h:
 @AIAttachmentTool.o
 AI/AICSysTool.h:
 @AICSysTool.o
+AI/AIMapLayerTool.h:
+@AIMapLayerTool.o
 AI/AINowTool.h:
 @AINowTool.o
 AI/AIReadDBTool.h:

@@ -10,8 +10,6 @@ namespace AI
 	private:
 		UIntOS maxToolSize;
 
-		static Bool GetNumber(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<Double> value);
-		static Bool GetUInt32(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<UInt32> value);
 		static Bool SetData(NN<AISession> session, NN<Text::JSONBuilder> json);
 	public:
 		AICSysTool();
