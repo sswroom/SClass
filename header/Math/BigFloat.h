@@ -16,6 +16,11 @@ namespace Math
 		Bool neg;
 		Double nanVal;
 
+		static IntOS CompareUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt);
+		static Bool IsZeroUInt(UnsafeArray<UIntOS> val, UIntOS valCnt);
+		static void SubtractUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt);
+		static UIntOS DivideUInt(UnsafeArray<UIntOS> val, UIntOS valCnt, UIntOS divisor);
+		static void LnSeries(NN<BigFloat> result, NN<const BigFloat> val);
 		void SetNaN();
 		void RemZero();
 		void PrepareTmpBuff(UIntOS tmpCnt);
@@ -54,7 +59,8 @@ namespace Math
 		NN<BigFloat> Factorial(UIntOS val);
 		NN<BigFloat> SetPI();
 		NN<BigFloat> SetE(NN<BigFloat> val);
-		NN<BigFloat> SetLn(NN<BigFloat> val);/////////////////////////////////////////////
+		// Non-positive inputs and NaN produce NaN.
+		NN<BigFloat> SetLn(NN<BigFloat> val);
 		NN<BigFloat> SetSin(NN<const BigFloat> val);
 		NN<BigFloat> SetCos(NN<const BigFloat> val);
 		NN<BigFloat> SetTan(NN<const BigFloat> val);

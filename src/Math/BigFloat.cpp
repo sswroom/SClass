@@ -4,7 +4,7 @@
 #include "Math/BigFloat.h"
 #include "Math/BigIntUtil.h"
 
-static Int32 BigFloatCompareUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt)
+IntOS Math::BigFloat::CompareUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt)
 {
 	while (valCnt-- > 0)
 	{
@@ -16,7 +16,7 @@ static Int32 BigFloatCompareUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> v
 	return 0;
 }
 
-static Bool BigFloatIsZeroUInt(UnsafeArray<UIntOS> val, UIntOS valCnt)
+Bool Math::BigFloat::IsZeroUInt(UnsafeArray<UIntOS> val, UIntOS valCnt)
 {
 	while (valCnt-- > 0)
 	{
@@ -26,7 +26,7 @@ static Bool BigFloatIsZeroUInt(UnsafeArray<UIntOS> val, UIntOS valCnt)
 	return true;
 }
 
-static void BigFloatSubtractUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt)
+void Math::BigFloat::SubtractUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt)
 {
 	UIntOS borrow = 0;
 	UIntOS i = 0;
@@ -42,6 +42,16 @@ static void BigFloatSubtractUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> v
 		borrow = borrow1 | borrow2;
 		i++;
 	}
+}
+
+UIntOS Math::BigFloat::DivideUInt(UnsafeArray<UIntOS> val, UIntOS valCnt, UIntOS divisor)
+{
+	UIntOS remainder = 0;
+	while (valCnt-- > 0)
+	{
+		val[valCnt] = MyDIV_UOS(val[valCnt], remainder, divisor, &remainder);
+	}
+	return remainder;
 }
 
 void Math::BigFloat::RemZero()
@@ -65,7 +75,7 @@ void Math::BigFloat::RemZero()
 		MemCopyNO(tmpArr.Ptr(), valArr.Ptr(), maxCnt * sizeof(UIntOS));
 		if (maxCnt < this->valCnt)
 			MemClear(&tmpArr[maxCnt], (this->valCnt - maxCnt) * sizeof(UIntOS));
-		if (BigIntUtil::LSBDivUOS(tmpArr, maxCnt, 10) != 0)
+		if (DivideUInt(tmpArr, maxCnt, 10) != 0)
 		{
 			break;
 		}
@@ -95,7 +105,7 @@ void Math::BigFloat::PrepareTmpBuff(UIntOS tmpCnt)
 	{
 		if (tarr[i - 1])
 		{
-			BigIntUtil::LSBDivUOS(tarr, i, 10);
+			DivideUInt(tarr, i, 10);
 			this->tmpIndex++;
 		}
 		else
@@ -135,7 +145,7 @@ void Math::BigFloat::PrepareSum()
 	{
 		if (tarr[vCnt - 1])
 		{
-			BigIntUtil::LSBDivUOS(varr, vCnt, 10);
+			DivideUInt(varr, vCnt, 10);
 			vindex++;
 		}
 		else
@@ -149,7 +159,7 @@ void Math::BigFloat::PrepareSum()
 	{
 		if (varr[vCnt - 1])
 		{
-			BigIntUtil::LSBDivUOS(tarr, vCnt, 10);
+			DivideUInt(tarr, vCnt, 10);
 			tindex++;
 		}
 		else
@@ -227,11 +237,11 @@ Bool Math::BigFloat::DoSubtract()
 	}
 	else if (mode == 0)
 	{
-		BigIntUtil::LSBSub(varr, tarr, vCnt, tActCnt);
+		BigIntUtil::LSBSub(varr, tarr, vCnt, vCnt);
 	}
 	else
 	{
-		BigIntUtil::LSBSub(tarr, varr, vCnt, vActCnt);
+		BigIntUtil::LSBSub(tarr, varr, vCnt, vCnt);
 		this->valArr = tarr;
 		this->tmpArr = varr;
 		ret = true;
@@ -574,7 +584,7 @@ NN<Math::BigFloat> Math::BigFloat::operator *=(NN<const Math::BigFloat> val)
 	}
 	while (tmpCnt >= tCnt)
 	{
-		BigIntUtil::LSBDivUOS(tarr, tmpCnt, 10);
+		DivideUInt(tarr, tmpCnt, 10);
 		tIndex++;
 		if (tarr[tmpCnt - 1] == 0)
 			tmpCnt--;
@@ -613,7 +623,7 @@ NN<Math::BigFloat> Math::BigFloat::operator *=(IntOS val)
 	Int32 tIndex = this->valIndex;
 	while (tharr[thCnt - 1] != 0)
 	{
-		BigIntUtil::LSBDivUOS(tharr, thCnt, 10);
+		DivideUInt(tharr, thCnt, 10);
 		tIndex++;
 	}
 	BigIntUtil::LSBMulUOS(tharr, thCnt, (UIntOS)val);
@@ -665,9 +675,9 @@ NN<Math::BigFloat> Math::BigFloat::operator /=(NN<const Math::BigFloat> val)
 			carry = nextCarry;
 			i++;
 		}
-		if (BigFloatCompareUInt(remainder, divisor, workCnt) >= 0)
+		if (CompareUInt(remainder, divisor, workCnt) >= 0)
 		{
-			BigFloatSubtractUInt(remainder, divisor, workCnt);
+			SubtractUInt(remainder, divisor, workCnt);
 			quotient[bitIndex / bitsPerWord] |= (UIntOS)1 << (bitIndex % bitsPerWord);
 		}
 	}
@@ -675,14 +685,14 @@ NN<Math::BigFloat> Math::BigFloat::operator /=(NN<const Math::BigFloat> val)
 	Bool resultNeg = this->neg != val->neg;
 	UIntOS maxFracDigits = (this->valCnt * bitsPerWord - 1) * 30103 / 100000;
 	UIntOS fracDigits = 0;
-	while (fracDigits < maxFracDigits && !BigFloatIsZeroUInt(remainder, workCnt))
+	while (fracDigits < maxFracDigits && !IsZeroUInt(remainder, workCnt))
 	{
 		MemCopyNO(remainderCandidate.Ptr(), remainder.Ptr(), workCnt * sizeof(UIntOS));
 		BigIntUtil::LSBMulUOS(remainderCandidate, workCnt, 10);
 		UIntOS digit = 0;
-		while (BigFloatCompareUInt(remainderCandidate, divisor, workCnt) >= 0)
+		while (CompareUInt(remainderCandidate, divisor, workCnt) >= 0)
 		{
-			BigFloatSubtractUInt(remainderCandidate, divisor, workCnt);
+			SubtractUInt(remainderCandidate, divisor, workCnt);
 			digit++;
 		}
 
@@ -935,191 +945,100 @@ NN<Math::BigFloat> Math::BigFloat::SetE(NN<Math::BigFloat> val)
 	return *this;
 }
 
+void Math::BigFloat::LnSeries(NN<BigFloat> result, NN<const BigFloat> val)
+{
+	// ln(x) = 2 * (z + z^3/3 + z^5/5 + ...), z = (x - 1)/(x + 1).
+	UIntOS size = result->GetSize();
+	Math::BigFloat one(size, (IntOS)1);
+	Math::BigFloat z(size);
+	Math::BigFloat divisor(size);
+	Math::BigFloat term(size);
+	Math::BigFloat addend(size);
+	Math::BigFloat previous(size);
+	z = val;
+	z -= one;
+	divisor = val;
+	divisor += one;
+	z /= divisor;
+	term = NN<const BigFloat>::FromPtr(&z);
+	z *= z;
+	*result.Ptr() = (IntOS)0;
+	UIntOS denominator = 1;
+	while (!term.IsZero())
+	{
+		addend = NN<const BigFloat>::FromPtr(&term);
+		addend /= denominator;
+		previous = result;
+		*result.Ptr() += addend;
+		previous -= result;
+		if (previous.IsZero())
+			break;
+		term *= z;
+		denominator += 2;
+	}
+	*result.Ptr() *= (IntOS)2;
+}
+
 NN<Math::BigFloat> Math::BigFloat::SetLn(NN<BigFloat> val)
 {
-	if (val->IsNaN())
+	if (val->IsNaN() || val->neg || val->IsZero())
 	{
 		this->SetNaN();
 		return *this;
 	}
-	if (val->neg)
+
+	UIntOS workSize = (this->valCnt > val->valCnt ? this->valCnt : val->valCnt) * sizeof(UIntOS) + 16;
+	Math::BigFloat mantissa(workSize);
+	mantissa = val;
+	MemCopyNO(mantissa.tmpArr.Ptr(), mantissa.valArr.Ptr(), mantissa.valCnt * sizeof(UIntOS));
+	UIntOS count = mantissa.valCnt;
+	Int64 digits = 0;
+	while (count > 0)
 	{
-		return *this;
-
-/*		tmp.isNeg = true;
-		if (tmp >= val)
-		{
-			tmp.isNeg = false;
-			tmp2 = val;
-			tmp2 -= &tmp;
-			tmp2 /= val;
-			tmp = &tmp2;
-			*this = &tmp;
-			while (true)
-			{
-				tmp *= &tmp2;
-				tmp3 = &tmp;
-				tmp3 /= ++i;
-				*this += &tmp3;
-				if (i > 10 && tmp3.valIndex - this->valIndex < this->valIndex - this->valSize)
-					break;
-			}
-		}
-		else
-		{
-		}*/
+		DivideUInt(mantissa.tmpArr, count, 10);
+		digits++;
+		while (count > 0 && mantissa.tmpArr[count - 1] == 0)
+			count--;
 	}
-	else
+	Int64 exponent = (Int64)mantissa.valIndex + digits - 1;
+	mantissa.valIndex = (Int32)(1 - digits);
+	// Keep values just below one near one to avoid cancellation with ln(10).
+	if (exponent == -1)
 	{
-		Math::BigFloat tmp(this->valCnt * sizeof(UIntOS));
-		Math::BigFloat tmp2(this->valCnt * sizeof(UIntOS));
-		Math::BigFloat tmp3(this->valCnt * sizeof(UIntOS));
-		Math::BigFloat e0(this->valCnt * sizeof(UIntOS));
-		Math::BigFloat e1(this->valCnt * sizeof(UIntOS));
-		Math::BigFloat e2(this->valCnt * sizeof(UIntOS));
-		UIntOS i = 1;
-		Int32 j;
-		tmp = (IntOS)1;
-		e0.SetE(tmp);
-		e2 = tmp;
-		e2 /= e0;
-
-		IntOS endInd = -(IntOS)(this->valCnt * sizeof(UIntOS) * 5) >> 1;
-		if (val.Ptr()[0] > e0)
-		{
-			tmp3 = val;
-			tmp2 = (IntOS)0;
-			while (tmp3 > e0)
-			{
-				tmp = (IntOS)1;
-				e1.SetE(tmp);
-				e2 = tmp;
-				e2 /= e1;
-
-				e1 *= e1;
-				j = 1;
-				while (tmp3 > e1)
-				{
-					e1 *= e1;
-					e2 *= e2;
-					tmp *= 2;
-					j++;
-				}
-				tmp3 *= e2;
-				tmp2 += tmp;
-			}
-			*this = tmp2;
-
-			tmp = (IntOS)1;
-			tmp2 = tmp3;
-			tmp2 -= tmp;
-			tmp2 /= tmp3;
-			tmp = tmp2;
-			*this += tmp;
-			while (true)
-			{
-				tmp *= tmp2;
-				tmp3 = tmp;
-				tmp3 /= ++i;
-				*this += tmp3;
-				if (i > 10 && tmp3.valIndex - this->valIndex < endInd)
-					break;
-			}
-		}
-		else if (val.Ptr()[0] > tmp)
-		{
-			tmp.neg = false;
-			tmp2 = val;
-			tmp2 -= tmp;
-			tmp2 /= val;
-			tmp = tmp2;
-			*this = tmp;
-			while (true)
-			{
-				tmp *= tmp2;
-				tmp3 = tmp;
-				tmp3 /= ++i;
-				*this += tmp3;
-				if (i > 10 && tmp3.valIndex - this->valIndex < endInd)
-					break;
-			}
-		}
-		else if (val.Ptr()[0] >= e2)
-		{
-			tmp2 = val;
-			tmp = (IntOS)1;
-			tmp2 -= tmp;
-			*this = tmp2;
-			tmp = tmp2;
-			while (true)
-			{
-				i++;
-				tmp *= tmp2;
-				tmp3 = tmp;
-				tmp3 /= i;
-				if (i & 1)
-				{
-					*this += tmp3;
-				}
-				else
-				{
-					*this -= tmp3;
-				}
-				if (i > 10 && tmp3.valIndex - this->valIndex < endInd)
-					break;
-			}
-		}
-		else
-		{
-			e0 = e2;
-
-			tmp3 = val;
-			tmp2 = (IntOS)0;
-			while (tmp3 < e0)
-			{
-				tmp = (IntOS)1;
-				e1.SetE(tmp);
-				e2 = tmp;
-				e2 /= e1;
-
-				e2 *= e2;
-				j = 1;
-				while (tmp3 < e2)
-				{
-					e1 *= e1;
-					e2 *= e2;
-					tmp *= 2;
-					j++;
-				}
-				tmp3 *= e1;
-				tmp2 -= tmp;
-			}
-			*this = tmp2;
-
-			tmp2 = tmp3;
-			tmp = (IntOS)1;
-			tmp2 -= tmp;
-			*this += tmp2;
-			tmp = tmp2;
-			while (true)
-			{
-				i++;
-				tmp *= tmp2;
-				tmp3 = tmp;
-				tmp3 /= i;
-				if (i & 1)
-				{
-					*this += tmp3;
-				}
-				else
-				{
-					*this -= tmp3;
-				}
-				if (i > 10 && tmp3.valIndex - this->valIndex < endInd)
-					break;
-			}
-		}
+		mantissa.valIndex--;
+		exponent = 0;
 	}
+
+	Math::BigFloat result(workSize);
+	LnSeries(result, mantissa);
+	if (exponent != 0)
+	{
+		Math::BigFloat ten(workSize, (IntOS)10);
+		Math::BigFloat lnTen(workSize);
+		Math::BigFloat factor(workSize, (IntOS)(exponent / 1000000000));
+		Math::BigFloat remainder(workSize, (IntOS)(exponent % 1000000000));
+		factor *= (IntOS)1000000000;
+		factor += remainder;
+		LnSeries(lnTen, ten);
+		lnTen *= factor;
+		result += lnTen;
+	}
+	MemCopyNO(result.tmpArr.Ptr(), result.valArr.Ptr(), result.valCnt * sizeof(UIntOS));
+	result.tmpIndex = result.valIndex;
+	count = result.valCnt;
+	while (count > 0 && result.tmpArr[count - 1] == 0)
+		count--;
+	while (count > this->valCnt || (count == this->valCnt && (result.tmpArr[count - 1] >> (sizeof(UIntOS) * 8 - 1)) != 0))
+	{
+		DivideUInt(result.tmpArr, count, 10);
+		result.tmpIndex++;
+		while (count > 0 && result.tmpArr[count - 1] == 0)
+			count--;
+	}
+	MemCopyNO(this->valArr.Ptr(), result.tmpArr.Ptr(), this->valCnt * sizeof(UIntOS));
+	this->valIndex = result.tmpIndex;
+	this->neg = result.neg;
+	this->nanVal = 0.0;
 	return *this;
 }
 

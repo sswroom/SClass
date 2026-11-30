@@ -42,6 +42,7 @@ test:
 @TestDateTime
 @TestFastStringMap
 @TestFloat16
+@TestBigFloatLn
 @TestBigInt
 @TestCoord
 @TestFloat
@@ -1184,6 +1185,9 @@ TestFastStringMap:
 TestFloat16:
 @TestFloat16.o
 @ConsoleStartup.o
+TestBigFloatLn:
+@TestBigFloatLn.o
+@ConsoleStartup.o
 TestBigInt:
 @TestBigInt.o
 @ConsoleStartup.o
@@ -1618,6 +1622,7 @@ TestAStruct.o: ../../main/Test/Data/TestAStruct.cpp
 TestDateTime.o: ../../main/Test/Data/TestDateTime.cpp
 TestFastStringMap.o: ../../main/Test/Data/TestFastStringMap.cpp
 TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
+TestBigFloatLn.o: ../../main/Test/Math/TestBigFloatLn.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
 TestCoord.o: ../../main/Test/Math/TestCoord.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
