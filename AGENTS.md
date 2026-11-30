@@ -23,6 +23,8 @@ This is a C++ framework support multi-platform and minimum dependencies.
 ​- Do not declare pointer (*) in header. Use NN<> for single object cannot be nullptr, Optional<> for single object can be nullptr, UnsafeArray<> for array of object cannnot be nullptr, UnsafeArrayOpt<> for array of object can be nullptr.
 - Do not use lambda syntax.
 - Do not std::vector unless calling required third-party functions. Use ArrayList* instead.
+- Do not use `throw`; follow the framework's existing non-exception error-handling patterns.
+- Keep foundational framework classes independent of direct external or platform-specific C runtime headers (such as `<stdlib.h>`). Prefer existing cross-platform framework wrappers, such as those provided by `Math_C.h`.
 
 ## Commands
 * smake all: Build all programs and run all self-tests

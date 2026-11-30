@@ -3,7 +3,46 @@
 #include "Text/MyString.h"
 #include "Math/BigFloat.h"
 #include "Math/BigIntUtil.h"
-#include <stdlib.h>
+
+static Int32 BigFloatCompareUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt)
+{
+	while (valCnt-- > 0)
+	{
+		if (val1[valCnt] > val2[valCnt])
+			return 1;
+		if (val1[valCnt] < val2[valCnt])
+			return -1;
+	}
+	return 0;
+}
+
+static Bool BigFloatIsZeroUInt(UnsafeArray<UIntOS> val, UIntOS valCnt)
+{
+	while (valCnt-- > 0)
+	{
+		if (val[valCnt] != 0)
+			return false;
+	}
+	return true;
+}
+
+static void BigFloatSubtractUInt(UnsafeArray<UIntOS> val1, UnsafeArray<UIntOS> val2, UIntOS valCnt)
+{
+	UIntOS borrow = 0;
+	UIntOS i = 0;
+	while (i < valCnt)
+	{
+		UIntOS oldVal = val1[i];
+		UIntOS subVal = val2[i];
+		UIntOS result = oldVal - subVal;
+		UIntOS borrow1 = oldVal < subVal;
+		UIntOS result2 = result - borrow;
+		UIntOS borrow2 = result < borrow;
+		val1[i] = result2;
+		borrow = borrow1 | borrow2;
+		i++;
+	}
+}
 
 void Math::BigFloat::RemZero()
 {
@@ -24,6 +63,8 @@ void Math::BigFloat::RemZero()
 	while (maxCnt > 0)
 	{
 		MemCopyNO(tmpArr.Ptr(), valArr.Ptr(), maxCnt * sizeof(UIntOS));
+		if (maxCnt < this->valCnt)
+			MemClear(&tmpArr[maxCnt], (this->valCnt - maxCnt) * sizeof(UIntOS));
 		if (BigIntUtil::LSBDivUOS(tmpArr, maxCnt, 10) != 0)
 		{
 			break;
@@ -206,6 +247,7 @@ Math::BigFloat::BigFloat(NN<const BigFloat> val)
 	this->valIndex = val->valIndex;
 	this->tmpIndex = val->tmpIndex;
 	this->neg = val->neg;
+	this->nanVal = val->nanVal;
 	MemCopyNO(this->valArr.Ptr(), val->valArr.Ptr(), this->valCnt * sizeof(UIntOS));
 	MemCopyNO(this->tmpArr.Ptr(), val->tmpArr.Ptr(), this->valCnt * sizeof(UIntOS));
 }
@@ -223,6 +265,7 @@ Math::BigFloat::BigFloat(UIntOS valSize, Text::CStringNN val)
 	this->tmpArr = MemAllocArr(UIntOS, valCnt);
 	this->valIndex = 0;
 	this->tmpIndex = 0;
+	this->nanVal = 0.0;
 	*this = val;
 }
 
@@ -239,6 +282,7 @@ Math::BigFloat::BigFloat(UIntOS valSize, IntOS val)
 	this->tmpArr = MemAllocArr(UIntOS, this->valCnt);
 	this->valIndex = 0;
 	this->tmpIndex = 0;
+	this->nanVal = 0.0;
 	*this = val;
 }
 
@@ -256,6 +300,7 @@ Math::BigFloat::BigFloat(UIntOS valSize)
 	this->valIndex = 0;
 	this->tmpIndex = 0;
 	this->neg = false;
+	this->nanVal = 0.0;
 	MemClear(this->valArr.Ptr(), valSize);
 	MemClear(this->tmpArr.Ptr(), valSize);
 }
@@ -266,8 +311,19 @@ Math::BigFloat::~BigFloat()
 	MemFreeArr(this->tmpArr);
 }
 
+void Math::BigFloat::SetNaN()
+{
+	MemClear(this->valArr.Ptr(), this->valCnt * sizeof(UIntOS));
+	MemClear(this->tmpArr.Ptr(), this->valCnt * sizeof(UIntOS));
+	this->valIndex = 0;
+	this->tmpIndex = 0;
+	this->neg = false;
+	this->nanVal = Math::GetNAN();
+}
+
 IntOS Math::BigFloat::operator =(IntOS val)
 {
+	this->nanVal = 0.0;
 	UnsafeArray<UIntOS> varr = this->valArr;
 	this->valIndex = 0;
 	if (val < 0)
@@ -342,6 +398,12 @@ bfequlop5:
 
 NN<Math::BigFloat> Math::BigFloat::operator =(Text::CStringNN val)
 {
+	this->nanVal = 0.0;
+	if (val.leng == 3 && Text::StrEqualsICaseC(val.v, val.leng, UTF8STRC("NaN")))
+	{
+		this->SetNaN();
+		return *this;
+	}
 	Int32 refIndex = 0;
 	Int32 refIndex2 = 0;
 	UnsafeArray<UIntOS> varr = valArr;
@@ -419,6 +481,12 @@ NN<Math::BigFloat> Math::BigFloat::operator =(Text::CStringNN val)
 
 NN<Math::BigFloat> Math::BigFloat::operator =(NN<const BigFloat> val)
 {
+	if (val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
+	this->nanVal = 0.0;
 	if (val->valCnt > this->valCnt)
 	{
 		this->valCnt = val->valCnt;
@@ -442,6 +510,11 @@ NN<Math::BigFloat> Math::BigFloat::operator =(NN<const BigFloat> val)
 
 NN<Math::BigFloat> Math::BigFloat::operator +=(NN<const BigFloat> val)
 {
+	if (this->IsNaN() || val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
 	PrepareTmpBuff(val);
 	PrepareSum();
 	if (this->neg == val->neg)
@@ -458,6 +531,11 @@ NN<Math::BigFloat> Math::BigFloat::operator +=(NN<const BigFloat> val)
 
 NN<Math::BigFloat> Math::BigFloat::operator -=(NN<const BigFloat> val)
 {
+	if (this->IsNaN() || val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
 	PrepareTmpBuff(val);
 	PrepareSum();
 	if (this->neg != val->neg)
@@ -474,6 +552,11 @@ NN<Math::BigFloat> Math::BigFloat::operator -=(NN<const BigFloat> val)
 
 NN<Math::BigFloat> Math::BigFloat::operator *=(NN<const Math::BigFloat> val)
 {
+	if (this->IsNaN() || val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
 	UIntOS tCnt = this->valCnt;
 	UIntOS vCnt = val->valCnt;
 	UIntOS tmpCnt = tCnt + vCnt;
@@ -510,6 +593,8 @@ NN<Math::BigFloat> Math::BigFloat::operator *=(NN<const Math::BigFloat> val)
 
 NN<Math::BigFloat> Math::BigFloat::operator *=(IntOS val)
 {
+	if (this->IsNaN())
+		return *this;
 	if (val == 0)
 	{
 		MemClear(this->valArr.Ptr(), this->valCnt * sizeof(UIntOS));
@@ -539,424 +624,108 @@ NN<Math::BigFloat> Math::BigFloat::operator *=(IntOS val)
 
 NN<Math::BigFloat> Math::BigFloat::operator /=(NN<const Math::BigFloat> val)
 {
-/*	Int32 tsize;
-	UnsafeArray<UInt8> tarr = MemAllocArr(UInt8, tsize = this->valSize + val->valSize);
-	UnsafeArray<UInt8> tarr2 = MemAllocArr(UInt8, tsize);
-	Int32 tIndex = this->valIndex - val->valIndex;
-	UInt8 *tharr = this->valArr;
-	MemCopyNO(val->tmpArr, val->valArr, val->valSize);
-	UInt8 *vaarr = val->tmpArr;
-	Int32 thsize = this->valSize;
-	Int32 thsize2 = this->valSize;
-	Int32 vasize = val->valSize;
-	Int32 thisASize;
-	Int32 valASize;
-	Int32 tmp;
-	Int32 tmp1;
-
-	_asm
+	if (this->IsNaN() || val->IsNaN())
 	{
-		mov esi,vaarr
-		mov eax,-4
-		mov ecx,0
-		mov edx,vasize
-bfdivlop3:
-		cmp dword ptr [esi+ecx],0
-		jz bfdivlop4
-		mov eax,ecx
-bfdivlop4:
-		add ecx,4
-		cmp ecx,edx
-		jb bfdivlop3
-		add eax,4
-		jz bfdivexit
-		cmp eax,4
-		jz bfdivexit2
-		mov valASize,eax
-
-		mov esi,tharr
-		mov eax,-4
-		mov ecx,0
-		mov edx,thsize
-bfdivlop:
-		cmp dword ptr [esi+ecx],0
-		jz bfdivlop2
-		mov eax,ecx
-bfdivlop2:
-		add ecx,4
-		cmp ecx,edx
-		jb bfdivlop
-		add eax,4
-		jz bfdivzero
-		mov thisASize,eax
-
-		mov ecx,thisASize
-		mov esi,tharr
-		mov edi,tarr
-		shr ecx,2
-		rep movsd
-
-		mov ebx,10
-		mov edi,valASize
-		add edi,thsize
-		sub edi,4
-		mov edx,0
-
-bfdivlop6:
-		mov esi,tarr
-		mov ecx,thisASize
-bfdivlop5:
-		mov eax,dword ptr [esi]
-		mov dword ptr [esi],edx
-		add esi,4
-		mul ebx
-		add dword ptr [esi - 4],eax
-		adc edx,0
-		sub ecx,4
-		jnz bfdivlop5
-		dec tIndex
-		cmp edx,0
-		jz bfdivlop6
-		mov dword ptr [esi],edx
-		mov edx,0
-		add thisASize,4
-		cmp thisASize,edi
-		jb bfdivlop6
-
-		mov edi,tharr
-		mov ecx,thsize
-		shr ecx,2
-		mov eax,0
-		rep stosd
-bfdivlop7:
-		mov esi,tarr
-		mov edi,vaarr
-		mov ecx,thisASize
-		mov ebx,valASize
-		mov edx,dword ptr [edi+ebx-4]
-		mov eax,dword ptr [edi+ebx-8]
-		mov tmp, 0
-bfdivlop8:
-		shr edx,1
-		rcr eax,1
-		inc tmp
-		cmp edx,0
-		jnz bfdivlop8
-		cmp edx,0xffffffff
-		jnz bfdivlop9
-		shr eax,1
-bfdivlop9:
-		inc eax
-		mov tmp1,eax
-
-		mov ebx,dword ptr [esi+ecx-4]
-		mov edx,dword ptr [esi+ecx-8]
-		mov eax,dword ptr [esi+ecx-12]
-bfdivlop10:
-		shr ebx,1
-		rcr edx,1
-		rcr eax,1
-		dec tmp
-		cmp ebx,0
-		jnz bfdivlop10
-		shr edx,1
-		rcr eax,1
-		dec tmp
-
-		div tmp1
-		mov tmp1,eax
-		cmp tmp,0
-		jl bfdivlop11
-
-		mov ecx,tmp
-		cmp ecx,0
-		jz bfdivlop10a
-		shr eax,cl
-		jz bfdivlop12
-		mov tmp1,eax
-bfdivlop10a:
-
-		mov ebx,valASize
-		add esi,thisASize
-		sub esi,ebx
-		sub esi,4
-		mov ecx,0
-
-bfdivlop10b:
-		mov eax,dword ptr [edi+ecx]
-		mul tmp1
-		sub dword ptr [esi+ecx],eax
-		sbb dword ptr [esi+ecx+4],edx
-		jnb bfdivlop10d
-
-		push ebx
-		lea ebx,[ecx+4]
-bfdivlop10c:
-		add ebx,4
-		sub dword ptr [esi+ebx],1
-		jb bfdivlop10c
-		pop ebx
-
-bfdivlop10d:
-		add ecx,4
-		cmp ecx,ebx
-		jb bfdivlop10b
-
-		mov ecx,thisASize
-		sub ecx,valASize
-		mov eax,tmp1
-		mov esi,tharr
-		add dword ptr [esi+ecx-4],eax
-		jmp bfdivlop13
-
-bfdivlop12:
-		mov ecx,32
-		sub ecx,tmp
-		shl eax,cl
-		mov tmp1,eax
-
-		mov ebx,valASize
-		add esi,thisASize
-		sub esi,ebx
-		sub esi,8
-		mov ecx,0
-
-bfdivlop12b:
-		mov eax,dword ptr [edi+ecx]
-		mul tmp1
-		sub dword ptr [esi+ecx],eax
-		sbb dword ptr [esi+ecx+4],edx
-		jnb bfdivlop12d
-
-		push ebx
-		lea ebx,[ecx+4]
-bfdivlop12c:
-		add ebx,4
-		sub dword ptr [esi+ebx],1
-		jb bfdivlop12c
-		pop ebx
-
-bfdivlop12d:
-		add ecx,4
-		cmp ecx,ebx
-		jb bfdivlop12b
-
-		mov ecx,thisASize
-		sub ecx,valASize
-		mov eax,tmp1
-		mov esi,tharr
-		add dword ptr [esi+ecx-8],eax
-		jmp bfdivlop13
-
-bfdivlop11:
-		mov ecx,32
-		add ecx,tmp
-		jz bfdivlop11a
-		shr eax,cl
-		jz bfdivlop16
-		mov tmp1,eax
-bfdivlop11a:
-
-		mov ebx,valASize
-		add esi,thisASize
-		sub esi,ebx
-		mov ecx,0
-
-bfdivlop11b:
-		mov eax,dword ptr [edi+ecx]
-		mul tmp1
-		sub dword ptr [esi+ecx],eax
-		sbb dword ptr [esi+ecx+4],edx
-		jnb bfdivlop11d
-
-		push ebx
-		lea ebx,[ecx+4]
-bfdivlop11c:
-		add ebx,4
-		sub dword ptr [esi+ebx],1
-		jb bfdivlop11c
-		pop ebx
-
-bfdivlop11d:
-		add ecx,4
-		cmp ecx,ebx
-		jb bfdivlop11b
-
-		mov ecx,thisASize
-		sub ecx,valASize
-		mov eax,tmp1
-		mov esi,tharr
-		add dword ptr [esi+ecx],eax
-		jmp bfdivlop13
-bfdivlop16:
-		mov eax,tmp1
-		mov ecx,tmp
-		neg ecx
-		shl eax,cl
-		mov tmp1,eax
-
-		mov ebx,valASize
-		add esi,thisASize
-		sub esi,ebx
-		sub esi,4
-		mov ecx,0
-
-bfdivlop16b:
-		mov eax,dword ptr [edi+ecx]
-		mul tmp1
-		sub dword ptr [esi+ecx],eax
-		sbb dword ptr [esi+ecx+4],edx
-		jnb bfdivlop16d
-
-		push ebx
-		lea ebx,[ecx+4]
-bfdivlop16c:
-		add ebx,4
-		sub dword ptr [esi+ebx],1
-		jb bfdivlop16c
-		pop ebx
-
-bfdivlop16d:
-		add ecx,4
-		cmp ecx,ebx
-		jb bfdivlop16b
-
-		mov ecx,thisASize
-		sub ecx,valASize
-		mov eax,tmp1
-		mov esi,tharr
-		add dword ptr [esi+ecx-4],eax
-		jmp bfdivlop13
-
-bfdivlop13:
-		mov ecx,thisASize
-		mov esi,tarr
-bfdivlop14:
-		cmp dword ptr [esi+ecx-4],0
-		jnz bfdivlop15
-		sub thisASize,4
-		sub ecx,4
-		cmp ecx,valASize
-		jbe bfdivlop17
-		jmp bfdivlop14
-bfdivlop15:
-		jmp bfdivlop7
-
-bfdivlop17:
-		mov esi,tarr
-		mov edi,vaarr
-		mov ecx,valASize
-bfdivlop17a:
-		mov eax,dword ptr [edi+ecx-4]
-		cmp eax,dword ptr [esi+ecx-4]
-		ja bfdivlop18
-		jb bfdivlop17b
-		sub ecx,4
-		jz bfdivlop17b
-		jmp bfdivlop17a
-bfdivlop17b:
-		mov ecx,valASize
-		mov ebx,0
-bfdivlop17d:
-		mov eax,dword ptr [edi+ebx]
-		sub dword ptr [esi+ebx],eax
-		jnb bfdivlop17c
-
-//bfdivlop17e:
-		mov edx,ebx
-bfdivlop17f:
-		add edx,4
-		sub dword ptr [esi+edx],1
-		jb bfdivlop17f
-bfdivlop17c:
-		add ebx,4
-		cmp ebx,ecx
-		jb bfdivlop17d
-		mov ebx,tharr
-bfdivlop17g:
-		add ebx,4
-		inc dword ptr [ebx-4]
-		jb bfdivlop17g
-		mov ecx,valASize
-		jmp bfdivlop17a
-bfdivlop18:
-		mov ecx,valASize
-		mov ebx,4
-		shr dword ptr [edi],1
-
-		setb dl
-bfdivlop18a:
-		shr dword ptr [edi+ebx],1
-		jnb bfdivlop18b
-		or byte ptr [edi+ebx-1],0x80
-bfdivlop18b:
-		add ebx,4
-		cmp ebx,ecx
-		jb bfdivlop18a
-
-		mov ebx,0
-bfdivlop18c:
-		add ebx,4
-		add dword ptr [edi+ebx-4],edx
-		jb bfdivlop18c
-
-		mov ecx,valASize
-bfdivlop18d:
-		mov eax,dword ptr [edi+ecx-4]
-		cmp eax,dword ptr [esi+ecx-4]
-		ja bfdivend
-		jb bfdivlop18e
-		sub ecx,4
-		jz bfdivlop18e
-		jmp bfdivlop18d
-bfdivlop18e:
-		mov ecx,0
-bfdivlop18f:
-		add ecx,4
-		inc dword ptr [esi+ecx-4]
-		jb bfdivlop18f
-		jmp bfdivend
-bfdivzero:
-////////////////////////////////////////
-		jmp bfdivend
-bfdivend:
+		this->SetNaN();
+		return *this;
 	}
-	//MemCopy(this->valArr, tarr, this->valSize);
+	UIntOS i = 0;
+	while (i < val->valCnt && val->valArr[i] == 0)
+	{
+		i++;
+	}
+	if (i == val->valCnt)
+	{
+		this->SetNaN();
+		return *this;
+	}
 
-	MemFree(tarr);
-	MemFree(tarr2);
-	this->valIndex = tIndex;
-	if (val->isNeg)
+	UIntOS workCnt = (this->valCnt > val->valCnt ? this->valCnt : val->valCnt) + 1;
+	UnsafeArray<UIntOS> divisor = MemAllocArr(UIntOS, workCnt);
+	UnsafeArray<UIntOS> remainder = MemAllocArr(UIntOS, workCnt);
+	UnsafeArray<UIntOS> quotient = MemAllocArr(UIntOS, workCnt);
+	UnsafeArray<UIntOS> remainderCandidate = MemAllocArr(UIntOS, workCnt);
+	UnsafeArray<UIntOS> quotientCandidate = MemAllocArr(UIntOS, workCnt);
+	MemClear(divisor.Ptr(), workCnt * sizeof(UIntOS));
+	MemClear(remainder.Ptr(), workCnt * sizeof(UIntOS));
+	MemClear(quotient.Ptr(), workCnt * sizeof(UIntOS));
+	MemCopyNO(divisor.Ptr(), val->valArr.Ptr(), val->valCnt * sizeof(UIntOS));
+
+	UIntOS bitsPerWord = sizeof(UIntOS) * 8;
+	UIntOS bitCount = this->valCnt * bitsPerWord;
+	while (bitCount > 0)
 	{
-		this->isNeg = !this->isNeg;
+		UIntOS bitIndex = --bitCount;
+		UIntOS carry = (this->valArr[bitIndex / bitsPerWord] >> (bitIndex % bitsPerWord)) & 1;
+		i = 0;
+		while (i < workCnt)
+		{
+			UIntOS nextCarry = remainder[i] >> (bitsPerWord - 1);
+			remainder[i] = (remainder[i] << 1) | carry;
+			carry = nextCarry;
+			i++;
+		}
+		if (BigFloatCompareUInt(remainder, divisor, workCnt) >= 0)
+		{
+			BigFloatSubtractUInt(remainder, divisor, workCnt);
+			quotient[bitIndex / bitsPerWord] |= (UIntOS)1 << (bitIndex % bitsPerWord);
+		}
 	}
-	RemZero();
-	_asm
+	Int32 resultIndex = this->valIndex - val->valIndex;
+	Bool resultNeg = this->neg != val->neg;
+	UIntOS maxFracDigits = (this->valCnt * bitsPerWord - 1) * 30103 / 100000;
+	UIntOS fracDigits = 0;
+	while (fracDigits < maxFracDigits && !BigFloatIsZeroUInt(remainder, workCnt))
 	{
-		jmp bfdivexit
-bfdivexit2:
+		MemCopyNO(remainderCandidate.Ptr(), remainder.Ptr(), workCnt * sizeof(UIntOS));
+		BigIntUtil::LSBMulUOS(remainderCandidate, workCnt, 10);
+		UIntOS digit = 0;
+		while (BigFloatCompareUInt(remainderCandidate, divisor, workCnt) >= 0)
+		{
+			BigFloatSubtractUInt(remainderCandidate, divisor, workCnt);
+			digit++;
+		}
+
+		MemCopyNO(quotientCandidate.Ptr(), quotient.Ptr(), workCnt * sizeof(UIntOS));
+		BigIntUtil::LSBMulUOS(quotientCandidate, workCnt, 10);
+		BigIntUtil::LSBAddUOS(quotientCandidate, workCnt, digit);
+		if (quotientCandidate[this->valCnt] != 0 || (quotientCandidate[this->valCnt - 1] & ((UIntOS)1 << (bitsPerWord - 1))) != 0)
+			break;
+
+		MemCopyNO(remainder.Ptr(), remainderCandidate.Ptr(), workCnt * sizeof(UIntOS));
+		MemCopyNO(quotient.Ptr(), quotientCandidate.Ptr(), workCnt * sizeof(UIntOS));
+		resultIndex--;
+		fracDigits++;
 	}
-	*this /= *(UInt32*)val->valArr;
-	this->valIndex -= val->valIndex;
-	if (val->isNeg)
-	{
-		this->isNeg = !this->isNeg;
-	}
-	return this;
-	_asm
-	{
-bfdivexit:
-	}*/
+
+	MemCopyNO(this->valArr.Ptr(), quotient.Ptr(), this->valCnt * sizeof(UIntOS));
+	this->valIndex = resultIndex;
+	this->neg = resultNeg;
+	MemFreeArr(divisor);
+	MemFreeArr(remainder);
+	MemFreeArr(quotient);
+	MemFreeArr(remainderCandidate);
+	MemFreeArr(quotientCandidate);
+	this->RemZero();
+	if (this->IsZero())
+		this->neg = false;
 	return *this;
 }
 
 NN<Math::BigFloat> Math::BigFloat::operator /=(UIntOS val)
 {
-	return *this;
+	Math::BigFloat divisor(this->valCnt * sizeof(UIntOS));
+	divisor.valArr[0] = val;
+	MemClear(&divisor.valArr[1], (divisor.valCnt - 1) * sizeof(UIntOS));
+	divisor.valIndex = 0;
+	divisor.neg = false;
+	return this->operator/=(NN<const BigFloat>::FromPtr(&divisor));
 }
 
 NN<Math::BigFloat> Math::BigFloat::ToNeg()
 {
+	if (this->IsNaN())
+		return *this;
 	UIntOS i = this->valCnt;
 	this->neg = !this->neg;
 	while (i-- > 0)
@@ -970,6 +739,8 @@ NN<Math::BigFloat> Math::BigFloat::ToNeg()
 
 Bool Math::BigFloat::IsZero()
 {
+	if (this->IsNaN())
+		return false;
 	UIntOS i = this->valCnt;
 	while (i > 0)
 	{
@@ -980,8 +751,15 @@ Bool Math::BigFloat::IsZero()
 	return true;
 }
 
+Bool Math::BigFloat::IsNaN() const
+{
+	return Math::IsNAN(this->nanVal);
+}
+
 Bool Math::BigFloat::operator >(NN<const BigFloat> val)
 {
+	if (this->IsNaN() || val->IsNaN())
+		return false;
 	if (this->neg != val->neg)
 	{
 		if (this->neg)
@@ -1002,6 +780,8 @@ Bool Math::BigFloat::operator >(NN<const BigFloat> val)
 
 Bool Math::BigFloat::operator >=(NN<const BigFloat> val)
 {
+	if (this->IsNaN() || val->IsNaN())
+		return false;
 	if (this->neg != val->neg)
 	{
 		if (this->neg)
@@ -1022,6 +802,8 @@ Bool Math::BigFloat::operator >=(NN<const BigFloat> val)
 
 Bool Math::BigFloat::operator <(NN<const BigFloat> val)
 {
+	if (this->IsNaN() || val->IsNaN())
+		return false;
 	if (this->neg != val->neg)
 	{
 		if (this->neg)
@@ -1042,6 +824,8 @@ Bool Math::BigFloat::operator <(NN<const BigFloat> val)
 
 Bool Math::BigFloat::operator <=(NN<const BigFloat> val)
 {
+	if (this->IsNaN() || val->IsNaN())
+		return false;
 	if (this->neg != val->neg)
 	{
 		if (this->neg)
@@ -1062,6 +846,8 @@ Bool Math::BigFloat::operator <=(NN<const BigFloat> val)
 
 Bool Math::BigFloat::operator ==(NN<const BigFloat> val)
 {
+	if (this->IsNaN() || val->IsNaN())
+		return false;
 	if (this->neg != val->neg)
 	{
 		return false;
@@ -1073,6 +859,11 @@ Bool Math::BigFloat::operator ==(NN<const BigFloat> val)
 		return true;
 	else
 		return false;
+}
+
+Bool Math::BigFloat::operator !=(NN<const BigFloat> val)
+{
+	return this->IsNaN() || val->IsNaN() || !(*this == val);
 }
 
 NN<Math::BigFloat> Math::BigFloat::Factorial(UIntOS val)
@@ -1106,7 +897,6 @@ NN<Math::BigFloat> Math::BigFloat::SetPI()
 		tmpVal *= v;
 		tmpVal /= v2;
 		*this += tmpVal;
-
 		if (tmpVal.valIndex - this->valIndex < endInd)
 			break;
 		v++;
@@ -1119,6 +909,11 @@ NN<Math::BigFloat> Math::BigFloat::SetPI()
 
 NN<Math::BigFloat> Math::BigFloat::SetE(NN<Math::BigFloat> val)
 {
+	if (val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
 	Math::BigFloat tmpVal(this->valCnt * sizeof(UIntOS));
 	Math::BigFloat tmpVal2(val->valCnt * sizeof(UIntOS));
 	IntOS endInd = -(IntOS)(this->valCnt * sizeof(UIntOS) * 5) >> 1;
@@ -1142,6 +937,11 @@ NN<Math::BigFloat> Math::BigFloat::SetE(NN<Math::BigFloat> val)
 
 NN<Math::BigFloat> Math::BigFloat::SetLn(NN<BigFloat> val)
 {
+	if (val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
 	if (val->neg)
 	{
 		return *this;
@@ -1325,6 +1125,11 @@ NN<Math::BigFloat> Math::BigFloat::SetLn(NN<BigFloat> val)
 
 NN<Math::BigFloat> Math::BigFloat::SetSin(NN<const Math::BigFloat> val)
 {
+	if (val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
 	Math::BigFloat tmpVal(this->valCnt * sizeof(UIntOS));
 	UIntOS i = 1;
 	IntOS endInd = -(IntOS)(this->valCnt * sizeof(UIntOS) * 5) >> 1;
@@ -1347,6 +1152,11 @@ NN<Math::BigFloat> Math::BigFloat::SetSin(NN<const Math::BigFloat> val)
 
 NN<Math::BigFloat> Math::BigFloat::SetCos(NN<const Math::BigFloat> val)
 {
+	if (val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
 	Math::BigFloat tmpVal(this->valCnt * sizeof(UIntOS));
 	IntOS endInd = -(IntOS)(this->valCnt * sizeof(UIntOS) * 5) >> 1;
 	UIntOS i = 0;
@@ -1369,6 +1179,11 @@ NN<Math::BigFloat> Math::BigFloat::SetCos(NN<const Math::BigFloat> val)
 
 NN<Math::BigFloat> Math::BigFloat::SetTan(NN<const Math::BigFloat> val)
 {
+	if (val->IsNaN())
+	{
+		this->SetNaN();
+		return *this;
+	}
 	Math::BigFloat tmpVal(this->valCnt * sizeof(UIntOS));
 	tmpVal.SetCos(val);
 	this->SetSin(val);
@@ -1382,6 +1197,14 @@ UIntOS Math::BigFloat::GetSize()
 
 UnsafeArray<UTF8Char> Math::BigFloat::ToString(UnsafeArray<UTF8Char> buff)
 {
+	if (this->IsNaN())
+	{
+		*buff++ = 'N';
+		*buff++ = 'a';
+		*buff++ = 'N';
+		*buff = 0;
+		return buff;
+	}
 	UnsafeArray<UTF8Char> strBuff;
 	UnsafeArray<UTF8Char> sptr;
 	UnsafeArray<UTF8Char> sptr2;
@@ -1463,6 +1286,11 @@ UnsafeArray<UTF8Char> Math::BigFloat::ToString(UnsafeArray<UTF8Char> buff)
 
 void Math::BigFloat::ToString(NN<Text::StringBuilderUTF8> sb)
 {
+	if (this->IsNaN())
+	{
+		sb->AppendC(UTF8STRC("NaN"));
+		return;
+	}
 	UnsafeArray<UTF8Char> strBuff;
 	UnsafeArray<UTF8Char> sptr;
 	UnsafeArray<UTF8Char> sptr2;

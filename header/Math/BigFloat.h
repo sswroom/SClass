@@ -1,5 +1,6 @@
 #ifndef _SM_MATH_BIGFLOAT
 #define _SM_MATH_BIGFLOAT
+#include "Math/Math_C.h"
 #include "Text/StringBuilderUTF8.h"
 
 namespace Math
@@ -13,7 +14,9 @@ namespace Math
 		Int32 tmpIndex;
 		UIntOS valCnt;
 		Bool neg;
+		Double nanVal;
 
+		void SetNaN();
 		void RemZero();
 		void PrepareTmpBuff(UIntOS tmpCnt);
 		void PrepareTmpBuff(NN<const BigFloat> val);
@@ -35,11 +38,12 @@ namespace Math
 		NN<BigFloat> operator -=(NN<const BigFloat> val);
 		NN<BigFloat> operator *=(NN<const BigFloat> val);
 		NN<BigFloat> operator *=(IntOS val);
-		NN<BigFloat> operator /=(NN<const BigFloat> val); ////////////////////////////////////
-		NN<BigFloat> operator /=(UIntOS val); ////////////////////////////////////
+		NN<BigFloat> operator /=(NN<const BigFloat> val);
+		NN<BigFloat> operator /=(UIntOS val);
 		NN<BigFloat> ToNeg();
 
 		Bool IsZero();
+		Bool IsNaN() const;
 		Bool operator >(NN<const BigFloat> val);
 		Bool operator >=(NN<const BigFloat> val);
 		Bool operator <(NN<const BigFloat> val);

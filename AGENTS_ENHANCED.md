@@ -25,6 +25,13 @@ This is a cross-platform C++ framework (C++11+) designed for building applicatio
 - `*.hpp` - Header files with function bodies (typically templates)
 - Platform-specific source files use `*_xxx` naming where `_xxx` represents subsystem/device names like Win64, SysV64, MT7620, etc. (seen in files like GPIOControl_MT7620.cpp, ConsoleL.cpp, etc.)
 - Source files use descriptive names matching their functionality
+- Do not use `throw`; follow the framework's existing non-exception error-handling patterns.
+- Keep foundational framework classes independent of direct external or platform-specific C runtime headers (such as `<stdlib.h>`). Prefer existing cross-platform framework wrappers, such as those provided by `Math_C.h`.
+
+### BigFloat
+- `Math::BigFloat` constructor sizes are capacities in bytes, not decimal digits; precision is bounded by the receiving instance's capacity.
+- Division by zero produces NaN.
+- See [`doc/bigfloat.md`](doc/bigfloat.md) for its API, input/output format, limitations, and focused tests.
 
 ### Build System
 The framework uses a custom build system called `smake` which loads `SMake.cfg` in the current directory first, then includes other files specified in it.
