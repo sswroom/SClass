@@ -116,12 +116,11 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		NN<Media::DrawEngine> drawEngine = Media::DrawEngineFactory::CreateDrawEngine();
 		UTF8Char sbuff[512];
 		UnsafeArray<UTF8Char> sptr;
-		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
-		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("web"));
-		*sptr++ = IO::Path::PATH_SEPERATOR;
-		sptr = Text::StrConcatC(sptr, UTF8STRC("attach"));
 		AI::SimpleAIAgent agent(openAI, modelName->ToCString());
-		agent.SetAttachmentPath(CSTRP(sbuff, sptr));
+		if (cfg->GetValue(CSTR("app.ai.attachment-path")).SetTo(s))
+		{
+			agent.SetAttachmentPath(s->ToCString());
+		}
 		AI::AIReadDBTool readDBTool(db->GetDBConn(), schema->ToCString(), true, drawEngine);
 		agent.AddTool(readDBTool);
 		AI::AIAttachmentTool attachmentTool;
