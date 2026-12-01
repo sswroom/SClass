@@ -277,6 +277,17 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 								break;
 							}
 							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							if (sb.EqualsICase(UTF8STRC("USING")))
+							{
+								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								if (!sb.EqualsICase(UTF8STRC("BTREE")) && !sb.EqualsICase(UTF8STRC("HASH")))
+								{
+									printf("SQLCommand: Expected index type after USING, now is %s\r\n", sb.ToPtr());
+									err = true;
+									break;
+								}
+								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							}
 							if (sb.Equals(UTF8STRC(")")))
 							{
 								NEW_CLASSOPT(cmd, DB::SQL::SQLCreateTableCommand(tab, true));

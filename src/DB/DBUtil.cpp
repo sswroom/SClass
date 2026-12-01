@@ -2423,6 +2423,11 @@ DB::DBUtil::ColType DB::DBUtil::ParseColType(DB::SQLType sqlType, UnsafeArray<co
 			colSize.Set(4);
 			return DB::DBUtil::CT_Int16;
 		}
+		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("tinyint(4) unsigned")))
+		{
+			colSize.Set(4);
+			return DB::DBUtil::CT_UInt16;
+		}
 		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("bit(1)")))
 		{
 			colSize.Set(1);

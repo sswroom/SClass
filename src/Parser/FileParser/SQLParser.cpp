@@ -8,7 +8,7 @@
 #include "Parser/FileParser/SQLParser.h"
 #include "Text/UTF8Reader.h"
 
-Bool Parser::FileParser::SQLParser::ParseSQLStatement(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType)
+Bool Parser::FileParser::SQLParser::ParseSQLStatement(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Bool lazyInsert)
 {
 	sb->TrimWSCRLF();
 	if (sb->GetLength() == 0)
@@ -21,7 +21,15 @@ Bool Parser::FileParser::SQLParser::ParseSQLStatement(NN<DB::SQL::SQLFile> sqlFi
 		printf("SQLParser: Unknown SQL command: %s\r\n", sb->ToPtr());
 		return false;
 	}
-	sqlFile->AddSQL(sql);
+	if (lazyInsert && sql->GetCommandType() == DB::SQL::CommandType::Insert)
+	{
+		///////////////////////////////////
+		sql.Delete();
+	}
+	else
+	{
+		sqlFile->AddSQL(sql);
+	}
 	sb->ClearStr();
 	return true;
 }
@@ -75,6 +83,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLParser::ParseFileHdr(NN<IO::St
 	{
 		return nullptr;
 	}
+	Bool lazyInsert = fd->GetDataSize() > 512 * 1048576;
 	NN<DB::SQL::SQLFile> sqlFile;
 	NEW_CLASSNN(sqlFile, DB::SQL::SQLFile(fd->GetFullFileName()));
 	IO::StreamDataStream stm(fd);
@@ -165,7 +174,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLParser::ParseFileHdr(NN<IO::St
 			}
 			else if (c == ';')
 			{
-				if (!ParseSQLStatement(sqlFile, sb, sqlType))
+				if (!ParseSQLStatement(sqlFile, sb, sqlType, lazyInsert))
 				{
 					sqlFile.Delete();
 					return nullptr;
@@ -247,7 +256,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLParser::ParseFileHdr(NN<IO::St
 		NEW_CLASSNN(sql, DB::SQL::SQLMetaCommand(comment.ToCString()));
 		sqlFile->AddSQL(sql);
 	}
-	if (!ParseSQLStatement(sqlFile, sb, sqlType))
+	if (!ParseSQLStatement(sqlFile, sb, sqlType, lazyInsert))
 	{
 		sqlFile.Delete();
 		return nullptr;

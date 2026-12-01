@@ -15,7 +15,7 @@ namespace Parser
 		private:
 			DB::SQLType defSQLType;
 
-			static Bool ParseSQLStatement(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
+			static Bool ParseSQLStatement(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Bool lazyInsert);
 			static void AddSQLLineComment(NN<DB::SQL::SQLFile> sqlFile, NN<Text::StringBuilderUTF8> comment, DB::SQL::SQLComment::CommentType type, DB::SQLType &sqlType);
 		public:
 			SQLParser();
