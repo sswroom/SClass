@@ -16,6 +16,7 @@ AIMapLayerTool.o: ../../src/AI/AIMapLayerTool.cpp
 AINowTool.o: ../../src/AI/AINowTool.cpp
 AIReadDBTool.o: ../../src/AI/AIReadDBTool.cpp
 AIReadMDTool.o: ../../src/AI/AIReadMDTool.cpp
+AISheetNoTool.o: ../../src/AI/AISheetNoTool.cpp
 AITool.o: ../../src/AI/AITool.cpp
 SimpleAIAgent.o: ../../src/AI/SimpleAIAgent.cpp
 

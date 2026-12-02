@@ -12,6 +12,7 @@ test:
 @AIAttachmentToolTest
 @GGUFModelTest
 @AIMapLayerToolTest
+@AISheetNoToolTest
 @TestAdler32
 @TestAES128
 @TestAES192
@@ -68,6 +69,7 @@ console:
 @AIAgent
 @AIAgentTest
 @AICSysToolTest
+@AISheetNoArchiveTest
 @AIReadDBToolTest
 @Adler32Speed
 @Adler32Test
@@ -345,6 +347,12 @@ AICSysToolTest:
 @ConsoleStartup.o
 AIMapLayerToolTest:
 @AIMapLayerToolTest.o
+@ConsoleStartup.o
+AISheetNoToolTest:
+@AISheetNoToolTest.o
+@ConsoleStartup.o
+AISheetNoArchiveTest:
+@AISheetNoArchiveTest.o
 @ConsoleStartup.o
 AIAttachmentToolTest:
 @AIAttachmentToolTest.o
@@ -1359,6 +1367,8 @@ AIAgentMain.o: ../../main/AI/AIAgentMain.cpp
 AIAgentTest.o: ../../main/AI/AIAgentTest.cpp
 AICSysToolTest.o: ../../main/AI/AICSysToolTest.cpp
 AIMapLayerToolTest.o: ../../main/AI/AIMapLayerToolTest.cpp
+AISheetNoToolTest.o: ../../main/AI/AISheetNoToolTest.cpp
+AISheetNoArchiveTest.o: ../../main/AI/AISheetNoArchiveTest.cpp
 AIAttachmentToolTest.o: ../../main/AI/AIAttachmentToolTest.cpp
 GGUFModelTest.o: ../../main/AI/GGUFModelTest.cpp
 AIReadDBToolTest.o: ../../main/AI/AIReadDBToolTest.cpp
@@ -1716,6 +1726,8 @@ AI/AIReadDBTool.h:
 @AIReadDBTool.o
 AI/AIReadMDTool.h:
 @AIReadMDTool.o
+AI/AISheetNoTool.h:
+@AISheetNoTool.o
 AI/AISession.h:
 @SimpleAIAgent.o
 AI/AITool.h:
