@@ -46,6 +46,18 @@ are stored as 8-bit RGB. Other ICCBased profiles or non-default ranges and
 Decode arrays are reported as unsupported rather than being silently
 misinterpreted.
 
+## GGUF model information
+
+AVIRead can open little-endian GGUF version 2 and 3 files and display their
+metadata and tensor descriptors without loading tensor data. Metadata arrays
+show their first 32 elements and long strings are abbreviated; very large
+reports are also truncated. Tensor types not recognized by the viewer are
+shown by numeric ID. This is an information viewer, not a validation of tensor
+contents or tensor byte lengths.
+
+Run `smake GGUFModelTest` and `./bin/GGUFModelTest` in the Linux debug build to
+run the GGUF regression test.
+
 
 ## Directory Description
 ### build

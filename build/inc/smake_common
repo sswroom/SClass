@@ -10,6 +10,7 @@ mcu:
 
 test:
 @AIAttachmentToolTest
+@GGUFModelTest
 @AIMapLayerToolTest
 @TestAdler32
 @TestAES128
@@ -347,6 +348,9 @@ AIMapLayerToolTest:
 @ConsoleStartup.o
 AIAttachmentToolTest:
 @AIAttachmentToolTest.o
+@ConsoleStartup.o
+GGUFModelTest:
+@GGUFModelTest.o
 @ConsoleStartup.o
 AIReadDBToolTest:
 @AIReadDBToolTest.o
@@ -1356,6 +1360,7 @@ AIAgentTest.o: ../../main/AI/AIAgentTest.cpp
 AICSysToolTest.o: ../../main/AI/AICSysToolTest.cpp
 AIMapLayerToolTest.o: ../../main/AI/AIMapLayerToolTest.cpp
 AIAttachmentToolTest.o: ../../main/AI/AIAttachmentToolTest.cpp
+GGUFModelTest.o: ../../main/AI/GGUFModelTest.cpp
 AIReadDBToolTest.o: ../../main/AI/AIReadDBToolTest.cpp
 Adler32Speed.o: ../../main/CryptoTest/Adler32Speed.cpp
 Adler32Test.o: ../../main/CryptoTest/Adler32Test.cpp
@@ -2797,6 +2802,8 @@ IO/Java/JavaBooleanValue.h:
 @JavaBooleanValue.o
 IO/Java/JavaClass.h:
 @JavaClass.o
+AI/GGUFModel.h:
+@GGUFModel.o
 IO/Java/JavaClassValue.h:
 @JavaClassValue.o
 IO/Java/JavaElementValue.h:
@@ -4448,6 +4455,8 @@ Parser/FileParser/CIPParser.h:
 @CIPParser.o
 Parser/FileParser/ClassParser.h:
 @ClassParser.o
+Parser/FileParser/GGUFParser.h:
+@GGUFParser.o
 Parser/FileParser/COMParser.h:
 @COMParser.o
 Parser/FileParser/CSVParser.h:
@@ -5065,6 +5074,8 @@ SSWR/AVIRead/AVIRJasyptForm.h:
 @AVIRJasyptForm.o
 SSWR/AVIRead/AVIRJavaClassForm.h:
 @AVIRJavaClassForm.o
+SSWR/AVIRead/AVIRGGUFForm.h:
+@AVIRGGUFForm.o
 SSWR/AVIRead/AVIRJavaSpringForm.h:
 @AVIRJavaSpringForm.o
 SSWR/AVIRead/AVIRJMeterLogForm.h:

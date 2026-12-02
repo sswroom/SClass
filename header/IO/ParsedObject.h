@@ -9,7 +9,6 @@ namespace IO
 	{
 		Unknown,
 		Stream,
-//		Image,
 		MediaFile,
 		PackageFile,
 		ImageList,
@@ -42,8 +41,9 @@ namespace IO
 		SQLFile,
 		ConfigFile,
 		Model3D,
+		GGUFModel,
 
-		LastType = Model3D
+		LastType = GGUFModel
 	};
 
 	Text::CStringNN ParserTypeGetName(ParserType pt);

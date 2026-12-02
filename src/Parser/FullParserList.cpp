@@ -22,6 +22,7 @@
 #include "Parser/FileParser/CFBParser.h"
 #include "Parser/FileParser/CIPParser.h"
 #include "Parser/FileParser/ClassParser.h"
+#include "Parser/FileParser/GGUFParser.h"
 #include "Parser/FileParser/COMParser.h"
 #include "Parser/FileParser/CSVParser.h"
 #include "Parser/FileParser/CUEParser.h"
@@ -261,6 +262,8 @@ Parser::FullParserList::FullParserList() : Parser::ParserList()
 	NEW_CLASSNN(parser, Parser::FileParser::PCAPNGParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::ClassParser());
+	this->AddFileParser(parser);
+	NEW_CLASSNN(parser, Parser::FileParser::GGUFParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::X509Parser());
 	this->AddFileParser(parser);

@@ -19,6 +19,7 @@
 #include "SSWR/AVIRead/AVIRFileChkForm.h"
 #include "SSWR/AVIRead/AVIRFontRendererForm.h"
 #include "SSWR/AVIRead/AVIRGISForm.h"
+#include "SSWR/AVIRead/AVIRGGUFForm.h"
 #include "SSWR/AVIRead/AVIRGPSTrackerForm.h"
 #include "SSWR/AVIRead/AVIRImageForm.h"
 #include "SSWR/AVIRead/AVIRJavaClassForm.h"
@@ -204,6 +205,14 @@ void SSWR::AVIRead::AVIRCoreWin::OpenObject(NN<IO::ParsedObject> pobj)
 		{
 			NN<SSWR::AVIRead::AVIRJavaClassForm> frm;
 			NEW_CLASSNN(frm, SSWR::AVIRead::AVIRJavaClassForm(nullptr, this->ui, *this, NN<IO::Java::JavaClass>::ConvertFrom(pobj)));
+			InitForm(frm);
+			frm->Show();
+		}
+		break;
+	case IO::ParserType::GGUFModel:
+		{
+			NN<SSWR::AVIRead::AVIRGGUFForm> frm;
+			NEW_CLASSNN(frm, SSWR::AVIRead::AVIRGGUFForm(nullptr, this->ui, *this, NN<AI::GGUFModel>::ConvertFrom(pobj)));
 			InitForm(frm);
 			frm->Show();
 		}
