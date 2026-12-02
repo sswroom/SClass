@@ -176,7 +176,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		{
 			sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("web"));
-			AI::AIAgentHandler agentHandler(agent, log, systemPrompt, CSTRP(sbuff, sptr));
+			AI::AIAgentHandler agentHandler(agent, log, systemPrompt, CSTRP(sbuff, sptr), 4);
 			Net::WebServer::WebListener listener(clif, nullptr, agentHandler, port, 60, 1, 4, CSTR("AIAgent/1.0"), false, Net::WebServer::KeepAlive::Default, true);
 			if (listener.IsError())
 			{

@@ -12,7 +12,7 @@ AI::AINowTool::~AINowTool()
 
 Text::CStringNN AI::AINowTool::GetName() const
 {
-	return CSTR("Now");
+	return CSTR("now");
 }
 
 void AI::AINowTool::GetDescription(NN<Text::StringBuilderUTF8> sb) const

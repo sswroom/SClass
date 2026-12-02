@@ -21,15 +21,25 @@ namespace AI
 		Data::ArrayListStringNN attachments;
 		Optional<Text::String> dataText;
 		Data::ArrayListNN<Net::OpenAIMessage> pendingFiles;
+		Int64 inputTokens;
+		Int64 outputTokens;
+		Int64 totalTokens;
+		Bool hasInputTokens;
+		Bool hasOutputTokens;
+		Bool hasTotalTokens;
 
 		static NN<Text::String> NewAISessionId();
 		void AddTurn(Text::CStringNN question, Text::CStringNN answer);
 		void ClearDataText();
+		void AddTokenUsage(NN<Net::OpenAIResult> result);
 	public:
 		AISession(Text::CStringNN modelName, Text::CStringNN systemPrompt);
 		~AISession();
 		Text::CStringNN GetSessionId() const;
 		NN<Text::String> GetText() const;
+		Bool GetInputTokens(OutParam<Int64> inputTokens) const;
+		Bool GetOutputTokens(OutParam<Int64> outputTokens) const;
+		Bool GetTotalTokens(OutParam<Int64> totalTokens) const;
 		UIntOS GetMessageCount() const;
 		Optional<Net::OpenAIMessage> GetMessage(UIntOS index) const;
 		UIntOS GetAttachmentCount() const;

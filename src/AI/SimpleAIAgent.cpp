@@ -35,6 +35,12 @@ void AI::AISession::AddAttachment(NN<Text::String> attachment)
 AI::AISession::AISession(Text::CStringNN modelName, Text::CStringNN systemPrompt) : sessionId(NewAISessionId()), modelName(Text::String::New(modelName))
 {
 	this->dataText = nullptr;
+	this->inputTokens = 0;
+	this->outputTokens = 0;
+	this->totalTokens = 0;
+	this->hasInputTokens = false;
+	this->hasOutputTokens = false;
+	this->hasTotalTokens = false;
 	NEW_CLASSNN(this->chat, Net::OpenAIChatCompletion(this->modelName->ToCString()));
 	if (systemPrompt.leng > 0)
 	{
@@ -56,6 +62,50 @@ AI::AISession::~AISession()
 Text::CStringNN AI::AISession::GetSessionId() const
 {
 	return this->sessionId->ToCString();
+}
+
+void AI::AISession::AddTokenUsage(NN<Net::OpenAIResult> result)
+{
+	Int64 tokenCount;
+	if (result->GetInputTokens(tokenCount))
+	{
+		this->inputTokens += tokenCount;
+		this->hasInputTokens = true;
+	}
+	if (result->GetOutputTokens(tokenCount))
+	{
+		this->outputTokens += tokenCount;
+		this->hasOutputTokens = true;
+	}
+	if (result->GetTotalTokens(tokenCount))
+	{
+		this->totalTokens += tokenCount;
+		this->hasTotalTokens = true;
+	}
+}
+
+Bool AI::AISession::GetInputTokens(OutParam<Int64> inputTokens) const
+{
+	if (!this->hasInputTokens)
+		return false;
+	inputTokens.Set(this->inputTokens);
+	return true;
+}
+
+Bool AI::AISession::GetOutputTokens(OutParam<Int64> outputTokens) const
+{
+	if (!this->hasOutputTokens)
+		return false;
+	outputTokens.Set(this->outputTokens);
+	return true;
+}
+
+Bool AI::AISession::GetTotalTokens(OutParam<Int64> totalTokens) const
+{
+	if (!this->hasTotalTokens)
+		return false;
+	totalTokens.Set(this->totalTokens);
+	return true;
 }
 
 NN<Text::String> AI::AISession::GetText() const
@@ -250,6 +300,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			result.Delete();
 			return nullptr;
 		}
+		session->AddTokenUsage(result);
 
 		NN<Text::JSONBase> response;
 		if (!Text::JSONBase::ParseJSONStr(result->GetResponseText()->ToCString()).SetTo(response))

@@ -144,6 +144,23 @@ Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, 
 	if (aiReq->status == RequestStatus::Completed || aiReq->status == RequestStatus::Failed)
 	{
 		aiReq->gotResult = true;
+		Int64 inputTokens;
+		Int64 outputTokens;
+		Int64 totalTokens;
+		Bool hasInputTokens = aiReq->session->GetInputTokens(inputTokens);
+		Bool hasOutputTokens = aiReq->session->GetOutputTokens(outputTokens);
+		Bool hasTotalTokens = aiReq->session->GetTotalTokens(totalTokens);
+		if (hasInputTokens || hasOutputTokens || hasTotalTokens)
+		{
+			json.ObjectBeginObject(CSTR("tokenUsage"));
+			if (hasInputTokens)
+				json.ObjectAddInt64(CSTR("inputTokens"), inputTokens);
+			if (hasOutputTokens)
+				json.ObjectAddInt64(CSTR("outputTokens"), outputTokens);
+			if (hasTotalTokens)
+				json.ObjectAddInt64(CSTR("totalTokens"), totalTokens);
+			json.ObjectEnd();
+		}
 	}
 	json.ObjectBeginArray(CSTR("session"));
 	UIntOS count = aiReq->session->GetMessageCount();
@@ -203,14 +220,14 @@ Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, 
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-AI::AIAgentHandler::AIAgentHandler(NN<AI::AIAgent> agent, NN<IO::LogTool> log, NN<Text::String> systemPrompt, Text::CStringNN webPath) : WebServiceHandler(webPath), thread(ProcessThread, this, CSTR("AIAgent"))
+AI::AIAgentHandler::AIAgentHandler(NN<AI::AIAgent> agent, NN<IO::LogTool> log, NN<Text::String> systemPrompt, Text::CStringNN webPath, UIntOS concurrCount) : WebServiceHandler(webPath), thread(ProcessThread, this, CSTR("AIAgent"))
 {
 	this->agent = agent;
 	this->log = log;
 	this->systemPrompt = systemPrompt->Clone();
 	this->AddService(CSTR("/api/req"), Net::WebUtil::RequestMethod::HTTP_POST, ReqFunc);
 	this->AddService(CSTR("/api/sess"), Net::WebUtil::RequestMethod::HTTP_POST, SessFunc);
-	this->thread.Start();
+	this->thread.StartMulti(concurrCount);
 }
 
 AI::AIAgentHandler::~AIAgentHandler()

@@ -657,7 +657,7 @@ void AI::AIReadDBTool::GetParameters(NN<Net::OpenAIToolParameters> parameters) c
 		if (this->filePath.NotNull())
 		{
 			sbParam.AppendC(UTF8STRC(", sql2geojson"));
-			sbSQL.Append(CSTR(", sql2geojson (select exactly one geometry column and any property columns; known SRIDs are converted to EPSG:4326, unknown SRIDs must be transformed in SQL; supports Point, MultiPoint, LineString, MultiLineString, Polygon, MultiPolygon and CurvePolygon; CurvePolygon is converted to Polygon, and coordinates are exported in 2D)"));
+			sbSQL.Append(CSTR(", sql2geojson (select exactly one geometry column and any property columns; will show as map to user, optional color property can be specified, such as Red, Blue, or #ff0000)"));
 			if (this->allowXlsx)
 			{
 				sbParam.AppendC(UTF8STRC(", sql2xlsx"));
