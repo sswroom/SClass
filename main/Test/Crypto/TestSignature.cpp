@@ -1,6 +1,7 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
 #include "Core/Core.h"
+#include "Crypto/Cert/X509Cert.h"
 #include "Net/OSSocketFactory.h"
 #include "Net/SSLEngineFactory.h"
 #include "Parser/FileParser/X509Parser.h"
@@ -65,8 +66,54 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		{
 			if (nnssl->SignatureVerify(key, Crypto::Hash::HashType::SHA256, CSTR("123456").ToByteArray(), Data::ByteArrayR(signData, signLen)))
 			{
-				printf("Signature verify success\r\n");
-				ret = 0;
+				NN<Crypto::Cert::X509Key> publicKey;
+				if (key->ExtractPublicKey().SetTo(publicKey))
+				{
+					UInt8 encrypted[512];
+					UInt8 decrypted[512];
+					Data::ByteArrayR message = CSTR("123456").ToByteArray();
+					Crypto::Encrypt::RSACipher::Padding paddings[] = {
+						Crypto::Encrypt::RSACipher::Padding::PKCS1,
+						Crypto::Encrypt::RSACipher::Padding::PKCS1_OAEP
+					};
+					ret = 0;
+					for (UIntOS i = 0; i < 2; i++)
+					{
+						UIntOS encLen = nnssl->Encrypt(publicKey, encrypted, message, paddings[i]);
+						UIntOS decLen = nnssl->Decrypt(key, decrypted, Data::ByteArrayR(encrypted, encLen), paddings[i]);
+						if (encLen == 0 || decLen != message.GetSize())
+							ret = 1;
+						else
+						{
+							for (UIntOS j = 0; j < decLen; j++)
+							{
+								if (decrypted[j] != message.Arr()[j])
+									ret = 1;
+							}
+						}
+					}
+					if (nnssl->Decrypt(publicKey, decrypted, Data::ByteArrayR(signData, signLen), Crypto::Encrypt::RSACipher::Padding::PKCS1) == 0 ||
+						nnssl->Encrypt(publicKey, encrypted, message, Crypto::Encrypt::RSACipher::Padding::PKCS1_PSS) != 0)
+						ret = 1;
+					publicKey.Delete();
+				}
+				if (ret != 0)
+					printf("Error in RSA encryption or public recovery\r\n");
+				else
+				{
+					NN<Crypto::Cert::X509Cert> cert;
+					NN<Crypto::Cert::X509File> certKey;
+					if (nnssl->GenerateCert(CSTR("US"), CSTR("Test"), CSTR("example.com"), cert, certKey, 2048))
+					{
+						cert.Delete();
+						certKey.Delete();
+					}
+					else
+					{
+						printf("Error generating certificate\r\n");
+						ret = 1;
+					}
+				}
 			}
 			else
 			{

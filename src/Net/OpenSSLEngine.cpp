@@ -14,6 +14,8 @@
 #include <openssl/rsa.h>
 #include <openssl/err.h>
 #include <openssl/ec.h>
+#include <openssl/ecdsa.h>
+#include <limits.h>
 
 //#define SHOW_DEBUG
 #ifdef SHOW_DEBUG
@@ -39,6 +41,219 @@ struct Net::OpenSSLEngine::ClassData
 	Crypto::Cert::X509File *cliKey;
 	Optional<Data::FastStringMapNative<Bool>> alpnSupports;
 };
+
+#if OPENSSL_VERSION_NUMBER < 0x10000000L
+enum class OpenSSLEngine_RSAOperation
+{
+	Encrypt,
+	Decrypt,
+	PublicDecrypt
+};
+
+static UIntOS OpenSSLEngine_LegacyRSA(EVP_PKEY *pkey, UnsafeArray<UInt8> output, Data::ByteArrayR payload, Crypto::Encrypt::RSACipher::Padding rsaPadding, OpenSSLEngine_RSAOperation operation)
+{
+	int padding = OpenSSLEngine_GetRSAPadding(rsaPadding);
+	if (padding == 0 || payload.GetSize() > INT_MAX || EVP_PKEY_type(pkey->type) != EVP_PKEY_RSA)
+		return 0;
+	RSA *rsa = EVP_PKEY_get1_RSA(pkey);
+	if (rsa == 0)
+		return 0;
+	int ret = -1;
+	if (RSA_size(rsa) <= 512)
+	{
+		if (operation == OpenSSLEngine_RSAOperation::Encrypt)
+			ret = RSA_public_encrypt((int)payload.GetSize(), payload.Arr().Ptr(), output.Ptr(), rsa, padding);
+		else if (operation == OpenSSLEngine_RSAOperation::Decrypt)
+			ret = RSA_private_decrypt((int)payload.GetSize(), payload.Arr().Ptr(), output.Ptr(), rsa, padding);
+		else
+			ret = RSA_public_decrypt((int)payload.GetSize(), payload.Arr().Ptr(), output.Ptr(), rsa, padding);
+	}
+	RSA_free(rsa);
+	return ret > 0 ? (UIntOS)ret : 0;
+}
+#endif
+
+static int OpenSSLEngine_GetRSAPadding(Crypto::Encrypt::RSACipher::Padding rsaPadding)
+{
+	switch (rsaPadding)
+	{
+	case Crypto::Encrypt::RSACipher::Padding::PKCS1:
+		return RSA_PKCS1_PADDING;
+	case Crypto::Encrypt::RSACipher::Padding::NoPadding:
+		return RSA_NO_PADDING;
+	case Crypto::Encrypt::RSACipher::Padding::PKCS1_OAEP:
+		return RSA_PKCS1_OAEP_PADDING;
+	case Crypto::Encrypt::RSACipher::Padding::X931:
+		return RSA_X931_PADDING;
+	case Crypto::Encrypt::RSACipher::Padding::PKCS1_PSS:
+#if defined(RSA_PKCS1_PSS_PADDING)
+		return RSA_PKCS1_PSS_PADDING;
+#else
+		return 0;
+#endif
+	case Crypto::Encrypt::RSACipher::Padding::PKCS1_WithTLS:
+#if defined(RSA_PKCS1_WITH_TLS_PADDING)
+		return RSA_PKCS1_WITH_TLS_PADDING;
+#elif OPENSSL_VERSION_NUMBER >= 0x10000000L
+		return 7;
+#else
+		return 0;
+#endif
+	default:
+		return 0;
+	}
+}
+
+static int OpenSSLEngine_verify_cb(int preverify_ok, X509_STORE_CTX *x509_ctx)
+{
+	return 1;
+}
+
+int OpenSSLEngine_alpn_select_cb(SSL *ssl, const unsigned char **out, unsigned char *outlen, const unsigned char *in, unsigned int inlen, void *arg)
+{
+	Net::OpenSSLEngine::ClassData *clsData = (Net::OpenSSLEngine::ClassData *)arg;
+	NN<Data::FastStringMapNative<Bool>> alpnSupports;
+	while (true)
+	{
+		if (inlen == 0 || (UIntOS)in[0] + 1 > inlen)
+			return SSL_TLSEXT_ERR_NOACK;
+		if (clsData->alpnSupports.SetTo(alpnSupports) && alpnSupports->GetC(Text::CStringNN(in + 1, in[0])))
+		{
+			*out = in + 1;
+			*outlen = in[0];
+			return SSL_TLSEXT_ERR_OK;
+		}
+		inlen -= (unsigned int)in[0] + 1;
+		in += in[0] + 1;
+	}
+}
+
+int OpenSSLEngine_next_proto_select_cb(SSL *s, unsigned char **out, unsigned char *outlen, const unsigned char *in, unsigned int inlen, void *arg)
+{
+	Net::OpenSSLEngine::ClassData *clsData = (Net::OpenSSLEngine::ClassData *)arg;
+	NN<Data::FastStringMapNative<Bool>> alpnSupports;
+	while (true)
+	{
+		if ((UIntOS)in[0] + 1 > inlen)
+			return SSL_TLSEXT_ERR_NOACK;
+		if (clsData->alpnSupports.SetTo(alpnSupports) && alpnSupports->GetC(Text::CStringNN(in + 1, in[0])))
+		{
+			*out = (unsigned char*)in + 1;
+			*outlen = in[0];
+			return SSL_TLSEXT_ERR_OK;
+		}
+		inlen -= (unsigned int)in[0] + 1;
+		in += in[0] + 1;
+	}
+}
+
+
+EVP_PKEY *OpenSSLEngine_LoadKey(NN<Crypto::Cert::X509Key> key, Bool privateKeyOnly)
+{
+	EVP_PKEY *pkey = 0;
+	if (key->GetKeyType() == Crypto::Cert::X509File::KeyType::RSA)
+	{
+		const UInt8 *keyPtr = key->GetASN1Buff().Ptr();
+		pkey = d2i_PrivateKey(EVP_PKEY_RSA, 0, &keyPtr, (long)key->GetASN1BuffSize());
+#ifdef SHOW_DEBUG
+		if (pkey == 0)
+		{
+			printf("d2i_PrivateKey: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
+		}
+#endif
+	}
+	else if (key->GetKeyType() == Crypto::Cert::X509File::KeyType::ECDSA)
+	{
+		const UInt8 *keyPtr = key->GetASN1Buff().Ptr();
+		pkey = d2i_PrivateKey(EVP_PKEY_EC, 0, &keyPtr, (long)key->GetASN1BuffSize());
+#ifdef SHOW_DEBUG
+		if (pkey == 0)
+		{
+			printf("d2i_PrivateKey: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
+		}
+#endif
+	}
+	else if (privateKeyOnly)
+	{
+		return 0;
+	}
+	else if (key->GetKeyType() == Crypto::Cert::X509File::KeyType::ECPublic)
+	{
+		if (key->GetECName() == Crypto::Cert::X509File::ECName::Unknown)
+		{
+#ifdef SHOW_DEBUG
+			printf("Unknown curve name\r\n");
+#endif
+			return 0;
+		}
+		const UInt8 *keyPtr = key->GetASN1Buff().Ptr();
+		pkey = d2i_PUBKEY(0, &keyPtr, (long)key->GetASN1BuffSize());
+		if (pkey != 0 &&
+#if OPENSSL_VERSION_NUMBER < 0x10000000L
+			EVP_PKEY_type(pkey->type) != EVP_PKEY_EC)
+#else
+			EVP_PKEY_base_id(pkey) != EVP_PKEY_EC)
+#endif
+		{
+			EVP_PKEY_free(pkey);
+			pkey = 0;
+		}
+#ifdef SHOW_DEBUG
+		if (pkey == 0)
+		{
+			printf("d2i_PUBKEY: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
+		}
+#endif
+	}
+	else if (key->GetKeyType() == Crypto::Cert::X509File::KeyType::RSAPublic)
+	{
+		const UInt8 *keyPtr = key->GetASN1Buff().Ptr();
+		pkey = d2i_PublicKey(EVP_PKEY_RSA, 0, &keyPtr, (long)key->GetASN1BuffSize());
+#ifdef SHOW_DEBUG
+		if (pkey == 0)
+		{
+			printf("d2i_PublicKey: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
+		}
+#endif
+	}
+	else
+	{
+		return 0;
+	}
+	return pkey;
+}
+
+const EVP_MD *OpenSSLEngine_GetHash(Crypto::Hash::HashType hashType)
+{
+	if (hashType == Crypto::Hash::HashType::SHA256)
+	{
+		return EVP_sha256();
+	}
+	else if (hashType == Crypto::Hash::HashType::SHA384)
+	{
+		return EVP_sha384();
+	}
+	else if (hashType == Crypto::Hash::HashType::SHA512)
+	{
+		return EVP_sha512();
+	}
+	else if (hashType == Crypto::Hash::HashType::SHA224)
+	{
+		return EVP_sha224();
+	}
+	else if (hashType == Crypto::Hash::HashType::SHA1)
+	{
+		return EVP_sha1();
+	}
+	else if (hashType == Crypto::Hash::HashType::MD5)
+	{
+		return EVP_md5();
+	}
+	else
+	{
+		return 0;
+	}
+}
 
 Optional<Net::SSLClient> Net::OpenSSLEngine::CreateServerConn(NN<Socket> s)
 {
@@ -87,7 +302,7 @@ Optional<Net::SSLClient> Net::OpenSSLEngine::CreateClientConn(void *sslObj, NN<S
 	}
 	if (!this->skipCertCheck)
 	{
-		stack_st_X509 *certs = SSL_get_peer_cert_chain(ssl);
+		STACK_OF(X509) *certs = SSL_get_peer_cert_chain(ssl);
 		if (certs == 0)
 		{
 			this->clif->GetSocketFactory()->DestroySocket(s);
@@ -152,44 +367,23 @@ Optional<Net::SSLClient> Net::OpenSSLEngine::CreateClientConn(void *sslObj, NN<S
 	return cli;
 }
 
+#if OPENSSL_VERSION_NUMBER >= 0x10000000L
 Bool Net::OpenSSLEngine::SetRSAPadding(void *ctx, Crypto::Encrypt::RSACipher::Padding rsaPadding)
 {
-	Int32 ipadding;
-	switch (rsaPadding)
-	{
-	case Crypto::Encrypt::RSACipher::Padding::PKCS1:
-		ipadding = RSA_PKCS1_PADDING;
-		break;
-	case Crypto::Encrypt::RSACipher::Padding::NoPadding:
-		ipadding = RSA_NO_PADDING;
-		break;
-	case Crypto::Encrypt::RSACipher::Padding::PKCS1_OAEP:
-		ipadding = RSA_PKCS1_OAEP_PADDING;
-		break;
-	case Crypto::Encrypt::RSACipher::Padding::X931:
-		ipadding = RSA_X931_PADDING;
-		break;
-	case Crypto::Encrypt::RSACipher::Padding::PKCS1_PSS:
-		ipadding = RSA_PKCS1_PSS_PADDING;
-		break;
-	case Crypto::Encrypt::RSACipher::Padding::PKCS1_WithTLS:
-#if defined(RSA_PKCS1_WITH_TLS_PADDING)
-		ipadding = RSA_PKCS1_WITH_TLS_PADDING;
-#else
-		ipadding = 7;
-#endif
-		break;
-	default:
-		return false;
-
-	}
+	int ipadding = OpenSSLEngine_GetRSAPadding(rsaPadding);
+	if (ipadding == 0) return false;
 	return EVP_PKEY_CTX_set_rsa_padding((EVP_PKEY_CTX*)ctx, ipadding) > 0;
 }
+#endif
 
 Net::OpenSSLEngine::OpenSSLEngine(NN<Net::TCPClientFactory> clif, Method method) : Net::SSLEngine(clif)
 {
 	Net::OpenSSLCore::Init();
+#if OPENSSL_VERSION_NUMBER < 0x10000000L
+	SSL_METHOD *m = 0;
+#else
 	const SSL_METHOD *m = 0;
+#endif
 	switch (method)
 	{
 	case Method::SSLV3:
@@ -207,21 +401,25 @@ Net::OpenSSLEngine::OpenSSLEngine(NN<Net::TCPClientFactory> clif, Method method)
 		m = TLS_method();
 		break;
 	case Method::TLSV1:
-#if defined(OPENSSL_NO_TLS1_METHOD) || defined(OSSL_DEPRECATEDIN_1_1_0)
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L || defined(OPENSSL_NO_TLS1_METHOD)
 		m = TLS_method();
 #else
 		m = TLSv1_method();
 #endif
 		break;
 	case Method::TLSV1_1:
-#if defined(OPENSSL_NO_TLS1_1_METHOD) || defined(OSSL_DEPRECATEDIN_1_1_0)
+#if OPENSSL_VERSION_NUMBER < 0x10001000L
+		m = 0;
+#elif OPENSSL_VERSION_NUMBER >= 0x10100000L || defined(OPENSSL_NO_TLS1_1_METHOD)
 		m = TLS_method();
 #else
 		m = TLSv1_1_method();
 #endif
 		break;
 	case Method::TLSV1_2:
-#if defined(OPENSSL_NO_TLS1_2_METHOD) || defined(OSSL_DEPRECATEDIN_1_1_0)
+#if OPENSSL_VERSION_NUMBER < 0x10001000L
+		m = 0;
+#elif OPENSSL_VERSION_NUMBER >= 0x10100000L || defined(OPENSSL_NO_TLS1_2_METHOD)
 		m = TLS_method();
 #else
 		m = TLSv1_2_method();
@@ -232,14 +430,14 @@ Net::OpenSSLEngine::OpenSSLEngine(NN<Net::TCPClientFactory> clif, Method method)
 		m = DTLS_method();
 		break;
 	case Method::DTLSV1:
-#if defined(OPENSSL_NO_DTLS1_METHOD) || defined(OSSL_DEPRECATEDIN_1_1_0)
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L || defined(OPENSSL_NO_DTLS1_METHOD)
 		m = DTLS_method();
 #else
 		m = DTLSv1_method();
 #endif
 		break;
 	case Method::DTLSV1_2:
-#if defined(OPENSSL_NO_DTLS1_2_METHOD) || defined(OSSL_DEPRECATEDIN_1_1_0)
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L || defined(OPENSSL_NO_DTLS1_2_METHOD)
 		m = DTLS_method();
 #else
 		m = DTLSv1_2_method();
@@ -247,14 +445,20 @@ Net::OpenSSLEngine::OpenSSLEngine(NN<Net::TCPClientFactory> clif, Method method)
 		break;
 #else
 	case Method::DTLSV1_2:
+		m = 0;
+		break;
 	case Method::DTLSV1:
 	case Method::DTLS:
-		m = TLS_method();
+#if OPENSSL_VERSION_NUMBER >= 0x00908000L && !defined(OPENSSL_NO_DTLS1_METHOD)
+		m = DTLSv1_method();
+#else
+		m = 0;
+#endif
 		break;
 #endif
 	}
 	this->clsData = MemAllocNN(ClassData);
-	this->clsData->ctx = SSL_CTX_new(m);
+	this->clsData->ctx = m ? SSL_CTX_new(m) : 0;
 	this->clsData->cliCert = 0;
 	this->clsData->cliKey = 0;
 	this->clsData->alpnSupports = nullptr;
@@ -290,7 +494,7 @@ Bool Net::OpenSSLEngine::ServerSetCertsASN1(NN<Crypto::Cert::X509Cert> certASN1,
 		return false;
 	}
 	
-#if OPENSSL_VERSION_NUMBER >= 0x10002000
+#if OPENSSL_VERSION_NUMBER >= 0x10002000L && OPENSSL_VERSION_NUMBER < 0x10100000L
 	SSL_CTX_set_ecdh_auto(this->clsData->ctx, 1);
 #endif
 	if (SSL_CTX_use_certificate_ASN1(this->clsData->ctx, (int)certASN1->GetASN1BuffSize(), certASN1->GetASN1Buff().Ptr()) <= 0)
@@ -366,11 +570,6 @@ Bool Net::OpenSSLEngine::ServerSetCertsASN1(NN<Crypto::Cert::X509Cert> certASN1,
 	}
 }
 
-static int OpenSSLEngine_verify_cb(int preverify_ok, X509_STORE_CTX *x509_ctx)
-{
-	return 1;
-}
-
 Bool Net::OpenSSLEngine::ServerSetRequireClientCert(ClientCertType cliCert)
 {
 	if (this->clsData->ctx == 0)
@@ -412,44 +611,6 @@ Bool Net::OpenSSLEngine::ServerSetClientCA(Text::CStringNN clientCA)
 	sk_X509_NAME_push(names, name);
 	SSL_CTX_set_client_CA_list(this->clsData->ctx, names);
 	return true;
-}
-
-int OpenSSLEngine_alpn_select_cb(SSL *ssl, const unsigned char **out, unsigned char *outlen, const unsigned char *in, unsigned int inlen, void *arg)
-{
-	Net::OpenSSLEngine::ClassData *clsData = (Net::OpenSSLEngine::ClassData *)arg;
-	NN<Data::FastStringMapNative<Bool>> alpnSupports;
-	while (true)
-	{
-		if (inlen == 0 || (UIntOS)in[0] + 1 > inlen)
-			return SSL_TLSEXT_ERR_NOACK;
-		if (clsData->alpnSupports.SetTo(alpnSupports) && alpnSupports->GetC(Text::CStringNN(in + 1, in[0])))
-		{
-			*out = in + 1;
-			*outlen = in[0];
-			return SSL_TLSEXT_ERR_OK;
-		}
-		inlen -= (unsigned int)in[0] + 1;
-		in += in[0] + 1;
-	}
-}
-
-int OpenSSLEngine_next_proto_select_cb(SSL *s, unsigned char **out, unsigned char *outlen, const unsigned char *in, unsigned int inlen, void *arg)
-{
-	Net::OpenSSLEngine::ClassData *clsData = (Net::OpenSSLEngine::ClassData *)arg;
-	NN<Data::FastStringMapNative<Bool>> alpnSupports;
-	while (true)
-	{
-		if ((UIntOS)in[0] + 1 > inlen)
-			return SSL_TLSEXT_ERR_NOACK;
-		if (clsData->alpnSupports.SetTo(alpnSupports) && alpnSupports->GetC(Text::CStringNN(in + 1, in[0])))
-		{
-			*out = (unsigned char*)in + 1;
-			*outlen = in[0];
-			return SSL_TLSEXT_ERR_OK;
-		}
-		inlen -= (unsigned int)in[0] + 1;
-		in += in[0] + 1;
-	}
 }
 
 Bool Net::OpenSSLEngine::ServerAddALPNSupport(Text::CStringNN proto)
@@ -575,7 +736,7 @@ Bool Net::OpenSSLEngine::GenerateCert(Text::CString country, Text::CString compa
 {
 	Bool succ = false;
 	EVP_PKEY *pkey;
-#if defined(OSSL_DEPRECATEDIN_3_0)
+#if OPENSSL_VERSION_NUMBER >= 0x30000000L
 	pkey = EVP_RSA_gen(keyLength);
 	if (pkey)
 	{
@@ -586,13 +747,18 @@ Bool Net::OpenSSLEngine::GenerateCert(Text::CString country, Text::CString compa
 	if (RSA_generate_key_ex(rsa, (int)keyLength, bn, 0) > 0)
 	{
 		pkey = EVP_PKEY_new();
-		EVP_PKEY_assign(pkey, EVP_PKEY_RSA, rsa);
+		EVP_PKEY_assign_RSA(pkey, rsa);
 #endif
 		X509 *cert = X509_new();
 		ASN1_INTEGER_set(X509_get_serialNumber(cert), 1);
 
+#if OPENSSL_VERSION_NUMBER >= 0x10100000L
+		X509_gmtime_adj(X509_getm_notBefore(cert), 0);
+		X509_gmtime_adj(X509_getm_notAfter(cert), 365 * 24 * 3600);
+#else
 		X509_gmtime_adj(X509_get_notBefore(cert), 0);
 		X509_gmtime_adj(X509_get_notAfter(cert), 365 * 24 * 3600);
+#endif
 
 		X509_set_pubkey(cert, pkey);
 
@@ -648,7 +814,7 @@ Bool Net::OpenSSLEngine::GenerateCert(Text::CString country, Text::CString compa
 			pobjKey.Delete();
 		}
 	}
-#if !defined(OSSL_DEPRECATEDIN_3_0)
+#if OPENSSL_VERSION_NUMBER < 0x30000000L
 	else
 	{
 		RSA_free(rsa);
@@ -660,7 +826,7 @@ Bool Net::OpenSSLEngine::GenerateCert(Text::CString country, Text::CString compa
 
 Optional<Crypto::Cert::X509Key> Net::OpenSSLEngine::GenerateRSAKey(UIntOS keyLength)
 {
-#if !defined(OSSL_DEPRECATEDIN_3_0)
+#if OPENSSL_VERSION_NUMBER < 0x30000000L
 	BIGNUM *bn = BN_new();
 	BN_set_word(bn, RSA_F4);
 	RSA *rsa = RSA_new();
@@ -723,159 +889,6 @@ Optional<Crypto::Cert::X509Key> Net::OpenSSLEngine::GenerateRSAKey(UIntOS keyLen
 	}
 	return nullptr;
 #endif
-}
-
-int OpenSSLEngine_GetCurveName(Crypto::Cert::X509File::ECName ecName)
-{
-	switch (ecName)
-	{
-	case Crypto::Cert::X509File::ECName::secp256r1:
-		return NID_X9_62_prime256v1;
-	case Crypto::Cert::X509File::ECName::secp384r1:
-		return NID_secp384r1;
-	case Crypto::Cert::X509File::ECName::secp521r1:
-		return NID_secp521r1;
-	case Crypto::Cert::X509File::ECName::Unknown:
-	default:
-		return 0;
-	}
-}
-EVP_PKEY *OpenSSLEngine_LoadKey(NN<Crypto::Cert::X509Key> key, Bool privateKeyOnly)
-{
-	EVP_PKEY *pkey = 0;
-	if (key->GetKeyType() == Crypto::Cert::X509File::KeyType::RSA)
-	{
-		const UInt8 *keyPtr = key->GetASN1Buff().Ptr();
-		pkey = d2i_PrivateKey(EVP_PKEY_RSA, 0, &keyPtr, (long)key->GetASN1BuffSize());
-#ifdef SHOW_DEBUG
-		if (pkey == 0)
-		{
-			printf("d2i_PrivateKey: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
-		}
-#endif
-	}
-	else if (key->GetKeyType() == Crypto::Cert::X509File::KeyType::ECDSA)
-	{
-		const UInt8 *keyPtr = key->GetASN1Buff().Ptr();
-		pkey = d2i_PrivateKey(EVP_PKEY_EC, 0, &keyPtr, (long)key->GetASN1BuffSize());
-#ifdef SHOW_DEBUG
-		if (pkey == 0)
-		{
-			printf("d2i_PrivateKey: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
-		}
-#endif
-	}
-	else if (privateKeyOnly)
-	{
-		return 0;
-	}
-	else if (key->GetKeyType() == Crypto::Cert::X509File::KeyType::ECPublic)
-	{
-		Text::StringBuilderUTF8 sb;
-		key->ToASN1String(sb);
-		printf("%s\r\n", sb.ToPtr());
-		Crypto::Cert::X509File::ECName ecName = key->GetECName();
-		UIntOS keyLen;
-		UnsafeArray<const UInt8> keyPtr;
-		if (!key->GetECPublic(keyLen).SetTo(keyPtr))
-		{
-#ifdef SHOW_DEBUG
-			printf("EC public key not found\r\n");
-#endif
-			return 0;			
-		}
-		else if (ecName == Crypto::Cert::X509File::ECName::Unknown)
-		{
-#ifdef SHOW_DEBUG
-			printf("Unknown curve name\r\n");
-#endif
-			return 0;
-		}
-		EC_GROUP *group = EC_GROUP_new_by_curve_name(OpenSSLEngine_GetCurveName(ecName));
-		EC_POINT *point = EC_POINT_new(group);
-		if (EC_POINT_oct2point(group, point, keyPtr.Ptr(), (size_t)keyLen, 0) == 0)
-		{
-#ifdef SHOW_DEBUG
-			printf("EC_POINT_oct2point: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
-#endif
-			EC_POINT_free(point);
-			EC_GROUP_free(group);
-			return 0;
-		}
-		EC_KEY *eck = EC_KEY_new_by_curve_name(OpenSSLEngine_GetCurveName(ecName));
-		if (EC_KEY_set_public_key(eck, point) == 0)
-		{
-#ifdef SHOW_DEBUG
-			printf("EC_KEY_set_public_key: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
-#endif
-			EC_KEY_free(eck);
-			EC_POINT_free(point);
-			EC_GROUP_free(group);
-			return 0;
-		}
-		EC_POINT_free(point);
-		EC_GROUP_free(group);
-
-		pkey = EVP_PKEY_new();
-		int ret = EVP_PKEY_assign_EC_KEY(pkey, eck);
-		if (ret == 0)
-		{
-#ifdef SHOW_DEBUG
-			printf("EVP_PKEY_assign_EC_KEY: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
-#endif
-			EVP_PKEY_free(pkey);
-			EC_KEY_free(eck);
-			pkey = 0;
-		}
-	}
-	else if (key->GetKeyType() == Crypto::Cert::X509File::KeyType::RSAPublic)
-	{
-		const UInt8 *keyPtr = key->GetASN1Buff().Ptr();
-		pkey = d2i_PublicKey(EVP_PKEY_RSA, 0, &keyPtr, (long)key->GetASN1BuffSize());
-#ifdef SHOW_DEBUG
-		if (pkey == 0)
-		{
-			printf("d2i_PublicKey: error = %s\r\n", ERR_error_string(ERR_get_error(), 0));
-		}
-#endif
-	}
-	else
-	{
-		return 0;
-	}
-	return pkey;
-}
-
-const EVP_MD *OpenSSLEngine_GetHash(Crypto::Hash::HashType hashType)
-{
-	if (hashType == Crypto::Hash::HashType::SHA256)
-	{
-		return EVP_sha256();
-	}
-	else if (hashType == Crypto::Hash::HashType::SHA384)
-	{
-		return EVP_sha384();
-	}
-	else if (hashType == Crypto::Hash::HashType::SHA512)
-	{
-		return EVP_sha512();
-	}
-	else if (hashType == Crypto::Hash::HashType::SHA224)
-	{
-		return EVP_sha224();
-	}
-	else if (hashType == Crypto::Hash::HashType::SHA1)
-	{
-		return EVP_sha1();
-	}
-	else if (hashType == Crypto::Hash::HashType::MD5)
-	{
-		return EVP_md5();
-	}
-	else
-	{
-		return 0;
-	}
 }
 
 Optional<Crypto::Cert::X509Key> Net::OpenSSLEngine::GenerateECDSAKey(Crypto::Cert::X509File::ECName name)
@@ -997,7 +1010,24 @@ Bool Net::OpenSSLEngine::Signature(NN<Crypto::Cert::X509Key> key, Crypto::Hash::
 		EVP_PKEY_free(pkey);
 		return false;
     }
-    if (!EVP_SignFinal(emc, signData.Ptr(), &len, pkey)) {
+	int result;
+#if OPENSSL_VERSION_NUMBER < 0x10000000L
+	// OpenSSL 0.9.8's EVP_SignFinal does not support ECDSA with SHA-2.
+	if (EVP_PKEY_type(pkey->type) == EVP_PKEY_EC)
+	{
+		unsigned char digest[EVP_MAX_MD_SIZE];
+		unsigned int digestLen;
+		EC_KEY *ecKey = EVP_PKEY_get1_EC_KEY(pkey);
+		result = ecKey != 0 && EVP_DigestFinal_ex(emc, digest, &digestLen) &&
+			ECDSA_sign(0, digest, (int)digestLen, signData.Ptr(), &len, ecKey);
+		if (ecKey) EC_KEY_free(ecKey);
+	}
+	else
+#endif
+	{
+		result = EVP_SignFinal(emc, signData.Ptr(), &len, pkey);
+	}
+    if (!result) {
 #if defined(SHOW_DEBUG)
 		printf("OpenSSLEngine.Signature: Error in EVP_SignFinal\r\n");
 #endif
@@ -1057,7 +1087,23 @@ Bool Net::OpenSSLEngine::SignatureVerify(NN<Crypto::Cert::X509Key> key, Crypto::
 		return false;
     }
 	Bool succ = false;
-	int res = EVP_VerifyFinal(emc, signData.Arr().Ptr(), (UInt32)signData.GetSize(), pkey);
+	int res;
+#if OPENSSL_VERSION_NUMBER < 0x10000000L
+	if (EVP_PKEY_type(pkey->type) == EVP_PKEY_EC)
+	{
+		unsigned char digest[EVP_MAX_MD_SIZE];
+		unsigned int digestLen;
+		EC_KEY *ecKey = EVP_PKEY_get1_EC_KEY(pkey);
+		res = -1;
+		if (ecKey && signData.GetSize() <= INT_MAX && EVP_DigestFinal_ex(emc, digest, &digestLen))
+			res = ECDSA_verify(0, digest, (int)digestLen, signData.Arr().Ptr(), (int)signData.GetSize(), ecKey);
+		if (ecKey) EC_KEY_free(ecKey);
+	}
+	else
+#endif
+	{
+		res = EVP_VerifyFinal(emc, signData.Arr().Ptr(), (UInt32)signData.GetSize(), pkey);
+	}
     if (res < 0) {
 #if defined(SHOW_DEBUG)
 		printf("OpenSSLEngine.SignatureVerify: Error in EVP_VerifyFinal: %d, %s\r\n", res, ERR_error_string(ERR_get_error(), 0));
@@ -1082,6 +1128,11 @@ UIntOS Net::OpenSSLEngine::Encrypt(NN<Crypto::Cert::X509Key> key, UnsafeArray<UI
 	{
 		return 0;
 	}
+#if OPENSSL_VERSION_NUMBER < 0x10000000L
+	UIntOS ret = OpenSSLEngine_LegacyRSA(pkey, encData, payload, rsaPadding, OpenSSLEngine_RSAOperation::Encrypt);
+	EVP_PKEY_free(pkey);
+	return ret;
+#else
 	EVP_PKEY_CTX *ctx;
 	ctx = EVP_PKEY_CTX_new(pkey, 0);
 	if (!ctx)
@@ -1117,6 +1168,7 @@ UIntOS Net::OpenSSLEngine::Encrypt(NN<Crypto::Cert::X509Key> key, UnsafeArray<UI
 	EVP_PKEY_CTX_free(ctx);
 	EVP_PKEY_free(pkey);
 	return (UIntOS)outlen;
+#endif
 }
 
 UIntOS Net::OpenSSLEngine::Decrypt(NN<Crypto::Cert::X509Key> key, UnsafeArray<UInt8> decData, Data::ByteArrayR  payload, Crypto::Encrypt::RSACipher::Padding rsaPadding)
@@ -1130,6 +1182,11 @@ UIntOS Net::OpenSSLEngine::Decrypt(NN<Crypto::Cert::X509Key> key, UnsafeArray<UI
 	{
 		return 0;
 	}
+#if OPENSSL_VERSION_NUMBER < 0x10000000L
+	UIntOS ret = OpenSSLEngine_LegacyRSA(pkey, decData, payload, rsaPadding, OpenSSLEngine_RSAOperation::Decrypt);
+	EVP_PKEY_free(pkey);
+	return ret;
+#else
 	EVP_PKEY_CTX *ctx;
 	ctx = EVP_PKEY_CTX_new(pkey, 0);
 	if (!ctx)
@@ -1166,6 +1223,7 @@ UIntOS Net::OpenSSLEngine::Decrypt(NN<Crypto::Cert::X509Key> key, UnsafeArray<UI
 	EVP_PKEY_CTX_free(ctx);
 	EVP_PKEY_free(pkey);
 	return (UIntOS)outlen;
+#endif
 }
 
 UIntOS Net::OpenSSLEngine::RSAPublicDecrypt(NN<Crypto::Cert::X509Key> key, UnsafeArray<UInt8> decData, Data::ByteArrayR payload, Crypto::Encrypt::RSACipher::Padding rsaPadding)
@@ -1175,6 +1233,11 @@ UIntOS Net::OpenSSLEngine::RSAPublicDecrypt(NN<Crypto::Cert::X509Key> key, Unsaf
 	{
 		return 0;
 	}
+#if OPENSSL_VERSION_NUMBER < 0x10000000L
+	UIntOS ret = OpenSSLEngine_LegacyRSA(pkey, decData, payload, rsaPadding, OpenSSLEngine_RSAOperation::PublicDecrypt);
+	EVP_PKEY_free(pkey);
+	return ret;
+#else
 	EVP_PKEY_CTX *ctx;
 	ctx = EVP_PKEY_CTX_new(pkey, 0);
 	if (!ctx)
@@ -1208,4 +1271,5 @@ UIntOS Net::OpenSSLEngine::RSAPublicDecrypt(NN<Crypto::Cert::X509Key> key, Unsaf
 	EVP_PKEY_CTX_free(ctx);
 	EVP_PKEY_free(pkey);
 	return (UIntOS)outlen;
+#endif
 }

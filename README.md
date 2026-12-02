@@ -34,6 +34,17 @@ cd build/FreeBSD_x64
 gmake smake
 ```
 
+## OpenSSL compatibility
+
+The OpenSSL engine supports legacy OpenSSL 0.9.8 as well as newer releases.
+OpenSSL 0.9.8 is obsolete and insecure; use a supported OpenSSL release where
+possible. On 0.9.8, TLS 1.1, TLS 1.2, DTLS 1.2, ALPN and TLS-specific RSA
+padding are unavailable, and ECDSA key generation requires OpenSSL 3.0 or
+later. Requests for unavailable protocol versions fail engine initialization.
+
+Run `smake TestSignature` and `smake TestSignatureEC`, then run the
+corresponding programs in `bin/`, to test RSA and EC signatures and keys.
+
 ## PDF parser tests
 
 In the Linux debug build, run `smake PDFParserTest` followed by

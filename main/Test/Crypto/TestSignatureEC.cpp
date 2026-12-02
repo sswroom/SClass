@@ -48,8 +48,25 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			
 			if (nnssl->SignatureVerify(key, Crypto::Hash::HashType::SHA256, CSTR("123456").ToByteArray(), Data::ByteArrayR(signData, signLen)))
 			{
-				printf("Signature verify success\r\n");
-				ret = 0;
+				UIntOS publicSize;
+				UnsafeArray<const UInt8> publicData;
+				const UInt8 curveOID[] = {0x2b, 0x81, 0x04, 0x00, 0x22};
+				if (key->GetECPublic(publicSize).SetTo(publicData))
+				{
+					NN<Crypto::Cert::X509Key> publicKey = Crypto::Cert::X509Key::FromECPublicKey(Data::ByteArrayR(publicData, publicSize), Data::ByteArrayR(curveOID, sizeof(curveOID)));
+					const UInt8 invalidPoint[] = {0x04};
+					NN<Crypto::Cert::X509Key> invalidKey = Crypto::Cert::X509Key::FromECPublicKey(Data::ByteArrayR(invalidPoint, sizeof(invalidPoint)), Data::ByteArrayR(curveOID, sizeof(curveOID)));
+					if (nnssl->SignatureVerify(publicKey, Crypto::Hash::HashType::SHA256, CSTR("123456").ToByteArray(), Data::ByteArrayR(signData, signLen)) &&
+						!nnssl->SignatureVerify(publicKey, Crypto::Hash::HashType::SHA256, CSTR("123457").ToByteArray(), Data::ByteArrayR(signData, signLen)) &&
+						!nnssl->SignatureVerify(invalidKey, Crypto::Hash::HashType::SHA256, CSTR("123456").ToByteArray(), Data::ByteArrayR(signData, signLen)))
+					{
+						ret = 0;
+					}
+					invalidKey.Delete();
+					publicKey.Delete();
+				}
+				if (ret != 0)
+					printf("Error in verifying with EC public key\r\n");
 			}
 			else
 			{
