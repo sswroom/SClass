@@ -41,6 +41,7 @@ AI::AISession::AISession(Text::CStringNN modelName, Text::CStringNN systemPrompt
 	this->hasInputTokens = false;
 	this->hasOutputTokens = false;
 	this->hasTotalTokens = false;
+	this->allowTools = true;
 	NEW_CLASSNN(this->chat, Net::OpenAIChatCompletion(this->modelName->ToCString()));
 	if (systemPrompt.leng > 0)
 	{
@@ -340,6 +341,13 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			result.Delete();
 			return nullptr;
 		}
+		if (!session->allowTools)
+		{
+			printf("SimpleAIAgent: tool calls returned for a session without tools\n");
+			response->EndUse();
+			result.Delete();
+			return nullptr;
+		}
 
 		Text::StringBuilderUTF8 rawMessage;
 		message->ToJSONString(rawMessage);
@@ -447,13 +455,14 @@ AI::SimpleAIAgent::~SimpleAIAgent()
 	this->modelName->Release();
 }
 
-NN<AI::AISession> AI::SimpleAIAgent::CreateSession(Text::CStringNN systemPrompt) const
+NN<AI::AISession> AI::SimpleAIAgent::CreateSession(Text::CStringNN systemPrompt, Bool withTools) const
 {
 	NN<AISession> session;
 	NEW_CLASSNN(session, AISession(this->modelName->ToCString(), systemPrompt));
+	session->allowTools = withTools;
 
 	UIntOS i = 0;
-	UIntOS toolCount = this->GetToolCount();
+	UIntOS toolCount = withTools ? this->GetToolCount() : 0;
 	while (i < toolCount)
 	{
 		NN<AI::AITool> skill;

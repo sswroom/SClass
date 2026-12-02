@@ -21,7 +21,7 @@ namespace AI
 		SimpleAIAgent(NN<Net::OpenAIClient> openAI, Text::CStringNN modelName);
 		virtual ~SimpleAIAgent();
 
-		virtual NN<AISession> CreateSession(Text::CStringNN systemPrompt) const;
+		virtual NN<AISession> CreateSession(Text::CStringNN systemPrompt, Bool withTools = true) const;
 		virtual Optional<Text::String> Ask(NN<AISession> session, Text::CStringNN question);
 		void SetMaxToolCalls(UIntOS maxToolCalls);
 	};

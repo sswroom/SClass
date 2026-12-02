@@ -15,7 +15,7 @@
 class TestAgent : public AI::AIAgent
 {
 public:
-	virtual NN<AI::AISession> CreateSession(Text::CStringNN systemPrompt) const
+	virtual NN<AI::AISession> CreateSession(Text::CStringNN systemPrompt, Bool withTools = true) const
 	{
 		NN<AI::AISession> session;
 		NEW_CLASSNN(session, AI::AISession(CSTR("test"), systemPrompt));

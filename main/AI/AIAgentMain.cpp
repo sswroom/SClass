@@ -29,6 +29,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	log.AddLogHandler(logHdlr, IO::LogHandler::LogLevel::Raw);
 	NN<IO::ConfigFile> cfg;
 	NN<DB::DBTool> db;
+	UIntOS maxSessCount = 16;
 	UIntOS maxToolCalls = 20;
 	if (!IO::Java::JavaProperties::ParseAppProp().SetTo(cfg))
 	{
@@ -83,6 +84,16 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		if (maxToolCalls == 0)
 		{
 			log.LogMessage(CSTR("Invalid value for max tool calls."), IO::LogHandler::LogLevel::Error);
+			db.Delete();
+			cfg.Delete();
+			return 1;
+		}
+	}
+	if (cfg->GetValue(CSTR("app.ai.max-sess-count")).SetTo(s) && s->ToUIntOS(maxSessCount))
+	{
+		if (maxSessCount == 0)
+		{
+			log.LogMessage(CSTR("Invalid value for max session count."), IO::LogHandler::LogLevel::Error);
 			db.Delete();
 			cfg.Delete();
 			return 1;
@@ -176,7 +187,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		{
 			sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("web"));
-			AI::AIAgentHandler agentHandler(agent, log, systemPrompt, CSTRP(sbuff, sptr), 4);
+			AI::AIAgentHandler agentHandler(agent, log, systemPrompt, CSTRP(sbuff, sptr), 4, maxSessCount);
 			Net::WebServer::WebListener listener(clif, nullptr, agentHandler, port, 60, 1, 4, CSTR("AIAgent/1.0"), false, Net::WebServer::KeepAlive::Default, true);
 			if (listener.IsError())
 			{

@@ -27,6 +27,7 @@ namespace AI
 		Bool hasInputTokens;
 		Bool hasOutputTokens;
 		Bool hasTotalTokens;
+		Bool allowTools;
 
 		static NN<Text::String> NewAISessionId();
 		void AddTurn(Text::CStringNN question, Text::CStringNN answer);

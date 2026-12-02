@@ -10,6 +10,7 @@ mcu:
 
 test:
 @AIAttachmentToolTest
+@AIAgentHandlerTest
 @GGUFModelTest
 @AIMapLayerToolTest
 @AISheetNoToolTest
@@ -341,6 +342,9 @@ AIAgent:
 @ConsoleStartup.o
 AIAgentTest:
 @AIAgentTest.o
+@ConsoleStartup.o
+AIAgentHandlerTest:
+@AIAgentHandlerTest.o
 @ConsoleStartup.o
 AICSysToolTest:
 @AICSysToolTest.o
@@ -1365,6 +1369,7 @@ GUITest9:
 
 AIAgentMain.o: ../../main/AI/AIAgentMain.cpp
 AIAgentTest.o: ../../main/AI/AIAgentTest.cpp
+AIAgentHandlerTest.o: ../../main/AI/AIAgentHandlerTest.cpp
 AICSysToolTest.o: ../../main/AI/AICSysToolTest.cpp
 AIMapLayerToolTest.o: ../../main/AI/AIMapLayerToolTest.cpp
 AISheetNoToolTest.o: ../../main/AI/AISheetNoToolTest.cpp

@@ -27,53 +27,92 @@ void __stdcall AI::AIAgentHandler::ProcessThread(NN<Sync::Thread> t)
 	NN<AIAgentHandler> me = t->GetUserObj().GetNN<AIAgentHandler>();
 	UIntOS i;
 	UIntOS j;
+	UIntOS currCount;
 	NN<AIRequest> aiReq;
 	Text::StringBuilderUTF8 sb;
 	while (!t->IsStopping())
 	{
 		Sync::MutexUsage mutUsage(me->reqMut);
-		i = 0;
-		j = me->requests.GetCount();
-		while (i < j)
+		currCount = 0;
+		i = me->requests.GetCount();
+		while (i-- > 0)
 		{
-			aiReq = me->requests.GetItemNoCheck(i);
-			if (aiReq->status == RequestStatus::Pending)
+			if (me->requests.GetItem(i).SetTo(aiReq))
 			{
-				aiReq->status = RequestStatus::Processing;
-				mutUsage.EndUse();
-				NN<Text::String> answer;
-				if (!me->agent->Ask(aiReq->session, aiReq->question->ToCString()).SetTo(answer))
+				if (aiReq->status == RequestStatus::Pending)
 				{
-					sb.ClearStr();
-					sb.AppendC(UTF8STRC("Failed to get answer for question: "));
-					sb.Append(aiReq->question);
-					me->log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Error);
-					mutUsage.BeginUse();
-					aiReq->status = RequestStatus::Failed;
-				}
-				else
-				{
-					mutUsage.BeginUse();
-					aiReq->answer = answer;
-					aiReq->status = RequestStatus::Completed;
+					aiReq->status = RequestStatus::Processing;
+					Bool needsTitle = aiReq->needsTitle;
+					aiReq->needsTitle = false;
+					mutUsage.EndUse();
+					if (needsTitle)
+					{
+						NN<AI::AISession> titleSession = me->agent->CreateSession(CSTR("Generate a short title for the user's question. Return only the title, without quotes or explanations. Do not use tools."), false);
+						NN<Text::String> title;
+						if (me->agent->Ask(titleSession, aiReq->question->ToCString()).SetTo(title))
+						{
+							Text::StringBuilderUTF8 titleText;
+							titleText.Append(title);
+							title->Release();
+							titleText.TrimWSCRLF();
+							j = titleText.IndexOf(CSTR("</think>"));
+							if (j != INVALID_INDEX)
+							{
+								titleText.SetSubstr(j + 8);
+								titleText.TrimWSCRLF();
+							}
+							if (titleText.GetLength() > 0)
+							{
+								mutUsage.BeginUse();
+								aiReq->title->Release();
+								aiReq->title = Text::String::New(titleText.ToCString());
+								mutUsage.EndUse();
+							}
+							else
+							{
+								me->log->LogMessage(CSTR("Failed to generate session title: empty response"), IO::LogHandler::LogLevel::Error);
+							}
+						}
+						else
+						{
+							me->log->LogMessage(CSTR("Failed to generate session title"), IO::LogHandler::LogLevel::Error);
+						}
+						titleSession.Delete();
+					}
+					NN<Text::String> answer;
+					if (!me->agent->Ask(aiReq->session, aiReq->question->ToCString()).SetTo(answer))
+					{
+						sb.ClearStr();
+						sb.AppendC(UTF8STRC("Failed to get answer for question: "));
+						sb.Append(aiReq->question);
+						me->log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Error);
+						mutUsage.BeginUse();
+						aiReq->status = RequestStatus::Failed;
+					}
+					else
+					{
+						mutUsage.BeginUse();
+						aiReq->answer = answer;
+						aiReq->status = RequestStatus::Completed;
 
-					sb.ClearStr();
-					sb.AppendC(UTF8STRC("Received answer, contains "));
-					UIntOS messageCount = aiReq->session->GetMessageCount();
-					sb.AppendUIntOS(messageCount);
-					sb.AppendC(UTF8STRC(" messages."));
-					me->log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Raw);
+						sb.ClearStr();
+						sb.AppendC(UTF8STRC("Received answer, contains "));
+						UIntOS messageCount = aiReq->session->GetMessageCount();
+						sb.AppendUIntOS(messageCount);
+						sb.AppendC(UTF8STRC(" messages."));
+						me->log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Raw);
+					}
 				}
-			}
-			if (aiReq->gotResult)
-			{
-				FreeAIRequest(aiReq);
-				me->requests.RemoveAt(i);
-				j--;
-			}
-			else
-			{
-				i++;
+
+				if (aiReq->status == RequestStatus::Completed || aiReq->status == RequestStatus::Failed)
+				{
+					currCount++;
+					if (currCount > me->maxSessCount)
+					{
+						me->requests.Remove(aiReq->requestId);
+						FreeAIRequest(aiReq);
+					}
+				}
 			}
 		}
 		mutUsage.EndUse();
@@ -84,6 +123,7 @@ void __stdcall AI::AIAgentHandler::ProcessThread(NN<Sync::Thread> t)
 void __stdcall AI::AIAgentHandler::FreeAIRequest(NN<AIRequest> req)
 {
 	req->question->Release();
+	req->title->Release();
 	req->session.Delete();
 	OPTSTR_DEL(req->answer);
 	req.Delete();
@@ -100,22 +140,68 @@ Bool __stdcall AI::AIAgentHandler::ReqFunc(NN<Net::WebServer::WebRequest> req, N
 	sb.AppendC(UTF8STRC("Received question: "));
 	sb.Append(q);
 	me->log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Raw);
-	NN<AIRequest> aiReq;
-	NEW_CLASSNN(aiReq, AIRequest());
-	aiReq->requestId = (UInt64)Data::DateTimeUtil::GetCurrTimeMillis();
-	aiReq->session = me->agent->CreateSession(me->systemPrompt->ToCString());
-	aiReq->question = q->Clone();
-	aiReq->answer = nullptr;
-	aiReq->status = RequestStatus::Pending;
-	aiReq->gotResult = false;
+	UInt64 requestId;
+	NN<Text::String> idStr;
+	if (req->GetHTTPFormStr(CSTR("id")).SetTo(idStr))
 	{
+		if (!idStr->ToUInt64(requestId))
+			return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
 		Sync::MutexUsage mutUsage(me->reqMut);
-		me->requests.Put(aiReq->requestId, aiReq);
+		NN<AIRequest> aiReq;
+		if (!me->requests.Get(requestId).SetTo(aiReq))
+			return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+		if (aiReq->status == RequestStatus::Pending || aiReq->status == RequestStatus::Processing)
+			return resp->ResponseError(req, Net::WebStatus::SC_CONFLICT);
+		aiReq->question->Release();
+		aiReq->question = q->Clone();
+		OPTSTR_DEL(aiReq->answer);
+		aiReq->answer = nullptr;
+		aiReq->status = RequestStatus::Pending;
+		aiReq->gotResult = false;
+	}
+	else
+	{
+		NN<AIRequest> aiReq;
+		NEW_CLASSNN(aiReq, AIRequest());
+		aiReq->requestId = (UInt64)Data::DateTimeUtil::GetCurrTimeMillis();
+		aiReq->session = me->agent->CreateSession(me->systemPrompt->ToCString());
+		aiReq->question = q->Clone();
+		aiReq->title = q->Clone();
+		aiReq->answer = nullptr;
+		aiReq->status = RequestStatus::Pending;
+		aiReq->gotResult = false;
+		aiReq->needsTitle = true;
+		{
+			Sync::MutexUsage mutUsage(me->reqMut);
+			while (me->requests.ContainsKey(aiReq->requestId))
+				aiReq->requestId++;
+			requestId = aiReq->requestId;
+			me->requests.Put(aiReq->requestId, aiReq);
+		}
 	}
 	me->thread.Notify();
 
 	Text::JSONBuilder json(Text::JSONBuilder::OT_OBJECT);
-	json.ObjectAddUInt64(CSTR("id"), aiReq->requestId);
+	json.ObjectAddUInt64(CSTR("id"), requestId);
+	return me->ResponseJSONStr(req, resp, 0, json.Build());
+}
+
+Bool __stdcall AI::AIAgentHandler::SessListFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+{
+	NN<AIAgentHandler> me = NN<AIAgentHandler>::ConvertFrom(svcHdlr);
+	Text::JSONBuilder json(Text::JSONBuilder::OT_ARRAY);
+	{
+		Sync::MutexUsage mutUsage(me->reqMut);
+		UIntOS i = me->requests.GetCount();
+		while (i-- > 0)
+		{
+			NN<AIRequest> aiReq = me->requests.GetItemNoCheck(i);
+			json.ArrayBeginObject();
+			json.ObjectAddStr(CSTR("title"), aiReq->title);
+			json.ObjectAddUInt64(CSTR("requestId"), aiReq->requestId);
+			json.ObjectEnd();
+		}
+	}
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
@@ -220,13 +306,15 @@ Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, 
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-AI::AIAgentHandler::AIAgentHandler(NN<AI::AIAgent> agent, NN<IO::LogTool> log, NN<Text::String> systemPrompt, Text::CStringNN webPath, UIntOS concurrCount) : WebServiceHandler(webPath), thread(ProcessThread, this, CSTR("AIAgent"))
+AI::AIAgentHandler::AIAgentHandler(NN<AI::AIAgent> agent, NN<IO::LogTool> log, NN<Text::String> systemPrompt, Text::CStringNN webPath, UIntOS concurrCount, UIntOS maxSessCount) : WebServiceHandler(webPath), thread(ProcessThread, this, CSTR("AIAgent"))
 {
 	this->agent = agent;
 	this->log = log;
+	this->maxSessCount = maxSessCount;
 	this->systemPrompt = systemPrompt->Clone();
 	this->AddService(CSTR("/api/req"), Net::WebUtil::RequestMethod::HTTP_POST, ReqFunc);
 	this->AddService(CSTR("/api/sess"), Net::WebUtil::RequestMethod::HTTP_POST, SessFunc);
+	this->AddService(CSTR("/api/sesslist"), Net::WebUtil::RequestMethod::HTTP_GET, SessListFunc);
 	this->thread.StartMulti(concurrCount);
 }
 

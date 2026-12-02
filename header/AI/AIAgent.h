@@ -18,7 +18,8 @@ namespace AI
 		AIAgent();
 		virtual ~AIAgent();
 
-		virtual NN<AISession> CreateSession(Text::CStringNN systemPrompt) const = 0;
+		// When withTools is false, the session must not invoke agent tools.
+		virtual NN<AISession> CreateSession(Text::CStringNN systemPrompt, Bool withTools = true) const = 0;
 		virtual Optional<Text::String> Ask(NN<AISession> session, Text::CStringNN question) = 0;
 		
 		Bool AddTool(NN<AITool> tool);
