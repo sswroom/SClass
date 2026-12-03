@@ -128,8 +128,28 @@ static Bool GetListEntry(NN<Text::JSONBase> json, UIntOS index, Text::CStringNN 
 	return value->Equals(title) && item->GetObjectInt64(CSTR("requestId")) == id;
 }
 
+static Bool TestTokenUsage()
+{
+	Net::OpenAIResult chat(200, CSTR("{\"usage\":{\"prompt_tokens\":120,\"completion_tokens\":30,\"total_tokens\":150}}"));
+	Net::OpenAIResult response(200, CSTR("{\"usage\":{\"input_tokens\":80,\"output_tokens\":20,\"total_tokens\":100}}"));
+	Net::OpenAIResult both(200, CSTR("{\"usage\":{\"input_tokens\":0,\"output_tokens\":0,\"prompt_tokens\":5,\"completion_tokens\":6}}"));
+	Net::OpenAIResult absent(200, CSTR("{}"));
+	Int64 value;
+	return chat.GetInputTokens(value) && value == 120 &&
+		chat.GetOutputTokens(value) && value == 30 &&
+		chat.GetTotalTokens(value) && value == 150 &&
+		response.GetInputTokens(value) && value == 80 &&
+		response.GetOutputTokens(value) && value == 20 &&
+		response.GetTotalTokens(value) && value == 100 &&
+		both.GetInputTokens(value) && value == 0 &&
+		both.GetOutputTokens(value) && value == 0 &&
+		!absent.GetInputTokens(value) && !absent.GetOutputTokens(value) && !absent.GetTotalTokens(value);
+}
+
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
+	if (!TestTokenUsage())
+		return 1;
 	Net::OSSocketFactory sockf(true);
 	Net::TCPClientFactory clif(sockf);
 	HandlerTestAgent agent;
@@ -148,6 +168,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Int64 id = json->GetValueAsInt64(CSTR("id"));
 	json->EndUse();
 	Bool started = !agent.titleStarted.Wait(Data::Duration(5000));
+	Data::Timestamp titleWaitStart = Data::Timestamp::Now();
 	Text::StringBuilderUTF8 form;
 	Text::StringBuilderUTF8 post;
 	form.AppendC(UTF8STRC("q=next&id="));
@@ -160,6 +181,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		ok = GetListEntry(json, 0, CSTR("hello"), id);
 		json->EndUse();
 	}
+	Sync::SimpleThread::Sleep(600);
 	agent.titleContinue.Set();
 	if (!ok || !started || !busy || id == 0)
 		return 1;
@@ -182,13 +204,35 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		json->EndUse();
 		if (!generated) Sync::SimpleThread::Sleep(10);
 	}
-	if (!generated || !Request(clif, sockf, listener, handler, CSTR("POST /api/req HTTP/1.1\r\nHost: test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 6\r\n\r\nq=fail")).SetTo(json))
+	if (!generated)
+		return 1;
+	form.ClearStr();
+	form.AppendC(UTF8STRC("id="));
+	form.AppendI64(id);
+	Text::StringBuilderUTF8 sessRequest;
+	BuildPost(sessRequest, CSTR("/api/sess"), form.ToCString());
+	Bool firstCompleted = false;
+	for (UIntOS i = 0; i < 600 && !firstCompleted; i++)
+	{
+		if (!Request(clif, sockf, listener, handler, sessRequest.ToCString()).SetTo(json))
+			return 1;
+		NN<Text::String> status;
+		firstCompleted = json->GetValueString(CSTR("status")).SetTo(status) && status->Equals(UTF8STRC("Completed"));
+		if (firstCompleted)
+		{
+			Int64 elapsed = (Data::Timestamp::Now() - titleWaitStart).GetTotalMS();
+			Int64 consumed;
+			ok = json->GetValueAsInt64(CSTR("timeConsumed"), consumed) && consumed < elapsed - 400;
+		}
+		json->EndUse();
+		if (!firstCompleted) Sync::SimpleThread::Sleep(10);
+	}
+	if (!firstCompleted || !ok || !Request(clif, sockf, listener, handler, CSTR("POST /api/req HTTP/1.1\r\nHost: test\r\nContent-Type: application/x-www-form-urlencoded\r\nContent-Length: 6\r\n\r\nq=fail")).SetTo(json))
 		return 1;
 	Int64 failedId = json->GetValueAsInt64(CSTR("id"));
 	json->EndUse();
 	if (failedId == 0 || failedId == id)
 		return 1;
-	Text::StringBuilderUTF8 sessRequest;
 	form.ClearStr();
 	form.AppendC(UTF8STRC("id="));
 	form.AppendI64(failedId);

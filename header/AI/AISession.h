@@ -38,6 +38,7 @@ namespace AI
 		~AISession();
 		Text::CStringNN GetSessionId() const;
 		NN<Text::String> GetText() const;
+		// Usage is cumulative across all model calls in this session, including tool rounds.
 		Bool GetInputTokens(OutParam<Int64> inputTokens) const;
 		Bool GetOutputTokens(OutParam<Int64> outputTokens) const;
 		Bool GetTotalTokens(OutParam<Int64> totalTokens) const;

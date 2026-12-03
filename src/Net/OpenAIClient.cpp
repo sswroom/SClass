@@ -1051,12 +1051,14 @@ Double Net::OpenAIResult::GetTemperature() const
 
 Bool Net::OpenAIResult::GetInputTokens(OutParam<Int64> inputTokens) const
 {
-	return this->GetJSONInt64(CSTR("usage.input_tokens"), inputTokens);
+	return this->GetJSONInt64(CSTR("usage.input_tokens"), inputTokens) ||
+		this->GetJSONInt64(CSTR("usage.prompt_tokens"), inputTokens);
 }
 
 Bool Net::OpenAIResult::GetOutputTokens(OutParam<Int64> outputTokens) const
 {
-	return this->GetJSONInt64(CSTR("usage.output_tokens"), outputTokens);
+	return this->GetJSONInt64(CSTR("usage.output_tokens"), outputTokens) ||
+		this->GetJSONInt64(CSTR("usage.completion_tokens"), outputTokens);
 }
 
 Bool Net::OpenAIResult::GetTotalTokens(OutParam<Int64> totalTokens) const

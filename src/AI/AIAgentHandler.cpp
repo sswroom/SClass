@@ -79,6 +79,7 @@ void __stdcall AI::AIAgentHandler::ProcessThread(NN<Sync::Thread> t)
 						}
 						titleSession.Delete();
 					}
+					Data::Timestamp startTime = Data::Timestamp::Now();
 					NN<Text::String> answer;
 					if (!me->agent->Ask(aiReq->session, aiReq->question->ToCString()).SetTo(answer))
 					{
@@ -88,12 +89,14 @@ void __stdcall AI::AIAgentHandler::ProcessThread(NN<Sync::Thread> t)
 						me->log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Error);
 						mutUsage.BeginUse();
 						aiReq->status = RequestStatus::Failed;
+						aiReq->timeConsumed += Data::Timestamp::Now() - startTime;
 					}
 					else
 					{
 						mutUsage.BeginUse();
 						aiReq->answer = answer;
 						aiReq->status = RequestStatus::Completed;
+						aiReq->timeConsumed += Data::Timestamp::Now() - startTime;
 
 						sb.ClearStr();
 						sb.AppendC(UTF8STRC("Received answer, contains "));
@@ -171,6 +174,7 @@ Bool __stdcall AI::AIAgentHandler::ReqFunc(NN<Net::WebServer::WebRequest> req, N
 		aiReq->status = RequestStatus::Pending;
 		aiReq->gotResult = false;
 		aiReq->needsTitle = true;
+		aiReq->timeConsumed = 0;
 		{
 			Sync::MutexUsage mutUsage(me->reqMut);
 			while (me->requests.ContainsKey(aiReq->requestId))
@@ -247,6 +251,7 @@ Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, 
 				json.ObjectAddInt64(CSTR("totalTokens"), totalTokens);
 			json.ObjectEnd();
 		}
+		json.ObjectAddInt64(CSTR("timeConsumed"), aiReq->timeConsumed.GetTotalMS());
 	}
 	json.ObjectBeginArray(CSTR("session"));
 	UIntOS count = aiReq->session->GetMessageCount();

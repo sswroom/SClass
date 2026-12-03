@@ -29,6 +29,7 @@ namespace AI
 			RequestStatus status;
 			Bool gotResult;
 			Bool needsTitle;
+			Data::Duration timeConsumed;
 		};
 
 		NN<AI::AIAgent> agent;
