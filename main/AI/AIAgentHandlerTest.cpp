@@ -47,6 +47,8 @@ public:
 			this->answerContinue.Wait();
 		}
 		Bool continued = !session->GetDataText().IsNull();
+		if (question.Equals(UTF8STRC("hello")) || question.Equals(UTF8STRC("fail")))
+			session->SetMapLayer(CSTR("roads"), CSTR("WMS"), CSTR("https://example.com/wms?layers=roads"), CSTR("kind='A'"));
 		session->SetDataText(question);
 		NN<Net::OpenAIMessage> userMessage;
 		NN<Net::OpenAIMessage> answerMessage;
@@ -222,7 +224,16 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		{
 			Int64 elapsed = (Data::Timestamp::Now() - titleWaitStart).GetTotalMS();
 			Int64 consumed;
-			ok = json->GetValueAsInt64(CSTR("timeConsumed"), consumed) && consumed < elapsed - 400;
+			NN<Text::JSONArray> layers;
+			NN<Text::JSONObject> layer;
+			NN<Text::String> value;
+			ok = json->GetValueAsInt64(CSTR("timeConsumed"), consumed) && consumed < elapsed - 400 &&
+				json->GetValueArray(CSTR("layers")).SetTo(layers) && layers->GetArrayLength() == 1 &&
+				layers->GetArrayObject(0).SetTo(layer) &&
+				layer->GetObjectString(CSTR("name")).SetTo(value) && value->Equals(UTF8STRC("roads")) &&
+				layer->GetObjectString(CSTR("type")).SetTo(value) && value->Equals(UTF8STRC("WMS")) &&
+				layer->GetObjectString(CSTR("url")).SetTo(value) && value->Equals(UTF8STRC("https://example.com/wms?layers=roads")) &&
+				layer->GetObjectString(CSTR("cql")).SetTo(value) && value->Equals(UTF8STRC("kind='A'"));
 		}
 		json->EndUse();
 		if (!firstCompleted) Sync::SimpleThread::Sleep(10);
@@ -264,9 +275,11 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	{
 		NN<Text::String> status;
 		NN<Text::String> question;
+		NN<Text::JSONArray> layers;
 		ok = ok && json->GetValueString(CSTR("status")).SetTo(status) && status->Equals(UTF8STRC("Processing")) &&
 			json->GetValueString(CSTR("question")).SetTo(question) && question->Equals(UTF8STRC("next")) &&
-			json->GetValueString(CSTR("answer")).IsNull();
+			json->GetValueString(CSTR("answer")).IsNull() &&
+			json->GetValueArray(CSTR("layers")).SetTo(layers) && layers->GetArrayLength() == 1;
 		json->EndUse();
 	}
 	else

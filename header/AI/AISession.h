@@ -2,6 +2,8 @@
 #define _SM_AI_AISESSION
 #include "Data/ArrayListStringNN.h"
 #include "Net/OpenAIClient.h"
+#include "Sync/Mutex.h"
+#include "Text/JSONBuilder.h"
 
 namespace AI
 {
@@ -14,11 +16,20 @@ namespace AI
 		friend class AIAgent;
 
 	private:
+		struct MapLayer
+		{
+			NN<Text::String> name;
+			NN<Text::String> type;
+			NN<Text::String> url;
+			Optional<Text::String> cql;
+		};
 		NN<Text::String> sessionId;
 		NN<Text::String> modelName;
 		NN<Net::OpenAIChatCompletion> chat;
 		Data::ArrayListStringNN sessionLines;
 		Data::ArrayListStringNN attachments;
+		Data::ArrayListNN<MapLayer> mapLayers;
+		Sync::Mutex mapLayersMut;
 		Optional<Text::String> dataText;
 		Data::ArrayListNN<Net::OpenAIMessage> pendingFiles;
 		Int64 inputTokens;
@@ -48,6 +59,10 @@ namespace AI
 		Optional<Text::String> GetAttachment(UIntOS index) const;
 		void AddAttachment(NN<Text::String> attachment);
 		Bool RemoveAttachment(UIntOS index);
+		void SetMapLayer(Text::CStringNN name, Text::CStringNN type, Text::CStringNN url, Text::CString cql);
+		Bool RemoveMapLayer(Text::CStringNN name);
+		void ClearMapLayers();
+		Bool AppendMapLayers(NN<Text::JSONBuilder> json) const;
 		// The returned string is owned by the session and changes with each tool invocation.
 		Optional<Text::String> GetDataText() const;
 		void SetDataText(Text::CStringNN text);

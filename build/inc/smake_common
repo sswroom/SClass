@@ -13,6 +13,7 @@ test:
 @AIAgentHandlerTest
 @GGUFModelTest
 @AIMapLayerToolTest
+@AIMapSourceToolTest
 @AISheetNoToolTest
 @TestAdler32
 @TestAES128
@@ -351,6 +352,9 @@ AICSysToolTest:
 @ConsoleStartup.o
 AIMapLayerToolTest:
 @AIMapLayerToolTest.o
+@ConsoleStartup.o
+AIMapSourceToolTest:
+@AIMapSourceToolTest.o
 @ConsoleStartup.o
 AISheetNoToolTest:
 @AISheetNoToolTest.o
@@ -1372,6 +1376,7 @@ AIAgentTest.o: ../../main/AI/AIAgentTest.cpp
 AIAgentHandlerTest.o: ../../main/AI/AIAgentHandlerTest.cpp
 AICSysToolTest.o: ../../main/AI/AICSysToolTest.cpp
 AIMapLayerToolTest.o: ../../main/AI/AIMapLayerToolTest.cpp
+AIMapSourceToolTest.o: ../../main/AI/MapSourceToolTest.cpp
 AISheetNoToolTest.o: ../../main/AI/AISheetNoToolTest.cpp
 AISheetNoArchiveTest.o: ../../main/AI/AISheetNoArchiveTest.cpp
 AIAttachmentToolTest.o: ../../main/AI/AIAttachmentToolTest.cpp
@@ -1725,6 +1730,8 @@ AI/AICSysTool.h:
 @AICSysTool.o
 AI/AIMapLayerTool.h:
 @AIMapLayerTool.o
+AI/AIMapSourceTool.h:
+@AIMapSourceTool.o
 AI/AINowTool.h:
 @AINowTool.o
 AI/AIReadDBTool.h:
