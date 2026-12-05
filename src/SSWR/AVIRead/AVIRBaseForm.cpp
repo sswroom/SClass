@@ -54,6 +54,7 @@
 #include "SSWR/AVIRead/AVIRBYDC9RForm.h"
 #include "SSWR/AVIRead/AVIRCalculator1Form.h"
 #include "SSWR/AVIRead/AVIRCameraControlForm.h"
+#include "SSWR/AVIRead/AVIRCangjieDataForm.h"
 #include "SSWR/AVIRead/AVIRCaptureDevForm.h"
 #include "SSWR/AVIRead/AVIRCAUtilForm.h"
 #include "SSWR/AVIRead/AVIRCertTextForm.h"
@@ -291,6 +292,7 @@
 #include "SSWR/AVIRead/AVIRWSDListenerForm.h"
 #include "SSWR/AVIRead/AVIRXMLWalkForm.h"
 #include "SSWR/SHPConv/SHPConvMainForm.h"
+#include "Text/CangjieData.h"
 #include "Text/MyStringW.h"
 #include "UI/GUIFileDialog.h"
 #include "UI/GUIFolderDialog.h"
@@ -584,7 +586,8 @@ typedef enum
 	MNU_OPEN_CONFIG,
 	MNU_REDIS_CONN,
 	MNU_OSM_TILE_GENERATOR,
-	MNU_NET_ATTACK_DETECTOR
+	MNU_NET_ATTACK_DETECTOR,
+	MNU_CANGJIE
 } MenuItems;
 
 void __stdcall SSWR::AVIRead::AVIRBaseForm::FileHandler(AnyType userObj, Data::DataArray<NN<Text::String>> files)
@@ -703,7 +706,9 @@ SSWR::AVIRead::AVIRBaseForm::AVIRBaseForm(Optional<UI::GUIClientControl> parent,
 #if defined(WIN32)
 	mnu->AddItem(CSTR("WMI Browser"), MNU_WMI, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 #endif
-	mnu->AddItem(CSTR("Chinese"), MNU_CHINESE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	mnu2 = mnu->AddSubMenu(CSTR("Chinese"));
+	mnu2->AddItem(CSTR("Chinese"), MNU_CHINESE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	mnu2->AddItem(CSTR("Cangjie Data"), MNU_CANGJIE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu2 = mnu->AddSubMenu(CSTR("GUI"));
 	mnu2->AddItem(CSTR("Clipboard Viewer"), MNU_CLIPBOARD_VIEWER, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu2->AddItem(CSTR("Drag Drop Viewer"), MNU_DRAG_DROP, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
@@ -3399,6 +3404,15 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 		{
 			NN<SSWR::AVIRead::AVIRNetAttackDetectorForm> frm;
 			NEW_CLASSNN(frm, SSWR::AVIRead::AVIRNetAttackDetectorForm(nullptr, this->ui, this->core));
+			this->core->ShowForm(frm);
+		}
+		break;
+	case MNU_CANGJIE:
+		{
+			NN<Text::CangjieData> data;
+			NEW_CLASSNN(data, Text::CangjieData(CSTR("Untitled.cjd")));
+			NN<SSWR::AVIRead::AVIRCangjieDataForm> frm;
+			NEW_CLASSNN(frm, SSWR::AVIRead::AVIRCangjieDataForm(nullptr, this->ui, this->core, data));
 			this->core->ShowForm(frm);
 		}
 		break;

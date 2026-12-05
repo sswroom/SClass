@@ -1289,8 +1289,10 @@ GTKDrawEngine.o: ../../src/Media/GTKDrawEngine.cpp
 #$@($(PKG-CONFIG) --exists gtk4) `$(PKG-CONFIG) --cflags gtk4`
 #$@!($(PKG-CONFIG) --exists gtk4) `$(PKG-CONFIG) --cflags gtk+-3.0`
 $`$(PKG-CONFIG) --cflags gtk+-3.0`
+!`$(PKG-CONFIG) --libs pangocairo`
 GTKDrawEngineNoGDK.o: ../../src/Media/GTKDrawEngine.cpp
-!-lcairo
+$`$(PKG-CONFIG) --cflags pangocairo`
+!`$(PKG-CONFIG) --libs pangocairo`
 H264Parser.o: ../../src/Media/H264Parser.cpp
 H265Parser.o: ../../src/Media/H265Parser.cpp
 HTRecFile.o: ../../src/Media/HTRecFile.cpp
@@ -2182,6 +2184,7 @@ AVIRChromeDevToolsForm.o: ../../src/SSWR/AVIRead/AVIRChromeDevToolsForm.cpp
 AVIRClipboardViewerForm.o: ../../src/SSWR/AVIRead/AVIRClipboardViewerForm.cpp
 AVIRCodeImageGenForm.o: ../../src/SSWR/AVIRead/AVIRCodeImageGenForm.cpp
 AVIRCodePageForm.o: ../../src/SSWR/AVIRead/AVIRCodePageForm.cpp
+AVIRCangjieDataForm.o: ../../src/SSWR/AVIRead/AVIRCangjieDataForm.cpp
 AVIRCodeProjectForm.o: ../../src/SSWR/AVIRead/AVIRCodeProjectForm.cpp
 AVIRColorCustomForm.o: ../../src/SSWR/AVIRead/AVIRColorCustomForm.cpp
 AVIRColorSettingForm.o: ../../src/SSWR/AVIRead/AVIRColorSettingForm.cpp
@@ -2607,6 +2610,7 @@ ThreadUtilW.o: ../../src/Sync/ThreadUtilW.cpp
 TestModem.o: ../../src/Test/TestModem.cpp
 TestSIM7000.o: ../../src/Test/TestSIM7000.cpp
 
+CangjieData.o: ../../src/Text/CangjieData.cpp
 CPPText.o: ../../src/Text/CPPText.cpp
 CharUtil.o: ../../src/Text/CharUtil.cpp
 ChineseInfo.o: ../../src/Text/ChineseInfo.cpp
@@ -2632,6 +2636,7 @@ MyStringW.o: ../../src/Text/MyStringW.cpp
 PString.o: ../../src/Text/PString.cpp
 RegEx.o: ../../src/Text/RegEx.cpp
 ReportBuilder.o: ../../src/Text/ReportBuilder.cpp
+RIMEDictImporter.o: ../../src/Text/RIMEDictImporter.cpp
 SearchIndexer.o: ../../src/Text/SearchIndexer.cpp
 SMSMessage.o: ../../src/Text/SMSMessage.cpp
 SMSUserData.o: ../../src/Text/SMSUserData.cpp

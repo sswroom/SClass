@@ -34,6 +34,11 @@ cd build/FreeBSD_x64
 gmake smake
 ```
 
+GTKDrawEngine uses PangoCairo for text shaping and font fallback; its
+development files must be available through `pkg-config`. In the Linux debug
+build, run `smake GTKDrawEngineTest` and `./bin/GTKDrawEngineTest` for its
+headless text-rendering regression test.
+
 ## OpenSSL compatibility
 
 The OpenSSL engine supports legacy OpenSSL 0.9.8 as well as newer releases.

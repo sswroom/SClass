@@ -19,8 +19,39 @@
 #else
 #include <gdk/gdk.h>
 #endif
+#include <pango/pangocairo.h>
 #include <stdio.h>
 //#define VERBOSE
+
+static PangoLayout *GTKDrawEngine_CreateTextLayout(cairo_t *cr, NN<Media::GTKDrawFont> font, Text::CStringNN str)
+{
+	if (str.leng > G_MAXINT || !g_utf8_validate((const Char*)str.v.Ptr(), (gssize)str.leng, 0))
+	{
+		fprintf(stderr, "GTKDrawEngine: Invalid or oversized UTF-8 text\n");
+		return 0;
+	}
+	PangoLayout *layout = pango_cairo_create_layout(cr);
+	PangoFontDescription *desc = pango_font_description_new();
+	pango_font_description_set_family(desc, (const Char*)font->GetFontName()->v.Ptr());
+	pango_font_description_set_absolute_size(desc, font->GetHeight() * PANGO_SCALE);
+	pango_font_description_set_weight(desc, font->GetFontWeight() == CAIRO_FONT_WEIGHT_BOLD ? PANGO_WEIGHT_BOLD : PANGO_WEIGHT_NORMAL);
+	pango_font_description_set_style(desc, font->GetFontSlant() == CAIRO_FONT_SLANT_ITALIC ? PANGO_STYLE_ITALIC : (font->GetFontSlant() == CAIRO_FONT_SLANT_OBLIQUE ? PANGO_STYLE_OBLIQUE : PANGO_STYLE_NORMAL));
+	pango_layout_set_font_description(layout, desc);
+	pango_font_description_free(desc);
+	pango_layout_set_single_paragraph_mode(layout, TRUE);
+	pango_layout_set_text(layout, (const Char*)str.v.Ptr(), (int)str.leng);
+	return layout;
+}
+
+static Math::Size2DDbl GTKDrawEngine_GetLayoutSize(PangoLayout *layout)
+{
+	PangoRectangle ink;
+	PangoRectangle logical;
+	pango_layout_get_pixel_extents(layout, &ink, &logical);
+	int width = logical.width > ink.x + ink.width ? logical.width : ink.x + ink.width;
+	int height = logical.height > ink.y + ink.height ? logical.height : ink.y + ink.height;
+	return Math::Size2DDbl(width + 2.0, height + 2.0);
+}
 
 Media::GTKDrawEngine::GTKDrawEngine() : iab(nullptr, true)
 {
@@ -720,10 +751,13 @@ Bool Media::GTKDrawImage::DrawString(Math::Coord2DDbl tl, Text::CStringNN str, N
 {
 	NN<GTKDrawFont> font = NN<GTKDrawFont>::ConvertFrom(f);
 	NN<GTKDrawBrush> brush = NN<GTKDrawBrush>::ConvertFrom(b);
-	font->Init(this->cr);
+	PangoLayout *layout = GTKDrawEngine_CreateTextLayout((cairo_t*)this->cr, font, str);
+	if (!layout)
+		return false;
 	brush->Init(this->cr);
-	cairo_move_to((cairo_t *)this->cr, tl.x + IntOS2Double(this->tl.x), tl.y + font->GetHeight() * 0.8 + 1 + IntOS2Double(this->tl.y));
-	cairo_show_text((cairo_t *)this->cr, (const Char*)str.v.Ptr());
+	cairo_move_to((cairo_t *)this->cr, tl.x + IntOS2Double(this->tl.x), tl.y + IntOS2Double(this->tl.y));
+	pango_cairo_show_layout((cairo_t *)this->cr, layout);
+	g_object_unref(layout);
 	return true;
 }
 
@@ -737,17 +771,17 @@ Bool Media::GTKDrawImage::DrawStringRot(Math::Coord2DDbl center, Text::CStringNN
 	NN<GTKDrawFont> font = NN<GTKDrawFont>::ConvertFrom(f);
 	NN<GTKDrawBrush> brush = NN<GTKDrawBrush>::ConvertFrom(b);
 	Double angleR = -angleDegree * Math::PI / 180;
-	cairo_text_extents_t extents;
-	font->Init(this->cr);
+	PangoLayout *layout = GTKDrawEngine_CreateTextLayout((cairo_t*)this->cr, font, str);
+	if (!layout)
+		return false;
 	brush->Init(this->cr);
-	Double cVal = Math_Cos(angleR);
-	Double sVal = Math_Sin(angleR);
-	Double dist = font->GetHeight() * 0.8 + 1;
-	cairo_text_extents((cairo_t *)this->cr, (const Char*)str.v.Ptr(), &extents);
-	cairo_move_to((cairo_t *)this->cr, center.x - dist * sVal + IntOS2Double(this->tl.x), center.y + dist * cVal + IntOS2Double(this->tl.y));
+	cairo_save((cairo_t *)this->cr);
+	cairo_translate((cairo_t *)this->cr, center.x + IntOS2Double(this->tl.x), center.y + IntOS2Double(this->tl.y));
 	cairo_rotate((cairo_t *)this->cr, angleR);
-	cairo_show_text((cairo_t *)this->cr, (const Char*)str.v.Ptr());
-	cairo_rotate((cairo_t *)this->cr, -angleR);
+	cairo_move_to((cairo_t *)this->cr, 0, 0);
+	pango_cairo_show_layout((cairo_t *)this->cr, layout);
+	cairo_restore((cairo_t *)this->cr);
+	g_object_unref(layout);
 	return true;
 }
 
@@ -772,11 +806,13 @@ Bool Media::GTKDrawImage::DrawStringB(Math::Coord2DDbl tl, Text::CStringNN str, 
 	IntOS dwidth;
 	IntOS dheight;
 
-	cairo_text_extents_t extents;
-	font->Init(this->cr);
-	cairo_text_extents((cairo_t *)this->cr, (const Char*)str.v.Ptr(), &extents);
-	sz[0] = (UInt32)Double2Int32(extents.width + 2);
-	sz[1] = (UInt32)Double2Int32(extents.height + 2);
+	PangoLayout *layout = GTKDrawEngine_CreateTextLayout((cairo_t*)this->cr, font, str);
+	if (!layout)
+		return false;
+	Math::Size2DDbl textSize = GTKDrawEngine_GetLayoutSize(layout);
+	g_object_unref(layout);
+	sz[0] = (UInt32)Double2Int32(textSize.x);
+	sz[1] = (UInt32)Double2Int32(textSize.y);
 	dwidth = (IntOS)this->info.dispSize.x - px;
 	dheight = (IntOS)this->info.dispSize.y - py;
 
@@ -1385,7 +1421,7 @@ NN<Media::DrawFont> Media::GTKDrawImage::CloneFont(NN<DrawFont> f)
 	Double height = fnt->GetHeight();
 	IntOS fontWeight = fnt->GetFontWeight();
 	IntOS fontSlant = fnt->GetFontSlant();
-	NEW_CLASSNN(fnt, Media::GTKDrawFont(fname, height, fontWeight, fontSlant));
+	NEW_CLASSNN(fnt, Media::GTKDrawFont(fname, height, fontSlant, fontWeight));
 	return fnt;
 }
 
@@ -1410,10 +1446,12 @@ void Media::GTKDrawImage::DelFont(NN<DrawFont> f)
 Math::Size2DDbl Media::GTKDrawImage::GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt)
 {
 	NN<GTKDrawFont> font = NN<GTKDrawFont>::ConvertFrom(fnt);
-	cairo_text_extents_t extents;
-	font->Init(this->cr);
-	cairo_text_extents((cairo_t *)this->cr, (const Char*)txt.v.Ptr(), &extents);
-	return Math::Size2DDbl(extents.width + 2, font->GetHeight() + 2);
+	PangoLayout *layout = GTKDrawEngine_CreateTextLayout((cairo_t*)this->cr, font, txt);
+	if (!layout)
+		return Math::Size2DDbl(0, 0);
+	Math::Size2DDbl size = GTKDrawEngine_GetLayoutSize(layout);
+	g_object_unref(layout);
+	return size;
 }
 
 void Media::GTKDrawImage::SetTextAlign(DrawEngine::DrawPos pos)

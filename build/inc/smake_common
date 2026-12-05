@@ -9,6 +9,7 @@ mcu:
 @MCU_SIM7000
 
 test:
+@CangjieDataTest
 @AIAttachmentToolTest
 @AIAgentHandlerTest
 @GGUFModelTest
@@ -363,6 +364,9 @@ AIAttachmentToolTest:
 @ConsoleStartup.o
 GGUFModelTest:
 @GGUFModelTest.o
+@ConsoleStartup.o
+CangjieDataTest:
+@CangjieDataTest.o
 @ConsoleStartup.o
 AIReadDBToolTest:
 @AIReadDBToolTest.o
@@ -821,6 +825,9 @@ AudioDeviceTest:
 @ConsoleStartup.o
 DrawRotTest:
 @DrawRotTest.o
+@ConsoleStartup.o
+GTKDrawEngineTest:
+@GTKDrawEngineTest.o
 @ConsoleStartup.o
 GUIExportJPG:
 @GUIExportJPG.o
@@ -1376,6 +1383,7 @@ AISheetNoToolTest.o: ../../main/AI/AISheetNoToolTest.cpp
 AISheetNoArchiveTest.o: ../../main/AI/AISheetNoArchiveTest.cpp
 AIAttachmentToolTest.o: ../../main/AI/AIAttachmentToolTest.cpp
 GGUFModelTest.o: ../../main/AI/GGUFModelTest.cpp
+CangjieDataTest.o: ../../main/Text/CangjieDataTest.cpp
 AIReadDBToolTest.o: ../../main/AI/AIReadDBToolTest.cpp
 Adler32Speed.o: ../../main/CryptoTest/Adler32Speed.cpp
 Adler32Test.o: ../../main/CryptoTest/Adler32Test.cpp
@@ -1522,6 +1530,9 @@ MCU_SerialEcho.o: ../../main/MCU/MCU_SerialEcho.cpp
 MCU_SIM7000.o: ../../main/MCU/MCU_SIM7000.cpp
 AudioDeviceTest.o: ../../main/Media/AudioDeviceTest.cpp
 DrawRotTest.o: ../../main/Media/DrawRotTest.cpp
+GTKDrawEngineTest.o: ../../main/Media/GTKDrawEngineTest.cpp
+$`$(PKG-CONFIG) --cflags pangocairo`
+!`$(PKG-CONFIG) --libs pangocairo`
 GUIExportJPG.o: ../../main/Media/GUIExportJPG.cpp
 HEIFParserTest.o: ../../main/Media/HEIFParserTest.cpp
 ImageCopyTest.o: ../../main/Media/ImageCopyTest.cpp
@@ -4812,6 +4823,8 @@ SSWR/AVIRead/AVIRCodeImageGenForm.h:
 @AVIRCodeImageGenForm.o
 SSWR/AVIRead/AVIRCodePageForm.h:
 @AVIRCodePageForm.o
+SSWR/AVIRead/AVIRCangjieDataForm.h:
+@AVIRCangjieDataForm.o
 SSWR/AVIRead/AVIRCodeProjectForm.h:
 @AVIRCodeProjectForm.o
 SSWR/AVIRead/AVIRColorCustomForm.h:
@@ -5643,6 +5656,8 @@ Test/TestModem.h:
 Test/TestSIM7000.h:
 @TestSIM7000.o
 
+Text/CangjieData.h:
+@CangjieData.o
 Text/CPPText.h:
 @CPPText.o
 Text/CharUtil.h:
@@ -5698,6 +5713,8 @@ Text/RegEx.h:
 @RegEx.o
 Text/ReportBuilder.h:
 @ReportBuilder.o
+Text/RIMEDictImporter.h:
+@RIMEDictImporter.o
 Text/SearchIndexer.h:
 @SearchIndexer.o
 Text/SMSMessage.h:

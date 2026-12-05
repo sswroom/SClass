@@ -42,8 +42,9 @@ namespace IO
 		ConfigFile,
 		Model3D,
 		GGUFModel,
+		CangjieData,
 
-		LastType = GGUFModel
+		LastType = CangjieData
 	};
 
 	Text::CStringNN ParserTypeGetName(ParserType pt);

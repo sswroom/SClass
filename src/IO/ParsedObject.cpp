@@ -74,6 +74,8 @@ Text::CStringNN IO::ParserTypeGetName(ParserType pt)
 		return CSTR("Model3D");
 	case ParserType::GGUFModel:
 		return CSTR("GGUFModel");
+	case ParserType::CangjieData:
+		return CSTR("CangjieData");
 	case ParserType::Unknown:
 	default:
 		return CSTR("Unknwon");

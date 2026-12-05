@@ -6,6 +6,7 @@
 #include "IO/StmData/MemoryDataCopy.h"
 #include "SSWR/AVIRead/AVIRASN1DataForm.h"
 #include "SSWR/AVIRead/AVIRBTScanLogForm.h"
+#include "SSWR/AVIRead/AVIRCangjieDataForm.h"
 #include "SSWR/AVIRead/AVIRCesiumTileForm.h"
 #include "SSWR/AVIRead/AVIRCodeProjectForm.h"
 #include "SSWR/AVIRead/AVIRConfigForm.h"
@@ -317,6 +318,11 @@ void SSWR::AVIRead::AVIRCoreWin::OpenObject(NN<IO::ParsedObject> pobj)
 			InitForm(frm);
 			frm->Show();
 		}
+		break;
+	case IO::ParserType::CangjieData:
+		NEW_CLASSNN(frm, AVIRead::AVIRCangjieDataForm(nullptr, this->ui, *this, NN<Text::CangjieData>::ConvertFrom(pobj)));
+		InitForm(frm);
+		frm->Show();
 		break;
 	case IO::ParserType::SQLFile:
 	case IO::ParserType::JasperReport:

@@ -1,7 +1,8 @@
 CFLAGS += -DNO_GDK
 
 LIBS_cairo:
-	$(eval LIBS += -lcairo)
+	$(eval GTKFLAGS += `pkg-config --cflags pangocairo`)
+	$(eval LIBS += `pkg-config --libs pangocairo`)
 
 DefaultDrawEngine.o: $(CLASSDIR)src/Core/DefaultDrawEngineGTK.cpp LIBS_cairo
 	$(CC) $(CFLAGS) $(GTKFLAGS) $(LDFLAGS) -c -o $@ $< $(CSUFFIX)
