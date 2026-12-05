@@ -14,6 +14,7 @@
 # NO_PYTHON := 1
 # NO_MLPACK := 1
 # NO_CURL := 1
+# NO_VULKAN := 1
 # USE_FDEEP := 1
 # USE_AWS := 1
 
