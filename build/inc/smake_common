@@ -2318,6 +2318,8 @@ Exporter/BMPExporter.h:
 @BMPExporter.o
 Exporter/CIPExporter.h:
 @CIPExporter.o
+Exporter/CJDExporter.h:
+@CJDExporter.o
 Exporter/CURExporter.h:
 @CURExporter.o
 Exporter/DBCSVExporter.h:
@@ -4488,6 +4490,8 @@ Parser/FileParser/CFBParser.h:
 @CFBParser.o
 Parser/FileParser/CIPParser.h:
 @CIPParser.o
+Parser/FileParser/CJDParser.h:
+@CJDParser.o
 Parser/FileParser/ClassParser.h:
 @ClassParser.o
 Parser/FileParser/GGUFParser.h:

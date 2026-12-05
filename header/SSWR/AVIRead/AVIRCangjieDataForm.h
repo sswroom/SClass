@@ -36,9 +36,10 @@ namespace SSWR
 			static void __stdcall OnApplyClicked(AnyType userObj);
 			static void __stdcall OnFontClicked(AnyType userObj);
 			static void __stdcall OnImportRIMEClicked(AnyType userObj);
+			static void __stdcall OnExportClicked(AnyType userObj);
 			static Bool __stdcall OnClosing(AnyType userObj, UI::GUIForm::CloseReason reason);
 			static void __stdcall FileHandler(AnyType userObj, Data::DataArray<NN<Text::String>> files);
-			
+
 			void ImportRIME(Text::CStringNN fileName);
 		public:
 			AVIRCangjieDataForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<Text::CangjieData> data);

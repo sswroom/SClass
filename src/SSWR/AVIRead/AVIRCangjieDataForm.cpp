@@ -253,10 +253,23 @@ void __stdcall SSWR::AVIRead::AVIRCangjieDataForm::OnImportRIMEClicked(AnyType u
 	dlg.Delete();
 }
 
+void __stdcall SSWR::AVIRead::AVIRCangjieDataForm::OnExportClicked(AnyType userObj)
+{
+	NN<AVIRCangjieDataForm> me = userObj.GetNN<AVIRCangjieDataForm>();
+	if (me->HasPendingEdit() && !me->ui->ShowMsgYesNo(CSTR("The current code has not been applied and will not be exported. Continue?"), CSTR("Cangjie Data"), me))
+		return;
+	if (me->data->GetUsedCharCount() == 0)
+	{
+		me->ui->ShowMsgOK(CSTR("There are no Cangjie codes to export. Apply or import a code first."), CSTR("Cangjie Data"), me);
+		return;
+	}
+	me->core->SaveData(me, me->data, L"CangjieExport");
+}
+
 Bool __stdcall SSWR::AVIRead::AVIRCangjieDataForm::OnClosing(AnyType userObj, UI::GUIForm::CloseReason reason)
 {
 	NN<AVIRCangjieDataForm> me = userObj.GetNN<AVIRCangjieDataForm>();
-	return (me->modified || me->HasPendingEdit()) && !me->ui->ShowMsgYesNo(CSTR("Changes are in memory and cannot yet be exported. Discard them?"), CSTR("Cangjie Data"), me);
+	return (me->modified || me->HasPendingEdit()) && !me->ui->ShowMsgYesNo(CSTR("Changes may not have been exported, or the current edit may not be applied. Close anyway?"), CSTR("Cangjie Data"), me);
 }
 
 void __stdcall SSWR::AVIRead::AVIRCangjieDataForm::FileHandler(AnyType userObj, Data::DataArray<NN<Text::String>> files)
@@ -378,8 +391,9 @@ SSWR::AVIRead::AVIRCangjieDataForm::AVIRCangjieDataForm(Optional<UI::GUIClientCo
 	btn->HandleButtonClick(OnApplyClicked, this);
 	lbl = ui->NewLabel(this->pnlRight, CSTR("Apply before changing selection."));
 	lbl->SetRect(8, 296, 240, 23, false);
-	lbl = ui->NewLabel(this->pnlRight, CSTR("Export is not yet available."));
-	lbl->SetRect(8, 336, 240, 23, false);
+	btn = ui->NewButton(this->pnlRight, CSTR("Export..."));
+	btn->SetRect(8, 336, 150, 23, false);
+	btn->HandleButtonClick(OnExportClicked, this);
 	btn = ui->NewButton(this->pnlRight, CSTR("Choose CJK font..."));
 	btn->SetRect(8, 368, 150, 23, false);
 	btn->HandleButtonClick(OnFontClicked, this);

@@ -132,6 +132,11 @@ Bool Text::CangjieData::Validate() const
 	return true;
 }
 
+UnsafeArray<const UInt8> Text::CangjieData::GetData() const
+{
+	return this->cangjieData;
+}
+
 UnsafeArray<UTF8Char> Text::CangjieData::DisplayCangjie(UnsafeArray<UTF8Char> buff, UnsafeArray<const UInt8> cangjieCode)
 {
 	UIntOS i = 0;

@@ -358,6 +358,7 @@ AVIFExporter.o: ../../src/Exporter/AVIFExporter.cpp
 AVIFExporter_Null.o: ../../src/Exporter/AVIFExporter_Null.cpp
 BMPExporter.o: ../../src/Exporter/BMPExporter.cpp
 CIPExporter.o: ../../src/Exporter/CIPExporter.cpp
+CJDExporter.o: ../../src/Exporter/CJDExporter.cpp
 CURExporter.o: ../../src/Exporter/CURExporter.cpp
 DBCSVExporter.o: ../../src/Exporter/DBCSVExporter.cpp
 DBExcelXMLExporter.o: ../../src/Exporter/DBExcelXMLExporter.cpp
@@ -1956,6 +1957,7 @@ CCacheV2Parser.o: ../../src/Parser/FileParser/CCacheV2Parser.cpp
 CDXAParser.o: ../../src/Parser/FileParser/CDXAParser.cpp
 CFBParser.o: ../../src/Parser/FileParser/CFBParser.cpp
 CIPParser.o: ../../src/Parser/FileParser/CIPParser.cpp
+CJDParser.o: ../../src/Parser/FileParser/CJDParser.cpp
 ClassParser.o: ../../src/Parser/FileParser/ClassParser.cpp
 GGUFParser.o: ../../src/Parser/FileParser/GGUFParser.cpp
 COMParser.o: ../../src/Parser/FileParser/COMParser.cpp

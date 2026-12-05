@@ -21,6 +21,7 @@
 #include "Parser/FileParser/CDXAParser.h"
 #include "Parser/FileParser/CFBParser.h"
 #include "Parser/FileParser/CIPParser.h"
+#include "Parser/FileParser/CJDParser.h"
 #include "Parser/FileParser/ClassParser.h"
 #include "Parser/FileParser/GGUFParser.h"
 #include "Parser/FileParser/COMParser.h"
@@ -282,6 +283,8 @@ Parser::FullParserList::FullParserList() : Parser::ParserList()
 	NEW_CLASSNN(parser, Parser::FileParser::MapsforgeParser());	
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::OSMPBFParser());
+	this->AddFileParser(parser);
+	NEW_CLASSNN(parser, Parser::FileParser::CJDParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::RAR5Parser()); ///////////////////////////////
 	this->AddFileParser(parser);

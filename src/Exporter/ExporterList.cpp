@@ -3,6 +3,7 @@
 #include "Exporter/AVIFExporter.h"
 #include "Exporter/BMPExporter.h"
 #include "Exporter/CIPExporter.h"
+#include "Exporter/CJDExporter.h"
 #include "Exporter/CURExporter.h"
 #include "Exporter/DBCSVExporter.h"
 #include "Exporter/DBExcelXMLExporter.h"
@@ -126,6 +127,8 @@ Exporter::ExporterList::ExporterList()
 	NEW_CLASSNN(exporter, Exporter::SSHPubExporter());
 	this->exporters.Add(exporter);
 	NEW_CLASSNN(exporter, Exporter::PPKExporter());
+	this->exporters.Add(exporter);
+	NEW_CLASSNN(exporter, Exporter::CJDExporter());
 	this->exporters.Add(exporter);
 
 	NEW_CLASSNN(exporter, Exporter::GUIJPGExporter());

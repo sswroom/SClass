@@ -1,7 +1,21 @@
 #include "Stdafx.h"
 #include "Core/Core.h"
+#include "Exporter/CJDExporter.h"
+#include "IO/MemoryReadingStream.h"
+#include "IO/MemoryStream.h"
 #include "Text/CangjieData.h"
 #include "Text/RIMEDictImporter.h"
+
+class FailingPayloadStream : public IO::MemoryStream
+{
+public:
+	virtual UIntOS Write(Data::ByteArrayR buff)
+	{
+		if (this->GetPosition() >= 8)
+			return 0;
+		return IO::MemoryStream::Write(buff);
+	}
+};
 
 static Bool CheckCode(NN<Text::CangjieData> data, UInt32 ch, Text::CStringNN expected)
 {
@@ -12,9 +26,22 @@ static Bool CheckCode(NN<Text::CangjieData> data, UInt32 ch, Text::CStringNN exp
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	Text::CangjieData data(CSTR("test"));
+	Exporter::CJDExporter exporter;
+	IO::MemoryStream output;
+	if (exporter.ExportFile(output, CSTR("test.cjd"), data, nullptr))
+		return 1;
 	UInt8 existing[5] = {'O', 'L', 'D', 0, 0};
 	data.SetChar(0x4e00, existing);
 	data.SetChar(0x4e01, existing);
+	if (!exporter.ExportFile(output, CSTR("test.cjd"), data, nullptr) ||
+		output.GetLength() != 8 + data.GetUsedCharCount() * 5 ||
+		ReadLUInt32(&output.GetBuff()[4]) != data.GetUsedCharCount())
+		return 1;
+	IO::MemoryReadingStream readOnly(output.GetArray());
+	FailingPayloadStream failingPayload;
+	if (exporter.ExportFile(readOnly, CSTR("test.cjd"), data, nullptr) ||
+		exporter.ExportFile(failingPayload, CSTR("test.cjd"), data, nullptr))
+		return 1;
 	Text::CStringNN sample = CSTR(
 		"\xef\xbb\xbf# dictionary\r\n---\r\n"
 		"columns:\r\n  - text\r\n  - code\r\n  - stem\r\n...\r\n"

@@ -27,6 +27,7 @@ namespace Text
 		Bool SetChar(UInt32 charCode, UnsafeArray<UInt8> cangjieCode);
 		UIntOS GetUsedCharCount() const;
 		Bool Validate() const;
+		UnsafeArray<const UInt8> GetData() const;
 		static UnsafeArray<UTF8Char> DisplayCangjie(UnsafeArray<UTF8Char> buff, UnsafeArray<const UInt8> cangjieCode);
 		static Bool Display2Code(UnsafeArray<UInt8> cangjieCode, UnsafeArray<const UTF8Char> displayBuff);
 	};
