@@ -2,6 +2,7 @@
 #include "AI/SimpleAIAgent.h"
 #include "Data/ArrayListStringNN.h"
 #include "Data/UUID.h"
+#include "Sync/MutexUsage.h"
 
 //#define VERBOSE
 
@@ -57,6 +58,7 @@ AI::AISession::~AISession()
 	this->sessionId->Release();
 	this->sessionLines.FreeAll();
 	this->attachments.FreeAll();
+	this->ClearMapLayers();
 	this->modelName->Release();
 }
 
@@ -169,6 +171,94 @@ Bool AI::AISession::RemoveAttachment(UIntOS index)
 	if (!this->attachments.RemoveAt(index).SetTo(attachment))
 		return false;
 	attachment->Release();
+	return true;
+}
+
+void AI::AISession::SetMapLayer(Text::CStringNN name, Text::CStringNN type, Text::CStringNN url, Text::CString cql)
+{
+	Sync::MutexUsage usage(this->mapLayersMut);
+	UIntOS i = 0;
+	while (i < this->mapLayers.GetCount())
+	{
+		NN<MapLayer> layer = this->mapLayers.GetItemNoCheck(i++);
+		if (layer->name->Equals(name))
+		{
+			layer->type->Release();
+			layer->url->Release();
+			OPTSTR_DEL(layer->cql);
+			layer->type = Text::String::New(type);
+			layer->url = Text::String::New(url);
+			layer->cql = Text::String::NewOrNull(cql);
+			return;
+		}
+	}
+	NN<MapLayer> layer = MemAllocNN(MapLayer);
+	layer->name = Text::String::New(name);
+	layer->type = Text::String::New(type);
+	layer->url = Text::String::New(url);
+	layer->cql = Text::String::NewOrNull(cql);
+	this->mapLayers.Add(layer);
+}
+
+Bool AI::AISession::RemoveMapLayer(Text::CStringNN name)
+{
+	Sync::MutexUsage usage(this->mapLayersMut);
+	UIntOS i = 0;
+	while (i < this->mapLayers.GetCount())
+	{
+		NN<MapLayer> layer = this->mapLayers.GetItemNoCheck(i);
+		if (layer->name->Equals(name))
+		{
+			this->mapLayers.RemoveAt(i);
+			layer->name->Release();
+			layer->type->Release();
+			layer->url->Release();
+			OPTSTR_DEL(layer->cql);
+			MemFreeNN(layer);
+			return true;
+		}
+		i++;
+	}
+	return false;
+}
+
+void AI::AISession::ClearMapLayers()
+{
+	Sync::MutexUsage usage(this->mapLayersMut);
+	UIntOS i = this->mapLayers.GetCount();
+	while (i-- > 0)
+	{
+		NN<MapLayer> layer = this->mapLayers.GetItemNoCheck(i);
+		layer->name->Release();
+		layer->type->Release();
+		layer->url->Release();
+		OPTSTR_DEL(layer->cql);
+		MemFreeNN(layer);
+	}
+	this->mapLayers.Clear();
+}
+
+Bool AI::AISession::AppendMapLayers(NN<Text::JSONBuilder> json) const
+{
+	Sync::MutexUsage usage(this->mapLayersMut);
+	if (this->mapLayers.GetCount() == 0)
+		return false;
+	json->ObjectBeginArray(CSTR("layers"));
+	UIntOS i = 0;
+	while (i < this->mapLayers.GetCount())
+	{
+		NN<MapLayer> layer = this->mapLayers.GetItemNoCheck(i);
+		json->ArrayBeginObject();
+		json->ObjectAddStr(CSTR("name"), layer->name);
+		json->ObjectAddStr(CSTR("type"), layer->type);
+		json->ObjectAddStr(CSTR("url"), layer->url);
+		NN<Text::String> cql;
+		if (layer->cql.SetTo(cql))
+			json->ObjectAddStr(CSTR("cql"), cql);
+		json->ObjectEnd();
+		i++;
+	}
+	json->ArrayEnd();
 	return true;
 }
 

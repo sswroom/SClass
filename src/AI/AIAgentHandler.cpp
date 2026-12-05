@@ -308,6 +308,7 @@ Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, 
 		}
 		json.ArrayEnd();
 	}
+	aiReq->session->AppendMapLayers(json);
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 

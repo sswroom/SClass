@@ -3,6 +3,7 @@
 #include "AI/AIAttachmentTool.h"
 #include "AI/AICSysTool.h"
 #include "AI/AINowTool.h"
+#include "AI/AIMapSourceTool.h"
 #include "AI/AIReadDBTool.h"
 #include "AI/AIReadMDTool.h"
 #include "AI/AISheetNoTool.h"
@@ -127,8 +128,8 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	}
 	log.LogMessage(Text::StringBuilderUTF8().Append(CSTR("Using model: "))->Append(modelName)->ToCString(), IO::LogHandler::LogLevel::Command);
 	Data::ArrayListNN<AI::AITool> tools;
+	Bool hasError = false;
 	{
-		Bool hasError = false;
 		NN<Media::DrawEngine> drawEngine = Media::DrawEngineFactory::CreateDrawEngine();
 		UTF8Char sbuff[512];
 		UnsafeArray<UTF8Char> sptr;
@@ -147,6 +148,22 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			NEW_CLASSNN(readMDTool, AI::AIReadMDTool(s->ToCString()));
 			agent.AddTool(readMDTool);
 			tools.Add(readMDTool);
+		}
+		if (cfg->GetValue(CSTR("app.ai.map-source")).SetTo(s))
+		{
+			NN<AI::AIMapSourceTool> mapSourceTool;
+			NEW_CLASSNN(mapSourceTool, AI::AIMapSourceTool(s->ToCString()));
+			if (mapSourceTool->IsValid())
+			{
+				agent.AddTool(mapSourceTool);
+				tools.Add(mapSourceTool);
+			}
+			else
+			{
+				hasError = true;
+				log.LogMessage(Text::StringBuilderUTF8().Append(CSTR("Failed to load or validate map sources: "))->Append(s)->ToCString(), IO::LogHandler::LogLevel::Error);
+				mapSourceTool.Delete();
+			}
 		}
 		if (cfg->GetValue(CSTR("app.ai.sheetno-path")).SetTo(s))
 		{
@@ -191,6 +208,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			Net::WebServer::WebListener listener(clif, nullptr, agentHandler, port, 60, 1, 4, CSTR("AIAgent/1.0"), false, Net::WebServer::KeepAlive::Default, true);
 			if (listener.IsError())
 			{
+				hasError = true;
 				log.LogMessage(CSTR("Failed to start web listener"), IO::LogHandler::LogLevel::Error);
 			}
 			else
@@ -205,5 +223,5 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	tools.DeleteAll();
 	db.Delete();
 	cfg.Delete();
-	return 0;
+	return hasError ? 1 : 0;
 }

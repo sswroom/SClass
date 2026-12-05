@@ -70,6 +70,8 @@ namespace Text
 		static Optional<JSONBase> ParseJSONStr(Text::CStringNN jsonStr);
 		static Optional<JSONBase> ParseJSONBytes(UnsafeArray<const UInt8> jsonBytes, UIntOS len);
 		static Optional<JSONBase> ParseJSONBytes(const Data::ByteArrayR &jsonBytes);
+		// Reject trailing non-whitespace after the parsed JSON value.
+		static Optional<JSONBase> ParseJSONBytesComplete(const Data::ByteArrayR &jsonBytes);
 
 	private:
 		static UnsafeArray<const UTF8Char> ClearWS(UnsafeArray<const UTF8Char> jsonStr);

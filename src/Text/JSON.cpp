@@ -471,6 +471,37 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONBytes(const Data::ByteArrayR &
 	return ret;
 }
 
+Optional<Text::JSONBase> Text::JSONBase::ParseJSONBytesComplete(const Data::ByteArrayR &jsonBytes)
+{
+	UnsafeArray<UTF8Char> s = MemAllocArr(UTF8Char, jsonBytes.GetSize() + 1);
+	UnsafeArray<UTF8Char> end = Text::StrConcatC(s, jsonBytes.Arr(), jsonBytes.GetSize());
+	UnsafeArrayOpt<const UTF8Char> optEnd;
+	UnsafeArray<const UTF8Char> parsedEnd;
+	Text::StringBuilderUTF8 sbEnv;
+	NN<Text::JSONBase> result;
+	Optional<Text::JSONBase> ret = ParseJSONStr2(s, end, optEnd, sbEnv);
+	if (ret.SetTo(result))
+	{
+		if (!optEnd.SetTo(parsedEnd))
+		{
+			result->EndUse();
+			ret = nullptr;
+		}
+		else
+		{
+			while (parsedEnd < end && (*parsedEnd == ' ' || *parsedEnd == '\t' || *parsedEnd == '\r' || *parsedEnd == '\n'))
+				parsedEnd++;
+			if (parsedEnd != end)
+			{
+				result->EndUse();
+				ret = nullptr;
+			}
+		}
+	}
+	MemFreeArr(s);
+	return ret;
+}
+
 UnsafeArray<const UTF8Char> Text::JSONBase::ClearWS(UnsafeArray<const UTF8Char> jsonStr)
 {
 	UTF8Char c;
