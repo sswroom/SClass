@@ -338,11 +338,6 @@ Int64 __inline BSWAP64(Int64 v)
 #define BSWAPU64(v) __builtin_bswap64(v)
 #if __GNUC__ > 4
 #define MyADD_UOS(v1, v2, outPtr) __builtin_add_overflow(v1, v2, outPtr)
-#if _OSINT_SIZE == 64
-#define MyADC_UOS(v1, v2, c, cout) __builtin_addcll(v1, v2, c, cout)
-#else
-#define MyADC_UOS(v1, v2, c, cout) __builtin_addcl(v1, v2, c, cout)
-#endif
 #else
 Bool __inline MyADD_UOS(UIntOS v1, UIntOS v2, UIntOS* outPtr)
 {
@@ -350,22 +345,26 @@ Bool __inline MyADD_UOS(UIntOS v1, UIntOS v2, UIntOS* outPtr)
 	*outPtr = v1;
 	return v1 < v2;
 }
-
+#endif
+#if __GNUC__ >= 14
+#if _OSINT_SIZE == 64
+#define MyADC_UOS(v1, v2, c, cout) __builtin_addcll(v1, v2, c, cout)
+#else
+#define MyADC_UOS(v1, v2, c, cout) __builtin_addcl(v1, v2, c, cout)
+#endif
+#else
 UIntOS __inline MyADC_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
 {
-	v1 += v2 + c;
-	*cout = v1 < v2;
-	return v1;
+	UIntOS ret = v1 + v2;
+	Bool carry = ret < v1;
+	UIntOS ret2 = ret + c;
+	*cout = carry || (ret2 < ret);
+	return ret2;
 }
 #endif
 
 #if __GNUC__ > 4
 #define MySUB_UOS(v1, v2, outPtr) __builtin_sub_overflow(v1, v2, outPtr)
-#if _OSINT_SIZE == 64
-#define MySBB_UOS(v1, v2, c, cout) __builtin_subcll(v1, v2, c, cout)
-#else
-#define MySBB_UOS(v1, v2, c, cout) __builtin_subcl(v1, v2, c, cout)
-#endif
 #else
 Bool __inline MySUB_UOS(UIntOS v1, UIntOS v2, UIntOS* outPtr)
 {
@@ -373,12 +372,22 @@ Bool __inline MySUB_UOS(UIntOS v1, UIntOS v2, UIntOS* outPtr)
 	*outPtr = v1;
 	return v1 < v2;
 }
+#endif
 
+#if __GNUC__ >= 14
+#if _OSINT_SIZE == 64
+#define MySBB_UOS(v1, v2, c, cout) __builtin_subcll(v1, v2, c, cout)
+#else
+#define MySBB_UOS(v1, v2, c, cout) __builtin_subcl(v1, v2, c, cout)
+#endif
+#else
 UIntOS __inline MySBB_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
 {
-	v2 = v1 - v2 - c;
-	*cout = v1 < v2;
-	return v1;
+	UIntOS ret = v1 - v2;
+	Bool borrow = v1 < v2;
+	UIntOS ret2 = ret - c;
+	*cout = borrow || (ret2 > ret);
+	return ret2;
 }
 #endif
 
@@ -428,10 +437,21 @@ UIntOS __inline MulDivUOS(UIntOS x, UIntOS y, UIntOS z)
 #define BSWAPU64(v) __builtin_bswap64(v)
 #if __GNUC__ > 4
 #define MyADD_UOS(v1, v2, outPtr) __builtin_add_overflow(v1, v2, outPtr)
+#if __GNUC__ >= 14
 #if _OSINT_SIZE == 64
 #define MyADC_UOS(v1, v2, c, cout) __builtin_addcll(v1, v2, c, cout)
 #else
 #define MyADC_UOS(v1, v2, c, cout) __builtin_addc(v1, v2, c, cout)
+#endif
+#else
+UIntOS __inline MyADC_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
+{
+	UIntOS ret = v1 + v2;
+	Bool carry = ret < v1;
+	UIntOS ret2 = ret + c;
+	*cout = carry || (ret2 < ret);
+	return ret2;
+}
 #endif
 #else
 Bool __inline MyADD_UOS(UIntOS v1, UIntOS v2, UIntOS* outPtr)
@@ -451,10 +471,21 @@ UIntOS __inline MyADC_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
 
 #if __GNUC__ > 4
 #define MySUB_UOS(v1, v2, outPtr) __builtin_sub_overflow(v1, v2, outPtr)
+#if __GNUC__ >= 14
 #if _OSINT_SIZE == 64
 #define MySBB_UOS(v1, v2, c, cout) __builtin_subcll(v1, v2, c, cout)
 #else
 #define MySBB_UOS(v1, v2, c, cout) __builtin_subc(v1, v2, c, cout)
+#endif
+#else
+UIntOS __inline MySBB_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
+{
+	UIntOS ret = v1 - v2;
+	Bool borrow = v1 < v2;
+	UIntOS ret2 = ret - c;
+	*cout = borrow || (ret2 > ret);
+	return ret2;
+}
 #endif
 #else
 Bool __inline MySUB_UOS(UIntOS v1, UIntOS v2, UIntOS* outPtr)
@@ -646,7 +677,7 @@ UIntOS __inline MulDivUOS(UIntOS x, UIntOS y, UIntOS z)
 #define BSWAPU64(v) __builtin_bswap64(v)
 #if __GNUC__ >= 5
 #define MyADD_UOS(v1, v2, outPtr) __builtin_add_overflow(v1, v2, outPtr)
-#if defined(CPU_X86_64) || defined(CPU_X86_32)
+#if (defined(CPU_X86_64) || defined(CPU_X86_32)) && (__GNUC__ >= 14)
 #if _OSINT_SIZE == 64
 #define MyADC_UOS(v1, v2, c, cout) __builtin_addcll(v1, v2, c, cout)
 #else
@@ -655,9 +686,11 @@ UIntOS __inline MulDivUOS(UIntOS x, UIntOS y, UIntOS z)
 #else
 UIntOS __inline MyADC_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
 {
-	v1 += v2 + c;
-	*cout = v1 < v2;
-	return v1;
+	UIntOS ret = v1 + v2;
+	Bool carry = ret < v1;
+	UIntOS ret2 = ret + c;
+	*cout = carry || (ret2 < ret);
+	return ret2;
 }
 #endif
 #else
@@ -678,7 +711,7 @@ UIntOS __inline MyADC_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
 
 #if __GNUC__ > 4
 #define MySUB_UOS(v1, v2, outPtr) __builtin_sub_overflow(v1, v2, outPtr)
-#if defined(CPU_X86_64) || defined(CPU_X86_32)
+#if (defined(CPU_X86_64) || defined(CPU_X86_32)) && (__GNUC__ >= 14)
 #if _OSINT_SIZE == 64
 #define MySBB_UOS(v1, v2, c, cout) __builtin_subcll(v1, v2, c, cout)
 #else
@@ -687,9 +720,11 @@ UIntOS __inline MyADC_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
 #else
 UIntOS __inline MySBB_UOS(UIntOS v1, UIntOS v2, Bool c, UIntOS* cout)
 {
-	v2 = v1 - v2 - c;
-	*cout = v1 < v2;
-	return v1;
+	UIntOS ret = v1 - v2;
+	Bool borrow = v1 < v2;
+	UIntOS ret2 = ret - c;
+	*cout = borrow || (ret2 > ret);
+	return ret2;
 }
 #endif
 #else
