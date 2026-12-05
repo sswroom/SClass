@@ -104,6 +104,10 @@ IntOS __stdcall UI::GUITreeView::TVWndProc(void *hWnd, UInt32 msg, UIntOS wParam
 	NN<TreeItem> dragItem;
 	switch (msg)
 	{
+	case WM_KEYDOWN:
+		if (me->EventKeyDown(UI::GUIControl::OSKey2GUIKey((UInt32)wParam), (GetKeyState(VK_CONTROL) & 0x8000) != 0) == UI::EventState::StopEvent)
+			return 0;
+		return CallWindowProc((WNDPROC)me->oriWndProc, (HWND)hWnd, msg, wParam, lParam);
 	case WM_MOUSEMOVE:
 		if (me->draging)
 		{
@@ -232,6 +236,11 @@ void UI::GUITreeView::EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem
 void UI::GUITreeView::EventItemCheckedChg(NN<TreeItem> item, Bool checked)
 {
 
+}
+
+UI::EventState UI::GUITreeView::EventKeyDown(UI::GUIControl::GUIKey key, Bool ctrlDown)
+{
+	return UI::EventState::ContinueEvent;
 }
 
 Optional<UI::GUITreeView::TreeItem> UI::GUITreeView::InsertItem(Optional<UI::GUITreeView::TreeItem> parent, Optional<UI::GUITreeView::TreeItem> insertAfter, NN<Text::String> itemText, AnyType itemObj)
@@ -379,6 +388,13 @@ Bool UI::GUITreeView::IsChecked(NN<TreeItem> titem)
 void UI::GUITreeView::SetChecked(NN<TreeItem> titem, Bool checked)
 {
 	TreeView_SetCheckState((HWND)this->hwnd.OrNull(), (HTREEITEM)titem->GetHItem().p, checked?TRUE:FALSE);
+}
+
+void UI::GUITreeView::SetSelectedItem(NN<TreeItem> item)
+{
+	HTREEITEM hTreeItem = (HTREEITEM)item->GetHItem().p;
+	SendMessage((HWND)this->hwnd.OrNull(), TVM_SELECTITEM, TVGN_CARET, (LPARAM)hTreeItem);
+	SendMessage((HWND)this->hwnd.OrNull(), TVM_ENSUREVISIBLE, 0, (LPARAM)hTreeItem);
 }
 
 void UI::GUITreeView::SetHasLines(Bool hasLines)

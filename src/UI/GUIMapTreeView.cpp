@@ -181,6 +181,71 @@ void UI::GUIMapTreeView::EventItemCheckedChg(NN<TreeItem> item, Bool checked)
 	}
 }
 
+Optional<UI::GUITreeView::TreeItem> UI::GUIMapTreeView::FindTreeItem(NN<UI::GUITreeView::TreeItem> item, NN<Map::MapEnv::MapItem> mapItem)
+{
+	NN<ItemIndex> ind = item->GetItemObj().GetNN<ItemIndex>();
+	NN<Map::MapEnv::MapItem> mitem;
+	if (ind->item.SetTo(mitem) && mitem.Ptr() == mapItem.Ptr())
+		return item;
+
+	NN<TreeItem> child;
+	UIntOS i = item->GetChildCount();
+	while (i-- > 0)
+	{
+		if (item->GetChild(i).SetTo(child))
+		{
+			Optional<TreeItem> found = this->FindTreeItem(child, mapItem);
+			if (found.NotNull())
+				return found;
+		}
+	}
+	return nullptr;
+}
+
+UI::EventState UI::GUIMapTreeView::EventKeyDown(UI::GUIControl::GUIKey key, Bool ctrlDown)
+{
+	if (!ctrlDown || (key != UI::GUIControl::GK_UP && key != UI::GUIControl::GK_DOWN))
+		return UI::EventState::ContinueEvent;
+
+	NN<TreeItem> item;
+	if (!this->GetSelectedItem().SetTo(item))
+		return UI::EventState::ContinueEvent;
+
+	NN<ItemIndex> ind = item->GetItemObj().GetNN<ItemIndex>();
+	if ((ind->itemType != Map::MapEnv::IT_LAYER && ind->itemType != Map::MapEnv::IT_GROUP) || ind->item.IsNull())
+		return UI::EventState::ContinueEvent;
+
+	UIntOS itemCount = this->env->GetItemCount(ind->group);
+	UIntOS toIndex;
+	if (key == UI::GUIControl::GK_UP)
+	{
+		if (ind->index == 0 || ind->index >= itemCount)
+			return UI::EventState::StopEvent;
+		toIndex = ind->index - 1;
+	}
+	else
+	{
+		if (ind->index >= itemCount || ind->index + 1 >= itemCount)
+			return UI::EventState::StopEvent;
+		toIndex = ind->index + 2;
+	}
+
+	NN<Map::MapEnv::MapItem> mapItem;
+	if (!ind->item.SetTo(mapItem))
+		return UI::EventState::StopEvent;
+
+	this->env->MoveItem(ind->group, ind->index, ind->group, toIndex);
+	this->UpdateTree();
+	NN<TreeItem> root;
+	NN<TreeItem> movedItem;
+	if (this->GetRootItem(0).SetTo(root) && this->FindTreeItem(root, mapItem).SetTo(movedItem))
+		this->SetSelectedItem(movedItem);
+
+	if (this->itemCheckedChgHdlr.func)
+		this->itemCheckedChgHdlr.func(this->itemCheckedChgHdlr.userObj);
+	return UI::EventState::StopEvent;
+}
+
 Text::CStringNN UI::GUIMapTreeView::GetObjectClass() const
 {
 	return CSTR("MapTreeView");

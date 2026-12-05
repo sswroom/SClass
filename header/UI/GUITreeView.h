@@ -63,6 +63,7 @@ namespace UI
 		virtual IntOS EventEndLabelEdit(NN<TreeItem> item, UnsafeArray<const UTF8Char> newLabel);
 		virtual void EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem);
 		virtual void EventItemCheckedChg(NN<TreeItem> item, Bool checked);
+		virtual UI::EventState EventKeyDown(UI::GUIControl::GUIKey key, Bool ctrlDown);
 
 		Optional<TreeItem> InsertItem(Optional<TreeItem> parent, Optional<TreeItem> insertAfter, NN<Text::String> itemText, AnyType itemObj);
 		Optional<TreeItem> InsertItem(Optional<TreeItem> parent, Optional<TreeItem> insertAfter, Text::CStringNN itemText, AnyType itemObj);
@@ -74,6 +75,7 @@ namespace UI
 		Bool IsExpanded(NN<TreeItem> item);
 		Bool IsChecked(NN<TreeItem> item);
 		void SetChecked(NN<TreeItem> item, Bool checked);
+		void SetSelectedItem(NN<TreeItem> item);
 		void SetHasLines(Bool hasLines);
 		void SetHasCheckBox(Bool hasCheckBox);
 		void SetHasButtons(Bool hasButtons);

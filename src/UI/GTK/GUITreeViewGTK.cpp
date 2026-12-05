@@ -38,6 +38,14 @@ gboolean GUITreeView_ButtonClick(GtkWidget *widget, GdkEventButton *event, gpoin
 	return false;
 }
 
+gboolean GUITreeView_KeyDown(GtkWidget *widget, GdkEventKey *event, gpointer user_data)
+{
+	UI::GUITreeView *me = (UI::GUITreeView*)user_data;
+	if (me->EventKeyDown(me->OSKey2GUIKey(event->keyval), (event->state & GDK_CONTROL_MASK) != 0) == UI::EventState::StopEvent)
+		return true;
+	return false;
+}
+
 void GUITreeView_OnItemToggled(GtkCellRendererToggle* renderer, gchar* path, UI::GUITreeView::ClassData* data)
 {
 	GtkTreeModel* model;
@@ -173,6 +181,7 @@ UI::GUITreeView::GUITreeView(NN<GUICore> ui, NN<UI::GUIClientControl> parent) : 
 	parent->AddChild(*this);
 	g_signal_connect(data->treeView, "cursor-changed", G_CALLBACK(GUITreeView_SelChange), this);
     g_signal_connect(data->treeView, "button-press-event", G_CALLBACK(GUITreeView_ButtonClick), this);
+	g_signal_connect(data->treeView, "key-press-event", G_CALLBACK(GUITreeView_KeyDown), this);
 	gtk_widget_show(data->treeView);
 	this->Show();
 }
@@ -222,6 +231,11 @@ void UI::GUITreeView::EventDragItem(NN<UI::GUITreeView::TreeItem> dragItem, NN<T
 
 void UI::GUITreeView::EventItemCheckedChg(NN<TreeItem> item, Bool checked)
 {
+}
+
+UI::EventState UI::GUITreeView::EventKeyDown(UI::GUIControl::GUIKey key, Bool ctrlDown)
+{
+	return UI::EventState::ContinueEvent;
 }
 
 Optional<UI::GUITreeView::TreeItem> UI::GUITreeView::InsertItem(Optional<TreeItem> parent, Optional<TreeItem> insertAfter, NN<Text::String> itemText, AnyType itemObj)
@@ -358,6 +372,17 @@ void UI::GUITreeView::SetChecked(NN<TreeItem> item, Bool checked)
 {
 	NN<ClassData> data = this->clsData;
 	gtk_tree_store_set(data->treeStore, (GtkTreeIter*)item->GetHItem().p, 0, checked, -1);
+}
+
+void UI::GUITreeView::SetSelectedItem(NN<TreeItem> item)
+{
+	NN<ClassData> data = this->clsData;
+	GtkTreeIter *iter = (GtkTreeIter*)item->GetHItem().p;
+	GtkTreeSelection *selection = gtk_tree_view_get_selection((GtkTreeView*)data->treeView);
+	gtk_tree_selection_select_iter(selection, iter);
+	GtkTreePath *path = gtk_tree_model_get_path((GtkTreeModel*)data->treeStore, iter);
+	gtk_tree_view_scroll_to_cell((GtkTreeView*)data->treeView, path, 0, false, 0, 0);
+	gtk_tree_path_free(path);
 }
 
 void UI::GUITreeView::SetHasLines(Bool hasLines)
