@@ -225,6 +225,7 @@ Bool Net::RTPAACHandler::TrimStream(UInt32 trimTimeStart, UInt32 trimTimeEnd, Op
 
 void Net::RTPAACHandler::GetFormat(NN<Media::AudioFormat> format)
 {
+	UnsafeArray<UInt8> extra;
 	format->Clear();
 	format->formatId = 255;
 	format->frequency = this->freq;
@@ -233,8 +234,8 @@ void Net::RTPAACHandler::GetFormat(NN<Media::AudioFormat> format)
 	format->align = 1;
 	format->intType = Media::AudioFormat::IT_NORMAL;
 	format->extraSize = 2;
-	format->extra = MemAlloc(UInt8, 2);
-	WriteLInt16(format->extra, this->config);
+	format->extra = extra = MemAllocArr(UInt8, 2);
+	WriteLInt16(&extra[0], this->config);
 	format->bitRate = 128000;
 }
 

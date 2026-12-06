@@ -8,23 +8,24 @@ Media::AudioFormat::AudioFormat()
 	this->align = 0;
 	this->other = 0;
 	this->intType = Media::AudioFormat::IT_NORMAL;
-	this->extra = 0;
+	this->extra = nullptr;
 	this->extraSize = 0;
 }
 
 Media::AudioFormat::~AudioFormat()
 {
-	if (this->extra)
+	UnsafeArray<UInt8> extra;
+	if (this->extra.SetTo(extra))
 	{
-		MemFree(this->extra);
-		this->extra = 0;
+		MemFreeArr(extra);
+		this->extra = nullptr;
 		this->extraSize = 0;
 	}
 }
 
-void Media::AudioFormat::FromWAVEFORMATEX(UInt8 *fmt)
+void Media::AudioFormat::FromWAVEFORMATEX(UnsafeArray<UInt8> fmt)
 {
-	this->formatId = *(UInt16*)fmt;
+	this->formatId = *(UInt16*)&fmt[0];
 	this->nChannels = *(UInt16*)&fmt[2];
 	this->frequency = *(UInt32*)&fmt[4];
 	this->bitpersample = *(UInt16*)&fmt[14];
@@ -33,14 +34,15 @@ void Media::AudioFormat::FromWAVEFORMATEX(UInt8 *fmt)
 	this->other = 0;
 	this->intType = Media::AudioFormat::IT_NORMAL;
 	this->extraSize = 0;
-	if (this->extra)
+	UnsafeArray<UInt8> extra;
+	if (this->extra.SetTo(extra))
 	{
-		MemFree(this->extra);
-		this->extra = 0;
+		MemFreeArr(extra);
+		this->extra = nullptr;
 	}
 	if (this->formatId == 1)
 	{
-		this->extra = 0;
+		this->extra = nullptr;
 		this->extraSize = 0;
 	}
 	else
@@ -48,18 +50,19 @@ void Media::AudioFormat::FromWAVEFORMATEX(UInt8 *fmt)
 		this->extraSize = *(UInt16*)&fmt[16];
 		if (this->extraSize > 0)
 		{
-			this->extra = MemAlloc(UInt8, this->extraSize);
-			MemCopyNO(this->extra, &fmt[18], this->extraSize);
+			this->extra = extra = MemAllocArr(UInt8, this->extraSize);
+			MemCopyNO(&extra[0], &fmt[18], this->extraSize);
 		}
 	}
 }
 
 void Media::AudioFormat::Clear()
 {
-	if (this->extra)
+	UnsafeArray<UInt8> extra;
+	if (this->extra.SetTo(extra))
 	{
-		MemFree(this->extra);
-		this->extra = 0;
+		MemFreeArr(extra);
+		this->extra = nullptr;
 		this->extraSize = 0;
 	}
 	this->formatId = 0;
@@ -71,7 +74,7 @@ void Media::AudioFormat::Clear()
 	this->other = 0;
 	this->intType = Media::AudioFormat::IT_NORMAL;
 	this->extraSize = 0;
-	this->extra = 0;
+	this->extra = nullptr;
 }
 
 void Media::AudioFormat::FromAudioFormat(NN<const Media::AudioFormat> fmt)
@@ -85,15 +88,17 @@ void Media::AudioFormat::FromAudioFormat(NN<const Media::AudioFormat> fmt)
 	this->other = fmt->other;
 	this->intType = fmt->intType;
 	this->extraSize = fmt->extraSize;
-	if (this->extra)
+	UnsafeArray<UInt8> extra;
+	if (this->extra.SetTo(extra))
 	{
-		MemFree(this->extra);
-		this->extra = 0;
+		MemFreeArr(extra);
+		this->extra = nullptr;
 	}
-	if (this->extraSize > 0)
+	UnsafeArray<UInt8> fmtextra;
+	if (this->extraSize > 0 && fmt->extra.SetTo(fmtextra))
 	{
-		this->extra = MemAlloc(UInt8, this->extraSize);
-		MemCopyNO(this->extra, fmt->extra, this->extraSize);
+		this->extra = extra = MemAllocArr(UInt8, this->extraSize);
+		MemCopyNO(&extra[0], &fmtextra[0], this->extraSize);
 	}
 }
 

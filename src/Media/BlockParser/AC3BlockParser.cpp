@@ -106,7 +106,7 @@ Optional<Media::AudioBlockSource> Media::BlockParser::AC3BlockParser::ParseStrea
 	format.align = 1;
 	format.other = 0;
 	format.intType = Media::AudioFormat::IT_NORMAL;
-	format.extra = 0;
+	format.extra = nullptr;
 
 	NEW_CLASSNN(audio, Media::AudioBlockSource(stmData, format, stmData->GetFullName(), 1536));
 	if (currOfst > 0)
@@ -229,6 +229,6 @@ Bool Media::BlockParser::AC3BlockParser::ParseStreamFormat(UnsafeArray<UInt8> bu
 	fmt->align = 1;
 	fmt->other = 0;
 	fmt->intType = Media::AudioFormat::IT_NORMAL;
-	fmt->extra = 0;
+	fmt->extra = nullptr;
 	return true;
 }

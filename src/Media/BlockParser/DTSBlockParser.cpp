@@ -105,7 +105,7 @@ Optional<Media::AudioBlockSource> Media::BlockParser::DTSBlockParser::ParseStrea
     format.bitRate = format.frequency * (fsize + 1) / (nblks + 1) / 4;
     format.align = 1;
     format.bitpersample = 0;
-    format.extra = 0;
+    format.extra = nullptr;
 	format.extraSize = 0;
 	format.other = 0;
 	format.intType = Media::AudioFormat::IT_NORMAL;

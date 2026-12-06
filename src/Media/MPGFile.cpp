@@ -606,7 +606,7 @@ Media::MPGFile::MPGFile(NN<IO::StreamData> stmData) : Media::MediaFile(stmData->
 							fmt.other = 0;
 							fmt.intType = Media::AudioFormat::IT_BIGENDIAN16;
 							fmt.extraSize = 0;
-							fmt.extra = 0;
+							fmt.extra = nullptr;
 							NEW_CLASSNN(mstm, Media::VOBLPCMStreamSource(*this, fmt));
 							this->dataStms.Put(stmType, mstm);
 							this->audStms.Add(NN<Media::VOBLPCMStreamSource>::ConvertFrom(mstm));

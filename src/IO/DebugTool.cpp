@@ -23,6 +23,10 @@ void __stdcall DebugTool_ContextHandler(NN<Manage::ThreadContext> context, AnyTy
 			printf("%s\r\n", sb.ToPtr());
 		}
 	}
+	else
+	{
+		printf("DebugTool: Stack trace not supported for this context.\r\n");
+	}
 }
 
 void IO::DebugTool::PrintStackTrace()

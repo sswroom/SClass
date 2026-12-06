@@ -66,17 +66,18 @@ Optional<Media::AudioBlockSource> Media::BlockParser::MP3BlockParser::ParseStrea
 		format.frequency = 32000;
 		break;
 	}
+	UnsafeArray<UInt8> extra;
 	//format.nAvgBytesPerSec = CInt(totalSize * format.nSamplesPerSec \ 1152 \ frameList.Count)
 	format.bitpersample = 0;
 	format.extraSize = 12;
-	format.extra = MemAlloc(UInt8, 12);
+	format.extra = extra = MemAllocArr(UInt8, 12);
 	format.align = 1152; //nBlockAlign
 	format.other = 0;
 	format.intType = Media::AudioFormat::IT_NORMAL;
-	WriteLUInt16(&format.extra[0], 1);
-	WriteLUInt32(&format.extra[2], 2);
-	WriteLUInt32(&format.extra[6], 66236);
-	WriteLUInt16(&format.extra[10], 0);
+	WriteLUInt16(&extra[0], 1);
+	WriteLUInt32(&extra[2], 2);
+	WriteLUInt32(&extra[6], 66236);
+	WriteLUInt16(&extra[10], 0);
 	UInt32 blkCnt = 0;
 
 	NEW_CLASSNN(audio, Media::AudioBlockSource(stmData, format, stmData->GetFullName(), 1152));
@@ -112,7 +113,7 @@ Optional<Media::AudioBlockSource> Media::BlockParser::MP3BlockParser::ParseStrea
 	return audio;
 }
 
-Bool Media::BlockParser::MP3BlockParser::ParseStreamFormat(UInt8 *buff, UIntOS buffSize, NN<Media::AudioFormat> fmt)
+Bool Media::BlockParser::MP3BlockParser::ParseStreamFormat(UnsafeArray<UInt8> buff, UIntOS buffSize, NN<Media::AudioFormat> fmt)
 {
 	if (buff[0] != 0xff || (buff[1] & 0xfe) != 0xfa)
 	{
@@ -164,17 +165,18 @@ Bool Media::BlockParser::MP3BlockParser::ParseStreamFormat(UInt8 *buff, UIntOS b
 	//format.nAvgBytesPerSec = CInt(totalSize * format.nSamplesPerSec \ 1152 \ frameList.Count)
 	fmt->bitpersample = 0;
 	fmt->extraSize = 12;
-	if (fmt->extra)
+	UnsafeArray<UInt8> extra;
+	if (fmt->extra.SetTo(extra))
 	{
-		MemFree(fmt->extra);
+		MemFreeArr(extra);
 	}
-	fmt->extra = MemAlloc(UInt8, 12);
+	fmt->extra = extra = MemAllocArr(UInt8, 12);
 	fmt->align = 1152; //nBlockAlign
 	fmt->other = 0;
 	fmt->intType = Media::AudioFormat::IT_NORMAL;
-	*(Int16*)&fmt->extra[0] = 1;
-	*(Int32*)&fmt->extra[2] = 2;
-	*(Int32*)&fmt->extra[6] = 66236;
-	*(Int16*)&fmt->extra[10] = 0;
+	*(Int16*)&extra[0] = 1;
+	*(Int32*)&extra[2] = 2;
+	*(Int32*)&extra[6] = 66236;
+	*(Int16*)&extra[10] = 0;
 	return true;
 }

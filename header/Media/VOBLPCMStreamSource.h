@@ -42,10 +42,10 @@ namespace Media
 		virtual Data::Duration GetCurrTime();
 		virtual Bool IsEnd();
 
-		virtual void DetectStreamInfo(UInt8 *header, UIntOS headerSize);
+		virtual void DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize);
 		virtual void ClearFrameBuff();
 		virtual void SetStreamTime(Data::Duration time);
-		virtual void WriteFrameStream(UInt8 *buff, UIntOS buffSize);
+		virtual void WriteFrameStream(UnsafeArray<UInt8> buff, UIntOS buffSize);
 		virtual Data::Duration GetFrameStreamTime();
 		virtual void EndFrameStream();
 		virtual UInt64 GetBitRate();

@@ -215,7 +215,7 @@ Bool Media::VOBLPCMStreamSource::IsEnd()
 	return !this->pbc->IsRunning();
 }
 
-void Media::VOBLPCMStreamSource::DetectStreamInfo(UInt8 *header, UIntOS headerSize)
+void Media::VOBLPCMStreamSource::DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize)
 {
 }
 
@@ -233,7 +233,7 @@ void Media::VOBLPCMStreamSource::SetStreamTime(Data::Duration time)
 	this->buffSample = time.MultiplyU64(this->fmt.bitRate >> 3);
 }
 
-void Media::VOBLPCMStreamSource::WriteFrameStream(UInt8 *buff, UIntOS buffSize)
+void Media::VOBLPCMStreamSource::WriteFrameStream(UnsafeArray<UInt8> buff, UIntOS buffSize)
 {
 	UIntOS buffWriten;
 	NN<Sync::Event> pbEvt;

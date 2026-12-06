@@ -56,7 +56,7 @@ Optional<IO::ParsedObject> Parser::FileParser::XPCMParser::ParseFileHdr(NN<IO::S
 	af.other = 0;
 	af.intType = Media::AudioFormat::IT_NORMAL;
 	af.extraSize = 0;
-	af.extra = 0;
+	af.extra = nullptr;
 
 	NN<Media::LPCMSource> src;
 	NEW_CLASSNN(src, Media::LPCMSource(fd, 28, ReadLUInt32(&hdr[4]), af, fd->GetFullName()));

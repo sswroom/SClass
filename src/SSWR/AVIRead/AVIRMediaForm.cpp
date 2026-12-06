@@ -337,6 +337,7 @@ SSWR::AVIRead::AVIRMediaForm::AVIRMediaForm(Optional<UI::GUIClientControl> paren
 	this->activeVideo = nullptr;
 	this->activeAudio = nullptr;
 	this->audRenderer = nullptr;
+	this->playing = false;
 	this->files.Add(mediaFile);
 	this->currChapters = mediaFile->GetChapterInfo();
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
@@ -404,8 +405,8 @@ SSWR::AVIRead::AVIRMediaForm::AVIRMediaForm(Optional<UI::GUIClientControl> paren
 SSWR::AVIRead::AVIRMediaForm::~AVIRMediaForm()
 {
 	this->PBStop();
-	this->vbdMain->SetVideo(nullptr);
 
+	this->ClearChildren();
 	this->currDecoder.Delete();
 	this->currADecoder.Delete();
 	this->decoders.Delete();
@@ -419,7 +420,6 @@ SSWR::AVIRead::AVIRMediaForm::~AVIRMediaForm()
 	{
 		this->core->BindAudio(nullptr);
 	}
-	this->ClearChildren();
 	this->core->GetDrawEngine()->EndColorSess(this->colorSess);
 	this->core->GetColorManager()->DeleteSess(this->colorSess);
 }

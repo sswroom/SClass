@@ -54,7 +54,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ADXParser::ParseFileHdr(NN<IO::St
 	af.other = 0;
 	af.intType = Media::AudioFormat::IT_NORMAL;
 	af.extraSize = 0;
-	af.extra = 0;
+	af.extra = nullptr;
 
 	NN<Media::MediaFile> vid;
 	NN<Media::AudioFixBlockSource> src;

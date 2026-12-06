@@ -257,7 +257,7 @@ Bool Media::VOBAC3StreamSource::IsEnd()
 	return !this->pbc->IsRunning();
 }
 
-void Media::VOBAC3StreamSource::DetectStreamInfo(UInt8 *header, UIntOS headerSize)
+void Media::VOBAC3StreamSource::DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize)
 {
 }
 
@@ -276,7 +276,7 @@ void Media::VOBAC3StreamSource::SetStreamTime(Data::Duration time)
 	mutUsage.EndUse();
 }
 
-void Media::VOBAC3StreamSource::WriteFrameStream(UInt8 *buff, UIntOS buffSize)
+void Media::VOBAC3StreamSource::WriteFrameStream(UnsafeArray<UInt8> buff, UIntOS buffSize)
 {
 	NN<Sync::Event> pbEvt;
 	UIntOS buffWriten;

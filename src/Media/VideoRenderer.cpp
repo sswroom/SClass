@@ -1990,6 +1990,9 @@ Media::VideoRenderer::~VideoRenderer()
 	UIntOS i;
 	UnsafeArray<UInt8> lrBuff;
 	UnsafeArray<UInt8> diBuff;
+#ifdef VERBOSE
+	printf("VideoRenderer: Destructor\n");
+#endif
 	this->updatingSize = true;
 	this->StopThreads();
 
@@ -2038,6 +2041,10 @@ void Media::VideoRenderer::SetVideo(Optional<Media::VideoSource> video)
 	NN<Media::VideoSource> nnvideo;
 	UIntOS i;
 	UnsafeArray<UInt8> srcBuff;
+#ifdef VERBOSE
+	printf("VideoRenderer: SetVideo\n");
+#endif
+
 	///////////////////////////////////////
 	this->playing = false;
 	this->dispMut.LockWrite();

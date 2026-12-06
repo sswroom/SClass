@@ -31,8 +31,9 @@ Media::MPAStreamSource::~MPAStreamSource()
 	}
 }
 
-Bool Media::MPAStreamSource::ParseHeader(UInt8 *buff, UIntOS buffSize)
+Bool Media::MPAStreamSource::ParseHeader(UnsafeArray<UInt8> buff, UIntOS buffSize)
 {
+	UnsafeArray<UInt8> extra;
 	if (this->fmt.formatId == 0)
 	{
 		while (buffSize-- > 2)
@@ -55,7 +56,7 @@ Bool Media::MPAStreamSource::ParseHeader(UInt8 *buff, UIntOS buffSize)
 					static UInt32 bitrate[16] = {0, 32000, 64000, 96000, 128000, 160000, 192000, 224000, 256000, 288000, 320000, 352000, 384000, 416000, 448000, 0};
 					this->fmt.formatId = 0x50;
 					this->fmt.bitRate = bitrate[buff[2] >> 4];
-					this->fmt.extra = MemAlloc(UInt8, 22);
+					this->fmt.extra = extra = MemAllocArr(UInt8, 22);
 					this->fmt.extraSize = 22;
 					if (this->fmt.frequency == 44100)
 					{
@@ -65,14 +66,14 @@ Bool Media::MPAStreamSource::ParseHeader(UInt8 *buff, UIntOS buffSize)
 					{
 						this->fmt.align = 4 * (12 * this->fmt.bitRate / this->fmt.frequency);
 					}
-					*(UInt16*)&this->fmt.extra[0] = 1;
-					*(UInt32*)&this->fmt.extra[2] = this->fmt.bitRate;
-					*(UInt16*)&this->fmt.extra[6] = (UInt16)(buff[3] >> 6);
-					*(UInt16*)&this->fmt.extra[8] = (UInt16)((buff[3] >> 4) & 3);
-					*(UInt16*)&this->fmt.extra[10] = (UInt16)((buff[3] & 3) + 1);
-					*(UInt16*)&this->fmt.extra[12] = 0;
-					*(UInt32*)&this->fmt.extra[14] = 0;
-					*(UInt32*)&this->fmt.extra[18] = 0;
+					*(UInt16*)&extra[0] = 1;
+					*(UInt32*)&extra[2] = this->fmt.bitRate;
+					*(UInt16*)&extra[6] = (UInt16)(buff[3] >> 6);
+					*(UInt16*)&extra[8] = (UInt16)((buff[3] >> 4) & 3);
+					*(UInt16*)&extra[10] = (UInt16)((buff[3] & 3) + 1);
+					*(UInt16*)&extra[12] = 0;
+					*(UInt32*)&extra[14] = 0;
+					*(UInt32*)&extra[18] = 0;
 				}
 				else if ((buff[1] & 0xfe) == 0xfc) //Layer 2
 				{
@@ -80,7 +81,7 @@ Bool Media::MPAStreamSource::ParseHeader(UInt8 *buff, UIntOS buffSize)
 					this->fmt.formatId = 0x50;
 					this->fmt.bitRate = bitrate[buff[2] >> 4];
 					this->fmt.extraSize = 12;
-					this->fmt.extra = MemAlloc(UInt8, 12);
+					this->fmt.extra = extra = MemAllocArr(UInt8, 12);
 					if (this->fmt.frequency == 44100)
 					{
 						this->fmt.align = 1;
@@ -89,17 +90,17 @@ Bool Media::MPAStreamSource::ParseHeader(UInt8 *buff, UIntOS buffSize)
 					{
 						this->fmt.align = 144 * this->fmt.bitRate / this->fmt.frequency;
 					}
-					*(Int16*)&this->fmt.extra[0] = 2;
-					*(Int32*)&this->fmt.extra[2] = 211712;
-					*(Int32*)&this->fmt.extra[6] = 65537;
-					*(Int16*)&this->fmt.extra[10] = 1;
+					*(Int16*)&extra[0] = 2;
+					*(Int32*)&extra[2] = 211712;
+					*(Int32*)&extra[6] = 65537;
+					*(Int16*)&extra[10] = 1;
 				}
 				else if ((buff[1] & 0xfe) == 0xfa) //Layer3
 				{
 					static UInt32 bitrate[16] = {0, 32000, 40000, 48000, 56000, 64000, 80000, 96000, 112000, 128000, 160000, 192000, 224000, 256000, 320000, 0};
 					this->fmt.formatId = 0x55;
 					this->fmt.bitRate = bitrate[buff[2] >> 4];
-					this->fmt.extra = MemAlloc(UInt8, 12);
+					this->fmt.extra = extra = MemAllocArr(UInt8, 12);
 					this->fmt.extraSize = 12;
 					if (this->fmt.frequency == 44100)
 					{
@@ -109,10 +110,10 @@ Bool Media::MPAStreamSource::ParseHeader(UInt8 *buff, UIntOS buffSize)
 					{
 						this->fmt.align = 144 * this->fmt.bitRate / this->fmt.frequency;
 					}
-					*(Int16*)&fmt.extra[0] = 1;
-					*(Int32*)&fmt.extra[2] = 2;
-					*(Int32*)&fmt.extra[6] = 66236;
-					*(Int16*)&fmt.extra[10] = 0;
+					*(Int16*)&extra[0] = 1;
+					*(Int32*)&extra[2] = 2;
+					*(Int32*)&extra[6] = 66236;
+					*(Int16*)&extra[10] = 0;
 
 				}
 
@@ -387,7 +388,7 @@ Bool Media::MPAStreamSource::IsEnd()
 	return !this->pbc->IsRunning();
 }
 
-void Media::MPAStreamSource::DetectStreamInfo(UInt8 *header, UIntOS headerSize)
+void Media::MPAStreamSource::DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize)
 {
 }
 
@@ -405,7 +406,7 @@ void Media::MPAStreamSource::SetStreamTime(Data::Duration time)
 	this->buffSample = time.MultiplyU64(this->fmt.bitRate >> 3);
 }
 
-void Media::MPAStreamSource::WriteFrameStream(UInt8 *buff, UIntOS buffSize)
+void Media::MPAStreamSource::WriteFrameStream(UnsafeArray<UInt8> buff, UIntOS buffSize)
 {
 	UIntOS buffWriten;
 	NN<Sync::Event> evt;
@@ -429,12 +430,12 @@ void Media::MPAStreamSource::WriteFrameStream(UInt8 *buff, UIntOS buffSize)
 			{
 				if (this->buffSize - this->buffEnd >= buffSize)
 				{
-					MemCopyNO(&this->dataBuff[this->buffEnd], buff, buffSize);
+					MemCopyNO(&this->dataBuff[this->buffEnd], &buff[0], buffSize);
 					this->buffEnd += buffSize;
 				}
 				else
 				{
-					MemCopyNO(&this->dataBuff[this->buffEnd], buff, this->buffSize - this->buffEnd);
+					MemCopyNO(&this->dataBuff[this->buffEnd], &buff[0], this->buffSize - this->buffEnd);
 					MemCopyNO(this->dataBuff, &buff[this->buffSize - this->buffEnd], buffSize - (this->buffSize - this->buffEnd));
 					this->buffEnd = this->buffEnd + buffSize - this->buffSize;
 				}
@@ -463,12 +464,12 @@ void Media::MPAStreamSource::WriteFrameStream(UInt8 *buff, UIntOS buffSize)
 		}
 		if (this->buffSize - this->buffEnd >= buffSize)
 		{
-			MemCopyNO(&this->dataBuff[this->buffEnd], buff, buffSize);
+			MemCopyNO(&this->dataBuff[this->buffEnd], &buff[0], buffSize);
 			this->buffEnd += buffSize;
 		}
 		else
 		{
-			MemCopyNO(&this->dataBuff[this->buffEnd], buff, this->buffSize - this->buffEnd);
+			MemCopyNO(&this->dataBuff[this->buffEnd], &buff[0], this->buffSize - this->buffEnd);
 			MemCopyNO(this->dataBuff, &buff[this->buffSize - this->buffEnd], buffSize - (this->buffSize - this->buffEnd));
 			this->buffEnd = this->buffEnd + buffSize - this->buffSize;
 		}

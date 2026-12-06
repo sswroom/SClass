@@ -10,6 +10,7 @@ Media::Decoder::ADXDecoder::ADXDecoder(NN<Media::AudioSource> sourceAudio)
 	Media::AudioFormat fmt;
 	this->sourceAudio = nullptr;
 	this->nChannels = 0;
+	this->readEvt = nullptr;
 	sourceAudio->GetFormat(fmt);
 	if (fmt.formatId != 0x2080)
 		return;

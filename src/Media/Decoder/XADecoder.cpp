@@ -50,7 +50,7 @@ void Media::Decoder::XADecoder::GetFormat(NN<AudioFormat> format)
 		format->other = 0;
 		format->intType = Media::AudioFormat::IT_NORMAL;
 		format->extraSize = 0;
-		format->extra = 0;
+		format->extra = nullptr;
 	}
 	else
 	{

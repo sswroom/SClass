@@ -123,10 +123,11 @@ Bool Media::AFilter::AudioCaptureFilter::StartCapture(Text::CStringNN fileName)
 	NEW_CLASSNN(waveStm, IO::FileStream(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	this->waveStm = waveStm;
 	waveStm->Write(Data::ByteArrayR(buff, 74));
-	if (format.extraSize > 0)
+	UnsafeArray<UInt8> extra;
+	if (format.extraSize > 0 && format.extra.SetTo(extra))
 	{
 		this->dataOfst = 78 + format.extraSize;
-		waveStm->Write(Data::ByteArrayR(format.extra, format.extraSize));
+		waveStm->Write(Data::ByteArrayR(extra, format.extraSize));
 	}
 	else
 	{

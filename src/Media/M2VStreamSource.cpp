@@ -436,6 +436,7 @@ Media::M2VStreamSource::M2VStreamSource(NN<Media::MediaStreamControl> pbc)
 	this->debugLog = nullptr;
 	this->debugFS = nullptr;
 	this->debugMut = nullptr;
+	this->thisFrameTime = 0;
 
 #ifdef _DEBUG
 	NN<IO::FileStream> debugFS;
@@ -630,7 +631,7 @@ UIntOS Media::M2VStreamSource::ReadNextFrame(UnsafeArray<UInt8> frameBuff, OutPa
 	return 0;
 }
 
-void Media::M2VStreamSource::DetectStreamInfo(UInt8 *header, UIntOS headerSize)
+void Media::M2VStreamSource::DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize)
 {
 	UInt64 bitRate;
 	Media::MPEGVideoParser::GetFrameInfo(header, headerSize, this->info, this->frameRateNorm, this->frameRateDenorm, bitRate, false);
@@ -665,7 +666,7 @@ void Media::M2VStreamSource::SetStreamTime(Data::Duration time)
 	this->syncFieldCnt = 0;
 }
 
-void Media::M2VStreamSource::WriteFrameStream(UInt8 *buff, UIntOS buffSize)
+void Media::M2VStreamSource::WriteFrameStream(UnsafeArray<UInt8> buff, UIntOS buffSize)
 {
 	this->writeCnt++;
 	UIntOS lastFrameSize = this->frameBuffSize;
@@ -704,7 +705,7 @@ void Media::M2VStreamSource::WriteFrameStream(UInt8 *buff, UIntOS buffSize)
 			return;
 		}
 	}
-	MemCopyNO(&this->frameBuff[this->frameBuffSize], buff, buffSize);
+	MemCopyNO(&this->frameBuff[this->frameBuffSize], &buff[0], buffSize);
 	this->frameBuffSize += buffSize;
 
 	i = 0;

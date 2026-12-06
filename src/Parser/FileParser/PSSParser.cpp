@@ -261,7 +261,7 @@ Optional<IO::ParsedObject> Parser::FileParser::PSSParser::ParseFileHdr(NN<IO::St
 								formats[stmId]->other = ReadLUInt32(&buff[0x2b]) >> 1;
 								formats[stmId]->intType = Media::AudioFormat::IT_NORMAL;
 								formats[stmId]->extraSize = 0;
-								formats[stmId]->extra = 0;
+								formats[stmId]->extra = nullptr;
 								NEW_CLASSNN(nnstmData, IO::StmData::BlockStreamData(fd));
 								stmData[stmId] = nnstmData;
 								nnstmData->Append(currOfst + 0x3F, i - 0x39);
@@ -278,7 +278,7 @@ Optional<IO::ParsedObject> Parser::FileParser::PSSParser::ParseFileHdr(NN<IO::St
 								formats[stmId]->other = 0;
 								formats[stmId]->intType = Media::AudioFormat::IT_NORMAL;
 								formats[stmId]->extraSize = 0;
-								formats[stmId]->extra = 0;
+								formats[stmId]->extra = nullptr;
 								NEW_CLASSNN(nnstmData, IO::StmData::BlockStreamData(fd));
 								stmData[stmId] = nnstmData;
 								nnstmData->Append(currOfst + 0x3F, i - 0x39);
@@ -330,7 +330,7 @@ Optional<IO::ParsedObject> Parser::FileParser::PSSParser::ParseFileHdr(NN<IO::St
 							formats[stmId]->other = 0;
 							formats[stmId]->intType = Media::AudioFormat::IT_BIGENDIAN16;
 							formats[stmId]->extraSize = 0;
-							formats[stmId]->extra = 0;
+							formats[stmId]->extra = nullptr;
 							NEW_CLASSNN(nnstmData, IO::StmData::BlockStreamData(fd));
 							stmData[stmId] = nnstmData;
 							audDelay[stmId] = (Int32)((dts - initScr) / 90);
@@ -436,7 +436,7 @@ Optional<IO::ParsedObject> Parser::FileParser::PSSParser::ParseFileHdr(NN<IO::St
 						formats[stmId]->other = 0;
 						formats[stmId]->intType = Media::AudioFormat::IT_NORMAL;
 						formats[stmId]->extraSize = 0;
-						formats[stmId]->extra = 0;
+						formats[stmId]->extra = nullptr;
 						NEW_CLASSNN(nnstmData, IO::StmData::BlockStreamData(fd));
 						stmData[stmId] = nnstmData;
 						nnstmData->Append(currOfst + j + 4 + (v & 0x7fffffff), (UInt32)(i - j + 2 - (v & 0x7fffffff)));

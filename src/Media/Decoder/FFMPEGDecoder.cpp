@@ -1474,7 +1474,7 @@ public:
 		if (fmt.formatId != 1 && fmt.extraSize > 0)
 		{
 			this->ctx->extradata_size = (int)fmt.extraSize;
-			this->ctx->extradata = fmt.extra;
+			this->ctx->extradata = fmt.extra.Ptr();
 		}
 		ret = FFMPEGDecoder_avcodec_open2(this->ctx, this->codec, 0);
 		if (ret < 0)

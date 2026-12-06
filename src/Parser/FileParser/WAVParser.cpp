@@ -82,7 +82,7 @@ Optional<IO::ParsedObject> Parser::FileParser::WAVParser::ParseFileHdr(NN<IO::St
 					af.other = 0;
 					af.intType = Media::AudioFormat::IT_NORMAL;
 					af.extraSize = 0;
-					af.extra = 0;
+					af.extra = nullptr;
 
 					NN<Media::LPCMSource> src;
 					NEW_CLASSNN(src, Media::LPCMSource(fd, currPos + 8, ReadLUInt32(&chunkBuff[4]), af, fd->GetFullName()));

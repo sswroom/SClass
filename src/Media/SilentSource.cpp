@@ -11,7 +11,7 @@ Media::SilentSource::SilentSource(UInt32 sampleRate, UInt16 nChannels, UInt16 bi
 	this->format.bitpersample = bitCount;
 	this->format.align = nChannels * (UInt32)bitCount >> 3;
 	this->format.extraSize = 0;
-	this->format.extra = 0;
+	this->format.extra = nullptr;
 	this->format.formatId = 1;
 	this->format.intType = Media::AudioFormat::IT_NORMAL;
 	this->format.nChannels = nChannels;

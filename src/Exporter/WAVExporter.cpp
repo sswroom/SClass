@@ -90,10 +90,11 @@ Bool Exporter::WAVExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	WriteLUInt16(&buff[68], format.align);
 	WriteLUInt16(&buff[70], format.bitpersample);
 	WriteLUInt16(&buff[72], format.extraSize);
-	if (format.extraSize > 0)
+	UnsafeArray<UInt8> extra;
+	if (format.extraSize > 0 && format.extra.SetTo(extra))
 	{
 		headerSize = 82 + format.extraSize;
-		MemCopyNO(&buff[74], format.extra, format.extraSize);
+		MemCopyNO(&buff[74], &extra[0], format.extraSize);
 		WriteNInt32(&buff[(UIntOS)(headerSize - 8)], *(Int32*)"data");
 		WriteLInt32(&buff[(UIntOS)(headerSize - 4)], 0);
 	}

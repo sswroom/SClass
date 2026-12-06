@@ -34,7 +34,7 @@ void Media::AFilter::AudioAmplifier::GetFormat(NN<AudioFormat> format)
 	format->other = 0;
 	format->intType = Media::AudioFormat::IT_NORMAL;
 	format->extraSize = 0;
-	format->extra = 0;
+	format->extra = nullptr;
 }
 
 Data::Duration Media::AFilter::AudioAmplifier::SeekToTime(Data::Duration time)

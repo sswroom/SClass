@@ -430,6 +430,7 @@ Optional<Media::MediaSource> Parser::FileParser::QTParser::ParseStblAtom(NN<IO::
 	UInt32 frameRateDenorm = 1;
 	UInt64 avccOfst = 0;
 	UInt32 avccAtomSize = 0;
+	UnsafeArray<UInt8> extra;
 
 	if (mtyp == Media::MEDIA_TYPE_VIDEO)
 	{
@@ -846,15 +847,15 @@ Optional<Media::MediaSource> Parser::FileParser::QTParser::ParseStblAtom(NN<IO::
 				{
 					afmt.formatId = 0x55;
 					afmt.align = 1;
-					if (afmt.extra == 0)
+					if (afmt.extra.IsNull())
 					{
 						afmt.extraSize = 12;
-						afmt.extra = MemAlloc(UInt8, 12);
-						*(Int16*)&afmt.extra[0] = 1; //wID
-						*(Int32*)&afmt.extra[2] = 2; //fdwFlags
-						*(Int16*)&afmt.extra[6] = 0x2bc; //nBlockSize
-						*(Int16*)&afmt.extra[8] = 1; //nFramesPerBlock
-						*(Int16*)&afmt.extra[10] = 0; //nCodecDelay
+						afmt.extra = extra = MemAllocArr(UInt8, 12);
+						*(Int16*)&extra[0] = 1; //wID
+						*(Int32*)&extra[2] = 2; //fdwFlags
+						*(Int16*)&extra[6] = 0x2bc; //nBlockSize
+						*(Int16*)&extra[8] = 1; //nFramesPerBlock
+						*(Int16*)&extra[10] = 0; //nCodecDelay
 					}
 					if (buff[36] == 0xff && (buff[37] & 0xf8) == 0xf8)
 					{
@@ -865,15 +866,15 @@ Optional<Media::MediaSource> Parser::FileParser::QTParser::ParseStblAtom(NN<IO::
 				{
 					afmt.formatId = 0x50;
 					afmt.align = 1;
-					if (afmt.extra == 0)
+					if (afmt.extra.IsNull())
 					{
 						afmt.extraSize = 12;
-						afmt.extra = MemAlloc(UInt8, 12);
-						*(Int16*)&afmt.extra[0] = 2; //wID
-						*(Int32*)&afmt.extra[2] = 211712; //fdwFlags
-						*(Int16*)&afmt.extra[6] = 1; //nBlockSize
-						*(Int16*)&afmt.extra[8] = 1; //nFramesPerBlock
-						*(Int16*)&afmt.extra[10] = 1; //nCodecDelay
+						afmt.extra = extra = MemAllocArr(UInt8, 12);
+						*(Int16*)&extra[0] = 2; //wID
+						*(Int32*)&extra[2] = 211712; //fdwFlags
+						*(Int16*)&extra[6] = 1; //nBlockSize
+						*(Int16*)&extra[8] = 1; //nFramesPerBlock
+						*(Int16*)&extra[10] = 1; //nCodecDelay
 					}
 					if (buff[36] == 0xff && (buff[37] & 0xf8) == 0xf8)
 					{
@@ -886,7 +887,7 @@ Optional<Media::MediaSource> Parser::FileParser::QTParser::ParseStblAtom(NN<IO::
 					afmt.align = 1;
 					afmt.bitRate = 128000;
 					afmt.extraSize = 2;
-					afmt.extra = MemAlloc(UInt8, 2);
+					afmt.extra = extra = MemAllocArr(UInt8, 2);
 	//   LSB      MSB
 	// xxxxx... ........  object type (00010 = AAC LC)
 	// .....xxx x.......  sampling frequency index (0 to 11)
@@ -894,57 +895,57 @@ Optional<Media::MediaSource> Parser::FileParser::QTParser::ParseStblAtom(NN<IO::
 	// ........ .....x..  frame length flag (0 = 1024, 1 = 960)
 	// ........ ......x.  depends on core coder (0)
 	// ........ .......x  extensions flag (0)
-					afmt.extra[0] = 0x10;
-					afmt.extra[1] = (UInt8)(afmt.nChannels << 3);
+					extra[0] = 0x10;
+					extra[1] = (UInt8)(afmt.nChannels << 3);
 					switch (afmt.frequency)
 					{
 					case 96000:
-						afmt.extra[0] |= 0;
-						afmt.extra[1] |= 0;
+						extra[0] |= 0;
+						extra[1] |= 0;
 						break;
 					case 88200:
-						afmt.extra[0] |= 0;
-						afmt.extra[1] |= 0x80;
+						extra[0] |= 0;
+						extra[1] |= 0x80;
 						break;
 					case 64000:
-						afmt.extra[0] |= 1;
-						afmt.extra[1] |= 0;
+						extra[0] |= 1;
+						extra[1] |= 0;
 						break;
 					case 48000:
-						afmt.extra[0] |= 1;
-						afmt.extra[1] |= 0x80;
+						extra[0] |= 1;
+						extra[1] |= 0x80;
 						break;
 					case 44100:
-						afmt.extra[0] |= 2;
-						afmt.extra[1] |= 0;
+						extra[0] |= 2;
+						extra[1] |= 0;
 						break;
 					case 32000:
-						afmt.extra[0] |= 2;
-						afmt.extra[1] |= 0x80;
+						extra[0] |= 2;
+						extra[1] |= 0x80;
 						break;
 					case 24000:
-						afmt.extra[0] |= 3;
-						afmt.extra[1] |= 0x00;
+						extra[0] |= 3;
+						extra[1] |= 0x00;
 						break;
 					case 22050:
-						afmt.extra[0] |= 3;
-						afmt.extra[1] |= 0x80;
+						extra[0] |= 3;
+						extra[1] |= 0x80;
 						break;
 					case 16000:
-						afmt.extra[0] |= 4;
-						afmt.extra[1] |= 0x00;
+						extra[0] |= 4;
+						extra[1] |= 0x00;
 						break;
 					case 12000:
-						afmt.extra[0] |= 4;
-						afmt.extra[1] |= 0x80;
+						extra[0] |= 4;
+						extra[1] |= 0x80;
 						break;
 					case 11025:
-						afmt.extra[0] |= 5;
-						afmt.extra[1] |= 0x00;
+						extra[0] |= 5;
+						extra[1] |= 0x00;
 						break;
 					case 8000:
-						afmt.extra[0] |= 5;
-						afmt.extra[1] |= 0x80;
+						extra[0] |= 5;
+						extra[1] |= 0x80;
 						break;
 					}
 
@@ -978,8 +979,8 @@ Optional<Media::MediaSource> Parser::FileParser::QTParser::ParseStblAtom(NN<IO::
 					if (atomSize > 0x64)
 					{
 						afmt.extraSize = atomSize - 0x64;
-						afmt.extra = MemAlloc(UInt8, afmt.extraSize);
-						MemCopyNO(afmt.extra, &buff[0x44], afmt.extraSize);
+						afmt.extra = extra = MemAlloc(UInt8, afmt.extraSize);
+						MemCopyNO(&extra[0], &buff[0x44], afmt.extraSize);
 					}
 				}
 
@@ -998,12 +999,12 @@ Optional<Media::MediaSource> Parser::FileParser::QTParser::ParseStblAtom(NN<IO::
 								{
 									afmt.formatId = 0x566f;
 									afmt.extraSize = subAtomSize - 49;
-									if (afmt.extra)
+									if (afmt.extra.SetTo(extra))
 									{
-										MemFree(afmt.extra);
+										MemFreeArr(extra);
 									}
-									afmt.extra = MemAlloc(UInt8, afmt.extraSize);
-									MemCopyNO(afmt.extra, &buff[bofst + 0x2b], afmt.extraSize);
+									afmt.extra = extra = MemAlloc(UInt8, afmt.extraSize);
+									MemCopyNO(&extra[0], &buff[bofst + 0x2b], afmt.extraSize);
 								}
 								else if (buff[bofst + 13] == 0x1e)
 								{
@@ -1157,13 +1158,13 @@ Optional<Media::MediaSource> Parser::FileParser::QTParser::ParseStblAtom(NN<IO::
 				currSampleSize = afmt.align;
 			}
 
-			if (afmt.formatId == 0x55)
+			if (afmt.formatId == 0x55 && afmt.extra.SetTo(extra))
 			{
 				if (currSampleSize == 0)
 				{
 					currSampleSize = ReadMUInt32(&stszBuff[20]);
 				}
-				*(UInt16*)&afmt.extra[6] = (UInt16)currSampleSize; //nBlockSize
+				*(UInt16*)&extra[6] = (UInt16)currSampleSize; //nBlockSize
 				afmt.bitpersample = 0;
 			}
 

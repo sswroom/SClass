@@ -444,6 +444,7 @@ Bool Media::ALSARenderer::SetHWParams(NN<Media::AudioSource> audsrc, void *h)
 	if (rrate != fmt.frequency)
 	{
 		printf("ALSARenderer: Sample rate conversion required: %d -> %d\r\n", fmt.frequency, rrate);
+		fmt.bitRate = fmt.bitRate * rrate / fmt.frequency;
 		fmt.frequency = rrate;
 		this->resampleFreq = rrate;
 	}

@@ -24,11 +24,11 @@ namespace Media
 		UInt32 other;
 		IntType intType;
 		UInt32 extraSize;
-		UInt8 *extra;
+		UnsafeArrayOpt<UInt8> extra;
 
 		AudioFormat();
 		~AudioFormat();
-		void FromWAVEFORMATEX(UInt8 *fmt);
+		void FromWAVEFORMATEX(UnsafeArray<UInt8> fmt);
 		void Clear();
 		void FromAudioFormat(NN<const Media::AudioFormat> fmt);
 		void ToString(NN<Text::StringBuilderUTF8> sb) const;

@@ -68,14 +68,15 @@ Optional<Media::AudioBlockSource> Media::BlockParser::MP2BlockParser::ParseStrea
 	format.bitRate = bitrateL2[bitrateIndex] * 1000;
 	format.bitpersample = 0;
 	format.extraSize = 12;
-	format.extra = MemAlloc(UInt8, 12);
+	UnsafeArray<UInt8> extra;
+	format.extra = extra = MemAllocArr(UInt8, 12);
 	format.align = 1; //nBlockAlign
 	format.other = 0;
 	format.intType = Media::AudioFormat::IT_NORMAL;
-	*(Int16*)&format.extra[0] = 2;
-	*(Int32*)&format.extra[2] = 211712;
-	*(Int32*)&format.extra[6] = 65537;
-	*(Int16*)&format.extra[10] = 1;
+	*(Int16*)&extra[0] = 2;
+	*(Int32*)&extra[2] = 211712;
+	*(Int32*)&extra[6] = 65537;
+	*(Int16*)&extra[10] = 1;
 
 	NEW_CLASSNN(audio, Media::AudioBlockSource(stmData, format, stmData->GetFullName(), 1152));
 	while (currOfst < leng)
@@ -161,17 +162,18 @@ Bool Media::BlockParser::MP2BlockParser::ParseStreamFormat(UInt8 *buff, UIntOS b
 	fmt->bitRate = bitrateL2[bitrateIndex] * 1000;
 	fmt->bitpersample = 0;
 	fmt->extraSize = 12;
-	if (fmt->extra)
+	UnsafeArray<UInt8> extra;
+	if (fmt->extra.SetTo(extra))
 	{
-		MemFree(fmt->extra);
+		MemFreeArr(extra);
 	}
-	fmt->extra = MemAlloc(UInt8, 12);
+	fmt->extra = extra = MemAllocArr(UInt8, 12);
 	fmt->align = 1; //nBlockAlign
 	fmt->other = 0;
 	fmt->intType = Media::AudioFormat::IT_NORMAL;
-	*(Int16*)&fmt->extra[0] = 2;
-	*(Int32*)&fmt->extra[2] = 211712;
-	*(Int32*)&fmt->extra[6] = 65537;
-	*(Int16*)&fmt->extra[10] = 1;
+	*(Int16*)&extra[0] = 2;
+	*(Int32*)&extra[2] = 211712;
+	*(Int32*)&extra[6] = 65537;
+	*(Int16*)&extra[10] = 1;
 	return true;
 }

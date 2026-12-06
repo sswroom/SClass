@@ -25,7 +25,7 @@ Media::SOXRFilter::SOXRFilter(NN<Media::AudioSource> sourceAudio, UInt32 targetF
 	this->clsData->inReadBuff = nullptr;
 	this->clsData->inFloatBuff = nullptr;
 	this->clsData ->outFloatBuff = nullptr;
-	this->clsData->afmt.extra = 0;
+	this->clsData->afmt.extra = nullptr;
 	sourceAudio->GetFormat(this->clsData->afmt);
 	this->clsData->soxr = soxr_create(this->clsData->afmt.frequency, targetFreq, this->clsData->afmt.nChannels, &this->clsData->error, 0, 0, 0);
 }
