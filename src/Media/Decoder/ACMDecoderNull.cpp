@@ -85,3 +85,8 @@ UIntOS Media::Decoder::ACMDecoder::GetMinBlockSize()
 {
 	return 1;
 }
+
+void Media::Decoder::ACMDecoder::PrintStreamChain() const
+{
+	printf("-ACMDecoder\n");
+}

@@ -114,6 +114,12 @@ UIntOS Media::AFilter::SoundGenerator::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::SoundGenerator::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-SoundGenerator\n");
+}
+
 Bool Media::AFilter::SoundGenerator::GenSound(Media::AFilter::SoundGen::SoundTypeGen::SoundType sndType, Double sampleVol)
 {
 	NN<Media::AFilter::SoundGen::SoundTypeGen> sndGen;

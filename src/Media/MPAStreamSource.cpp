@@ -388,6 +388,11 @@ Bool Media::MPAStreamSource::IsEnd()
 	return !this->pbc->IsRunning();
 }
 
+void Media::MPAStreamSource::PrintStreamChain() const
+{
+	printf("-MPAStreamSource\n");
+}
+
 void Media::MPAStreamSource::DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize)
 {
 }

@@ -241,6 +241,12 @@ UIntOS Media::AFilter::DynamicVolBooster::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::DynamicVolBooster::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-DynamicVolBooster\n");
+}
+
 void Media::AFilter::DynamicVolBooster::SetEnabled(Bool enabled)
 {
 	Sync::MutexUsage mutUsage(this->mut);

@@ -25,6 +25,7 @@ namespace Media
 
 			virtual void GetFormat(NN<AudioFormat> format);
 			virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size
+			virtual void PrintStreamChain() const;
 
 			void SetVolume(Double vol);
 			Bool StartSweep(Double startFreq, Double endFreq, UInt32 timeSeconds);

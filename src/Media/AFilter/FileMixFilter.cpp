@@ -116,6 +116,12 @@ UIntOS Media::AFilter::FileMixFilter::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::FileMixFilter::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-FileMixFilter\n");
+}
+
 Bool Media::AFilter::FileMixFilter::LoadFile(NN<Text::String> fileName)
 {
 	NN<Media::MediaFile> mf;

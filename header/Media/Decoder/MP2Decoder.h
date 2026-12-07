@@ -26,6 +26,7 @@ namespace Media
 			virtual void Stop();
 			virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size
 			virtual UIntOS GetMinBlockSize();
+			virtual void PrintStreamChain() const;
 		};
 	}
 }

@@ -649,3 +649,11 @@ UIntOS Media::Decoder::MP2Decoder::GetMinBlockSize()
 {
 	return 4608;
 }
+
+void Media::Decoder::MP2Decoder::PrintStreamChain() const
+{
+	NN<Media::AudioSource> sourceAudio;
+	if (this->sourceAudio.SetTo(sourceAudio))
+		sourceAudio->PrintStreamChain();
+	printf("-MP2Decoder\n");
+}

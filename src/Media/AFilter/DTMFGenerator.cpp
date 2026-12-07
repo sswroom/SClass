@@ -240,6 +240,12 @@ UIntOS Media::AFilter::DTMFGenerator::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::DTMFGenerator::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-DTMFGenerator\n");
+}
+
 void Media::AFilter::DTMFGenerator::SetTone(UTF8Char tone)
 {
 	Double freq1;

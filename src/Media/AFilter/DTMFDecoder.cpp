@@ -528,6 +528,12 @@ UIntOS Media::AFilter::DTMFDecoder::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::DTMFDecoder::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-DTMFDecoder\n");
+}
+
 void Media::AFilter::DTMFDecoder::HandleToneChange(ToneChangeEvent hdlr, AnyType userObj)
 {
 	this->toneChgHdlr = hdlr;

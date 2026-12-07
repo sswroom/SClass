@@ -14,6 +14,7 @@ namespace Media
 		virtual ~SOXRFilter();
 
 		virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size
+		virtual void PrintStreamChain() const;
 	};
 }
 #endif

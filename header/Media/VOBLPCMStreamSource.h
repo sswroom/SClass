@@ -16,7 +16,7 @@ namespace Media
 		Optional<Sync::Event> pbEvt;
 
 		Sync::Mutex buffMut;
-		UInt8 *dataBuff;
+		UnsafeArray<UInt8> dataBuff;
 		UIntOS buffSize;
 		UIntOS buffStart;
 		UIntOS buffEnd;
@@ -41,6 +41,7 @@ namespace Media
 		virtual UIntOS GetMinBlockSize();
 		virtual Data::Duration GetCurrTime();
 		virtual Bool IsEnd();
+		virtual void PrintStreamChain() const;
 
 		virtual void DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize);
 		virtual void ClearFrameBuff();

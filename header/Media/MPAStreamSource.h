@@ -47,6 +47,7 @@ namespace Media
 		virtual UIntOS GetMinBlockSize();
 		virtual Data::Duration GetCurrTime();
 		virtual Bool IsEnd();
+		virtual void PrintStreamChain() const;
 
 		virtual void DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize);
 		virtual void ClearFrameBuff();

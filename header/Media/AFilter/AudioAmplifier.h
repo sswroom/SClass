@@ -19,6 +19,7 @@ namespace Media
 			virtual void GetFormat(NN<AudioFormat> format);
 			virtual Data::Duration SeekToTime(Data::Duration time);
 			virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size
+			virtual void PrintStreamChain() const;
 
 			void SetLevel(Double level);
 		};

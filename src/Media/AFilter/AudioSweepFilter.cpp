@@ -93,6 +93,12 @@ UIntOS Media::AFilter::AudioSweepFilter::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::AudioSweepFilter::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-AudioSweepFilter\n");
+}
+
 void Media::AFilter::AudioSweepFilter::SetVolume(Double vol)
 {
 	this->vol = vol;

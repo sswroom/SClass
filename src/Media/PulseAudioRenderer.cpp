@@ -15,6 +15,8 @@
 #include <pulse/simple.h>
 #include <stdio.h>
 
+//#define VERBOSE
+
 #define BUFFLENG 16384
 // https://gist.github.com/toroidal-code/8798775
 
@@ -24,6 +26,13 @@ struct Media::PulseAudioRenderer::ClassData
 	pa_context *context;
 	pa_sample_spec sampleSpec;
 	pa_stream *stream;
+	UInt8 *readBuff;
+	UInt8 *outBuff;
+	UIntOS readBuffSize;
+	UIntOS outSize;
+	UIntOS outOfst;
+	Bool draining;
+	Int32 drainResult;
 };
 
 void PulseAudioRenderer_WriteFunc(pa_stream *s, size_t length, void *userdata);
@@ -68,14 +77,14 @@ static Bool PulseAudioRenderer_WaitStreamReady(pa_mainloop *mainloop, pa_stream 
 	}
 }
 
-static pa_stream *PulseAudioRenderer_CreateStream(pa_context *context, pa_sample_spec *sampleSpec, void *userObj)
+static pa_stream *PulseAudioRenderer_CreateStream(pa_context *context, pa_sample_spec *sampleSpec)
 {
-	pa_stream *stream = pa_stream_new(context, "Stream", sampleSpec, 0);
-	if (stream)
-	{
-		pa_stream_set_write_callback(stream, PulseAudioRenderer_WriteFunc, userObj);
-	}
-	return stream;
+	return pa_stream_new(context, "Stream", sampleSpec, 0);
+}
+
+static void PulseAudioRenderer_DrainCb(pa_stream *stream, int success, void *userdata)
+{
+	*(Int32*)userdata = success ? 1 : -1;
 }
 
 void PulseAudioRenderer_WriteFunc(pa_stream *s, size_t length, void *userdata) {
@@ -108,35 +117,88 @@ void __stdcall Media::PulseAudioRenderer::PlayThread(NN<Sync::Thread> thread)
 	minLeng = audsrc->GetMinBlockSize();
 	if (minLeng > readBuffLeng)
 		readBuffLeng = minLeng;
+	if (af.align == 0)
+	{
+		printf("PulseAudioRenderer: Invalid source frame size\r\n");
+		return;
+	}
+	if (readBuffLeng % af.align)
+	{
+		readBuffLeng += af.align - readBuffLeng % af.align;
+	}
+	me->clsData->readBuffSize = readBuffLeng;
+	me->clsData->readBuff = MemAlloc(UInt8, readBuffLeng);
+	if (me->dataConv)
+	{
+		me->clsData->outBuff = MemAlloc(UInt8, readBuffLeng / (af.bitpersample >> 3) * (me->dataBits >> 3));
+	}
+	else
+	{
+		me->clsData->outBuff = me->clsData->readBuff;
+	}
+	me->clsData->outSize = 0;
+	me->clsData->outOfst = 0;
+	me->clsData->draining = false;
+	me->clsData->drainResult = 0;
 
 	if (me->clk.SetTo(clk))
 	{
 		clk->Start(audsrc->GetCurrTime());
 	}
-	audsrc->Start(&evt, readBuffLeng);
-
-	while (!thread->IsStopping())
+	if (!audsrc->Start(&evt, readBuffLeng))
 	{
-		int ret;
-		if (pa_mainloop_iterate(me->clsData->mainloop, 1, &ret) < 0)
+		printf("PulseAudioRenderer: Failed to start audio source\r\n");
+	}
+	else
+	{
+		pa_stream_set_write_callback(me->clsData->stream, PulseAudioRenderer_WriteFunc, me.Ptr());
+		size_t writable = pa_stream_writable_size(me->clsData->stream);
+		if (writable == (size_t)-1)
 		{
-			break;
+			printf("PulseAudioRenderer: Failed to get writable size: %s\r\n", pa_strerror(pa_context_errno(me->clsData->context)));
 		}
-		if (me->clsData->stream)
+		else if (writable > 0)
 		{
-			pa_stream_state_t st = pa_stream_get_state(me->clsData->stream);
-			if (st == PA_STREAM_FAILED || st == PA_STREAM_TERMINATED)
+			me->WriteStream((UIntOS)writable);
+		}
+
+		while (!thread->IsStopping())
+		{
+			int ret;
+			if (pa_mainloop_iterate(me->clsData->mainloop, 1, &ret) < 0)
 			{
+				printf("PulseAudioRenderer: Mainloop iteration failed\r\n");
 				break;
 			}
+			if (me->clsData->drainResult != 0)
+			{
+				needNotify = me->clsData->drainResult > 0;
+				if (!needNotify)
+					printf("PulseAudioRenderer: Failed to drain playback stream\r\n");
+				break;
+			}
+			if (me->clsData->stream)
+			{
+				pa_stream_state_t st = pa_stream_get_state(me->clsData->stream);
+				if (st == PA_STREAM_FAILED || st == PA_STREAM_TERMINATED)
+				{
+					if (!thread->IsStopping())
+						printf("PulseAudioRenderer: Playback stream stopped: %s\r\n", pa_strerror(pa_context_errno(me->clsData->context)));
+					break;
+				}
+			}
 		}
+		audsrc->Stop();
 	}
 
-	audsrc->Stop();
-	if (audsrc->IsEnd())
+	pa_stream_set_write_callback(me->clsData->stream, 0, 0);
+	if (me->clsData->outBuff != me->clsData->readBuff)
 	{
-		needNotify = true;
+		MemFree(me->clsData->outBuff);
 	}
+	MemFree(me->clsData->readBuff);
+	me->clsData->readBuff = 0;
+	me->clsData->outBuff = 0;
 
 	if (needNotify && me->endHdlr)
 	{
@@ -394,12 +456,20 @@ Bool Media::PulseAudioRenderer::BindAudio(Optional<Media::AudioSource> audsrc)
 	{
 		return false;
 	}
-	this->clsData->stream = PulseAudioRenderer_CreateStream(this->clsData->context, &this->clsData->sampleSpec, this);
+	this->clsData->stream = PulseAudioRenderer_CreateStream(this->clsData->context, &this->clsData->sampleSpec);
 	if (this->clsData->stream == 0)
 	{
 		return false;
 	}
 	this->audsrc = audsrc;
+#ifdef VERBOSE
+	NN<Media::AudioSource> audSrc;
+	if (this->audsrc.SetTo(audSrc))
+	{
+		printf("PulseAudioRenderer: Audio Source chain:\n");
+		audSrc->PrintStreamChain();
+	}
+#endif
 	this->resampler = nullptr;
 
 	this->resampleFreq = 0;
@@ -460,7 +530,8 @@ void Media::PulseAudioRenderer::Start()
 	{
 		attr.minreq = frameSize;
 	}
-	attr.prebuf = 0;
+	// Prebuffering prevents underruns from advancing past unwritten audio and allows draining.
+	attr.prebuf = (UInt32)-1;
 	attr.fragsize = (UInt32)-1;
 
 	pa_stream_flags_t streamFlags = (pa_stream_flags_t)(PA_STREAM_ADJUST_LATENCY | PA_STREAM_INTERPOLATE_TIMING | PA_STREAM_AUTO_TIMING_UPDATE);
@@ -485,7 +556,7 @@ void Media::PulseAudioRenderer::Start()
 			pa_stream_unref(this->clsData->stream);
 			this->clsData->stream = 0;
 		}
-		this->clsData->stream = PulseAudioRenderer_CreateStream(this->clsData->context, &this->clsData->sampleSpec, this);
+		this->clsData->stream = PulseAudioRenderer_CreateStream(this->clsData->context, &this->clsData->sampleSpec);
 		if (this->clsData->stream && pa_stream_connect_playback(this->clsData->stream, 0, &attr, streamFlags, 0, 0) == 0)
 		{
 			if (PulseAudioRenderer_WaitStreamReady(this->clsData->mainloop, this->clsData->stream))
@@ -549,74 +620,86 @@ void Media::PulseAudioRenderer::SetBufferTime(UInt32 ms)
 void Media::PulseAudioRenderer::WriteStream(UIntOS length)
 {
 	NN<Media::AudioSource> audsrc;
-	if (!this->audsrc.SetTo(audsrc) || this->clsData->stream == 0)
+	if (!this->audsrc.SetTo(audsrc) || this->clsData->stream == 0 || this->clsData->draining || this->thread.IsStopping())
 	{
 		return;
 	}
 
 	Media::AudioFormat af;
 	audsrc->GetFormat(af);
-	UInt8 *outBuff = MemAlloc(UInt8, length);
-	UIntOS outSize = 0;
-
-	if (this->dataConv)
+	UIntOS frameSize = (UIntOS)pa_frame_size(&this->clsData->sampleSpec);
+	length = length / frameSize * frameSize;
+	while (length > 0)
 	{
-		UIntOS readBuffLeng = length;
-		if (this->dataBits > 0 && this->dataNChannel > 0)
+		if (this->clsData->outOfst == this->clsData->outSize)
 		{
-			readBuffLeng = length * af.bitpersample * af.nChannels / this->dataBits / this->dataNChannel;
-			if (readBuffLeng == 0)
+			UIntOS readLength = length;
+			UIntOS minLength = audsrc->GetMinBlockSize();
+			if (readLength < minLength)
+				readLength = minLength;
+			if (readLength > this->clsData->readBuffSize)
+				readLength = this->clsData->readBuffSize;
+			if (readLength % af.align)
+				readLength += af.align - readLength % af.align;
+			UIntOS readSize = audsrc->ReadBlockLPCM(Data::ByteArray(this->clsData->readBuff, readLength), af);
+			this->clsData->outOfst = 0;
+			if (this->dataConv && af.bitpersample == this->dataBits && af.formatId == 1)
 			{
-				readBuffLeng = af.align;
+				this->clsData->outSize = Media::LPCMConverter::ChannelReduce(this->dataBits, af.nChannels, this->clsData->readBuff, readSize, this->dataNChannel, this->clsData->outBuff);
+			}
+			else if (this->dataConv)
+			{
+				this->clsData->outSize = Media::LPCMConverter::Convert(af.formatId, af.bitpersample, this->clsData->readBuff, readSize, 1, this->dataBits, this->clsData->outBuff);
+				if (af.nChannels != this->dataNChannel)
+				{
+					this->clsData->outSize = Media::LPCMConverter::ChannelReduce(this->dataBits, af.nChannels, this->clsData->outBuff, this->clsData->outSize, this->dataNChannel, this->clsData->outBuff);
+				}
+			}
+			else
+			{
+				this->clsData->outSize = readSize;
+			}
+#if defined(VERBOSE)
+			printf("PulseAudioRenderer: outSize = %llu\r\n", (unsigned long long)this->clsData->outSize);
+#endif
+			if (this->clsData->outSize == 0)
+			{
+				if (audsrc->IsEnd())
+				{
+					this->clsData->draining = true;
+					pa_operation *op = pa_stream_drain(this->clsData->stream, PulseAudioRenderer_DrainCb, &this->clsData->drainResult);
+					if (op)
+						pa_operation_unref(op);
+					else
+					{
+						printf("PulseAudioRenderer: Failed to start drain: %s\r\n", pa_strerror(pa_context_errno(this->clsData->context)));
+						this->thread.BeginStop();
+					}
+				}
+				else
+				{
+					printf("PulseAudioRenderer: Audio source returned no data before end of stream\r\n");
+					this->thread.BeginStop();
+				}
+				return;
+			}
+			if (this->clsData->outSize % frameSize)
+			{
+				printf("PulseAudioRenderer: Audio source returned an incomplete frame\r\n");
+				this->thread.BeginStop();
+				return;
 			}
 		}
-		if (readBuffLeng < af.align)
+		UIntOS writeSize = this->clsData->outSize - this->clsData->outOfst;
+		if (writeSize > length)
+			writeSize = length;
+		if (pa_stream_write(this->clsData->stream, this->clsData->outBuff + this->clsData->outOfst, writeSize, 0, 0, PA_SEEK_RELATIVE) != 0)
 		{
-			readBuffLeng = af.align;
+			printf("PulseAudioRenderer: Failed to write audio: %s\r\n", pa_strerror(pa_context_errno(this->clsData->context)));
+			this->thread.BeginStop();
+			return;
 		}
-		else
-		{
-			readBuffLeng = readBuffLeng / af.align * af.align;
-		}
-
-		UInt8 *readBuff = MemAlloc(UInt8, readBuffLeng);
-		UIntOS readSize = audsrc->ReadBlockLPCM(Data::ByteArray(readBuff, readBuffLeng), af);
-		if (af.bitpersample == this->dataBits && af.formatId == 1)
-		{
-			outSize = Media::LPCMConverter::ChannelReduce(this->dataBits, af.nChannels, readBuff, readSize, this->dataNChannel, outBuff);
-		}
-		else
-		{
-			outSize = Media::LPCMConverter::Convert(af.formatId, af.bitpersample, readBuff, readSize, 1, this->dataBits, outBuff);
-			if (af.nChannels != this->dataNChannel)
-			{
-				outSize = Media::LPCMConverter::ChannelReduce(this->dataBits, af.nChannels, outBuff, outSize, this->dataNChannel, outBuff);
-			}
-		}
-		MemFree(readBuff);
-	}
-	else
-	{
-		outSize = audsrc->ReadBlockLPCM(Data::ByteArray(outBuff, length), af);
-	}
-
-	if (outSize > length)
-	{
-		outSize = length;
-	}
-	if (outSize < length)
-	{
-		MemClear(&outBuff[outSize], length - outSize);
-	}
-
-	if (pa_stream_write(this->clsData->stream, outBuff, length, MemFree, 0, PA_SEEK_RELATIVE) != 0)
-	{
-		MemFree(outBuff);
-	}
-
-	if (outSize == 0)
-	{
-		audsrc->Stop();
-		this->thread.BeginStop();
+		this->clsData->outOfst += writeSize;
+		length -= writeSize;
 	}
 }

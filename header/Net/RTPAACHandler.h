@@ -59,6 +59,7 @@ namespace Net
 		virtual UIntOS GetMinBlockSize();
 		virtual Data::Duration GetCurrTime();
 		virtual Bool IsEnd();
+		virtual void PrintStreamChain() const;
 	};
 }
 #endif

@@ -412,6 +412,11 @@ Bool Media::LPCMSource::IsEnd()
 	return true;
 }
 
+void Media::LPCMSource::PrintStreamChain() const
+{
+	printf("-LPCMSource\n");
+}
+
 Bool Media::LPCMSource::SupportSampleRead()
 {
 	return true;

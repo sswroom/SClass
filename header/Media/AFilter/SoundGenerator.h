@@ -20,6 +20,7 @@ namespace Media
 
 			virtual void GetFormat(NN<AudioFormat> format);
 			virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size
+			virtual void PrintStreamChain() const;
 
 			Bool GenSound(Media::AFilter::SoundGen::SoundTypeGen::SoundType sndType, Double sampleVol);
 		};

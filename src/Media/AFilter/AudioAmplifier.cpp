@@ -61,6 +61,12 @@ UIntOS Media::AFilter::AudioAmplifier::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::AudioAmplifier::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-AudioAmplifier\n");
+}
+
 void Media::AFilter::AudioAmplifier::SetLevel(Double level)
 {
 	if (level >= 0)

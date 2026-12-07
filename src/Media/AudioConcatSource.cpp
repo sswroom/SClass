@@ -267,3 +267,13 @@ Bool Media::AudioConcatSource::IsEnd()
 	}
 	return false;
 }
+
+void Media::AudioConcatSource::PrintStreamChain() const
+{
+	NN<Media::AudioSource> audSrc;
+	if (this->stmList.GetItem(0).SetTo(audSrc))
+	{
+		audSrc->PrintStreamChain();
+	}
+	printf("-AudioConcatSource\n");
+}

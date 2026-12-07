@@ -184,3 +184,8 @@ Bool Media::SilentSource::IsEnd()
 		return false;
 	}
 }
+
+void Media::SilentSource::PrintStreamChain() const
+{
+	printf("-SilentSource\n");
+}

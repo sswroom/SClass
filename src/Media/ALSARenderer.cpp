@@ -14,6 +14,8 @@
 #include <alsa/asoundlib.h>
 #include <stdio.h>
 
+//#define VERBOSE
+
 #define BUFFLENG 16384
 //http://fossies.org/dox/alsa-util-1.0.28/aplay_8c_source.html
 
@@ -176,6 +178,9 @@ void __stdcall Media::ALSARenderer::PlayThread(NN<Sync::Thread> thread)
 			{
 				buffSize[i] = audsrc->ReadBlockLPCM(Data::ByteArray(outBuff[i], outBuffLeng), af);
 			}
+#if defined(VERBOSE)
+			printf("ALSARenderer: buffSize[%d] = %llu\r\n", i, buffSize[i]);
+#endif
 			outSize[i] = 0;
 	//		dataExist[i] = true;
 			i++;
@@ -253,6 +258,9 @@ void __stdcall Media::ALSARenderer::PlayThread(NN<Sync::Thread> thread)
 						{
 							buffSize[nextBlock] = audsrc->ReadBlockLPCM(Data::ByteArray(outBuff[nextBlock], outBuffLeng), af);
 						}
+#if defined(VERBOSE)
+						printf("ALSARenderer: buffSize[%d] = %llu\r\n", (Int32)nextBlock, buffSize[nextBlock]);
+#endif
 						outSize[nextBlock] = 0;
 		//				dataExist[nextBlock] = true;
 
@@ -326,6 +334,9 @@ void __stdcall Media::ALSARenderer::PlayThread(NN<Sync::Thread> thread)
 				{
 					buffSize[nextBlock] = audsrc->ReadBlockLPCM(Data::ByteArray(outBuff[nextBlock], outBuffLeng), af);
 				}
+#if defined(VERBOSE)
+				printf("ALSARenderer: buffSize[%d] = %llu\r\n", (Int32)nextBlock, buffSize[nextBlock]);
+#endif
 				outSize[nextBlock] = 0;
 	//				dataExist[nextBlock] = true;
 
@@ -790,6 +801,14 @@ Bool Media::ALSARenderer::BindAudio(Optional<Media::AudioSource> audsrc)
 	{
 		this->audsrc = audsrc;
 	}
+#ifdef VERBOSE
+	NN<Media::AudioSource> audSrc;
+	if (this->audsrc.SetTo(audSrc))
+	{
+		printf("ALSARenderer: Audio Source chain:\n");
+		audSrc->PrintStreamChain();
+	}
+#endif
 	return true;
 }
 

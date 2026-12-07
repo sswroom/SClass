@@ -75,3 +75,8 @@ Bool Net::RTPASource::IsEnd()
 {
 	return !this->ch->IsRunning();
 }
+
+void Net::RTPASource::PrintStreamChain() const
+{
+	printf("-RTPASource\n");
+}

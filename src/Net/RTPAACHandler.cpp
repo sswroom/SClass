@@ -295,3 +295,8 @@ Bool Net::RTPAACHandler::IsEnd()
 {
 	return true;
 }
+
+void Net::RTPAACHandler::PrintStreamChain() const
+{
+	printf("-RTPAACHandler\n");
+}

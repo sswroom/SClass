@@ -15,6 +15,7 @@ namespace Media
 
 		virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size
 		virtual UIntOS GetMinBlockSize();
+		virtual void PrintStreamChain() const;
 	private:
 		Int32 GetRateIndex();
 	};

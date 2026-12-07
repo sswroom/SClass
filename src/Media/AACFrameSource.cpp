@@ -48,6 +48,11 @@ UIntOS Media::AACFrameSource::GetMinBlockSize()
 	return this->maxBlockSize + 7;
 }
 
+void Media::AACFrameSource::PrintStreamChain() const
+{
+	printf("-AACFrameSource\n");
+}
+
 Int32 Media::AACFrameSource::GetRateIndex()
 {
 	UInt32 freq = this->format.frequency;

@@ -38,6 +38,7 @@ namespace Media
 		virtual UIntOS GetMinBlockSize();
 		virtual Data::Duration GetCurrTime();
 		virtual Bool IsEnd();
+		virtual void PrintStreamChain() const;
 
 		virtual Bool SupportSampleRead();
 		virtual UIntOS ReadSample(UInt64 sampleOfst, UIntOS sampleCount, Data::ByteArray buff);

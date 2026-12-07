@@ -197,6 +197,11 @@ Bool Media::AudioFrameSource::IsEnd()
 	return this->readBlock >= this->blockCnt;
 }
 
+void Media::AudioFrameSource::PrintStreamChain() const
+{
+	printf("-AudioFrameSource\n");
+}
+
 void Media::AudioFrameSource::AddBlock(UInt64 offset, UInt32 length, UInt32 decodedSample)
 {
 	if (this->blockCnt >= this->maxBlockCnt)

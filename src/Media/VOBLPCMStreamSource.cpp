@@ -12,7 +12,7 @@ Media::VOBLPCMStreamSource::VOBLPCMStreamSource(NN<Media::MediaStreamControl> pb
 	this->pbEvt = nullptr;
 
 	this->buffSize = this->fmt.bitRate >> 2;
-	this->dataBuff = MemAlloc(UInt8, this->buffSize);
+	this->dataBuff = MemAllocArr(UInt8, this->buffSize);
 	this->buffStart = 0;
 	this->buffEnd = 0;
 	this->buffSample = 0;
@@ -20,7 +20,7 @@ Media::VOBLPCMStreamSource::VOBLPCMStreamSource(NN<Media::MediaStreamControl> pb
 
 Media::VOBLPCMStreamSource::~VOBLPCMStreamSource()
 {
-	MemFree(this->dataBuff);
+	MemFreeArr(this->dataBuff);
 }
 
 UnsafeArrayOpt<UTF8Char> Media::VOBLPCMStreamSource::GetSourceName(UnsafeArray<UTF8Char> buff)
@@ -215,6 +215,11 @@ Bool Media::VOBLPCMStreamSource::IsEnd()
 	return !this->pbc->IsRunning();
 }
 
+void Media::VOBLPCMStreamSource::PrintStreamChain() const
+{
+	printf("-VOBLPCMStreamSource\n");
+}
+
 void Media::VOBLPCMStreamSource::DetectStreamInfo(UnsafeArray<UInt8> header, UIntOS headerSize)
 {
 }
@@ -265,7 +270,7 @@ void Media::VOBLPCMStreamSource::WriteFrameStream(UnsafeArray<UInt8> buff, UIntO
 					else
 					{
 						MemCopyNO(&this->dataBuff[this->buffEnd], &buff[6], this->buffSize - this->buffEnd);
-						MemCopyNO(this->dataBuff, &buff[6 + this->buffSize - this->buffEnd], buffSize - 6 - (this->buffSize - this->buffEnd));
+						MemCopyNO(&this->dataBuff[0], &buff[6 + this->buffSize - this->buffEnd], buffSize - 6 - (this->buffSize - this->buffEnd));
 						this->buffEnd = this->buffEnd + buffSize - 6 - this->buffSize;
 					}
 					if (this->pbEvt.SetTo(pbEvt))
@@ -299,7 +304,7 @@ void Media::VOBLPCMStreamSource::WriteFrameStream(UnsafeArray<UInt8> buff, UIntO
 			else
 			{
 				MemCopyNO(&this->dataBuff[this->buffEnd], &buff[6], this->buffSize - this->buffEnd);
-				MemCopyNO(this->dataBuff, &buff[6 + this->buffSize - this->buffEnd], buffSize - 6 - (this->buffSize - this->buffEnd));
+				MemCopyNO(&this->dataBuff[0], &buff[6 + this->buffSize - this->buffEnd], buffSize - 6 - (this->buffSize - this->buffEnd));
 				this->buffEnd = this->buffEnd + buffSize - 6 - this->buffSize;
 			}
 			if (buffWriten + buffSize - 6 >= this->buffSize)

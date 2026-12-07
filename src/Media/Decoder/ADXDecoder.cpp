@@ -3,9 +3,50 @@
 #include "Text/MyString.h"
 #include "Media/Decoder/ADXDecoder.h"
 
+//#define VERBOSE
+
 #define BASEVOLUME 0x4000 //0x4000
 
-Media::Decoder::ADXDecoder::ADXDecoder(NN<Media::AudioSource> sourceAudio)
+Data::ByteArrayR Media::Decoder::ADXDecoder::ReadSource(UIntOS readSize)
+{
+	if (this->sourceDataOfst + readSize <= this->sourceDataSize)
+	{
+		Data::ByteArrayR ret = this->readBuff.SubArray(this->sourceDataOfst, readSize);
+		this->sourceDataOfst += readSize;
+		return ret;
+	}
+	NN<Media::AudioSource> sourceAudio;
+	if (this->sourceAudio.SetTo(sourceAudio))
+	{
+		if (this->sourceDataOfst >= this->sourceDataSize)
+		{
+			this->sourceDataOfst = 0;
+			this->sourceDataSize = sourceAudio->ReadBlock(this->readBuff);
+		}
+		else
+		{
+			this->readBuff.CopyInner(0, this->sourceDataOfst, this->sourceDataSize - this->sourceDataOfst);
+			this->sourceDataSize -= this->sourceDataOfst;
+			this->sourceDataOfst = 0;
+			this->sourceDataSize += sourceAudio->ReadBlock(this->readBuff.SubArray(this->sourceDataSize));
+		}
+		if (this->sourceDataOfst + readSize <= this->sourceDataSize)
+		{
+			Data::ByteArrayR ret = this->readBuff.SubArray(this->sourceDataOfst, readSize);
+			this->sourceDataOfst += readSize;
+			return ret;
+		}
+		else
+		{
+			Data::ByteArrayR ret = this->readBuff.SubArray(this->sourceDataOfst, this->sourceDataSize - this->sourceDataOfst);
+			this->sourceDataOfst = this->sourceDataSize;
+			return ret;
+		}
+	}
+	return this->readBuff.WithSize(0);
+}
+
+Media::Decoder::ADXDecoder::ADXDecoder(NN<Media::AudioSource> sourceAudio) : readBuff(16384)
 {
 	Media::AudioFormat fmt;
 	this->sourceAudio = nullptr;
@@ -49,6 +90,11 @@ void Media::Decoder::ADXDecoder::GetFormat(NN<AudioFormat> format)
 		format->frequency = fmt.frequency;
 		format->nChannels = fmt.nChannels;
 		format->bitRate = fmt.frequency * fmt.nChannels << 4;
+		format->align = (UInt32)(fmt.nChannels * 2);
+		format->other = 0;
+		format->intType = Media::AudioFormat::IT_NORMAL;
+		format->extraSize = 0;
+		format->extra = nullptr;
 	}
 	else
 	{
@@ -105,9 +151,12 @@ UIntOS Media::Decoder::ADXDecoder::ReadBlock(Data::ByteArray blk)
 	UIntOS blkSize = blk.GetSize();
 	UIntOS outSize;
 	UIntOS readSize;
-	Data::ByteArray src;
+	
 	Data::ByteArray dest;
 	NN<Media::AudioSource> sourceAudio;
+#ifdef VERBOSE
+	printf("ADXDecoder: Reading block of size %u\n", (UInt32)blkSize);
+#endif
 	if (!this->sourceAudio.SetTo(sourceAudio))
 	{
 		return 0;
@@ -116,15 +165,11 @@ UIntOS Media::Decoder::ADXDecoder::ReadBlock(Data::ByteArray blk)
 	{
 		blkSize = blkSize >> 6;
 		readSize = blkSize * 18;
-		if (readBuff.GetSize() < readSize)
-		{
-			readBuff.ChangeSizeAndIgnoreData(readSize);
-		}
-		readSize = sourceAudio->ReadBlock(readBuff.WithSize(readSize));
+		Data::ByteArrayR src = ReadSource(readSize);
+		readSize = src.GetSize();
 		blkSize = readSize / 18;
 		outSize = blkSize << 6;
 
-		src = readBuff;
 		dest = blk;
 		while (blkSize-- > 0)
 		{
@@ -141,15 +186,10 @@ UIntOS Media::Decoder::ADXDecoder::ReadBlock(Data::ByteArray blk)
 		blkSize = blkSize >> 7;
 		outSize = blkSize << 7;
 		readSize = blkSize * 36;
-		if (readBuff.GetSize() < readSize)
-		{
-			readBuff.ChangeSizeAndIgnoreData(readSize);
-		}
-		readSize = sourceAudio->ReadBlock(readBuff.WithSize(readSize));
+		Data::ByteArrayR src = ReadSource(readSize);
+		readSize = src.GetSize();
 		blkSize = readSize / 36;
 		outSize = blkSize << 7;
-
-		src = readBuff;
 		dest = blk;
 		while (blkSize-- > 0)
 		{
@@ -181,8 +221,15 @@ UIntOS Media::Decoder::ADXDecoder::GetMinBlockSize()
 	return 0;
 }
 
+void Media::Decoder::ADXDecoder::PrintStreamChain() const
+{
+	NN<Media::AudioSource> sourceAudio;
+	if (this->sourceAudio.SetTo(sourceAudio))
+		sourceAudio->PrintStreamChain();
+	printf("-ADXDecoder\n");
+}
 
-void Media::Decoder::ADXDecoder::Convert(Data::ByteArray src, Data::ByteArray dest, Int32 sampleByte, Int32 channel)
+void Media::Decoder::ADXDecoder::Convert(Data::ByteArrayR src, Data::ByteArray dest, Int32 sampleByte, Int32 channel)
 {
 	Int32 scale = ( (src[0] << 8) | (src[1])) << 2;
 	//if (scale & 0x8000)
@@ -211,7 +258,8 @@ void Media::Decoder::ADXDecoder::Convert(Data::ByteArray src, Data::ByteArray de
 		dest += sampleByte;
 
 
-		d = (*src++) & 15;
+		d = (*src) & 15;
+		src += 1;
 		if (d >= 8)
 			d -= 16;
 		s0 = (BASEVOLUME * d * scale + ((0x7298 * adxSample1[channel]) >> 14) - ((0x3350 * adxSample2[channel]) >> 14));

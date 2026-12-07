@@ -335,3 +335,11 @@ UIntOS Media::Decoder::ACMDecoder::GetMinBlockSize()
 {
 	return this->decFmt->align;
 }
+
+void Media::Decoder::ACMDecoder::PrintStreamChain() const
+{
+	NN<Media::AudioSource> sourceAudio;
+	if (this->sourceAudio.SetTo(sourceAudio))
+		sourceAudio->PrintStreamChain();
+	printf("-ACMDecoder\n");
+}

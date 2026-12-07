@@ -114,3 +114,9 @@ UIntOS Media::SOXRFilter::ReadBlock(Data::ByteArray blk)
 		return 0;
 	}
 }
+
+void Media::SOXRFilter::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-SOXRFilter\n");
+}

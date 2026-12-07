@@ -10,7 +10,7 @@
 UInt32 __stdcall Media::AFilter::AudioCaptureFilter::CaptureThread(AnyType userObj)
 {
 	NN<Media::AFilter::AudioCaptureFilter> me = userObj.GetNN<Media::AFilter::AudioCaptureFilter>();
-	UInt8 *tmpBuff;
+	UnsafeArray<UInt8> tmpBuff;
 	UIntOS buffSize;
 	NN<IO::FileStream> waveStm;
 	me->running = true;
@@ -45,8 +45,8 @@ UInt32 __stdcall Media::AFilter::AudioCaptureFilter::CaptureThread(AnyType userO
 Media::AFilter::AudioCaptureFilter::AudioCaptureFilter(NN<Media::AudioSource> sourceAudio) : Media::AudioFilter(sourceAudio)
 {
 	this->waveStm = nullptr;
-	this->readBuff = MemAlloc(UInt8, BUFFSIZE);
-	this->writeBuff = MemAlloc(UInt8, BUFFSIZE);
+	this->readBuff = MemAllocArr(UInt8, BUFFSIZE);
+	this->writeBuff = MemAllocArr(UInt8, BUFFSIZE);
 	this->readBuffSize = 0;
 	this->writing = false;
 	this->running = false;
@@ -63,8 +63,8 @@ Media::AFilter::AudioCaptureFilter::~AudioCaptureFilter()
 	{
 		Sync::SimpleThread::Sleep(10);
 	}
-	MemFree(this->readBuff);
-	MemFree(this->writeBuff);
+	MemFreeArr(this->readBuff);
+	MemFreeArr(this->writeBuff);
 }
 
 Data::Duration Media::AFilter::AudioCaptureFilter::SeekToTime(Data::Duration time)
@@ -95,6 +95,12 @@ UIntOS Media::AFilter::AudioCaptureFilter::ReadBlock(Data::ByteArray blk)
 		}
 	}
 	return readSize;
+}
+
+void Media::AFilter::AudioCaptureFilter::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-AudioCaptureFilter\n");
 }
 
 Bool Media::AFilter::AudioCaptureFilter::StartCapture(Text::CStringNN fileName)

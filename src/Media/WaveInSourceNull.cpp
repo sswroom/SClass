@@ -123,3 +123,8 @@ Bool Media::WaveInSource::IsEnd()
 {
 	return true;
 }
+
+void Media::WaveInSource::PrintStreamChain() const
+{
+	printf("-WaveInSource\n");
+}

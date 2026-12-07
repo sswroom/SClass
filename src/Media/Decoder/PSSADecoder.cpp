@@ -54,6 +54,11 @@ void Media::Decoder::PSSADecoder::GetFormat(NN<AudioFormat> format)
 		format->frequency = fmt.frequency;
 		format->nChannels = fmt.nChannels;
 		format->bitRate = fmt.frequency * fmt.nChannels << 4;
+		format->align = (UInt32)(fmt.nChannels * 2);
+		format->other = 0;
+		format->intType = Media::AudioFormat::IT_NORMAL;
+		format->extraSize = 0;
+		format->extra = nullptr;
 	}
 	else
 	{
@@ -62,6 +67,11 @@ void Media::Decoder::PSSADecoder::GetFormat(NN<AudioFormat> format)
 		format->frequency = 0;
 		format->nChannels = 0;
 		format->bitRate = 0;
+		format->align = 0;
+		format->other = 0;
+		format->intType = Media::AudioFormat::IT_NORMAL;
+		format->extraSize = 0;
+		format->extra = nullptr;
 	}
 }
 
@@ -225,6 +235,14 @@ UIntOS Media::Decoder::PSSADecoder::GetMinBlockSize()
 		return 56 * (this->nBlockAlign >> 4);
 	}
 	return 0;
+}
+
+void Media::Decoder::PSSADecoder::PrintStreamChain() const
+{
+	NN<Media::AudioSource> sourceAudio;
+	if (this->sourceAudio.SetTo(sourceAudio))
+		sourceAudio->PrintStreamChain();
+	printf("-PSSADecoder\n");
 }
 
 void Media::Decoder::PSSADecoder::Convert(Data::ByteArray src, Data::ByteArray dest, Int32 sampleByte, Int32 channel)

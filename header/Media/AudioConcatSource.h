@@ -39,6 +39,7 @@ namespace Media
 		virtual Data::Duration GetCurrTime();
 		virtual UIntOS GetMinBlockSize();
 		virtual Bool IsEnd();
+		virtual void PrintStreamChain() const;
 	};
 }
 #endif

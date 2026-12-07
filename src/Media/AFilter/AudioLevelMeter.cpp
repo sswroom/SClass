@@ -154,6 +154,12 @@ UIntOS Media::AFilter::AudioLevelMeter::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::AudioLevelMeter::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-AudioLevelMeter\n");
+}
+
 Double Media::AFilter::AudioLevelMeter::GetLevel(UIntOS channel)
 {
 	UnsafeArray<Int32> soundBuff;

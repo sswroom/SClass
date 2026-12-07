@@ -14,7 +14,7 @@ Media::Decoder::G711muLawDecoder::G711muLawDecoder(NN<Media::AudioSource> source
 		return;
 	if (fmt.bitpersample != 8)
 		return;
-	this->sourceAudio = sourceAudio.Ptr();
+	this->sourceAudio = sourceAudio;
 	this->align = (UIntOS)fmt.nChannels << 1;
 }
 
@@ -161,4 +161,12 @@ UIntOS Media::Decoder::G711muLawDecoder::ReadBlock(Data::ByteArray blk)
 UIntOS Media::Decoder::G711muLawDecoder::GetMinBlockSize()
 {
 	return this->align;
+}
+
+void Media::Decoder::G711muLawDecoder::PrintStreamChain() const
+{
+	NN<Media::AudioSource> sourceAudio;
+	if (this->sourceAudio.SetTo(sourceAudio))
+		sourceAudio->PrintStreamChain();
+	printf("-G711muLawDecoder\n");
 }

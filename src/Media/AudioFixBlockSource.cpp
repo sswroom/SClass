@@ -96,3 +96,8 @@ Bool Media::AudioFixBlockSource::IsEnd()
 {
 	return this->readOfst >= this->data->GetDataSize();
 }
+
+void Media::AudioFixBlockSource::PrintStreamChain() const
+{
+	printf("-AudioFixBlockSource\n");
+}

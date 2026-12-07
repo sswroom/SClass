@@ -32,6 +32,7 @@ namespace Media
 
 			virtual void GetFormat(NN<AudioFormat> format);
 			virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size
+			virtual void PrintStreamChain() const;
 
 			void SetTone(UTF8Char tone); // 0-9, *#, ABCD
 			void SetVolume(Double vol);

@@ -612,9 +612,12 @@ Media::Decoder::FFMPEGDecoder::FFMPEGDecoder(NN<VideoSource> sourceVideo) : Medi
 	case FOURCC('x', 'v', 'i', 'd'):
 	case FOURCC('X', 'V', 'I', 'D'):
 	case FOURCC('F', 'M', 'P', '4'):
+#ifdef _WIN32
 		return;
+#else
 		codecId = AV_CODEC_ID_MPEG4;
 		break;
+#endif
 	case FOURCC('M', 'J', 'P', 'G'):
 		codecId = AV_CODEC_ID_MJPEG;
 		break;
@@ -1977,6 +1980,14 @@ public:
 		if (!this->decFmt.SetTo(decFmt))
 			return 0;
 		return decFmt->align;
+	}
+
+	virtual void PrintStreamChain() const
+	{
+		NN<Media::AudioSource> sourceAudio;
+		if (this->sourceAudio.SetTo(sourceAudio))
+			sourceAudio->PrintStreamChain();
+		printf("-FFMPEGADecoder\n");
 	}
 
 	Bool IsError()

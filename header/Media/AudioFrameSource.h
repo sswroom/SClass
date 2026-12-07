@@ -51,6 +51,7 @@ namespace Media
 		virtual UIntOS GetMinBlockSize();
 		virtual Data::Duration GetCurrTime();
 		virtual Bool IsEnd();
+		virtual void PrintStreamChain() const;
 
 		virtual void AddBlock(UInt64 offset, UInt32 length, UInt32 decodedSample);
 	};

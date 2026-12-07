@@ -3,11 +3,54 @@
 #include "Text/MyString.h"
 #include "Media/Decoder/XADecoder.h"
 
-Media::Decoder::XADecoder::XADecoder(NN<Media::AudioSource> sourceAudio)
+//#define VERBOSE
+
+Data::ByteArrayR Media::Decoder::XADecoder::ReadSource(UIntOS readSize)
+{
+	if (this->sourceDataOfst + readSize <= this->sourceDataSize)
+	{
+		Data::ByteArrayR ret = this->readBuff.SubArray(this->sourceDataOfst, readSize);
+		this->sourceDataOfst += readSize;
+		return ret;
+	}
+	NN<Media::AudioSource> sourceAudio;
+	if (this->sourceAudio.SetTo(sourceAudio))
+	{
+		if (this->sourceDataOfst >= this->sourceDataSize)
+		{
+			this->sourceDataOfst = 0;
+			this->sourceDataSize = sourceAudio->ReadBlock(this->readBuff);
+		}
+		else
+		{
+			this->readBuff.CopyInner(0, this->sourceDataOfst, this->sourceDataSize - this->sourceDataOfst);
+			this->sourceDataSize -= this->sourceDataOfst;
+			this->sourceDataOfst = 0;
+			this->sourceDataSize += sourceAudio->ReadBlock(this->readBuff.SubArray(this->sourceDataSize));
+		}
+		if (this->sourceDataOfst + readSize <= this->sourceDataSize)
+		{
+			Data::ByteArrayR ret = this->readBuff.SubArray(this->sourceDataOfst, readSize);
+			this->sourceDataOfst += readSize;
+			return ret;
+		}
+		else
+		{
+			Data::ByteArrayR ret = this->readBuff.SubArray(this->sourceDataOfst, this->sourceDataSize - this->sourceDataOfst);
+			this->sourceDataOfst = this->sourceDataSize;
+			return ret;
+		}
+	}
+	return this->readBuff.WithSize(0);
+}
+
+Media::Decoder::XADecoder::XADecoder(NN<Media::AudioSource> sourceAudio) : readBuff(16384)
 {
 	Media::AudioFormat fmt;
 	this->sourceAudio = nullptr;
 	this->nChannels = 0;
+	this->sourceDataSize = 0;
+	this->sourceDataOfst = 0;
 	sourceAudio->GetFormat(fmt);
 	if (fmt.formatId != 0x2082)
 		return;
@@ -27,7 +70,7 @@ Media::Decoder::XADecoder::XADecoder(NN<Media::AudioSource> sourceAudio)
 	{
 		return;
 	}
-	this->sourceAudio = sourceAudio.Ptr();
+	this->sourceAudio = sourceAudio;
 }
 
 Media::Decoder::XADecoder::~XADecoder()
@@ -67,6 +110,8 @@ Data::Duration Media::Decoder::XADecoder::SeekToTime(Data::Duration time)
 		adxSample1[1] = 0;
 		adxSample2[0] = 0;
 		adxSample2[1] = 0;
+		this->sourceDataOfst = 0;
+		this->sourceDataSize = 0;
 		return sourceAudio->SeekToTime(time);
 	}
 	return 0;
@@ -105,24 +150,23 @@ UIntOS Media::Decoder::XADecoder::ReadBlock(Data::ByteArray buff)
 {
 	UIntOS outSize;
 	UIntOS readSize;
-	Data::ByteArray src;
 	Data::ByteArray dest;
 	NN<Sync::Event> readEvt;
 	NN<Media::AudioSource> sourceAudio;
+#ifdef VERBOSE
+	printf("XADecoder: Reading block requested size %u\n", (UInt32)buff.GetSize());
+#endif
+
 	if (!this->sourceAudio.SetTo(sourceAudio))
 		return 0;
 
 	UIntOS blkSize = buff.GetSize() / 448;
 	readSize = blkSize << 7;
-	if (readBuff.GetSize() < readSize)
-	{
-		readBuff.ChangeSizeAndIgnoreData(readSize);
-	}
-	readSize = sourceAudio->ReadBlock(readBuff.WithSize(readSize));
-	blkSize = readSize >> 7;
+	Data::ByteArrayR readData = ReadSource(readSize);
+	blkSize = readData.GetSize() >> 7;
 	outSize = blkSize * 448;
 
-	src = readBuff;
+	Data::ByteArrayR src = readData;
 	dest = buff;
 	while (blkSize-- > 0)
 	{
@@ -132,12 +176,23 @@ UIntOS Media::Decoder::XADecoder::ReadBlock(Data::ByteArray buff)
 	}
 	if (this->readEvt.SetTo(readEvt))
 		readEvt->Set();
+#ifdef VERBOSE
+	printf("XADecoder: Read block outSize %u\n", (UInt32)outSize);
+#endif
 	return outSize;
 }
 
 UIntOS Media::Decoder::XADecoder::GetMinBlockSize()
 {
 	return 448;
+}
+
+void Media::Decoder::XADecoder::PrintStreamChain() const
+{
+	NN<Media::AudioSource> sourceAudio;
+	if (this->sourceAudio.SetTo(sourceAudio))
+		sourceAudio->PrintStreamChain();
+	printf("-XADecoder\n");
 }
 
 #define ROUND64_32(x) \
@@ -149,7 +204,7 @@ else if (((Int32*)&x)[1] == -1) \
 	if (((*(UInt32*)&x) & 0x80000000) == 0) \
 		x = (Int64)0xffffffff80000000LL;
 
-void Media::Decoder::XADecoder::Convert(Data::ByteArray src, Data::ByteArray dest, Int32 sampleByte, Int32 channel)
+void Media::Decoder::XADecoder::Convert(Data::ByteArrayR src, Data::ByteArray dest, Int32 sampleByte, Int32 channel)
 {
 	Int32 j, r0, r1, f;
 	Int32 i;

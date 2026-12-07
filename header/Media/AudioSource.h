@@ -24,6 +24,7 @@ namespace Media
 		virtual UIntOS GetMinBlockSize() = 0;
 		virtual Data::Duration GetCurrTime() = 0;
 		virtual Bool IsEnd() = 0;
+		virtual void PrintStreamChain() const = 0;
 		virtual MediaType GetMediaType();
 
 		virtual Bool SupportSampleRead();

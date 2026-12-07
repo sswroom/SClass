@@ -76,6 +76,12 @@ UIntOS Media::AFilter::AudioSampleRipper::ReadBlock(Data::ByteArray blk)
 	return readSize;
 }
 
+void Media::AFilter::AudioSampleRipper::PrintStreamChain() const
+{
+	this->sourceAudio->PrintStreamChain();
+	printf("-AudioSampleRipper\n");
+}
+
 Bool Media::AFilter::AudioSampleRipper::IsChanged()
 {
 	if (this->changed)
