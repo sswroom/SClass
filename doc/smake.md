@@ -38,6 +38,22 @@ Replace `smake` in these examples with the path to the executable if it is not
 on `PATH`. Targets are named by their configuration entries, not by source
 file paths. Multiple target names may be supplied in one invocation.
 
+### ONVIF command-line test
+
+Build `smake ONVIFTest` and run the resulting `bin/ONVIFTest`:
+
+```sh
+bin/ONVIFTest --discover
+bin/ONVIFTest http://camera-address/onvif/device_service
+bin/ONVIFTest http://camera-address/onvif/device_service username
+```
+
+With a username, enter the password on standard input followed by a newline.
+Terminal input may be echoed; use an appropriately protected input source.
+The program queries the device clock, media profiles and RTSP URI. If the
+clock cannot be read, it warns and uses the local clock. The returned URI does
+not imply that the playback client supports authenticated RTSP.
+
 ## Command-line syntax
 
 ```text

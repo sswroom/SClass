@@ -1736,6 +1736,7 @@ NetBIOSScanner.o: ../../src/Net/NetBIOSScanner.cpp
 NetBIOSUtil.o: ../../src/Net/NetBIOSUtil.cpp
 NTPClient.o: ../../src/Net/NTPClient.cpp
 NTPServer.o: ../../src/Net/NTPServer.cpp
+ONVIFUtil.o: ../../src/Net/ONVIFUtil.cpp
 OpenAIClient.o: ../../src/Net/OpenAIClient.cpp
 OpenSSLClient.o: ../../src/Net/OpenSSLClient.cpp
 OpenSSLCore.o: ../../src/Net/OpenSSLCore.cpp
@@ -2383,6 +2384,7 @@ AVIROCRForm.o: ../../src/SSWR/AVIRead/AVIROCRForm.cpp
 AVIRODBCDSNForm.o: ../../src/SSWR/AVIRead/AVIRODBCDSNForm.cpp
 AVIRODBCStrForm.o: ../../src/SSWR/AVIRead/AVIRODBCStrForm.cpp
 AVIROLEDBForm.o: ../../src/SSWR/AVIRead/AVIROLEDBForm.cpp
+AVIRONVIFForm.o: ../../src/SSWR/AVIRead/AVIRONVIFForm.cpp
 AVIROpenAIForm.o: ../../src/SSWR/AVIRead/AVIROpenAIForm.cpp
 AVIROpenConfigForm.o: ../../src/SSWR/AVIRead/AVIROpenConfigForm.cpp
 AVIROpenFileForm.o: ../../src/SSWR/AVIRead/AVIROpenFileForm.cpp

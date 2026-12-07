@@ -14,6 +14,7 @@
 #include "SSWR/AVIRead/AVIRColorSettingForm.h"
 #include "SSWR/AVIRead/AVIRHQMPForm.h"
 #include "SSWR/AVIRead/AVIRHQMPPlaylistForm.h"
+#include "SSWR/AVIRead/AVIRONVIFForm.h"
 #include "SSWR/AVIRead/AVIROpenFileForm.h"
 #include "SSWR/AVIRead/AVIRSetAudioForm.h"
 #include "Text/MyStringFloat.h"
@@ -30,6 +31,7 @@ typedef enum
 {
 	MNU_FILE_CAPTURE_DEVICE = 101,
 	MNU_FILE_OPEN,
+	MNU_FILE_ONVIF,
 	MNU_FILE_PLAYLIST,
 	MNU_FILE_MON_COLOR,
 	MNU_FILE_AUDIO_DEV,
@@ -578,7 +580,8 @@ SSWR::AVIRead::AVIRHQMPForm::AVIRHQMPForm(Optional<UI::GUIClientControl> parent,
 	NEW_CLASSNN(this->mnu, UI::GUIMainMenu());
 	mnu = this->mnu->AddSubMenu(CSTR("&File"));
 	mnu->AddItem(CSTR("&Open..."), MNU_FILE_OPEN, UI::GUIMenu::KM_CONTROL, UI::GUIControl::GK_O);
-	mnu->AddItem(CSTR("Open C&apture Device"), MNU_FILE_CAPTURE_DEVICE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	mnu->AddItem(CSTR("Open C&apture Device..."), MNU_FILE_CAPTURE_DEVICE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	mnu->AddItem(CSTR("Open O&NVIF Device..."), MNU_FILE_ONVIF, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu->AddItem(CSTR("Create Playlist"), MNU_FILE_PLAYLIST, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu->AddSeperator();
 	mnu->AddItem(CSTR("Set Monitor Color"), MNU_FILE_MON_COLOR, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
@@ -866,6 +869,35 @@ void SSWR::AVIRead::AVIRHQMPForm::EventMenuClicked(UInt16 cmdId)
 				NEW_CLASSNN(mf, Media::MediaFile(CSTRP(sbuff, sptr)));
 				mf->AddSource(capture, 0);
 				this->OpenVideo(mf);
+			}
+		}
+		break;
+	case MNU_FILE_ONVIF:
+		{
+			SSWR::AVIRead::AVIRONVIFForm dlg(nullptr, this->ui, this->core, this->ssl);
+			NN<Text::String> streamURL;
+			if (dlg.ShowDialog(this) == UI::GUIForm::DR_OK && dlg.GetStreamURL().SetTo(streamURL))
+			{
+				NN<IO::ParsedObject> pobj;
+				if (!Net::URL::OpenObject(streamURL->ToCString(), nullptr, this->core->GetTCPClientFactory(), this->ssl, 30000, this->core->GetLog()).SetTo(pobj))
+				{
+					this->ui->ShowMsgOK(CSTR("Error in opening the ONVIF RTSP stream"), CSTR("HQMP"), this);
+				}
+				else if (pobj->GetParserType() == IO::ParserType::MediaFile)
+				{
+					if (this->OpenVideo(NN<Media::MediaFile>::ConvertFrom(pobj)))
+						this->PBStart();
+					else
+					{
+						pobj.Delete();
+						this->ui->ShowMsgOK(CSTR("Error in opening the ONVIF RTSP media"), CSTR("HQMP"), this);
+					}
+				}
+				else
+				{
+					pobj.Delete();
+					this->ui->ShowMsgOK(CSTR("The ONVIF URI did not contain a media stream"), CSTR("HQMP"), this);
+				}
 			}
 		}
 		break;

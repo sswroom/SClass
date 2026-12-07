@@ -2,14 +2,26 @@
 #include "MyMemory.h"
 #include "Data/UUID.h"
 #include "Net/WSDiscoveryClient.h"
+#include "Sync/MutexUsage.h"
 #include "Text/StringBuilderUTF8.h"
 #include "Text/XML.h"
 
 void __stdcall Net::WSDiscoveryClient::PacketHdlr(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Data::ByteArrayR data, AnyType userData)
 {
-	Text::StringBuilderUTF8 sb;
-	sb.AppendC(data.Arr(), data.GetSize());
-	printf("Recv:\r\n%s\r\n", sb.v.Ptr());
+	NN<Net::WSDiscoveryClient> me = userData.GetNN<Net::WSDiscoveryClient>();
+	Data::CallbackStorage<Net::UDPServer::UDPPacketHdlr> handler;
+	{
+		Sync::MutexUsage mutUsage(me->packetMut);
+		handler = me->packetHdlr;
+	}
+	if (handler.func)
+		handler.func(addr, port, data, handler.userObj);
+	else
+	{
+		Text::StringBuilderUTF8 sb;
+		sb.AppendC(data.Arr(), data.GetSize());
+		printf("Recv:\r\n%s\r\n", sb.v.Ptr());
+	}
 }
 
 Net::WSDiscoveryClient::WSDiscoveryClient(NN<Net::SocketFactory> sockf)
@@ -26,6 +38,12 @@ Net::WSDiscoveryClient::~WSDiscoveryClient()
 Bool Net::WSDiscoveryClient::IsError() const
 {
 	return this->svr->IsError();
+}
+
+void Net::WSDiscoveryClient::SetPacketHandler(Net::UDPServer::UDPPacketHdlr hdlr, AnyType userData)
+{
+	Sync::MutexUsage mutUsage(this->packetMut);
+	this->packetHdlr = Data::CallbackStorage<Net::UDPServer::UDPPacketHdlr>(hdlr, userData);
 }
 
 Bool Net::WSDiscoveryClient::Probe(Text::CStringNN type, Text::CStringNN ns, Text::CStringNN nsName) const
