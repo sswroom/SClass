@@ -1,4 +1,5 @@
 #include "Stdafx.h"
+#include "Data/ArrayListICaseStringNN.h"
 #include "Data/FastMapNative.hpp"
 #include "Data/StringMapNN.hpp"
 #include "Data/Sort/ArtificialQuickSort.h"
@@ -917,7 +918,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 		NN<WebUserInfo> user;
 
 		Sync::RWMutexUsage mutUsage;
-		if (!me->env->SpeciesGet(mutUsage, id).SetTo(species))
+		if (!me->env->SpeciesGet(mutUsage, id).SetTo(species) || species->cateId != cateId)
 		{
 			mutUsage.EndUse();
 			return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
@@ -940,25 +941,38 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 		json.ObjectAddInt32(CSTR("cateId"), cate->cateId);
 		json.ObjectAddStr(CSTR("chiName"), cate->chiName);
 		json.ObjectAddStr(CSTR("dirName"), cate->dirName);
+		json.ObjectAddInt32(CSTR("flags"), cate->flags);
 		json.ObjectEnd();
 
 		json.ObjectBeginObject(CSTR("species"));
 		me->AppendSpeciesInfo(json, species, mutUsage);
 		json.ObjectBeginArray(CSTR("files"));
+		Data::ArrayListNN<UserFileInfo> fileList;
+		fileList.AddAll(species->files);
+		if (env.user.NotNull())
+		{
+			UserFileDescComparator comparator(env);
+			Data::Sort::ArtificialQuickSort::Sort<NN<UserFileInfo>>(fileList, comparator);
+		}
 		i = 0;
-		j = species->files.GetCount();
+		j = fileList.GetCount();
 		while (i < j)
 		{
-			userFile = species->files.GetItemNoCheck(i);
+			userFile = fileList.GetItemNoCheck(i);
 			json.ArrayBeginObject();
 			json.ObjectAddInt32(CSTR("id"), userFile->id);
 			json.ObjectAddInt64(CSTR("captureTimeTicks"), userFile->captureTimeTicks);
 			json.ObjectAddInt64(CSTR("fileTimeTicks"), userFile->fileTimeTicks);
+			json.ObjectAddStrOpt(CSTR("tag"), userFile->tag);
 			if (env.user.SetTo(user) && (user->userType == UserType::Admin || userFile->webuserId == user->id))
 			{
+				json.ObjectAddBool(CSTR("canViewDetails"), true);
 				json.ObjectAddStrOpt(CSTR("descript"), userFile->descript);
-				json.ObjectAddStrOpt(CSTR("location"), userFile->location);
-				json.ObjectAddStrOpt(CSTR("oriFileName"), userFile->oriFileName);
+				if (userFile->webuserId == user->id)
+				{
+					json.ObjectAddStrOpt(CSTR("location"), userFile->location);
+					json.ObjectAddStr(CSTR("oriFileName"), userFile->oriFileName);
+				}
 				json.ObjectAddFloat64(CSTR("lat"), userFile->lat);
 				json.ObjectAddFloat64(CSTR("lon"), userFile->lon);
 			}
@@ -975,6 +989,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 			wfile = species->wfiles.GetItemNoCheck(i);
 			json.ArrayBeginObject();
 			json.ObjectAddInt32(CSTR("id"), wfile->id);
+			json.ObjectAddStrOpt(CSTR("tag"), wfile->tag);
 			if (env.user.SetTo(user) && user->userType == UserType::Admin)
 			{
 				json.ObjectAddStr(CSTR("location"), wfile->location);
@@ -994,6 +1009,20 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 		}
 		sptr = species->dirName->ConcatTo(sptr);
 		*sptr++ = IO::Path::PATH_SEPERATOR;
+		Data::ArrayListICaseStringNN localFiles;
+		NN<IO::Path::FindFileSession> findSess;
+		IO::Path::PathType pathType;
+		sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
+		if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(findSess))
+		{
+			while (IO::Path::FindNextFile(sptr, findSess, 0, pathType, 0).SetTo(sptr2))
+			{
+				UIntOS len = (UIntOS)(sptr2 - sptr);
+				if (pathType == IO::Path::PathType::File && (Text::StrEndsWithICaseC(sptr, len, UTF8STRC(".JPG")) || Text::StrEndsWithICaseC(sptr, len, UTF8STRC(".PCX")) || Text::StrEndsWithICaseC(sptr, len, UTF8STRC(".TIF"))))
+					localFiles.SortedInsert(Text::String::New(sptr, len - 4));
+			}
+			IO::Path::FindFileClose(findSess);
+		}
 		sptr2 = Text::StrConcatC(sptr, UTF8STRC("web.txt"));
 		if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
 		{
@@ -1019,7 +1048,18 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 					json.ObjectAddStr(CSTR("fileName"), CSTRP(sptr, sptr2));
 					json.ObjectEnd();
 				}
+				sb.ClearStr();
 			}
+		}
+		json.ArrayEnd();
+		json.ObjectBeginArray(CSTR("localfiles"));
+		i = 0;
+		while (i < localFiles.GetCount())
+		{
+			NN<Text::String> fileName = localFiles.GetItemNoCheck(i);
+			json.ArrayAddStr(fileName->ToCString());
+			fileName->Release();
+			i++;
 		}
 		json.ArrayEnd();
 
@@ -2312,6 +2352,146 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesBook(NN<Net::Web
 	}
 }
 
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesAction(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+{
+	NN<OrganWebAPIController> me = NN<OrganWebAPIController>::ConvertFrom(parent);
+	RequestEnv env;
+	OrganWebSession webSess(me->ParseRequestEnv(req, resp, env, true));
+	NN<WebUserInfo> user;
+	if (!env.user.SetTo(user) || user->userType != UserType::Admin)
+		return resp->ResponseError(req, Net::WebStatus::SC_FORBIDDEN);
+
+	req->ParseHTTPForm();
+	Int32 id;
+	Int32 cateId;
+	NN<Text::String> action;
+	if (!req->GetHTTPFormInt32(CSTR("id"), id) || !req->GetHTTPFormInt32(CSTR("cateId"), cateId) || !req->GetHTTPFormStr(CSTR("action")).SetTo(action))
+		return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+	Sync::RWMutexUsage mutUsage;
+	NN<SpeciesInfo> species;
+	NN<GroupInfo> group;
+	if (!me->env->SpeciesGet(mutUsage, id).SetTo(species) || species->cateId != cateId || !me->env->GroupGet(mutUsage, species->groupId).SetTo(group) || group->cateId != cateId)
+		return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+
+	Bool success = false;
+	if (action->Equals(UTF8STRC("setphoto")))
+	{
+		success = me->env->GroupSetPhotoSpecies(mutUsage, group->id, id);
+	}
+	else if (action->Equals(UTF8STRC("bookspecies")))
+	{
+		NN<Text::String> bookName;
+		UInt32 allowDuplicate = 0;
+		if (!req->GetHTTPFormStr(CSTR("bookName")).SetTo(bookName) || bookName->leng == 0)
+			return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+		req->GetHTTPFormUInt32(CSTR("allowDuplicate"), allowDuplicate);
+		success = me->env->BookAddSpecies(mutUsage, id, bookName, allowDuplicate != 0);
+	}
+	else if (action->Equals(UTF8STRC("webfile")))
+	{
+		NN<Text::String> imgURL;
+		NN<Text::String> srcURL;
+		Optional<Text::String> location = req->GetHTTPFormStr(CSTR("location"));
+		if (!req->GetHTTPFormStr(CSTR("imgURL")).SetTo(imgURL) || !req->GetHTTPFormStr(CSTR("srcURL")).SetTo(srcURL) || imgURL->leng == 0 || srcURL->leng == 0)
+			return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+		success = me->env->SpeciesAddWebfile(mutUsage, id, imgURL->ToCString(), srcURL->ToCString(), Text::String::OrEmpty(location)->ToCString());
+	}
+	else
+	{
+		NN<Data::ArrayListInt32> picked;
+		if (!env.pickObjs.SetTo(picked))
+			return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+		Bool pickAll = action->Equals(UTF8STRC("pickall"));
+		Bool pickSelected = action->Equals(UTF8STRC("picksel"));
+		Bool placeAll = action->Equals(UTF8STRC("placeall"));
+		Bool placeSelected = action->Equals(UTF8STRC("place"));
+		Bool mergeSelected = action->Equals(UTF8STRC("placemerge"));
+		if (!pickAll && !pickSelected && !placeAll && !placeSelected && !mergeSelected)
+			return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+		Data::Int32FastMapNative<Bool> ids;
+		NN<Text::String> idList;
+		if (req->GetHTTPFormStr(CSTR("ids")).SetTo(idList) && idList->leng > 0)
+		{
+			Text::StringBuilderUTF8 sb;
+			Text::PString parts[2];
+			sb.Append(idList);
+			parts[1] = sb;
+			UIntOS n;
+			Int32 itemId;
+			do
+			{
+				n = Text::StrSplitP(parts, 2, parts[1], ',');
+				if (!parts[0].ToInt32(itemId))
+					return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+				ids.Put(itemId, true);
+			}
+			while (n == 2);
+		}
+		if ((placeSelected || mergeSelected) && ids.GetCount() == 0)
+			return resp->ResponseError(req, Net::WebStatus::SC_BAD_REQUEST);
+		if (pickAll || pickSelected)
+		{
+			picked->Clear();
+			env.pickObjType = PickObjType::UserFile;
+			webSess.SetPickObjType(env.pickObjType);
+			UIntOS i = 0;
+			while (i < species->files.GetCount())
+			{
+				Int32 itemId = species->files.GetItemNoCheck(i)->id;
+				if (pickAll || ids.Get(itemId))
+					picked->SortedInsert(itemId);
+				i++;
+			}
+			success = true;
+		}
+		else if ((placeAll || placeSelected) && env.pickObjType == PickObjType::UserFile)
+		{
+			success = true;
+			UIntOS i = 0;
+			while (i < picked->GetCount())
+			{
+				Int32 itemId = picked->GetItem(i);
+				if (placeAll || ids.Get(itemId))
+				{
+					if (me->env->UserfileMove(mutUsage, itemId, id, cateId))
+					{
+						picked->RemoveAt(i);
+						continue;
+					}
+					success = false;
+				}
+				i++;
+			}
+		}
+		else if (mergeSelected && env.pickObjType == PickObjType::Species)
+		{
+			success = true;
+			UIntOS i = 0;
+			while (i < picked->GetCount())
+			{
+				Int32 itemId = picked->GetItem(i);
+				if (ids.Get(itemId))
+				{
+					if (me->env->SpeciesMerge(mutUsage, itemId, id, cateId))
+					{
+						picked->RemoveAt(i);
+						continue;
+					}
+					success = false;
+				}
+				i++;
+			}
+		}
+		if (!pickAll && !pickSelected && picked->GetCount() == 0)
+			webSess.SetPickObjType(PickObjType::Unknown);
+	}
+	if (success)
+		return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
+	if (action->Equals(UTF8STRC("place")) || action->Equals(UTF8STRC("placeall")) || action->Equals(UTF8STRC("placemerge")))
+		return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"failed\",\"message\":\"Operation failed; some changes may have been applied. Reload to check.\"}"));
+	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"failed\",\"message\":\"Operation failed\"}"));
+}
+
 Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
@@ -3575,6 +3755,7 @@ SSWR::OrganWeb::OrganWebAPIController::OrganWebAPIController(NN<Net::WebServer::
 	this->AddService(CSTR("/api/bookdetail"), Net::WebUtil::RequestMethod::HTTP_GET, SvcBookDetail);
 	this->AddService(CSTR("/api/bookphoto"), Net::WebUtil::RequestMethod::HTTP_POST, SvcBookPhoto);
 	this->AddService(CSTR("/api/bookpdf"), Net::WebUtil::RequestMethod::HTTP_GET, SvcBookPDF);
+	this->AddService(CSTR("/api/species"), Net::WebUtil::RequestMethod::HTTP_GET, SvcSpecies);
 	this->AddService(CSTR("/api/photodetail"), Net::WebUtil::RequestMethod::HTTP_POST, SvcPhotoDetail);
 	this->AddService(CSTR("/api/photoupload"), Net::WebUtil::RequestMethod::HTTP_POST, SvcPhotoUpload);
 	this->AddService(CSTR("/api/photoname"), Net::WebUtil::RequestMethod::HTTP_POST, SvcPhotoName);
@@ -3597,6 +3778,7 @@ SSWR::OrganWeb::OrganWebAPIController::OrganWebAPIController(NN<Net::WebServer::
 	this->AddService(CSTR("/api/speciesdelete"), Net::WebUtil::RequestMethod::HTTP_POST, SvcSpeciesDelete);
 	this->AddService(CSTR("/api/speciesbook"), Net::WebUtil::RequestMethod::HTTP_POST, SvcSpeciesBook);
 	this->AddService(CSTR("/api/speciesdetail"), Net::WebUtil::RequestMethod::HTTP_POST, SvcSpeciesDetail);
+	this->AddService(CSTR("/api/speciesaction"), Net::WebUtil::RequestMethod::HTTP_POST, SvcSpeciesAction);
 	this->AddService(CSTR("/api/pick"), Net::WebUtil::RequestMethod::HTTP_POST, SvcPick);
 	this->AddService(CSTR("/api/pickall"), Net::WebUtil::RequestMethod::HTTP_POST, SvcPickAll);
 	this->AddService(CSTR("/api/groupplace"), Net::WebUtil::RequestMethod::HTTP_POST, SvcGroupPlace);
