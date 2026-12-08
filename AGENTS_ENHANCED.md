@@ -20,6 +20,8 @@ This is a cross-platform C++ framework (C++11+) designed for building applicatio
 
 ## Conventions
 
+See [AGENTS.md](AGENTS.md) for the project's coding rules.
+
 ### File Naming
 - `*_C.h` - Files with C-style function syntax (functions named `*_xxx`)
 - `*.hpp` - Header files with function bodies (typically templates)

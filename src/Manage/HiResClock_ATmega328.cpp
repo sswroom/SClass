@@ -172,3 +172,10 @@ Int64 Manage::HiResClock::GetRelTime_us()
 	return (((Int64)v[1] << 8) + v[0]) * 64 / (F_CPU / 1000000);
 
 }
+
+Bool Manage::HiResClock::GetMonotonicTimeNS(OutParam<Int64> timeNS)
+{
+	// The hardware counter wraps, so it cannot supply an absolute monotonic time.
+	timeNS.Set(0);
+	return false;
+}

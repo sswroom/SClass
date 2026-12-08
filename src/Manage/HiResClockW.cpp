@@ -49,3 +49,14 @@ Double Manage::HiResClock::GetAndRestart()
 	this->stTime = liEd.QuadPart;
 	return t;
 }
+
+Bool Manage::HiResClock::GetMonotonicTimeNS(OutParam<Int64> timeNS)
+{
+	LARGE_INTEGER counter;
+	LARGE_INTEGER frequency;
+	if (!QueryPerformanceCounter(&counter) || !QueryPerformanceFrequency(&frequency) || frequency.QuadPart <= 0)
+		return false;
+	timeNS.Set((counter.QuadPart / frequency.QuadPart) * 1000000000 +
+		(Int64)((Double)(counter.QuadPart % frequency.QuadPart) / (Double)frequency.QuadPart * 1000000000.0));
+	return true;
+}

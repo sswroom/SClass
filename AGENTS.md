@@ -20,7 +20,11 @@ This is a C++ framework support multi-platform and minimum dependencies.
 - *_C.h are files with C-style function syntax_
 - *.hpp are files with function body in headers
 - build/Linux_dbg_x64 is the default build and test environment
-​- Do not declare pointer (*) in header. Use NN<> for single object cannot be nullptr, Optional<> for single object can be nullptr, UnsafeArray<> for array of object cannnot be nullptr, UnsafeArrayOpt<> for array of object can be nullptr.
+​- Do not declare pointer (*) in header or use raw pointer parameters in new code. Use NN<> for a non-null object, Optional<> for a nullable object, UnsafeArray<> for a non-null array, UnsafeArrayOpt<> for a nullable array, and OutParam<> for an output value.
+- Keep function declarations in headers in the same order as their definitions in source files.
+- Use framework abstractions instead of external APIs such as `<chrono>` in portable application and shared code. Platform-specific framework implementations may use the platform APIs they wrap.
+- Do not use WChar I/O in application code; use UTF-8 APIs.
+- Do not use `ICaseStringMapNN`; use `FastICaseStringMapNN` for case-insensitive string maps.
 - Do not use lambda syntax.
 - Do not std::vector unless calling required third-party functions. Use ArrayList* instead.
 - Do not use `throw`; follow the framework's existing non-exception error-handling patterns.

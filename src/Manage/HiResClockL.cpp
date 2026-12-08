@@ -150,3 +150,18 @@ Int64 Manage::HiResClock::GetRelTime_us()
 	return t.tv_sec * (Int64)1000000 + t.tv_usec;
 }
 #endif
+
+#include <time.h>
+
+Bool Manage::HiResClock::GetMonotonicTimeNS(OutParam<Int64> timeNS)
+{
+#if defined(CLOCK_MONOTONIC)
+	struct timespec ts;
+	if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0)
+		return false;
+	timeNS.Set((Int64)ts.tv_sec * 1000000000 + ts.tv_nsec);
+	return true;
+#else
+	return false;
+#endif
+}
