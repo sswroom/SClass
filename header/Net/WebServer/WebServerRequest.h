@@ -1,6 +1,7 @@
 #ifndef _SM_NET_WEBSERVER_WEBSERVERREQUEST
 #define _SM_NET_WEBSERVER_WEBSERVERREQUEST
 #include "Data/ArrayListStrUTF8.h"
+#include "Data/FastICaseStringMapNN.hpp"
 #include "Data/FastStringMapNN.hpp"
 #include "IO/MemoryStream.h"
 #include "Net/SocketFactory.h"
@@ -25,7 +26,7 @@ namespace Net
 		private:
 			NN<Text::String> requestURI;
 			Net::WebUtil::RequestMethod reqMeth;
-			Data::FastStringMapNN<Text::String> headers;
+			Data::FastICaseStringMapNN<Text::String> headers;
 			Optional<Data::FastStringMapNN<Text::String>> queryMap;
 			Net::SocketUtil::AddressInfo cliAddr;
 			UInt16 cliPort;

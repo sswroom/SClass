@@ -2,6 +2,8 @@
 MyMemory.h:
 @MyMemoryL.o
 
+Crypto/SecureRandom.h:
+@SecureRandom_Unix.o
 Crypto/Cert/OpenSSLCert.h:
 @OpenSSLCert.o
 Crypto/Encrypt/AES128GCM.h:

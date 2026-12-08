@@ -28,6 +28,9 @@ X86Util_Win64.o: ../../src/Core/X86Util_Win64.asm
 HOTP.o: ../../src/Crypto/HOTP.cpp
 OTP.o: ../../src/Crypto/OTP.cpp
 PBKDF2.o: ../../src/Crypto/PBKDF2.cpp
+SecureRandom_Unix.o: ../../src/Crypto/SecureRandom_Unix.cpp
+SecureRandom_Win.o: ../../src/Crypto/SecureRandom_Win.cpp
+!-lbcrypt
 TOTP.o: ../../src/Crypto/TOTP.cpp
 CertStore.o: ../../src/Crypto/Cert/CertStore.cpp
 CertUtil.o: ../../src/Crypto/Cert/CertUtil.cpp

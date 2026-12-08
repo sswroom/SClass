@@ -41,7 +41,7 @@ namespace Data
 		}
 	};
 
-	template <class T> class FastStringMapNN : public ListMapNN<Optional<Text::String>, T>
+	template <class T, Bool IgnoreCase = false> class FastStringMapNN : public ListMapNN<Optional<Text::String>, T>
 	{
 	private:
 		UIntOS capacity;
@@ -52,7 +52,7 @@ namespace Data
 		void Insert(UIntOS index, UInt32 hash, NN<Text::String> s, NN<T> val);
 	public:
 		FastStringMapNN();
-		FastStringMapNN(NN<const FastStringMapNN<T>> map);
+		FastStringMapNN(NN<const FastStringMapNN<T, IgnoreCase>> map);
 		virtual ~FastStringMapNN();
 
 		virtual UIntOS GetCount() const;
@@ -80,7 +80,7 @@ namespace Data
 		UInt32 CalcHash(UnsafeArray<const UTF8Char> s, UIntOS len) const;
 	};
 
-	template <class T> void FastStringMapNN<T>::Insert(UIntOS index, UInt32 hash, NN<Text::String> s, NN<T> val)
+	template <class T, Bool IgnoreCase> void FastStringMapNN<T, IgnoreCase>::Insert(UIntOS index, UInt32 hash, NN<Text::String> s, NN<T> val)
 	{
 		if (index > this->cnt)
 		{
@@ -118,14 +118,14 @@ namespace Data
 		}
 	}
 
-	template <class T> FastStringMapNN<T>::FastStringMapNN()
+	template <class T, Bool IgnoreCase> FastStringMapNN<T, IgnoreCase>::FastStringMapNN()
 	{
 		this->capacity = 64;
 		this->cnt = 0;
 		this->items = MemAllocArr(FastStringNNItem<T>, this->capacity);
 	}
 
-	template <class T> FastStringMapNN<T>::FastStringMapNN(NN<const FastStringMapNN<T>> map)
+	template <class T, Bool IgnoreCase> FastStringMapNN<T, IgnoreCase>::FastStringMapNN(NN<const FastStringMapNN<T, IgnoreCase>> map)
 	{
 		this->capacity = map->capacity;
 		this->cnt = map->cnt;
@@ -141,7 +141,7 @@ namespace Data
 		}
 	}
 
-	template <class T> FastStringMapNN<T>::~FastStringMapNN()
+	template <class T, Bool IgnoreCase> FastStringMapNN<T, IgnoreCase>::~FastStringMapNN()
 	{
 		UIntOS i = this->cnt;
 		while (i-- > 0)
@@ -151,12 +151,12 @@ namespace Data
 		MemFreeArr(this->items);
 	}
 
-	template <class T> UIntOS FastStringMapNN<T>::GetCount() const
+	template <class T, Bool IgnoreCase> UIntOS FastStringMapNN<T, IgnoreCase>::GetCount() const
 	{
 		return this->cnt;
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::GetItem(UIntOS index) const
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::GetItem(UIntOS index) const
 	{
 		if (index >= this->cnt)
 		{
@@ -165,12 +165,12 @@ namespace Data
 		return this->items[index].val;
 	}
 
-	template <class T> NN<T> FastStringMapNN<T>::GetItemNoCheck(UIntOS index) const
+	template <class T, Bool IgnoreCase> NN<T> FastStringMapNN<T, IgnoreCase>::GetItemNoCheck(UIntOS index) const
 	{
 		return this->items[index].val;
 	}
 
-	template <class T> Optional<Text::String> FastStringMapNN<T>::GetKey(UIntOS index) const
+	template <class T, Bool IgnoreCase> Optional<Text::String> FastStringMapNN<T, IgnoreCase>::GetKey(UIntOS index) const
 	{
 		if (index >= this->cnt)
 		{
@@ -179,7 +179,7 @@ namespace Data
 		return this->items[index].s;
 	}
 
-	template <class T> IntOS FastStringMapNN<T>::IndexOf(UInt32 hash, UnsafeArray<const UTF8Char> s, UIntOS len) const
+	template <class T, Bool IgnoreCase> IntOS FastStringMapNN<T, IgnoreCase>::IndexOf(UInt32 hash, UnsafeArray<const UTF8Char> s, UIntOS len) const
 	{
 		IntOS i;
 		IntOS j;
@@ -198,11 +198,11 @@ namespace Data
 				}
 				while (true)
 				{
-					if (this->items[k].s->Equals(s, len))
+					if (IgnoreCase ? Text::StrEqualsICaseC(this->items[k].s->v, this->items[k].s->leng, s, len) : this->items[k].s->Equals(s, len))
 					{
 						return k;
 					}
-					if (++k >= j || this->items[k].hash != hash)
+					if (++k >= (IntOS)this->cnt || this->items[k].hash != hash)
 					{
 						return ~k;
 					}
@@ -254,26 +254,26 @@ namespace Data
 		return -i - 1;
 	}
 
-	template <class T> IntOS FastStringMapNN<T>::IndexOf(NN<Text::String> s) const
+	template <class T, Bool IgnoreCase> IntOS FastStringMapNN<T, IgnoreCase>::IndexOf(NN<Text::String> s) const
 	{
-		UInt32 hash = this->crc.CalcDirect(s->v, s->leng);
+		UInt32 hash = this->CalcHash(s->v, s->leng);
 		return IndexOf(hash, s->v, s->leng);
 	}
 
-	template <class T> IntOS FastStringMapNN<T>::IndexOfC(Text::CStringNN s) const
+	template <class T, Bool IgnoreCase> IntOS FastStringMapNN<T, IgnoreCase>::IndexOfC(Text::CStringNN s) const
 	{
-		UInt32 hash = this->crc.CalcDirect(s.v, s.leng);
+		UInt32 hash = this->CalcHash(s.v, s.leng);
 		return IndexOf(hash, s.v, s.leng);
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::Put(Optional<Text::String> key, NN<T> val)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::Put(Optional<Text::String> key, NN<T> val)
 	{
 		return PutNN(Text::String::OrEmpty(key), val);
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::PutNN(NN<Text::String> key, NN<T> val)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::PutNN(NN<Text::String> key, NN<T> val)
 	{
-		UInt32 hash = this->crc.CalcDirect(key->v, key->leng);
+		UInt32 hash = this->CalcHash(key->v, key->leng);
 		IntOS index = this->IndexOf(hash, key->v, key->leng);
 		if (index < 0)
 		{
@@ -288,9 +288,9 @@ namespace Data
 		}
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::PutC(Text::CStringNN key, NN<T> val)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::PutC(Text::CStringNN key, NN<T> val)
 	{
-		UInt32 hash = this->crc.CalcDirect(key.v, key.leng);
+		UInt32 hash = this->CalcHash(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);
 		if (index < 0)
 		{
@@ -305,14 +305,14 @@ namespace Data
 		}
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::Get(Optional<Text::String> key) const
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::Get(Optional<Text::String> key) const
 	{
 		return GetNN(Text::String::OrEmpty(key));
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::GetNN(NN<Text::String> key) const
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::GetNN(NN<Text::String> key) const
 	{
-		UInt32 hash = this->crc.CalcDirect(key->v, key->leng);
+		UInt32 hash = this->CalcHash(key->v, key->leng);
 		IntOS index = this->IndexOf(hash, key->v, key->leng);
 		if (index >= 0)
 		{
@@ -321,9 +321,9 @@ namespace Data
 		return nullptr;
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::GetC(Text::CStringNN key) const
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::GetC(Text::CStringNN key) const
 	{
-		UInt32 hash = this->crc.CalcDirect(key.v, key.leng);
+		UInt32 hash = this->CalcHash(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);
 		if (index >= 0)
 		{
@@ -332,14 +332,14 @@ namespace Data
 		return nullptr;
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::Remove(Optional<Text::String> key)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::Remove(Optional<Text::String> key)
 	{
 		return RemoveNN(Text::String::OrEmpty(key));
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::RemoveNN(NN<Text::String> key)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::RemoveNN(NN<Text::String> key)
 	{
-		UInt32 hash = this->crc.CalcDirect(key->v, key->leng);
+		UInt32 hash = this->CalcHash(key->v, key->leng);
 		IntOS index = this->IndexOf(hash, key->v, key->leng);
 		if (index >= 0)
 		{
@@ -355,9 +355,9 @@ namespace Data
 		return nullptr;
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::RemoveC(Text::CStringNN key)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::RemoveC(Text::CStringNN key)
 	{
-		UInt32 hash = this->crc.CalcDirect(key.v, key.leng);
+		UInt32 hash = this->CalcHash(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);
 		if (index >= 0)
 		{
@@ -373,7 +373,7 @@ namespace Data
 		return nullptr;
 	}
 
-	template <class T> Optional<T> FastStringMapNN<T>::RemoveAt(UIntOS index)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::RemoveAt(UIntOS index)
 	{
 		if (index < this->cnt)
 		{
@@ -389,12 +389,12 @@ namespace Data
 		return nullptr;
 	}
 
-	template <class T> Bool FastStringMapNN<T>::IsEmpty() const
+	template <class T, Bool IgnoreCase> Bool FastStringMapNN<T, IgnoreCase>::IsEmpty() const
 	{
 		return this->cnt == 0;
 	}
 
-	template <class T> void FastStringMapNN<T>::Clear()
+	template <class T, Bool IgnoreCase> void FastStringMapNN<T, IgnoreCase>::Clear()
 	{
 		UIntOS i = this->cnt;
 		while (i-- > 0)
@@ -404,13 +404,22 @@ namespace Data
 		this->cnt = 0;
 	}
 
-	template <class T> FastStringNNKeyIterator<T> FastStringMapNN<T>::KeyIterator() const
+	template <class T, Bool IgnoreCase> FastStringNNKeyIterator<T> FastStringMapNN<T, IgnoreCase>::KeyIterator() const
 	{
 		return FastStringNNKeyIterator<T>(this->items, this->cnt);
 	}
 
-	template <class T> UInt32 FastStringMapNN<T>::CalcHash(UnsafeArray<const UTF8Char> s, UIntOS len) const
+	template <class T, Bool IgnoreCase> UInt32 FastStringMapNN<T, IgnoreCase>::CalcHash(UnsafeArray<const UTF8Char> s, UIntOS len) const
 	{
+		if (IgnoreCase)
+		{
+			UInt32 hash = 0x811c9dc5;
+			while (len-- > 0)
+			{
+				hash = (hash ^ MyString_StrLowerArr[*s++]) * 16777619;
+			}
+			return hash;
+		}
 		return this->crc.CalcDirect(s, len);
 	}
 }

@@ -46,6 +46,7 @@ test:
 @TestAStruct
 @TestDateTime
 @TestFastStringMap
+@TestWebServerRequest
 @TestFloat16
 @TestBigFloat
 @TestBigInt
@@ -1213,6 +1214,9 @@ TestDateTime:
 TestFastStringMap:
 @TestFastStringMap.o
 @ConsoleStartup.o
+TestWebServerRequest:
+@TestWebServerRequest.o
+@ConsoleStartup.o
 TestFloat16:
 @TestFloat16.o
 @ConsoleStartup.o
@@ -1665,6 +1669,7 @@ TestSignatureEC.o: ../../main/Test/Crypto/TestSignatureEC.cpp
 TestAStruct.o: ../../main/Test/Data/TestAStruct.cpp
 TestDateTime.o: ../../main/Test/Data/TestDateTime.cpp
 TestFastStringMap.o: ../../main/Test/Data/TestFastStringMap.cpp
+TestWebServerRequest.o: ../../main/Test/Net/TestWebServerRequest.cpp
 TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
 TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
@@ -2036,6 +2041,7 @@ Data/FastMapNN.hpp:
 Data/FastMapObj.hpp:
 Data/FastStringMapNative.hpp:
 Data/FastStringMapNN.hpp:
+Data/FastICaseStringMapNN.hpp:
 Data/FastStringMapObj.hpp:
 Data/FieldComparator.h:
 @FieldComparator.o

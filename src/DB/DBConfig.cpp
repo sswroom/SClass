@@ -5,6 +5,7 @@
 #include "DB/PostgreSQLTCPConn.h"
 #include "DB/SQLiteFile.h"
 #include "Net/SSHManager.h"
+#include "Net/MySQLTCPClient.h"
 
 Optional<DB::DBTool> DB::DBConfig::LoadFromConfig(NN<Net::TCPClientFactory> clif, NN<IO::ConfigFile> cfg, Text::CString cfgCategory, NN<IO::LogTool> log, Bool continueOnConnError)
 {
@@ -173,6 +174,49 @@ Optional<DB::DBTool> DB::DBConfig::LoadFromConfig(NN<Net::TCPClientFactory> clif
 		else if (!DB::PostgreSQLTCPConn::CreateDBTool(clif, serverHost->ToCString(), port, database->ToCString(), userName->ToCString(), password->ToCString(), log, logPrefix, continueOnConnError).SetTo(db))
 		{
 			log->LogMessage(CSTR("Error in connecting to PostgreSQL database"), IO::LogHandler::LogLevel::Error);
+			return nullptr;
+		}
+		return db;
+	}
+	else if (s->Equals(UTF8STRC("MySQL")))
+	{
+		NN<Text::String> serverHost;
+		UInt16 port = 3306;
+		NN<Text::String> database;
+		NN<Text::String> userName;
+		NN<Text::String> password;
+		if (!cfg->GetCateValue(category, CSTR("MySQLServer")).SetTo(serverHost))
+		{
+			log->LogMessage(CSTR("MySQLServer is missing"), IO::LogHandler::LogLevel::Error);
+			return nullptr;
+		}
+		NN<Text::String> portStr;
+		if (cfg->GetCateValue(category, CSTR("MySQLPort")).SetTo(portStr))
+		{
+			if (!portStr->ToUInt16(port))
+			{
+				log->LogMessage(CSTR("Invalid MySQLPort"), IO::LogHandler::LogLevel::Error);
+				return nullptr;
+			}
+		}
+		if (!cfg->GetCateValue(category, CSTR("MySQLDatabase")).SetTo(database))
+		{
+			log->LogMessage(CSTR("MySQLDatabase is missing"), IO::LogHandler::LogLevel::Error);
+			return nullptr;
+		}
+		if (!cfg->GetCateValue(category, CSTR("MySQLUser")).SetTo(userName))
+		{
+			log->LogMessage(CSTR("MySQLUser is missing"), IO::LogHandler::LogLevel::Error);
+			return nullptr;
+		}
+		if (!cfg->GetCateValue(category, CSTR("MySQLPassword")).SetTo(password))
+		{
+			log->LogMessage(CSTR("MySQLPassword is missing"), IO::LogHandler::LogLevel::Error);
+			return nullptr;
+		}
+		if (!Net::MySQLTCPClient::CreateDBTool(clif, nullptr, serverHost->ToCString(), port, database->ToCString(), userName->ToCString(), password->ToCString(), log, logPrefix).SetTo(db))
+		{
+			log->LogMessage(CSTR("Error in connecting to MySQL database"), IO::LogHandler::LogLevel::Error);
 			return nullptr;
 		}
 		return db;

@@ -387,7 +387,7 @@ Optional<Text::String> Net::WebServer::WebServerRequest::GetSHeader(Text::CStrin
 UnsafeArrayOpt<UTF8Char> Net::WebServer::WebServerRequest::GetHeader(UnsafeArray<UTF8Char> sbuff, Text::CStringNN name, UIntOS buffLen) const
 {
 	NN<Text::String> s;
-	if (this->headers.GetC(name).SetTo(s))
+	if (this->GetSHeader(name).SetTo(s))
 	{
 		return s->ConcatToS(sbuff, buffLen);
 	}
@@ -400,7 +400,7 @@ UnsafeArrayOpt<UTF8Char> Net::WebServer::WebServerRequest::GetHeader(UnsafeArray
 Bool Net::WebServer::WebServerRequest::GetHeaderC(NN<Text::StringBuilderUTF8> sb, Text::CStringNN name) const
 {
 	NN<Text::String> hdr;
-	if (!this->headers.GetC(name).SetTo(hdr))
+	if (!this->GetSHeader(name).SetTo(hdr))
 		return false;
 	sb->Append(hdr);
 	return true;
@@ -408,14 +408,14 @@ Bool Net::WebServer::WebServerRequest::GetHeaderC(NN<Text::StringBuilderUTF8> sb
 
 UIntOS Net::WebServer::WebServerRequest::GetHeaderNames(NN<Data::ArrayListStringNN> names) const
 {
-	NN<Text::String> s;
 	UIntOS i = 0;
 	UIntOS j = this->headers.GetCount();
 	names->EnsureCapacity(j);
 	while (i < j)
 	{
-		if (this->headers.GetKey(i).SetTo(s))
-			names->Add(s);
+		NN<Text::String> name;
+		if (this->headers.GetKey(i).SetTo(name))
+			names->Add(name);
 		i++;
 	}
 	return j;

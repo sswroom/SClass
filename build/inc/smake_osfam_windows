@@ -2,6 +2,8 @@
 MyMemory.h:
 @MyMemoryW.o
 
+Crypto/SecureRandom.h:
+@SecureRandom_Win.o
 Crypto/Encrypt/AES128GCM.h:
 @AES128GCM_Win.o
 Crypto/Encrypt/AES256GCM.h:
