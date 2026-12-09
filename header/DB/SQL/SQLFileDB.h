@@ -28,6 +28,7 @@ namespace DB
 			NN<SQLFile> sqlFile;
 			Data::FastStringMapNN<SchemaInfo> schemaMap;
 			Int8 tzQhr;
+			Data::ArrayListNN<SQLObjectPath> paths;
 
 			static void __stdcall FreeTableInfo(NN<TableInfo> tableInfo);
 			static void __stdcall FreeSchemaInfo(NN<SchemaInfo> schemaInfo);

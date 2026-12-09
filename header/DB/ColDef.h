@@ -66,6 +66,8 @@ namespace DB
 		Int64 autoIncStep;
 		Optional<Text::String> defVal;
 		Optional<Text::String> attr;
+		Optional<Text::String> comment;
+		Optional<Text::String> onUpdate;
 
 		static void AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UIntOS colSize);
 	public:
@@ -86,6 +88,8 @@ namespace DB
 		Int64 GetAutoIncStep() const;
 		Optional<Text::String> GetDefVal() const;
 		Optional<Text::String> GetAttr() const;
+		Optional<Text::String> GetComment() const;
+		Optional<Text::String> GetOnUpdate() const;
 		Bool GetDefVal(NN<DB::SQLBuilder> sql) const;
 		DB::ColDef::GeometryType GetGeometryType() const;
 		UInt32 GetGeometrySRID() const;
@@ -106,7 +110,12 @@ namespace DB
 		void SetDefVal(Optional<Text::String> defVal);
 		void SetAttr(Text::CString attr);
 		void SetAttr(Optional<Text::String> attr);
+		void SetComment(Text::CString comment);
+		void SetComment(Optional<Text::String> comment);
+		void SetOnUpdate(Text::CString onUpdate);
+		void SetOnUpdate(Optional<Text::String> onUpdate);
 		void SetGeometrySRID(UInt32 srid);
+		void Clear();
 
 		NN<ColDef> ColType(DB::DBUtil::ColType colType);
 		NN<ColDef> NativeType(Text::CString nativeType);

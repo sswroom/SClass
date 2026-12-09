@@ -41,7 +41,37 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 			CommandType cmdType = cmd->GetCommandType();
 			if (cmdType == CommandType::CreateTable)
 			{
-				//(void)NN<SQLCreateTableCommand>::ConvertFrom(cmd);
+				NN<SQLCreateTableCommand> createCmd = NN<SQLCreateTableCommand>::ConvertFrom(cmd);
+				NN<DB::TableDef> tableDef = createCmd->GetTableDef();
+				NN<Text::String> schemaName;
+				NN<SQLObjectPath> parentPath;
+				if (!tableDef->GetSchemaName().SetTo(schemaName))
+				{
+					schemaName = Text::String::NewEmpty();
+					NEW_CLASSNN(parentPath, SQLObjectPath(tableDef->GetTableName()->ToCString(), nullptr));
+				}
+				else
+				{
+					NEW_CLASSNN(parentPath, SQLObjectPath(schemaName->ToCString(), nullptr));
+					NEW_CLASSNN(parentPath, SQLObjectPath(tableDef->GetTableName()->ToCString(), parentPath));
+				}
+				this->paths.Add(parentPath);
+				NN<SchemaInfo> schemaInfo;
+				if (!this->schemaMap.GetNN(schemaName).SetTo(schemaInfo))
+				{
+					NEW_CLASSNN(schemaInfo, SchemaInfo());
+					schemaInfo->name = schemaName;
+					this->schemaMap.Put(schemaName, schemaInfo);
+				}
+				NN<Text::String> tableName = tableDef->GetTableName();
+				NN<TableInfo> tableInfo;
+				if (!schemaInfo->tables.GetNN(tableName).SetTo(tableInfo))
+				{
+					NEW_CLASSNN(tableInfo, TableInfo());
+					tableInfo->path = parentPath;
+					schemaInfo->tables.Put(tableName, tableInfo);
+				}
+				tableInfo->createCmd = createCmd;
 			}
 			else if (cmdType == CommandType::Insert)
 			{
@@ -84,6 +114,7 @@ DB::SQL::SQLFileDB::~SQLFileDB()
 {
 	this->sqlFile.Delete();
 	this->schemaMap.FreeAll(FreeSchemaInfo);
+	this->paths.DeleteAll();
 }
 		
 UIntOS DB::SQL::SQLFileDB::QuerySchemaNames(NN<Data::ArrayListStringNN> names)

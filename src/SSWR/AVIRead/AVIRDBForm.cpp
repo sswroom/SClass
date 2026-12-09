@@ -1,5 +1,6 @@
 #include "Stdafx.h"
 #include "Data/ArrayListStrUTF8.h"
+#include "Data/Sort/ArtificialQuickSort.h"
 #include "DB/ColDef.h"
 #include "DB/DBExporter.h"
 #include "DB/JavaDBUtil.h"
@@ -742,6 +743,7 @@ void SSWR::AVIRead::AVIRDBForm::UpdateTables()
 		this->db->QueryTableNames(OPTSTR_CSTR(schemaName), tableNames);
 	}
 	OPTSTR_DEL(schemaName);
+	Data::Sort::ArtificialQuickSort::Sort<NN<Text::String>>(tableNames, tableNames);
 	i = 0;
 	j = tableNames.GetCount();
 	while (i < j)

@@ -78,6 +78,8 @@ DB::ColDef::ColDef(Text::CStringNN colName)
 	this->autoIncStep = 1;
 	this->defVal = nullptr;
 	this->attr = nullptr;
+	this->comment = nullptr;
+	this->onUpdate = nullptr;
 }
 
 DB::ColDef::ColDef(NN<Text::String> colName)
@@ -93,6 +95,8 @@ DB::ColDef::ColDef(NN<Text::String> colName)
 	this->autoIncStep = 1;
 	this->defVal = nullptr;
 	this->attr = nullptr;
+	this->comment = nullptr;
+	this->onUpdate = nullptr;
 }
 
 DB::ColDef::~ColDef()
@@ -101,6 +105,8 @@ DB::ColDef::~ColDef()
 	OPTSTR_DEL(this->nativeType);
 	OPTSTR_DEL(this->defVal);
 	OPTSTR_DEL(this->attr);
+	OPTSTR_DEL(this->comment);
+	OPTSTR_DEL(this->onUpdate);
 }
 
 NN<Text::String> DB::ColDef::GetColName() const
@@ -166,6 +172,15 @@ Optional<Text::String> DB::ColDef::GetDefVal() const
 Optional<Text::String> DB::ColDef::GetAttr() const
 {
 	return this->attr;
+}
+Optional<Text::String> DB::ColDef::GetComment() const
+{
+	return this->comment;
+}
+
+Optional<Text::String> DB::ColDef::GetOnUpdate() const
+{
+	return this->onUpdate;
 }
 
 Bool DB::ColDef::GetDefVal(NN<DB::SQLBuilder> sql) const
@@ -293,9 +308,49 @@ void DB::ColDef::SetAttr(Optional<Text::String> attr)
 	this->attr = Text::String::CopyOrNull(attr);
 }
 
+void DB::ColDef::SetComment(Text::CString comment)
+{
+	OPTSTR_DEL(this->comment);
+	this->comment = Text::String::NewOrNull(comment);
+}
+
+void DB::ColDef::SetComment(Optional<Text::String> comment)
+{
+	OPTSTR_DEL(this->comment);
+	this->comment = Text::String::CopyOrNull(comment);
+}
+
+void DB::ColDef::SetOnUpdate(Text::CString onUpdate)
+{
+	OPTSTR_DEL(this->onUpdate);
+	this->onUpdate = Text::String::NewOrNull(onUpdate);
+}
+
+void DB::ColDef::SetOnUpdate(Optional<Text::String> onUpdate)
+{
+	OPTSTR_DEL(this->onUpdate);
+	this->onUpdate = Text::String::CopyOrNull(onUpdate);
+}
+
 void DB::ColDef::SetGeometrySRID(UInt32 srid)
 {
 	this->colDP = srid;
+}
+
+void DB::ColDef::Clear()
+{
+	this->colType = DB::DBUtil::CT_Unknown;
+	this->colSize = 0;
+	this->notNull = false;
+	this->pk = false;
+	this->autoInc = AutoIncType::None;
+	this->autoIncStartIndex = 1;
+	this->autoIncStep = 1;
+	OPTSTR_DEL(this->nativeType);
+	OPTSTR_DEL(this->defVal);
+	OPTSTR_DEL(this->attr);
+	OPTSTR_DEL(this->comment);
+	OPTSTR_DEL(this->onUpdate);
 }
 
 NN<DB::ColDef> DB::ColDef::ColType(DB::DBUtil::ColType colType)

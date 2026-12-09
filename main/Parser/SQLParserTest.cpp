@@ -23,7 +23,6 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	}
 
 	Parser::FileParser::SQLParser parser;
-	parser.SetDefaultSQLType(DB::SQLType::MySQL);
 	NN<IO::ParsedObject> pobj;
 	if (!parser.ParseFile(fd, nullptr, IO::ParserType::SQLFile).SetTo(pobj))
 	{

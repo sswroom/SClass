@@ -345,7 +345,7 @@ void DB::SQL::SQLUtil::ParseColumnWord(NN<Text::StringBuilderUTF8> sb, DB::SQLTy
 			sb->SetSubstr(1);
 		}
 	}
-	else if (sqlType == DB::SQLType::PostgreSQL)
+	else if (sqlType == DB::SQLType::PostgreSQL || sqlType == DB::SQLType::SQLite)
 	{
 		if (sb->StartsWith('\"') && sb->EndsWith('\"'))
 		{

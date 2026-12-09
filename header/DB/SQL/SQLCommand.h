@@ -26,6 +26,7 @@ namespace DB
 		private:
 			static Bool IsPunctuation(UnsafeArray<const UTF8Char> s);
 			static void ParseColumnName(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
+			static Bool NextValue(InOutParam<UnsafeArray<const UTF8Char>> sql, NN<Text::StringBuilderUTF8> sbOut, NN<Text::StringBuilderUTF8> sbNext, DB::SQLType sqlType);
 		public:
 			virtual ~SQLCommand() {};
 
