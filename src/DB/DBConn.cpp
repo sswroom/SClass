@@ -287,7 +287,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 
 		DB::TableDef *tab = 0;
 		NN<DB::SQL::SQLCommand> cmd;
-		if (DB::SQL::SQLCommand::Parse(sb.ToString(), DB::SQLType::SQLite).SetTo(cmd))
+		if (DB::SQL::SQLCommand::Parse(sb.ToCString(), DB::SQLType::SQLite).SetTo(cmd))
 		{
 			if (cmd->GetCommandType() == DB::SQL::CommandType::CreateTable)
 			{

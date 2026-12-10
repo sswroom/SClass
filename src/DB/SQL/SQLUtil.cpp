@@ -9,150 +9,186 @@
 #include "DB/SQL/SQLValueNull.h"
 #include "DB/SQL/SQLValueString.h"
 
-UnsafeArray<const UTF8Char> DB::SQL::SQLUtil::ParseNextWord(UnsafeArray<const UTF8Char> sql, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType)
+void DB::SQL::SQLUtil::ParseNextWord(NN<ParseSession> sess, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType)
 {
 	sb->ClearStr();
-	UnsafeArrayOpt<const UTF8Char> strStart = nullptr;
-	UnsafeArray<const UTF8Char> nns;
+	UIntOS currIndex = sess->currIndex;
+	UIntOS startIndex = INVALID_INDEX;
+	NN<Text::StringBuilderUTF8> sbBuffer = sess->sbBuffer;
 	UTF8Char endChar = 0;
 	UTF8Char escChar = 0;
 	UTF8Char c;
 	Bool isNumber = false;
 	while (true)
 	{
-		c = *sql++;
-		if (c == 0)
+		if (currIndex >= sbBuffer->leng)
 		{
-			sql--;
-			if (strStart.SetTo(nns))
+			if (startIndex != INVALID_INDEX)
 			{
-				sb->AppendP(nns, sql);
+				sbBuffer->SetSubstr(startIndex);
+				startIndex = 0;
+				currIndex = sbBuffer->leng;
 			}
-			return sql;
+			else
+			{
+				sbBuffer->ClearStr();
+				currIndex = 0;
+			}
+			if (!sess->reader->ReadLine(sbBuffer, 4096))
+			{
+				if (startIndex != INVALID_INDEX)
+				{
+					sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex);
+				}
+				sess->currIndex = currIndex;
+				return;
+			}
+			sess->reader->GetLastLineBreak(sbBuffer);
 		}
-		else if (endChar != 0)
+		c = sbBuffer->v[currIndex++];
+		if (currIndex >= sbBuffer->leng)
+		{
+			if (sess->reader->ReadLine(sbBuffer, 4096))
+			{
+				sess->reader->GetLastLineBreak(sbBuffer);
+			}
+		}
+		if (endChar != 0)
 		{
 			if (c == endChar)
 			{
-				if (*sql == endChar)
+				if (sbBuffer->v[currIndex] == endChar)
 				{
-					sql++;
+					currIndex++;
 				}
-				else if (strStart.SetTo(nns))
+				else if (startIndex != INVALID_INDEX)
 				{
-					sb->AppendP(nns, sql);
-					return sql;
+					sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex);
+					sess->currIndex = currIndex;
+					return;
 				}
 			}
 			else if (c == escChar)
 			{
-				if (*sql != 0)
+				if (currIndex < sbBuffer->leng)
 				{
-					sql++;
+					currIndex++;
 				}
 			}
 		}
 		else if (c == ';')
 		{
-			sql--;
-			if (strStart.SetTo(nns))
+			currIndex--;
+			if (startIndex != INVALID_INDEX)
 			{
-				sb->AppendP(nns, sql);
+				sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex);
 			}
 			else
 			{
 				sb->AppendUTF8Char(c);
 			}
-			return sql;
+			sess->currIndex = currIndex;
+			return;
 		}
 		else if (c == ' ' || c == '\t' || c == '\r' || c == '\n')
 		{
-			if (strStart.SetTo(nns))
+			if (startIndex != INVALID_INDEX)
 			{
-				sb->AppendC(nns, (UIntOS)(sql - nns - 1));
-				return sql;
+				sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex - 1);
+				sess->currIndex = currIndex;
+				return;
 			}
 		}
 		else if (c == '<')
 		{
-			if (strStart.SetTo(nns))
+			if (startIndex != INVALID_INDEX)
 			{
-				sb->AppendC(nns, (UIntOS)(sql - nns - 1));
-				return sql - 1;
+				sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex - 1);
+				sess->currIndex = currIndex - 1;
+				return;
 			}
 			else
 			{
 				sb->AppendUTF8Char(c);
-				if (*sql == '=' || *sql == '>')
+				if (sbBuffer->v[currIndex] == '=' || sbBuffer->v[currIndex] == '>')
 				{
-					sb->AppendUTF8Char(*sql++);
+					sb->AppendUTF8Char(sbBuffer->v[currIndex++]);
 				}
-				return sql;
+				sess->currIndex = currIndex;
+				return;
 			}
 		}
 		else if (c == '>')
 		{
-			if (strStart.SetTo(nns))
+			if (startIndex != INVALID_INDEX)
 			{
-				sb->AppendC(nns, (UIntOS)(sql - nns - 1));
-				return sql - 1;
+				sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex - 1);
+				sess->currIndex = currIndex - 1;
+				return;
 			}
 			else
 			{
 				sb->AppendUTF8Char(c);
-				if (*sql == '=')
+				if (sbBuffer->v[currIndex] == '=')
 				{
-					sb->AppendUTF8Char(*sql++);
+					sb->AppendUTF8Char(sbBuffer->v[currIndex++]);
 				}
-				return sql;
+				sess->currIndex = currIndex;
+				return;
 			}
 		}
-		else if (c == '!' && *sql == '=')
+		else if (c == '!' && sbBuffer->v[currIndex] == '=')
 		{
-			if (strStart.SetTo(nns))
+			if (startIndex != INVALID_INDEX)
 			{
-				sb->AppendC(nns, (UIntOS)(sql - nns - 1));
-				return sql - 1;
+				sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex - 1);
+				sess->currIndex = currIndex - 1;
+				return;
 			}
 			else
 			{
 				sb->AppendUTF8Char(c);
-				sb->AppendUTF8Char(*sql++);
-				return sql;
+				sb->AppendUTF8Char(sbBuffer->v[currIndex++]);
+				sess->currIndex = currIndex;
+				return;
 			}
 		}
 		else if (c == '(' || c == ')' || c == ',' || c == '=')
 		{
-			if (strStart.SetTo(nns))
+			if (startIndex != INVALID_INDEX)
 			{
-				sb->AppendC(nns, (UIntOS)(sql - nns - 1));
-				return sql - 1;
+				sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex - 1);
+				sess->currIndex = currIndex - 1;
+				return;
 			}
 			else
 			{
 				sb->AppendUTF8Char(c);
-				return sql;
+				sess->currIndex = currIndex;
+				return;
 			}
 		}
 		else if (c == '.' && !isNumber)
 		{
-			if (strStart.SetTo(nns))
+			if (startIndex != INVALID_INDEX)
 			{
-				sb->AppendC(nns, (UIntOS)(sql - nns - 1));
-				return sql - 1;
+				sb->AppendC(&sbBuffer->v[startIndex], currIndex - startIndex - 1);
+				sess->currIndex = currIndex - 1;
+				return;
 			}
 			else
 			{
 				sb->AppendUTF8Char(c);
-				return sql;
+				sess->currIndex = currIndex;
+				return;
 			}
 		}
 		else
 		{
-			if (strStart.IsNull())
+			if (startIndex == INVALID_INDEX)
 			{
-				strStart = sql - 1;
-				if (c == '-' && *sql >= '0' && *sql <= '9')
+				startIndex = currIndex - 1;
+				if (c == '-' && sbBuffer->v[currIndex] >= '0' && sbBuffer->v[currIndex] <= '9')
 				{
 					isNumber = true;
 				}
@@ -176,9 +212,9 @@ UnsafeArray<const UTF8Char> DB::SQL::SQLUtil::ParseNextWord(UnsafeArray<const UT
 				{
 					endChar = '`';
 				}
-				else if (c == 'N' && sqlType == DB::SQLType::MSSQL && *sql == '\'')
+				else if (c == 'N' && sqlType == DB::SQLType::MSSQL && sbBuffer->v[currIndex] == '\'')
 				{
-					sql++;
+					currIndex++;
 					endChar = '\'';
 				}
 				else if (c == '\"' && sqlType == DB::SQLType::PostgreSQL)
@@ -238,17 +274,14 @@ Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseNativeValue(Text::CStringNN v
 	return nullptr;
 }
 
-Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseValueAndNext(InOutParam<UnsafeArray<const UTF8Char>> sql, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType)
+Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseValueAndNext(NN<ParseSession> sess, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType)
 {
-	UnsafeArray<const UTF8Char> nextSql;
-	UnsafeArray<const UTF8Char> sqlPtr = sql.Get();
-	sqlPtr = ParseNextWord(sqlPtr, sb, sqlType);
+	ParseNextWord(sess, sb, sqlType);
 	if (sb->GetLength() == 0)
 		return nullptr;
 	NN<SQLValue> val;
 	if (ParseNativeValue(sb->ToCString(), sqlType).SetTo(val))
 	{
-		sql.Set(sqlPtr);
 		return val;
 	}
 	NN<SQLObjectPath> objPath;
@@ -256,19 +289,17 @@ Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseValueAndNext(InOutParam<Unsaf
 	NEW_CLASSNN(objPath, SQLObjectPath(sb->ToCString(), nullptr));
 	while (true)
 	{
-		nextSql = ParseNextWord(sqlPtr, sb, sqlType);
+		ParseNextWord(sess, sb, sqlType);
 		if (sb->GetLength() == 0)
 		{
-			sql.Set(sqlPtr);
 			objPath.Delete();
 			return nullptr;
 		}
 		if (sb->Equals(UTF8STRC(".")))
 		{
-			sqlPtr = ParseNextWord(nextSql, sb, sqlType);
+			ParseNextWord(sess, sb, sqlType);
 			if (sb->GetLength() == 0)
 			{
-				sql.Set(sqlPtr);
 				objPath.Delete();
 				return nullptr;
 			}
@@ -277,40 +308,34 @@ Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseValueAndNext(InOutParam<Unsaf
 		}
 		else if (sb->Equals(UTF8STRC("(")))
 		{
-			sqlPtr = nextSql;
 			NN<SQLFunctionValue> func;
 			NN<SQLValue> param;
 			NEW_CLASSNN(func, SQLFunctionValue(objPath));
-			if (!ParseValueAndNext(sqlPtr, sb, sqlType).SetTo(param))
+			if (!ParseValueAndNext(sess, sb, sqlType).SetTo(param))
 			{
-				sqlPtr = ParseNextWord(sqlPtr, sb, sqlType);
+				ParseNextWord(sess, sb, sqlType);
 				if (!sb->Equals(UTF8STRC(")")))
 				{
-					sql.Set(sqlPtr);
 					func.Delete();
 					return nullptr;
 				}
-				sql.Set(sqlPtr);
 				return func;
 			}
 			func->AddParam(param);
 			while (true)
 			{
-				sqlPtr = ParseNextWord(sqlPtr, sb, sqlType);
+				ParseNextWord(sess, sb, sqlType);
 				if (sb->Equals(UTF8STRC(")")))
 				{
-					sql.Set(sqlPtr);
 					return func;
 				}
 				else if (!sb->Equals(UTF8STRC(",")))
 				{
-					sql.Set(sqlPtr);
 					func.Delete();
 					return nullptr;
 				}
-				if (!ParseValueAndNext(sqlPtr, sb, sqlType).SetTo(param))
+				if (!ParseValueAndNext(sess, sb, sqlType).SetTo(param))
 				{
-					sql.Set(sqlPtr);
 					func.Delete();
 					return nullptr;
 				}
@@ -320,7 +345,14 @@ Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseValueAndNext(InOutParam<Unsaf
 		}
 		else
 		{
-			sql.Set(sqlPtr);
+			if (sess->currIndex < sb->leng)
+			{
+				sess->sbBuffer.AllocLeng(sb->leng);
+				MemCopyO(&sess->sbBuffer.v[sess->currIndex + sb->leng], &sess->sbBuffer.v[sess->currIndex], sess->sbBuffer.leng - sess->currIndex);
+				sess->currIndex += sb->leng;
+			}
+			MemCopyNO(&sess->sbBuffer.v[sess->currIndex - sb->leng], &sb->v[0], sb->leng);
+			sess->currIndex -= sb->leng;
 			return objPath;
 		}
 	}

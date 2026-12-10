@@ -3,6 +3,7 @@
 #include "DB/SQL/SQLComment.h"
 #include "DB/SQL/SQLFile.h"
 #include "DB/SQL/SQLFileDB.h"
+#include "DB/SQL/SQLInsertCommand.h"
 #include "DB/SQL/SQLMetaCommand.h"
 #include "IO/StreamDataStream.h"
 #include "Parser/FileParser/SQLParser.h"
@@ -16,14 +17,15 @@ Bool Parser::FileParser::SQLParser::ParseSQLStatement(NN<DB::SQL::SQLFile> sqlFi
 	// SQLCommand expects a terminator even for the final statement at EOF.
 	sb->AppendUTF8Char(';');
 	NN<DB::SQL::SQLCommand> sql;
-	if (!DB::SQL::SQLCommand::Parse(sb->v, sqlType).SetTo(sql))
+	if (!DB::SQL::SQLCommand::Parse(sb->ToCString(), sqlType).SetTo(sql))
 	{
 		printf("SQLParser: Unknown SQL command: %s\r\n", sb->ToPtr());
 		return false;
 	}
 	if (lazyInsert && sql->GetCommandType() == DB::SQL::CommandType::Insert)
 	{
-		///////////////////////////////////
+		NN<DB::SQL::SQLInsertCommand> insertCmd = NN<DB::SQL::SQLInsertCommand>::ConvertFrom(sql);
+		sqlFile->AddLazySQL(insertCmd->GetObjectPath()->GetObjectName(), sb->ToCString());
 		sql.Delete();
 	}
 	else

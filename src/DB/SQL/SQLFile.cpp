@@ -14,6 +14,12 @@ DB::SQL::SQLFile::SQLFile(const Text::CStringNN &sourceName) : IO::ParsedObject(
 DB::SQL::SQLFile::~SQLFile()
 {
 	this->sqlList.DeleteAll();
+	UIntOS i = this->lazySQLs.GetCount();
+	while (i-- > 0)
+	{
+		this->lazySQLs.GetItemNoCheck(i)->FreeAll();
+	}
+	this->lazySQLs.DeleteAll();
 }
 
 IO::ParserType DB::SQL::SQLFile::GetParserType() const
@@ -44,4 +50,19 @@ UIntOS DB::SQL::SQLFile::GetCount() const
 Optional<DB::SQL::SQLCommand> DB::SQL::SQLFile::GetSQL(UIntOS index) const
 {
 	return this->sqlList.GetItem(index);
+}
+void DB::SQL::SQLFile::AddLazySQL(NN<Text::String> table, Text::CStringNN sql)
+{
+	NN<Data::ArrayListStringNN> arr;
+	if (!this->lazySQLs.GetNN(table).SetTo(arr))
+	{
+		NEW_CLASSNN(arr, Data::ArrayListStringNN());
+		this->lazySQLs.PutNN(table, arr);
+	}
+	arr->Add(Text::String::New(sql));
+}
+
+Optional<const Data::ArrayListStringNN> DB::SQL::SQLFile::GetLazySQLs(Text::CStringNN table) const
+{
+	return this->lazySQLs.GetC(table);
 }

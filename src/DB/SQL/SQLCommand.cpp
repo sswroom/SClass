@@ -11,6 +11,7 @@
 #include "DB/SQL/SQLUnlockTableCommand.h"
 #include "DB/SQL/SQLUseCommand.h"
 #include "DB/SQL/SQLUtil.h"
+#include "IO/NullReader.h"
 #include "Text/CharUtil.h"
 #include "Text/StringBuilderUTF8.h"
 
@@ -32,18 +33,17 @@ void DB::SQL::SQLCommand::ParseColumnName(NN<Text::StringBuilderUTF8> sb, DB::SQ
 	}
 }
 
-Bool DB::SQL::SQLCommand::NextValue(InOutParam<UnsafeArray<const UTF8Char>> sqlStr, NN<Text::StringBuilderUTF8> sbOut, NN<Text::StringBuilderUTF8> sbNext, DB::SQLType sqlType)
+Bool DB::SQL::SQLCommand::NextValue(NN<ParseSession> sess, NN<Text::StringBuilderUTF8> sbOut, NN<Text::StringBuilderUTF8> sbNext, DB::SQLType sqlType)
 {
-	UnsafeArray<const UTF8Char> sql = sqlStr.Get();
 	Bool err = false;
-	sql = SQLUtil::ParseNextWord(sql, sbNext, sqlType);
+	SQLUtil::ParseNextWord(sess, sbNext, sqlType);
 	if (sbNext->Equals(UTF8STRC("(")))
 	{
 		sbOut->ClearStr();
 		UIntOS brkCnt = 1;
 		while (true)
 		{
-			sql = SQLUtil::ParseNextWord(sql, sbNext, sqlType);
+			SQLUtil::ParseNextWord(sess, sbNext, sqlType);
 			if (sbNext->GetLength() == 0)
 			{
 				printf("SQLCommand: Unexpected next value: %s\r\n", sbNext->ToPtr());
@@ -71,10 +71,9 @@ Bool DB::SQL::SQLCommand::NextValue(InOutParam<UnsafeArray<const UTF8Char>> sqlS
 		}
 		if (err)
 		{
-			sqlStr.Set(sql);
 			return true;
 		}
-		sql = SQLUtil::ParseNextWord(sql, sbNext, sqlType);
+		SQLUtil::ParseNextWord(sess, sbNext, sqlType);
 	}
 	else if (sbNext->GetLength() == 0 || IsPunctuation(sbNext->ToString()))
 	{
@@ -84,14 +83,14 @@ Bool DB::SQL::SQLCommand::NextValue(InOutParam<UnsafeArray<const UTF8Char>> sqlS
 	else
 	{
 		sbOut->Append(sbNext->ToCString());
-		sql = SQLUtil::ParseNextWord(sql, sbNext, sqlType);
+		SQLUtil::ParseNextWord(sess, sbNext, sqlType);
 		if (sbNext->Equals(UTF8STRC("(")))
 		{
 			sbOut->AppendUTF8Char('('); 
 			UIntOS brkCnt = 1;
 			while (true)
 			{
-				sql = SQLUtil::ParseNextWord(sql, sbNext, sqlType);
+				SQLUtil::ParseNextWord(sess, sbNext, sqlType);
 				if (sbNext->GetLength() == 0)
 				{
 					printf("SQLCommand: Unexpected next value: %s\r\n", sbNext->ToPtr());
@@ -119,37 +118,32 @@ Bool DB::SQL::SQLCommand::NextValue(InOutParam<UnsafeArray<const UTF8Char>> sqlS
 			}
 			if (err)
 			{
-				sqlStr.Set(sql);
 				return true;
 			}
-			sql = SQLUtil::ParseNextWord(sql, sbNext, sqlType);
+			SQLUtil::ParseNextWord(sess, sbNext, sqlType);
 		}
 	}
-	sqlStr.Set(sql);
 	return false;
 }
 
-Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8Char> sql, DB::SQLType sqlType)
+Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> sess, DB::SQLType sqlType)
 {
-#if defined(VERBOSE)
-	printf("SQLCommand: Cmd: %s\r\n", sql);
-#endif
 	Optional<DB::SQL::SQLCommand> cmd = nullptr;
 	NN<DB::SQL::SQLCommand> nncmd;
 	Text::StringBuilderUTF8 sb;
-	sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+	SQLUtil::ParseNextWord(sess, sb, sqlType);
 	if (sb.EqualsICase(UTF8STRC("CREATE")))
 	{
 //		Bool isVirtual = false;
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.EqualsICase(UTF8STRC("VIRTUAL")))
 		{
 //			isVirtual = true;
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 		}
 		if (sb.EqualsICase(UTF8STRC("TABLE")))
 		{
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.GetLength() == 0)
 			{
 				printf("SQLCommand: Missing table name\r\n");
@@ -165,12 +159,12 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 				
 				SQLUtil::ParseColumnWord(sb, sqlType);
 				NEW_CLASSNN(tab, DB::TableDef(nullptr, sb.ToCString()));
-				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.Equals(UTF8STRC("(")))
 				{
 					while (true)
 					{
-						sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+						SQLUtil::ParseNextWord(sess, sb, sqlType);
 						if (sb.GetLength() == 0)
 						{
 							printf("SQLCommand: Expected column name\r\n");
@@ -183,19 +177,19 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 						}
 						if (sb.EqualsICase(UTF8STRC("PRIMARY")) && (sqlType == DB::SQLType::SQLite || sqlType == DB::SQLType::MySQL))
 						{
-							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							SQLUtil::ParseNextWord(sess, sb, sqlType);
 							if (!sb.EqualsICase(UTF8STRC("KEY")))
 							{
 								printf("SQLCommand: Expected key after primary, now is %s\r\n", sb.ToPtr());
 								break;
 							}
-							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							SQLUtil::ParseNextWord(sess, sb, sqlType);
 							if (!sb.Equals(UTF8STRC("(")))
 							{
 								printf("SQLCommand: Expected '(' after primary key, now is %s\r\n", sb.ToPtr());
 								break;
 							}
-							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							SQLUtil::ParseNextWord(sess, sb, sqlType);
 							Bool err = false;
 							Data::ArrayIterator<NN<DB::ColDef>> it;
 							while (true)
@@ -217,14 +211,14 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 										break;
 									}
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.Equals(UTF8STRC(",")))
 								{
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 								}
 								else if (sb.Equals(UTF8STRC(")")))
 								{
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 									break;
 								}
 								else
@@ -240,10 +234,10 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							}
 							if (sb.Equals(UTF8STRC("USING")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.EqualsICase(UTF8STRC("BTREE")) || sb.EqualsICase(UTF8STRC("HASH")))
 								{
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 								}
 								else
 								{
@@ -270,14 +264,14 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 						{
 							if (sb.EqualsICase(UTF8STRC("UNIQUE")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.EqualsICase(UTF8STRC("KEY")) && !sb.EqualsICase(UTF8STRC("INDEX")))
 								{
 									printf("SQLCommand: Expected 'KEY' or 'INDEX' after 'UNIQUE', now is %s\r\n", sb.ToPtr());
 									break;
 								}
 							}
-							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							SQLUtil::ParseNextWord(sess, sb, sqlType);
 							if (SQLUtil::IsReservedWord(sb.ToCString(), sqlType))
 							{
 								printf("SQLCommand: CREATE TABLE: Unexpected reserved word afeter UNIQUE: %s\r\n", sb.ToPtr());
@@ -288,13 +282,13 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 								printf("SQLCommand: Expected name after UNIQUE KEY/INDEX, now is %s\r\n", sb.ToPtr());
 								break;
 							}
-							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							SQLUtil::ParseNextWord(sess, sb, sqlType);
 							if (sb.EqualsICase(UTF8STRC("USING")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.EqualsICase(UTF8STRC("BTREE")) || sb.EqualsICase(UTF8STRC("HASH")))
 								{
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 								}
 								else
 								{
@@ -310,7 +304,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							Bool err = false;
 							while (true)
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (IsPunctuation(sb.ToString()))
 								{
 									printf("SQLCommand: Unexpected punctuation in UNIQUE KEY/INDEX column list: %s\r\n", sb.ToPtr());
@@ -329,25 +323,25 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 									err = true;
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.Equals(UTF8STRC("(")))
 								{
 									UIntOS val;
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 									if (!sb.ToUIntOS(val))
 									{
 										printf("SQLCommand: Expected numeric value in UNIQUE KEY/INDEX column list, now is %s\r\n", sb.ToPtr());
 										err = true;
 										break;
 									}
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 									if (!sb.Equals(UTF8STRC(")")))
 									{
 										printf("SQLCommand: Expected ')' after numeric value in UNIQUE KEY/INDEX column list, now is %s\r\n", sb.ToPtr());
 										err = true;
 										break;
 									}
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 								}
 								if (sb.Equals(UTF8STRC(",")))
 								{
@@ -367,17 +361,17 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							{
 								break;
 							}
-							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							SQLUtil::ParseNextWord(sess, sb, sqlType);
 							if (sb.EqualsICase(UTF8STRC("USING")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.EqualsICase(UTF8STRC("BTREE")) && !sb.EqualsICase(UTF8STRC("HASH")))
 								{
 									printf("SQLCommand: Expected index type after USING, now is %s\r\n", sb.ToPtr());
 									err = true;
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 							}
 							if (sb.Equals(UTF8STRC(")")))
 							{
@@ -397,7 +391,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							UIntOS brkCnt = 0;
 							while (true)
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.Equals(UTF8STRC(",")) && brkCnt == 0)
 								{
 									break;
@@ -416,7 +410,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 									}
 									brkCnt--;
 								}
-								if (*sql == 0)
+								if (sb.leng == 0)
 								{
 									break;
 								}
@@ -438,7 +432,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							NN<DB::ColDef> col;
 							SQLUtil::ParseColumnWord(sb, sqlType);
 							NEW_CLASSNN(col, DB::ColDef(sb.ToCString()));
-							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							SQLUtil::ParseNextWord(sess, sb, sqlType);
 							if (sqlType == DB::SQLType::SQLite && (sb.Equals(UTF8STRC(",")) || sb.Equals(UTF8STRC(")"))))
 							{
 
@@ -455,7 +449,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 								sb2.Append(sb);
 								if (sqlType == DB::SQLType::MySQL && sb.EqualsICase(CSTR("unsigned")))
 								{
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 									if (sb.EqualsICase(CSTR("int")) || sb.EqualsICase(CSTR("bigint")) || sb.EqualsICase(CSTR("smallint")) || sb.EqualsICase(CSTR("tinyint")))
 									{
 										sb2.AppendUTF8Char(' ');
@@ -468,11 +462,11 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 										break;
 									}
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.Equals(UTF8STRC("(")))
 								{
 									sb2.AppendUTF8Char('(');
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 									if (!sb.ToUIntOS(colSize))
 									{
 										printf("SQLCommand: Unexpected column size: %s\r\n", sb.ToPtr());
@@ -480,11 +474,11 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 										break;
 									}
 									sb2.Append(sb);
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 									if (sb.Equals(UTF8STRC(",")))
 									{
 										sb2.AppendUTF8Char(',');
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 										if (!sb.ToUIntOS(colSize))
 										{
 											printf("SQLCommand: Unexpected column dp: %s\r\n", sb.ToPtr());
@@ -492,7 +486,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 											break;
 										}
 										sb2.Append(sb);
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									if (!sb.Equals(UTF8STRC(")")))
 									{
@@ -501,14 +495,14 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 										break;
 									}
 									sb2.AppendUTF8Char(')');
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 								}
 
 								if (sb.EqualsICase(UTF8STRC("UNSIGNED")))
 								{
 									sb2.AppendUTF8Char(' ');
 									sb2.Append(sb);
-									sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
 								}
 
 								colSize = 0;
@@ -530,29 +524,29 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 								{
 									if (sb.EqualsICase(UTF8STRC("CONSTRAINT")))
 									{
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 										if (sb.GetLength() == 0 || IsPunctuation(sb.ToString()))
 										{
 											printf("SQLCommand: Unexpected constraint name: %s\r\n", sb.ToPtr());
 											err = true;
 											break;
 										}
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									else if (sb.EqualsICase(UTF8STRC("PRIMARY")))
 									{
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 										if (sb.EqualsICase(UTF8STRC("KEY")))
 										{
 											col->SetPK(true);
-											sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+											SQLUtil::ParseNextWord(sess, sb, sqlType);
 											if (sb.EqualsICase(UTF8STRC("ASC")))
 											{
-												sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+												SQLUtil::ParseNextWord(sess, sb, sqlType);
 											}
 											else if (sb.EqualsICase(UTF8STRC("DESC")))
 											{
-												sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+												SQLUtil::ParseNextWord(sess, sb, sqlType);
 											}
 										}
 										else
@@ -565,23 +559,23 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 									else if (sb.EqualsICase(UTF8STRC("AUTO_INCREMENT")) && sqlType == DB::SQLType::MySQL)
 									{
 										col->SetAutoInc(DB::ColDef::AutoIncType::Default, 1, 1);
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									else if (sb.EqualsICase(UTF8STRC("autoincrement")))
 									{
 										col->SetAutoInc(DB::ColDef::AutoIncType::Default, 1, 1);
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									else if (sb.EqualsICase(UTF8STRC("UNIQUE")))
 									{
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									else if (sb.EqualsICase(UTF8STRC("CHARACTER")))
 									{
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 										if (sb.EqualsICase(UTF8STRC("SET")))
 										{
-											sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+											SQLUtil::ParseNextWord(sess, sb, sqlType);
 										}
 										else
 										{
@@ -589,26 +583,26 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 											err = true;
 											break;
 										}
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									else if (sb.EqualsICase(UTF8STRC("COLLATE")))
 									{
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 										if (sb.GetLength() == 0)
 										{
 											printf("SQLCommand: Unexpected COLLATE value: %s\r\n", sb.ToPtr());
 											err = true;
 											break;
 										}
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									else if (sb.EqualsICase(UTF8STRC("NOT")))
 									{
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 										if (sb.EqualsICase(UTF8STRC("NULL")))
 										{
 											col->SetNotNull(true);
-											sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+											SQLUtil::ParseNextWord(sess, sb, sqlType);
 										}
 										else
 										{
@@ -619,7 +613,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 									}
 									else if (sb.EqualsICase(UTF8STRC("COMMENT")))
 									{
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 										if (sb.GetLength() == 0)
 										{
 											printf("SQLCommand: Unexpected comment value: %s\r\n", sb.ToPtr());
@@ -635,12 +629,12 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 										{
 											col->SetComment(sb.ToCString());
 										}
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									else if (sb.EqualsICase(UTF8STRC("default")))
 									{
 										Text::StringBuilderUTF8 sbDef;
-										err = NextValue(sql, sbDef, sb, sqlType);
+										err = NextValue(sess, sbDef, sb, sqlType);
 										if (err)
 										{
 											break;
@@ -652,7 +646,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 									}
 									else if (sb.EqualsICase(UTF8STRC("ON")))
 									{
-										sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 										if (!sb.EqualsICase(UTF8STRC("UPDATE")))
 										{
 											printf("SQLCommand: Expected 'UPDATE' after 'ON', now is %s\r\n", sb.ToPtr());
@@ -660,7 +654,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 											break;
 										}
 										Text::StringBuilderUTF8 sbOnUpdate;
-										err = NextValue(sql, sbOnUpdate, sb, sqlType);
+										err = NextValue(sess, sbOnUpdate, sb, sqlType);
 										if (err)
 										{
 											break;
@@ -705,7 +699,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 					{
 						while (true)
 						{
-							sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+							SQLUtil::ParseNextWord(sess, sb, sqlType);
 							if (sb.GetLength() == 0 || sb.Equals(UTF8STRC(";")))
 							{
 								break;
@@ -718,14 +712,14 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							}
 							if (sb.EqualsICase(UTF8STRC("ENGINE")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.Equals(UTF8STRC("=")))
 								{
 									printf("SQLCommand: Expected '=' after ENGINE, now is %s\r\n", sb.ToPtr());
 									cmd.Delete();
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.GetLength() == 0 || sb.Equals(UTF8STRC(";")))
 								{
 									printf("SQLCommand: Expected engine name after ENGINE =\r\n");
@@ -736,21 +730,21 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							}
 							else if (sb.EqualsICase(UTF8STRC("DEFAULT")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.EqualsICase(UTF8STRC("CHARSET")))
 								{
 									printf("SQLCommand: Expected 'CHARSET' after 'DEFAULT', now is %s\r\n", sb.ToPtr());
 									cmd.Delete();
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.Equals(UTF8STRC("=")))
 								{
 									printf("SQLCommand: Expected '=' after 'DEFAULT CHARSET', now is %s\r\n", sb.ToPtr());
 									cmd.Delete();
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.GetLength() == 0 || sb.Equals(UTF8STRC(";")))
 								{
 									printf("SQLCommand: Expected charset name after 'DEFAULT CHARSET ='\r\n");
@@ -761,14 +755,14 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							}
 							else if (sb.EqualsICase(UTF8STRC("COLLATE")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.Equals(UTF8STRC("=")))
 								{
 									printf("SQLCommand: Expected '=' after 'COLLATE', now is %s\r\n", sb.ToPtr());
 									cmd.Delete();
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.GetLength() == 0 || sb.Equals(UTF8STRC(";")))
 								{
 									printf("SQLCommand: Expected collation name after 'COLLATE ='\r\n");
@@ -779,14 +773,14 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							}
 							else if (sb.EqualsICase(UTF8STRC("ROW_FORMAT")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.Equals(UTF8STRC("=")))
 								{
 									printf("SQLCommand: Expected '=' after 'ROW_FORMAT', now is %s\r\n", sb.ToPtr());
 									cmd.Delete();
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.GetLength() == 0 || sb.Equals(UTF8STRC(";")))
 								{
 									printf("SQLCommand: Expected row format name after 'ROW_FORMAT ='\r\n");
@@ -797,14 +791,14 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							}
 							else if (sb.EqualsICase(UTF8STRC("AUTO_INCREMENT")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.Equals(UTF8STRC("=")))
 								{
 									printf("SQLCommand: Expected '=' after 'AUTO_INCREMENT', now is %s\r\n", sb.ToPtr());
 									cmd.Delete();
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.GetLength() == 0 || sb.Equals(UTF8STRC(";")))
 								{
 									printf("SQLCommand: Expected value after 'AUTO_INCREMENT ='\r\n");
@@ -845,14 +839,14 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 							}
 							else if (sb.EqualsICase(UTF8STRC("COMMENT")))
 							{
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (!sb.Equals(UTF8STRC("=")))
 								{
 									printf("SQLCommand: Expected '=' after 'COMMENT', now is %s\r\n", sb.ToPtr());
 									cmd.Delete();
 									break;
 								}
-								sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
 								if (sb.GetLength() == 0 || sb.Equals(UTF8STRC(";")))
 								{
 									printf("SQLCommand: Expected comment text after 'COMMENT ='\r\n");
@@ -884,18 +878,18 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 	}
 	else if (sb.EqualsICase(UTF8STRC("DROP")))
 	{
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.EqualsICase(UTF8STRC("TABLE")))
 		{
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			Bool ifExists = false;
 			if (sb.EqualsICase(UTF8STRC("IF")))
 			{
-				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.EqualsICase(UTF8STRC("EXISTS")))
 				{
 					ifExists = true;
-					sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+					SQLUtil::ParseNextWord(sess, sb, sqlType);
 				}
 				else
 				{
@@ -921,13 +915,13 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 	}
 	else if (sb.EqualsICase(UTF8STRC("INSERT")))
 	{
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (!sb.EqualsICase(UTF8STRC("INTO")))
 		{
 			printf("SQLCommand: Expected 'INTO' after INSERT, now is %s\r\n", sb.ToPtr());
 			return nullptr;
 		}
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.GetLength() == 0)
 		{
 			printf("SQLCommand: Missing table name after INSERT\r\n");
@@ -935,18 +929,20 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 		}
 		NN<DB::SQL::SQLObjectPath> objPath;
 		NN<DB::SQL::SQLObjectPath> childPath;
+		SQLUtil::ParseColumnWord(sb, sqlType);
 		NEW_CLASSNN(objPath, DB::SQL::SQLObjectPath(sb.ToCString(), nullptr));
 		while (true)
 		{
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.Equals(UTF8STRC(".")))
 			{
-				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.GetLength() == 0)
 				{
 					objPath.Delete();
 					return nullptr;
 				}
+				SQLUtil::ParseColumnWord(sb, sqlType);
 				NEW_CLASSNN(childPath, SQLObjectPath(sb.ToCString(), objPath));
 				objPath = childPath;
 			}
@@ -973,7 +969,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 		{
 			while (true)
 			{
-				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.GetLength() == 0)
 				{
 					printf("SQLCommand: Missing table name\r\n");
@@ -982,7 +978,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 				}
 				ParseColumnName(sb, sqlType);
 				insCmd->AddColumn(sb.ToCString());
-				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.Equals(UTF8STRC(",")))
 				{
 				}
@@ -997,7 +993,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 					return nullptr;
 				}
 			}
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 		}
 		if (!sb.EqualsICase(UTF8STRC("VALUES")))
 		{
@@ -1008,7 +1004,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 		Data::ArrayListNN<SQLValue> row;
 		while (true)
 		{
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!sb.Equals(UTF8STRC("(")))
 			{
 				printf("SQLCommand: Expected '(' for value list, now is %s\r\n", sb.ToPtr());
@@ -1018,7 +1014,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 			while (true)
 			{
 				NN<SQLValue> val;
-				if (!SQLUtil::ParseValueAndNext(sql, sb, sqlType).SetTo(val))
+				if (!SQLUtil::ParseValueAndNext(sess, sb, sqlType).SetTo(val))
 				{
 					printf("SQLCommand: Value list is not supported\r\n");
 					cmd.Delete();
@@ -1026,7 +1022,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 					return nullptr;
 				}
 				row.Add(val);
-				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.Equals(UTF8STRC(",")))
 				{
 				}
@@ -1036,7 +1032,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 				}
 				else
 				{
-					sb.AppendS(sql, 150);
+					sb.AppendS(&sess->sbBuffer.v[sess->currIndex], 150);
 					printf("SQLCommand: INSERT: Unknown word after value: %s\r\n", sb.ToPtr());
 					cmd.Delete();
 					row.DeleteAll();
@@ -1052,7 +1048,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 			}
 			insCmd->AddRow(row);
 			row.Clear();
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.Equals(UTF8STRC(",")))
 			{
 			}
@@ -1070,7 +1066,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 	}
 	else if (sb.EqualsICase(UTF8STRC("LOCK")) && sqlType == DB::SQLType::MySQL)
 	{
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (!sb.EqualsICase(UTF8STRC("TABLE")) && !sb.EqualsICase(UTF8STRC("TABLES")))
 		{
 			printf("SQLCommand: Expected 'TABLE' after LOCK, now is %s\r\n", sb.ToPtr());
@@ -1083,7 +1079,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 		NEW_CLASSNN(lockCmd, DB::SQL::SQLLockTableCommand(multiple));
 		while (true)
 		{
-			sql = SQLUtil::ParseNextWord(sql, sbTable, sqlType);
+			SQLUtil::ParseNextWord(sess, sbTable, sqlType);
 			if (sbTable.GetLength() == 0)
 			{
 				printf("SQLCommand: Missing table name for LOCK\r\n");
@@ -1096,13 +1092,13 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 				cmd.Delete();
 				return nullptr;
 			}
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.EqualsICase(CSTR("READ")))
 			{
-				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.EqualsICase(CSTR("LOCAL")))
 				{
-					sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+					SQLUtil::ParseNextWord(sess, sb, sqlType);
 					lockCmd->AddTable(sbTable.ToCString(), SQLLockTableCommand::LockType::LocalRead);
 				}
 				else
@@ -1112,7 +1108,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 			}
 			else if (sb.EqualsICase(CSTR("WRITE")))
 			{
-				sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
 				lockCmd->AddTable(sbTable.ToCString(), SQLLockTableCommand::LockType::Write);
 			}
 			else
@@ -1147,13 +1143,13 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 		NN<SQLValue> val;
 		while (true)
 		{
-			if (!SQLUtil::ParseValueAndNext(sql, sb, sqlType).SetTo(val))
+			if (!SQLUtil::ParseValueAndNext(sess, sb, sqlType).SetTo(val))
 			{
 				printf("SQLCommand: Select list is not supported\r\n");
 				cmd.Delete();
 				return nullptr;
 			}
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.Equals(UTF8STRC(",")))
 			{
 				selCmd->AddColumn(val, nullptr);
@@ -1172,7 +1168,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 			{
 				if (sb.EqualsICase(UTF8STRC("AS")))
 				{
-					sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+					SQLUtil::ParseNextWord(sess, sb, sqlType);
 				}
 				if (sb.GetLength() == 0)
 				{
@@ -1200,7 +1196,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 	}
 	else if (sb.EqualsICase(UTF8STRC("SET")))
 	{
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.GetLength() == 0)
 		{
 			printf("SQLCommand: Missing database name\r\n");
@@ -1210,12 +1206,12 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 		if (sb.EqualsICase(UTF8STRC("SESSION")))
 		{
 			cfgLife = DB::SQL::SQLSetConfigCommand::ConfigLife::Session;
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 		}
 		else if (sb.EqualsICase(UTF8STRC("LOCAL")))
 		{
 			cfgLife = DB::SQL::SQLSetConfigCommand::ConfigLife::Local;
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 		}
 		if (sb.GetLength() == 0)
 		{
@@ -1223,7 +1219,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 			return nullptr;
 		}
 		NN<Text::String> cfgName = Text::String::New(sb.ToCString());
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (!sb.Equals(UTF8STRC("=")) && !sb.EqualsICase(UTF8STRC("TO")))
 		{
 			printf("SQLCommand: Expected '=' or 'TO', now is %s\r\n", sb.ToPtr());
@@ -1231,7 +1227,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 			return nullptr;
 		}
 		Text::CString cfgVal = nullptr;
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.GetLength() == 0)
 		{
 			printf("SQLCommand: Missing config value\r\n");
@@ -1250,11 +1246,11 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 	}
 	else if (sb.EqualsICase(UTF8STRC("SHOW")) && sqlType == DB::SQLType::MySQL)
 	{
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.EqualsICase(UTF8STRC("DATABASES")))
 		{
 			NEW_CLASSOPT(cmd, DB::SQL::SQLShowDatabasesCommand());
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.leng == 0)
 			{
 			}
@@ -1270,17 +1266,17 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 	}
 	else if (sb.EqualsICase(UTF8STRC("UNLOCK")) && sqlType == DB::SQLType::MySQL)
 	{
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		Bool multiple = false;
 		if (sb.EqualsICase(UTF8STRC("TABLES")))
 		{
 			multiple = true;
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 		}
 		else if (sb.EqualsICase(UTF8STRC("TABLE")))
 		{
 			multiple = false;
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 		}
 		else
 		{
@@ -1297,7 +1293,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 	}
 	else if (sb.EqualsICase(UTF8STRC("USE")))
 	{
-		sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+		SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.GetLength() == 0)
 		{
 			printf("SQLCommand: Missing database name\r\n");
@@ -1310,7 +1306,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 		{
 			SQLUtil::ParseColumnWord(sb, sqlType);
 			NEW_CLASSOPT(cmd, DB::SQL::SQLUseCommand(sb.ToCString()));
-			sql = SQLUtil::ParseNextWord(sql, sb, sqlType);
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.leng == 0)
 			{
 			}
@@ -1322,7 +1318,20 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(UnsafeArray<const UTF8C
 	}
 	else
 	{
-		printf("SQLCommand: Unknown word: %s\r\n", sb.ToPtr());
+		printf("SQLCommand: Unknown word: (len %d) %s\r\n", (Int32)sb.leng, sb.ToPtr());
 	}
 	return cmd;
+}
+
+Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(Text::CStringNN sql, DB::SQLType sqlType)
+{
+#if defined(VERBOSE)
+	printf("SQLCommand: Cmd: %s\r\n", sql.v.Ptr());
+#endif
+	IO::NullReader reader;
+	ParseSession sess;
+	sess.sbBuffer.Append(sql);
+	sess.currIndex = 0;
+	sess.reader = reader;
+	return ParseInner(sess, sqlType);
 }

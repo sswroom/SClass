@@ -5,6 +5,7 @@
 #include "DB/SQL/SQLValueI32.h"
 #include "DB/SQL/SQLValueI64.h"
 #include "DB/SQL/SQLValueString.h"
+#include "IO/NullReader.h"
 #include "Text/MyStringFloat.h"
 #include "Text/StringBuilderUTF8.h"
 #include "Text/StringTool.h"
@@ -2644,23 +2645,27 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 {
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbField;
-	UnsafeArray<const UTF8Char> sql = s.v;
+	IO::NullReader reader;
+	DB::SQL::ParseSession sess;
+	sess.sbBuffer.Append(s);
+	sess.currIndex = 0;
+	sess.reader = reader;
 	NN<DB::SQL::SQLValue> item;
 	NN<DB::SQL::SQLValue> item2;
 	NN<Data::QueryConditions> cond;
 	NEW_CLASSNN(cond, Data::QueryConditions());
 	while (true)
 	{
-		sql = DB::SQL::SQLUtil::ParseNextWord(sql, sbField, sqlType);
+		DB::SQL::SQLUtil::ParseNextWord(sess, sbField, sqlType);
 		if (sbField.leng == 0)
 		{
 			cond.Delete();
 			return nullptr;
 		}
-		sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+		DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.EqualsICase(UTF8STRC("in")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!sb.Equals(UTF8STRC("(")))
 			{
 				cond.Delete();
@@ -2669,7 +2674,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 			Data::ArrayListNN<DB::SQL::SQLValue> items;
 			while (true)
 			{
-				sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+				DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 				{
 					items.DeleteAll();
@@ -2677,7 +2682,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 					return nullptr;
 				}
 				items.Add(item);
-				sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+				DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.Equals(UTF8STRC(")")))
 				{
 					DB::SQL::SQLValue::ValueType itemType = item->GetValueType();
@@ -2781,10 +2786,10 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.EqualsICase(UTF8STRC("not")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.EqualsICase(UTF8STRC("in")))
 			{
-				sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+				DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (!sb.Equals(UTF8STRC("(")))
 				{
 					cond.Delete();
@@ -2793,7 +2798,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 				Data::ArrayListNN<DB::SQL::SQLValue> items;
 				while (true)
 				{
-					sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+					DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 					if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 					{
 						items.DeleteAll();
@@ -2801,7 +2806,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 						return nullptr;
 					}
 					items.Add(item);
-					sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+					DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 					if (sb.Equals(UTF8STRC(")")))
 					{
 						DB::SQL::SQLValue::ValueType itemType = item->GetValueType();
@@ -2851,7 +2856,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.Equals(UTF8STRC("=")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 			{
 				cond.Delete();
@@ -2884,7 +2889,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.Equals(UTF8STRC("<>")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 			{
 				cond.Delete();
@@ -2917,7 +2922,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.Equals(UTF8STRC(">")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 			{
 				cond.Delete();
@@ -2960,7 +2965,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.Equals(UTF8STRC("<")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 			{
 				cond.Delete();
@@ -3003,7 +3008,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.Equals(UTF8STRC(">=")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 			{
 				cond.Delete();
@@ -3046,7 +3051,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.Equals(UTF8STRC("<=")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 			{
 				cond.Delete();
@@ -3089,20 +3094,20 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.EqualsICase(UTF8STRC("BETWEEN")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 			{
 				cond.Delete();
 				return nullptr;
 			}
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!sb.EqualsICase(UTF8STRC("AND")))
 			{
 				item.Delete();
 				cond.Delete();
 				return nullptr;
 			}
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item2))
 			{
 				item.Delete();
@@ -3205,14 +3210,14 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.EqualsICase(UTF8STRC("IS")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (sb.EqualsICase(UTF8STRC("NULL")))
 			{
 				cond->IsNull(sbField.ToCString());
 			}
 			else if (sb.EqualsICase(UTF8STRC("NOT")))
 			{
-				sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+				DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 				if (sb.EqualsICase(UTF8STRC("NULL")))
 				{
 					cond->NotNull(sbField.ToCString());
@@ -3231,7 +3236,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 		}
 		else if (sb.Equals(UTF8STRC("LIKE")))
 		{
-			sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+			DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 			if (!DB::SQL::SQLUtil::ParseNativeValue(sb.ToCString(), sqlType).SetTo(item))
 			{
 				cond.Delete();
@@ -3255,7 +3260,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 			cond.Delete();
 			return nullptr;
 		}
-		sql = DB::SQL::SQLUtil::ParseNextWord(sql, sb, sqlType);
+		DB::SQL::SQLUtil::ParseNextWord(sess, sb, sqlType);
 		if (sb.GetLength() == 0)
 		{
 			return cond;

@@ -1,5 +1,7 @@
 #ifndef _SM_DB_SQLFILE
 #define _SM_DB_SQLFILE
+#include "Data/ArrayListStringNN.h"
+#include "Data/FastStringMapNN.hpp"
 #include "DB/SQL/SQLCommand.h"
 #include "IO/ParsedObject.h"
 
@@ -11,6 +13,7 @@ namespace DB
 		{
 		private:
 			Data::ArrayListNN<SQLCommand> sqlList;
+			Data::FastStringMapNN<Data::ArrayListStringNN> lazySQLs;
 			SQLType sqlType;
 		public:
 			SQLFile(NN<Text::String> sourceName);
@@ -23,6 +26,8 @@ namespace DB
 			SQLType GetSQLType() const;
 			UIntOS GetCount() const;
 			Optional<SQLCommand> GetSQL(UIntOS index) const;
+			void AddLazySQL(NN<Text::String> table, Text::CStringNN sql);
+			Optional<const Data::ArrayListStringNN> GetLazySQLs(Text::CStringNN table) const;
 		};
 	}
 }

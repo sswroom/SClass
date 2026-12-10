@@ -17,6 +17,7 @@ namespace DB
 				NN<SQLObjectPath> path;
 				Optional<SQLCreateTableCommand> createCmd;
 				Data::ArrayListNN<SQLInsertCommand> insertCmds;
+				Optional<const Data::ArrayListStringNN> lazySQLs;
 			};
 
 			struct SchemaInfo

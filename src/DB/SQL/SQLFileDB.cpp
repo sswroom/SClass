@@ -61,7 +61,7 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 				{
 					NEW_CLASSNN(schemaInfo, SchemaInfo());
 					schemaInfo->name = schemaName;
-					this->schemaMap.Put(schemaName, schemaInfo);
+					this->schemaMap.PutNN(schemaName, schemaInfo);
 				}
 				NN<Text::String> tableName = tableDef->GetTableName();
 				NN<TableInfo> tableInfo;
@@ -69,7 +69,8 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 				{
 					NEW_CLASSNN(tableInfo, TableInfo());
 					tableInfo->path = parentPath;
-					schemaInfo->tables.Put(tableName, tableInfo);
+					tableInfo->lazySQLs = this->sqlFile->GetLazySQLs(tableName->ToCString());
+					schemaInfo->tables.PutNN(tableName, tableInfo);
 				}
 				tableInfo->createCmd = createCmd;
 			}
@@ -101,6 +102,7 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 					NEW_CLASSNN(tableInfo, TableInfo());
 					tableInfo->path = path;
 					tableInfo->createCmd = nullptr;
+					tableInfo->lazySQLs = this->sqlFile->GetLazySQLs(tableName->ToCString());
 					schemaInfo->tables.Put(tableName, tableInfo);
 				}
 				tableInfo->insertCmds.Add(insertCmd);
@@ -155,7 +157,7 @@ Optional<DB::DBReader> DB::SQL::SQLFileDB::QueryTableData(Text::CString schemaNa
 		return nullptr;
 	}
 	NN<SQLFileDBReader> r;
-	NEW_CLASSNN(r, SQLFileDBReader(tableInfo, colNames, dataOfst, maxCnt, condition, ordering, this->tzQhr));
+	NEW_CLASSNN(r, SQLFileDBReader(tableInfo, colNames, dataOfst, maxCnt, condition, ordering, this->tzQhr, this->sqlFile->GetSQLType()));
 	return r;
 }
 

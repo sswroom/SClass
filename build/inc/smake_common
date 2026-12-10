@@ -2559,6 +2559,8 @@ IO/MTStream.h:
 @MTStream.o
 IO/NullIOPin.h:
 @NullIOPin.o
+IO/NullReader.h:
+@NullReader.o
 IO/NullStream.h:
 @NullStream.o
 IO/NullWriter.h:

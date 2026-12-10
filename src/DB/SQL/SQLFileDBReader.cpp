@@ -12,9 +12,11 @@
 #include "Text/MyStringFloat.h"
 #include "Text/MyStringW.h"
 
-DB::SQL::SQLFileDBReader::SQLFileDBReader(NN<SQLFileDB::TableInfo> tableInfo, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Optional<Data::QueryConditions> condition, Text::CString ordering, Int8 tzQhr) : colIndexMap(16)
+DB::SQL::SQLFileDBReader::SQLFileDBReader(NN<SQLFileDB::TableInfo> tableInfo, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Optional<Data::QueryConditions> condition, Text::CString ordering, Int8 tzQhr, DB::SQLType sqlType) : colIndexMap(16)
 {
 	this->tableInfo = tableInfo;
+	this->sqlType = sqlType;
+	this->releaseFirst = false;
 	this->currRow = nullptr;
 	this->firstInsertCmd = this->GetFirstInsertCmd();
 	this->condition = condition;
@@ -24,13 +26,16 @@ DB::SQL::SQLFileDBReader::SQLFileDBReader(NN<SQLFileDB::TableInfo> tableInfo, Op
 	this->rowReadCnt = 0;
 	this->maxCnt = maxCnt;
 	this->tzQhr = tzQhr;
+	this->nextLazySQLIndex = 0;
+	this->lazySQLCmd = nullptr;
 
+	NN<SQLCreateTableCommand> createCmd;
 	NN<SQLInsertCommand> insertCmd;
+	UIntOS i;
+	UIntOS j;
 	if (this->firstInsertCmd.SetTo(insertCmd))
 	{
 		NN<Data::ArrayListStringNN> nnColNames;
-		UIntOS i;
-		UIntOS j;
 		if (colNames.SetTo(nnColNames))
 		{
 			i = 0;
@@ -50,6 +55,16 @@ DB::SQL::SQLFileDBReader::SQLFileDBReader(NN<SQLFileDB::TableInfo> tableInfo, Op
 				i++;
 			}
 		}
+		else if (tableInfo->createCmd.SetTo(createCmd))
+		{
+			i = 0;
+			j = createCmd->GetTableDef()->GetColCnt();
+			while (i < j)
+			{
+				this->colIndexMap.Add((UInt32)i);
+				i++;
+			}
+		}
 		else
 		{
 			i = 0;
@@ -61,13 +76,31 @@ DB::SQL::SQLFileDBReader::SQLFileDBReader(NN<SQLFileDB::TableInfo> tableInfo, Op
 			}
 		}
 	}
+	else
+	{
+		if (tableInfo->createCmd.SetTo(createCmd))
+		{
+			i = 0;
+			j = createCmd->GetTableDef()->GetColCnt();
+			while (i < j)
+			{
+				this->colIndexMap.Add((UInt32)i);
+				i++;
+			}
+		}
+	}
 }
 
 DB::SQL::SQLFileDBReader::~SQLFileDBReader()
 {
+	this->lazySQLCmd.Delete();
+	if (this->releaseFirst)
+	{
+		this->firstInsertCmd.Delete();
+	}
 }
 
-Optional<DB::SQL::SQLInsertCommand> DB::SQL::SQLFileDBReader::GetFirstInsertCmd() const
+Optional<DB::SQL::SQLInsertCommand> DB::SQL::SQLFileDBReader::GetFirstInsertCmd()
 {
 	UIntOS i = 0;
 	UIntOS j = this->tableInfo->insertCmds.GetCount();
@@ -79,6 +112,18 @@ Optional<DB::SQL::SQLInsertCommand> DB::SQL::SQLFileDBReader::GetFirstInsertCmd(
 			return insertCmd;
 		}
 		i++;
+	}
+	NN<const Data::ArrayListStringNN> lazySQLs;
+	if (this->tableInfo->lazySQLs.SetTo(lazySQLs))
+	{
+		if (lazySQLs->GetCount() > 0)
+		{
+			if (Optional<SQLInsertCommand>::ConvertFrom(DB::SQL::SQLCommand::Parse(lazySQLs->GetItemNoCheck(0)->ToCString(), this->sqlType)).SetTo(insertCmd))
+			{
+				this->releaseFirst = true;
+				return insertCmd;
+			}
+		}
 	}
 	return nullptr;
 }
@@ -136,6 +181,43 @@ Bool DB::SQL::SQLFileDBReader::ReadNext()
 	NN<Data::QueryConditions> nnCondition;
 	Bool valid;
 	NN<Data::VariObject> obj;
+	if (this->lazySQLCmd.SetTo(insertCmd))
+	{
+		j = this->nextRowIndex;
+		rowCnt = insertCmd->GetRowCount();
+		while (j < rowCnt)
+		{
+			row = insertCmd->GetRow(j);
+			j++;
+			this->nextRowIndex = j;
+			if (this->nextDataOfst > 0)
+			{
+				this->nextDataOfst--;
+				continue;
+			}
+			if (row.IsNull())
+			{
+				continue;
+			}
+			this->currRow = row;
+
+			if (!this->condition.SetTo(nnCondition))
+			{
+				this->rowReadCnt++;
+				return true;
+			}
+			obj = this->CreateVariObject();
+			if (!nnCondition->IsValid(obj, valid) || valid)
+			{
+				obj.Delete();
+				this->rowReadCnt++;
+				return true;
+			}
+			obj.Delete();
+		}
+		this->lazySQLCmd.Delete();
+	}
+
 	while (this->nextCmdIndex < this->tableInfo->insertCmds.GetCount())
 	{
 		i = this->nextCmdIndex;
@@ -180,6 +262,57 @@ Bool DB::SQL::SQLFileDBReader::ReadNext()
 		}
 		this->nextCmdIndex = i + 1;
 		this->nextRowIndex = 0;
+	}
+	NN<const Data::ArrayListStringNN> lazySQLs;
+	if (this->tableInfo->lazySQLs.SetTo(lazySQLs))
+	{
+		NN<Text::String> s;
+		while (lazySQLs->GetItem(this->nextLazySQLIndex).SetTo(s))
+		{
+			if (Optional<SQLInsertCommand>::ConvertFrom(SQLCommand::Parse(s->ToCString(), this->sqlType)).SetTo(insertCmd))
+			{
+				this->lazySQLCmd = insertCmd;
+				this->nextRowIndex = 0;
+				this->nextLazySQLIndex++;
+				j = 0;
+				rowCnt = insertCmd->GetRowCount();
+				while (j < rowCnt)
+				{
+					row = insertCmd->GetRow(j);
+					j++;
+					this->nextRowIndex = j;
+					if (this->nextDataOfst > 0)
+					{
+						this->nextDataOfst--;
+						continue;
+					}
+					if (row.IsNull())
+					{
+						continue;
+					}
+					this->currRow = row;
+
+					if (!this->condition.SetTo(nnCondition))
+					{
+						this->rowReadCnt++;
+						return true;
+					}
+					obj = this->CreateVariObject();
+					if (!nnCondition->IsValid(obj, valid) || valid)
+					{
+						obj.Delete();
+						this->rowReadCnt++;
+						return true;
+					}
+					obj.Delete();
+				}
+				this->lazySQLCmd.Delete();
+			}
+			else
+			{
+				this->nextLazySQLIndex++;
+			}
+		}
 	}
 	return false;
 }
@@ -498,18 +631,32 @@ Bool DB::SQL::SQLFileDBReader::IsNull(UIntOS colIndex)
 
 UnsafeArrayOpt<UTF8Char> DB::SQL::SQLFileDBReader::GetName(UIntOS colIndex, UnsafeArray<UTF8Char> buff)
 {
+	NN<SQLCreateTableCommand> createCmd;
 	NN<SQLInsertCommand> insertCmd;
-	if (!this->firstInsertCmd.SetTo(insertCmd) || colIndex >= this->colIndexMap.GetCount())
+	if (colIndex >= this->colIndexMap.GetCount())
 	{
 		return nullptr;
 	}
-	Optional<Text::String> optCol = insertCmd->GetColumn(this->colIndexMap.GetItem(colIndex));
-	NN<Text::String> colName;
-	if (!optCol.SetTo(colName))
+	if (this->tableInfo->createCmd.SetTo(createCmd))
 	{
-		return nullptr;
+		NN<DB::ColDef> colDef;
+		if (!createCmd->GetTableDef()->GetCol(this->colIndexMap.GetItem(colIndex)).SetTo(colDef))
+		{
+			return nullptr;
+		}
+		return colDef->GetColName()->ConcatTo(buff);
 	}
-	return colName->ConcatTo(buff);
+	else if (this->firstInsertCmd.SetTo(insertCmd))
+	{
+		Optional<Text::String> optCol = insertCmd->GetColumn(this->colIndexMap.GetItem(colIndex));
+		NN<Text::String> colName;
+		if (!optCol.SetTo(colName))
+		{
+			return nullptr;
+		}
+		return colName->ConcatTo(buff);
+	}
+	return nullptr;
 }
 
 DB::DBUtil::ColType DB::SQL::SQLFileDBReader::GetColType(UIntOS colIndex, OptOut<UIntOS> colSize)

@@ -1000,7 +1000,7 @@ IntOS DB::SQL::SQLEngine::ExecuteNonQuery(Text::CStringNN sql)
 Optional<DB::DBReader> DB::SQL::SQLEngine::ExecuteReader(Text::CStringNN sql)
 {
 	NN<DB::SQL::SQLCommand> cmd;
-	if (!DB::SQL::SQLCommand::Parse(sql.v, this->sqlType).SetTo(cmd))
+	if (!DB::SQL::SQLCommand::Parse(sql, this->sqlType).SetTo(cmd))
 	{
 		Text::StringBuilderUTF8 sb;
 		sb.AppendC(UTF8STRC("Unsupported SQL: "));
