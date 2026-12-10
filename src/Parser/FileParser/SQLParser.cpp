@@ -136,27 +136,44 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLParser::ParseFileHdr(NN<IO::St
 				}
 				else
 				{
-					comment.AppendUTF8Char(c);
-					i++;
+					UIntOS start = i++;
+					while (i < line.GetLength() && line.v[i] != '*')
+					{
+						i++;
+					}
+					comment.AppendC(line.v + start, i - start);
 				}
 			}
 			else if (quote != 0)
 			{
-				sb.AppendUTF8Char(c);
-				i++;
-				if (c == '\\' && sqlType == DB::SQLType::MySQL && i < line.GetLength())
+				if (c != quote && (c != '\\' || sqlType != DB::SQLType::MySQL))
 				{
-					sb.AppendUTF8Char(line.v[i++]);
+					UIntOS start = i++;
+					while (i < line.GetLength() && line.v[i] != quote &&
+						(line.v[i] != '\\' || sqlType != DB::SQLType::MySQL))
+					{
+						i++;
+					}
+					sb.AppendC(line.v + start, i - start);
 				}
-				else if (c == quote)
+				else
 				{
-					if (i < line.GetLength() && line.v[i] == quote)
+					sb.AppendUTF8Char(c);
+					i++;
+					if (c == '\\' && sqlType == DB::SQLType::MySQL && i < line.GetLength())
 					{
 						sb.AppendUTF8Char(line.v[i++]);
 					}
-					else
+					else if (c == quote)
 					{
-						quote = 0;
+						if (i < line.GetLength() && line.v[i] == quote)
+						{
+							sb.AppendUTF8Char(line.v[i++]);
+						}
+						else
+						{
+							quote = 0;
+						}
 					}
 				}
 			}
@@ -199,7 +216,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLParser::ParseFileHdr(NN<IO::St
 			}
 			else
 			{
-				sb.AppendUTF8Char(c);
+				UIntOS start = i++;
 				if (c == '[' && sqlType == DB::SQLType::MSSQL)
 				{
 					quote = ']';
@@ -208,7 +225,22 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLParser::ParseFileHdr(NN<IO::St
 				{
 					quote = c;
 				}
-				i++;
+				if (quote == 0)
+				{
+					while (i < line.GetLength())
+					{
+						c = line.v[i];
+						if (c == '/' || c == '-' || c == ';' || c == '\'' || c == '"' ||
+							(c == '\\' && sqlType == DB::SQLType::PostgreSQL) ||
+							((c == '#' || c == '`') && sqlType == DB::SQLType::MySQL) ||
+							(c == '[' && sqlType == DB::SQLType::MSSQL))
+						{
+							break;
+						}
+						i++;
+					}
+				}
+				sb.AppendC(line.v + start, i - start);
 			}
 		}
 		line.ClearStr();

@@ -182,5 +182,44 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		file->GetSQL(1).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Comment &&
 		file->GetSQL(2).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Select;
 	obj.Delete();
-	return valid ? 0 : 18;
+	if (!valid)
+		return 18;
+
+	Text::StringBuilderUTF8 escapedBoundary;
+	escapedBoundary.AppendC(UTF8STRC("SELECT '"));
+	escapedBoundary.AppendChar('x', 4087);
+	escapedBoundary.AppendC(UTF8STRC("\\';y'; SELECT 2;"));
+	IO::StmData::MemoryDataRef escapedData(Data::ByteArrayR(escapedBoundary.v, escapedBoundary.GetLength()));
+	escapedData.SetFullName(CSTR("test.sql"));
+	if (!parser.ParseFile(escapedData, nullptr, IO::ParserType::SQLFile).SetTo(obj))
+		return 19;
+	file = NN<DB::SQL::SQLFile>::ConvertFrom(obj);
+	valid = file->GetCount() == 2 && file->GetSQL(0).SetTo(cmd) &&
+		cmd->GetCommandType() == DB::SQL::CommandType::Select &&
+		NN<DB::SQL::SQLSelectCommand>::ConvertFrom(cmd)->GetColumn(0).SetTo(value) &&
+		value->GetValueType() == DB::SQL::SQLValue::ValueType::String &&
+		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->leng == 4091 &&
+		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->EndsWith(UTF8STRC("\\';y"));
+	obj.Delete();
+	if (!valid)
+		return 20;
+
+	IO::StmData::MemoryDataRef spans(Data::ByteArrayR(UTF8STRC(
+		"SELECT 'a/b--c;d', 1/* stars ** inside */+2;# tail\nSELECT 3;")));
+	spans.SetFullName(CSTR("test.sql"));
+	if (!parser.ParseFile(spans, nullptr, IO::ParserType::SQLFile).SetTo(obj))
+		return 21;
+	file = NN<DB::SQL::SQLFile>::ConvertFrom(obj);
+	valid = file->GetCount() == 4 &&
+		file->GetSQL(0).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Comment &&
+		NN<DB::SQL::SQLComment>::ConvertFrom(cmd)->GetCommentText()->Equals(UTF8STRC(" stars ** inside ")) &&
+		file->GetSQL(1).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Select &&
+		NN<DB::SQL::SQLSelectCommand>::ConvertFrom(cmd)->GetColumn(0).SetTo(value) &&
+		value->GetValueType() == DB::SQL::SQLValue::ValueType::String &&
+		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->Equals(UTF8STRC("a/b--c;d")) &&
+		file->GetSQL(2).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Comment &&
+		NN<DB::SQL::SQLComment>::ConvertFrom(cmd)->GetCommentText()->Equals(UTF8STRC(" tail")) &&
+		file->GetSQL(3).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Select;
+	obj.Delete();
+	return valid ? 0 : 22;
 }

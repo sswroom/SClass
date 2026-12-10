@@ -1,6 +1,7 @@
 #ifndef _SM_DB_SQLCOMMAND
 #define _SM_DB_SQLCOMMAND
 #include "DB/DBUtil.h"
+#include "IO/Reader.h"
 #include "Text/StringBuilderUTF8.h"
 
 namespace DB
@@ -23,6 +24,13 @@ namespace DB
 		};
 		class SQLCommand
 		{
+		private:
+			struct ParseSession
+			{
+				NN<IO::Reader> reader;
+				Text::StringBuilderUTF8 sbBuffer;
+				UIntOS currIndex;
+			};
 		private:
 			static Bool IsPunctuation(UnsafeArray<const UTF8Char> s);
 			static void ParseColumnName(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
