@@ -23,6 +23,7 @@ test:
 @TestAESCMAC
 @TestBcrypt
 @TestBlowfish
+@TestDES
 @TestCRC16
 @TestCRC16R
 @TestCRC32C
@@ -1152,6 +1153,9 @@ TestBcrypt:
 TestBlowfish:
 @TestBlowfish.o
 @ConsoleStartup.o
+TestDES:
+@TestDES.o
+@ConsoleStartup.o
 TestCRC16:
 @TestCRC16.o
 @ConsoleStartup.o
@@ -1658,6 +1662,7 @@ TestAES256.o: ../../main/Test/Crypto/TestAES256.cpp
 TestAESCMAC.o: ../../main/Test/Crypto/TestAESCMAC.cpp
 TestBcrypt.o: ../../main/Test/Crypto/TestBcrypt.cpp
 TestBlowfish.o: ../../main/Test/Crypto/TestBlowfish.cpp
+TestDES.o: ../../main/Test/Crypto/TestDES.cpp
 TestCRC16.o: ../../main/Test/Crypto/TestCRC16.cpp
 TestCRC16R.o: ../../main/Test/Crypto/TestCRC16R.cpp
 TestCRC32C.o: ../../main/Test/Crypto/TestCRC32C.cpp
@@ -1836,6 +1841,8 @@ Crypto/Encrypt/Base64.h:
 @Base64_CPP.o
 Crypto/Encrypt/BlockCipher.h:
 @BlockCipher.o
+Crypto/Encrypt/DES.h:
+@DES.o
 Crypto/Encrypt/Blowfish.h:
 @Blowfish.o
 Crypto/Encrypt/Encryption.h:
@@ -1845,6 +1852,8 @@ Crypto/Encrypt/JasyptEncryptor.h:
 @JasyptEncryptor.o
 Crypto/Encrypt/RC2Cipher.h:
 @RC2Cipher.o
+Crypto/Encrypt/TripleDES.h:
+@TripleDES.o
 Crypto/Encrypt/RC4Cipher.h:
 @RC4Cipher.o
 Crypto/Encrypt/RNCryptor.h:
