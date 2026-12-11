@@ -286,6 +286,34 @@ Bool Parser::FileParser::PDFParser::DeriveStandardRC4Key(NN<Media::PDFParameter>
 	return true;
 }
 
+Bool Parser::FileParser::PDFParser::ReadObjectStreamNumber(Data::ByteArrayR data, UIntOS limit, UIntOS &pos, UIntOS &number)
+{
+	while (pos < limit)
+	{
+		UInt8 c = data[pos];
+		if (c == 0 || c == 9 || c == 10 || c == 12 || c == 13 || c == 32)
+			pos++;
+		else if (c == '%')
+		{
+			while (pos < limit && data[pos] != '\r' && data[pos] != '\n')
+				pos++;
+		}
+		else
+			break;
+	}
+	if (pos == limit || data[pos] < '0' || data[pos] > '9')
+		return false;
+	number = 0;
+	while (pos < limit && data[pos] >= '0' && data[pos] <= '9')
+	{
+		UIntOS digit = (UIntOS)(data[pos++] - '0');
+		if (number > (INVALID_INDEX - digit) / 10)
+			return false;
+		number = number * 10 + digit;
+	}
+	return true;
+}
+
 void Parser::FileParser::PDFParser::SetupEncryption(NN<Media::PDFDocument> doc, NN<PDFXRef> xref)
 {
 	NN<Media::PDFParameter> trailer;
@@ -1552,34 +1580,6 @@ Optional<Parser::FileParser::PDFParser::PDFXRef> Parser::FileParser::PDFParser::
 	return nullptr;
 }
 
-static Bool PDFReadObjectStreamNumber(Data::ByteArrayR data, UIntOS limit, UIntOS &pos, UIntOS &number)
-{
-	while (pos < limit)
-	{
-		UInt8 c = data[pos];
-		if (c == 0 || c == 9 || c == 10 || c == 12 || c == 13 || c == 32)
-			pos++;
-		else if (c == '%')
-		{
-			while (pos < limit && data[pos] != '\r' && data[pos] != '\n')
-				pos++;
-		}
-		else
-			break;
-	}
-	if (pos == limit || data[pos] < '0' || data[pos] > '9')
-		return false;
-	number = 0;
-	while (pos < limit && data[pos] >= '0' && data[pos] <= '9')
-	{
-		UIntOS digit = (UIntOS)(data[pos++] - '0');
-		if (number > (INVALID_INDEX - digit) / 10)
-			return false;
-		number = number * 10 + digit;
-	}
-	return true;
-}
-
 Bool Parser::FileParser::PDFParser::ExpandObjectStreams(NN<Media::PDFDocument> doc, Optional<PDFXRef> xref)
 {
 	UIntOS objectCount = doc->GetCount();
@@ -1666,8 +1666,8 @@ Bool Parser::FileParser::PDFParser::ExpandObjectStreams(NN<Media::PDFDocument> d
 		{
 			UIntOS id;
 			UIntOS offset;
-			if (!PDFReadObjectStreamNumber(data, first, pos, id) ||
-				!PDFReadObjectStreamNumber(data, first, pos, offset) ||
+			if (!ReadObjectStreamNumber(data, first, pos, id) ||
+				!ReadObjectStreamNumber(data, first, pos, offset) ||
 				id == 0 || id > 0xffffffffU || offset >= size - first ||
 				(i > 0 && offset <= offsets.GetItem(i - 1)))
 			{
@@ -1678,7 +1678,7 @@ Bool Parser::FileParser::PDFParser::ExpandObjectStreams(NN<Media::PDFDocument> d
 			offsets.Add(offset);
 		}
 		UIntOS unused;
-		if (PDFReadObjectStreamNumber(data, first, pos, unused) || pos != first)
+		if (ReadObjectStreamNumber(data, first, pos, unused) || pos != first)
 		{
 			printf("PDFParser: Invalid object stream %u header padding\r\n", streamId);
 			return false;
