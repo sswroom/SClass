@@ -80,7 +80,8 @@ Bool Net::SocketFactory::DNSResolveIP(Text::CStringNN host, NN<Net::SocketUtil::
 	if (!this->dnsHdlr.SetTo(dnsHdlr))
 	{
 		Net::SocketUtil::AddressInfo dnsAddr;
-		this->GetEffectiveDNS(dnsAddr);
+		if (!this->GetEffectiveDNS(dnsAddr))
+			return false;
 		NEW_CLASSNN(dnsHdlr, Net::DNSHandler(*this, dnsAddr, this->log));
 		this->dnsHdlr = dnsHdlr;
 		this->LoadHosts(dnsHdlr);
@@ -95,8 +96,8 @@ Bool Net::SocketFactory::DNSResolveIP(Text::CStringNN host, NN<Net::SocketUtil::
 	if (!succ)
 	{
 		Net::SocketUtil::AddressInfo dnsAddr;
-		this->GetEffectiveDNS(dnsAddr);
-		dnsHdlr->UpdateDNSAddr(dnsAddr);
+		if (this->GetEffectiveDNS(dnsAddr))
+			dnsHdlr->UpdateDNSAddr(dnsAddr);
 	}
 	return succ;
 }
@@ -114,7 +115,8 @@ UIntOS Net::SocketFactory::DNSResolveIPs(Text::CStringNN host, Data::DataArray<N
 	if (!this->dnsHdlr.SetTo(dnsHdlr))
 	{
 		Net::SocketUtil::AddressInfo dnsAddr;
-		this->GetEffectiveDNS(dnsAddr);
+		if (!this->GetEffectiveDNS(dnsAddr))
+			return 0;
 		NEW_CLASSNN(dnsHdlr, Net::DNSHandler(*this, dnsAddr, this->log));
 		this->dnsHdlr = dnsHdlr;
 		this->LoadHosts(dnsHdlr);
@@ -129,8 +131,8 @@ UIntOS Net::SocketFactory::DNSResolveIPs(Text::CStringNN host, Data::DataArray<N
 	if (ret == 0)
 	{
 		Net::SocketUtil::AddressInfo dnsAddr;
-		this->GetEffectiveDNS(dnsAddr);
-		dnsHdlr->UpdateDNSAddr(dnsAddr);
+		if (this->GetEffectiveDNS(dnsAddr))
+			dnsHdlr->UpdateDNSAddr(dnsAddr);
 	}
 	return ret;
 }
@@ -151,7 +153,8 @@ UInt32 Net::SocketFactory::DNSResolveIPv4(Text::CStringNN host)
 	if (!this->dnsHdlr.SetTo(dnsHdlr))
 	{
 		Net::SocketUtil::AddressInfo dnsAddr;
-		this->GetEffectiveDNS(dnsAddr);
+		if (!this->GetEffectiveDNS(dnsAddr))
+			return 0;
 		NEW_CLASSNN(dnsHdlr, Net::DNSHandler(*this, dnsAddr, this->log));
 		this->dnsHdlr = dnsHdlr;
 		this->LoadHosts(dnsHdlr);
@@ -164,8 +167,8 @@ UInt32 Net::SocketFactory::DNSResolveIPv4(Text::CStringNN host)
 	else
 	{
 		Net::SocketUtil::AddressInfo dnsAddr;
-		this->GetEffectiveDNS(dnsAddr);
-		dnsHdlr->UpdateDNSAddr(dnsAddr);
+		if (this->GetEffectiveDNS(dnsAddr))
+			dnsHdlr->UpdateDNSAddr(dnsAddr);
 		return 0;
 	}
 }

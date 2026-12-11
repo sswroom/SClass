@@ -39,7 +39,7 @@
 #include "SSWR/AVIRead/AVIRSystemInfoLogForm.h"
 #include "UI/GUIFileDialog.h"
 
-SSWR::AVIRead::AVIRCoreWin::AVIRCoreWin(NN<UI::GUICore> ui) : SSWR::AVIRead::AVIRCore(ui)
+SSWR::AVIRead::AVIRCoreWin::AVIRCoreWin(NN<UI::GUICore> ui, NN<Net::SocketFactory> sockf) : SSWR::AVIRead::AVIRCore(ui, sockf)
 {
 }
 

@@ -72,7 +72,7 @@ namespace SSWR
 			static void __stdcall FormClosed(AnyType userObj, NN<UI::GUIForm> frm);
 			void InitForm(NN<UI::GUIForm> frm);
 
-			AVIRCore(NN<UI::GUICore> ui);
+			AVIRCore(NN<UI::GUICore> ui, NN<Net::SocketFactory> sockf);
 		public:
 			virtual ~AVIRCore();
 

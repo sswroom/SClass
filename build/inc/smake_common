@@ -47,6 +47,7 @@ test:
 @TestDateTime
 @TestFastStringMap
 @TestWebServerRequest
+@TestRAWIPv4Stack
 @TestFloat16
 @TestBigFloat
 @TestBigInt
@@ -937,6 +938,12 @@ NetRAWCapture:
 NetRAWLogger:
 @NetRAWLogger.o
 @ConsoleStartup.o
+RAWIPv4InterfaceTest:
+@RAWIPv4InterfaceTest.o
+@ConsoleStartup.o
+RAWSocketFactoryTest:
+@RAWSocketFactoryTest.o
+@ConsoleStartup.o
 ONVIFTest:
 @ONVIFTest.o
 @ConsoleStartup.o
@@ -1216,6 +1223,9 @@ TestFastStringMap:
 @ConsoleStartup.o
 TestWebServerRequest:
 @TestWebServerRequest.o
+@ConsoleStartup.o
+TestRAWIPv4Stack:
+@TestRAWIPv4Stack.o
 @ConsoleStartup.o
 TestFloat16:
 @TestFloat16.o
@@ -1579,6 +1589,8 @@ LoRaMonitorMain.o: ../../main/NetTest/LoRaMonitorMain.cpp
 MQTTFailoverTest.o: ../../main/NetTest/MQTTFailoverTest.cpp
 NetRAWCapture.o: ../../main/NetTest/NetRAWCapture.cpp
 NetRAWLogger.o: ../../main/NetTest/NetRAWLogger.cpp
+RAWIPv4InterfaceTest.o: ../../main/NetTest/RAWIPv4InterfaceTest.cpp
+RAWSocketFactoryTest.o: ../../main/NetTest/RAWSocketFactoryTest.cpp
 ONVIFTest.o: ../../main/NetTest/ONVIFTest.cpp
 OAuth2Test.o: ../../main/NetTest/OAuth2Test.cpp
 PingMonitorMain.o: ../../main/NetTest/PingMonitorMain.cpp
@@ -1670,6 +1682,7 @@ TestAStruct.o: ../../main/Test/Data/TestAStruct.cpp
 TestDateTime.o: ../../main/Test/Data/TestDateTime.cpp
 TestFastStringMap.o: ../../main/Test/Data/TestFastStringMap.cpp
 TestWebServerRequest.o: ../../main/Test/Net/TestWebServerRequest.cpp
+TestRAWIPv4Stack.o: ../../main/Test/Net/TestRAWIPv4Stack.cpp
 TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
 TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
@@ -4139,6 +4152,12 @@ Net/PacketAnalyzerEthernet.h:
 @PacketAnalyzerEthernet.o
 Net/PacketExtractorEthernet.h:
 @PacketExtractorEthernet.o
+Net/RAWIPv4Stack.h:
+@RAWIPv4Stack.o
+Net/RAWIPv4Interface.h:
+@RAWIPv4Interface.o
+Net/RAWSocketFactory.h:
+@RAWSocketFactory.o
 Net/PingMonitor.h:
 @PingMonitor.o
 Net/ProxyServer.h:
@@ -5222,6 +5241,8 @@ SSWR/AVIRead/AVIRNetBIOSScannerForm.h:
 @AVIRNetBIOSScannerForm.o
 SSWR/AVIRead/AVIRNetInfoForm.h:
 @AVIRNetInfoForm.o
+SSWR/AVIRead/AVIRVirtualNetworkForm.h:
+@AVIRVirtualNetworkForm.o
 SSWR/AVIRead/AVIRNetPingForm.h:
 @AVIRNetPingForm.o
 SSWR/AVIRead/AVIRNetRAWCaptureForm.h:

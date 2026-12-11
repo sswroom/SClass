@@ -9,7 +9,7 @@ namespace SSWR
 		class AVIRCoreWin : public AVIRCore
 		{
 		public:
-			AVIRCoreWin(NN<UI::GUICore> ui);
+			AVIRCoreWin(NN<UI::GUICore> ui, NN<Net::SocketFactory> sockf);
 			virtual ~AVIRCoreWin();
 
 			virtual void OpenObject(NN<IO::ParsedObject> pobj);

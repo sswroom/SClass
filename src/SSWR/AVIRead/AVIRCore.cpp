@@ -10,7 +10,6 @@
 #include "IO/Registry.h"
 #include "Math/Math_C.h"
 #include "Math/CSys/CoordinateSystemManager.h"
-#include "Net/OSSocketFactory.h"
 #include "Net/SSLEngineFactory.h"
 #include "Net/WebBrowser.h"
 #include "Parser/FullParserList.h"
@@ -39,7 +38,7 @@ void SSWR::AVIRead::AVIRCore::InitForm(NN<UI::GUIForm> frm)
 	this->frms.Add(frm);
 }
 
-SSWR::AVIRead::AVIRCore::AVIRCore(NN<UI::GUICore> ui) : vioPinMgr(4)
+SSWR::AVIRead::AVIRCore::AVIRCore(NN<UI::GUICore> ui, NN<Net::SocketFactory> sockf) : vioPinMgr(4)
 {
 	WChar wbuff[512];
 	WChar wbuff2[32];
@@ -49,10 +48,10 @@ SSWR::AVIRead::AVIRCore::AVIRCore(NN<UI::GUICore> ui) : vioPinMgr(4)
 	this->forwardedUI = this->ui->IsForwarded();
 	this->currCodePage = 0;
 	this->eng = ui->CreateDrawEngine();
+	this->sockf = sockf;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("CacheDir"));
 	NEW_CLASSNN(this->parsers, Parser::FullParserList());
-	NEW_CLASSNN(this->sockf, Net::OSSocketFactory(true));
 	NEW_CLASSNN(this->clif, Net::TCPClientFactory(this->sockf));
 	this->ssl = Net::SSLEngineFactory::Create(this->clif, true);
 	NEW_CLASSNN(this->browser, Net::WebBrowser(clif, this->ssl, CSTRP(sbuff, sptr)));
@@ -122,7 +121,6 @@ SSWR::AVIRead::AVIRCore::~AVIRCore()
 	this->browser.Delete();
 	this->ssl.Delete();
 	this->clif.Delete();
-	this->sockf.Delete();
 	this->eng.Delete();
 	this->ui->SetMonitorMgr(nullptr);
 	this->gpioCtrl.Delete();
@@ -132,6 +130,7 @@ SSWR::AVIRead::AVIRCore::~AVIRCore()
 	{
 		OPTSTR_DEL(this->audDevList.GetItem(i));
 	}
+	this->sockf.Delete();
 }
 
 void SSWR::AVIRead::AVIRCore::OpenGSMModem(Optional<IO::Stream> modemPort)

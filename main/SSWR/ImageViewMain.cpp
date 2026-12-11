@@ -2,6 +2,7 @@
 #include "Core/Core.h"
 #include "IO/StmData/FileData.h"
 #include "Manage/ExceptionRecorder.h"
+#include "Net/OSSocketFactory.h"
 #include "SSWR/AVIRead/AVIRCoreWin.h"
 #include "SSWR/AVIRead/AVIRImageViewerForm.h"
 
@@ -17,7 +18,9 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	UInt32 i;
 	if (progCtrl->CreateGUICore(progCtrl).SetTo(ui))
 	{
-		NEW_CLASSNN(core, SSWR::AVIRead::AVIRCoreWin(ui));
+		NN<Net::OSSocketFactory> sockf;
+		NEW_CLASSNN(sockf, Net::OSSocketFactory(true));
+		NEW_CLASSNN(core, SSWR::AVIRead::AVIRCoreWin(ui, sockf));
 		NEW_CLASSNN(frm, SSWR::AVIRead::AVIRImageViewerForm(nullptr, ui, core));
 		frm->SetExitOnClose(true);
 		frm->Show();

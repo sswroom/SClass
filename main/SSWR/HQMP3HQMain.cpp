@@ -4,6 +4,7 @@
 #include "Manage/ExceptionRecorder.h"
 #include "Media/Decoder/FFMPEGDecoder.h"
 #include "Media/Decoder/IMSDKDecoder.h"
+#include "Net/OSSocketFactory.h"
 #include "SSWR/AVIRead/AVIRCoreWin.h"
 #include "SSWR/AVIRead/AVIRHQMPForm.h"
 #include "UI/GUICore.h"
@@ -22,7 +23,9 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Manage::ExceptionRecorder exHdlr(CSTR("Error.log"), Manage::ExceptionRecorder::EA_CLOSE);
 	if (progCtrl->CreateGUICore(progCtrl).SetTo(ui))
 	{
-		SSWR::AVIRead::AVIRCoreWin core(ui);
+		NN<Net::OSSocketFactory> sockf;
+		NEW_CLASSNN(sockf, Net::OSSocketFactory(true));
+		SSWR::AVIRead::AVIRCoreWin core(ui, sockf);
 		NEW_CLASSNN(frm, SSWR::AVIRead::AVIRHQMPForm(nullptr, ui, core, SSWR::AVIRead::AVIRHQMPForm::QM_HQ));
 		frm->SetExitOnClose(true);
 

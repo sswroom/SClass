@@ -16,6 +16,7 @@
 //#include "Media/Decoder/VPXDecoder.h"
 #define USE_VPX
 #endif
+#include "Net/OSSocketFactory.h"
 #include "SSWR/AVIRead/AVIRCoreWin.h"
 #include "SSWR/AVIRead/AVIRBaseForm.h"
 
@@ -59,7 +60,9 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Manage::ExceptionRecorder exHdlr(CSTRP(sbuff, sptr), Manage::ExceptionRecorder::EA_CLOSE);
 	if (Core::ProgControl::CreateGUICore(progCtrl).SetTo(ui))
 	{
-		NEW_CLASSNN(core, SSWR::AVIRead::AVIRCoreWin(ui));
+		NN<Net::OSSocketFactory> sockf;
+		NEW_CLASSNN(sockf, Net::OSSocketFactory(true));
+		NEW_CLASSNN(core, SSWR::AVIRead::AVIRCoreWin(ui, sockf));
 		NEW_CLASSNN(frm, SSWR::AVIRead::AVIRBaseForm(nullptr, ui, core));
 		frm->SetExitOnClose(true);
 		frm->Show();

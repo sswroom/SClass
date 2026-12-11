@@ -74,6 +74,54 @@ contents or tensor byte lengths.
 Run `smake GGUFModelTest` and `./bin/GGUFModelTest` in the Linux debug build to
 run the GGUF regression test.
 
+## Static raw IPv4 endpoint
+
+In AVIRead, **Network > Virtual Network** opens a standalone window for
+starting and stopping the static IPv4 endpoint. Select an active adapter,
+generate or enter a virtual MAC, and enter an unused IPv4 address, subnet mask
+and optional gateway. The adapter-derived MAC is stable for that adapter; use
+the random option when several virtual networks share it. The window owns the
+endpoint and stopping or closing it releases the raw socket. It does not change
+the host's network configuration or make other AVIRead tools use the virtual
+socket factory. DHCP is not yet available. The caller must ensure the virtual
+IP and MAC do not conflict with other devices.
+
+`Net::RAWSocketFactory` exposes the static IPv4 endpoint through the
+`SocketFactory` UDP API. Construct it with a transport factory, interface
+index, virtual MAC and MTU, check `IsError`, then call `SetStaticAddress`
+before creating UDP sockets. It supports binding, connected and unconnected
+UDP, receive timeouts and broadcast. Outbound sends wait up to three seconds
+for ARP. Close sockets and stop their users before destroying the factory;
+address configuration cannot change while sockets exist. Socket receive queues
+hold up to 128 datagrams. Unsupported operations report an error through
+`SocketGetLastError`; TCP, DHCP, IPv6, asynchronous receive, and multicast are
+not implemented. `GetDefDNS` is not configured by this factory.
+
+`Net::RAWIPv4Interface` provides a single-threaded, explicitly polled Ethernet
+endpoint using a supplied socket factory, interface index, virtual MAC and MTU.
+Configure its static address, netmask and optional gateway with
+`SetStaticAddress`, then call `Poll` regularly. `SendUDP` returns `PendingARP`
+without sending the datagram while resolving a next hop; continue polling and
+retry. UDP delivery is through a callback. ARP and ICMP echo requests are
+answered automatically. Check `GetInitStatus` and `GetLastError` for socket
+creation and interface binding failures, including missing permissions.
+
+The lower-level interface has no UDP socket/port management, DNS,
+DHCP, TCP, IPv6, IP fragmentation or VLAN support, and does not detect IP
+address conflicts. The caller must supply the actual interface MTU and avoid
+concurrent or reentrant use. Linux raw Ethernet sockets require appropriate
+privileges and a link that can transmit and receive the virtual MAC.
+
+In the Linux debug build, run `smake TestRAWIPv4Stack RAWIPv4InterfaceTest RAWSocketFactoryTest`
+and `./bin/TestRAWIPv4Stack`. To run the integration test in an isolated
+network namespace (requires user namespaces and `iproute2`):
+
+```
+unshare -Urn sh -c 'ip link add rawtesta type veth peer name rawtestb &&
+  ip link set rawtesta up && ip link set rawtestb up &&
+  ./bin/RAWIPv4InterfaceTest && ./bin/RAWSocketFactoryTest'
+```
+
 
 ## Directory Description
 ### build

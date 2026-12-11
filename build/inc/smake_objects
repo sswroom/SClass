@@ -1789,6 +1789,9 @@ SNMPManager.o: ../../src/Net/SNMPManager.cpp
 SNMPPDUBuilder.o: ../../src/Net/SNMPPDUBuilder.cpp
 SNMPTrapMonitor.o: ../../src/Net/SNMPTrapMonitor.cpp
 SNMPUtil.o: ../../src/Net/SNMPUtil.cpp
+RAWIPv4Stack.o: ../../src/Net/RAWIPv4Stack.cpp
+RAWIPv4Interface.o: ../../src/Net/RAWIPv4Interface.cpp
+RAWSocketFactory.o: ../../src/Net/RAWSocketFactory.cpp
 SocketFactory.o: ../../src/Net/SocketFactory.cpp
 SocketMonitor.o: ../../src/Net/SocketMonitor.cpp
 SocketUtil.o: ../../src/Net/SocketUtil.cpp
@@ -2379,6 +2382,7 @@ AVIRMySQLServerForm.o: ../../src/SSWR/AVIRead/AVIRMySQLServerForm.cpp
 AVIRNetAttackDetectorForm.o: ../../src/SSWR/AVIRead/AVIRNetAttackDetectorForm.cpp
 AVIRNetBIOSScannerForm.o: ../../src/SSWR/AVIRead/AVIRNetBIOSScannerForm.cpp
 AVIRNetInfoForm.o: ../../src/SSWR/AVIRead/AVIRNetInfoForm.cpp
+AVIRVirtualNetworkForm.o: ../../src/SSWR/AVIRead/AVIRVirtualNetworkForm.cpp
 AVIRNetPingForm.o: ../../src/SSWR/AVIRead/AVIRNetPingForm.cpp
 AVIRNetRAWCaptureForm.o: ../../src/SSWR/AVIRead/AVIRNetRAWCaptureForm.cpp
 AVIRNetworkBandwidthForm.o: ../../src/SSWR/AVIRead/AVIRNetworkBandwidthForm.cpp

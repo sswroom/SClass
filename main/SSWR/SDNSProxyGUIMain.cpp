@@ -5,6 +5,7 @@
 #include "IO/Path.h"
 #include "IO/StmData/FileData.h"
 #include "Manage/ExceptionRecorder.h"
+#include "Net/OSSocketFactory.h"
 #include "SSWR/AVIRead/AVIRCoreWin.h"
 #include "SSWR/AVIRead/AVIRDNSProxyForm.h"
 #include "UI/GUICore.h"
@@ -22,7 +23,9 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NEW_CLASSNN(exHdlr, Manage::ExceptionRecorder(CSTR("SDNSProxy.log"), Manage::ExceptionRecorder::EA_RESTART));
 	if (Core::ProgControl::CreateGUICore(progCtrl).SetTo(ui))
 	{
-		NEW_CLASSNN(core, SSWR::AVIRead::AVIRCoreWin(ui));
+		NN<Net::OSSocketFactory> sockf;
+		NEW_CLASSNN(sockf, Net::OSSocketFactory(true));
+		NEW_CLASSNN(core, SSWR::AVIRead::AVIRCoreWin(ui, sockf));
 		NEW_CLASSNN(frm, SSWR::AVIRead::AVIRDNSProxyForm(nullptr, ui, core));
 		frm->SetExitOnClose(true);
 		frm->Show();

@@ -270,6 +270,7 @@
 #include "SSWR/AVIRead/AVIRVBoxManagerForm.h"
 #include "SSWR/AVIRead/AVIRVideoCheckerForm.h"
 #include "SSWR/AVIRead/AVIRVideoInfoForm.h"
+#include "SSWR/AVIRead/AVIRVirtualNetworkForm.h"
 #include "SSWR/AVIRead/AVIRVoiceModemForm.h"
 #include "SSWR/AVIRead/AVIRWebPushForm.h"
 #include "SSWR/AVIRead/AVIRWebSite7gogoForm.h"
@@ -441,6 +442,7 @@ typedef enum
 	MNU_ASN1MIB,
 	MNU_SNMPMANAGER,
 	MNU_MACGEN,
+	MNU_VIRTUALNETWORK,
 	MNU_XMLWALK,
 	MNU_WIFISCAN,
 	MNU_OLYMPUSCAMERA,
@@ -944,6 +946,7 @@ SSWR::AVIRead::AVIRBaseForm::AVIRBaseForm(Optional<UI::GUIClientControl> parent,
 	mnu->AddItem(CSTR("TCP Port Scan"), MNU_TCPPORTSCAN, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu->AddItem(CSTR("MAC Manager"), MNU_MACMANAGER, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu->AddItem(CSTR("MAC Generator"), MNU_MACGEN, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	mnu->AddItem(CSTR("Virtual Network"), MNU_VIRTUALNETWORK, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu2 = mnu->AddSubMenu(CSTR("User Agent"));
 	mnu2->AddItem(CSTR("User Agent Parse"), MNU_USERAGENTPARSE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu2->AddItem(CSTR("User Agent Batch"), MNU_USERAGENTBATCH, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
@@ -2260,6 +2263,17 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 			NN<SSWR::AVIRead::AVIRMACGenForm> frm;
 			NEW_CLASSNN(frm, SSWR::AVIRead::AVIRMACGenForm(nullptr, this->ui, this->core));
 			this->core->ShowForm(frm);
+		}
+		break;
+	case MNU_VIRTUALNETWORK:
+		{
+			SSWR::AVIRead::AVIRVirtualNetworkForm frm(nullptr, this->ui, this->core);
+			if (frm.ShowDialog(this) == UI::GUIForm::DR_OK)
+			{
+				//////////////////////////////
+				this->ui->ShowMsgOK(CSTR("Creating new core will support soon"), CSTR("Virtual Network"), this);
+				frm.GetVirtualSockf().Delete();
+			}
 		}
 		break;
 	case MNU_XMLWALK:

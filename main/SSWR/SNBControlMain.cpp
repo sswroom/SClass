@@ -4,6 +4,7 @@
 #include "IO/Path.h"
 #include "IO/StmData/FileData.h"
 #include "Manage/ExceptionRecorder.h"
+#include "Net/OSSocketFactory.h"
 #include "SSWR/AVIRead/AVIRCoreWin.h"
 #include "SSWR/AVIRead/AVIRSelStreamForm.h"
 #include "SSWR/AVIRead/AVIRSNBDongleForm.h"
@@ -25,7 +26,9 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Manage::ExceptionRecorder exHdlr(CSTRP(sbuff, sptr), Manage::ExceptionRecorder::EA_CLOSE);
 	if (progCtrl->CreateGUICore(progCtrl).SetTo(ui))
 	{
-		SSWR::AVIRead::AVIRCoreWin core(ui);
+		NN<Net::OSSocketFactory> sockf;
+		NEW_CLASSNN(sockf, Net::OSSocketFactory(true));
+		SSWR::AVIRead::AVIRCoreWin core(ui, sockf);
 		Optional<SSWR::AVIRead::AVIRSNBDongleForm> snbFrm = nullptr;
 		NN<SSWR::AVIRead::AVIRSNBDongleForm> nnsnbFrm;
 		IO::LogTool log;
