@@ -97,7 +97,7 @@ namespace SSWR
 			static void __stdcall OnMapLayerUpdated(AnyType userObj);
 			static void __stdcall OnTimeScrolled(AnyType userObj, UIntOS newVal);
 			static void __stdcall OnTimeChecked(AnyType userObj, Bool newState);
-			static void __stdcall OnTreeDrag(AnyType userObj, NN<UI::GUIMapTreeView::ItemIndex> dragItem, NN<UI::GUIMapTreeView::ItemIndex> dropItem);
+			static void __stdcall OnTreeDrag(AnyType userObj, NN<UI::GUIMapTreeView::ItemIndex> dragItem, NN<UI::GUIMapTreeView::ItemIndex> dropItem, UI::GUITreeView::DropPosition position);
 			static void __stdcall OnVAngleScrolled(AnyType userObj, UIntOS newVal);
 			static void __stdcall OnHAngleScrolled(AnyType userObj, UIntOS newVal);
 			static void __stdcall OnTimerTick(AnyType userObj);

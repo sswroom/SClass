@@ -13,7 +13,109 @@ struct UI::GUITreeView::ClassData
 	GtkTreeStore *treeStore;
 	GtkWidget *treeView;
 	GtkTreeViewColumn *chkCol;
+	GtkTreeRowReference *dragSource;
+	gint dragX;
+	gint dragY;
+	Bool dragging;
 };
+
+static Optional<UI::GUITreeView::TreeItem> GUITreeView_ItemAtPath(NN<UI::GUITreeView> tree, GtkTreePath *path)
+{
+	gint depth = gtk_tree_path_get_depth(path);
+	gint *indices = gtk_tree_path_get_indices(path);
+	NN<UI::GUITreeView::TreeItem> item;
+	if (depth == 0 || !tree->GetRootItem((UIntOS)indices[0]).SetTo(item))
+		return nullptr;
+	for (gint i = 1; i < depth; i++)
+	{
+		if (!item->GetChild((UIntOS)indices[i]).SetTo(item))
+			return nullptr;
+	}
+	return item;
+}
+
+static void GUITreeView_ClearDrag(UI::GUITreeView::ClassData *data)
+{
+	if (data->dragSource)
+	{
+		gtk_tree_row_reference_free(data->dragSource);
+		data->dragSource = 0;
+	}
+	data->dragging = false;
+	gtk_tree_view_set_drag_dest_row(GTK_TREE_VIEW(data->treeView), 0, GTK_TREE_VIEW_DROP_BEFORE);
+}
+
+static UI::GUITreeView::DropPosition GUITreeView_DropPosition(GtkTreeView *view, GtkTreePath *path, gint y)
+{
+	GdkRectangle rect;
+	gtk_tree_view_get_cell_area(view, path, 0, &rect);
+	if (y < rect.y + rect.height / 4)
+		return UI::GUITreeView::DropPosition::Before;
+	if (y >= rect.y + rect.height - rect.height / 4)
+		return UI::GUITreeView::DropPosition::After;
+	return UI::GUITreeView::DropPosition::On;
+}
+
+static gboolean GUITreeView_DragMotion(GtkWidget *widget, GdkEventMotion *event, gpointer user_data)
+{
+	UI::GUITreeView::ClassData *data = (UI::GUITreeView::ClassData*)user_data;
+	if (!data->dragSource || (event->state & GDK_BUTTON1_MASK) == 0)
+		return false;
+	if (!data->dragging && gtk_drag_check_threshold(widget, data->dragX, data->dragY, (gint)event->x, (gint)event->y))
+		data->dragging = true;
+	if (!data->dragging)
+		return false;
+
+	GtkTreePath *path = 0;
+	GtkTreeView *view = GTK_TREE_VIEW(widget);
+	if (gtk_tree_view_get_path_at_pos(view, (gint)event->x, (gint)event->y, &path, 0, 0, 0))
+	{
+		UI::GUITreeView::DropPosition pos = GUITreeView_DropPosition(view, path, (gint)event->y);
+		GtkTreeViewDropPosition gtkPos = GTK_TREE_VIEW_DROP_INTO_OR_BEFORE;
+		if (pos == UI::GUITreeView::DropPosition::Before)
+			gtkPos = GTK_TREE_VIEW_DROP_BEFORE;
+		else if (pos == UI::GUITreeView::DropPosition::After)
+			gtkPos = GTK_TREE_VIEW_DROP_AFTER;
+		gtk_tree_view_set_drag_dest_row(view, path, gtkPos);
+		gtk_tree_path_free(path);
+	}
+	else
+	{
+		gtk_tree_view_set_drag_dest_row(view, 0, GTK_TREE_VIEW_DROP_BEFORE);
+	}
+	return true;
+}
+
+static gboolean GUITreeView_DragRelease(GtkWidget *widget, GdkEventButton *event, gpointer user_data)
+{
+	UI::GUITreeView::ClassData *data = (UI::GUITreeView::ClassData*)user_data;
+	if (event->button != 1 || !data->dragSource)
+		return false;
+	Bool dragging = data->dragging;
+	GtkTreePath *source = gtk_tree_row_reference_get_path(data->dragSource);
+	GtkTreePath *target = 0;
+	NN<UI::GUITreeView::TreeItem> dragItem;
+	NN<UI::GUITreeView::TreeItem> dropItem;
+	Bool valid = dragging && source && gtk_tree_view_get_path_at_pos(GTK_TREE_VIEW(widget), (gint)event->x, (gint)event->y, &target, 0, 0, 0)
+		&& GUITreeView_ItemAtPath(data->me, source).SetTo(dragItem) && GUITreeView_ItemAtPath(data->me, target).SetTo(dropItem);
+	UI::GUITreeView::DropPosition position = UI::GUITreeView::DropPosition::On;
+	if (target)
+		position = GUITreeView_DropPosition(GTK_TREE_VIEW(widget), target, (gint)event->y);
+	if (source)
+		gtk_tree_path_free(source);
+	if (target)
+		gtk_tree_path_free(target);
+	GUITreeView_ClearDrag(data);
+	if (valid)
+		data->me->EventDragItem(dragItem, dropItem, position);
+	return dragging;
+}
+
+static gboolean GUITreeView_DragCancelled(GtkWidget *widget, GdkEventGrabBroken *event, gpointer user_data)
+{
+	GUITreeView_ClearDrag((UI::GUITreeView::ClassData*)user_data);
+	return false;
+}
 
 void GUITreeView_SelChange(GtkTreeView *tree_view, gpointer user_data)
 {
@@ -23,14 +125,31 @@ void GUITreeView_SelChange(GtkTreeView *tree_view, gpointer user_data)
 
 gboolean GUITreeView_ButtonClick(GtkWidget *widget, GdkEventButton *event, gpointer user_data)
 {
-	UI::GUITreeView *me = (UI::GUITreeView*)user_data;
+	UI::GUITreeView::ClassData *data = (UI::GUITreeView::ClassData*)user_data;
+	NN<UI::GUITreeView> me = data->me;
 	if (event->type == GDK_DOUBLE_BUTTON_PRESS)
 	{
 		me->EventDoubleClick();
 	}
 	else if (event->type == GDK_BUTTON_PRESS)
 	{
-		if (event->button == 3)
+		if (event->button == 1)
+		{
+			GUITreeView_ClearDrag(data);
+			GtkTreePath *path = 0;
+			GtkTreeViewColumn *column = 0;
+			if (gtk_tree_view_get_path_at_pos(GTK_TREE_VIEW(widget), (gint)event->x, (gint)event->y, &path, &column, 0, 0))
+			{
+				if (column != data->chkCol)
+				{
+					data->dragSource = gtk_tree_row_reference_new(GTK_TREE_MODEL(data->treeStore), path);
+					data->dragX = (gint)event->x;
+					data->dragY = (gint)event->y;
+				}
+				gtk_tree_path_free(path);
+			}
+		}
+		else if (event->button == 3)
 		{
 			me->EventRightClicked();
 		}
@@ -157,6 +276,8 @@ UI::GUITreeView::GUITreeView(NN<GUICore> ui, NN<UI::GUIClientControl> parent) : 
 {
 	NN<ClassData> data = MemAllocNN(ClassData);
 	data->me = *this;
+	data->dragSource = 0;
+	data->dragging = false;
 	this->autoFocus = false;
 	this->editing = false;
 	this->draging = false;
@@ -180,7 +301,11 @@ UI::GUITreeView::GUITreeView(NN<GUICore> ui, NN<UI::GUIClientControl> parent) : 
 	gtk_container_add(GTK_CONTAINER(this->hwnd.OrNull()), data->treeView);
 	parent->AddChild(*this);
 	g_signal_connect(data->treeView, "cursor-changed", G_CALLBACK(GUITreeView_SelChange), this);
-    g_signal_connect(data->treeView, "button-press-event", G_CALLBACK(GUITreeView_ButtonClick), this);
+	gtk_widget_add_events(data->treeView, GDK_POINTER_MOTION_MASK | GDK_BUTTON_RELEASE_MASK);
+	g_signal_connect(data->treeView, "button-press-event", G_CALLBACK(GUITreeView_ButtonClick), data.Ptr());
+	g_signal_connect(data->treeView, "motion-notify-event", G_CALLBACK(GUITreeView_DragMotion), data.Ptr());
+	g_signal_connect(data->treeView, "button-release-event", G_CALLBACK(GUITreeView_DragRelease), data.Ptr());
+	g_signal_connect(data->treeView, "grab-broken-event", G_CALLBACK(GUITreeView_DragCancelled), data.Ptr());
 	g_signal_connect(data->treeView, "key-press-event", G_CALLBACK(GUITreeView_KeyDown), this);
 	gtk_widget_show(data->treeView);
 	this->Show();
@@ -189,6 +314,8 @@ UI::GUITreeView::GUITreeView(NN<GUICore> ui, NN<UI::GUIClientControl> parent) : 
 UI::GUITreeView::~GUITreeView()
 {
 	NN<ClassData> data = this->clsData;
+	if (data->dragSource)
+		gtk_tree_row_reference_free(data->dragSource);
 	FreeItems();
 	MemFreeNN(data);
 }
@@ -225,7 +352,7 @@ IntOS UI::GUITreeView::EventEndLabelEdit(NN<UI::GUITreeView::TreeItem> item, Uns
 	return 0;
 }
 
-void UI::GUITreeView::EventDragItem(NN<UI::GUITreeView::TreeItem> dragItem, NN<TreeItem> dropItem)
+void UI::GUITreeView::EventDragItem(NN<UI::GUITreeView::TreeItem> dragItem, NN<TreeItem> dropItem, DropPosition position)
 {
 }
 
@@ -528,4 +655,3 @@ void UI::GUITreeView::HandleRightClick(UI::UIEvent hdlr, AnyType userObj)
 	this->rightClkHdlrs.Add(hdlr);
 	this->rightClkObjs.Add(userObj);
 }
-

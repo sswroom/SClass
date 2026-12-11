@@ -59,9 +59,10 @@ void Media::Decoder::ACMDecoder::InitACM()
 	fmt->nAvgBytesPerSec = format.bitRate >> 3;
 	fmt->wBitsPerSample = format.bitpersample;
 	fmt->cbSize = (WORD)format.extraSize;
-	if (format.extraSize > 0)
+	UnsafeArray<UInt8> extra;
+	if (format.extraSize > 0 && format.extra.SetTo(extra))
 	{
-		MemCopyNO(18 + (UInt8*)fmt, format.extra, fmt->cbSize);
+		MemCopyNO(18 + (UInt8*)fmt, &extra[0], fmt->cbSize);
 	}
 	if (fmt->wFormatTag == 0x1610)
 	{
@@ -155,7 +156,7 @@ void Media::Decoder::ACMDecoder::InitACM()
 	this->decFmt->align = acmFmt->nBlockAlign;
 	this->decFmt->intType = Media::AudioFormat::IT_NORMAL;
 	this->decFmt->other = 0;
-	this->decFmt->extra = 0;
+	this->decFmt->extra = nullptr;
 	this->decFmt->extraSize = 0;
 	this->srcFormatTag = format.formatId;
 	MemFree(fmt);

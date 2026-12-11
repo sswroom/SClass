@@ -118,8 +118,21 @@ IntOS __stdcall UI::GUITreeView::TVWndProc(void *hWnd, UInt32 msg, UIntOS wParam
 //			ImageList_DragShowNolock(FALSE);
 			tvht.pt.x = Pos.x;
 			tvht.pt.y = Pos.y;
-			if ((hitTarget = (HTREEITEM)SendMessage((HWND)me->hwnd.OrNull(), TVM_HITTEST, 0, (LPARAM)&tvht)) != 0)
-				SendMessage((HWND)me->hwnd.OrNull(), TVM_SELECTITEM, TVGN_DROPHILITE, (LPARAM)hitTarget);
+			hitTarget = (HTREEITEM)SendMessage((HWND)me->hwnd.OrNull(), TVM_HITTEST, 0, (LPARAM)&tvht);
+			RECT rect;
+			Bool insertMark = false;
+			Bool insertAfter = false;
+			if (hitTarget)
+			{
+				*(HTREEITEM*)&rect = hitTarget;
+				if (SendMessage((HWND)me->hwnd.OrNull(), TVM_GETITEMRECT, FALSE, (LPARAM)&rect))
+				{
+					insertMark = Pos.y < rect.top + (rect.bottom - rect.top) / 4 || Pos.y >= rect.bottom - (rect.bottom - rect.top) / 4;
+					insertAfter = Pos.y >= rect.bottom - (rect.bottom - rect.top) / 4;
+				}
+			}
+			SendMessage((HWND)me->hwnd.OrNull(), TVM_SELECTITEM, TVGN_DROPHILITE, insertMark ? 0 : (LPARAM)hitTarget);
+			SendMessage((HWND)me->hwnd.OrNull(), TVM_SETINSERTMARK, insertAfter, insertMark ? (LPARAM)hitTarget : 0);
 
 //			ImageList_DragShowNolock(TRUE); 
 		}
@@ -132,12 +145,18 @@ IntOS __stdcall UI::GUITreeView::TVWndProc(void *hWnd, UInt32 msg, UIntOS wParam
 		if (me->draging && dragItem.Set(me->dragItem))
 		{
 			HTREEITEM selected;
+			TVHITTESTINFO tvht;
+			POINT pt;
+			GetCursorPos(&pt);
+			ScreenToClient((HWND)me->hwnd.OrNull(), &pt);
+			tvht.pt = pt;
 
 //			ImageList_DragLeave((HWND)me->hwnd);
 //			ImageList_EndDrag();
-			selected = (HTREEITEM)SendMessage((HWND)me->hwnd.OrNull(), TVM_GETNEXTITEM, TVGN_DROPHILITE, 0);
+			selected = (HTREEITEM)SendMessage((HWND)me->hwnd.OrNull(), TVM_HITTEST, 0, (LPARAM)&tvht);
 			SendMessage((HWND)me->hwnd.OrNull(), TVM_SELECTITEM, TVGN_CARET, (LPARAM)selected);
 			SendMessage((HWND)me->hwnd.OrNull(), TVM_SELECTITEM, TVGN_DROPHILITE, 0);
+			SendMessage((HWND)me->hwnd.OrNull(), TVM_SETINSERTMARK, 0, 0);
 			me->ReleaseCapture();
 			ShowCursor(TRUE); 
 			me->draging = false;
@@ -151,7 +170,17 @@ IntOS __stdcall UI::GUITreeView::TVWndProc(void *hWnd, UInt32 msg, UIntOS wParam
 				SendMessage((HWND)me->hwnd.OrNull(), TVM_GETITEMW, 0, (LPARAM)&itm);
 				if (dropItem.Set((TreeItem*)itm.lParam))
 				{
-					me->EventDragItem(dragItem, dropItem);
+					RECT rect;
+					DropPosition position = DropPosition::On;
+					*(HTREEITEM*)&rect = selected;
+					if (SendMessage((HWND)me->hwnd.OrNull(), TVM_GETITEMRECT, FALSE, (LPARAM)&rect))
+					{
+						if (pt.y < rect.top + (rect.bottom - rect.top) / 4)
+							position = DropPosition::Before;
+						else if (pt.y >= rect.bottom - (rect.bottom - rect.top) / 4)
+							position = DropPosition::After;
+					}
+					me->EventDragItem(dragItem, dropItem, position);
 				}
 			}
 		}
@@ -228,7 +257,7 @@ IntOS UI::GUITreeView::EventEndLabelEdit(NN<TreeItem> item, UnsafeArray<const UT
 	return 1;
 }
 
-void UI::GUITreeView::EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem)
+void UI::GUITreeView::EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem, DropPosition position)
 {
 
 }

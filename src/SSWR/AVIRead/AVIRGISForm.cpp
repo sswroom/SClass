@@ -541,18 +541,21 @@ void __stdcall SSWR::AVIRead::AVIRGISForm::OnTimeChecked(AnyType userObj, Bool n
 	}
 }
 
-void __stdcall SSWR::AVIRead::AVIRGISForm::OnTreeDrag(AnyType userObj, NN<UI::GUIMapTreeView::ItemIndex> dragItem, NN<UI::GUIMapTreeView::ItemIndex> dropItem)
+void __stdcall SSWR::AVIRead::AVIRGISForm::OnTreeDrag(AnyType userObj, NN<UI::GUIMapTreeView::ItemIndex> dragItem, NN<UI::GUIMapTreeView::ItemIndex> dropItem, UI::GUITreeView::DropPosition position)
 {
 	NN<AVIRead::AVIRGISForm> me = userObj.GetNN<AVIRead::AVIRGISForm>();
 	if (dragItem->group.IsNull() && dragItem->index == INVALID_INDEX)
 		return;
-	if (dropItem->itemType == Map::MapEnv::IT_GROUP)
+	if (dropItem->itemType == Map::MapEnv::IT_GROUP && (position == UI::GUITreeView::DropPosition::On || dropItem->item.IsNull()))
 	{
 		me->env->MoveItem(dragItem->group, dragItem->index, Optional<Map::MapEnv::GroupItem>::ConvertFrom(dropItem->item), me->env->GetItemCount(Optional<Map::MapEnv::GroupItem>::ConvertFrom(dropItem->item)));
 	}
 	else
 	{
-		me->env->MoveItem(dragItem->group, dragItem->index, dropItem->group, dropItem->index);
+		UIntOS toIndex = dropItem->index;
+		if (position == UI::GUITreeView::DropPosition::After)
+			toIndex++;
+		me->env->MoveItem(dragItem->group, dragItem->index, dropItem->group, toIndex);
 	}
 	me->mapTree->UpdateTree();
 	me->mapCtrl->UpdateMap();

@@ -97,3 +97,8 @@ Bool Media::AVIUtl::AUIAudio::IsEnd()
 {
 	return this->currSample >= this->nSamples;
 }
+	
+void Media::AVIUtl::AUIAudio::PrintStreamChain() const
+{
+	printf("-AUIAudio\r\n");
+}

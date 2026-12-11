@@ -150,11 +150,24 @@ IntOS UI::GUIMapTreeView::EventEndLabelEdit(NN<TreeItem> item, UnsafeArray<const
 		return 0;
 }
 
-void UI::GUIMapTreeView::EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem)
+void UI::GUIMapTreeView::EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem, DropPosition position)
 {
+	NN<ItemIndex> dragInd = dragItem->GetItemObj().GetNN<ItemIndex>();
+	if (dragInd->item.IsNull())
+		return;
+
+	NN<TreeItem> ancestor = dropItem;
+	while (true)
+	{
+		if (ancestor == dragItem)
+			return;
+		if (!ancestor->GetParent().SetTo(ancestor))
+			break;
+	}
+
 	if (this->dragHdlr.func)
 	{
-		this->dragHdlr.func(this->dragHdlr.userObj, dragItem->GetItemObj().GetNN<ItemIndex>(), dropItem->GetItemObj().GetNN<ItemIndex>());
+		this->dragHdlr.func(this->dragHdlr.userObj, dragInd, dropItem->GetItemObj().GetNN<ItemIndex>(), position);
 	}
 }
 

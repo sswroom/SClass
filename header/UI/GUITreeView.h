@@ -8,6 +8,13 @@ namespace UI
 	class GUITreeView : public GUIControl
 	{
 	public:
+		enum class DropPosition
+		{
+			Before,
+			On,
+			After
+		};
+
 		class TreeItem
 		{
 		private:
@@ -61,7 +68,7 @@ namespace UI
 		void EventRightClicked();
 		virtual IntOS EventBeginLabelEdit(NN<TreeItem> item);
 		virtual IntOS EventEndLabelEdit(NN<TreeItem> item, UnsafeArray<const UTF8Char> newLabel);
-		virtual void EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem);
+		virtual void EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem, DropPosition position);
 		virtual void EventItemCheckedChg(NN<TreeItem> item, Bool checked);
 		virtual UI::EventState EventKeyDown(UI::GUIControl::GUIKey key, Bool ctrlDown);
 

@@ -27,7 +27,7 @@ Media::VFAudioStream::VFAudioStream(NN<Media::VFMediaFile> mfile)
 	this->fmt.other = 0;
 	this->fmt.intType = Media::AudioFormat::IT_NORMAL;
 	this->fmt.extraSize = 0;
-	this->fmt.extra = 0;
+	this->fmt.extra = nullptr;
 
 	this->sampleCnt = *(UInt64*)&ainfo.dwLengthL;
 	this->currSample = 0;
@@ -139,4 +139,9 @@ Data::Duration Media::VFAudioStream::GetCurrTime()
 Bool Media::VFAudioStream::IsEnd()
 {
 	return this->currSample >= this->sampleCnt;
+}
+
+void Media::VFAudioStream::PrintStreamChain() const
+{
+	printf("-VFAudioStream\r\n");
 }

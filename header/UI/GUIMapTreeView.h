@@ -18,7 +18,7 @@ namespace UI
 			Optional<Map::MapEnv::MapItem> item;
 		} ItemIndex;
 
-		typedef void (CALLBACKFUNC TreeDragHandler)(AnyType userObj, NN<ItemIndex> dragItem, NN<ItemIndex> dropItem);
+		typedef void (CALLBACKFUNC TreeDragHandler)(AnyType userObj, NN<ItemIndex> dragItem, NN<ItemIndex> dropItem, DropPosition position);
 
 	private:
 		NN<Map::MapEnv> env;
@@ -37,7 +37,7 @@ namespace UI
 
 		virtual IntOS EventBeginLabelEdit(NN<TreeItem> item);
 		virtual IntOS EventEndLabelEdit(NN<TreeItem> item, UnsafeArray<const UTF8Char> newLabel);
-		virtual void EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem);
+		virtual void EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem, DropPosition position);
 		virtual void EventItemCheckedChg(NN<TreeItem> item, Bool checked);
 		virtual UI::EventState EventKeyDown(UI::GUIControl::GUIKey key, Bool ctrlDown);
 		virtual Text::CStringNN GetObjectClass() const;
