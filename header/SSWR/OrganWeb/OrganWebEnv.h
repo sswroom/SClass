@@ -18,6 +18,7 @@
 #include "SSWR/OrganWeb/OrganWebHandler.h"
 #include "Sync/RWMutex.h"
 #include "Sync/RWMutexUsage.h"
+#include "Sync/Thread.h"
 #include "Text/Locale.h"
 #include "Text/String.h"
 
@@ -67,11 +68,19 @@ namespace SSWR
 			Data::FastMapNN<Int32, WebUserInfo> userMap;
 			Data::FastStringMapNN<WebUserInfo> userNameMap;
 			Data::FastMapNN<Int32, UserFileInfo> userFileMap;
+			Data::FastMapNN<Int32, UserFileInfo> deletedFileMap;
 			Data::FastMapNN<UInt32, IO::ConfigFile> langMap;
 			Data::FastMapNN<Int32, LocationInfo> locMap;
 			Data::FastMapNN<Int32, DataFileInfo> dataFileMap;
 			Text::Locale locale;
+			Sync::Thread cleanupThread;
 
+			static void __stdcall CleanupThread(NN<Sync::Thread> thread);
+			void CleanupDeletedFiles();
+			Bool DeleteUserfilePath(Text::CStringNN path);
+			static void FreeUserfile(NN<UserFileInfo> userFile);
+			Bool UpdateUserfileSpecies(NN<UserFileInfo> file, NN<SpeciesInfo> species, Bool deleting);
+			Bool IsDeletedUserfileDuplicate(Int32 userId, Int64 fileTimeTicks, FileType fileType, UInt32 crcVal) const;
 			void LoadLangs();
 			void LoadCategory();
 			void LoadSpecies();
@@ -140,6 +149,10 @@ namespace SSWR
 			Bool SpeciesUpdateWebTag(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Int32 webfileId, Text::CString tag);
 			Optional<UserFileInfo> UserfileGetCheck(NN<Sync::RWMutexUsage> mutUsage, Int32 userfileId, Int32 speciesId, Int32 cateId, Optional<WebUserInfo> currUser, InOutParam<UnsafeArray<UTF8Char>> filePathOut);
 			Optional<UserFileInfo> UserfileGet(NN<Sync::RWMutexUsage> mutUsage, Int32 id);
+			Optional<UserFileInfo> UserfileGetDeleted(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Int32 userId);
+			void UserfileGetDeletedList(NN<Sync::RWMutexUsage> mutUsage, Int32 userId, NN<Data::ArrayListNN<UserFileInfo>> files);
+			Bool UserfileDelete(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Int32 userId, Int64 startTime, Int64 endTime);
+			Bool UserfileRestore(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Int32 userId);
 			UnsafeArray<UTF8Char> UserfileGetPath(UnsafeArray<UTF8Char> sbuff, NN<const UserFileInfo> userfile);
 			Int32 UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 userId, Int32 spId, Text::CStringNN fileName, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, Bool mustHaveCamera, Optional<Text::String> location);
 			Bool UserfileMove(NN<Sync::RWMutexUsage> mutUsage, Int32 userfileId, Int32 speciesId, Int32 cateId);

@@ -15,6 +15,179 @@
 #include "Net/HTTPClient.h"
 #include "SSWR/OrganWeb/OrganWebEnv.h"
 
+void __stdcall SSWR::OrganWeb::OrganWebEnv::CleanupThread(NN<Sync::Thread> thread)
+{
+	NN<OrganWebEnv> me = thread->GetUserObj().GetNN<OrganWebEnv>();
+	while (!thread->IsStopping())
+	{
+		me->CleanupDeletedFiles();
+		thread->Wait(Data::Duration(86400000));
+	}
+}
+
+void SSWR::OrganWeb::OrganWebEnv::CleanupDeletedFiles()
+{
+	Sync::RWMutexUsage mutUsage(this->dataMut, true);
+	NN<DB::DBTool> db;
+	if (!this->db.SetTo(db))
+		return;
+	Data::Timestamp now = Data::Timestamp::UtcNow();
+	UIntOS i = this->deletedFileMap.GetCount();
+	NN<UserFileInfo> file;
+	NN<BookInfo> book;
+	UTF8Char sbuff[512];
+	UnsafeArray<UTF8Char> sptr;
+	while (i-- > 0)
+	{
+		file = this->deletedFileMap.GetItemNoCheck(i);
+		if (!file->IsDeleteExpired(now))
+			continue;
+		DB::SQLBuilder sql(db);
+		sql.AppendCmdC(CSTR("update book set userfile_id = 0 where userfile_id = "));
+		sql.AppendInt32(file->id);
+		if (db->ExecuteNonQuery(sql.ToCString()) < 0)
+		{
+			this->log->LogMessage(CSTR("Cannot clear deleted photo's book references"), IO::LogHandler::LogLevel::Error);
+			continue;
+		}
+		UIntOS j = this->bookMap.GetCount();
+		while (j-- > 0)
+		{
+			book = this->bookMap.GetItemNoCheck(j);
+			if (book->userfileId == file->id)
+				book->userfileId = 0;
+		}
+		sptr = this->UserfileGetPath(sbuff, file);
+		if (!this->DeleteUserfilePath(CSTRP(sbuff, sptr)))
+			continue;
+		if (file->fileType == FileType::Audio)
+		{
+			sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("png"));
+			if (!this->DeleteUserfilePath(CSTRP(sbuff, sptr)))
+				continue;
+		}
+		NN<Text::String> cacheDir;
+		if (this->cacheDir.SetTo(cacheDir) && cacheDir->leng > 0)
+		{
+			Data::DateTime dt;
+			dt.SetTicks(file->fileTimeTicks);
+			dt.ToUTCTime();
+			sptr = cacheDir->ConcatTo(sbuff);
+			sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("UserFile"));
+			*sptr++ = IO::Path::PATH_SEPERATOR;
+			sptr = Text::StrInt32(sptr, file->webuserId);
+			*sptr++ = IO::Path::PATH_SEPERATOR;
+			sptr = dt.ToString(sptr, "yyyyMM");
+			*sptr++ = IO::Path::PATH_SEPERATOR;
+			sptr = file->dataFileName->ConcatTo(sptr);
+			if (!this->DeleteUserfilePath(CSTRP(sbuff, sptr)))
+				continue;
+		}
+		sql.Clear();
+		sql.AppendCmdC(CSTR("delete from userfile where id = "));
+		sql.AppendInt32(file->id);
+		sql.AppendCmdC(CSTR(" and deleteTime is not null"));
+		if (db->ExecuteNonQuery(sql.ToCString()) != 1)
+		{
+			this->log->LogMessage(CSTR("Cannot purge deleted photo's database record"), IO::LogHandler::LogLevel::Error);
+			continue;
+		}
+		this->deletedFileMap.Remove(file->id);
+		FreeUserfile(file);
+	}
+}
+
+Bool SSWR::OrganWeb::OrganWebEnv::DeleteUserfilePath(Text::CStringNN path)
+{
+	if (!IO::Path::PathExists(path.v, path.leng) || IO::Path::DeleteFile(path.v))
+		return true;
+	Text::StringBuilderUTF8 sb;
+	sb.AppendC(UTF8STRC("Cannot purge deleted photo file: "));
+	sb.Append(path);
+	this->log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Error);
+	return false;
+}
+
+void SSWR::OrganWeb::OrganWebEnv::FreeUserfile(NN<UserFileInfo> userFile)
+{
+	userFile->oriFileName->Release();
+	userFile->dataFileName->Release();
+	OPTSTR_DEL(userFile->descript);
+	OPTSTR_DEL(userFile->location);
+	OPTSTR_DEL(userFile->camera);
+	OPTSTR_DEL(userFile->tag);
+	MemFreeNN(userFile);
+}
+
+Bool SSWR::OrganWeb::OrganWebEnv::UpdateUserfileSpecies(NN<UserFileInfo> file, NN<SpeciesInfo> species, Bool deleting)
+{
+	Int32 photoId = species->photoId;
+	SpeciesFlags flags = species->flags;
+	if (deleting)
+	{
+		if (photoId == file->id)
+		{
+			photoId = 0;
+			UIntOS i = 0;
+			while (i < species->files.GetCount())
+			{
+				NN<UserFileInfo> other = species->files.GetItemNoCheck(i++);
+				if (other != file)
+				{
+					photoId = other->id;
+					break;
+				}
+			}
+		}
+		if (species->files.GetCount() == 1)
+			flags = (SpeciesFlags)(flags & ~SF_HAS_MYPHOTO);
+	}
+	else
+	{
+		if (photoId == 0)
+			photoId = file->id;
+		flags = (SpeciesFlags)(flags | SF_HAS_MYPHOTO);
+	}
+	if (photoId != species->photoId || flags != species->flags)
+	{
+		NN<DB::DBTool> db;
+		if (!this->db.SetTo(db))
+			return false;
+		DB::SQLBuilder sql(db);
+		sql.AppendCmdC(CSTR("update species set photoId = "));
+		sql.AppendInt32(photoId);
+		sql.AppendCmdC(CSTR(", flags = "));
+		sql.AppendInt32((Int32)flags);
+		sql.AppendCmdC(CSTR(" where id = "));
+		sql.AppendInt32(species->speciesId);
+		if (db->ExecuteNonQuery(sql.ToCString()) != 1)
+			return false;
+		species->photoId = photoId;
+		species->flags = flags;
+	}
+	NN<GroupInfo> group;
+	Optional<GroupInfo> next = this->groupMap.Get(species->groupId);
+	while (next.SetTo(group))
+	{
+		group->photoSpObj = nullptr;
+		group->myPhotoCount = (UIntOS)-1;
+		next = this->groupMap.Get(group->parentId);
+	}
+	return true;
+}
+
+Bool SSWR::OrganWeb::OrganWebEnv::IsDeletedUserfileDuplicate(Int32 userId, Int64 fileTimeTicks, FileType fileType, UInt32 crcVal) const
+{
+	UIntOS i = this->deletedFileMap.GetCount();
+	while (i-- > 0)
+	{
+		NN<UserFileInfo> file = this->deletedFileMap.GetItemNoCheck(i);
+		if (file->webuserId == userId && file->fileTimeTicks == fileTimeTicks && file->fileType == fileType && file->crcVal == crcVal)
+			return true;
+	}
+	return false;
+}
+
 void SSWR::OrganWeb::OrganWebEnv::LoadLangs()
 {
 	UTF8Char sbuff[512];
@@ -383,7 +556,7 @@ void SSWR::OrganWeb::OrganWebEnv::LoadUsers(NN<Sync::RWMutexUsage> mutUsage)
 		db->CloseReader(r);
 	}
 
-	if (db->ExecuteReader(CSTR("select id, fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, rotType, prevUpdated, cropLeft, cropTop, cropRight, cropBottom, descript, location, camera, locType, tag, tagDefault from userfile")).SetTo(r))
+	if (db->ExecuteReader(CSTR("select id, fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, rotType, prevUpdated, cropLeft, cropTop, cropRight, cropBottom, descript, location, camera, locType, tag, tagDefault, deleteTime from userfile")).SetTo(r))
 	{
 		NN<UserFileInfo> userFile;
 		NN<SpeciesInfo> species;
@@ -424,6 +597,12 @@ void SSWR::OrganWeb::OrganWebEnv::LoadUsers(NN<Sync::RWMutexUsage> mutUsage)
 				userFile->locType = (LocType)r->GetInt32(20);
 				userFile->tag = r->GetNewStrB(21, sb);
 				userFile->tagDefault = r->GetBool(22);
+				userFile->deleteTime = r->GetTimestamp(23);
+				if (!userFile->deleteTime.IsNull())
+				{
+					this->deletedFileMap.Put(userFile->id, userFile);
+					continue;
+				}
 				if (this->spMap.Get(userFile->speciesId).SetTo(species))
 				{
 					species->files.Add(userFile);
@@ -741,6 +920,10 @@ void SSWR::OrganWeb::OrganWebEnv::FreeUsers()
 	this->userMap.Clear();
 	this->userNameMap.Clear();
 	this->userFileMap.Clear();
+	i = this->deletedFileMap.GetCount();
+	while (i-- > 0)
+		FreeUserfile(this->deletedFileMap.GetItemNoCheck(i));
+	this->deletedFileMap.Clear();
 
 	i = this->dataFileMap.GetCount();
 	while (i-- > 0)
@@ -783,6 +966,10 @@ void SSWR::OrganWeb::OrganWebEnv::ClearUsers()
 		user->tempDataFiles.Clear();
 	}
 	this->userFileMap.Clear();
+	i = this->deletedFileMap.GetCount();
+	while (i-- > 0)
+		FreeUserfile(this->deletedFileMap.GetItemNoCheck(i));
+	this->deletedFileMap.Clear();
 
 	i = this->dataFileMap.GetCount();
 	while (i-- > 0)
@@ -795,7 +982,7 @@ void SSWR::OrganWeb::OrganWebEnv::ClearUsers()
 	this->dataFileMap.Clear();
 }
 
-SSWR::OrganWeb::OrganWebEnv::OrganWebEnv(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Optional<DB::DBTool> db, NN<Text::String> imageDir, UInt16 port, UInt16 sslPort, Optional<Text::String> cacheDir, NN<Text::String> dataDir, UInt32 scnSize, Optional<Text::String> reloadPwd, Int32 unorganizedGroupId, NN<Media::DrawEngine> eng, Text::CStringNN osmCachePath)
+SSWR::OrganWeb::OrganWebEnv::OrganWebEnv(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Optional<DB::DBTool> db, NN<Text::String> imageDir, UInt16 port, UInt16 sslPort, Optional<Text::String> cacheDir, NN<Text::String> dataDir, UInt32 scnSize, Optional<Text::String> reloadPwd, Int32 unorganizedGroupId, NN<Media::DrawEngine> eng, Text::CStringNN osmCachePath) : cleanupThread(CleanupThread, this, CSTR("PhotoCleanup"))
 {
 	this->imageDir = imageDir->Clone();
 	this->clif = clif;
@@ -859,6 +1046,8 @@ SSWR::OrganWeb::OrganWebEnv::OrganWebEnv(NN<Net::TCPClientFactory> clif, Optiona
 			this->sslListener = nullptr;
 		}
 		this->Reload();
+		if (!this->cleanupThread.Start())
+			this->log->LogMessage(CSTR("Cannot start deleted photo cleanup thread"), IO::LogHandler::LogLevel::Error);
 	}
 }
 
@@ -873,6 +1062,7 @@ SSWR::OrganWeb::OrganWebEnv::~OrganWebEnv()
 
 	this->listener.Delete();
 	this->sslListener.Delete();
+	this->cleanupThread.Stop();
 	this->webHdlr.Delete();
 	this->db.Delete();
 	this->osmHdlr.Delete();
@@ -1993,6 +2183,12 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesDelete(NN<Sync::RWMutexUsage> mutUsage,
 	NN<SpeciesInfo> species;
 	if (!this->spMap.Get(speciesId).SetTo(species) || species->books.GetCount() != 0 || species->files.GetCount() != 0 || species->wfiles.GetCount() != 0)
 		return false;
+	UIntOS i = this->deletedFileMap.GetCount();
+	while (i-- > 0)
+	{
+		if (this->deletedFileMap.GetItemNoCheck(i)->speciesId == speciesId)
+			return false;
+	}
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
 		return false;
@@ -2041,11 +2237,18 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesMerge(NN<Sync::RWMutexUsage> mutUsage, 
 		return false;
 	UIntOS i;
 	DB::SQLBuilder sql(db);
-	Bool hasFiles = false;
+	Bool hasFiles = srcSpecies->files.GetCount() > 0;
 	Bool hasWFiles = false;
 	Bool flagChg = false;
 	SpeciesFlags newFlags = destSpecies->flags;
-	if (srcSpecies->files.GetCount() > 0)
+	Bool hasDeletedFiles = false;
+	i = this->deletedFileMap.GetCount();
+	while (i-- > 0)
+	{
+		if (this->deletedFileMap.GetItemNoCheck(i)->speciesId == srcSpeciesId)
+			hasDeletedFiles = true;
+	}
+	if (srcSpecies->files.GetCount() > 0 || hasDeletedFiles)
 	{
 		sql.Clear();
 		sql.AppendCmdC(CSTR("update userfile set species_id = "));
@@ -2054,6 +2257,13 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesMerge(NN<Sync::RWMutexUsage> mutUsage, 
 		sql.AppendInt32(srcSpeciesId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
 		{
+			i = this->deletedFileMap.GetCount();
+			while (i-- > 0)
+			{
+				NN<UserFileInfo> file = this->deletedFileMap.GetItemNoCheck(i);
+				if (file->speciesId == srcSpeciesId)
+					file->speciesId = destSpeciesId;
+			}
 			i = srcSpecies->files.GetCount();
 			while (i-- > 0)
 			{
@@ -2061,12 +2271,11 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesMerge(NN<Sync::RWMutexUsage> mutUsage, 
 			}
 			destSpecies->files.AddAll(srcSpecies->files);
 			srcSpecies->files.Clear();
-			if ((newFlags & SF_HAS_MYPHOTO) == 0)
+			if (destSpecies->files.GetCount() > 0 && (newFlags & SF_HAS_MYPHOTO) == 0)
 			{
 				newFlags = (SpeciesFlags)(newFlags | SF_HAS_MYPHOTO);
 				flagChg = true;
 			}
-			hasFiles = true;
 		}
 		else
 		{
@@ -2374,6 +2583,102 @@ Optional<SSWR::OrganWeb::UserFileInfo> SSWR::OrganWeb::OrganWebEnv::UserfileGet(
 	return this->userFileMap.Get(id);
 }
 
+Optional<SSWR::OrganWeb::UserFileInfo> SSWR::OrganWeb::OrganWebEnv::UserfileGetDeleted(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Int32 userId)
+{
+	mutUsage->ReplaceMutex(this->dataMut, false);
+	NN<UserFileInfo> file;
+	if (this->deletedFileMap.Get(id).SetTo(file) && file->webuserId == userId)
+		return file;
+	return nullptr;
+}
+
+void SSWR::OrganWeb::OrganWebEnv::UserfileGetDeletedList(NN<Sync::RWMutexUsage> mutUsage, Int32 userId, NN<Data::ArrayListNN<UserFileInfo>> files)
+{
+	mutUsage->ReplaceMutex(this->dataMut, false);
+	UIntOS i = this->deletedFileMap.GetCount();
+	NN<UserFileInfo> file;
+	while (i-- > 0)
+	{
+		file = this->deletedFileMap.GetItemNoCheck(i);
+		if (file->webuserId == userId)
+			files->Add(file);
+	}
+}
+
+Bool SSWR::OrganWeb::OrganWebEnv::UserfileDelete(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Int32 userId, Int64 startTime, Int64 endTime)
+{
+	mutUsage->ReplaceMutex(this->dataMut, true);
+	NN<DB::DBTool> db;
+	NN<UserFileInfo> file;
+	NN<WebUserInfo> user;
+	NN<SpeciesInfo> species;
+	if (!this->db.SetTo(db) || !this->userFileMap.Get(id).SetTo(file) || file->webuserId != userId ||
+		file->captureTimeTicks < startTime || file->captureTimeTicks >= endTime ||
+		!this->userMap.Get(userId).SetTo(user) || !this->spMap.Get(file->speciesId).SetTo(species))
+		return false;
+	Data::Timestamp now = Data::Timestamp::UtcNow();
+	DB::SQLBuilder sql(db);
+	sql.AppendCmdC(CSTR("update userfile set deleteTime = "));
+	sql.AppendTS(now);
+	sql.AppendCmdC(CSTR(", tagDefault = 0 where id = "));
+	sql.AppendInt32(id);
+	sql.AppendCmdC(CSTR(" and deleteTime is null"));
+	db->BeginTrans();
+	if (db->ExecuteNonQuery(sql.ToCString()) != 1 || !this->UpdateUserfileSpecies(file, species, true))
+	{
+		db->EndTrans(false);
+		return false;
+	}
+	db->EndTrans(true);
+	file->deleteTime = now;
+	file->tagDefault = false;
+	this->userFileMap.Remove(id);
+	this->deletedFileMap.Put(id, file);
+	UIntOS i = user->userFileObj.GetCount();
+	while (i-- > 0)
+	{
+		if (user->userFileObj.GetItemNoCheck(i) == file)
+		{
+			user->userFileObj.RemoveAt(i);
+			user->userFileIndex.RemoveAt(i);
+			break;
+		}
+	}
+	species->files.Remove(file);
+	return true;
+}
+
+Bool SSWR::OrganWeb::OrganWebEnv::UserfileRestore(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Int32 userId)
+{
+	mutUsage->ReplaceMutex(this->dataMut, true);
+	NN<DB::DBTool> db;
+	NN<UserFileInfo> file;
+	NN<WebUserInfo> user;
+	NN<SpeciesInfo> species;
+	if (!this->db.SetTo(db) || !this->deletedFileMap.Get(id).SetTo(file) || file->webuserId != userId ||
+		file->IsDeleteExpired(Data::Timestamp::UtcNow()) || !this->userMap.Get(userId).SetTo(user) ||
+		!this->spMap.Get(file->speciesId).SetTo(species))
+		return false;
+	DB::SQLBuilder sql(db);
+	sql.AppendCmdC(CSTR("update userfile set deleteTime = null where id = "));
+	sql.AppendInt32(id);
+	sql.AppendCmdC(CSTR(" and deleteTime is not null"));
+	db->BeginTrans();
+	if (db->ExecuteNonQuery(sql.ToCString()) != 1 || !this->UpdateUserfileSpecies(file, species, false))
+	{
+		db->EndTrans(false);
+		return false;
+	}
+	db->EndTrans(true);
+	file->deleteTime = nullptr;
+	this->deletedFileMap.Remove(id);
+	this->userFileMap.Put(id, file);
+	UIntOS i = user->userFileIndex.SortedInsert(file->captureTimeTicks);
+	user->userFileObj.Insert(i, file);
+	species->files.Add(file);
+	return true;
+}
+
 UnsafeArray<UTF8Char> SSWR::OrganWeb::OrganWebEnv::UserfileGetPath(UnsafeArray<UTF8Char> sbuff, NN<const UserFileInfo> userFile)
 {
 	Data::DateTime dt;
@@ -2387,6 +2692,7 @@ UnsafeArray<UTF8Char> SSWR::OrganWeb::OrganWebEnv::UserfileGetPath(UnsafeArray<U
 	sbuff = Text::StrInt32(sbuff, userFile->webuserId);
 	*sbuff++ = IO::Path::PATH_SEPERATOR;
 	dt.SetTicks(userFile->fileTimeTicks);
+	dt.ToUTCTime();
 	sbuff = dt.ToString(sbuff, "yyyyMM");
 	*sbuff++ = IO::Path::PATH_SEPERATOR;
 	sbuff = userFile->dataFileName->ConcatTo(sbuff);
@@ -2548,6 +2854,11 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 		if (valid && this->userMap.Get(userId).SetTo(webUser))
 		{
 			Int64 ticks = fileTime.ToTicks();
+			if (this->IsDeletedUserfileDuplicate(userId, ticks, fileType, crcVal))
+			{
+				OPTSTR_DEL(camera);
+				return 0;
+			}
 			UIntOS k;
 			IntOS si;
 			si = webUser->userFileIndex.SortedIndexOf(ticks);
@@ -2615,7 +2926,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 				if (succ)
 				{
 					DB::SQLBuilder sql(db);
-					sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, rotType, camera, locType, cropLeft, cropTop, cropRight, cropBottom, location) values ("));
+					sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, rotType, camera, locType, cropLeft, cropTop, cropRight, cropBottom, location, deleteTime) values ("));
 					sql.AppendInt32((Int32)fileType);
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendStrC(fileName);
@@ -2658,7 +2969,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 					{
 						sql.AppendNull();
 					}
-					sql.AppendCmdC(CSTR(")"));
+					sql.AppendCmdC(CSTR(", null)"));
 					if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 					{
 						userFile = MemAllocNN(UserFileInfo);
@@ -2688,6 +2999,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 						userFile->locType = locType;
 						userFile->tag = nullptr;
 						userFile->tagDefault = false;
+						userFile->deleteTime = nullptr;
 						this->userFileMap.Put(userFile->id, userFile);
 
 						NN<SpeciesInfo> species;
@@ -2770,6 +3082,11 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 		if (valid && graphImg.SetTo(nngraphImg) && this->userMap.Get(userId).SetTo(webUser))
 		{
 			Int64 ticks = 0;
+			if (this->IsDeletedUserfileDuplicate(userId, ticks, fileType, crcVal))
+			{
+				this->eng->DeleteImage(nngraphImg);
+				return 0;
+			}
 			UIntOS k;
 			IntOS si;
 			si = webUser->userFileIndex.SortedIndexOf(ticks);
@@ -2836,7 +3153,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 				if (succ)
 				{
 					DB::SQLBuilder sql(db);
-					sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, camera, location) values ("));
+					sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, camera, location, deleteTime) values ("));
 					sql.AppendInt32((Int32)fileType);
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendStrC(fileName);
@@ -2866,7 +3183,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 					{
 						sql.AppendNull();
 					}
-					sql.AppendCmdC(CSTR(")"));
+					sql.AppendCmdC(CSTR(", null)"));
 					if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 					{
 						userFile = MemAllocNN(UserFileInfo);
@@ -2896,6 +3213,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 						userFile->locType = LocType::Unknown;
 						userFile->tag = nullptr;
 						userFile->tagDefault = false;
+						userFile->deleteTime = nullptr;
 						this->userFileMap.Put(userFile->id, userFile);
 
 						NN<SpeciesInfo> species;

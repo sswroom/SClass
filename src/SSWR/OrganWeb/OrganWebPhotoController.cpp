@@ -51,6 +51,37 @@ Bool __stdcall SSWR::OrganWeb::OrganWebPhotoController::SvcPhoto(NN<Net::WebServ
 	return true;
 }
 
+Bool __stdcall SSWR::OrganWeb::OrganWebPhotoController::SvcDeletedPhoto(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+{
+	NN<OrganWebPhotoController> me = NN<OrganWebPhotoController>::ConvertFrom(parent);
+	RequestEnv env;
+	me->ParseRequestEnv(req, resp, env, false);
+	NN<WebUserInfo> user;
+	Int32 fileId;
+	UInt32 width;
+	UInt32 height;
+	if (env.user.SetTo(user) && req->GetQueryValueI32(CSTR("fileId"), fileId) &&
+		req->GetQueryValueU32(CSTR("width"), width) && req->GetQueryValueU32(CSTR("height"), height) &&
+		width > 0 && height > 0 && width <= 10000 && height <= 10000)
+	{
+		Sync::RWMutexUsage mutUsage;
+		NN<UserFileInfo> file;
+		NN<SpeciesInfo> species;
+		if (me->env->UserfileGetDeleted(mutUsage, fileId, user->id).SetTo(file) &&
+			me->env->SpeciesGet(mutUsage, file->speciesId).SetTo(species))
+		{
+			Int32 speciesId = species->speciesId;
+			Int32 cateId = species->cateId;
+			mutUsage.EndUse();
+			resp->AddCacheControl(0);
+			me->ResponsePhotoId(req, resp, env.user, env.isMobile, speciesId, cateId, width, height, fileId, true);
+			return true;
+		}
+	}
+	resp->ResponseError(req, Net::WebStatus::SC_NOT_FOUND);
+	return true;
+}
+
 Bool __stdcall SSWR::OrganWeb::OrganWebPhotoController::SvcPhotoDown(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebPhotoController> me = NN<SSWR::OrganWeb::OrganWebPhotoController>::ConvertFrom(parent);
@@ -436,7 +467,7 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhoto(NN<Net::WebServer::W
 	}
 }
 
-void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoId(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Optional<WebUserInfo> reqUser, Bool isMobile, Int32 speciesId, Int32 cateId, UInt32 imgWidth, UInt32 imgHeight, Int32 fileId)
+void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoId(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Optional<WebUserInfo> reqUser, Bool isMobile, Int32 speciesId, Int32 cateId, UInt32 imgWidth, UInt32 imgHeight, Int32 fileId, Bool deleted)
 {
 	NN<SpeciesInfo> sp;
 	UTF8Char sbuff2[512];
@@ -446,7 +477,9 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoId(NN<Net::WebServer:
 	NN<UserFileInfo> userFile;
 	Int32 rotateType = 0;
 	Sync::RWMutexUsage mutUsage;
-	if (this->env->SpeciesGet(mutUsage, speciesId).SetTo(sp) && sp->cateId == cateId && this->env->UserfileGet(mutUsage, fileId).SetTo(userFile) && userFile->speciesId == speciesId && (userFile->fileType == FileType::Image || userFile->fileType == FileType::Audio))
+	NN<WebUserInfo> owner;
+	Optional<UserFileInfo> file = deleted ? (reqUser.SetTo(owner) ? this->env->UserfileGetDeleted(mutUsage, fileId, owner->id) : Optional<UserFileInfo>(nullptr)) : this->env->UserfileGet(mutUsage, fileId);
+	if (this->env->SpeciesGet(mutUsage, speciesId).SetTo(sp) && sp->cateId == cateId && file.SetTo(userFile) && userFile->speciesId == speciesId && (userFile->fileType == FileType::Image || userFile->fileType == FileType::Audio))
 	{
 		if (sp->photoId == fileId && userFile->speciesId != sp->speciesId)
 		{
@@ -512,7 +545,8 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoId(NN<Net::WebServer:
 			UIntOS i = Text::StrLastIndexOfC(sbuff, (UIntOS)(sptr - sbuff), '.');
 			sptr = Text::StrConcatC(&sbuff[i + 1], UTF8STRC("png"));
 		}
-		mutUsage.EndUse();
+		if (!deleted)
+			mutUsage.EndUse();
 
 		NN<Media::ImageList> imgList;
 		Optional<Media::ImageList> optimgList;
@@ -702,7 +736,7 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoId(NN<Net::WebServer:
 									IO::FileStream fs({sbuff2, (UIntOS)(sptr2 - sbuff2)}, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 									buff = mstm.GetBuff(buffSize);
 									fs.Write(Data::ByteArrayR(buff, buffSize));
-									if (userFile->prevUpdated)
+									if (userFile->prevUpdated && !deleted)
 									{
 										this->env->UserFilePrevUpdated(mutUsage, userFile);
 									}
@@ -745,7 +779,7 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoId(NN<Net::WebServer:
 								IO::FileStream fs({sbuff2, (UIntOS)(sptr2 - sbuff2)}, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 								buff = mstm.GetBuff(buffSize);
 								fs.Write(Data::ByteArrayR(buff, buffSize));
-								if (userFile->prevUpdated)
+								if (userFile->prevUpdated && !deleted)
 								{
 									this->env->UserFilePrevUpdated(mutUsage, userFile);
 								}
@@ -1025,6 +1059,7 @@ SSWR::OrganWeb::OrganWebPhotoController::OrganWebPhotoController(NN<Net::WebServ
 	this->AddService(CSTR("/photo.html"), Net::WebUtil::RequestMethod::HTTP_GET, SvcPhoto);
 	this->AddService(CSTR("/photodown.html"), Net::WebUtil::RequestMethod::HTTP_GET, SvcPhotoDown);
 	this->AddService(CSTR("/img/photo"), Net::WebUtil::RequestMethod::HTTP_GET, SvcPhoto);
+	this->AddService(CSTR("/img/deletedphoto"), Net::WebUtil::RequestMethod::HTTP_GET, SvcDeletedPhoto);
 	this->AddService(CSTR("/img/photodown"), Net::WebUtil::RequestMethod::HTTP_GET, SvcPhotoDown);
 	this->AddService(CSTR("/favicon.ico"), Net::WebUtil::RequestMethod::HTTP_GET, SvcFavicon);
 }

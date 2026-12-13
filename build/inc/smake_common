@@ -46,6 +46,7 @@ test:
 @TestSignatureEC
 @TestAStruct
 @TestDateTime
+@TestOrganWebPhoto
 @TestFastStringMap
 @TestWebServerRequest
 @TestRAWIPv4Stack
@@ -1222,6 +1223,9 @@ TestAStruct:
 TestDateTime:
 @TestDateTime.o
 @ConsoleStartup.o
+TestOrganWebPhoto:
+@TestOrganWebPhoto.o
+@ConsoleStartup.o
 TestFastStringMap:
 @TestFastStringMap.o
 @ConsoleStartup.o
@@ -1685,6 +1689,7 @@ TestSignature.o: ../../main/Test/Crypto/TestSignature.cpp
 TestSignatureEC.o: ../../main/Test/Crypto/TestSignatureEC.cpp
 TestAStruct.o: ../../main/Test/Data/TestAStruct.cpp
 TestDateTime.o: ../../main/Test/Data/TestDateTime.cpp
+TestOrganWebPhoto.o: ../../main/Test/SSWR/TestOrganWebPhoto.cpp
 TestFastStringMap.o: ../../main/Test/Data/TestFastStringMap.cpp
 TestWebServerRequest.o: ../../main/Test/Net/TestWebServerRequest.cpp
 TestRAWIPv4Stack.o: ../../main/Test/Net/TestRAWIPv4Stack.cpp

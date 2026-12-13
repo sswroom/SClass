@@ -584,6 +584,83 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayDetail(NN<Net::WebSe
 
 }
 
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDeletedPhotos(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+{
+	NN<OrganWebAPIController> me = NN<OrganWebAPIController>::ConvertFrom(parent);
+	RequestEnv env;
+	me->ParseRequestEnv(req, resp, env, false);
+	NN<WebUserInfo> user;
+	if (!env.user.SetTo(user))
+	{
+		resp->ResponseError(req, Net::WebStatus::SC_UNAUTHORIZED);
+		return true;
+	}
+	Sync::RWMutexUsage mutUsage;
+	Data::ArrayListNN<UserFileInfo> files;
+	me->env->UserfileGetDeletedList(mutUsage, user->id, files);
+	Text::JSONBuilder json(Text::JSONBuilder::OT_ARRAY);
+	Data::Timestamp now = Data::Timestamp::UtcNow();
+	UIntOS i = 0;
+	while (i < files.GetCount())
+	{
+		NN<UserFileInfo> file = files.GetItemNoCheck(i++);
+		NN<SpeciesInfo> species;
+		json.ArrayBeginObject();
+		json.ObjectAddInt32(CSTR("id"), file->id);
+		json.ObjectAddStr(CSTR("oriFileName"), file->oriFileName);
+		json.ObjectAddInt32(CSTR("speciesId"), file->speciesId);
+		if (me->env->SpeciesGet(mutUsage, file->speciesId).SetTo(species))
+			json.ObjectAddInt32(CSTR("cateId"), species->cateId);
+		json.ObjectAddInt64(CSTR("captureTimeTicks"), file->captureTimeTicks);
+		json.ObjectAddInt64(CSTR("deleteTimeTicks"), file->deleteTime.ToTicks());
+		json.ObjectAddInt64(CSTR("purgeTimeTicks"), file->deleteTime.AddDay(30).ToTicks());
+		json.ObjectAddBool(CSTR("canRestore"), !file->IsDeleteExpired(now) && me->env->SpeciesGet(mutUsage, file->speciesId).NotNull());
+		json.ObjectEnd();
+	}
+	return me->ResponseJSON(req, resp, 0, json.Build());
+}
+
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDelete(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+{
+	NN<OrganWebAPIController> me = NN<OrganWebAPIController>::ConvertFrom(parent);
+	RequestEnv env;
+	me->ParseRequestEnv(req, resp, env, false);
+	NN<WebUserInfo> user;
+	Int32 id;
+	Int32 day;
+	Int32 tzQhr;
+	req->ParseHTTPForm();
+	if (env.user.SetTo(user) && req->GetHTTPFormInt32(CSTR("fileId"), id) &&
+		req->GetHTTPFormInt32(CSTR("d"), day) && req->GetHTTPFormInt32(CSTR("tzQhr"), tzQhr) &&
+		tzQhr >= -48 && tzQhr <= 56)
+	{
+		Data::DateTime dt;
+		dt.SetTicks(day * 86400000LL);
+		dt.SetTimeZoneQHR((Int8)tzQhr);
+		Sync::RWMutexUsage mutUsage;
+		if (me->env->UserfileDelete(mutUsage, id, user->id, dt.ToTicks(), dt.ToTicks() + 86400000LL))
+			return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
+	}
+	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"failed\"}"));
+}
+
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoRestore(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+{
+	NN<OrganWebAPIController> me = NN<OrganWebAPIController>::ConvertFrom(parent);
+	RequestEnv env;
+	me->ParseRequestEnv(req, resp, env, false);
+	NN<WebUserInfo> user;
+	Int32 id;
+	req->ParseHTTPForm();
+	if (env.user.SetTo(user) && req->GetHTTPFormInt32(CSTR("fileId"), id))
+	{
+		Sync::RWMutexUsage mutUsage;
+		if (me->env->UserfileRestore(mutUsage, id, user->id))
+			return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
+	}
+	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"failed\"}"));
+}
+
 Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
@@ -3748,6 +3825,9 @@ SSWR::OrganWeb::OrganWebAPIController::OrganWebAPIController(NN<Net::WebServer::
 	this->AddService(CSTR("/api/yearlist"), Net::WebUtil::RequestMethod::HTTP_GET, SvcYearList);
 	this->AddService(CSTR("/api/daylist"), Net::WebUtil::RequestMethod::HTTP_POST, SvcDayList);
 	this->AddService(CSTR("/api/daydetail"), Net::WebUtil::RequestMethod::HTTP_POST, SvcDayDetail);
+	this->AddService(CSTR("/api/deletedphotos"), Net::WebUtil::RequestMethod::HTTP_GET, SvcDeletedPhotos);
+	this->AddService(CSTR("/api/photodelete"), Net::WebUtil::RequestMethod::HTTP_POST, SvcPhotoDelete);
+	this->AddService(CSTR("/api/photorestore"), Net::WebUtil::RequestMethod::HTTP_POST, SvcPhotoRestore);
 	this->AddService(CSTR("/api/booklist"), Net::WebUtil::RequestMethod::HTTP_GET, SvcBookList);
 	this->AddService(CSTR("/api/bookselect"), Net::WebUtil::RequestMethod::HTTP_POST, SvcBookSelect);
 	this->AddService(CSTR("/api/bookunselect"), Net::WebUtil::RequestMethod::HTTP_GET, SvcBookUnselect);

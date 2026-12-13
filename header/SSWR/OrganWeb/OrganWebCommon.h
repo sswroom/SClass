@@ -110,7 +110,7 @@ namespace SSWR
 			Int32 defId;
 		};
 		
-		typedef struct
+		struct UserFileInfo
 		{
 			Int32 id;
 			FileType fileType;
@@ -135,7 +135,13 @@ namespace SSWR
 			LocType locType;
 			Optional<Text::String> tag;
 			Bool tagDefault;
-		} UserFileInfo;
+			Data::Timestamp deleteTime;
+
+			Bool IsDeleteExpired(Data::Timestamp now) const
+			{
+				return !deleteTime.IsNull() && deleteTime.AddDay(30) < now;
+			}
+		};
 
 		typedef struct
 		{
