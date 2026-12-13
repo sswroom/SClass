@@ -62,6 +62,15 @@ IntOS __stdcall UI::GUICustomDraw::FormWndProc(void *hWnd, UInt32 msg, UIntOS wP
 	case WM_LBUTTONUP:
 		me->OnMouseUp(Math::Coord2D<IntOS>((Int16)LOWORD(lParam), (Int16)HIWORD(lParam)), UI::GUIControl::MouseButton::Left);
 		return 0;
+	case WM_LBUTTONDBLCLK:
+		me->OnMouseDblClick(Math::Coord2D<IntOS>((Int16)LOWORD(lParam), (Int16)HIWORD(lParam)), UI::GUIControl::MouseButton::Left);
+		return 0;
+	case WM_RBUTTONDBLCLK:
+		me->OnMouseDblClick(Math::Coord2D<IntOS>((Int16)LOWORD(lParam), (Int16)HIWORD(lParam)), UI::GUIControl::MouseButton::Right);
+		return 0;
+	case WM_MBUTTONDBLCLK:
+		me->OnMouseDblClick(Math::Coord2D<IntOS>((Int16)LOWORD(lParam), (Int16)HIWORD(lParam)), UI::GUIControl::MouseButton::Middle);
+		return 0;
 	case WM_MOUSEMOVE:
 		me->OnMouseMove(Math::Coord2D<IntOS>((Int16)LOWORD(lParam), (Int16)HIWORD(lParam)));
 		return 0;
@@ -179,7 +188,7 @@ IntOS __stdcall UI::GUICustomDraw::FormWndProc(void *hWnd, UInt32 msg, UIntOS wP
 void UI::GUICustomDraw::Init(Optional<InstanceHandle> hInst)
 {
 	WNDCLASSW wc;
-    wc.style = 0; 
+    wc.style = CS_DBLCLKS;
 	wc.lpfnWndProc = (WNDPROC)UI::GUICustomDraw::FormWndProc; 
     wc.cbClsExtra = 0; 
     wc.cbWndExtra = 0; 
@@ -273,6 +282,10 @@ UI::EventState UI::GUICustomDraw::OnMouseDown(Math::Coord2D<IntOS> scnPos, Mouse
 UI::EventState UI::GUICustomDraw::OnMouseUp(Math::Coord2D<IntOS> scnPos, MouseButton btn)
 {
 	return UI::EventState::ContinueEvent;
+}
+
+void UI::GUICustomDraw::OnMouseDblClick(Math::Coord2D<IntOS> scnPos, MouseButton btn)
+{
 }
 
 void UI::GUICustomDraw::OnMouseMove(Math::Coord2D<IntOS> scnPos)

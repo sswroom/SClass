@@ -8,6 +8,10 @@
 #include "Sync/SimpleThread.h"
 #include <errno.h>
 
+#ifndef ESHUTDOWN
+#define ESHUTDOWN ENOTCONN
+#endif
+
 struct Net::RAWSocketFactory::Datagram
 {
 	UInt32 ip;

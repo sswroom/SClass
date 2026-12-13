@@ -42,6 +42,7 @@ namespace UI
 
 		virtual UI::EventState OnMouseDown(Math::Coord2D<IntOS> scnPos, MouseButton btn);
 		virtual UI::EventState OnMouseUp(Math::Coord2D<IntOS> scnPos, MouseButton btn);
+		virtual void OnMouseDblClick(Math::Coord2D<IntOS> scnPos, MouseButton btn);
 		virtual void OnMouseMove(Math::Coord2D<IntOS> scnPos);
 		virtual UI::EventState OnMouseWheel(Math::Coord2D<IntOS> scnPos, Int32 delta);
 		virtual void OnGestureBegin(Math::Coord2D<IntOS> scnPos, UInt64 dist);

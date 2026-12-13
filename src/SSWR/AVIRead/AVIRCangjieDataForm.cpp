@@ -9,6 +9,7 @@
 #include "UI/GUICustomDraw.h"
 #include "UI/GUIFileDialog.h"
 #include "UI/GUIFontDialog.h"
+#include "UI/Clipboard.h"
 
 enum
 {
@@ -77,6 +78,25 @@ namespace SSWR
 						this->form->SelectChar(charCode);
 				}
 				return UI::EventState::ContinueEvent;
+			}
+
+			virtual void OnMouseDblClick(Math::Coord2D<IntOS> pos, MouseButton btn)
+			{
+				Math::Size2D<UIntOS> size = this->GetSizeP();
+				if (btn == MouseButton::Left && pos.x >= 0 && pos.y >= 0 && (UIntOS)pos.x < size.x && (UIntOS)pos.y < size.y && size.x && size.y)
+				{
+					UInt32 col = (UInt32)((UIntOS)pos.x * 16 / size.x);
+					UInt32 row = (UInt32)((UIntOS)pos.y * 16 / size.y);
+					UInt32 charCode = (this->selectedChar & 0xFFFF00) + row * 16 + col;
+					this->form->SelectChar(charCode);
+					if (charCode >= 0x20 && charCode <= 0x10ffff && !(charCode >= 0x7f && charCode <= 0x9f) && !(charCode >= 0xd800 && charCode <= 0xdfff))
+					{
+						UTF8Char buff[32];
+						UnsafeArray<UTF8Char> end = Text::StrWriteChar(buff, (UTF32Char)charCode);
+						*end = 0;
+						UI::Clipboard::SetString(this->form->GetHandle(), CSTRP(buff, end));
+					}
+				}
 			}
 
 			virtual UI::EventState OnKeyDown(UI::GUIControl::GUIKey key)

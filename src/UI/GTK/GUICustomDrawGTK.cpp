@@ -41,7 +41,7 @@ gboolean GUICustomDraw_OnMouseDown(GtkWidget *widget, GdkEvent *event, gpointer 
 {
 	UI::GUICustomDraw *me = (UI::GUICustomDraw*)data;
 	GdkEventButton *evt = (GdkEventButton*)event;
-	if (evt->type == GDK_BUTTON_PRESS)
+	if (evt->type == GDK_BUTTON_PRESS || evt->type == GDK_2BUTTON_PRESS)
 	{
 		UI::GUIControl::MouseButton btn;
 		switch (evt->button)
@@ -63,7 +63,11 @@ gboolean GUICustomDraw_OnMouseDown(GtkWidget *widget, GdkEvent *event, gpointer 
 				btn = UI::GUIControl::MouseButton::X2;
 				break;
 		}
-		me->OnMouseDown(Math::Coord2D<IntOS>(Double2IntOS(evt->x), Double2IntOS(evt->y)), btn);
+		Math::Coord2D<IntOS> pos(Double2IntOS(evt->x), Double2IntOS(evt->y));
+		if (evt->type == GDK_2BUTTON_PRESS)
+			me->OnMouseDblClick(pos, btn);
+		else
+			me->OnMouseDown(pos, btn);
 	}
 	return false;
 }
@@ -356,6 +360,10 @@ UI::EventState UI::GUICustomDraw::OnMouseDown(Math::Coord2D<IntOS> scnPos, Mouse
 UI::EventState UI::GUICustomDraw::OnMouseUp(Math::Coord2D<IntOS> scnPos, MouseButton btn)
 {
 	return UI::EventState::ContinueEvent;
+}
+
+void UI::GUICustomDraw::OnMouseDblClick(Math::Coord2D<IntOS> scnPos, MouseButton btn)
+{
 }
 
 void UI::GUICustomDraw::OnMouseMove(Math::Coord2D<IntOS> scnPos)
