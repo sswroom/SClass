@@ -321,6 +321,11 @@ void UI::GUICustomDraw::OnJSAxis(IntOS axis1, IntOS axis2, IntOS axis3, IntOS ax
 {
 }
 
+Bool UI::GUICustomDraw::IsControlDown() const
+{
+	return (GetAsyncKeyState(VK_CONTROL) & 0x8000) != 0;
+}
+
 UI::EventState UI::GUICustomDraw::OnKeyDown(UI::GUIControl::GUIKey key)
 {
 	return UI::EventState::ContinueEvent;

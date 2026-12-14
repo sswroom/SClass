@@ -399,6 +399,12 @@ void UI::GUICustomDraw::OnJSAxis(IntOS axis1, IntOS axis2, IntOS axis3, IntOS ax
 {
 }
 
+Bool UI::GUICustomDraw::IsControlDown() const
+{
+	GdkModifierType state;
+	return gtk_get_current_event_state(&state) && (state & GDK_CONTROL_MASK) != 0;
+}
+
 UI::EventState UI::GUICustomDraw::OnKeyDown(UI::GUIControl::GUIKey key)
 {
 	return UI::EventState::ContinueEvent;

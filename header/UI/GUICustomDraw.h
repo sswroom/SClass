@@ -51,6 +51,7 @@ namespace UI
 		virtual void OnJSButtonDown(IntOS buttonId);
 		virtual void OnJSButtonUp(IntOS buttonId);
 		virtual void OnJSAxis(IntOS axis1, IntOS axis2, IntOS axis3, IntOS axis4);
+		Bool IsControlDown() const;
 		virtual UI::EventState OnKeyDown(UI::GUIControl::GUIKey key); //true = handled
 
 		virtual void OnTimerTick();

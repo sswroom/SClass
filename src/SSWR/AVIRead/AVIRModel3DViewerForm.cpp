@@ -41,6 +41,8 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 	Math::Coord2D<IntOS> lastMouse;
 	Double yaw;
 	Double pitch;
+	Double panX;
+	Double panY;
 	Double zoom;
 	NN<Media::Engine3D> engine3d;
 	Optional<Media::Engine3DScene> scene;
@@ -76,7 +78,6 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 		camera.fovDeg = 45;
 		camera.hAngle = this->yaw;
 		camera.vAngle = this->pitch;
-		camera.targetPos = centerPt;
 		Math::Size2D<UInt32> frameSize((UInt32)dimg->GetWidth(), (UInt32)dimg->GetHeight());
 		if (frameSize.x == 0 || frameSize.y == 0)
 			return false;
@@ -84,7 +85,15 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 		Double fitRatio = Math_Min(1.0, aspect);
 		Double camDist = extent * 0.5 / (Math_Tan(camera.fovDeg * Math::PI / 360.0) * 0.76 * fitRatio * this->zoom);
 		Double cosPitch = Math_Cos(this->pitch);
-		camera.camPos = centerPt + Math::Vector3D(camDist * cosPitch * Math_Cos(this->yaw), camDist * cosPitch * Math_Sin(this->yaw), camDist * Math_Sin(this->pitch));
+		Double sinYaw = Math_Sin(this->yaw);
+		Double cosYaw = Math_Cos(this->yaw);
+		Double sinPitch = Math_Sin(this->pitch);
+		Double worldPerPixel = extent / (frameSize.y * 0.76 * fitRatio * this->zoom);
+		Math::Vector3D right(-sinYaw, cosYaw, 0);
+		Math::Vector3D up(-cosYaw * sinPitch, -sinYaw * sinPitch, cosPitch);
+		centerPt = centerPt - right * (this->panX * worldPerPixel) + up * (this->panY * worldPerPixel);
+		camera.targetPos = centerPt;
+		camera.camPos = centerPt + Math::Vector3D(camDist * cosPitch * cosYaw, camDist * cosPitch * sinYaw, camDist * sinPitch);
 
 		if (!this->engine3d->BeginFrame(scene, frameSize))
 			return false;
@@ -153,10 +162,18 @@ protected:
 		if (this->mouseDown)
 		{
 			Math::Coord2D<IntOS> diff = scnPos - this->lastMouse;
-			this->yaw += IntOS2Double(diff.x) * 0.01;
-			this->pitch += IntOS2Double(diff.y) * 0.01;
-			if (this->pitch < -1.5) this->pitch = -1.5;
-			if (this->pitch > 1.5) this->pitch = 1.5;
+			if (this->IsControlDown())
+			{
+				this->yaw += IntOS2Double(diff.x) * 0.01;
+				this->pitch += IntOS2Double(diff.y) * 0.01;
+				if (this->pitch < -1.5) this->pitch = -1.5;
+				if (this->pitch > 1.5) this->pitch = 1.5;
+			}
+			else
+			{
+				this->panX += IntOS2Double(diff.x);
+				this->panY += IntOS2Double(diff.y);
+			}
 			this->lastMouse = scnPos;
 			this->Redraw();
 		}
@@ -241,7 +258,7 @@ protected:
 				vx[j] = rx;
 				vy[j] = ry * cosPitch - pts[j].GetZ() * sinPitch;
 				vz[j] = ry * sinPitch + pts[j].GetZ() * cosPitch;
-				viewTri.points[j] = Math::Coord2DDbl(screenCX + rx * scale, screenCY - vy[j] * scale);
+				viewTri.points[j] = Math::Coord2DDbl(screenCX + this->panX + rx * scale, screenCY + this->panY - vy[j] * scale);
 				j++;
 			}
 			viewTri.depth = (vz[0] + vz[1] + vz[2]) / 3.0;
@@ -338,6 +355,8 @@ public:
 		this->lastMouse = Math::Coord2D<IntOS>(0, 0);
 		this->yaw = 0.65;
 		this->pitch = 0.45;
+		this->panX = 0;
+		this->panY = 0;
 		this->zoom = 1;
 		this->frameCount = 0;
 		this->viewTris = nullptr;
