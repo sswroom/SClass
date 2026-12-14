@@ -1,6 +1,5 @@
 #include "Stdafx.h"
 #include <string.h>
-#include "Data/Sort/ArtificialQuickSort.h"
 #include "Math/Math_C.h"
 #include "Media/VulkanEngine.h"
 
@@ -72,6 +71,11 @@ public:
 	VkImage *images;
 	VkImageView *imageViews;
 	VkFramebuffer *framebuffers;
+	VkImage *depthImages;
+	VkDeviceMemory *depthImageMemory;
+	VkImageView *depthImageViews;
+	VkFormat depthFmt;
+	Bool swapchainReady;
 
 	VkRenderPass renderPass;
 	VkPipelineLayout pipelineLayout;
@@ -88,6 +92,10 @@ public:
 	VulkanDrawVertex *drawVertices;
 	UInt32 drawVertCnt;
 	UInt32 drawVertCap;
+	const Math::Model3D *modelSource;
+	UIntOS modelTriangleCount;
+	Bool modelMeshReady;
+	Math::Vector3D modelOrigin;
 
 	VulkanEngineScene(Optional<ControlHandle> ctrlHdl)
 	{
@@ -109,6 +117,11 @@ public:
 		this->images = nullptr;
 		this->imageViews = nullptr;
 		this->framebuffers = nullptr;
+		this->depthImages = nullptr;
+		this->depthImageMemory = nullptr;
+		this->depthImageViews = nullptr;
+		this->depthFmt = VK_FORMAT_UNDEFINED;
+		this->swapchainReady = false;
 		this->renderPass = VK_NULL_HANDLE;
 		this->pipelineLayout = VK_NULL_HANDLE;
 		this->pipeline = VK_NULL_HANDLE;
@@ -123,6 +136,10 @@ public:
 		this->drawVertices = nullptr;
 		this->drawVertCnt = 0;
 		this->drawVertCap = 0;
+		this->modelSource = nullptr;
+		this->modelTriangleCount = 0;
+		this->modelMeshReady = false;
+		this->modelOrigin = Math::Vector3D(0, 0, 0);
 	}
 
 	void ClearSceneMesh()
@@ -171,6 +188,7 @@ public:
 
 	void ReleaseSwapchainResources()
 	{
+		this->swapchainReady = false;
 		UInt32 i;
 		if (this->device != VK_NULL_HANDLE)
 		{
@@ -180,6 +198,22 @@ public:
 				if (this->framebuffers && this->framebuffers[i] != VK_NULL_HANDLE)
 				{
 					vkDestroyFramebuffer(this->device, this->framebuffers[i], nullptr);
+				}
+			}
+			i = this->imageCnt;
+			while (i-- > 0)
+			{
+				if (this->depthImageViews && this->depthImageViews[i] != VK_NULL_HANDLE)
+				{
+					vkDestroyImageView(this->device, this->depthImageViews[i], nullptr);
+				}
+				if (this->depthImages && this->depthImages[i] != VK_NULL_HANDLE)
+				{
+					vkDestroyImage(this->device, this->depthImages[i], nullptr);
+				}
+				if (this->depthImageMemory && this->depthImageMemory[i] != VK_NULL_HANDLE)
+				{
+					vkFreeMemory(this->device, this->depthImageMemory[i], nullptr);
 				}
 			}
 			i = this->imageCnt;
@@ -211,6 +245,21 @@ public:
 		{
 			delete [] this->framebuffers;
 			this->framebuffers = nullptr;
+		}
+		if (this->depthImages)
+		{
+			delete [] this->depthImages;
+			this->depthImages = nullptr;
+		}
+		if (this->depthImageMemory)
+		{
+			delete [] this->depthImageMemory;
+			this->depthImageMemory = nullptr;
+		}
+		if (this->depthImageViews)
+		{
+			delete [] this->depthImageViews;
+			this->depthImageViews = nullptr;
 		}
 		if (this->cmdBuffers)
 		{
@@ -289,6 +338,10 @@ public:
 			delete [] this->drawVertices;
 			this->drawVertices = nullptr;
 		}
+		this->modelSource = nullptr;
+		this->modelTriangleCount = 0;
+		this->modelMeshReady = false;
+		this->modelOrigin = Math::Vector3D(0, 0, 0);
 		this->drawVertCnt = 0;
 		this->drawVertCap = 0;
 	}
@@ -316,6 +369,25 @@ static UInt32 VulkanFindMemoryType(NN<VulkanEngineScene> scene, UInt32 typeBits,
 	(void)props;
 	return 0xffffffff;
 #endif
+}
+
+static VkFormat VulkanFindDepthFormat(NN<VulkanEngineScene> scene)
+{
+#if HAS_VULKAN_HEADER && defined(__linux__) && defined(GDK_WINDOWING_X11)
+	VkFormat formats[] = {VK_FORMAT_D32_SFLOAT, VK_FORMAT_D16_UNORM};
+	UIntOS i = 0;
+	while (i < 2)
+	{
+		VkFormatProperties props;
+		vkGetPhysicalDeviceFormatProperties(scene->phyDev, formats[i], &props);
+		if ((props.optimalTilingFeatures & VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT) != 0)
+			return formats[i];
+		i++;
+	}
+#else
+	(void)scene;
+#endif
+	return VK_FORMAT_UNDEFINED;
 }
 
 static Bool VulkanCompileShaderModule(NN<VulkanEngineScene> scene, Int32 shaderKind, const Char *source, const Char *fileName, VkShaderModule *shaderModule)
@@ -368,10 +440,11 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 		"#version 450\n"
 		"layout(location=0) in vec3 inPos;\n"
 		"layout(location=1) in vec3 inColor;\n"
+		"layout(push_constant) uniform Transform { mat4 matrix; } transform;\n"
 		"layout(location=0) out vec3 outColor;\n"
 		"void main()\n"
 		"{\n"
-		"    gl_Position = vec4(inPos, 1.0);\n"
+		"    gl_Position = transform.matrix * vec4(inPos, 1.0);\n"
 		"    outColor = inColor;\n"
 		"}\n";
 
@@ -452,6 +525,12 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 	ms.sType = VK_STRUCTURE_TYPE_PIPELINE_MULTISAMPLE_STATE_CREATE_INFO;
 	ms.rasterizationSamples = VK_SAMPLE_COUNT_1_BIT;
 
+	VkPipelineDepthStencilStateCreateInfo ds = {};
+	ds.sType = VK_STRUCTURE_TYPE_PIPELINE_DEPTH_STENCIL_STATE_CREATE_INFO;
+	ds.depthTestEnable = VK_TRUE;
+	ds.depthWriteEnable = VK_TRUE;
+	ds.depthCompareOp = VK_COMPARE_OP_LESS;
+
 	VkPipelineColorBlendAttachmentState cba = {};
 	cba.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
 
@@ -468,6 +547,12 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 
 	VkPipelineLayoutCreateInfo plCI = {};
 	plCI.sType = VK_STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO;
+	VkPushConstantRange pcRange = {};
+	pcRange.stageFlags = VK_SHADER_STAGE_VERTEX_BIT;
+	pcRange.offset = 0;
+	pcRange.size = sizeof(float) * 16;
+	plCI.pushConstantRangeCount = 1;
+	plCI.pPushConstantRanges = &pcRange;
 	if (vkCreatePipelineLayout(scene->device, &plCI, nullptr, &scene->pipelineLayout) != VK_SUCCESS)
 	{
 		vkDestroyShaderModule(scene->device, vertMod, nullptr);
@@ -484,6 +569,7 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 	gpCI.pViewportState = &vp;
 	gpCI.pRasterizationState = &rs;
 	gpCI.pMultisampleState = &ms;
+	gpCI.pDepthStencilState = &ds;
 	gpCI.pColorBlendState = &cb;
 	gpCI.pDynamicState = &dyn;
 	gpCI.layout = scene->pipelineLayout;
@@ -724,29 +810,48 @@ static Bool VulkanInitScene(NN<VulkanEngineScene> scene)
 	vkGetDeviceQueue(scene->device, scene->gfxQueueFamily, 0, &scene->gfxQueue);
 	vkGetDeviceQueue(scene->device, scene->presentQueueFamily, 0, &scene->presentQueue);
 
-	VkAttachmentDescription colorAttach = {};
-	colorAttach.format = VK_FORMAT_B8G8R8A8_UNORM;
-	colorAttach.samples = VK_SAMPLE_COUNT_1_BIT;
-	colorAttach.loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
-	colorAttach.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
-	colorAttach.stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
-	colorAttach.stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
-	colorAttach.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
-	colorAttach.finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+	scene->depthFmt = VulkanFindDepthFormat(scene);
+	if (scene->depthFmt == VK_FORMAT_UNDEFINED)
+	{
+		scene->ReleaseAll();
+		return false;
+	}
+
+	VkAttachmentDescription attachments[2] = {};
+	attachments[0].format = VK_FORMAT_B8G8R8A8_UNORM;
+	attachments[0].samples = VK_SAMPLE_COUNT_1_BIT;
+	attachments[0].loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+	attachments[0].storeOp = VK_ATTACHMENT_STORE_OP_STORE;
+	attachments[0].stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+	attachments[0].stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
+	attachments[0].initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+	attachments[0].finalLayout = VK_IMAGE_LAYOUT_PRESENT_SRC_KHR;
+	attachments[1].format = scene->depthFmt;
+	attachments[1].samples = VK_SAMPLE_COUNT_1_BIT;
+	attachments[1].loadOp = VK_ATTACHMENT_LOAD_OP_CLEAR;
+	attachments[1].storeOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
+	attachments[1].stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+	attachments[1].stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
+	attachments[1].initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+	attachments[1].finalLayout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
 
 	VkAttachmentReference colorRef = {};
 	colorRef.attachment = 0;
 	colorRef.layout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
+	VkAttachmentReference depthRef = {};
+	depthRef.attachment = 1;
+	depthRef.layout = VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL;
 
 	VkSubpassDescription subpass = {};
 	subpass.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
 	subpass.colorAttachmentCount = 1;
 	subpass.pColorAttachments = &colorRef;
+	subpass.pDepthStencilAttachment = &depthRef;
 
 	VkRenderPassCreateInfo rpCI = {};
 	rpCI.sType = VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO;
-	rpCI.attachmentCount = 1;
-	rpCI.pAttachments = &colorAttach;
+	rpCI.attachmentCount = 2;
+	rpCI.pAttachments = attachments;
 	rpCI.subpassCount = 1;
 	rpCI.pSubpasses = &subpass;
 	if (vkCreateRenderPass(scene->device, &rpCI, nullptr, &scene->renderPass) != VK_SUCCESS)
@@ -910,10 +1015,13 @@ static Bool VulkanCreateSwapchain(NN<VulkanEngineScene> scene, Math::Size2D<UInt
 	vkGetSwapchainImagesKHR(scene->device, scene->swapchain, &scene->imageCnt, nullptr);
 	if (scene->imageCnt == 0)
 		return false;
-	scene->images = new VkImage[scene->imageCnt];
-	scene->imageViews = new VkImageView[scene->imageCnt];
-	scene->framebuffers = new VkFramebuffer[scene->imageCnt];
-	scene->cmdBuffers = new VkCommandBuffer[scene->imageCnt];
+	scene->images = new VkImage[scene->imageCnt]();
+	scene->imageViews = new VkImageView[scene->imageCnt]();
+	scene->framebuffers = new VkFramebuffer[scene->imageCnt]();
+	scene->cmdBuffers = new VkCommandBuffer[scene->imageCnt]();
+	scene->depthImages = new VkImage[scene->imageCnt]();
+	scene->depthImageMemory = new VkDeviceMemory[scene->imageCnt]();
+	scene->depthImageViews = new VkImageView[scene->imageCnt]();
 	vkGetSwapchainImagesKHR(scene->device, scene->swapchain, &scene->imageCnt, scene->images);
 
 	i = 0;
@@ -936,11 +1044,55 @@ static Bool VulkanCreateSwapchain(NN<VulkanEngineScene> scene, Math::Size2D<UInt
 		if (vkCreateImageView(scene->device, &ivCI, nullptr, &scene->imageViews[i]) != VK_SUCCESS)
 			return false;
 
-		VkImageView fbAtt[1] = {scene->imageViews[i]};
+		VkImageCreateInfo depthImageCI = {};
+		depthImageCI.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+		depthImageCI.imageType = VK_IMAGE_TYPE_2D;
+		depthImageCI.format = scene->depthFmt;
+		depthImageCI.extent.width = scene->extent.width;
+		depthImageCI.extent.height = scene->extent.height;
+		depthImageCI.extent.depth = 1;
+		depthImageCI.mipLevels = 1;
+		depthImageCI.arrayLayers = 1;
+		depthImageCI.samples = VK_SAMPLE_COUNT_1_BIT;
+		depthImageCI.tiling = VK_IMAGE_TILING_OPTIMAL;
+		depthImageCI.usage = VK_IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT;
+		depthImageCI.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+		depthImageCI.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+		if (vkCreateImage(scene->device, &depthImageCI, nullptr, &scene->depthImages[i]) != VK_SUCCESS)
+			return false;
+
+		VkMemoryRequirements depthMemReq;
+		vkGetImageMemoryRequirements(scene->device, scene->depthImages[i], &depthMemReq);
+		UInt32 depthMemType = VulkanFindMemoryType(scene, depthMemReq.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+		if (depthMemType == 0xffffffff)
+			return false;
+		VkMemoryAllocateInfo depthMemAI = {};
+		depthMemAI.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+		depthMemAI.allocationSize = depthMemReq.size;
+		depthMemAI.memoryTypeIndex = depthMemType;
+		if (vkAllocateMemory(scene->device, &depthMemAI, nullptr, &scene->depthImageMemory[i]) != VK_SUCCESS)
+			return false;
+		if (vkBindImageMemory(scene->device, scene->depthImages[i], scene->depthImageMemory[i], 0) != VK_SUCCESS)
+			return false;
+
+		VkImageViewCreateInfo depthViewCI = {};
+		depthViewCI.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
+		depthViewCI.image = scene->depthImages[i];
+		depthViewCI.viewType = VK_IMAGE_VIEW_TYPE_2D;
+		depthViewCI.format = scene->depthFmt;
+		depthViewCI.subresourceRange.aspectMask = VK_IMAGE_ASPECT_DEPTH_BIT;
+		depthViewCI.subresourceRange.baseMipLevel = 0;
+		depthViewCI.subresourceRange.levelCount = 1;
+		depthViewCI.subresourceRange.baseArrayLayer = 0;
+		depthViewCI.subresourceRange.layerCount = 1;
+		if (vkCreateImageView(scene->device, &depthViewCI, nullptr, &scene->depthImageViews[i]) != VK_SUCCESS)
+			return false;
+
+		VkImageView fbAtt[2] = {scene->imageViews[i], scene->depthImageViews[i]};
 		VkFramebufferCreateInfo fbCI = {};
 		fbCI.sType = VK_STRUCTURE_TYPE_FRAMEBUFFER_CREATE_INFO;
 		fbCI.renderPass = scene->renderPass;
-		fbCI.attachmentCount = 1;
+		fbCI.attachmentCount = 2;
 		fbCI.pAttachments = fbAtt;
 		fbCI.width = scene->extent.width;
 		fbCI.height = scene->extent.height;
@@ -958,6 +1110,7 @@ static Bool VulkanCreateSwapchain(NN<VulkanEngineScene> scene, Math::Size2D<UInt
 	if (vkAllocateCommandBuffers(scene->device, &cbAI, scene->cmdBuffers) != VK_SUCCESS)
 		return false;
 
+	scene->swapchainReady = true;
 	return true;
 #else
 	(void)scene;
@@ -1018,6 +1171,64 @@ static Bool VulkanProjectPoint(
 	*outX = (float)ndcX;
 	*outY = (float)ndcY;
 	*outZ = (float)ndcZ;
+	return true;
+}
+
+static Bool VulkanBuildCameraTransform(const Media::Engine3D::CameraState &camera, Double aspect, Math::Vector3D modelOrigin, float (&transform)[16])
+{
+	Math::Vector3D forward = camera.targetPos - camera.camPos;
+	Double forwardLen = forward.GetLength();
+	if (forwardLen < 0.000001)
+		return false;
+	forward = forward / forwardLen;
+
+	Math::Vector3D right = forward.CrossProduct(Math::Vector3D(0, 0, 1));
+	Double rightLen = right.GetLength();
+	if (rightLen < 0.000001)
+	{
+		right = Math::Vector3D(1, 0, 0);
+	}
+	else
+	{
+		right = right / rightLen;
+	}
+	Math::Vector3D up = right.CrossProduct(forward);
+	Double upLen = up.GetLength();
+	if (upLen < 0.000001)
+		return false;
+	up = up / upLen;
+
+	if (aspect <= 0.0)
+		aspect = 1.0;
+	Double tanHalfFov = Math_Tan(camera.fovDeg * Math::PI / 360.0);
+	if (tanHalfFov < 0.0001)
+		tanHalfFov = 0.0001;
+	Double camDistance = (camera.camPos - camera.targetPos).GetLength();
+	Double nearZ = Math_Max(0.000001, camDistance * 0.01);
+	Double farZ = Math_Max(nearZ * 2.0, camDistance * 10.0);
+	Double depthScale = farZ / (farZ - nearZ);
+	Double depthOffset = -farZ * nearZ / (farZ - nearZ);
+	Math::Vector3D relativeCamPos = camera.camPos - modelOrigin;
+	Double camRight = relativeCamPos.DotProduct(right);
+	Double camUp = relativeCamPos.DotProduct(up);
+	Double camForward = relativeCamPos.DotProduct(forward);
+
+	transform[0] = (float)(right.GetX() / (tanHalfFov * aspect));
+	transform[1] = (float)(-up.GetX() / tanHalfFov);
+	transform[2] = (float)(depthScale * forward.GetX());
+	transform[3] = (float)forward.GetX();
+	transform[4] = (float)(right.GetY() / (tanHalfFov * aspect));
+	transform[5] = (float)(-up.GetY() / tanHalfFov);
+	transform[6] = (float)(depthScale * forward.GetY());
+	transform[7] = (float)forward.GetY();
+	transform[8] = (float)(right.GetZ() / (tanHalfFov * aspect));
+	transform[9] = (float)(-up.GetZ() / tanHalfFov);
+	transform[10] = (float)(depthScale * forward.GetZ());
+	transform[11] = (float)forward.GetZ();
+	transform[12] = (float)(-camRight / (tanHalfFov * aspect));
+	transform[13] = (float)(camUp / tanHalfFov);
+	transform[14] = (float)(depthOffset - depthScale * camForward);
+	transform[15] = (float)-camForward;
 	return true;
 }
 
@@ -1154,93 +1365,51 @@ static Bool VulkanBuildSceneMesh(
 	return true;
 }
 
-class VulkanModelTriangle
-{
-public:
-	Math::Vector3D points[3];
-	Double depth;
-	Double light;
-};
-
-class VulkanModelTriangleComparator : public Data::Comparator<NN<VulkanModelTriangle>>
-{
-public:
-	virtual IntOS Compare(NN<VulkanModelTriangle> a, NN<VulkanModelTriangle> b) const
-	{
-		if (a->depth > b->depth) return -1;
-		if (a->depth < b->depth) return 1;
-		return 0;
-	}
-};
-
 static Bool VulkanBuildModelMesh(
 	NN<VulkanEngineScene> scene,
-	const Media::Engine3D::CameraState &camera,
 	NN<const Math::Model3D> model)
 {
 	scene->ClearSceneMesh();
-	Math::Vector3D forward = (camera.targetPos - camera.camPos).Normalized();
-	Data::ArrayListNN<VulkanModelTriangle> triangles;
-	UIntOS i = 0;
 	UIntOS triCount = model->GetCount();
+	if (triCount > 0xffffffffU / 3)
+		return false;
+	if (triCount > 0)
+	{
+		Math::Vector3D minPt;
+		Math::Vector3D maxPt;
+		model->GetBounds(minPt, maxPt);
+		scene->modelOrigin = (minPt + maxPt) * 0.5;
+	}
+	else
+	{
+		scene->modelOrigin = Math::Vector3D(0, 0, 0);
+	}
+	if (!scene->EnsureSceneMeshCapacity((UInt32)triCount * 3))
+		return false;
+	UIntOS i = 0;
 	while (i < triCount)
 	{
 		NN<Math::Model3D::Triangle> modelTri = NN<Math::Model3D::Triangle>::ConvertFrom(model->GetItemNoCheck(i));
-		NN<VulkanModelTriangle> tri;
-		NEW_CLASSNN(tri, VulkanModelTriangle());
-		tri->points[0] = modelTri->pt1;
-		tri->points[1] = modelTri->pt2;
-		tri->points[2] = modelTri->pt3;
-		Math::Vector3D center = (tri->points[0] + tri->points[1] + tri->points[2]) / 3.0;
-		tri->depth = (center - camera.camPos).DotProduct(forward);
-		Math::Vector3D normal = (tri->points[1] - tri->points[0]).CrossProduct(tri->points[2] - tri->points[0]);
+		Math::Vector3D normal = (modelTri->pt2 - modelTri->pt1).CrossProduct(modelTri->pt3 - modelTri->pt1);
 		Double normalLen = normal.GetLength();
 		Double light = normalLen > 1e-20 ? std::abs((normal.GetX() * 0.25 - normal.GetY() * 0.35 + normal.GetZ() * 0.9) / normalLen) : 0.3;
-		tri->light = 0.30 + 0.65 * light;
-		triangles.Add(tri);
+		UInt32 level = (UInt32)(96 + light * 150.0);
+		if (level > 246)
+			level = 246;
+		float red = (float)level / 255.0f;
+		float green = (float)(level + 9) / 255.0f;
+		float blue = (float)(level + 3) / 255.0f;
+		VulkanDrawVertex v0 = {(float)(modelTri->pt1.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt1.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt1.GetZ() - scene->modelOrigin.GetZ()), red, green, blue};
+		VulkanDrawVertex v1 = {(float)(modelTri->pt2.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt2.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt2.GetZ() - scene->modelOrigin.GetZ()), red, green, blue};
+		VulkanDrawVertex v2 = {(float)(modelTri->pt3.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt3.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt3.GetZ() - scene->modelOrigin.GetZ()), red, green, blue};
+		if (!scene->AddTriangle(v0, v1, v2))
+			return false;
 		i++;
 	}
-
-	VulkanModelTriangleComparator comparator;
-	if (triangles.GetCount() > 1)
-	{
-		Data::Sort::ArtificialQuickSort::Sort<NN<VulkanModelTriangle>>(triangles, comparator);
-	}
-
-	Double aspect = scene->extent.height == 0 ? 1.0 : (Double)scene->extent.width / scene->extent.height;
-	i = 0;
-	triCount = triangles.GetCount();
-	while (i < triCount)
-	{
-		NN<VulkanModelTriangle> tri = triangles.GetItemNoCheck(i);
-		VulkanDrawVertex vertices[3];
-		if (VulkanProjectPoint(camera, tri->points[0], aspect, &vertices[0].x, &vertices[0].y, &vertices[0].z) &&
-			VulkanProjectPoint(camera, tri->points[1], aspect, &vertices[1].x, &vertices[1].y, &vertices[1].z) &&
-			VulkanProjectPoint(camera, tri->points[2], aspect, &vertices[2].x, &vertices[2].y, &vertices[2].z))
-		{
-			UInt32 level = (UInt32)(96 + (tri->light - 0.30) / 0.65 * 150.0);
-			if (level > 246)
-				level = 246;
-			float red = (float)level / 255.0f;
-			float green = (float)(level + 9) / 255.0f;
-			float blue = (float)(level + 3) / 255.0f;
-			UIntOS j = 0;
-			while (j < 3)
-			{
-				vertices[j].r = red;
-				vertices[j].g = green;
-				vertices[j].b = blue;
-				j++;
-			}
-			scene->AddTriangle(vertices[0], vertices[1], vertices[2]);
-		}
-		i++;
-	}
-	triangles.DeleteAll();
 	return true;
 }
 
-static Bool VulkanDrawFrame(NN<VulkanEngineScene> scene, float clearR, float clearG, float clearB)
+static Bool VulkanDrawFrame(NN<VulkanEngineScene> scene, float clearR, float clearG, float clearB, const float (&transform)[16])
 {
 #if HAS_VULKAN_HEADER && defined(__linux__) && defined(GDK_WINDOWING_X11)
 	if (scene->swapchain == VK_NULL_HANDLE)
@@ -1263,11 +1432,12 @@ static Bool VulkanDrawFrame(NN<VulkanEngineScene> scene, float clearR, float cle
 	cbBI.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
 	vkBeginCommandBuffer(scene->cmdBuffers[imageIndex], &cbBI);
 
-	VkClearValue cv = {};
-	cv.color.float32[0] = clearR;
-	cv.color.float32[1] = clearG;
-	cv.color.float32[2] = clearB;
-	cv.color.float32[3] = 1.0f;
+	VkClearValue clearValues[2] = {};
+	clearValues[0].color.float32[0] = clearR;
+	clearValues[0].color.float32[1] = clearG;
+	clearValues[0].color.float32[2] = clearB;
+	clearValues[0].color.float32[3] = 1.0f;
+	clearValues[1].depthStencil.depth = 1.0f;
 
 	VkRenderPassBeginInfo rpBI = {};
 	rpBI.sType = VK_STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO;
@@ -1276,8 +1446,8 @@ static Bool VulkanDrawFrame(NN<VulkanEngineScene> scene, float clearR, float cle
 	rpBI.renderArea.offset.x = 0;
 	rpBI.renderArea.offset.y = 0;
 	rpBI.renderArea.extent = scene->extent;
-	rpBI.clearValueCount = 1;
-	rpBI.pClearValues = &cv;
+	rpBI.clearValueCount = 2;
+	rpBI.pClearValues = clearValues;
 
 	vkCmdBeginRenderPass(scene->cmdBuffers[imageIndex], &rpBI, VK_SUBPASS_CONTENTS_INLINE);
 	VkViewport vp;
@@ -1296,6 +1466,7 @@ static Bool VulkanDrawFrame(NN<VulkanEngineScene> scene, float clearR, float cle
 	if (scene->pipeline != VK_NULL_HANDLE && scene->vertexBuffer != VK_NULL_HANDLE && scene->drawVertCnt > 0)
 	{
 		vkCmdBindPipeline(scene->cmdBuffers[imageIndex], VK_PIPELINE_BIND_POINT_GRAPHICS, scene->pipeline);
+		vkCmdPushConstants(scene->cmdBuffers[imageIndex], scene->pipelineLayout, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(float) * 16, transform);
 		VkDeviceSize ofst = 0;
 		vkCmdBindVertexBuffers(scene->cmdBuffers[imageIndex], 0, 1, &scene->vertexBuffer, &ofst);
 		vkCmdDraw(scene->cmdBuffers[imageIndex], scene->drawVertCnt, 1, 0, 0);
@@ -1332,6 +1503,7 @@ static Bool VulkanDrawFrame(NN<VulkanEngineScene> scene, float clearR, float cle
 	(void)clearR;
 	(void)clearG;
 	(void)clearB;
+	(void)transform;
 	return false;
 #endif
 }
@@ -1430,7 +1602,7 @@ Bool Media::VulkanEngine::BeginFrame(NN<Engine3DScene> scene, Math::Size2D<UInt3
 	if (frameSize.x == 0 || frameSize.y == 0)
 		return false;
 
-	if (vkScene->swapchain == VK_NULL_HANDLE || vkScene->extent.width != frameSize.x || vkScene->extent.height != frameSize.y)
+	if (!vkScene->swapchainReady || vkScene->extent.width != frameSize.x || vkScene->extent.height != frameSize.y)
 	{
 		if (!VulkanCreateSwapchain(*vkScene, frameSize))
 		{
@@ -1455,9 +1627,15 @@ Bool Media::VulkanEngine::RenderScene(const CameraState &camera, NN<const Data::
 	if (!this->currScene.SetTo(scene))
 		return false;
 	VulkanEngineScene *vkScene = (VulkanEngineScene*)scene.Ptr();
+	vkScene->modelMeshReady = false;
 	VulkanBuildSceneMesh(*vkScene, camera, sceneObjs);
 	if (!VulkanUploadSceneMesh(*vkScene))
 		return false;
+	float transform[16] = {};
+	transform[0] = 1.0f;
+	transform[5] = 1.0f;
+	transform[10] = 1.0f;
+	transform[15] = 1.0f;
 	UIntOS sceneObjCnt = sceneObjs->GetCount();
 	UIntOS triCnt = vkScene->drawVertCnt / 3;
 
@@ -1473,13 +1651,13 @@ Bool Media::VulkanEngine::RenderScene(const CameraState &camera, NN<const Data::
 	if (clearG > 1.0f) clearG = 1.0f;
 	if (clearB > 1.0f) clearB = 1.0f;
 
-	if (!VulkanDrawFrame(*vkScene, clearR, clearG, clearB))
+	if (!VulkanDrawFrame(*vkScene, clearR, clearG, clearB, transform))
 	{
 		if (vkScene->initialized)
 		{
 			if (VulkanCreateSwapchain(*vkScene, this->frameSize))
 			{
-				return VulkanDrawFrame(*vkScene, clearR, clearG, clearB);
+				return VulkanDrawFrame(*vkScene, clearR, clearG, clearB, transform);
 			}
 		}
 		return false;
@@ -1499,14 +1677,26 @@ Bool Media::VulkanEngine::RenderModel3D(const CameraState &camera, NN<const Math
 	if (!this->currScene.SetTo(scene))
 		return false;
 	VulkanEngineScene *vkScene = (VulkanEngineScene*)scene.Ptr();
-	if (!VulkanBuildModelMesh(*vkScene, camera, model) || !VulkanUploadSceneMesh(*vkScene))
+	Double aspect = vkScene->extent.height == 0 ? 1.0 : (Double)vkScene->extent.width / vkScene->extent.height;
+	UIntOS triCount = model->GetCount();
+	if (!vkScene->modelMeshReady || vkScene->modelSource != model.Ptr() || vkScene->modelTriangleCount != triCount)
+	{
+		vkScene->modelMeshReady = false;
+		if (!VulkanBuildModelMesh(*vkScene, model) || !VulkanUploadSceneMesh(*vkScene))
+			return false;
+		vkScene->modelSource = model.Ptr();
+		vkScene->modelTriangleCount = triCount;
+		vkScene->modelMeshReady = true;
+	}
+	float transform[16];
+	if (!VulkanBuildCameraTransform(camera, aspect, vkScene->modelOrigin, transform))
 		return false;
 
-	if (!VulkanDrawFrame(*vkScene, 0.949f, 0.957f, 0.953f))
+	if (!VulkanDrawFrame(*vkScene, 0.949f, 0.957f, 0.953f, transform))
 	{
 		if (vkScene->initialized && VulkanCreateSwapchain(*vkScene, this->frameSize))
 		{
-			return VulkanDrawFrame(*vkScene, 0.949f, 0.957f, 0.953f);
+			return VulkanDrawFrame(*vkScene, 0.949f, 0.957f, 0.953f, transform);
 		}
 		return false;
 	}

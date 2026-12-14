@@ -22,7 +22,10 @@ namespace SSWR
 			NN<Media::ColorManagerSess> colorSess;
 			NN<UI::GUILabel> lblInfo;
 			NN<ModelControl> modelCtrl;
+			UInt64 lastFPSFrameCount;
+			Int64 lastFPSUpdate;
 
+			static void __stdcall OnTimerTick(AnyType userObj);
 		public:
 			AVIRModel3DViewerForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<Math::Model3D> model);
 			virtual ~AVIRModel3DViewerForm();
