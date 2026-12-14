@@ -6325,4 +6325,6 @@ webdriverxx/detail/types.h:
 webdriverxx/utils/picobase64.h:
 
 include ../inc/smake_objects
+include ../inc/smake_draco
+include ../inc/smake_basis
 include ../../../*/SMake.cfg

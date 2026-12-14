@@ -1438,7 +1438,7 @@ Bool IO::SMake::CompileProgInternal(NN<const ProgramItem> prog, Bool asmListing,
 				sb.Append(srcFile);
 				messageWriter->WriteLine(sb.ToCString());
 			}
-			if (srcFile->EndsWith(UTF8STRC(".cpp")))
+			if (srcFile->EndsWith(UTF8STRC(".cpp")) || srcFile->EndsWith(UTF8STRC(".cxx")) || srcFile->EndsWith(UTF8STRC(".cc")))
 			{
 				sb.ClearStr();
 				AppendCfgPath(sb, cppCfg->value->ToCString());

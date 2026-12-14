@@ -93,20 +93,41 @@ FBX is then unsupported. Run `smake TestFBXParser` and
 
 ## glTF models
 
-AVIRead imports static glTF 2.0 `.gltf` scenes as Model3D triangles, applying
+AVIRead imports static glTF 2.0 `.gltf` and `.glb` scenes as Model3D triangles, applying
 node transforms and converting Y-up coordinates to Z-up. Triangle lists, strips
 and fans, indexed or non-indexed geometry, and base-color textures are supported.
 Buffers and PNG/JPEG images may be relative files or base64 data URIs; images
 may also use buffer views. Texture UVs are converted to a bottom-left origin.
 The model records missing or undecodable images as texture status values.
+`KHR_materials_unlit` is supported by the model's unlit base-color rendering.
+Draco-compressed indexed triangle lists (`KHR_draco_mesh_compression`) and
+2D ETC1S or UASTC KTX2 base-color textures (`KHR_texture_basisu`), including
+Zstandard supercompression, are decoded using vendored sources. Draco's decoded
+topology is authoritative; inconsistent accessor counts produce a warning.
 
-Sparse accessors, skinning, morph targets, required extensions, mirrored texture
+Sparse accessors, skinning, morph targets, unsupported required extensions, mirrored texture
 wrapping, texture coordinate sets other than TEXCOORD_0, texture transforms and
 non-triangle primitives are not supported. External resource URIs must be
 relative paths without parent-directory components. Animation and other material
 properties are not imported. Files and individual buffers are limited to
 512 MiB. Run `smake TestGLTFParser` and `./bin/TestGLTFParser` in the Linux
 debug build for the parser regression test.
+
+Version 1 `.b3dm` containers with embedded GLB 2.0 scenes can also be opened as
+Model3D objects. Explicit PackageFile parsing still exposes the original GLB
+payload. Feature and batch tables are skipped; per-feature metadata and
+`RTC_CENTER` positioning are not imported. The glTF parser regression test also
+covers B3DM import and package extraction.
+
+The vendored decoders are Draco 1.5.9 (upstream tag commit
+`554628821c3448319d7d4ae48db170b8c63e1aaf`) and Basis Universal 1.60
+(`323239a6a5ffa57d6570cfc403be99156e33a8b0`). Their Apache-2.0 licenses are
+retained under `ThirdParty/`; the bundled Zstandard decoder retains its license.
+They build directly with smake without system Draco/KTX libraries or a separate
+CMake build. The Draco decoder retains its original upstream `.cc` filenames.
+Basis has local fixes for typed 64-bit shifts with newer GCC and big-endian
+detection. The parser test contains synthetic Draco, ETC1S and UASTC/Zstandard
+fixtures, including UVs, transformed bounds and decoded texture pixels.
 
 ## Static raw IPv4 endpoint
 

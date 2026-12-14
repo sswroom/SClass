@@ -1,0 +1,449 @@
+# Draco 1.5.9 decoder sources with original upstream filenames.
+Data/Compress/DracoDecoder.h:
+@DracoDecoder.o
+@Draco_attributes_attribute_octahedron_transform.o
+@Draco_attributes_attribute_quantization_transform.o
+@Draco_attributes_attribute_transform.o
+@Draco_attributes_geometry_attribute.o
+@Draco_attributes_point_attribute.o
+@Draco_compression_attributes_attributes_decoder.o
+@Draco_compression_attributes_kd_tree_attributes_decoder.o
+@Draco_compression_attributes_sequential_attribute_decoder.o
+@Draco_compression_attributes_sequential_attribute_decoders_controller.o
+@Draco_compression_attributes_sequential_integer_attribute_decoder.o
+@Draco_compression_attributes_sequential_normal_attribute_decoder.o
+@Draco_compression_attributes_sequential_quantization_attribute_decoder.o
+@Draco_compression_bit_coders_adaptive_rans_bit_decoder.o
+@Draco_compression_bit_coders_adaptive_rans_bit_encoder.o
+@Draco_compression_bit_coders_direct_bit_decoder.o
+@Draco_compression_bit_coders_direct_bit_encoder.o
+@Draco_compression_bit_coders_rans_bit_decoder.o
+@Draco_compression_bit_coders_rans_bit_encoder.o
+@Draco_compression_bit_coders_symbol_bit_decoder.o
+@Draco_compression_bit_coders_symbol_bit_encoder.o
+@Draco_compression_decode.o
+@Draco_compression_draco_compression_options.o
+@Draco_compression_entropy_shannon_entropy.o
+@Draco_compression_entropy_symbol_decoding.o
+@Draco_compression_entropy_symbol_encoding.o
+@Draco_compression_mesh_mesh_decoder.o
+@Draco_compression_mesh_mesh_edgebreaker_decoder.o
+@Draco_compression_mesh_mesh_edgebreaker_decoder_impl.o
+@Draco_compression_mesh_mesh_sequential_decoder.o
+@Draco_compression_point_cloud_algorithms_dynamic_integer_points_kd_tree_decoder.o
+@Draco_compression_point_cloud_algorithms_float_points_tree_decoder.o
+@Draco_compression_point_cloud_point_cloud_decoder.o
+@Draco_compression_point_cloud_point_cloud_kd_tree_decoder.o
+@Draco_compression_point_cloud_point_cloud_sequential_decoder.o
+@Draco_core_bit_utils.o
+@Draco_core_cycle_timer.o
+@Draco_core_data_buffer.o
+@Draco_core_decoder_buffer.o
+@Draco_core_divide.o
+@Draco_core_draco_types.o
+@Draco_core_encoder_buffer.o
+@Draco_core_hash_utils.o
+@Draco_core_options.o
+@Draco_core_quantization_utils.o
+@Draco_mesh_corner_table.o
+@Draco_mesh_mesh.o
+@Draco_mesh_mesh_are_equivalent.o
+@Draco_mesh_mesh_attribute_corner_table.o
+@Draco_mesh_mesh_cleanup.o
+@Draco_mesh_mesh_features.o
+@Draco_mesh_mesh_misc_functions.o
+@Draco_mesh_mesh_stripifier.o
+@Draco_mesh_triangle_soup_mesh_builder.o
+@Draco_metadata_geometry_metadata.o
+@Draco_metadata_json_entity.o
+@Draco_metadata_metadata.o
+@Draco_metadata_metadata_decoder.o
+@Draco_metadata_property_attribute.o
+@Draco_metadata_property_table.o
+@Draco_metadata_property_texture.o
+@Draco_metadata_structural_metadata.o
+@Draco_metadata_structural_metadata_schema.o
+@Draco_point_cloud_point_cloud.o
+@Draco_point_cloud_point_cloud_builder.o
+draco/animation/animation.h:
+draco/animation/keyframe_animation.h:
+draco/animation/keyframe_animation_decoder.h:
+draco/animation/keyframe_animation_encoder.h:
+draco/animation/node_animation_data.h:
+draco/animation/skin.h:
+draco/attributes/attribute_octahedron_transform.h:
+draco/attributes/attribute_quantization_transform.h:
+draco/attributes/attribute_transform.h:
+draco/attributes/attribute_transform_data.h:
+draco/attributes/attribute_transform_type.h:
+draco/attributes/geometry_attribute.h:
+draco/attributes/geometry_indices.h:
+draco/attributes/point_attribute.h:
+draco/compression/attributes/attributes_decoder.h:
+draco/compression/attributes/attributes_decoder_interface.h:
+draco/compression/attributes/attributes_encoder.h:
+draco/compression/attributes/kd_tree_attributes_decoder.h:
+draco/compression/attributes/kd_tree_attributes_encoder.h:
+draco/compression/attributes/kd_tree_attributes_shared.h:
+draco/compression/attributes/linear_sequencer.h:
+draco/compression/attributes/mesh_attribute_indices_encoding_data.h:
+draco/compression/attributes/normal_compression_utils.h:
+draco/compression/attributes/point_d_vector.h:
+draco/compression/attributes/points_sequencer.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_constrained_multi_parallelogram_decoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_constrained_multi_parallelogram_encoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_constrained_multi_parallelogram_shared.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_data.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_decoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_encoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_geometric_normal_decoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_geometric_normal_encoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_geometric_normal_predictor_area.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_geometric_normal_predictor_base.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_multi_parallelogram_decoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_multi_parallelogram_encoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_parallelogram_decoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_parallelogram_encoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_parallelogram_shared.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_tex_coords_decoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_tex_coords_encoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_tex_coords_portable_decoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_tex_coords_portable_encoder.h:
+draco/compression/attributes/prediction_schemes/mesh_prediction_scheme_tex_coords_portable_predictor.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_decoder.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_decoder_factory.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_decoder_interface.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_decoding_transform.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_delta_decoder.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_delta_encoder.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_encoder.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_encoder_factory.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_encoder_interface.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_encoding_transform.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_factory.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_interface.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_normal_octahedron_canonicalized_decoding_transform.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_normal_octahedron_canonicalized_encoding_transform.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_normal_octahedron_canonicalized_transform_base.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_normal_octahedron_decoding_transform.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_normal_octahedron_encoding_transform.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_normal_octahedron_transform_base.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_wrap_decoding_transform.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_wrap_encoding_transform.h:
+draco/compression/attributes/prediction_schemes/prediction_scheme_wrap_transform_base.h:
+draco/compression/attributes/sequential_attribute_decoder.h:
+draco/compression/attributes/sequential_attribute_decoders_controller.h:
+draco/compression/attributes/sequential_attribute_encoder.h:
+draco/compression/attributes/sequential_attribute_encoders_controller.h:
+draco/compression/attributes/sequential_integer_attribute_decoder.h:
+draco/compression/attributes/sequential_integer_attribute_encoder.h:
+draco/compression/attributes/sequential_normal_attribute_decoder.h:
+draco/compression/attributes/sequential_normal_attribute_encoder.h:
+draco/compression/attributes/sequential_quantization_attribute_decoder.h:
+draco/compression/attributes/sequential_quantization_attribute_encoder.h:
+draco/compression/bit_coders/adaptive_rans_bit_coding_shared.h:
+draco/compression/bit_coders/adaptive_rans_bit_decoder.h:
+draco/compression/bit_coders/adaptive_rans_bit_encoder.h:
+draco/compression/bit_coders/direct_bit_decoder.h:
+draco/compression/bit_coders/direct_bit_encoder.h:
+draco/compression/bit_coders/folded_integer_bit_decoder.h:
+draco/compression/bit_coders/folded_integer_bit_encoder.h:
+draco/compression/bit_coders/rans_bit_decoder.h:
+draco/compression/bit_coders/rans_bit_encoder.h:
+draco/compression/bit_coders/symbol_bit_decoder.h:
+draco/compression/bit_coders/symbol_bit_encoder.h:
+draco/compression/config/compression_shared.h:
+draco/compression/config/decoder_options.h:
+draco/compression/config/draco_options.h:
+draco/compression/config/encoder_options.h:
+draco/compression/config/encoding_features.h:
+draco/compression/decode.h:
+draco/compression/draco_compression_options.h:
+draco/compression/encode.h:
+draco/compression/encode_base.h:
+draco/compression/entropy/ans.h:
+draco/compression/entropy/rans_symbol_coding.h:
+draco/compression/entropy/rans_symbol_decoder.h:
+draco/compression/entropy/rans_symbol_encoder.h:
+draco/compression/entropy/shannon_entropy.h:
+draco/compression/entropy/symbol_decoding.h:
+draco/compression/entropy/symbol_encoding.h:
+draco/compression/expert_encode.h:
+draco/compression/mesh/mesh_decoder.h:
+draco/compression/mesh/mesh_edgebreaker_decoder.h:
+draco/compression/mesh/mesh_edgebreaker_decoder_impl.h:
+draco/compression/mesh/mesh_edgebreaker_decoder_impl_interface.h:
+draco/compression/mesh/mesh_edgebreaker_encoder.h:
+draco/compression/mesh/mesh_edgebreaker_encoder_impl.h:
+draco/compression/mesh/mesh_edgebreaker_encoder_impl_interface.h:
+draco/compression/mesh/mesh_edgebreaker_shared.h:
+draco/compression/mesh/mesh_edgebreaker_traversal_decoder.h:
+draco/compression/mesh/mesh_edgebreaker_traversal_encoder.h:
+draco/compression/mesh/mesh_edgebreaker_traversal_predictive_decoder.h:
+draco/compression/mesh/mesh_edgebreaker_traversal_predictive_encoder.h:
+draco/compression/mesh/mesh_edgebreaker_traversal_valence_decoder.h:
+draco/compression/mesh/mesh_edgebreaker_traversal_valence_encoder.h:
+draco/compression/mesh/mesh_encoder.h:
+draco/compression/mesh/mesh_sequential_decoder.h:
+draco/compression/mesh/mesh_sequential_encoder.h:
+draco/compression/mesh/traverser/depth_first_traverser.h:
+draco/compression/mesh/traverser/max_prediction_degree_traverser.h:
+draco/compression/mesh/traverser/mesh_attribute_indices_encoding_observer.h:
+draco/compression/mesh/traverser/mesh_traversal_sequencer.h:
+draco/compression/mesh/traverser/traverser_base.h:
+draco/compression/pmc/pmc_draco_mesh_decoder.h:
+draco/compression/pmc/pmc_draco_mesh_encoder.h:
+draco/compression/pmc/pmc_utils.h:
+draco/compression/point_cloud/algorithms/dynamic_integer_points_kd_tree_decoder.h:
+draco/compression/point_cloud/algorithms/dynamic_integer_points_kd_tree_encoder.h:
+draco/compression/point_cloud/algorithms/float_points_tree_decoder.h:
+draco/compression/point_cloud/algorithms/float_points_tree_encoder.h:
+draco/compression/point_cloud/algorithms/integer_points_kd_tree_decoder.h:
+draco/compression/point_cloud/algorithms/integer_points_kd_tree_encoder.h:
+draco/compression/point_cloud/algorithms/point_cloud_compression_method.h:
+draco/compression/point_cloud/algorithms/point_cloud_types.h:
+draco/compression/point_cloud/algorithms/quantize_points_3.h:
+draco/compression/point_cloud/algorithms/queuing_policy.h:
+draco/compression/point_cloud/point_cloud_decoder.h:
+draco/compression/point_cloud/point_cloud_encode_stats.h:
+draco/compression/point_cloud/point_cloud_encoder.h:
+draco/compression/point_cloud/point_cloud_kd_tree_decoder.h:
+draco/compression/point_cloud/point_cloud_kd_tree_encoder.h:
+draco/compression/point_cloud/point_cloud_sequential_decoder.h:
+draco/compression/point_cloud/point_cloud_sequential_encoder.h:
+draco/core/bit_utils.h:
+draco/core/bounding_box.h:
+draco/core/constants.h:
+draco/core/cycle_timer.h:
+draco/core/data_buffer.h:
+draco/core/decoder_buffer.h:
+draco/core/divide.h:
+draco/core/draco_index_type.h:
+draco/core/draco_index_type_vector.h:
+draco/core/draco_test_base.h:
+draco/core/draco_test_utils.h:
+draco/core/draco_types.h:
+draco/core/draco_version.h:
+draco/core/encoder_buffer.h:
+draco/core/hash_utils.h:
+draco/core/int_utils.h:
+draco/core/macros.h:
+draco/core/math_utils.h:
+draco/core/options.h:
+draco/core/quantization_utils.h:
+draco/core/status.h:
+draco/core/status_or.h:
+draco/core/varint_decoding.h:
+draco/core/varint_encoding.h:
+draco/core/vector_d.h:
+draco/draco_features.h:
+draco/io/file_reader_factory.h:
+draco/io/file_reader_interface.h:
+draco/io/file_reader_test_common.h:
+draco/io/file_utils.h:
+draco/io/file_writer_factory.h:
+draco/io/file_writer_interface.h:
+draco/io/file_writer_utils.h:
+draco/io/gltf_decoder.h:
+draco/io/gltf_encoder.h:
+draco/io/gltf_test_helper.h:
+draco/io/gltf_utils.h:
+draco/io/image_compression_options.h:
+draco/io/mesh_io.h:
+draco/io/obj_decoder.h:
+draco/io/obj_encoder.h:
+draco/io/parser_utils.h:
+draco/io/ply_decoder.h:
+draco/io/ply_encoder.h:
+draco/io/ply_property_reader.h:
+draco/io/ply_property_writer.h:
+draco/io/ply_reader.h:
+draco/io/point_cloud_io.h:
+draco/io/scene_io.h:
+draco/io/stdio_file_reader.h:
+draco/io/stdio_file_writer.h:
+draco/io/stl_decoder.h:
+draco/io/stl_encoder.h:
+draco/io/texture_io.h:
+draco/io/tiny_gltf_utils.h:
+draco/javascript/emscripten/decoder_webidl_wrapper.h:
+draco/javascript/emscripten/encoder_webidl_wrapper.h:
+draco/material/material.h:
+draco/material/material_library.h:
+draco/material/material_utils.h:
+draco/maya/draco_maya_plugin.h:
+draco/mesh/corner_table.h:
+draco/mesh/corner_table_iterators.h:
+draco/mesh/mesh.h:
+draco/mesh/mesh_are_equivalent.h:
+draco/mesh/mesh_attribute_corner_table.h:
+draco/mesh/mesh_cleanup.h:
+draco/mesh/mesh_connected_components.h:
+draco/mesh/mesh_features.h:
+draco/mesh/mesh_indices.h:
+draco/mesh/mesh_misc_functions.h:
+draco/mesh/mesh_splitter.h:
+draco/mesh/mesh_stripifier.h:
+draco/mesh/mesh_utils.h:
+draco/mesh/triangle_soup_mesh_builder.h:
+draco/mesh/valence_cache.h:
+draco/metadata/geometry_metadata.h:
+draco/metadata/json_entity.h:
+draco/metadata/metadata.h:
+draco/metadata/metadata_decoder.h:
+draco/metadata/metadata_encoder.h:
+draco/metadata/property_attribute.h:
+draco/metadata/property_table.h:
+draco/metadata/property_texture.h:
+draco/metadata/structural_metadata.h:
+draco/metadata/structural_metadata_schema.h:
+draco/point_cloud/point_cloud.h:
+draco/point_cloud/point_cloud_builder.h:
+draco/scene/audio.h:
+draco/scene/instance_array.h:
+draco/scene/light.h:
+draco/scene/mesh_group.h:
+draco/scene/scene.h:
+draco/scene/scene_are_equivalent.h:
+draco/scene/scene_indices.h:
+draco/scene/scene_node.h:
+draco/scene/scene_utils.h:
+draco/scene/trs_matrix.h:
+draco/texture/source_image.h:
+draco/texture/texture.h:
+draco/texture/texture_library.h:
+draco/texture/texture_map.h:
+draco/texture/texture_transform.h:
+draco/texture/texture_utils.h:
+draco/tools/draco_transcoder_lib.h:
+draco/unity/draco_unity_plugin.h:
+DracoDecoder.o: ../../src/Data/Compress/DracoDecoder.cpp
+$-I ../../ThirdParty/draco/src
+Draco_attributes_attribute_octahedron_transform.o: ../../ThirdParty/draco/src/draco/attributes/attribute_octahedron_transform.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_attributes_attribute_quantization_transform.o: ../../ThirdParty/draco/src/draco/attributes/attribute_quantization_transform.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_attributes_attribute_transform.o: ../../ThirdParty/draco/src/draco/attributes/attribute_transform.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_attributes_geometry_attribute.o: ../../ThirdParty/draco/src/draco/attributes/geometry_attribute.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_attributes_point_attribute.o: ../../ThirdParty/draco/src/draco/attributes/point_attribute.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_attributes_attributes_decoder.o: ../../ThirdParty/draco/src/draco/compression/attributes/attributes_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_attributes_kd_tree_attributes_decoder.o: ../../ThirdParty/draco/src/draco/compression/attributes/kd_tree_attributes_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_attributes_sequential_attribute_decoder.o: ../../ThirdParty/draco/src/draco/compression/attributes/sequential_attribute_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_attributes_sequential_attribute_decoders_controller.o: ../../ThirdParty/draco/src/draco/compression/attributes/sequential_attribute_decoders_controller.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_attributes_sequential_integer_attribute_decoder.o: ../../ThirdParty/draco/src/draco/compression/attributes/sequential_integer_attribute_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_attributes_sequential_normal_attribute_decoder.o: ../../ThirdParty/draco/src/draco/compression/attributes/sequential_normal_attribute_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_attributes_sequential_quantization_attribute_decoder.o: ../../ThirdParty/draco/src/draco/compression/attributes/sequential_quantization_attribute_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_bit_coders_adaptive_rans_bit_decoder.o: ../../ThirdParty/draco/src/draco/compression/bit_coders/adaptive_rans_bit_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_bit_coders_adaptive_rans_bit_encoder.o: ../../ThirdParty/draco/src/draco/compression/bit_coders/adaptive_rans_bit_encoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_bit_coders_direct_bit_decoder.o: ../../ThirdParty/draco/src/draco/compression/bit_coders/direct_bit_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_bit_coders_direct_bit_encoder.o: ../../ThirdParty/draco/src/draco/compression/bit_coders/direct_bit_encoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_bit_coders_rans_bit_decoder.o: ../../ThirdParty/draco/src/draco/compression/bit_coders/rans_bit_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_bit_coders_rans_bit_encoder.o: ../../ThirdParty/draco/src/draco/compression/bit_coders/rans_bit_encoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_bit_coders_symbol_bit_decoder.o: ../../ThirdParty/draco/src/draco/compression/bit_coders/symbol_bit_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_bit_coders_symbol_bit_encoder.o: ../../ThirdParty/draco/src/draco/compression/bit_coders/symbol_bit_encoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_decode.o: ../../ThirdParty/draco/src/draco/compression/decode.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_draco_compression_options.o: ../../ThirdParty/draco/src/draco/compression/draco_compression_options.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_entropy_shannon_entropy.o: ../../ThirdParty/draco/src/draco/compression/entropy/shannon_entropy.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_entropy_symbol_decoding.o: ../../ThirdParty/draco/src/draco/compression/entropy/symbol_decoding.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_entropy_symbol_encoding.o: ../../ThirdParty/draco/src/draco/compression/entropy/symbol_encoding.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_mesh_mesh_decoder.o: ../../ThirdParty/draco/src/draco/compression/mesh/mesh_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_mesh_mesh_edgebreaker_decoder.o: ../../ThirdParty/draco/src/draco/compression/mesh/mesh_edgebreaker_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_mesh_mesh_edgebreaker_decoder_impl.o: ../../ThirdParty/draco/src/draco/compression/mesh/mesh_edgebreaker_decoder_impl.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_mesh_mesh_sequential_decoder.o: ../../ThirdParty/draco/src/draco/compression/mesh/mesh_sequential_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_point_cloud_algorithms_dynamic_integer_points_kd_tree_decoder.o: ../../ThirdParty/draco/src/draco/compression/point_cloud/algorithms/dynamic_integer_points_kd_tree_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_point_cloud_algorithms_float_points_tree_decoder.o: ../../ThirdParty/draco/src/draco/compression/point_cloud/algorithms/float_points_tree_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_point_cloud_point_cloud_decoder.o: ../../ThirdParty/draco/src/draco/compression/point_cloud/point_cloud_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_point_cloud_point_cloud_kd_tree_decoder.o: ../../ThirdParty/draco/src/draco/compression/point_cloud/point_cloud_kd_tree_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_compression_point_cloud_point_cloud_sequential_decoder.o: ../../ThirdParty/draco/src/draco/compression/point_cloud/point_cloud_sequential_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_bit_utils.o: ../../ThirdParty/draco/src/draco/core/bit_utils.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_cycle_timer.o: ../../ThirdParty/draco/src/draco/core/cycle_timer.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_data_buffer.o: ../../ThirdParty/draco/src/draco/core/data_buffer.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_decoder_buffer.o: ../../ThirdParty/draco/src/draco/core/decoder_buffer.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_divide.o: ../../ThirdParty/draco/src/draco/core/divide.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_draco_types.o: ../../ThirdParty/draco/src/draco/core/draco_types.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_encoder_buffer.o: ../../ThirdParty/draco/src/draco/core/encoder_buffer.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_hash_utils.o: ../../ThirdParty/draco/src/draco/core/hash_utils.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_options.o: ../../ThirdParty/draco/src/draco/core/options.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_core_quantization_utils.o: ../../ThirdParty/draco/src/draco/core/quantization_utils.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_corner_table.o: ../../ThirdParty/draco/src/draco/mesh/corner_table.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_mesh.o: ../../ThirdParty/draco/src/draco/mesh/mesh.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_mesh_are_equivalent.o: ../../ThirdParty/draco/src/draco/mesh/mesh_are_equivalent.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_mesh_attribute_corner_table.o: ../../ThirdParty/draco/src/draco/mesh/mesh_attribute_corner_table.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_mesh_cleanup.o: ../../ThirdParty/draco/src/draco/mesh/mesh_cleanup.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_mesh_features.o: ../../ThirdParty/draco/src/draco/mesh/mesh_features.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_mesh_misc_functions.o: ../../ThirdParty/draco/src/draco/mesh/mesh_misc_functions.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_mesh_stripifier.o: ../../ThirdParty/draco/src/draco/mesh/mesh_stripifier.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_mesh_triangle_soup_mesh_builder.o: ../../ThirdParty/draco/src/draco/mesh/triangle_soup_mesh_builder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_geometry_metadata.o: ../../ThirdParty/draco/src/draco/metadata/geometry_metadata.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_json_entity.o: ../../ThirdParty/draco/src/draco/metadata/json_entity.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_metadata.o: ../../ThirdParty/draco/src/draco/metadata/metadata.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_metadata_decoder.o: ../../ThirdParty/draco/src/draco/metadata/metadata_decoder.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_property_attribute.o: ../../ThirdParty/draco/src/draco/metadata/property_attribute.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_property_table.o: ../../ThirdParty/draco/src/draco/metadata/property_table.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_property_texture.o: ../../ThirdParty/draco/src/draco/metadata/property_texture.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_structural_metadata.o: ../../ThirdParty/draco/src/draco/metadata/structural_metadata.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_metadata_structural_metadata_schema.o: ../../ThirdParty/draco/src/draco/metadata/structural_metadata_schema.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_point_cloud_point_cloud.o: ../../ThirdParty/draco/src/draco/point_cloud/point_cloud.cc
+$-I ../../ThirdParty/draco/src -w
+Draco_point_cloud_point_cloud_builder.o: ../../ThirdParty/draco/src/draco/point_cloud/point_cloud_builder.cc
+$-I ../../ThirdParty/draco/src -w

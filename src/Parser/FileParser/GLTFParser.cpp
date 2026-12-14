@@ -3,11 +3,13 @@
 #include "Data/ArrayListNN.hpp"
 #include "Data/ArrayListNative.hpp"
 #include "Data/ByteBuffer.h"
+#include "Data/Compress/DracoDecoder.h"
 #include "IO/DirectoryPackage.h"
 #include "IO/Path.h"
 #include "IO/StmData/MemoryDataRef.h"
 #include "Math/Model3D.h"
 #include "Media/ImageList.h"
+#include "Media/KTX2Decoder.h"
 #include "Parser/FileParser/GLTFParser.h"
 #include "Parser/ParserList.h"
 #include "Text/JSON.h"
@@ -122,6 +124,7 @@ namespace
 		NN<Math::Model3D> model;
 		Optional<IO::PackageFile> package;
 		Optional<Parser::ParserList> parsers;
+		Optional<IO::StreamData> binary;
 		Data::ArrayListNN<Data::ByteBuffer> buffers;
 		Data::ArrayListNative<UIntOS> textureIndices;
 		Data::ArrayListNative<UIntOS> activeNodes;
@@ -174,11 +177,24 @@ namespace
 				NN<Text::JSONObject> obj;
 				NN<Text::String> uri;
 				UIntOS length;
-				if (!array->GetArrayObject(i).SetTo(obj) || !obj->GetObjectString(CSTR("uri")).SetTo(uri) ||
+				if (!array->GetArrayObject(i).SetTo(obj) ||
 					!GLTFUInt(obj, CSTR("byteLength"), INVALID_INDEX, length) || length == INVALID_INDEX || length > 536870912)
 					return false;
 				NN<Data::ByteBuffer> data;
-				if (uri->StartsWith(UTF8STRC("data:")))
+				if (obj->GetObjectValue(CSTR("uri")).IsNull())
+				{
+					NN<IO::StreamData> stream;
+					if (i != 0 || !this->binary.SetTo(stream) || length > stream->GetDataSize() ||
+						stream->GetDataSize() - length > 3) return false;
+					NEW_CLASSNN(data, Data::ByteBuffer(length));
+					this->buffers.Add(data);
+					if (stream->GetRealData(0, length, Data::ByteArray(data->Arr(), length)) != length) return false;
+				}
+				else if (!obj->GetObjectString(CSTR("uri")).SetTo(uri))
+				{
+					return false;
+				}
+				else if (uri->StartsWith(UTF8STRC("data:")))
 				{
 					if (!GLTFDataURI(uri).SetTo(data)) return false;
 					this->buffers.Add(data);
@@ -242,8 +258,70 @@ namespace
 			return (Double)value;
 		}
 
-		Optional<Media::RasterImage> ParseImage(NN<IO::StreamData> stream, NN<Parser::ParserList> parserList)
+		Bool GetBufferView(UIntOS index, OutParam<Data::ByteArrayR> data)
 		{
+			NN<Text::JSONObject> view;
+			NN<Data::ByteBuffer> buffer;
+			UIntOS bufferIndex, offset, length;
+			if (!this->GetObject(CSTR("bufferViews"), index).SetTo(view) ||
+				!GLTFUInt(view, CSTR("buffer"), INVALID_INDEX, bufferIndex) ||
+				!GLTFUInt(view, CSTR("byteOffset"), 0, offset) ||
+				!GLTFUInt(view, CSTR("byteLength"), INVALID_INDEX, length) ||
+				!this->buffers.GetItem(bufferIndex).SetTo(buffer) ||
+				offset > buffer->GetSize() || length > buffer->GetSize() - offset) return false;
+			data.Set(buffer->SubArray(offset, length));
+			return true;
+		}
+
+		Bool GetDecodedAccessor(UIntOS index, Text::CStringNN type, UIntOS components, NN<Data::ByteBuffer> buffer, GLTFAccessor &out)
+		{
+			NN<Text::JSONObject> acc;
+			NN<Text::String> accType;
+			UIntOS count, component;
+			if (!this->GetObject(CSTR("accessors"), index).SetTo(acc) ||
+				acc->GetObjectValue(CSTR("sparse")).NotNull() ||
+				!acc->GetObjectString(CSTR("type")).SetTo(accType) || !accType->Equals(type) ||
+				!GLTFUInt(acc, CSTR("count"), INVALID_INDEX, count) || count == INVALID_INDEX ||
+				!GLTFUInt(acc, CSTR("componentType"), 0, component)) return false;
+			Bool normalized = acc->GetObjectBool(CSTR("normalized"));
+			if (type.Equals(CSTR("SCALAR")))
+			{
+				if ((component != 5121 && component != 5123 && component != 5125) || normalized) return false;
+				out.component = 5125;
+			}
+			else
+			{
+				if (!((component == 5126 && !normalized) ||
+					(components == 2 && (component == 5121 || component == 5123) && normalized))) return false;
+				out.component = 5126;
+			}
+			out.buffer = buffer;
+			out.offset = 0;
+			out.stride = components * 4;
+			out.count = buffer->GetSize() / out.stride;
+			if (out.count != count)
+			{
+				printf("GLTFParser: Draco accessor %llu declares %llu entries, decoded %llu; using decoded topology\n",
+					(unsigned long long)index, (unsigned long long)count, (unsigned long long)out.count);
+			}
+			out.normalized = false;
+			return true;
+		}
+
+		Optional<Media::RasterImage> ParseImage(NN<IO::StreamData> stream, Optional<Parser::ParserList> parsers)
+		{
+			UInt8 header[12];
+			if (stream->GetRealData(0, sizeof(header), BYTEARR(header)) == sizeof(header) &&
+				ReadLUInt32(header) == 0x58544bab && ReadLUInt32(&header[4]) == 0xbb303220 && ReadLUInt32(&header[8]) == 0x0a1a0a0d)
+			{
+				UInt64 length = stream->GetDataSize();
+				if (length > 536870912) return nullptr;
+				Data::ByteBuffer data((UIntOS)length);
+				if (stream->GetRealData(0, (UIntOS)length, data) != length) return nullptr;
+				return Optional<Media::RasterImage>::ConvertFrom(Media::KTX2Decoder::Decode(data.AsByteArray()));
+			}
+			NN<Parser::ParserList> parserList;
+			if (!parsers.SetTo(parserList)) return nullptr;
 			Optional<Media::RasterImage> image = nullptr;
 			NN<Media::ImageList> images;
 			if (Optional<Media::ImageList>::ConvertFrom(parserList->ParseFileType(stream, IO::ParserType::ImageList)).SetTo(images))
@@ -270,8 +348,23 @@ namespace
 			UIntOS source, samplerIndex;
 			if (!this->GetObject(CSTR("textures"), textureIndex).SetTo(texture) ||
 				!GLTFUInt(texture, CSTR("source"), INVALID_INDEX, source) ||
-				!GLTFUInt(texture, CSTR("sampler"), INVALID_INDEX, samplerIndex) ||
-				!this->GetObject(CSTR("images"), source).SetTo(imageObj)) return INVALID_INDEX;
+				!GLTFUInt(texture, CSTR("sampler"), INVALID_INDEX, samplerIndex)) return INVALID_INDEX;
+			Bool isKTX2 = false;
+			NN<Text::JSONObject> extensions;
+			NN<Text::JSONObject> basis;
+			if (texture->GetObjectValue(CSTR("extensions")).NotNull())
+			{
+				if (!texture->GetObjectObject(CSTR("extensions")).SetTo(extensions)) return INVALID_INDEX;
+				if (extensions->GetObjectValue(CSTR("KHR_texture_basisu")).NotNull())
+				{
+					if (!extensions->GetObjectObject(CSTR("KHR_texture_basisu")).SetTo(basis) ||
+						!GLTFUInt(basis, CSTR("source"), INVALID_INDEX, source)) return INVALID_INDEX;
+					isKTX2 = true;
+				}
+			}
+			if (!this->GetObject(CSTR("images"), source).SetTo(imageObj)) return INVALID_INDEX;
+			NN<Text::String> mime;
+			if (imageObj->GetObjectString(CSTR("mimeType")).SetTo(mime) && mime->Equals(CSTR("image/ktx2"))) isKTX2 = true;
 			Bool hasURI = imageObj->GetObjectString(CSTR("uri")).SetTo(uri);
 			UIntOS viewIndex;
 			if (!GLTFUInt(imageObj, CSTR("bufferView"), INVALID_INDEX, viewIndex) ||
@@ -291,8 +384,7 @@ namespace
 			}
 			Optional<Media::RasterImage> image = nullptr;
 			Math::Model3D::TextureStatus status;
-			NN<Parser::ParserList> parserList;
-			if (!this->parsers.SetTo(parserList))
+			if (this->parsers.IsNull() && !isKTX2)
 				status = Math::Model3D::TextureStatus::NoParser;
 			else
 			{
@@ -303,34 +395,26 @@ namespace
 					if (!GLTFDataURI(uri).SetTo(data)) return INVALID_INDEX;
 					IO::StmData::MemoryDataRef memory(data->Arr(), data->GetSize());
 					memory.SetFullName(uri->StartsWith(UTF8STRC("data:image/png;")) ? CSTR("image.png") : CSTR("image.jpg"));
-					image = this->ParseImage(memory, parserList);
+					image = this->ParseImage(memory, this->parsers);
 					data.Delete();
 					status = image.NotNull() ? Math::Model3D::TextureStatus::Loaded : Math::Model3D::TextureStatus::DecodeFailed;
 				}
 				else if (!hasURI)
 				{
-					NN<Text::JSONObject> view;
-					NN<Text::String> mime;
-					UIntOS bufferIndex, offset, length;
-					NN<Data::ByteBuffer> buffer;
+					Data::ByteArrayR data = this->buffers.GetItemNoCheck(0)->SubArray(0, 0);
 					if (!imageObj->GetObjectString(CSTR("mimeType")).SetTo(mime) ||
-						(!mime->Equals(CSTR("image/png")) && !mime->Equals(CSTR("image/jpeg"))) ||
-						!this->GetObject(CSTR("bufferViews"), viewIndex).SetTo(view) ||
-						!GLTFUInt(view, CSTR("buffer"), INVALID_INDEX, bufferIndex) ||
-						!GLTFUInt(view, CSTR("byteOffset"), 0, offset) ||
-						!GLTFUInt(view, CSTR("byteLength"), INVALID_INDEX, length) ||
-						!this->buffers.GetItem(bufferIndex).SetTo(buffer) ||
-						offset > buffer->GetSize() || length > buffer->GetSize() - offset) return INVALID_INDEX;
-					IO::StmData::MemoryDataRef memory(buffer->Arr() + offset, length);
-					memory.SetFullName(mime->Equals(CSTR("image/png")) ? CSTR("image.png") : CSTR("image.jpg"));
-					image = this->ParseImage(memory, parserList);
+						(!mime->Equals(CSTR("image/png")) && !mime->Equals(CSTR("image/jpeg")) && !mime->Equals(CSTR("image/ktx2"))) ||
+						!this->GetBufferView(viewIndex, data)) return INVALID_INDEX;
+					IO::StmData::MemoryDataRef memory(data);
+					memory.SetFullName(isKTX2 ? CSTR("image.ktx2") : (mime->Equals(CSTR("image/png")) ? CSTR("image.png") : CSTR("image.jpg")));
+					image = this->ParseImage(memory, this->parsers);
 					status = image.NotNull() ? Math::Model3D::TextureStatus::Loaded : Math::Model3D::TextureStatus::DecodeFailed;
 				}
 				else if (!this->OpenURI(uri).SetTo(stream))
 					status = Math::Model3D::TextureStatus::NotFound;
 				else
 				{
-					image = this->ParseImage(stream, parserList);
+					image = this->ParseImage(stream, this->parsers);
 					stream.Delete();
 					status = image.NotNull() ? Math::Model3D::TextureStatus::Loaded : Math::Model3D::TextureStatus::DecodeFailed;
 				}
@@ -363,16 +447,41 @@ namespace
 				GLTFAccessor position(this->buffers.GetItemNoCheck(0));
 				GLTFAccessor uv(this->buffers.GetItemNoCheck(0));
 				GLTFAccessor indices(this->buffers.GetItemNoCheck(0));
-				if (!this->GetAccessor(positionIndex, CSTR("VEC3"), 3, position) || position.component != 5126 || position.normalized) return false;
 				Bool hasUV = uvIndex != INVALID_INDEX;
-				if (hasUV && (!this->GetAccessor(uvIndex, CSTR("VEC2"), 2, uv) || uv.count != position.count ||
-					!((uv.component == 5126 && !uv.normalized) || ((uv.component == 5121 || uv.component == 5123) && uv.normalized)))) return false;
-				UIntOS count = position.count;
-				if (indicesIndex != INVALID_INDEX)
+				Data::ByteBuffer decodedPositions;
+				Data::ByteBuffer decodedUV;
+				Data::ByteBuffer decodedIndices;
+				NN<Text::JSONObject> extensions;
+				NN<Text::JSONObject> draco;
+				Bool compressed = primitive->GetObjectObject(CSTR("extensions")).SetTo(extensions) &&
+					extensions->GetObjectValue(CSTR("KHR_draco_mesh_compression")).NotNull();
+				if (compressed)
 				{
-					if (!this->GetAccessor(indicesIndex, CSTR("SCALAR"), 1, indices) || indices.component == 5126 || indices.normalized) return false;
-					count = indices.count;
+					NN<Text::JSONObject> attributes;
+					UIntOS viewIndex, positionId, uvId;
+					Data::ByteArrayR data = this->buffers.GetItemNoCheck(0)->SubArray(0, 0);
+					if (mode != 4 || indicesIndex == INVALID_INDEX ||
+						!extensions->GetObjectObject(CSTR("KHR_draco_mesh_compression")).SetTo(draco) ||
+						!draco->GetObjectObject(CSTR("attributes")).SetTo(attributes) ||
+						!GLTFUInt(draco, CSTR("bufferView"), INVALID_INDEX, viewIndex) ||
+						!GLTFUInt(attributes, CSTR("POSITION"), INVALID_INDEX, positionId) || positionId > 0xffffffff ||
+						!GLTFUInt(attributes, CSTR("TEXCOORD_0"), 0, uvId) || uvId > 0xffffffff ||
+						!this->GetBufferView(viewIndex, data) ||
+						!Data::Compress::DracoDecoder::DecodeMesh(data, (UInt32)positionId, (UInt32)uvId, hasUV, decodedPositions, decodedUV, decodedIndices) ||
+						!this->GetDecodedAccessor(positionIndex, CSTR("VEC3"), 3, decodedPositions, position) ||
+						!this->GetDecodedAccessor(indicesIndex, CSTR("SCALAR"), 1, decodedIndices, indices) ||
+						(hasUV && !this->GetDecodedAccessor(uvIndex, CSTR("VEC2"), 2, decodedUV, uv))) return false;
 				}
+				else
+				{
+					if (!this->GetAccessor(positionIndex, CSTR("VEC3"), 3, position) || position.component != 5126 || position.normalized ||
+						(hasUV && (!this->GetAccessor(uvIndex, CSTR("VEC2"), 2, uv) ||
+						!((uv.component == 5126 && !uv.normalized) || ((uv.component == 5121 || uv.component == 5123) && uv.normalized)))) ||
+						(indicesIndex != INVALID_INDEX && (!this->GetAccessor(indicesIndex, CSTR("SCALAR"), 1, indices) ||
+						indices.component == 5126 || indices.normalized))) return false;
+				}
+				if (hasUV && uv.count != position.count) return false;
+				UIntOS count = indicesIndex == INVALID_INDEX ? position.count : indices.count;
 				if ((mode == 4 && count % 3 != 0) || (mode != 4 && count < 3)) return false;
 				UIntOS textureIndex = INVALID_INDEX;
 				if (materialIndex != INVALID_INDEX)
@@ -466,7 +575,7 @@ namespace
 		}
 
 	public:
-		GLTFReader(NN<Text::JSONObject> root, NN<Math::Model3D> model, Optional<IO::PackageFile> package, Optional<Parser::ParserList> parsers) : root(root), model(model), package(package), parsers(parsers) {}
+		GLTFReader(NN<Text::JSONObject> root, NN<Math::Model3D> model, Optional<IO::PackageFile> package, Optional<Parser::ParserList> parsers, Optional<IO::StreamData> binary) : root(root), model(model), package(package), parsers(parsers), binary(binary) {}
 
 		~GLTFReader()
 		{
@@ -486,10 +595,25 @@ namespace
 				!version->Equals(CSTR("2.0")) ||
 				(asset->GetObjectValue(CSTR("minVersion")).NotNull() &&
 				(!asset->GetObjectString(CSTR("minVersion")).SetTo(minVersion) || !minVersion->Equals(CSTR("2.0")))) ||
-				(this->root->GetObjectValue(CSTR("extensionsRequired")).NotNull() &&
-				(!this->root->GetObjectArray(CSTR("extensionsRequired")).SetTo(extensions) || extensions->GetArrayLength() != 0)) ||
 				!this->root->GetObjectArray(CSTR("scenes")).SetTo(scenes) ||
-				!GLTFUInt(this->root, CSTR("scene"), 0, sceneIndex) || sceneIndex >= scenes->GetArrayLength() || !this->LoadBuffers()) return false;
+				!GLTFUInt(this->root, CSTR("scene"), 0, sceneIndex) || sceneIndex >= scenes->GetArrayLength()) return false;
+			if (this->root->GetObjectValue(CSTR("extensionsRequired")).NotNull())
+			{
+				if (!this->root->GetObjectArray(CSTR("extensionsRequired")).SetTo(extensions)) return false;
+				for (UIntOS i = 0; i < extensions->GetArrayLength(); i++)
+				{
+					NN<Text::String> extension;
+					if (!extensions->GetArrayString(i).SetTo(extension)) return false;
+					// Model3D renders base-color textures without lighting.
+					if (!extension->Equals(CSTR("KHR_materials_unlit")) &&
+						!extension->Equals(CSTR("KHR_draco_mesh_compression")) && !extension->Equals(CSTR("KHR_texture_basisu")))
+					{
+						printf("GLTFParser: unsupported required extension: %s\n", extension->v.Ptr());
+						return false;
+					}
+				}
+			}
+			if (!this->LoadBuffers()) return false;
 			if (this->root->GetObjectArray(CSTR("textures")).SetTo(textures))
 				for (UIntOS i = 0; i < textures->GetArrayLength(); i++) this->textureIndices.Add(INVALID_INDEX);
 			NN<Text::JSONObject> scene;
@@ -535,7 +659,10 @@ void Parser::FileParser::GLTFParser::SetParserList(Optional<Parser::ParserList> 
 void Parser::FileParser::GLTFParser::PrepareSelector(NN<IO::FileSelector> selector, IO::ParserType t)
 {
 	if (t == IO::ParserType::Unknown || t == IO::ParserType::Model3D)
+	{
 		selector->AddFilter(CSTR("*.gltf"), CSTR("glTF 2.0"));
+		selector->AddFilter(CSTR("*.glb"), CSTR("Binary glTF 2.0"));
+	}
 }
 
 IO::ParserType Parser::FileParser::GLTFParser::GetParserType()
@@ -545,14 +672,43 @@ IO::ParserType Parser::FileParser::GLTFParser::GetParserType()
 
 Optional<IO::ParsedObject> Parser::FileParser::GLTFParser::ParseFileHdr(NN<IO::StreamData> fd, Optional<IO::PackageFile> pkgFile, IO::ParserType targetType, Data::ByteArrayR hdr)
 {
+	Bool isGLB = hdr.GetSize() >= 4 && ReadLUInt32(&hdr[0]) == 0x46546c67;
 	if ((targetType != IO::ParserType::Unknown && targetType != IO::ParserType::Model3D) ||
-		!fd->GetFullName()->EndsWithICase(UTF8STRC(".gltf"))) return nullptr;
+		(!isGLB && !fd->GetFullName()->EndsWithICase(UTF8STRC(".gltf")))) return nullptr;
 	UInt64 size = fd->GetDataSize();
 	if (size == 0 || size > 536870912) return nullptr;
 	Data::ByteBuffer data((UIntOS)size);
 	if (fd->GetRealData(0, (UIntOS)size, data) != size) return nullptr;
+	UIntOS jsonOffset = 0;
+	UIntOS jsonLength = (UIntOS)size;
+	UIntOS binOffset = 0;
+	UIntOS binLength = 0;
+	if (isGLB)
+	{
+		if (size < 20 || ReadLUInt32(&data[4]) != 2 || ReadLUInt32(&data[8]) != size ||
+			ReadLUInt32(&data[16]) != 0x4e4f534a) return nullptr;
+		jsonOffset = 20;
+		jsonLength = ReadLUInt32(&data[12]);
+		if (jsonLength == 0 || jsonLength % 4 != 0 || jsonLength > size - jsonOffset) return nullptr;
+		UIntOS offset = jsonOffset + jsonLength;
+		while (offset < size)
+		{
+			if (size - offset < 8) return nullptr;
+			UIntOS length = ReadLUInt32(&data[offset]);
+			UInt32 type = ReadLUInt32(&data[offset + 4]);
+			if (length % 4 != 0 || length > size - offset - 8 || type == 0x4e4f534a) return nullptr;
+			if (type == 0x004e4942)
+			{
+				if (offset != jsonOffset + jsonLength) return nullptr;
+				binOffset = offset + 8;
+				binLength = length;
+			}
+			offset += 8 + length;
+		}
+	}
+	IO::StmData::MemoryDataRef binary(data.SubArray(binOffset, binLength));
 	NN<Text::JSONBase> json;
-	if (!Text::JSONBase::ParseJSONBytesComplete(data.AsByteArray()).SetTo(json)) return nullptr;
+	if (!Text::JSONBase::ParseJSONBytesComplete(data.SubArray(jsonOffset, jsonLength)).SetTo(json)) return nullptr;
 	if (json->GetType() != Text::JSONType::Object)
 	{
 		json->EndUse();
@@ -575,7 +731,7 @@ Optional<IO::ParsedObject> Parser::FileParser::GLTFParser::ParseFileHdr(NN<IO::S
 	NEW_CLASSNN(model, Math::Model3D(fd->GetFullName()));
 	Bool ok;
 	{
-		GLTFReader reader(NN<Text::JSONObject>::ConvertFrom(json), model, pkgFile, this->parsers);
+		GLTFReader reader(NN<Text::JSONObject>::ConvertFrom(json), model, pkgFile, this->parsers, binOffset == 0 ? Optional<IO::StreamData>(nullptr) : binary);
 		ok = reader.Parse();
 	}
 	dirPkg.Delete();

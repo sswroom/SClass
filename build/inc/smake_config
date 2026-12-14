@@ -26,4 +26,6 @@ INCLUDEPATH +=:../../ThirdParty/miniz/_build
 INCLUDEPATH +=:../../ThirdParty/sqlite3
 INCLUDEPATH +=:../../ThirdParty/adl
 INCLUDEPATH +=:../../ThirdParty/ufbx
+INCLUDEPATH +=:../../ThirdParty/draco/src
+INCLUDEPATH +=:../../ThirdParty/basis_universal/transcoder
 INCLUDEPATH +=:../../ThirdParty/webdriverxx/include
