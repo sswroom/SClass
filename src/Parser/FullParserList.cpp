@@ -37,6 +37,7 @@
 #include "Parser/FileParser/GamedatPac2Parser.h"
 #include "Parser/FileParser/GIFParser.h"
 #include "Parser/FileParser/GLOCParser.h"
+#include "Parser/FileParser/GLTFParser.h"
 #include "Parser/FileParser/GUIImgParser.h"
 #include "Parser/FileParser/GZIPParser.h"
 #include "Parser/FileParser/HEIFParser.h"
@@ -288,6 +289,8 @@ Parser::FullParserList::FullParserList() : Parser::ParserList()
 	NEW_CLASSNN(parser, Parser::FileParser::CJDParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::FBXParser());
+	this->AddFileParser(parser);
+	NEW_CLASSNN(parser, Parser::FileParser::GLTFParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::RAR5Parser()); ///////////////////////////////
 	this->AddFileParser(parser);

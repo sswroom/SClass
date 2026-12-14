@@ -48,7 +48,7 @@ namespace Math
 
 		struct TriangleTexture
 		{
-			// UVs use the source format's convention; textureIndex is INVALID_INDEX if untextured.
+			// UVs use a bottom-left origin; textureIndex is INVALID_INDEX if untextured.
 			Math::Coord2DDbl uv[3];
 			UIntOS textureIndex;
 			Bool hasUV;

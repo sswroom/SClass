@@ -91,6 +91,23 @@ Platforms that cannot build ufbx can set `NO_UFBX := 1` in `optional.cfg`;
 FBX is then unsupported. Run `smake TestFBXParser` and
 `./bin/TestFBXParser` in the Linux debug build for the parser regression test.
 
+## glTF models
+
+AVIRead imports static glTF 2.0 `.gltf` scenes as Model3D triangles, applying
+node transforms and converting Y-up coordinates to Z-up. Triangle lists, strips
+and fans, indexed or non-indexed geometry, and base-color textures are supported.
+Buffers and PNG/JPEG images may be relative files or base64 data URIs; images
+may also use buffer views. Texture UVs are converted to a bottom-left origin.
+The model records missing or undecodable images as texture status values.
+
+Sparse accessors, skinning, morph targets, required extensions, mirrored texture
+wrapping, texture coordinate sets other than TEXCOORD_0, texture transforms and
+non-triangle primitives are not supported. External resource URIs must be
+relative paths without parent-directory components. Animation and other material
+properties are not imported. Files and individual buffers are limited to
+512 MiB. Run `smake TestGLTFParser` and `./bin/TestGLTFParser` in the Linux
+debug build for the parser regression test.
+
 ## Static raw IPv4 endpoint
 
 In AVIRead, **Network > Virtual Network** opens a standalone window for

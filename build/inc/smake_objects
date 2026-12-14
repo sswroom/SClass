@@ -1987,6 +1987,7 @@ FNTParser.o: ../../src/Parser/FileParser/FNTParser.cpp
 GamedatPac2Parser.o: ../../src/Parser/FileParser/GamedatPac2Parser.cpp
 GIFParser.o: ../../src/Parser/FileParser/GIFParser.cpp
 GLOCParser.o: ../../src/Parser/FileParser/GLOCParser.cpp
+GLTFParser.o: ../../src/Parser/FileParser/GLTFParser.cpp
 GUIImgParserGTK.o: ../../src/Parser/FileParser/GUIImgParserGTK.cpp
 #$@($(PKG-CONFIG) --exists gtk4) `$(PKG-CONFIG) --cflags gtk4`
 #$@!($(PKG-CONFIG) --exists gtk4) `$(PKG-CONFIG) --cflags gtk+-3.0`
