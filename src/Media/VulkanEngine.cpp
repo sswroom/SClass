@@ -1,6 +1,7 @@
 #include "Stdafx.h"
 #include <string.h>
 #include "Math/Math_C.h"
+#include "Media/StaticImage.h"
 #include "Media/VulkanEngine.h"
 
 #if defined(__linux__)
@@ -47,6 +48,24 @@ struct VulkanDrawVertex
 	float r;
 	float g;
 	float b;
+	float u;
+	float v;
+};
+
+struct VulkanModelTexture
+{
+	VkImage image;
+	VkDeviceMemory memory;
+	VkImageView view;
+	VkSampler sampler;
+	VkDescriptorSet descriptor;
+};
+
+struct VulkanModelBatch
+{
+	UInt32 first;
+	UInt32 count;
+	UIntOS textureIndex;
 };
 
 class VulkanEngineScene : public Media::Engine3DScene
@@ -80,6 +99,15 @@ public:
 	VkRenderPass renderPass;
 	VkPipelineLayout pipelineLayout;
 	VkPipeline pipeline;
+	VkDescriptorSetLayout textureSetLayout;
+	VkPipelineLayout texturePipelineLayout;
+	VkPipeline texturePipeline;
+	VkDescriptorPool texturePool;
+	VulkanModelTexture *modelTextures;
+	UIntOS modelTextureCount;
+	VulkanModelBatch *modelBatches;
+	UIntOS modelBatchCount;
+	Bool drawModelTextures;
 	VkCommandPool cmdPool;
 	VkCommandBuffer *cmdBuffers;
 	VkSemaphore imageAvailable;
@@ -125,6 +153,15 @@ public:
 		this->renderPass = VK_NULL_HANDLE;
 		this->pipelineLayout = VK_NULL_HANDLE;
 		this->pipeline = VK_NULL_HANDLE;
+		this->textureSetLayout = VK_NULL_HANDLE;
+		this->texturePipelineLayout = VK_NULL_HANDLE;
+		this->texturePipeline = VK_NULL_HANDLE;
+		this->texturePool = VK_NULL_HANDLE;
+		this->modelTextures = nullptr;
+		this->modelTextureCount = 0;
+		this->modelBatches = nullptr;
+		this->modelBatchCount = 0;
+		this->drawModelTextures = false;
 		this->cmdPool = VK_NULL_HANDLE;
 		this->cmdBuffers = nullptr;
 		this->imageAvailable = VK_NULL_HANDLE;
@@ -277,6 +314,7 @@ public:
 		ReleaseSwapchainResources();
 		if (this->device != VK_NULL_HANDLE)
 		{
+			ReleaseModelTextures();
 			if (this->vertexBuffer != VK_NULL_HANDLE)
 			{
 				vkDestroyBuffer(this->device, this->vertexBuffer, nullptr);
@@ -293,6 +331,12 @@ public:
 			{
 				vkDestroyPipelineLayout(this->device, this->pipelineLayout, nullptr);
 			}
+			if (this->texturePipeline != VK_NULL_HANDLE)
+				vkDestroyPipeline(this->device, this->texturePipeline, nullptr);
+			if (this->texturePipelineLayout != VK_NULL_HANDLE)
+				vkDestroyPipelineLayout(this->device, this->texturePipelineLayout, nullptr);
+			if (this->textureSetLayout != VK_NULL_HANDLE)
+				vkDestroyDescriptorSetLayout(this->device, this->textureSetLayout, nullptr);
 			if (this->inFlightFence != VK_NULL_HANDLE)
 			{
 				vkDestroyFence(this->device, this->inFlightFence, nullptr);
@@ -330,6 +374,9 @@ public:
 		this->device = VK_NULL_HANDLE;
 		this->pipelineLayout = VK_NULL_HANDLE;
 		this->pipeline = VK_NULL_HANDLE;
+		this->texturePipeline = VK_NULL_HANDLE;
+		this->texturePipelineLayout = VK_NULL_HANDLE;
+		this->textureSetLayout = VK_NULL_HANDLE;
 		this->vertexBuffer = VK_NULL_HANDLE;
 		this->vertexBufferMemory = VK_NULL_HANDLE;
 		this->vertexBufferVertCap = 0;
@@ -344,6 +391,31 @@ public:
 		this->modelOrigin = Math::Vector3D(0, 0, 0);
 		this->drawVertCnt = 0;
 		this->drawVertCap = 0;
+	}
+
+	void ReleaseModelTextures()
+	{
+		if (this->texturePool != VK_NULL_HANDLE)
+			vkDestroyDescriptorPool(this->device, this->texturePool, nullptr);
+		this->texturePool = VK_NULL_HANDLE;
+		for (UIntOS i = 0; i < this->modelTextureCount; i++)
+		{
+			if (this->modelTextures[i].sampler != VK_NULL_HANDLE)
+				vkDestroySampler(this->device, this->modelTextures[i].sampler, nullptr);
+			if (this->modelTextures[i].view != VK_NULL_HANDLE)
+				vkDestroyImageView(this->device, this->modelTextures[i].view, nullptr);
+			if (this->modelTextures[i].image != VK_NULL_HANDLE)
+				vkDestroyImage(this->device, this->modelTextures[i].image, nullptr);
+			if (this->modelTextures[i].memory != VK_NULL_HANDLE)
+				vkFreeMemory(this->device, this->modelTextures[i].memory, nullptr);
+		}
+		delete [] this->modelTextures;
+		delete [] this->modelBatches;
+		this->modelTextures = nullptr;
+		this->modelTextureCount = 0;
+		this->modelBatches = nullptr;
+		this->modelBatchCount = 0;
+		this->drawModelTextures = false;
 	}
 };
 #endif
@@ -430,13 +502,23 @@ static Bool VulkanCompileShaderModule(NN<VulkanEngineScene> scene, Int32 shaderK
 #endif
 }
 
-static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
+static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene, Bool textured)
 {
 #if HAS_VULKAN_HEADER && HAS_SHADERC_HEADER && defined(__linux__) && defined(GDK_WINDOWING_X11)
-	if (scene->pipeline != VK_NULL_HANDLE)
+	VkPipeline &pipeline = textured ? scene->texturePipeline : scene->pipeline;
+	VkPipelineLayout &layout = textured ? scene->texturePipelineLayout : scene->pipelineLayout;
+	if (pipeline != VK_NULL_HANDLE)
 		return true;
 
-	const Char *vtxSrc =
+	const Char *vtxSrc = textured ?
+		"#version 450\n"
+		"layout(location=0) in vec3 inPos;\n"
+		"layout(location=1) in vec3 inColor;\n"
+		"layout(location=2) in vec2 inUV;\n"
+		"layout(push_constant) uniform Transform { mat4 matrix; } transform;\n"
+		"layout(location=0) out vec3 outColor;\n"
+		"layout(location=1) out vec2 outUV;\n"
+		"void main() { gl_Position = transform.matrix * vec4(inPos, 1.0); outColor = inColor; outUV = inUV; }\n" :
 		"#version 450\n"
 		"layout(location=0) in vec3 inPos;\n"
 		"layout(location=1) in vec3 inColor;\n"
@@ -448,7 +530,13 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 		"    outColor = inColor;\n"
 		"}\n";
 
-	const Char *fragSrc =
+	const Char *fragSrc = textured ?
+		"#version 450\n"
+		"layout(set=0, binding=0) uniform sampler2D image;\n"
+		"layout(location=0) in vec3 outColor;\n"
+		"layout(location=1) in vec2 outUV;\n"
+		"layout(location=0) out vec4 fragColor;\n"
+		"void main() { vec4 texel = texture(image, vec2(outUV.x, 1.0 - outUV.y)); if (texel.a == 0.0) discard; fragColor = texel * vec4(outColor, 1.0); }\n" :
 		"#version 450\n"
 		"layout(location=0) in vec3 outColor;\n"
 		"layout(location=0) out vec4 fragColor;\n"
@@ -486,7 +574,7 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 	vb.stride = sizeof(VulkanDrawVertex);
 	vb.inputRate = VK_VERTEX_INPUT_RATE_VERTEX;
 
-	VkVertexInputAttributeDescription va[2];
+	VkVertexInputAttributeDescription va[3];
 	va[0] = {};
 	va[0].binding = 0;
 	va[0].location = 0;
@@ -497,12 +585,17 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 	va[1].location = 1;
 	va[1].format = VK_FORMAT_R32G32B32_SFLOAT;
 	va[1].offset = sizeof(float) * 3;
+	va[2] = {};
+	va[2].binding = 0;
+	va[2].location = 2;
+	va[2].format = VK_FORMAT_R32G32_SFLOAT;
+	va[2].offset = sizeof(float) * 6;
 
 	VkPipelineVertexInputStateCreateInfo vi = {};
 	vi.sType = VK_STRUCTURE_TYPE_PIPELINE_VERTEX_INPUT_STATE_CREATE_INFO;
 	vi.vertexBindingDescriptionCount = 1;
 	vi.pVertexBindingDescriptions = &vb;
-	vi.vertexAttributeDescriptionCount = 2;
+	vi.vertexAttributeDescriptionCount = textured ? 3 : 2;
 	vi.pVertexAttributeDescriptions = va;
 
 	VkPipelineInputAssemblyStateCreateInfo ia = {};
@@ -533,6 +626,16 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 
 	VkPipelineColorBlendAttachmentState cba = {};
 	cba.colorWriteMask = VK_COLOR_COMPONENT_R_BIT | VK_COLOR_COMPONENT_G_BIT | VK_COLOR_COMPONENT_B_BIT | VK_COLOR_COMPONENT_A_BIT;
+	if (textured)
+	{
+		cba.blendEnable = VK_TRUE;
+		cba.srcColorBlendFactor = VK_BLEND_FACTOR_SRC_ALPHA;
+		cba.dstColorBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+		cba.colorBlendOp = VK_BLEND_OP_ADD;
+		cba.srcAlphaBlendFactor = VK_BLEND_FACTOR_ONE;
+		cba.dstAlphaBlendFactor = VK_BLEND_FACTOR_ONE_MINUS_SRC_ALPHA;
+		cba.alphaBlendOp = VK_BLEND_OP_ADD;
+	}
 
 	VkPipelineColorBlendStateCreateInfo cb = {};
 	cb.sType = VK_STRUCTURE_TYPE_PIPELINE_COLOR_BLEND_STATE_CREATE_INFO;
@@ -553,10 +656,35 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 	pcRange.size = sizeof(float) * 16;
 	plCI.pushConstantRangeCount = 1;
 	plCI.pPushConstantRanges = &pcRange;
-	if (vkCreatePipelineLayout(scene->device, &plCI, nullptr, &scene->pipelineLayout) != VK_SUCCESS)
+	if (textured)
+	{
+		VkDescriptorSetLayoutBinding binding = {};
+		binding.binding = 0;
+		binding.descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
+		binding.descriptorCount = 1;
+		binding.stageFlags = VK_SHADER_STAGE_FRAGMENT_BIT;
+		VkDescriptorSetLayoutCreateInfo setCI = {};
+		setCI.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_LAYOUT_CREATE_INFO;
+		setCI.bindingCount = 1;
+		setCI.pBindings = &binding;
+		if (vkCreateDescriptorSetLayout(scene->device, &setCI, nullptr, &scene->textureSetLayout) != VK_SUCCESS)
+		{
+			vkDestroyShaderModule(scene->device, vertMod, nullptr);
+			vkDestroyShaderModule(scene->device, fragMod, nullptr);
+			return false;
+		}
+		plCI.setLayoutCount = 1;
+		plCI.pSetLayouts = &scene->textureSetLayout;
+	}
+	if (vkCreatePipelineLayout(scene->device, &plCI, nullptr, &layout) != VK_SUCCESS)
 	{
 		vkDestroyShaderModule(scene->device, vertMod, nullptr);
 		vkDestroyShaderModule(scene->device, fragMod, nullptr);
+		if (textured)
+		{
+			vkDestroyDescriptorSetLayout(scene->device, scene->textureSetLayout, nullptr);
+			scene->textureSetLayout = VK_NULL_HANDLE;
+		}
 		return false;
 	}
 
@@ -572,21 +700,27 @@ static Bool VulkanCreateGraphicsPipeline(NN<VulkanEngineScene> scene)
 	gpCI.pDepthStencilState = &ds;
 	gpCI.pColorBlendState = &cb;
 	gpCI.pDynamicState = &dyn;
-	gpCI.layout = scene->pipelineLayout;
+	gpCI.layout = layout;
 	gpCI.renderPass = scene->renderPass;
 	gpCI.subpass = 0;
 
-	Bool succ = vkCreateGraphicsPipelines(scene->device, VK_NULL_HANDLE, 1, &gpCI, nullptr, &scene->pipeline) == VK_SUCCESS;
+	Bool succ = vkCreateGraphicsPipelines(scene->device, VK_NULL_HANDLE, 1, &gpCI, nullptr, &pipeline) == VK_SUCCESS;
 	vkDestroyShaderModule(scene->device, vertMod, nullptr);
 	vkDestroyShaderModule(scene->device, fragMod, nullptr);
 	if (!succ)
 	{
-		vkDestroyPipelineLayout(scene->device, scene->pipelineLayout, nullptr);
-		scene->pipelineLayout = VK_NULL_HANDLE;
+		vkDestroyPipelineLayout(scene->device, layout, nullptr);
+		layout = VK_NULL_HANDLE;
+		if (textured)
+		{
+			vkDestroyDescriptorSetLayout(scene->device, scene->textureSetLayout, nullptr);
+			scene->textureSetLayout = VK_NULL_HANDLE;
+		}
 	}
 	return succ;
 #else
 	(void)scene;
+	(void)textured;
 	return false;
 #endif
 }
@@ -668,6 +802,278 @@ static Bool VulkanUploadSceneMesh(NN<VulkanEngineScene> scene)
 	return true;
 #else
 	(void)scene;
+	return false;
+#endif
+}
+
+#if HAS_VULKAN_HEADER && defined(__linux__) && defined(GDK_WINDOWING_X11)
+class VulkanTextureUpload
+{
+public:
+	NN<VulkanEngineScene> scene;
+	VkBuffer buffer;
+	VkDeviceMemory memory;
+	VkCommandBuffer command;
+
+	VulkanTextureUpload(NN<VulkanEngineScene> scene) : scene(scene)
+	{
+		this->buffer = VK_NULL_HANDLE;
+		this->memory = VK_NULL_HANDLE;
+		this->command = VK_NULL_HANDLE;
+	}
+
+	~VulkanTextureUpload()
+	{
+		if (this->command != VK_NULL_HANDLE)
+			vkFreeCommandBuffers(this->scene->device, this->scene->cmdPool, 1, &this->command);
+		if (this->buffer != VK_NULL_HANDLE)
+			vkDestroyBuffer(this->scene->device, this->buffer, nullptr);
+		if (this->memory != VK_NULL_HANDLE)
+			vkFreeMemory(this->scene->device, this->memory, nullptr);
+	}
+};
+
+static Bool VulkanCreateModelTexture(NN<VulkanEngineScene> scene, Optional<const Media::StaticImage> optImage, Bool repeatU, Bool repeatV, VulkanModelTexture &texture)
+{
+	NN<const Media::StaticImage> image;
+	Bool hasImage = optImage.SetTo(image);
+	UIntOS width = hasImage ? image->info.dispSize.x : 1;
+	UIntOS height = hasImage ? image->info.dispSize.y : 1;
+	VkPhysicalDeviceProperties props;
+	vkGetPhysicalDeviceProperties(scene->phyDev, &props);
+	if (width == 0 || height == 0 || width > props.limits.maxImageDimension2D || height > props.limits.maxImageDimension2D)
+		return false;
+	VkFormatProperties formatProps;
+	vkGetPhysicalDeviceFormatProperties(scene->phyDev, VK_FORMAT_B8G8R8A8_UNORM, &formatProps);
+	if ((formatProps.optimalTilingFeatures & VK_FORMAT_FEATURE_SAMPLED_IMAGE_BIT) == 0)
+		return false;
+	VkDeviceSize byteSize = (VkDeviceSize)width * height * 4;
+	VulkanTextureUpload upload(scene);
+	VkBufferCreateInfo bufferCI = {};
+	bufferCI.sType = VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO;
+	bufferCI.size = byteSize;
+	bufferCI.usage = VK_BUFFER_USAGE_TRANSFER_SRC_BIT;
+	bufferCI.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+	if (vkCreateBuffer(scene->device, &bufferCI, nullptr, &upload.buffer) != VK_SUCCESS)
+		return false;
+	VkMemoryRequirements requirements;
+	vkGetBufferMemoryRequirements(scene->device, upload.buffer, &requirements);
+	UInt32 memoryType = VulkanFindMemoryType(scene, requirements.memoryTypeBits, VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT | VK_MEMORY_PROPERTY_HOST_COHERENT_BIT);
+	if (memoryType == 0xffffffff)
+		return false;
+	VkMemoryAllocateInfo alloc = {};
+	alloc.sType = VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO;
+	alloc.allocationSize = requirements.size;
+	alloc.memoryTypeIndex = memoryType;
+	if (vkAllocateMemory(scene->device, &alloc, nullptr, &upload.memory) != VK_SUCCESS ||
+		vkBindBufferMemory(scene->device, upload.buffer, upload.memory, 0) != VK_SUCCESS)
+		return false;
+	void *mapped = nullptr;
+	if (vkMapMemory(scene->device, upload.memory, 0, byteSize, 0, &mapped) != VK_SUCCESS)
+		return false;
+	UInt8 *dst = (UInt8*)mapped;
+	if (hasImage)
+	{
+		for (UIntOS y = 0; y < height; y++)
+		{
+			UnsafeArray<const UInt8> src = image->data + y * image->info.storeSize.x * 4;
+			memcpy(dst + y * width * 4, src.Ptr(), width * 4);
+			if (image->info.atype == Media::AT_IGNORE_ALPHA)
+			{
+				for (UIntOS x = 0; x < width; x++)
+					dst[(y * width + x) * 4 + 3] = 255;
+			}
+			else if (image->info.atype == Media::AT_PREMUL_ALPHA)
+			{
+				for (UIntOS x = 0; x < width; x++)
+				{
+					UInt8 *pixel = dst + (y * width + x) * 4;
+					if (pixel[3] != 0)
+					{
+						for (UIntOS c = 0; c < 3; c++)
+							pixel[c] = (UInt8)Math_Min(255U, (UInt32)pixel[c] * 255 / pixel[3]);
+					}
+				}
+			}
+		}
+	}
+	else
+	{
+		memset(dst, 255, 4);
+	}
+	vkUnmapMemory(scene->device, upload.memory);
+
+	VkImageCreateInfo imageCI = {};
+	imageCI.sType = VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
+	imageCI.imageType = VK_IMAGE_TYPE_2D;
+	imageCI.format = VK_FORMAT_B8G8R8A8_UNORM;
+	imageCI.extent = {(UInt32)width, (UInt32)height, 1};
+	imageCI.mipLevels = 1;
+	imageCI.arrayLayers = 1;
+	imageCI.samples = VK_SAMPLE_COUNT_1_BIT;
+	imageCI.tiling = VK_IMAGE_TILING_OPTIMAL;
+	imageCI.usage = VK_IMAGE_USAGE_TRANSFER_DST_BIT | VK_IMAGE_USAGE_SAMPLED_BIT;
+	imageCI.sharingMode = VK_SHARING_MODE_EXCLUSIVE;
+	imageCI.initialLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+	if (vkCreateImage(scene->device, &imageCI, nullptr, &texture.image) != VK_SUCCESS)
+		return false;
+	vkGetImageMemoryRequirements(scene->device, texture.image, &requirements);
+	memoryType = VulkanFindMemoryType(scene, requirements.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT);
+	if (memoryType == 0xffffffff)
+		return false;
+	alloc.allocationSize = requirements.size;
+	alloc.memoryTypeIndex = memoryType;
+	if (vkAllocateMemory(scene->device, &alloc, nullptr, &texture.memory) != VK_SUCCESS ||
+		vkBindImageMemory(scene->device, texture.image, texture.memory, 0) != VK_SUCCESS)
+		return false;
+
+	VkCommandBufferAllocateInfo commandAI = {};
+	commandAI.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_ALLOCATE_INFO;
+	commandAI.commandPool = scene->cmdPool;
+	commandAI.level = VK_COMMAND_BUFFER_LEVEL_PRIMARY;
+	commandAI.commandBufferCount = 1;
+	if (vkAllocateCommandBuffers(scene->device, &commandAI, &upload.command) != VK_SUCCESS)
+		return false;
+	VkCommandBufferBeginInfo begin = {};
+	begin.sType = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
+	begin.flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT;
+	if (vkBeginCommandBuffer(upload.command, &begin) != VK_SUCCESS)
+		return false;
+	VkImageMemoryBarrier barrier = {};
+	barrier.sType = VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER;
+	barrier.oldLayout = VK_IMAGE_LAYOUT_UNDEFINED;
+	barrier.newLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	barrier.srcQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+	barrier.dstQueueFamilyIndex = VK_QUEUE_FAMILY_IGNORED;
+	barrier.image = texture.image;
+	barrier.subresourceRange.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+	barrier.subresourceRange.levelCount = 1;
+	barrier.subresourceRange.layerCount = 1;
+	barrier.dstAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+	vkCmdPipelineBarrier(upload.command, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT, VK_PIPELINE_STAGE_TRANSFER_BIT, 0, 0, nullptr, 0, nullptr, 1, &barrier);
+	VkBufferImageCopy copy = {};
+	copy.imageSubresource.aspectMask = VK_IMAGE_ASPECT_COLOR_BIT;
+	copy.imageSubresource.layerCount = 1;
+	copy.imageExtent = imageCI.extent;
+	vkCmdCopyBufferToImage(upload.command, upload.buffer, texture.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, 1, &copy);
+	barrier.oldLayout = VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL;
+	barrier.newLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+	barrier.srcAccessMask = VK_ACCESS_TRANSFER_WRITE_BIT;
+	barrier.dstAccessMask = VK_ACCESS_SHADER_READ_BIT;
+	vkCmdPipelineBarrier(upload.command, VK_PIPELINE_STAGE_TRANSFER_BIT, VK_PIPELINE_STAGE_FRAGMENT_SHADER_BIT, 0, 0, nullptr, 0, nullptr, 1, &barrier);
+	if (vkEndCommandBuffer(upload.command) != VK_SUCCESS)
+		return false;
+	VkSubmitInfo submit = {};
+	submit.sType = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+	submit.commandBufferCount = 1;
+	submit.pCommandBuffers = &upload.command;
+	if (vkQueueSubmit(scene->gfxQueue, 1, &submit, VK_NULL_HANDLE) != VK_SUCCESS)
+		return false;
+	if (vkQueueWaitIdle(scene->gfxQueue) != VK_SUCCESS)
+		return false;
+
+	VkImageViewCreateInfo viewCI = {};
+	viewCI.sType = VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO;
+	viewCI.image = texture.image;
+	viewCI.viewType = VK_IMAGE_VIEW_TYPE_2D;
+	viewCI.format = imageCI.format;
+	viewCI.subresourceRange = barrier.subresourceRange;
+	if (vkCreateImageView(scene->device, &viewCI, nullptr, &texture.view) != VK_SUCCESS)
+		return false;
+	VkSamplerCreateInfo samplerCI = {};
+	samplerCI.sType = VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO;
+	samplerCI.magFilter = VK_FILTER_NEAREST;
+	samplerCI.minFilter = VK_FILTER_NEAREST;
+	samplerCI.mipmapMode = VK_SAMPLER_MIPMAP_MODE_NEAREST;
+	samplerCI.addressModeU = repeatU ? VK_SAMPLER_ADDRESS_MODE_REPEAT : VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+	samplerCI.addressModeV = repeatV ? VK_SAMPLER_ADDRESS_MODE_REPEAT : VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+	samplerCI.addressModeW = VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
+	if (vkCreateSampler(scene->device, &samplerCI, nullptr, &texture.sampler) != VK_SUCCESS)
+		return false;
+	VkDescriptorSetAllocateInfo setAI = {};
+	setAI.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO;
+	setAI.descriptorPool = scene->texturePool;
+	setAI.descriptorSetCount = 1;
+	setAI.pSetLayouts = &scene->textureSetLayout;
+	if (vkAllocateDescriptorSets(scene->device, &setAI, &texture.descriptor) != VK_SUCCESS)
+		return false;
+	VkDescriptorImageInfo imageInfo = {};
+	imageInfo.sampler = texture.sampler;
+	imageInfo.imageView = texture.view;
+	imageInfo.imageLayout = VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL;
+	VkWriteDescriptorSet write = {};
+	write.sType = VK_STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET;
+	write.dstSet = texture.descriptor;
+	write.descriptorCount = 1;
+	write.descriptorType = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
+	write.pImageInfo = &imageInfo;
+	vkUpdateDescriptorSets(scene->device, 1, &write, 0, nullptr);
+	return true;
+}
+#endif
+
+static Bool VulkanPrepareModelTextures(NN<VulkanEngineScene> scene, NN<const Math::Model3D> model)
+{
+#if HAS_VULKAN_HEADER && HAS_SHADERC_HEADER && defined(__linux__) && defined(GDK_WINDOWING_X11)
+	if (vkDeviceWaitIdle(scene->device) != VK_SUCCESS)
+		return false;
+	scene->ReleaseModelTextures();
+	Bool hasImages = false;
+	for (UIntOS i = 0; i < model->GetTextureCount(); i++)
+	{
+		NN<Math::Model3D::Texture> texture;
+		if (model->GetTexture(i).SetTo(texture) && texture->image.NotNull())
+			hasImages = true;
+	}
+	if (!hasImages)
+		return true;
+	if (model->GetCount() > 0xffffffffU / 3 || model->GetTextureCount() >= 0xffffffffU || !VulkanCreateGraphicsPipeline(scene, true))
+		return false;
+	scene->modelTextureCount = model->GetTextureCount() + 1;
+	scene->modelTextures = new VulkanModelTexture[scene->modelTextureCount]();
+	VkDescriptorPoolSize poolSize = {};
+	poolSize.type = VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER;
+	poolSize.descriptorCount = (UInt32)scene->modelTextureCount;
+	VkDescriptorPoolCreateInfo poolCI = {};
+	poolCI.sType = VK_STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO;
+	poolCI.maxSets = poolSize.descriptorCount;
+	poolCI.poolSizeCount = 1;
+	poolCI.pPoolSizes = &poolSize;
+	if (vkCreateDescriptorPool(scene->device, &poolCI, nullptr, &scene->texturePool) != VK_SUCCESS ||
+		!VulkanCreateModelTexture(scene, nullptr, false, false, scene->modelTextures[0]))
+		return false;
+	for (UIntOS i = 0; i < model->GetTextureCount(); i++)
+	{
+		NN<Math::Model3D::Texture> texture;
+		NN<Media::RasterImage> image;
+		if (!model->GetTexture(i).SetTo(texture) || !texture->image.SetTo(image))
+			continue;
+		NN<Media::StaticImage> staticImage;
+		Bool owned = false;
+		if (image->GetImageClass() == Media::RasterImage::ImageClass::StaticImage && image->info.fourcc == 0 && image->info.pf == Media::PF_B8G8R8A8)
+			staticImage = NN<Media::StaticImage>::ConvertFrom(image);
+		else
+		{
+			staticImage = image->CreateStaticImage();
+			owned = true;
+			if (!staticImage->ToB8G8R8A8())
+			{
+				staticImage.Delete();
+				return false;
+			}
+		}
+		Bool result = VulkanCreateModelTexture(scene, staticImage, texture->repeatU, texture->repeatV, scene->modelTextures[i + 1]);
+		if (owned)
+			staticImage.Delete();
+		if (!result)
+			return false;
+	}
+	scene->modelBatches = new VulkanModelBatch[model->GetCount()]();
+	scene->drawModelTextures = true;
+	return true;
+#else
+	(void)scene;
+	(void)model;
 	return false;
 #endif
 }
@@ -887,7 +1293,7 @@ static Bool VulkanInitScene(NN<VulkanEngineScene> scene)
 		scene->ReleaseAll();
 		return false;
 	}
-	if (!VulkanCreateGraphicsPipeline(scene))
+	if (!VulkanCreateGraphicsPipeline(scene, false))
 	{
 		scene->ReleaseAll();
 		return false;
@@ -1399,11 +1805,46 @@ static Bool VulkanBuildModelMesh(
 		float red = (float)level / 255.0f;
 		float green = (float)(level + 9) / 255.0f;
 		float blue = (float)(level + 3) / 255.0f;
-		VulkanDrawVertex v0 = {(float)(modelTri->pt1.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt1.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt1.GetZ() - scene->modelOrigin.GetZ()), red, green, blue};
-		VulkanDrawVertex v1 = {(float)(modelTri->pt2.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt2.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt2.GetZ() - scene->modelOrigin.GetZ()), red, green, blue};
-		VulkanDrawVertex v2 = {(float)(modelTri->pt3.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt3.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt3.GetZ() - scene->modelOrigin.GetZ()), red, green, blue};
+		UIntOS textureIndex = 0;
+		if (scene->drawModelTextures && modelTri->texture.hasUV && modelTri->texture.textureIndex < model->GetTextureCount() &&
+			scene->modelTextures[modelTri->texture.textureIndex + 1].descriptor != VK_NULL_HANDLE)
+		{
+			textureIndex = modelTri->texture.textureIndex + 1;
+			for (UIntOS n = 0; n < 3; n++)
+			{
+				Double u = modelTri->texture.uv[n].x;
+				Double v = modelTri->texture.uv[n].y;
+				if (Math::IsNAN(u) || Math::IsInfinity(u) || Math::IsNAN(v) || Math::IsInfinity(v) ||
+					Math_Abs(u) > 3.4e38 || Math_Abs(v) > 3.4e38)
+					textureIndex = 0;
+			}
+		}
+		if (textureIndex != 0)
+		{
+			red = green = blue = 1.0f;
+		}
+		VulkanDrawVertex v0 = {(float)(modelTri->pt1.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt1.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt1.GetZ() - scene->modelOrigin.GetZ()), red, green, blue, 0, 0};
+		VulkanDrawVertex v1 = {(float)(modelTri->pt2.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt2.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt2.GetZ() - scene->modelOrigin.GetZ()), red, green, blue, 0, 0};
+		VulkanDrawVertex v2 = {(float)(modelTri->pt3.GetX() - scene->modelOrigin.GetX()), (float)(modelTri->pt3.GetY() - scene->modelOrigin.GetY()), (float)(modelTri->pt3.GetZ() - scene->modelOrigin.GetZ()), red, green, blue, 0, 0};
+		if (textureIndex != 0)
+		{
+			v0.u = (float)modelTri->texture.uv[0].x; v0.v = (float)modelTri->texture.uv[0].y;
+			v1.u = (float)modelTri->texture.uv[1].x; v1.v = (float)modelTri->texture.uv[1].y;
+			v2.u = (float)modelTri->texture.uv[2].x; v2.v = (float)modelTri->texture.uv[2].y;
+		}
 		if (!scene->AddTriangle(v0, v1, v2))
 			return false;
+		if (scene->drawModelTextures)
+		{
+			if (scene->modelBatchCount == 0 || scene->modelBatches[scene->modelBatchCount - 1].textureIndex != textureIndex)
+			{
+				VulkanModelBatch &batch = scene->modelBatches[scene->modelBatchCount++];
+				batch.first = (UInt32)i * 3;
+				batch.count = 0;
+				batch.textureIndex = textureIndex;
+			}
+			scene->modelBatches[scene->modelBatchCount - 1].count += 3;
+		}
 		i++;
 	}
 	return true;
@@ -1465,11 +1906,25 @@ static Bool VulkanDrawFrame(NN<VulkanEngineScene> scene, float clearR, float cle
 	vkCmdSetScissor(scene->cmdBuffers[imageIndex], 0, 1, &scissor);
 	if (scene->pipeline != VK_NULL_HANDLE && scene->vertexBuffer != VK_NULL_HANDLE && scene->drawVertCnt > 0)
 	{
-		vkCmdBindPipeline(scene->cmdBuffers[imageIndex], VK_PIPELINE_BIND_POINT_GRAPHICS, scene->pipeline);
-		vkCmdPushConstants(scene->cmdBuffers[imageIndex], scene->pipelineLayout, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(float) * 16, transform);
+		VkPipeline pipeline = scene->drawModelTextures ? scene->texturePipeline : scene->pipeline;
+		VkPipelineLayout layout = scene->drawModelTextures ? scene->texturePipelineLayout : scene->pipelineLayout;
+		vkCmdBindPipeline(scene->cmdBuffers[imageIndex], VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
+		vkCmdPushConstants(scene->cmdBuffers[imageIndex], layout, VK_SHADER_STAGE_VERTEX_BIT, 0, sizeof(float) * 16, transform);
 		VkDeviceSize ofst = 0;
 		vkCmdBindVertexBuffers(scene->cmdBuffers[imageIndex], 0, 1, &scene->vertexBuffer, &ofst);
-		vkCmdDraw(scene->cmdBuffers[imageIndex], scene->drawVertCnt, 1, 0, 0);
+		if (scene->drawModelTextures)
+		{
+			for (UIntOS i = 0; i < scene->modelBatchCount; i++)
+			{
+				const VulkanModelBatch &batch = scene->modelBatches[i];
+				vkCmdBindDescriptorSets(scene->cmdBuffers[imageIndex], VK_PIPELINE_BIND_POINT_GRAPHICS, layout, 0, 1, &scene->modelTextures[batch.textureIndex].descriptor, 0, nullptr);
+				vkCmdDraw(scene->cmdBuffers[imageIndex], batch.count, 1, batch.first, 0);
+			}
+		}
+		else
+		{
+			vkCmdDraw(scene->cmdBuffers[imageIndex], scene->drawVertCnt, 1, 0, 0);
+		}
 	}
 	vkCmdEndRenderPass(scene->cmdBuffers[imageIndex]);
 	vkEndCommandBuffer(scene->cmdBuffers[imageIndex]);
@@ -1628,6 +2083,7 @@ Bool Media::VulkanEngine::RenderScene(const CameraState &camera, NN<const Data::
 		return false;
 	VulkanEngineScene *vkScene = (VulkanEngineScene*)scene.Ptr();
 	vkScene->modelMeshReady = false;
+	vkScene->drawModelTextures = false;
 	VulkanBuildSceneMesh(*vkScene, camera, sceneObjs);
 	if (!VulkanUploadSceneMesh(*vkScene))
 		return false;
@@ -1682,8 +2138,12 @@ Bool Media::VulkanEngine::RenderModel3D(const CameraState &camera, NN<const Math
 	if (!vkScene->modelMeshReady || vkScene->modelSource != model.Ptr() || vkScene->modelTriangleCount != triCount)
 	{
 		vkScene->modelMeshReady = false;
-		if (!VulkanBuildModelMesh(*vkScene, model) || !VulkanUploadSceneMesh(*vkScene))
+		if (!VulkanPrepareModelTextures(*vkScene, model) || !VulkanBuildModelMesh(*vkScene, model) || !VulkanUploadSceneMesh(*vkScene))
+		{
+			vkDeviceWaitIdle(vkScene->device);
+			vkScene->ReleaseModelTextures();
 			return false;
+		}
 		vkScene->modelSource = model.Ptr();
 		vkScene->modelTriangleCount = triCount;
 		vkScene->modelMeshReady = true;

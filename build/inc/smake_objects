@@ -1435,6 +1435,7 @@ VulkanEngine.o: ../../src/Media/VulkanEngine.cpp
 $`$(PKG-CONFIG) --cflags gtk+-3.0`
 !-lvulkan
 !`$(PKG-CONFIG) --libs shaderc`
+Model3DTextureRenderer.o: ../../src/Media/Model3DTextureRenderer.cpp
 WaveInSource.o: ../../src/Media/WaveInSource.cpp
 WaveInSourceNull.o: ../../src/Media/WaveInSourceNull.cpp
 WaveOutRenderer.o: ../../src/Media/WaveOutRenderer.cpp
@@ -1979,6 +1980,9 @@ DTSParser.o: ../../src/Parser/FileParser/DTSParser.cpp
 ELFParser.o: ../../src/Parser/FileParser/ELFParser.cpp
 EVTXParser.o: ../../src/Parser/FileParser/EVTXParser.cpp
 EXEParser.o: ../../src/Parser/FileParser/EXEParser.cpp
+FBXParser.o: ../../src/Parser/FileParser/FBXParser.cpp
+$-I ../../ThirdParty/ufbx
+FBXParser_Null.o: ../../src/Parser/FileParser/FBXParser_Null.cpp
 FNTParser.o: ../../src/Parser/FileParser/FNTParser.cpp
 GamedatPac2Parser.o: ../../src/Parser/FileParser/GamedatPac2Parser.cpp
 GIFParser.o: ../../src/Parser/FileParser/GIFParser.cpp
@@ -3240,3 +3244,4 @@ $-w
 sqlite3L.o: !../../ThirdParty/sqlite3/sqlite3.c
 $-w
 !-ldl
+ufbx.o: ../../ThirdParty/ufbx/ufbx.c

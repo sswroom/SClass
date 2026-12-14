@@ -4,7 +4,9 @@
 #include "Math/Math_C.h"
 #include "Math/Vector3D.h"
 #include "Media/Engine3DFactory.h"
+#include "Media/Model3DTextureRenderer.h"
 #include "SSWR/AVIRead/AVIRModel3DViewerForm.h"
+#include <stdio.h>
 
 class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomDraw
 {
@@ -13,6 +15,14 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 		Math::Coord2DDbl points[3];
 		Double depth;
 		Double light;
+		UIntOS modelIndex;
+	};
+
+	struct TextureImage
+	{
+		Optional<Media::StaticImage> image;
+		Bool owned;
+		Bool failed;
 	};
 
 	class ViewTriangleComparator : public Data::Comparator<ViewTriangle>
@@ -37,9 +47,16 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 	UInt64 frameCount;
 	ViewTriangle *viewTris;
 	UIntOS viewTriCap;
+	TextureImage *textures;
+	UIntOS textureCount;
+	Bool hasTextures;
+	Bool softwareTexturesReady;
+	Bool hardwareTextureFailed;
 
 	Bool RenderHardware(NN<Media::DrawImage> dimg)
 	{
+		if (this->hardwareTextureFailed)
+			return false;
 		NN<Media::Engine3DScene> scene;
 		if (!this->scene.SetTo(scene))
 			return false;
@@ -73,7 +90,45 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 			return false;
 		Bool ret = this->engine3d->RenderModel3D(camera, this->model);
 		this->engine3d->EndFrame();
+		if (!ret && this->hasTextures)
+		{
+			fprintf(stderr, "Model3D viewer: Vulkan rendering failed; using software rendering.\n");
+			this->hardwareTextureFailed = true;
+		}
 		return ret;
+	}
+
+	void PrepareSoftwareTextures()
+	{
+		if (this->softwareTexturesReady)
+			return;
+		this->softwareTexturesReady = true;
+		for (UIntOS i = 0; i < this->textureCount; i++)
+		{
+			NN<Math::Model3D::Texture> texture;
+			NN<Media::RasterImage> image;
+			if (!this->model->GetTexture(i).SetTo(texture) || !texture->image.SetTo(image))
+				continue;
+			if (image->GetImageClass() == Media::RasterImage::ImageClass::StaticImage && image->info.fourcc == 0 && image->info.pf == Media::PF_B8G8R8A8)
+			{
+				this->textures[i].image = NN<Media::StaticImage>::ConvertFrom(image);
+			}
+			else
+			{
+				NN<Media::StaticImage> copy = image->CreateStaticImage();
+				if (copy->ToB8G8R8A8())
+				{
+					this->textures[i].image = copy;
+					this->textures[i].owned = true;
+				}
+				else
+				{
+					this->textures[i].failed = true;
+					fprintf(stderr, "Model3D viewer: unsupported texture format: %s\n", texture->name->v.Ptr());
+					copy.Delete();
+				}
+			}
+		}
 	}
 
 protected:
@@ -170,6 +225,7 @@ protected:
 		{
 			ViewTriangle &viewTri = viewTris[i];
 			NN<Math::Model3D::Triangle> tri = NN<Math::Model3D::Triangle>::ConvertFrom(this->model->GetItemNoCheck(i));
+			viewTri.modelIndex = i;
 			Math::Vector3D pts[3];
 			pts[0] = tri->pt1 - centerPt;
 			pts[1] = tri->pt2 - centerPt;
@@ -207,6 +263,42 @@ protected:
 		{
 			ViewTriangleComparator comparator;
 			Data::Sort::ArtificialQuickSort::Sort<ViewTriangle>(viewTris, comparator, 0, (IntOS)triCount - 1);
+		}
+
+		if (this->hasTextures)
+		{
+			this->PrepareSoftwareTextures();
+			Math::Size2D<UIntOS> frameSize((UIntOS)dimg->GetWidth(), (UIntOS)dimg->GetHeight());
+			if (frameSize.x == 0 || frameSize.y == 0)
+				return;
+			Media::StaticImage frame(frameSize, 0, 32, Media::PF_B8G8R8A8, 0, dimg->GetColorProfile(), Media::ColorProfile::YUVT_UNKNOWN, Media::AT_ALPHA_ALL_FF, Media::YCOFST_C_CENTER_LEFT);
+			frame.FillColor(0xfff2f4f3);
+			for (i = 0; i < triCount; i++)
+			{
+				ViewTriangle &viewTri = viewTris[i];
+				NN<Math::Model3D::Triangle> tri = NN<Math::Model3D::Triangle>::ConvertFrom(this->model->GetItemNoCheck(viewTri.modelIndex));
+				UIntOS level = (UIntOS)((viewTri.light - 0.30) / 0.65 * 15.0);
+				if (level > 15) level = 15;
+				UInt32 shade = 96 + (UInt32)level * 10;
+				UInt32 color = 0xff000000 | (shade << 16) | ((shade + 18) << 8) | (shade + 6);
+				Optional<const Media::StaticImage> image = nullptr;
+				Bool repeatU = false;
+				Bool repeatV = false;
+				NN<Math::Model3D::Texture> texture;
+				if (tri->texture.hasUV && tri->texture.textureIndex < this->textureCount && this->model->GetTexture(tri->texture.textureIndex).SetTo(texture))
+				{
+					TextureImage &cached = this->textures[tri->texture.textureIndex];
+					image = cached.image;
+					repeatU = texture->repeatU;
+					repeatV = texture->repeatV;
+					if (cached.failed)
+						color = 0xffff00ff;
+				}
+				Media::Model3DTextureRenderer::DrawTriangle(frame, viewTri.points, tri->texture.uv, image, repeatU, repeatV, color);
+			}
+			if (!dimg->DrawSImagePt(frame, Math::Coord2DDbl(0, 0)))
+				fprintf(stderr, "Model3D viewer: could not draw software frame.\n");
+			return;
 		}
 
 		NN<Media::DrawBrush> brushes[16];
@@ -250,6 +342,17 @@ public:
 		this->frameCount = 0;
 		this->viewTris = nullptr;
 		this->viewTriCap = 0;
+		this->textureCount = model->GetTextureCount();
+		this->textures = new TextureImage[this->textureCount]();
+		this->hasTextures = false;
+		this->softwareTexturesReady = false;
+		this->hardwareTextureFailed = false;
+		for (UIntOS i = 0; i < this->textureCount; i++)
+		{
+			NN<Math::Model3D::Texture> texture;
+			if (model->GetTexture(i).SetTo(texture) && texture->image.NotNull())
+				this->hasTextures = true;
+		}
 	}
 
 	UInt64 GetFrameCount() const
@@ -262,6 +365,12 @@ public:
 		NN<Media::Engine3DScene> scene;
 		if (this->scene.SetTo(scene))
 			this->engine3d->DeleteScene(scene);
+		for (UIntOS i = 0; i < this->textureCount; i++)
+		{
+			if (this->textures[i].owned)
+				this->textures[i].image.Delete();
+		}
+		delete [] this->textures;
 		delete [] this->viewTris;
 	}
 };

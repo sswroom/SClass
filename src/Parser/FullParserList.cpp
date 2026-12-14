@@ -33,6 +33,7 @@
 #include "Parser/FileParser/ELFParser.h"
 #include "Parser/FileParser/EVTXParser.h"
 #include "Parser/FileParser/EXEParser.h"
+#include "Parser/FileParser/FBXParser.h"
 #include "Parser/FileParser/GamedatPac2Parser.h"
 #include "Parser/FileParser/GIFParser.h"
 #include "Parser/FileParser/GLOCParser.h"
@@ -285,6 +286,8 @@ Parser::FullParserList::FullParserList() : Parser::ParserList()
 	NEW_CLASSNN(parser, Parser::FileParser::OSMPBFParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::CJDParser());
+	this->AddFileParser(parser);
+	NEW_CLASSNN(parser, Parser::FileParser::FBXParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::RAR5Parser()); ///////////////////////////////
 	this->AddFileParser(parser);

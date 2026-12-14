@@ -74,6 +74,23 @@ contents or tensor byte lengths.
 Run `smake GGUFModelTest` and `./bin/GGUFModelTest` in the Linux debug build to
 run the GGUF regression test.
 
+## FBX models
+
+AVIRead imports binary and ASCII FBX mesh instances using the vendored ufbx
+0.17.1 library. Polygons are triangulated and node and geometric transforms are
+applied. Diffuse/base-color image textures, per-triangle UVs, and wrap modes are
+stored in Model3D. Embedded and relative image files are decoded using the
+registered image parsers; texture status records missing or unsupported images
+and decoding failures. UVs retain the FBX convention with texture transforms
+applied. Model3D owns the decoded images. The viewer renders textures in Vulkan
+and in its software fallback, using repeat or clamp wrapping and nearest-neighbor
+sampling. Partially transparent Vulkan textures are blended in mesh order.
+Other material properties, animation, skinning, and non-mesh objects are not
+imported. Files larger than 512 MiB are not loaded.
+Platforms that cannot build ufbx can set `NO_UFBX := 1` in `optional.cfg`;
+FBX is then unsupported. Run `smake TestFBXParser` and
+`./bin/TestFBXParser` in the Linux debug build for the parser regression test.
+
 ## Static raw IPv4 endpoint
 
 In AVIRead, **Network > Virtual Network** opens a standalone window for

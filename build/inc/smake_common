@@ -9,6 +9,7 @@ mcu:
 @MCU_SIM7000
 
 test:
+@?(NO_UFBX == 0)TestFBXParser
 @CangjieDataTest
 @AIAttachmentToolTest
 @AIAgentHandlerTest
@@ -514,6 +515,9 @@ LZODecompressTest:
 @ConsoleStartup.o
 MiscTest:
 @MiscTest.o
+@ConsoleStartup.o
+TestFBXParser:
+@TestFBXParser.o
 @ConsoleStartup.o
 NTPTime:
 @NTPTimeMain.o
@@ -1459,6 +1463,7 @@ InflateTest.o: ../../main/Data/InflateTest.cpp
 LLMTest.o: ../../main/Data/LLMTest.cpp
 LZODecompressTest.o: ../../main/Data/LZODecompressTest.cpp
 MiscTest.o: ../../main/Data/MiscTest.cpp
+TestFBXParser.o: ../../main/Test/Parser/TestFBXParser.cpp
 NTPTimeMain.o: ../../main/Data/NTPTimeMain.cpp
 SortComparableTest.o: ../../main/Data/SortComparableTest.cpp
 SortSpeed.o: ../../main/Data/SortSpeed.cpp
@@ -3667,6 +3672,8 @@ Media/VOBLPCMStreamSource.h:
 @VOBLPCMStreamSource.o
 Media/VulkanEngine.h:
 @VulkanEngine.o
+Media/Model3DTextureRenderer.h:
+@Model3DTextureRenderer.o
 Media/ABlend/AlphaBlend8_8.h:
 @AlphaBlend8_8.o
 @AlphaBlend8_8_CPP.o
@@ -4579,6 +4586,11 @@ Parser/FileParser/ID3Parser.h:
 @ID3Parser.o
 Parser/FileParser/IFCParser.h:
 @IFCParser.o
+Parser/FileParser/FBXParser.h:
+@?(NO_UFBX == 0)FBXParser.o
+@?(NO_UFBX > 0)FBXParser_Null.o
+ufbx.h:
+@ufbx.o
 Parser/FileParser/IMGParser.h:
 @IMGParser.o
 Parser/FileParser/IPACParser.h:

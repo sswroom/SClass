@@ -1,6 +1,7 @@
 
 ## optional.cfg
 # NO_MINIZ := 1
+# NO_UFBX := 1
 # NO_HEIF := 1
 # NO_AVIF := 1
 # NO_SSH2 := 1
@@ -24,4 +25,5 @@ INCLUDEPATH +=:../../ThirdParty/miniz
 INCLUDEPATH +=:../../ThirdParty/miniz/_build
 INCLUDEPATH +=:../../ThirdParty/sqlite3
 INCLUDEPATH +=:../../ThirdParty/adl
+INCLUDEPATH +=:../../ThirdParty/ufbx
 INCLUDEPATH +=:../../ThirdParty/webdriverxx/include
