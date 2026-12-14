@@ -19,7 +19,7 @@ Int32 Parser::FileParser::B3DMParser::GetName()
 
 void Parser::FileParser::B3DMParser::PrepareSelector(NN<IO::FileSelector> selector, IO::ParserType t)
 {
-	if (t == IO::ParserType::Unknown || t == IO::ParserType::PackageFile)
+	if (t == IO::ParserType::Unknown || t == IO::ParserType::PackageFile || t == IO::ParserType::Model3D)
 	{
 		selector->AddFilter(CSTR("*.b3dm"), CSTR("Batched 3D Model"));
 	}
@@ -50,26 +50,30 @@ Optional<IO::ParsedObject> Parser::FileParser::B3DMParser::ParseFileHdr(NN<IO::S
 	UIntOS ofst = 28;
 	if (featureTableJSONByteLength != 0)
 	{
-		return nullptr;
+		ofst += featureTableJSONByteLength;
 	}
 	if (featureTableBinaryByteLength != 0)
 	{
-		return nullptr;
+		ofst += featureTableBinaryByteLength;
 	}
 	if (batchTableJSONByteLength != 0)
 	{
-		return nullptr;
+		ofst += batchTableJSONByteLength;
 	}
 	if (batchTableBinaryByteLength != 0)
 	{
-		return nullptr;
+		ofst += batchTableBinaryByteLength;
 	}
 
-	NN<IO::VirtualPackageFile> pf;
-	NEW_CLASSNN(pf, IO::VirtualPackageFileFast(fd->GetFullName()));
-	sptr = fd->GetShortName().OrEmpty().ConcatTo(sbuff);
-	sptr = Text::StrConcatC(sptr, UTF8STRC(".glb"));
-	pf->AddData(fd, ofst, fd->GetDataSize() - ofst, IO::PackFileItem::HeaderType::No, CSTRP(sbuff, sptr), nullptr, nullptr, nullptr, 0);
+	if (targetType == IO::ParserType::PackageFile)
+	{
+		NN<IO::VirtualPackageFile> pf;
+		NEW_CLASSNN(pf, IO::VirtualPackageFileFast(fd->GetFullName()));
+		sptr = fd->GetShortName().OrEmpty().ConcatTo(sbuff);
+		sptr = Text::StrConcatC(sptr, UTF8STRC(".glb"));
+		pf->AddData(fd, ofst, fd->GetDataSize() - ofst, IO::PackFileItem::HeaderType::No, CSTRP(sbuff, sptr), nullptr, nullptr, nullptr, 0);
 
-	return pf;
+		return pf;
+	}
+	return nullptr;
 }

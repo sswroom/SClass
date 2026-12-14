@@ -27,6 +27,7 @@
 #include "Parser/FileParser/COMParser.h"
 #include "Parser/FileParser/CSVParser.h"
 #include "Parser/FileParser/CUEParser.h"
+#include "Parser/FileParser/DAEParser.h"
 #include "Parser/FileParser/DBFParser.h"
 #include "Parser/FileParser/DCPackParser.h"
 #include "Parser/FileParser/DTSParser.h"
@@ -291,6 +292,8 @@ Parser::FullParserList::FullParserList() : Parser::ParserList()
 	NEW_CLASSNN(parser, Parser::FileParser::FBXParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::GLTFParser());
+	this->AddFileParser(parser);
+	NEW_CLASSNN(parser, Parser::FileParser::DAEParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::RAR5Parser()); ///////////////////////////////
 	this->AddFileParser(parser);

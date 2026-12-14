@@ -9,6 +9,7 @@ mcu:
 @MCU_SIM7000
 
 test:
+@TestDAEParser
 @?(NO_UFBX == 0)TestFBXParser
 @TestGLTFParser
 @CangjieDataTest
@@ -1261,6 +1262,15 @@ TestPunycode:
 TestJSONBuilder:
 @TestJSONBuilder.o
 @ConsoleStartup.o
+TestDAEParser:
+@TestDAEParser.o
+@ConsoleStartup.o
+TestFBXParser:
+@TestFBXParser.o
+@ConsoleStartup.o
+TestGLTFParser:
+@TestGLTFParser.o
+@ConsoleStartup.o
 TestSQLParser:
 @TestSQLParser.o
 @ConsoleStartup.o
@@ -1700,6 +1710,7 @@ TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
 TestCoord.o: ../../main/Test/Math/TestCoord.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
+TestDAEParser.o: ../../main/Test/Parser/TestDAEParser.cpp
 TestFBXParser.o: ../../main/Test/Parser/TestFBXParser.cpp
 TestGLTFParser.o: ../../main/Test/Parser/TestGLTFParser.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
@@ -4555,6 +4566,8 @@ Parser/FileParser/CSVParser.h:
 @CSVParser.o
 Parser/FileParser/CUEParser.h:
 @CUEParser.o
+Parser/FileParser/DAEParser.h:
+@DAEParser.o
 Parser/FileParser/DBFParser.h:
 @DBFParser.o
 Parser/FileParser/DCPackParser.h:

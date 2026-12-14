@@ -1974,6 +1974,7 @@ GGUFParser.o: ../../src/Parser/FileParser/GGUFParser.cpp
 COMParser.o: ../../src/Parser/FileParser/COMParser.cpp
 CSVParser.o: ../../src/Parser/FileParser/CSVParser.cpp
 CUEParser.o: ../../src/Parser/FileParser/CUEParser.cpp
+DAEParser.o: ../../src/Parser/FileParser/DAEParser.cpp
 DBFParser.o: ../../src/Parser/FileParser/DBFParser.cpp
 DCPackParser.o: ../../src/Parser/FileParser/DCPackParser.cpp
 DTSParser.o: ../../src/Parser/FileParser/DTSParser.cpp
