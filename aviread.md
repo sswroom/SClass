@@ -1,5 +1,43 @@
 # AVIRead and Component Details
 
+## Parser engine
+
+AVIRead uses a registration-based parser engine implemented by `Parser::ParserList`
+and populated by `Parser::FullParserList`. Each parser is added to one of two
+collections: file parsers recognize and open stream data, while object parsers
+convert an already parsed object into another supported object or parser type.
+The full list registers the format-specific parsers and object converters used
+by AVIRead and other applications.
+
+For a file, the engine first reads up to 512 bytes as a header and records the
+data size and optional containing `IO::PackageFile`. It invokes file parsers in
+registration order and returns the first `IO::ParsedObject` accepted by
+`ParseFileHdr`. Parsers may identify a format from signatures or text, create a
+package containing named or nested entries, or return an intermediate object
+for further processing. An empty stream or a stream with no matching parser
+returns no result.
+
+When parsing for a specific `IO::ParserType`, the engine passes that target type
+to every file parser. If the first result is not the requested type, it can
+apply object parsers iteratively to convert the result. Parsing stops at the
+requested type; `ReadingDB` also accepts a converted `MapLayer`. `IO::ParserType`
+distinguishes common results such as packages, images, media, text documents,
+maps, workbooks, PDF documents, fonts, and models.
+
+The parser list also propagates shared services to all registered parsers,
+including the code page, encoding factory, map manager, web browser, draw engine,
+TCP/TLS services, ArcGIS projection parser, logging, and progress handling.
+Before and after a package is loaded, these services let parsers decode nested
+resources relative to their package context. The same list supplies file-dialog
+filters through `PrepareSelector`, so supported extensions and package formats
+match the parsers that are actually registered.
+
+Registered parsers and object converters own themselves and are deleted with
+the parser list. Individual parsing results are returned as `NN<IO::ParsedObject>`
+objects and remain owned by the caller or viewer that releases them. Package
+parsers likewise provide package objects whose lifetime is managed by the caller
+and which expose stream data or nested objects without copying unrelated data.
+
 ## GTKDrawEngine
 
 GTKDrawEngine uses PangoCairo for text shaping and font fallback; its
