@@ -80,6 +80,7 @@
 #include "Parser/FileParser/NOAParser.h"
 #include "Parser/FileParser/NS2Parser.h"
 #include "Parser/FileParser/NWAParser.h"
+#include "Parser/FileParser/OBJParser.h"
 #include "Parser/FileParser/OSMPBFParser.h"
 #include "Parser/FileParser/OZF2Parser.h"
 #include "Parser/FileParser/OziMapParser.h"
@@ -294,6 +295,8 @@ Parser::FullParserList::FullParserList() : Parser::ParserList()
 	NEW_CLASSNN(parser, Parser::FileParser::GLTFParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::DAEParser());
+	this->AddFileParser(parser);
+	NEW_CLASSNN(parser, Parser::FileParser::OBJParser());
 	this->AddFileParser(parser);
 	NEW_CLASSNN(parser, Parser::FileParser::RAR5Parser()); ///////////////////////////////
 	this->AddFileParser(parser);

@@ -97,6 +97,30 @@ Basis has local fixes for typed 64-bit shifts with newer GCC and big-endian
 detection. The parser test contains synthetic Draco, ETC1S and UASTC/Zstandard
 fixtures, including UVs, transformed bounds and decoded texture pixels.
 
+## Wavefront OBJ models
+
+AVIRead imports static `.obj` faces as Model3D triangles, preserving coordinates,
+winding and bottom-left UVs. Positive and negative position, UV and normal
+indices, homogeneous vertices, object/group boundaries, and simple concave
+polygons of up to 1024 corners are supported. Normals are validated but are not
+stored; smoothing, material colors and other shading properties are not imported.
+Lines, points, free-form geometry and unknown OBJ directives are rejected.
+
+MTL `map_Kd` diffuse textures are decoded by the registered image parsers.
+Texture paths are relative to the MTL file; libraries are relative to the OBJ.
+Paths must stay within the package/directory and cannot contain parent-directory
+components. `./` components and texture filenames containing spaces are supported.
+`mtllib` accepts whitespace-separated library names. Repeat wrapping is the
+default; `-clamp on/off` is supported. Other map options are recorded as
+unsupported textures. Missing libraries/materials produce diagnostics but retain
+geometry; missing or undecodable images have explicit texture status values.
+Files are limited to 512 MiB, material libraries to 16 MiB, and logical lines
+to less than 1 MiB.
+
+Run `smake TestOBJParser TestDAEParser`, then `./bin/TestOBJParser` and
+`./bin/TestDAEParser` in the Linux debug build to test OBJ import and the
+polygon triangulation shared with COLLADA.
+
 ## Static raw IPv4 endpoint
 
 In AVIRead, **Network > Virtual Network** opens a standalone window for

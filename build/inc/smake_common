@@ -9,6 +9,7 @@ mcu:
 @MCU_SIM7000
 
 test:
+@TestOBJParser
 @TestDAEParser
 @?(NO_UFBX == 0)TestFBXParser
 @TestGLTFParser
@@ -1269,6 +1270,9 @@ TestJSONBuilder:
 TestDAEParser:
 @TestDAEParser.o
 @ConsoleStartup.o
+TestOBJParser:
+@TestOBJParser.o
+@ConsoleStartup.o
 TestFBXParser:
 @TestFBXParser.o
 @ConsoleStartup.o
@@ -1716,6 +1720,7 @@ TestCoord.o: ../../main/Test/Math/TestCoord.cpp
 TestModel3DViewerPicking.o: ../../main/Test/Math/TestModel3DViewerPicking.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
 TestDAEParser.o: ../../main/Test/Parser/TestDAEParser.cpp
+TestOBJParser.o: ../../main/Test/Parser/TestOBJParser.cpp
 TestFBXParser.o: ../../main/Test/Parser/TestFBXParser.cpp
 TestGLTFParser.o: ../../main/Test/Parser/TestGLTFParser.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
@@ -4652,6 +4657,7 @@ Parser/FileParser/MLHParser.h:
 @MLHParser.o
 Parser/FileParser/MMSParser.h:
 @MMSParser.o
+Parser/FileParser/Model3DPolygon.hpp:
 Parser/FileParser/MP2Parser.h:
 @MP2Parser.o
 Parser/FileParser/MPGParser.h:
@@ -4670,6 +4676,8 @@ Parser/FileParser/NWAParser.h:
 @NWAParser.o
 Parser/FileParser/NS2Parser.h:
 @NS2Parser.o
+Parser/FileParser/OBJParser.h:
+@OBJParser.o
 Parser/FileParser/OSMPBFParser.h:
 @OSMPBFParser.o
 Parser/FileParser/OZF2Parser.h:
