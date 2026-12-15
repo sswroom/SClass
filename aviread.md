@@ -121,6 +121,25 @@ Run `smake TestOBJParser TestDAEParser`, then `./bin/TestOBJParser` and
 `./bin/TestDAEParser` in the Linux debug build to test OBJ import and the
 polygon triangulation shared with COLLADA.
 
+## OpenSceneGraph binary models
+
+AVIRead imports uncompressed little-endian version 80 `.osgb` files with Group,
+PagedLOD and Geode nodes containing Geometry drawables. Triangle lists, strips and fans, indexed or
+non-indexed, retain positions, winding and bottom-left UVs. One inline encoded
+Texture2D image per drawable is decoded by the registered image parsers; missing
+or failed decoders are recorded in the texture status. Shared StateSets reuse
+the same decoded texture across drawables. Positions and UVs must
+be float or double arrays with per-vertex binding. Normals, vertex colors and
+material shading are not retained.
+
+PagedLOD nodes must have one resident child. That child is imported as the
+static model; external levels are not loaded and are reported in a diagnostic.
+Nodes with no resident child or multiple resident alternatives, other scene
+graphs, transforms, external textures, mirrored wrapping, additional texture
+coordinate sets and unsupported serialization variants are rejected. Files are
+limited to 512 MiB. Run `smake TestOSGBParser` and `./bin/TestOSGBParser` in
+the Linux debug build for the parser regression test.
+
 ## Static raw IPv4 endpoint
 
 In AVIRead, **Network > Virtual Network** opens a standalone window for

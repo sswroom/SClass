@@ -9,6 +9,7 @@ mcu:
 @MCU_SIM7000
 
 test:
+@TestOSGBParser
 @TestOBJParser
 @TestDAEParser
 @?(NO_UFBX == 0)TestFBXParser
@@ -1273,6 +1274,9 @@ TestDAEParser:
 TestOBJParser:
 @TestOBJParser.o
 @ConsoleStartup.o
+TestOSGBParser:
+@TestOSGBParser.o
+@ConsoleStartup.o
 TestFBXParser:
 @TestFBXParser.o
 @ConsoleStartup.o
@@ -1721,6 +1725,7 @@ TestModel3DViewerPicking.o: ../../main/Test/Math/TestModel3DViewerPicking.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
 TestDAEParser.o: ../../main/Test/Parser/TestDAEParser.cpp
 TestOBJParser.o: ../../main/Test/Parser/TestOBJParser.cpp
+TestOSGBParser.o: ../../main/Test/Parser/TestOSGBParser.cpp
 TestFBXParser.o: ../../main/Test/Parser/TestFBXParser.cpp
 TestGLTFParser.o: ../../main/Test/Parser/TestGLTFParser.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
@@ -4678,6 +4683,9 @@ Parser/FileParser/NS2Parser.h:
 @NS2Parser.o
 Parser/FileParser/OBJParser.h:
 @OBJParser.o
+
+Parser/FileParser/OSGBParser.h:
+@OSGBParser.o
 Parser/FileParser/OSMPBFParser.h:
 @OSMPBFParser.o
 Parser/FileParser/OZF2Parser.h:
