@@ -108,6 +108,9 @@ Optional<IO::ParsedObject> Parser::ObjParser::FileGDB2Parser::ParseObject(NN<IO:
 			NN<Map::MapLayerCollection> layerColl;
 			NN<Map::FileGDBLayer> layer;
 			NN<DB::SharedReadingDB> db;
+			Data::ArrayListNN<Map::FileGDBLayer> polygonLayers;
+			Data::ArrayListNN<Map::FileGDBLayer> lineLayers;
+			Data::ArrayListNN<Map::FileGDBLayer> pointLayers;
 			UIntOS i;
 			UIntOS j;
 			NEW_CLASSNN(db, DB::SharedReadingDB(fgdb));
@@ -121,9 +124,41 @@ Optional<IO::ParsedObject> Parser::ObjParser::FileGDB2Parser::ParseObject(NN<IO:
 				if (layers.GetItem(i).SetTo(layerName))
 				{
 					NEW_CLASSNN(layer, Map::FileGDBLayer(db, layerName->ToCString(), layerName->ToCString(), prjParser));
-					layerColl->Add(layer);
+					if (layer->GetLayerType() == Map::DrawLayerType::DRAW_LAYER_POLYGON)
+					{
+						polygonLayers.Add(layer);
+					}
+					else if (layer->GetLayerType() == Map::DrawLayerType::DRAW_LAYER_POLYLINE || layer->GetLayerType() == Map::DrawLayerType::DRAW_LAYER_POLYLINE3D)
+					{
+						lineLayers.Add(layer);
+					}
+					else
+					{
+						pointLayers.Add(layer);
+					}
 					layerName->Release();
 				}
+				i++;
+			}
+			i = 0;
+			j = polygonLayers.GetCount();
+			while (i < j)
+			{
+				layerColl->Add(polygonLayers.GetItemNoCheck(i));
+				i++;
+			}
+			i = 0;
+			j = lineLayers.GetCount();
+			while (i < j)
+			{
+				layerColl->Add(lineLayers.GetItemNoCheck(i));
+				i++;
+			}
+			i = 0;
+			j = pointLayers.GetCount();
+			while (i < j)
+			{
+				layerColl->Add(pointLayers.GetItemNoCheck(i));
 				i++;
 			}
 			db->UnuseObject();

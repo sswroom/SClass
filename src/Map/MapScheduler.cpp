@@ -357,7 +357,7 @@ void Map::MapScheduler::DrawCurvePolygon(NN<Math::Geometry::CurvePolygon> cp)
 			ptOfst.Add((UInt32)ptList.GetCount());
 			NN<Math::Geometry::CompoundCurve>::ConvertFrom(vec)->GetDrawPoints(ptList);
 		}
-		else if (vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::LineString)
+		else if (vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::LineString || vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::LinearRing)
 		{
 			ptOfst.Add((UInt32)ptList.GetCount());
 			UnsafeArray<const Math::Coord2DDbl> ptArr = NN<Math::Geometry::LineString>::ConvertFrom(vec)->GetPointListRead(nPoint);
