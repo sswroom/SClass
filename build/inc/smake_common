@@ -57,6 +57,7 @@ test:
 @TestBigFloat
 @TestBigInt
 @TestCoord
+@TestModel3DViewerPicking
 @TestFloat
 @TestMyString
 @TestPunycode
@@ -1250,6 +1251,9 @@ TestBigInt:
 TestCoord:
 @TestCoord.o
 @ConsoleStartup.o
+TestModel3DViewerPicking:
+@TestModel3DViewerPicking.o
+@ConsoleStartup.o
 TestFloat:
 @TestFloat.o
 @ConsoleStartup.o
@@ -1709,6 +1713,7 @@ TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
 TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
 TestCoord.o: ../../main/Test/Math/TestCoord.cpp
+TestModel3DViewerPicking.o: ../../main/Test/Math/TestModel3DViewerPicking.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
 TestDAEParser.o: ../../main/Test/Parser/TestDAEParser.cpp
 TestFBXParser.o: ../../main/Test/Parser/TestFBXParser.cpp
@@ -5158,6 +5163,7 @@ SSWR/AVIRead/AVIRImageViewerForm.h:
 @AVIRImageViewerForm.o
 SSWR/AVIRead/AVIRModel3DViewerForm.h:
 @AVIRModel3DViewerForm.o
+SSWR/AVIRead/AVIRModel3DViewerPicking.hpp:
 SSWR/AVIRead/AVIRInvestmentAccountForm.h:
 @AVIRInvestmentAccountForm.o
 SSWR/AVIRead/AVIRInvestmentAInterestForm.h:

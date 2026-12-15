@@ -6,6 +6,7 @@
 #include "Media/Engine3DFactory.h"
 #include "Media/Model3DTextureRenderer.h"
 #include "SSWR/AVIRead/AVIRModel3DViewerForm.h"
+#include "SSWR/AVIRead/AVIRModel3DViewerPicking.hpp"
 #include <stdio.h>
 
 class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomDraw
@@ -54,17 +55,20 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 	Bool hasTextures;
 	Bool softwareTexturesReady;
 	Bool hardwareTextureFailed;
+	Optional<UI::GUILabel> lblPosition;
+	Bool frameValid;
+	Bool frameHardware;
+	Math::Size2D<UIntOS> frameSize;
 
-	Bool RenderHardware(NN<Media::DrawImage> dimg)
+	void SetPositionText(Text::CStringNN text)
 	{
-		if (this->hardwareTextureFailed)
-			return false;
-		NN<Media::Engine3DScene> scene;
-		if (!this->scene.SetTo(scene))
-			return false;
-		if (this->model->GetCount() == 0)
-			return false;
+		NN<UI::GUILabel> label;
+		if (this->lblPosition.SetTo(label))
+			label->SetText(text);
+	}
 
+	void GetCamera(Math::Size2D<UIntOS> frameSize, Media::Engine3D::CameraState &camera)
+	{
 		Math::Vector3D minPt;
 		Math::Vector3D maxPt;
 		this->model->GetBounds(minPt, maxPt);
@@ -74,26 +78,36 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 		if (extent <= 1e-20)
 			extent = 1;
 
-		Media::Engine3D::CameraState camera;
 		camera.fovDeg = 45;
 		camera.hAngle = this->yaw;
 		camera.vAngle = this->pitch;
-		Math::Size2D<UInt32> frameSize((UInt32)dimg->GetWidth(), (UInt32)dimg->GetHeight());
-		if (frameSize.x == 0 || frameSize.y == 0)
-			return false;
-		Double aspect = (Double)frameSize.x / frameSize.y;
+		Double aspect = UIntOS2Double(frameSize.x) / UIntOS2Double(frameSize.y);
 		Double fitRatio = Math_Min(1.0, aspect);
 		Double camDist = extent * 0.5 / (Math_Tan(camera.fovDeg * Math::PI / 360.0) * 0.76 * fitRatio * this->zoom);
 		Double cosPitch = Math_Cos(this->pitch);
 		Double sinYaw = Math_Sin(this->yaw);
 		Double cosYaw = Math_Cos(this->yaw);
 		Double sinPitch = Math_Sin(this->pitch);
-		Double worldPerPixel = extent / (frameSize.y * 0.76 * fitRatio * this->zoom);
+		Double worldPerPixel = extent / (UIntOS2Double(frameSize.y) * 0.76 * fitRatio * this->zoom);
 		Math::Vector3D right(-sinYaw, cosYaw, 0);
 		Math::Vector3D up(-cosYaw * sinPitch, -sinYaw * sinPitch, cosPitch);
 		centerPt = centerPt - right * (this->panX * worldPerPixel) + up * (this->panY * worldPerPixel);
 		camera.targetPos = centerPt;
 		camera.camPos = centerPt + Math::Vector3D(camDist * cosPitch * cosYaw, camDist * cosPitch * sinYaw, camDist * sinPitch);
+	}
+
+	Bool RenderHardware(NN<Media::DrawImage> dimg)
+	{
+		if (this->hardwareTextureFailed)
+			return false;
+		NN<Media::Engine3DScene> scene;
+		if (!this->scene.SetTo(scene) || this->model->GetCount() == 0)
+			return false;
+		Math::Size2D<UInt32> frameSize((UInt32)dimg->GetWidth(), (UInt32)dimg->GetHeight());
+		if (frameSize.x == 0 || frameSize.y == 0)
+			return false;
+		Media::Engine3D::CameraState camera;
+		this->GetCamera(Math::Size2D<UIntOS>(frameSize.x, frameSize.y), camera);
 
 		if (!this->engine3d->BeginFrame(scene, frameSize))
 			return false;
@@ -105,6 +119,77 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 			this->hardwareTextureFailed = true;
 		}
 		return ret;
+	}
+
+	void UpdatePosition(Math::Coord2D<IntOS> pos)
+	{
+		Math::Size2D<UIntOS> size = this->GetSizeP();
+		Math::Vector3D hit;
+		Bool found = false;
+		if (this->frameValid && size.x == this->frameSize.x && size.y == this->frameSize.y &&
+			pos.x >= 0 && pos.y >= 0 && (UIntOS)pos.x < size.x && (UIntOS)pos.y < size.y)
+		{
+			UIntOS count = this->model->GetCount();
+			if (this->frameHardware)
+			{
+				Media::Engine3D::CameraState camera;
+				this->GetCamera(size, camera);
+				Math::Vector3D forward = (camera.targetPos - camera.camPos).Normalized();
+				Math::Vector3D right = forward.CrossProduct(Math::Vector3D(0, 0, 1)).Normalized();
+				Math::Vector3D up = right.CrossProduct(forward).Normalized();
+				Double tanHalfFov = Math_Tan(camera.fovDeg * Math::PI / 360.0);
+				Double x = (2.0 * IntOS2Double(pos.x) / UIntOS2Double(size.x) - 1.0) * tanHalfFov * UIntOS2Double(size.x) / UIntOS2Double(size.y);
+				Double y = (1.0 - 2.0 * IntOS2Double(pos.y) / UIntOS2Double(size.y)) * tanHalfFov;
+				// The forward component is one, so the ray parameter is camera-space depth.
+				Math::Vector3D direction = forward + right * x + up * y;
+				Double camDistance = (camera.camPos - camera.targetPos).GetLength();
+				Double nearZ = Math_Max(0.000001, camDistance * 0.01);
+				Double farZ = Math_Max(nearZ * 2.0, camDistance * 10.0);
+				Double closest = farZ;
+				for (UIntOS i = 0; i < count; i++)
+				{
+					NN<Math::Model3D::Triangle> tri = NN<Math::Model3D::Triangle>::ConvertFrom(this->model->GetItemNoCheck(i));
+					Double distance;
+					if (AVIRModel3DViewerPicking::RayTriangle(camera.camPos, direction, tri->pt1, tri->pt2, tri->pt3, distance) &&
+						distance >= nearZ && distance < closest)
+					{
+						closest = distance;
+						found = true;
+					}
+				}
+				if (found)
+					hit = camera.camPos + direction * closest;
+			}
+			else
+			{
+				// The software renderer paints triangles in sorted order.
+				while (count > 0)
+				{
+					ViewTriangle &viewTri = this->viewTris[--count];
+					NN<Math::Model3D::Triangle> tri = NN<Math::Model3D::Triangle>::ConvertFrom(this->model->GetItemNoCheck(viewTri.modelIndex));
+					if (AVIRModel3DViewerPicking::ScreenTriangle(Math::Coord2DDbl(IntOS2Double(pos.x), IntOS2Double(pos.y)), viewTri.points, tri->pt1, tri->pt2, tri->pt3, hit))
+					{
+						found = true;
+						break;
+					}
+				}
+			}
+		}
+		if (found)
+		{
+			Text::StringBuilderUTF8 sb;
+			sb.AppendC(UTF8STRC("X: "));
+			sb.AppendDouble(hit.GetX());
+			sb.AppendC(UTF8STRC("  Y: "));
+			sb.AppendDouble(hit.GetY());
+			sb.AppendC(UTF8STRC("  Z: "));
+			sb.AppendDouble(hit.GetZ());
+			this->SetPositionText(sb.ToCString());
+		}
+		else
+		{
+			this->SetPositionText(CSTR(""));
+		}
 	}
 
 	void PrepareSoftwareTextures()
@@ -141,8 +226,16 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 	}
 
 protected:
+	virtual void OnSizeChanged(Bool updateScn)
+	{
+		UI::GUICustomDraw::OnSizeChanged(updateScn);
+		this->frameValid = false;
+		this->SetPositionText(CSTR(""));
+	}
+
 	virtual UI::EventState OnMouseDown(Math::Coord2D<IntOS> scnPos, UI::GUIControl::MouseButton btn)
 	{
+		this->SetPositionText(CSTR(""));
 		this->SetCapture();
 		this->mouseDown = true;
 		this->lastMouse = scnPos;
@@ -175,7 +268,12 @@ protected:
 				this->panY += IntOS2Double(diff.y);
 			}
 			this->lastMouse = scnPos;
+			this->frameValid = false;
 			this->Redraw();
+		}
+		else
+		{
+			this->UpdatePosition(scnPos);
 		}
 	}
 
@@ -186,6 +284,8 @@ protected:
 		this->zoom *= delta > 0 ? 1.15 : 0.87;
 		if (this->zoom < 0.05) this->zoom = 0.05;
 		if (this->zoom > 100) this->zoom = 100;
+		this->frameValid = false;
+		this->SetPositionText(CSTR(""));
 		this->Redraw();
 		return UI::EventState::StopEvent;
 	}
@@ -193,8 +293,14 @@ protected:
 	virtual void OnDraw(NN<Media::DrawImage> dimg)
 	{
 		this->frameCount++;
+		this->frameValid = false;
+		this->frameSize = Math::Size2D<UIntOS>((UIntOS)dimg->GetWidth(), (UIntOS)dimg->GetHeight());
 		if (RenderHardware(dimg))
+		{
+			this->frameHardware = true;
+			this->frameValid = true;
 			return;
+		}
 
 		NN<Media::DrawBrush> background = dimg->NewBrushARGB(0xfff2f4f3);
 		dimg->DrawRect(Math::Coord2DDbl(0, 0), dimg->GetSize(), nullptr, background);
@@ -281,6 +387,8 @@ protected:
 			ViewTriangleComparator comparator;
 			Data::Sort::ArtificialQuickSort::Sort<ViewTriangle>(viewTris, comparator, 0, (IntOS)triCount - 1);
 		}
+		this->frameHardware = false;
+		this->frameValid = true;
 
 		if (this->hasTextures)
 		{
@@ -346,9 +454,13 @@ protected:
 	}
 
 public:
-	ModelControl(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, NN<Media::DrawEngine> eng, NN<Media::ColorManagerSess> colorSess, NN<Media::Engine3D> engine3d, NN<Math::Model3D> model) : UI::GUICustomDraw(ui, parent, eng, colorSess)
+	ModelControl(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, NN<Media::DrawEngine> eng, NN<Media::ColorManagerSess> colorSess, NN<Media::Engine3D> engine3d, NN<Math::Model3D> model, NN<UI::GUILabel> lblPosition) : UI::GUICustomDraw(ui, parent, eng, colorSess)
 	{
 		this->model = model;
+		this->lblPosition = lblPosition;
+		this->frameValid = false;
+		this->frameHardware = false;
+		this->frameSize = Math::Size2D<UIntOS>(0, 0);
 		this->engine3d = engine3d;
 		this->scene = this->engine3d->CreateScene(this->GetHandle());
 		this->mouseDown = false;
@@ -377,6 +489,11 @@ public:
 	UInt64 GetFrameCount() const
 	{
 		return this->frameCount;
+	}
+
+	void DetachPositionLabel()
+	{
+		this->lblPosition = nullptr;
 	}
 
 	virtual ~ModelControl()
@@ -433,13 +550,17 @@ SSWR::AVIRead::AVIRModel3DViewerForm::AVIRModel3DViewerForm(Optional<UI::GUIClie
 	UnsafeArray<UTF8Char> sptr = Text::StrUIntOS(sbuff, model->GetCount());
 	sptr = Text::StrConcatC(sptr, UTF8STRC(" triangles, -- FPS"));
 	this->lblInfo->SetText(CSTRP(sbuff, sptr));
-	NEW_CLASSNN(this->modelCtrl, ModelControl(ui, *this, this->core->GetDrawEngine(), this->colorSess, this->engine3d, model));
+	NN<UI::GUILabel> lblPosition = ui->NewLabel(*this, CSTR(""));
+	lblPosition->SetDockType(UI::GUIControl::DockType::Top);
+	lblPosition->SetRect(0, 0, 100, 26, false);
+	NEW_CLASSNN(this->modelCtrl, ModelControl(ui, *this, this->core->GetDrawEngine(), this->colorSess, this->engine3d, model, lblPosition));
 	this->modelCtrl->SetDockType(UI::GUIControl::DockType::Fill);
 	this->AddTimer(1000, OnTimerTick, this);
 }
 
 SSWR::AVIRead::AVIRModel3DViewerForm::~AVIRModel3DViewerForm()
 {
+	this->modelCtrl->DetachPositionLabel();
 	this->ClearChildren();
 	this->engine3d.Delete();
 	this->model.Delete();
