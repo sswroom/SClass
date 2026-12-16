@@ -910,7 +910,7 @@ Bool Parser::FileParser::CFBParser::ParseWorkbook(NN<IO::StreamData> fd, UInt64 
 	while (i-- > 0)
 	{
 		NN<WorksheetStatus> wsStatus = status.wsList.GetItemNoCheck(i);
-		ParseWorksheet(fd, wsStatus->ofst, wb, wsStatus->ws, &status);
+		ParseWorksheet(fd, wsStatus->ofst, wb, wsStatus->ws, status);
 		MemFreeNN(wsStatus);
 	}
 	i = status.sst.GetCount();
@@ -940,7 +940,7 @@ Bool Parser::FileParser::CFBParser::ParseWorkbook(NN<IO::StreamData> fd, UInt64 
 	return eofFound;
 }
 
-Bool Parser::FileParser::CFBParser::ParseWorksheet(NN<IO::StreamData> fd, UInt64 ofst, NN<Text::SpreadSheet::Workbook> wb, NN<Text::SpreadSheet::Worksheet> ws, WorkbookStatus *status)
+Bool Parser::FileParser::CFBParser::ParseWorksheet(NN<IO::StreamData> fd, UInt64 ofst, NN<Text::SpreadSheet::Workbook> wb, NN<Text::SpreadSheet::Worksheet> ws, NN<WorkbookStatus> status)
 {
 	Bool eofFound = false;
 	Bool bofFound = false;
@@ -1179,7 +1179,7 @@ Bool Parser::FileParser::CFBParser::ParseWorksheet(NN<IO::StreamData> fd, UInt64
 	return eofFound;
 }
 
-UIntOS Parser::FileParser::CFBParser::ReadUString(UInt8 *buff, NN<Text::StringBuilderUTF8> sb)
+UIntOS Parser::FileParser::CFBParser::ReadUString(UnsafeArray<UInt8> buff, NN<Text::StringBuilderUTF8> sb)
 {
 	UIntOS currOfst = 0;
 	UIntOS charCnt = ReadLUInt16(&buff[0]);
@@ -1259,7 +1259,7 @@ UIntOS Parser::FileParser::CFBParser::ReadUString(UInt8 *buff, NN<Text::StringBu
 	return currOfst;
 }
 
-UIntOS Parser::FileParser::CFBParser::ReadUStringPartial(UInt8 *buff, UIntOS buffSize, InOutParam<UInt32> charCnt, NN<Text::StringBuilderUTF8> sb)
+UIntOS Parser::FileParser::CFBParser::ReadUStringPartial(UnsafeArray<UInt8> buff, UIntOS buffSize, InOutParam<UInt32> charCnt, NN<Text::StringBuilderUTF8> sb)
 {
 	UIntOS currOfst = 0;
 	UInt8 flags = buff[0];
@@ -1356,7 +1356,7 @@ UIntOS Parser::FileParser::CFBParser::ReadUStringPartial(UInt8 *buff, UIntOS buf
 	return currOfst;
 }
 
-UIntOS Parser::FileParser::CFBParser::ReadUStringB(UInt8 *buff, NN<Text::StringBuilderUTF8> sb)
+UIntOS Parser::FileParser::CFBParser::ReadUStringB(UnsafeArray<UInt8> buff, NN<Text::StringBuilderUTF8> sb)
 {
 	UIntOS currOfst = 0;
 	UIntOS charCnt = buff[0];
