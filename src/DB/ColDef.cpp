@@ -618,13 +618,13 @@ Text::CStringNN DB::ColDef::GeometryTypeGetName(GeometryType geomType)
 	case GeometryType::MultipointM:
 		return CSTR("MultipointM");
 	case GeometryType::Polyline:
-		return CSTR("Polyline");
+		return CSTR("MultiLineString");
 	case GeometryType::PolylineZ:
-		return CSTR("PolylineZ");
+		return CSTR("MultiLineStringZ");
 	case GeometryType::PolylineZM:
-		return CSTR("PolylineZM");
+		return CSTR("MultiLineStringZM");
 	case GeometryType::PolylineM:
-		return CSTR("PolylineM");
+		return CSTR("MultiLineStringM");
 	case GeometryType::Polygon:
 		return CSTR("Polygon");
 	case GeometryType::PolygonZ:

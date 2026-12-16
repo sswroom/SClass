@@ -629,37 +629,12 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 			colMap.PutNN(col->GetColName(), col.Ptr());
 		}
 		this->CloseReader(r);
+		if (colMap.GetCount() == 0)
+		{
+			tab.Delete();
+			return nullptr;
+		}
 
-/*		sql.Clear();
-		sql.AppendCmdC(CSTR("SELECT a.attname FROM pg_index i JOIN pg_attribute a ON a.attrelid = i.indrelid AND a.attnum = ANY(i.indkey) WHERE i.indrelid = "));
-		if (schemaName.SetTo(nns) && nns.leng > 0)
-		{
-			Text::StringBuilderUTF8 sb;
-			sb.Append(nns);
-			sb.AppendUTF8Char('.');
-			sb.AppendOpt(tableName);
-			sql.AppendStrC(sb.ToCString());
-		}
-		else
-		{
-			sql.AppendStrC(tableName);
-		}
-		sql.AppendCmdC(CSTR("::regclass AND i.indisprimary"));
-		if (this->ExecuteReader(sql.ToCString()).SetTo(r))
-		{
-			while (r->ReadNext())
-			{
-				if (r->GetStr(0, buff, 256).SetTo(ptr))
-				{
-					DB::ColDef *col = colMap.GetC(CSTRP(buff, ptr));
-					if (col)
-					{
-						col->SetPK(true);
-					}
-				}
-			}
-			this->CloseReader(r);
-		}*/
 		sql.Clear();
 		sql.AppendCmdC(CSTR("SELECT tc.constraint_name, kcu.column_name, ccu.table_schema AS foreign_table_schema, ccu.table_name AS foreign_table_name, ccu.column_name AS foreign_column_name, tc.constraint_type"));
 		sql.AppendCmdC(CSTR(" FROM information_schema.table_constraints AS tc"));
@@ -822,6 +797,15 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 								col->SetColSize((UIntOS)DB::ColDef::GeometryType::MultipointZM);
 							else
 								col->SetColSize((UIntOS)DB::ColDef::GeometryType::Multipoint);
+						}
+						else if (s->Equals(UTF8STRC("MULTILINESTRING")))
+						{
+							if (dimension == 3)
+								col->SetColSize((UIntOS)DB::ColDef::GeometryType::PolylineZ);
+							else if (dimension == 4)
+								col->SetColSize((UIntOS)DB::ColDef::GeometryType::PolylineZM);
+							else
+								col->SetColSize((UIntOS)DB::ColDef::GeometryType::Polyline);
 						}
 						else
 						{

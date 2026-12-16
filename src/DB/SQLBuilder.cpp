@@ -2,6 +2,7 @@
 #include "MyMemory.h"
 #include "DB/ReadingDBTool.h"
 #include "DB/SQLBuilder.h"
+#include "DB/SQLGenerator.h"
 #include "DB/TableDef.h"
 #include "DB/SQL/SQLCreateTableCommand.h"
 #include "Text/MyStringW.h"
@@ -238,7 +239,8 @@ void DB::SQLBuilder::AppendSQLCommand(NN<SQL::SQLCommand> cmd)
 				this->sb.AppendUTF8Char(' ');
 				this->AppendCol(col->GetColName()->v);
 				this->sb.AppendUTF8Char(' ');
-				DB::DBUtil::AppendColDef(this->sb, this->sqlType, col->GetColType(), col->GetColSize(), col->GetColDP(), col->GetNativeType());
+				
+				DB::SQLGenerator::AppendColType(this->sqlType, NNTHIS, col->GetColType(), col->GetColSize(), col->GetColDP(), col->IsAutoInc(), col->GetNativeType());
 				if (col->IsNotNull())
 				{
 					this->sb.Append(CSTR(" not null"));

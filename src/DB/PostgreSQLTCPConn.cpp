@@ -861,6 +861,7 @@ IntOS DB::PostgreSQLTCPConn::ExecuteNonQuery(Text::CStringNN sql)
 	NN<Net::TCPClient> cli;
 	if (!this->connCli.SetTo(cli))
 	{
+		this->lastDataError = DataError::ConnError;
 		return -2;
 	}
 	
@@ -872,51 +873,79 @@ IntOS DB::PostgreSQLTCPConn::ExecuteNonQuery(Text::CStringNN sql)
 	if (!this->SendPacket(cli, 'Q', packet, packetLen))
 	{
 		MemFreeArr(packet);
+		this->lastDataError = DataError::ConnError;
+		this->Close();
 		return -2;
 	}
 	MemFreeArr(packet);
 	
 	IntOS rowChanged = 0;
+	Bool queryError = false;
 	while (true)
 	{
 		UInt8 buff[5];
 		if (this->ReadPacket(cli, buff, 5) != 5)
 		{
+			this->lastDataError = DataError::ConnError;
+			this->Close();
 			return -2;
 		}
-		UIntOS dataLen = ReadMUInt32(buff + 1) - 4;
+		UInt32 packetLen = ReadMUInt32(buff + 1);
+		if (packetLen < 4)
+		{
+			this->lastDataError = DataError::ConnError;
+			this->Close();
+			return -2;
+		}
+		UIntOS dataLen = packetLen - 4;
 		
 		switch (buff[0])
 		{
 			case 'C':
 				if (!this->ParseCommandComplete(cli, dataLen, rowChanged))
 				{
+					this->lastDataError = DataError::ConnError;
+					this->Close();
 					return -2;
 				}
 				break;
 			case 'Z':
 				if (dataLen != 1 || this->ReadPacket(cli, buff, 1) != 1)
 				{
+					this->lastDataError = DataError::ConnError;
+					this->Close();
 					return -2;
 				}
-				return rowChanged;
+				return queryError ? -2 : rowChanged;
 			case 'E':
 				{
-					if (this->ParseErrorResponse(cli, dataLen, this->lastErrorMsg))
+					if (!this->ParseErrorResponse(cli, dataLen, this->lastErrorMsg))
 					{
-						this->lastDataError = DataError::ExecSQLError;
-						this->log->LogMessage(this->lastErrorMsg.ToCString(), IO::LogHandler::LogLevel::Error);
+						this->lastDataError = DataError::ConnError;
+						this->Close();
+						return -2;
 					}
+					this->lastDataError = DataError::ExecSQLError;
+					this->log->LogMessage(this->lastErrorMsg.ToCString(), IO::LogHandler::LogLevel::Error);
 				}
-				return -2;
-			case 'T':
+				queryError = true;
 				break;
-			case 'D':
+			default:
+				while (dataLen > 0)
+				{
+					UInt8 skipBuff[256];
+					UIntOS skipSize = dataLen > sizeof(skipBuff) ? sizeof(skipBuff) : dataLen;
+					if (this->ReadPacket(cli, skipBuff, skipSize) != skipSize)
+					{
+						this->lastDataError = DataError::ConnError;
+						this->Close();
+						return -2;
+					}
+					dataLen -= skipSize;
+				}
 				break;
 		}
 	}
-	
-	return rowChanged;
 }
 
 Optional<DB::DBReader> DB::PostgreSQLTCPConn::ExecuteReader(Text::CStringNN sql)
