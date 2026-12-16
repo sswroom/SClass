@@ -5,12 +5,14 @@
 #include "IO/VirtualPackageFileFast.h"
 #include "IO/StmData/BlockStreamData.h"
 #include "Parser/FileParser/CFBParser.h"
+#include "Parser/ObjParser/MXDParser.h"
 #include "Parser/ObjParser/XLSParser.h"
 #include "Text/MyStringW.h"
 #include "Text/StringBuilderUTF8.h"
 
 Parser::FileParser::CFBParser::CFBParser()
 {
+	this->parsers = nullptr;
 }
 
 Parser::FileParser::CFBParser::~CFBParser()
@@ -20,6 +22,11 @@ Parser::FileParser::CFBParser::~CFBParser()
 Int32 Parser::FileParser::CFBParser::GetName()
 {
 	return *(Int32*)"CFBP";
+}
+
+void Parser::FileParser::CFBParser::SetParserList(Optional<Parser::ParserList> parsers)
+{
+	this->parsers = parsers;
 }
 
 void Parser::FileParser::CFBParser::PrepareSelector(NN<IO::FileSelector> selector, IO::ParserType t)
@@ -260,16 +267,18 @@ Optional<IO::ParsedObject> Parser::FileParser::CFBParser::ParseFileHdr(NN<IO::St
 		}
 	}
 	Parser::ObjParser::XLSParser xlsParser;
-	Optional<IO::ParsedObject> parsed = xlsParser.ParseObject(pkg, nullptr, targetType);
 	NN<IO::ParsedObject> nnparsed;
-	if (!parsed.SetTo(nnparsed))
+	if (xlsParser.ParseObject(pkg, pkgFile, targetType).SetTo(nnparsed))
 	{
 		pkg.Delete();
-		return nullptr;
+		return nnparsed;
 	}
-	if (nnparsed.Ptr() != pkg.Ptr())
+	Parser::ObjParser::MXDParser mxdParser;
+	mxdParser.SetParserList(parsers);
+	if (mxdParser.ParseObject(pkg, pkgFile, targetType).SetTo(nnparsed))
 	{
 		pkg.Delete();
+		return nnparsed;
 	}
-	return nnparsed;
+	return pkg;
 }

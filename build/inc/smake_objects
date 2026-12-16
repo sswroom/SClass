@@ -2109,6 +2109,7 @@ ISO9660Parser.o: ../../src/Parser/ObjParser/ISO9660Parser.cpp
 ITMParser.o: ../../src/Parser/ObjParser/ITMParser.cpp
 KMZParser.o: ../../src/Parser/ObjParser/KMZParser.cpp
 MPGXAParser.o: ../../src/Parser/ObjParser/MPGXAParser.cpp
+MXDParser.o: ../../src/Parser/ObjParser/MXDParser.cpp
 OSMMapParser.o: ../../src/Parser/ObjParser/OSMMapParser.cpp
 PKGMapParser.o: ../../src/Parser/ObjParser/PKGMapParser.cpp
 TPKXParser.o: ../../src/Parser/ObjParser/TPKXParser.cpp

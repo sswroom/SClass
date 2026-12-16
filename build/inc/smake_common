@@ -4794,6 +4794,8 @@ Parser/ObjParser/KMZParser.h:
 @KMZParser.o
 Parser/ObjParser/MPGXAParser.h:
 @MPGXAParser.o
+Parser/ObjParser/MXDParser.h:
+@MXDParser.o
 Parser/ObjParser/OSMMapParser.h:
 @OSMMapParser.o
 Parser/ObjParser/PKGMapParser.h:

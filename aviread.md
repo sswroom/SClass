@@ -24,6 +24,10 @@ requested type; `ReadingDB` also accepts a converted `MapLayer`. `IO::ParserType
 distinguishes common results such as packages, images, media, text documents,
 maps, workbooks, PDF documents, fonts, and models.
 
+An object parser returns a different `IO::ParsedObject` when it successfully
+converts the input. It returns `nullptr` if conversion fails or is not needed;
+it must not return the input object unchanged.
+
 The parser list also propagates shared services to all registered parsers,
 including the code page, encoding factory, map manager, web browser, draw engine,
 TCP/TLS services, ArcGIS projection parser, logging, and progress handling.
@@ -37,6 +41,20 @@ the parser list. Individual parsing results are returned as `NN<IO::ParsedObject
 objects and remain owned by the caller or viewer that releases them. Package
 parsers likewise provide package objects whose lifetime is managed by the caller
 and which expose stream data or nested objects without copying unrelated data.
+
+## ArcMap MXD documents
+
+The MXD parser reads the embedded map coordinate system and opens referenced
+File Geodatabase workspaces. If a saved Windows workspace path is unavailable,
+it tries a workspace with the same name beside the MXD. Each opened geodatabase
+is imported as a group containing its feature classes; the complete workspace
+is loaded rather than filtering to the MXD's referenced classes.
+
+This is limited support: MXD layer order and group hierarchy, visibility,
+symbology, labels, scale ranges, layout and data-frame properties are not
+retained. Non-geodatabase sources are skipped. If no referenced geodatabase can
+be opened, the parser can still return the map coordinate system with no layers.
+The embedded `Maps` stream is limited to 512 MiB.
 
 ## GTKDrawEngine
 

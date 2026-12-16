@@ -32,16 +32,16 @@ Optional<IO::ParsedObject> Parser::ObjParser::XLSParser::ParseObject(NN<IO::Pars
 	if (pobj->GetParserType() != IO::ParserType::PackageFile)
 		return nullptr;
 	if (targetType == IO::ParserType::PackageFile)
-		return pobj.Ptr();
+		return nullptr;
 
 	NN<IO::PackageFile> pkg = NN<IO::PackageFile>::ConvertFrom(pobj);
 	UIntOS workbookIndex = pkg->GetItemIndex(CSTR("WORKBOOK"));
 	if (workbookIndex == INVALID_INDEX || pkg->GetItemType(workbookIndex) != IO::PackageFile::PackObjectType::StreamData)
-		return pobj.Ptr();
+		return nullptr;
 
 	NN<IO::StreamData> stmData;
 	if (!pkg->GetItemStmDataNew(workbookIndex).SetTo(stmData))
-		return pobj.Ptr();
+		return nullptr;
 
 	NN<Text::SpreadSheet::Workbook> wb;
 	NEW_CLASSNN(wb, Text::SpreadSheet::Workbook());
@@ -98,7 +98,7 @@ Optional<IO::ParsedObject> Parser::ObjParser::XLSParser::ParseObject(NN<IO::Pars
 		return wb;
 	}
 	wb.Delete();
-	return pobj.Ptr();
+	return nullptr;
 }
 
 Bool Parser::ObjParser::XLSParser::ParseWorkbook(NN<IO::StreamData> fd, UInt64 ofst, UInt64 ofstRef, NN<Text::SpreadSheet::Workbook> wb)

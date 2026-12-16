@@ -49,6 +49,7 @@ SSWR::AVIRead::AVIRCoreWin::~AVIRCoreWin()
 
 void SSWR::AVIRead::AVIRCoreWin::OpenObject(NN<IO::ParsedObject> pobj)
 {
+	printf("AVIRCoreWin OpenObject: type = %s\n", IO::ParserTypeGetName(pobj->GetParserType()).v.Ptr());
 	NN<UI::GUIForm> frm;
 	IO::ParserType pt = pobj->GetParserType();
 	switch (pt)
@@ -56,6 +57,7 @@ void SSWR::AVIRead::AVIRCoreWin::OpenObject(NN<IO::ParsedObject> pobj)
 	case IO::ParserType::MapEnv:
 		NEW_CLASSNN(frm, AVIRead::AVIRGISForm(nullptr, this->ui, *this, NN<Map::MapEnv>::ConvertFrom(pobj), ((Map::MapEnv*)pobj.Ptr())->CreateMapView(Math::Size2DDbl(320, 240))));
 		InitForm(frm);
+		frm->Show();
 		break;
 	case IO::ParserType::MapLayer:
 		if (this->batchLoad)
