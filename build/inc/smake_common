@@ -4800,6 +4800,8 @@ Parser/ObjParser/PKGMapParser.h:
 @PKGMapParser.o
 Parser/ObjParser/TPKXParser.h:
 @TPKXParser.o
+Parser/ObjParser/XLSParser.h:
+@XLSParser.o
 
 Python/PythonBool.h:
 @PythonBool.o
