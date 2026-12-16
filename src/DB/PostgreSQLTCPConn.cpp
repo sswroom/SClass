@@ -547,43 +547,58 @@ Bool DB::PostgreSQLTCPConn::ParseDataRow(NN<Net::TCPClient> cli, UIntOS colCount
 	return true;
 }
 
-Bool DB::PostgreSQLTCPConn::ParseCommandComplete(NN<Net::TCPClient> cli, UIntOS dataLen, OutParam<IntOS> rowChanged)
+Bool DB::PostgreSQLTCPConn::ParseCommandTag(UnsafeArray<const UTF8Char> tag, UIntOS dataLen, OutParam<IntOS> rowChanged)
 {
 	rowChanged.Set(0);
+	if (dataLen < 1 || tag[dataLen - 1] != 0)
+	{
+		return false;
+	}
+	UIntOS len = dataLen - 1;
+	for (UIntOS i = 0; i < len; i++)
+	{
+		if (tag[i] == 0)
+		{
+			return false;
+		}
+	}
+
+	UIntOS start = len;
+	while (start > 0 && tag[start - 1] >= '0' && tag[start - 1] <= '9')
+	{
+		start--;
+	}
+	if (start == len || start == 0 || tag[start - 1] != ' ')
+	{
+		return true;
+	}
+
+	UIntOS rowCnt = 0;
+	UIntOS maxCount = ((UIntOS)-1) >> 1;
+	for (UIntOS i = start; i < len; i++)
+	{
+		UIntOS digit = (UIntOS)(tag[i] - '0');
+		if (rowCnt > (maxCount - digit) / 10)
+		{
+			return false;
+		}
+		rowCnt = rowCnt * 10 + digit;
+	}
+	rowChanged.Set((IntOS)rowCnt);
+	return true;
+}
+
+Bool DB::PostgreSQLTCPConn::ParseCommandComplete(NN<Net::TCPClient> cli, UIntOS dataLen, OutParam<IntOS> rowChanged)
+{
 	if (dataLen < 1)
 	{
 		return false;
 	}
 	UnsafeArray<UTF8Char> buff = MemAllocArr(UTF8Char, dataLen);
-	if (this->ReadPacket(cli, (UnsafeArray<UInt8>)buff, dataLen) != dataLen)
-	{
-		MemFreeArr(buff);
-		return false;
-	}
-	
-	Text::StringBuilderUTF8 sb;
-	sb.AppendC(buff, dataLen - 1);
+	Bool succ = this->ReadPacket(cli, (UnsafeArray<UInt8>)buff, dataLen) == dataLen &&
+		ParseCommandTag(buff, dataLen, rowChanged);
 	MemFreeArr(buff);
-	
-	if (sb.EndsWith(CSTR("1")))
-	{
-		rowChanged.Set(1);
-	}
-	else
-	{
-		Int32 rowCnt = 0;
-		UIntOS len = sb.GetLength();
-		for (UIntOS i = 0; i < len; i++)
-		{
-			if (sb.v[i] >= '0' && sb.v[i] <= '9')
-			{
-				rowCnt = rowCnt * 10 + (sb.v[i] - '0');
-			}
-		}
-		rowChanged.Set(rowCnt);
-	}
-	
-	return true;
+	return succ;
 }
 
 Bool DB::PostgreSQLTCPConn::ParseErrorResponse(NN<Net::TCPClient> cli, UIntOS dataLen, NN<Text::StringBuilderUTF8> errMsg)

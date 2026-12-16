@@ -51,7 +51,7 @@ namespace DB
 		void AppendCol(UnsafeArray<const UTF8Char> val);
 		void AppendCol(const WChar *val);
 		void AppendTrim(Text::CStringNN val);
-		void AppendSQLCommand(NN<SQL::SQLCommand> cmd);
+		void AppendSQLCommand(NN<SQL::SQLCommand> cmd, Bool multiGeometry);
 
 		void Clear();
 		UnsafeArray<const UTF8Char> ToString() const;

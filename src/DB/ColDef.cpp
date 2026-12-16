@@ -659,3 +659,77 @@ Text::CStringNN DB::ColDef::GeometryTypeGetName(GeometryType geomType)
 		return CSTR("MultiPolygonM");
 	}
 }
+
+DB::ColDef::GeometryType DB::ColDef::ToMulti(GeometryType geomType)
+{
+	switch (geomType)
+	{
+	default:
+	case GeometryType::Unknown:
+		return GeometryType::Unknown;
+	case GeometryType::Any:
+		return GeometryType::Any;
+	case GeometryType::AnyZ:
+		return GeometryType::AnyZ;
+	case GeometryType::AnyZM:
+		return GeometryType::AnyZM;
+	case GeometryType::AnyM:
+		return GeometryType::AnyM;
+	case GeometryType::Point:
+		return GeometryType::Multipoint;
+	case GeometryType::PointZ:
+		return GeometryType::MultipointZ;
+	case GeometryType::PointZM:
+		return GeometryType::MultipointZM;
+	case GeometryType::PointM:
+		return GeometryType::MultipointM;
+	case GeometryType::Multipoint:
+		return GeometryType::Multipoint;
+	case GeometryType::MultipointZ:
+		return GeometryType::MultipointZ;
+	case GeometryType::MultipointZM:
+		return GeometryType::MultipointZM;
+	case GeometryType::MultipointM:
+		return GeometryType::MultipointM;
+	case GeometryType::Polyline:
+		return GeometryType::Polyline;
+	case GeometryType::PolylineZ:
+		return GeometryType::PolylineZ;
+	case GeometryType::PolylineZM:
+		return GeometryType::PolylineZM;
+	case GeometryType::PolylineM:
+		return GeometryType::PolylineM;
+	case GeometryType::Polygon:
+		return GeometryType::MultiPolygon;
+	case GeometryType::PolygonZ:
+		return GeometryType::MultiPolygonZ;
+	case GeometryType::PolygonZM:
+		return GeometryType::MultiPolygonZM;
+	case GeometryType::PolygonM:
+		return GeometryType::MultiPolygonM;
+	case GeometryType::Rectangle:
+		return GeometryType::Rectangle;
+	case GeometryType::RectangleZ:
+		return GeometryType::RectangleZ;
+	case GeometryType::RectangleZM:
+		return GeometryType::RectangleZM;
+	case GeometryType::RectangleM:
+		return GeometryType::RectangleM;
+	case GeometryType::Path:
+		return GeometryType::Path;
+	case GeometryType::PathZ:
+		return GeometryType::PathZ;
+	case GeometryType::PathZM:
+		return GeometryType::PathZM;
+	case GeometryType::PathM:
+		return GeometryType::PathM;
+	case GeometryType::MultiPolygon:
+		return GeometryType::MultiPolygon;
+	case GeometryType::MultiPolygonZ:
+		return GeometryType::MultiPolygonZ;
+	case GeometryType::MultiPolygonZM:
+		return GeometryType::MultiPolygonZM;
+	case GeometryType::MultiPolygonM:
+		return GeometryType::MultiPolygonM;
+	}	
+}

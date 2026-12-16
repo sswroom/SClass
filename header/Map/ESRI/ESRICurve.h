@@ -46,6 +46,8 @@ namespace Map
 			Data::ArrayListNative<Double> zList;
 			Data::ArrayListNative<Double> mList;
 			Data::ArrayListNN<CurveInfo> curveList;
+
+			NN<Math::Geometry::Vector2D> CreatePart(UIntOS start, UIntOS end, Bool ring) const;
 		public:
 			ESRICurve(UInt32 srid, UnsafeArray<UInt32> ptOfstList, UIntOS nParts, UnsafeArray<Math::Coord2DDbl> ptArr, UIntOS nPoint, UnsafeArrayOpt<Double> zArr, UnsafeArrayOpt<Double> mArr);
 			~ESRICurve();

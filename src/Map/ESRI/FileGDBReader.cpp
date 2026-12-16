@@ -797,7 +797,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 		{
 			srid = csys->GetSRID();
 		}
-		switch (this->tableInfo->geometryType & 0xC0)
+		switch (this->tableInfo->geometryFlags & 0xC0)
 		{
 		case 0:
 			{
@@ -1677,23 +1677,23 @@ Bool Map::ESRI::FileGDBReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 			break;
 		case 3:
 			if ((this->tableInfo->geometryFlags & 0xC0) == 0x80)
-				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::PolylineZ);
+				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::AnyZ); //PolylineZ
 			else if ((this->tableInfo->geometryFlags & 0xC0) == 0xC0)
-				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::PolylineZM);
+				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::AnyZM); //PolylineZM
 			else if ((this->tableInfo->geometryFlags & 0xC0) == 0x40)
-				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::PolylineM);
+				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::AnyM); //PolylineM
 			else
-				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::Polyline);
+				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::Any); //Polyline
 			break;
 		case 4:
 			if ((this->tableInfo->geometryFlags & 0xC0) == 0x80)
-				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::PolygonZ);
+				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::AnyZ); //MultiPolygonZ
 			else if ((this->tableInfo->geometryFlags & 0xC0) == 0xC0)
-				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::PolygonZM);
+				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::AnyZM); //MultiPolygonZM
 			else if ((this->tableInfo->geometryFlags & 0xC0) == 0x40)
-				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::PolygonM);
+				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::AnyM); //MultiPolygonM
 			else
-				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::Polygon);
+				colDef->SetColSize((UIntOS)DB::ColDef::GeometryType::Any); //MultiPolygon
 			break;
 		case 5:
 			if ((this->tableInfo->geometryFlags & 0xC0) == 0x80)

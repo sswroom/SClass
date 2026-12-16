@@ -15,6 +15,7 @@ namespace DB
 	class PostgreSQLTCPConn : public DB::DBConn
 	{
 		friend class PostgreSQLTCPReader;
+		friend class PostgreSQLTCPConnTest;
 	private:
 		NN<Net::TCPClientFactory> clif;
 		Optional<Net::TCPClient> connCli;
@@ -45,6 +46,7 @@ namespace DB
 		Bool SendStartupPacket(NN<Net::TCPClient> cli, Text::CString user, Text::CStringNN database);
 		Bool ParseRowDescription(NN<Net::TCPClient> cli, UIntOS dataLen, NN<Data::ArrayListStringNN> colNames, NN<Data::ArrayListNative<UInt32>> types, NN<Data::ArrayListNative<Int32>> typeMods);
 		Bool ParseDataRow(NN<Net::TCPClient> cli, UIntOS colCount, NN<Data::ArrayListObj<UnsafeArrayOpt<UInt8>>> values, NN<Data::ArrayListNative<UInt32>> lengths);
+		static Bool ParseCommandTag(UnsafeArray<const UTF8Char> tag, UIntOS dataLen, OutParam<IntOS> rowChanged);
 		Bool ParseCommandComplete(NN<Net::TCPClient> cli, UIntOS dataLen, OutParam<IntOS> rowChanged);
 		Bool ParseErrorResponse(NN<Net::TCPClient> cli, UIntOS dataLen, NN<Text::StringBuilderUTF8> errMsg);
 

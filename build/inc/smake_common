@@ -59,12 +59,14 @@ test:
 @TestBigFloat
 @TestBigInt
 @TestCoord
+@TestESRICurve
 @TestModel3DViewerPicking
 @TestFloat
 @TestMyString
 @TestPunycode
 @TestJSONBuilder
 @TestSQLParser
+@TestPostgreSQLCommandTag
 @TestStrCompareICase
 @TestStrConcat
 @TestStrConcatF
@@ -1253,6 +1255,9 @@ TestBigInt:
 TestCoord:
 @TestCoord.o
 @ConsoleStartup.o
+TestESRICurve:
+@TestESRICurve.o
+@ConsoleStartup.o
 TestModel3DViewerPicking:
 @TestModel3DViewerPicking.o
 @ConsoleStartup.o
@@ -1285,6 +1290,9 @@ TestGLTFParser:
 @ConsoleStartup.o
 TestSQLParser:
 @TestSQLParser.o
+@ConsoleStartup.o
+TestPostgreSQLCommandTag:
+@TestPostgreSQLCommandTag.o
 @ConsoleStartup.o
 TestStrCompareICase:
 @TestStrCompareICase.o
@@ -1721,6 +1729,7 @@ TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
 TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
 TestCoord.o: ../../main/Test/Math/TestCoord.cpp
+TestESRICurve.o: ../../main/Test/Map/TestESRICurve.cpp
 TestModel3DViewerPicking.o: ../../main/Test/Math/TestModel3DViewerPicking.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
 TestDAEParser.o: ../../main/Test/Parser/TestDAEParser.cpp
@@ -1732,6 +1741,7 @@ TestMyString.o: ../../main/Test/Text/TestMyString.cpp
 TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp
 TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
 TestSQLParser.o: ../../main/Test/Parser/TestSQLParser.cpp
+TestPostgreSQLCommandTag.o: ../../main/Test/DB/TestPostgreSQLCommandTag.cpp
 TestStrCompareICase.o: ../../main/Test/Text/TestStrCompareICase.cpp
 TestStrConcat.o: ../../main/Test/Text/TestStrConcat.cpp
 TestStrConcatF.o: ../../main/Test/Text/TestStrConcatF.cpp

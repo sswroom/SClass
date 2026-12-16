@@ -139,6 +139,7 @@ namespace DB
 		static NN<ColDef> Create(Text::CStringNN colName);
 		static GeometryType GeometryTypeAdjust(GeometryType geomType, Bool hasZ, Bool hasM);
 		static Text::CStringNN GeometryTypeGetName(GeometryType geomType);
+		static GeometryType ToMulti(GeometryType geomType);
 	};
 }
 #endif
