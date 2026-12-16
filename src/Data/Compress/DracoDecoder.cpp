@@ -34,7 +34,7 @@ Bool Data::Compress::DracoDecoder::DecodeMesh(Data::ByteArrayR data, UInt32 posi
 		Single xyz[3];
 		if (mapped.value() >= position->size() || !position->ConvertValue(mapped, xyz)) return false;
 		for (UIntOS k = 0; k < 3; k++) WriteLFloat(&positions[i * 12 + k * 4], xyz[k]);
-		if (hasUV)
+		if (hasUV && optUV.SetTo(uvAttribute))
 		{
 			Single coords[2];
 			mapped = uvAttribute->mapped_index(point);
