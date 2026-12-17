@@ -4134,6 +4134,7 @@ Map::MapConfig2::MapConfig2(Text::CStringNN fileName, NN<Media::DrawEngine> eng,
 				}
 				break;
 			case 10:
+			{
 				currLayer = MemAllocNN(MapLayerStyle);
 				currLayer->drawType = 10;
 				currLayer->minScale = Text::StrToInt32(strs[2].v);
@@ -4214,6 +4215,7 @@ Map::MapConfig2::MapConfig2(Text::CStringNN fileName, NN<Media::DrawEngine> eng,
 					}
 				}
 				break;
+			}
 			case 14:
 				if (strCnt > 1)
 				{

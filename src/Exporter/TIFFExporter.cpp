@@ -904,7 +904,7 @@ Bool Exporter::TIFFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 		{
 			if (stripCnt == 1)
 			{
-				WriteLUInt32(&ifd[stripOfst], (UInt32)currOfst);
+				WriteLUInt32(&ifd[(UIntOS)stripOfst], (UInt32)currOfst);
 			}
 			else
 			{

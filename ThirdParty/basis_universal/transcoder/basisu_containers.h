@@ -209,7 +209,7 @@ namespace basisu
 #define BASISU_IS_SCALAR_TYPE(T) (scalar_type<T>::cFlag)
 
 #if !defined(BASISU_HAVE_STD_TRIVIALLY_COPYABLE) && defined(__GNUC__) && (__GNUC__ < 5)
-#define BASISU_IS_TRIVIALLY_COPYABLE(...) __is_trivially_copyable(__VA_ARGS__)
+#define BASISU_IS_TRIVIALLY_COPYABLE(...) std::is_pod<__VA_ARGS__>::value
 #else
 #define BASISU_IS_TRIVIALLY_COPYABLE(...) std::is_trivially_copyable<__VA_ARGS__>::value
 #endif
@@ -3970,9 +3970,9 @@ namespace basisu
     private:
 		BASISU_FORCE_INLINE void initialize_array()
 		{
-            if constexpr (std::is_integral<T>::value || std::is_floating_point<T>::value) 
+            if (std::is_integral<T>::value || std::is_floating_point<T>::value)
                 memset(m_data, 0, sizeof(m_data));
-            else 
+            else
                 std::fill(m_data, m_data + N, T{});
         }
 

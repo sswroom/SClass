@@ -215,7 +215,7 @@ void DB::SQLBuilder::AppendTrim(Text::CStringNN val)
 	this->sb.SetEndPtr(DB::DBUtil::SDBTrim(this->sb.GetEndPtr(), val, this->sqlType));
 }
 
-void DB::SQLBuilder::AppendSQLCommand(NN<SQL::SQLCommand> cmd, Bool multiGeometry)
+void DB::SQLBuilder::AppendSQLCommand(NN<SQL::SQLCommand> cmd)
 {
 	if (cmd->GetCommandType() == SQL::CommandType::CreateTable)
 	{
@@ -240,7 +240,7 @@ void DB::SQLBuilder::AppendSQLCommand(NN<SQL::SQLCommand> cmd, Bool multiGeometr
 				this->AppendCol(col->GetColName()->v);
 				this->sb.AppendUTF8Char(' ');
 				
-				DB::SQLGenerator::AppendColType(this->sqlType, NNTHIS, col->GetColType(), col->GetColSize(), col->GetColDP(), col->IsAutoInc(), col->GetNativeType(), multiGeometry);
+				DB::SQLGenerator::AppendColType(this->sqlType, NNTHIS, col->GetColType(), col->GetColSize(), col->GetColDP(), col->IsAutoInc(), col->GetNativeType());
 				if (col->IsNotNull())
 				{
 					this->sb.Append(CSTR(" not null"));

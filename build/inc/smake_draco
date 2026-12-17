@@ -230,6 +230,7 @@ draco/core/int_utils.h:
 draco/core/macros.h:
 draco/core/math_utils.h:
 draco/core/options.h:
+draco/core/optional.h:
 draco/core/quantization_utils.h:
 draco/core/status.h:
 draco/core/status_or.h:

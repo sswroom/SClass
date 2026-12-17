@@ -394,18 +394,18 @@ namespace Net
 			NN<ColumnDef> col = MemAllocNN(ColumnDef);
 			UnsafeArray<const UInt8> colEnd = colDef + buffSize;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //catalog
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //schema
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //table
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //org_table
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //name
 			col->name = Text::String::New(colDef, (UIntOS)v);
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //org_name
-			colDef += v;
+			colDef += (UIntOS)v;
 			if (colDef[0] != 12)
 			{
 				col->name->Release();
@@ -424,7 +424,7 @@ namespace Net
 			if (colDef < colEnd)
 			{
 				colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //catalog
-				if ((colDef + v) <= colEnd)
+				if ((colDef + (UIntOS)v) <= colEnd)
 				{
 					col->defValues = Text::String::New(colDef, (UIntOS)v).Ptr();
 				}
@@ -450,7 +450,7 @@ namespace Net
 				{
 					rowData = Net::MySQLUtil::ReadLenencInt(rowData, v);
 					row[i] = Text::String::New(rowData, (UIntOS)v);
-					rowData += v;
+					rowData += (UIntOS)v;
 				}
 				i++;
 			}
@@ -1157,18 +1157,18 @@ namespace Net
 			NN<ColumnDef> col = MemAllocNN(ColumnDef);
 			UnsafeArray<const UInt8> colEnd = colDef + buffSize;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //catalog
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //schema
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //table
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //org_table
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //name
 			col->name = Text::String::New(colDef, (UIntOS)v);
-			colDef += v;
+			colDef += (UIntOS)v;
 			colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //org_name
-			colDef += v;
+			colDef += (UIntOS)v;
 			if (colDef[0] != 12)
 			{
 				col->name->Release();
@@ -1187,7 +1187,7 @@ namespace Net
 			if (colDef < colEnd)
 			{
 				colDef = Net::MySQLUtil::ReadLenencInt(colDef, v); //catalog
-				if ((colDef + v) <= colEnd)
+				if ((colDef + (UIntOS)v) <= colEnd)
 				{
 					col->defValues = Text::String::New(colDef, (UIntOS)v).Ptr();
 				}

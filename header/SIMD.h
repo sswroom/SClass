@@ -1122,6 +1122,81 @@ void FORCEINLINE PStoreUInt8x16(void *ptr, UInt8x16 v)
 	*(UInt8x16*)ptr = v;
 }
 
+UInt8x16 FORCEINLINE PUInt64x2Set(UInt64 v1, UInt64 v2)
+{
+	UInt8x16 ret;
+	for (Int32 i = 0; i < 8; i++)
+	{
+		ret.vals[i] = (UInt8)(v1 >> (i * 8));
+		ret.vals[i + 8] = (UInt8)(v2 >> (i * 8));
+	}
+	return ret;
+}
+
+UInt8 FORCEINLINE PEXTUB16(UInt8x16 v, UInt16 i)
+{
+	return v.vals[i];
+}
+
+UInt8x16 FORCEINLINE PSHRBytes(UInt8x16 v, UInt16 cnt)
+{
+	UInt8x16 ret;
+	MemClear(ret.vals, sizeof(ret.vals));
+	for (Int32 i = cnt; i < 16; i++)
+	{
+		ret.vals[i - cnt] = v.vals[i];
+	}
+	return ret;
+}
+
+UInt8x16 FORCEINLINE PSHRDQ(UInt8x16 v, UInt16 cnt)
+{
+	UInt8x16 ret = v;
+	while (cnt >= 8)
+	{
+		ret = PSHRBytes(ret, 8);
+		cnt -= 8;
+	}
+	if (cnt > 0)
+	{
+		UInt64 lo = 0;
+		UInt64 hi = 0;
+		for (Int32 i = 7; i >= 0; i--)
+		{
+			lo = (lo << 8) | ret.vals[i];
+			hi = (hi << 8) | ret.vals[i + 8];
+		}
+		lo >>= cnt;
+		hi >>= cnt;
+		for (Int32 i = 0; i < 8; i++)
+		{
+			ret.vals[i] = (UInt8)(lo >> (i * 8));
+			ret.vals[i + 8] = (UInt8)(hi >> (i * 8));
+		}
+	}
+	return ret;
+}
+
+UInt8x16 FORCEINLINE PXORUB16(UInt8x16 v1, UInt8x16 v2)
+{
+	UInt8x16 ret;
+	for (Int32 i = 0; i < 16; i++)
+	{
+		ret.vals[i] = v1.vals[i] ^ v2.vals[i];
+	}
+	return ret;
+}
+
+UInt8x16 FORCEINLINE BSWAP128(UInt8x16 v)
+{
+	UInt8x16 ret;
+	for (Int32 i = 0; i < 16; i++)
+	{
+		ret.vals[i] = v.vals[15 - i];
+	}
+	return ret;
+}
+
 void FORCEINLINE PStoreInt16x2(void *ptr, Int16x4 v)
 {
 	*(Int16*)&((UInt8*)ptr)[0] = v.vals[0];

@@ -16,7 +16,11 @@
 #ifndef DRACO_SCENE_SCENE_NODE_H_
 #define DRACO_SCENE_SCENE_NODE_H_
 
+#if __cplusplus >= 201703L
 #include <optional>
+#else
+#include "draco/core/optional.h"
+#endif
 #include <vector>
 
 #include "draco/scene/scene_indices.h"

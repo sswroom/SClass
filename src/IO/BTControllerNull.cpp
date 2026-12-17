@@ -64,18 +64,18 @@ Bool IO::BTController::BTDevice::Unpair()
 	return false;
 }
 
-UIntOS IO::BTController::BTDevice::QueryServices(Data::ArrayList<void*> *guidList)
+UIntOS IO::BTController::BTDevice::QueryServices(NN<Data::ArrayListNN<Data::UUID>> guidList)
 {
 	///////////////////////////////
 	return 0;
 }
 
-void IO::BTController::BTDevice::FreeServices(Data::ArrayList<void*> *guidList)
+void IO::BTController::BTDevice::FreeServices(NN<Data::ArrayListNN<Data::UUID>> guidList)
 {
 	///////////////////////////////
 }
 
-Bool IO::BTController::BTDevice::EnableService(void *guid, Bool toEnable)
+Bool IO::BTController::BTDevice::EnableService(NN<Data::UUID> guid, Bool toEnable)
 {
 	///////////////////////////////
 	return false;
@@ -100,7 +100,7 @@ IO::BTController::~BTController()
 	this->name->Release();
 }
 
-IntOS IO::BTController::CreateDevices(Data::ArrayList<BTDevice*> *devList, Bool toSearch)
+IntOS IO::BTController::CreateDevices(NN<Data::ArrayListNN<BTDevice>> devList, Bool toSearch)
 {
 	return 0;
 }

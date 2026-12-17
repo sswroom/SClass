@@ -49,9 +49,9 @@ Optional<Media::DrawImage> Media::StaticEngine::LoadImage(Text::CStringNN fileNa
 	NN<Media::Image> img;
 	if (imgList.SetTo(nnimgList))
 	{
-		if (nnimgList->GetImage2(0, 0).SetTo(img))
+		if (nnimgList->GetImage2(0, 0).SetTo(img) && img->GetImageType() == Media::ImageType::Raster)
 		{
-			simg = Optional<Media::StaticDrawImage>::ConvertFrom(this->ConvImage(img, nullptr));
+			simg = Optional<Media::StaticDrawImage>::ConvertFrom(this->ConvImage(NN<Media::RasterImage>::ConvertFrom(img), nullptr));
 		}
 		imgList.Delete();
 	}
@@ -77,9 +77,9 @@ Optional<Media::DrawImage> Media::StaticEngine::LoadImageW(UnsafeArray<const WCh
 	if (imgList.SetTo(nnimgList))
 	{
 		NN<Media::Image> img;
-		if (nnimgList->GetImage2(0, 0).SetTo(img))
+		if (nnimgList->GetImage2(0, 0).SetTo(img) && img->GetImageType() == Media::ImageType::Raster)
 		{
-			simg = Optional<Media::StaticDrawImage>::ConvertFrom(this->ConvImage(img, nullptr));
+			simg = Optional<Media::StaticDrawImage>::ConvertFrom(this->ConvImage(NN<Media::RasterImage>::ConvertFrom(img), nullptr));
 		}
 		nnimgList.Delete();
 	}
@@ -168,14 +168,14 @@ Media::StaticDrawImage::~StaticDrawImage()
 {
 }
 
-UIntOS Media::StaticDrawImage::GetWidth() const
+Double Media::StaticDrawImage::GetWidth() const
 {
-	return this->info.dispSize.x;
+	return UIntOS2Double(this->info.dispSize.x);
 }
 
-UIntOS Media::StaticDrawImage::GetHeight() const
+Double Media::StaticDrawImage::GetHeight() const
 {
-	return this->info.dispSize.y;
+	return UIntOS2Double(this->info.dispSize.y);
 }
 
 UInt32 Media::StaticDrawImage::GetBitCount() const

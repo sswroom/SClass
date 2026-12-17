@@ -20,7 +20,11 @@
 #ifdef DRACO_TRANSCODER_SUPPORTED
 #include <map>
 #include <memory>
+#if __cplusplus >= 201703L
 #include <optional>
+#else
+#include "draco/core/optional.h"
+#endif
 #include <string>
 #include <vector>
 

@@ -16,6 +16,7 @@
 
 #include <cstdlib>
 #include <set>
+#include <sstream>
 #include <string>
 #include <utility>
 
@@ -28,15 +29,21 @@ void Options::MergeAndReplace(const Options& other_options) {
 }
 
 void Options::SetInt(const std::string& name, int val) {
-  options_[name] = std::to_string(val);
+  std::ostringstream value;
+  value << val;
+  options_[name] = value.str();
 }
 
 void Options::SetFloat(const std::string& name, float val) {
-  options_[name] = std::to_string(val);
+  std::ostringstream value;
+  value << val;
+  options_[name] = value.str();
 }
 
 void Options::SetBool(const std::string& name, bool val) {
-  options_[name] = std::to_string(val ? 1 : 0);
+  std::ostringstream value;
+  value << (val ? 1 : 0);
+  options_[name] = value.str();
 }
 
 void Options::SetString(const std::string& name, const std::string& val) {

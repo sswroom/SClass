@@ -59,8 +59,8 @@ namespace Media
 		StaticDrawImage(NN<StaticEngine> eng, Math::Size2D<UIntOS> dispSize, Int32 fourcc, Int32 bpp, Media::PixelFormat pf, IntOS maxSize, NN<const Media::ColorProfile> color, Media::ColorProfile::YUVType yuvType, Media::AlphaType atype, Media::YCOffset ycOfst);
 		virtual ~StaticDrawImage();
 
-		virtual UIntOS GetWidth() const;
-		virtual UIntOS GetHeight() const;
+		virtual Double GetWidth() const;
+		virtual Double GetHeight() const;
 		virtual UInt32 GetBitCount() const;
 		virtual NN<const ColorProfile> GetColorProfile() const;
 		virtual Media::AlphaType GetAlphaType() const;

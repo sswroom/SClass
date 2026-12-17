@@ -17,6 +17,7 @@
 
 #include <cstdlib>
 #include <map>
+#include <sstream>
 #include <string>
 
 #include "draco/draco_features.h"
@@ -91,7 +92,9 @@ void Options::SetVector(const std::string& name, const DataTypeT* vec,
 #if defined(ANDROID) && !defined(_LIBCPP_VERSION)
     out += to_string(vec[i]);
 #else
-    out += std::to_string(vec[i]);
+    std::ostringstream value;
+    value << vec[i];
+    out += value.str();
 #endif
   }
   options_[name] = out;
@@ -134,7 +137,7 @@ bool Options::GetVector(const std::string& name, int num_dims,
 #ifdef ANDROID
       const float val = strtof(act_str, &next_str);
 #else
-      const float val = std::strtof(act_str, &next_str);
+      const float val = strtof(act_str, &next_str);
 #endif
       if (act_str == next_str) {
         return true;  // End reached.

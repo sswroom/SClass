@@ -31,6 +31,10 @@
 #include <memory.h>
 #include <limits.h>
 #include <stdint.h>
+#ifndef __STDC_FORMAT_MACROS
+#define __STDC_FORMAT_MACROS
+#endif
+#include <inttypes.h>
 
 #include <algorithm>
 #include <limits>
@@ -421,41 +425,41 @@ namespace basisu
 #else
 		inline operator uint32_t() const
 		{
-			if constexpr (NumBytes == 1)
+			if (NumBytes == 1)
 			{
 				return m_bytes[0];
 			}
-			else if constexpr (NumBytes == 2)
+			else if (NumBytes == 2)
 			{
 				return (m_bytes[1] << 8U) | m_bytes[0];
 			}
-			else if constexpr (NumBytes == 3)
+			else if (NumBytes == 3)
 			{
 				return (m_bytes[2] << 16U) | (m_bytes[1] << 8U) | m_bytes[0];
 			}
-			else if constexpr (NumBytes == 4)
+			else if (NumBytes == 4)
 			{
 				return read_le_dword(m_bytes);
 			}
-			else if constexpr (NumBytes == 5)
+			else if (NumBytes == 5)
 			{
 				uint32_t l = read_le_dword(m_bytes);
 				uint32_t h = m_bytes[4];
 				return static_cast<uint64_t>(l) | (static_cast<uint64_t>(h) << 32U);
 			}
-			else if constexpr (NumBytes == 6)
+			else if (NumBytes == 6)
 			{
 				uint32_t l = read_le_dword(m_bytes);
 				uint32_t h = (m_bytes[5] << 8U) | m_bytes[4];
 				return static_cast<uint64_t>(l) | (static_cast<uint64_t>(h) << 32U);
 			}
-			else if constexpr (NumBytes == 7)
+			else if (NumBytes == 7)
 			{
 				uint32_t l = read_le_dword(m_bytes);
 				uint32_t h = (m_bytes[6] << 16U) | (m_bytes[5] << 8U) | m_bytes[4];
 				return static_cast<uint64_t>(l) | (static_cast<uint64_t>(h) << 32U);
 			}
-			else if constexpr (NumBytes == 8)
+			else if (NumBytes == 8)
 			{
 				uint32_t l = read_le_dword(m_bytes);
 				uint32_t h = read_le_dword(m_bytes + 4);

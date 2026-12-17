@@ -3251,3 +3251,4 @@ sqlite3L.o: !../../ThirdParty/sqlite3/sqlite3.c
 $-w
 !-ldl
 ufbx.o: ../../ThirdParty/ufbx/ufbx.c
+$-std=gnu99 -w

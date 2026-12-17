@@ -161,7 +161,7 @@ UnsafeArrayOpt<UTF8Char> Manage::ThreadContextMIPS::GetRegister(UIntOS index, Un
 		regBitCount.Set(32);
 		return Text::StrConcatC(buff, UTF8STRC("$pc"));
 	default:
-		return 0;
+		return nullptr;
 	}
 }
 
@@ -247,7 +247,7 @@ NN<Manage::ThreadContext> Manage::ThreadContextMIPS::Clone() const
 
 Bool Manage::ThreadContextMIPS::GetRegs(NN<Manage::Dasm::Dasm_Regs> regs) const
 {
-	NN<Manage::DasmMIPS::DasmMIPS_Regs> r = NN<Manage::DasmMIPS::DasmMIPS_Regs>::ConvertFrom(regs);
+	NN<Manage::DasmMIPS::Registers> r = NN<Manage::DasmMIPS::Registers>::ConvertFrom(regs);
 	r->zero = ((ucontext_t*)this->context)->uc_mcontext.gregs[0];
 	r->at = ((ucontext_t*)this->context)->uc_mcontext.gregs[1];
 	r->v0 = ((ucontext_t*)this->context)->uc_mcontext.gregs[2];

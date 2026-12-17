@@ -47,8 +47,8 @@ double ComputeBinaryShannonEntropy(uint32_t num_values,
   const double true_freq =
       static_cast<double>(num_true_values) / static_cast<double>(num_values);
   const double false_freq = 1.0 - true_freq;
-  return -(true_freq * std::log2(true_freq) +
-           false_freq * std::log2(false_freq));
+  return -(true_freq * log2(true_freq) +
+           false_freq * log2(false_freq));
 }
 
 ShannonEntropyTracker::ShannonEntropyTracker() = default;
@@ -94,7 +94,7 @@ ShannonEntropyTracker::EntropyData ShannonEntropyTracker::UpdateSymbols(
     double old_symbol_entropy_norm = 0;
     int& frequency = frequencies_[symbol];
     if (frequency > 1) {
-      old_symbol_entropy_norm = frequency * std::log2(frequency);
+      old_symbol_entropy_norm = frequency * log2(frequency);
     } else if (frequency == 0) {
       ret_data.num_unique_symbols++;
       if (symbol > static_cast<uint32_t>(ret_data.max_symbol)) {
@@ -102,7 +102,7 @@ ShannonEntropyTracker::EntropyData ShannonEntropyTracker::UpdateSymbols(
       }
     }
     frequency++;
-    const double new_symbol_entropy_norm = frequency * std::log2(frequency);
+    const double new_symbol_entropy_norm = frequency * log2(frequency);
 
     // Update the final entropy.
     ret_data.entropy_norm += new_symbol_entropy_norm - old_symbol_entropy_norm;
@@ -134,7 +134,7 @@ int64_t ShannonEntropyTracker::GetNumberOfDataBits(
   // and number of bits required for the entropy is: num_values * entropy
   //
   return static_cast<int64_t>(
-      ceil(entropy_data.num_values * std::log2(entropy_data.num_values) -
+      ceil(entropy_data.num_values * log2(entropy_data.num_values) -
            entropy_data.entropy_norm));
 }
 

@@ -3,6 +3,9 @@ Crypto/Cert/TrustStore.h:
 Crypto/Encrypt/RSAEnc.h:
 @RSAEncNull.o
 
+Data/ML/Keras.h:
+@Keras_Null.o
+
 DB/MDBFileConn.h:
 @MDBFileConnNul.o
 DB/MongoDB.h:

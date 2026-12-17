@@ -13,8 +13,8 @@ Media::MonitorInfo::MonitorInfo(Optional<MonitorHandle> hMonitor)
 	this->right = 320;
 	this->bottom = 240;
 	this->name = Text::String::New(UTF8STRC("NullMonitor"));
-	this->desc = 0;
-	this->monId = 0;
+	this->desc = nullptr;
+	this->monId = nullptr;
 }
 
 Media::MonitorInfo::~MonitorInfo()

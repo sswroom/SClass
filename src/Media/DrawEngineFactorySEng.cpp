@@ -6,6 +6,6 @@
 NN<Media::DrawEngine> Media::DrawEngineFactory::CreateDrawEngine()
 {
 	NN<Media::StaticEngine> deng;
-	NEW_CLASSNN(deng, Media::StaticEngine(0));
+	NEW_CLASSNN(deng, Media::StaticEngine(nullptr));
 	return deng;
 }

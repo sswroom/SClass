@@ -631,13 +631,13 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 								frame->AddFloat(ofst, ofst2 - ofst, CSTR("YMax"), UIntOS2Double(v) / tableInfo->xyScale + yMin);
 								ofst = ofst2;
 								UnsafeArray<UInt64> parts = MemAllocArr(UInt64, (UIntOS)nParts);
-								parts[nParts - 1] = nPoints;
+								parts[(UIntOS)nParts - 1] = nPoints;
 								UIntOS tmpI = 0;
 								while (tmpI < nParts - 1)
 								{
 									ofst2 = Map::ESRI::FileGDBUtil::ReadVarUInt(tagData, ofst, parts[tmpI]);
 									frame->AddUInt(ofst, ofst2 - ofst, CSTR("Number of points in part"), (UIntOS)parts[tmpI]);
-									parts[nParts - 1] -= parts[tmpI];
+									parts[(UIntOS)nParts - 1] -= parts[tmpI];
 									ofst = ofst2;
 									tmpI++;
 								}
@@ -727,13 +727,13 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 								frame->AddFloat(ofst, ofst2 - ofst, CSTR("YMax"), UIntOS2Double(v) / tableInfo->xyScale + yMin);
 								ofst = ofst2;
 								UnsafeArray<UInt64> parts = MemAllocArr(UInt64, (UIntOS)nParts);
-								parts[nParts - 1] = nPoints;
+								parts[(UIntOS)nParts - 1] = nPoints;
 								UIntOS tmpI = 0;
 								while (tmpI < nParts - 1)
 								{
 									ofst2 = Map::ESRI::FileGDBUtil::ReadVarUInt(tagData, ofst, parts[tmpI]);
 									frame->AddUInt(ofst, ofst2 - ofst, CSTR("Number of points in part"), (UIntOS)parts[tmpI]);
-									parts[nParts - 1] -= parts[tmpI];
+									parts[(UIntOS)nParts - 1] -= parts[tmpI];
 									ofst = ofst2;
 									tmpI++;
 								}

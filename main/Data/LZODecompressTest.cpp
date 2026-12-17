@@ -28,7 +28,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	if (optsrcBuff.SetTo(srcBuff))
 	{
 		NN<Data::Compress::LZODecompressor> decomp;
-		UInt64 decSize = 0;
+		UIntOS decSize = 0;
 		Manage::HiResClock clk;
 		destBuff = MemAllocArr(UInt8, fileSize * 3);
 		NEW_CLASSNN(decomp, Data::Compress::LZODecompressor());
@@ -65,7 +65,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 			IO::MemoryStream mstm;
 			UnsafeArray<UInt8> tmpBuff;
-			UInt64 tmpBuffSize;
+			UIntOS tmpBuffSize;
 			if (decomp->Decompress(mstm, fd))
 			{
 				tmpBuff = mstm.GetBuff(tmpBuffSize);

@@ -414,7 +414,6 @@ Map::MapScheduler::MapScheduler()
 	this->toStop = false;
 	this->threadRunning = false;
 	this->taskFinish = true;
-	this->isLayerEmpty = nullptr;
 	Sync::ThreadUtil::Create(MapThread, this);
 }
 

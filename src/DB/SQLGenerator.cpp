@@ -7,7 +7,7 @@ void DB::SQLGenerator::AppendColDef(DB::SQLType sqlType, NN<DB::SQLBuilder> sql,
 {
 	sql->AppendCol(col->GetColName()->v);
 	sql->AppendCmdC(CSTR(" "));
-	AppendColType(sqlType, sql, col->GetColType(), col->GetColSize(), col->GetColDP(), col->IsAutoInc(), col->GetNativeType(), false);
+	AppendColType(sqlType, sql, col->GetColType(), col->GetColSize(), col->GetColDP(), col->IsAutoInc(), col->GetNativeType());
 	if (col->IsNotNull())
 	{
 		sql->AppendCmdC(CSTR(" NOT NULL"));
@@ -100,7 +100,7 @@ void DB::SQLGenerator::AppendColDef(DB::SQLType sqlType, NN<DB::SQLBuilder> sql,
 	}
 }
 
-void DB::SQLGenerator::AppendColType(DB::SQLType sqlType, NN<DB::SQLBuilder> sql, DB::DBUtil::ColType colType, UIntOS colSize, UIntOS colDP, Bool autoInc, Optional<Text::String> nativeType, Bool multiGeometry)
+void DB::SQLGenerator::AppendColType(DB::SQLType sqlType, NN<DB::SQLBuilder> sql, DB::DBUtil::ColType colType, UIntOS colSize, UIntOS colDP, Bool autoInc, Optional<Text::String> nativeType)
 {
 	NN<Text::String> s;
 	switch (sqlType)
@@ -862,14 +862,7 @@ void DB::SQLGenerator::AppendColType(DB::SQLType sqlType, NN<DB::SQLBuilder> sql
 			else
 			{
 				sql->AppendCmdC(CSTR("geometry("));
-				if (multiGeometry)
-				{
-					sql->AppendCmdC(DB::ColDef::GeometryTypeGetName(DB::ColDef::ToMulti((DB::ColDef::GeometryType)colSize)));
-				}
-				else
-				{
-					sql->AppendCmdC(DB::ColDef::GeometryTypeGetName((DB::ColDef::GeometryType)colSize));
-				}
+				sql->AppendCmdC(DB::ColDef::GeometryTypeGetName((DB::ColDef::GeometryType)colSize));
 				sql->AppendCmdC(CSTR(","));
 				sql->AppendUInt32((UInt32)colDP);
 				sql->AppendCmdC(CSTR(")"));

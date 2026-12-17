@@ -15,6 +15,8 @@
 #ifndef DRACO_COMPRESSION_DRACO_COMPRESSION_OPTIONS_H_
 #define DRACO_COMPRESSION_DRACO_COMPRESSION_OPTIONS_H_
 
+#include <sstream>
+
 #include "draco/draco_features.h"
 
 #ifdef DRACO_TRANSCODER_SUPPORTED
@@ -134,8 +136,12 @@ struct DracoCompressionOptions {
 
   static Status Validate(const std::string& name, int value, int min, int max) {
     if (value < min || value > max) {
+      std::ostringstream min_value;
+      std::ostringstream max_value;
+      min_value << min;
+      max_value << max;
       const std::string range =
-          "[" + std::to_string(min) + "-" + std::to_string(max) + "].";
+          "[" + min_value.str() + "-" + max_value.str() + "].";
       return Status(Status::DRACO_ERROR, name + " is out of range " + range);
     }
     return OkStatus();

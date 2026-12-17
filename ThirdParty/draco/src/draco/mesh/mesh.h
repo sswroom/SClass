@@ -20,7 +20,11 @@
 #include <cstddef>
 #include <cstdint>
 #include <memory>
+#if __cplusplus >= 201703L
 #include <optional>
+#else
+#include "draco/core/optional.h"
+#endif
 #include <string>
 #include <unordered_map>
 #include <utility>

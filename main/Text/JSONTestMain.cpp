@@ -17,7 +17,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	{
 		buff = MemAllocArr(UInt8, (UIntOS)flen + 1);
 		fs.Read(Data::ByteArray(buff, (UIntOS)flen));
-		buff[flen] = 0;
+		buff[(UIntOS)flen] = 0;
 		NN<Text::JSONBase> obj;
 		if (Text::JSONBase::ParseJSONStr(Text::CStringNN(buff, (UIntOS)flen)).SetTo(obj))
 		{

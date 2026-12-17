@@ -3,5 +3,5 @@
 
 Optional<Net::SSLEngine> Net::SSLEngineFactory::Create(NN<Net::TCPClientFactory> clif, Bool skipCertCheck)
 {
-	return 0;
+	return nullptr;
 }
