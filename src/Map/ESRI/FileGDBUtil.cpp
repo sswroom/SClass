@@ -10,8 +10,8 @@
 
 #include <stdio.h>
 
-#define HAS_M_FLAG 4
-#define HAS_Z_FLAG 2
+#define HAS_M_FLAG 2
+#define HAS_Z_FLAG 4
 
 Optional<Map::ESRI::FileGDBTableInfo> Map::ESRI::FileGDBUtil::ParseFieldDesc(Data::ByteArray fieldDesc, NN<Math::ArcGISPRJParser> prjParser)
 {
@@ -266,7 +266,7 @@ UIntOS Map::ESRI::FileGDBUtil::ReadVarUInt(UnsafeArray<const UInt8> buff, UIntOS
 {
 	UInt64 v = 0;
 	UIntOS i = 0;
-	UIntOS currV;
+	UInt64 currV;
 	while (true)
 	{
 		currV = buff[ofst];
@@ -314,7 +314,7 @@ UIntOS Map::ESRI::FileGDBUtil::ReadVarUInt(Data::ByteArrayR buff, UIntOS ofst, O
 {
 	UInt64 v = 0;
 	UIntOS i = 0;
-	UIntOS currV;
+	UInt64 currV;
 	while (true)
 	{
 		currV = buff[ofst];

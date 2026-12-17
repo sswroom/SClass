@@ -331,7 +331,7 @@ NN<Math::Geometry::Vector2D> Map::ESRI::ESRICurve::CreatePolygon() const
 			{
 				NN<Math::Geometry::LinearRing> candidate = linearRings.GetItemNoCheck(j);
 				Double candidateArea = areas.GetItem(j);
-				if (candidateArea > area && (parent < 0 || candidateArea < parentArea) && candidate->InsideOrTouch(ring->GetPoint(0)))
+				if (candidateArea > area && (parent < 0 || candidateArea < parentArea) && candidate->ContainsRing(ring))
 				{
 					parent = (IntOS)j;
 					parentArea = candidateArea;
@@ -384,8 +384,8 @@ NN<Math::Geometry::Vector2D> Map::ESRI::ESRICurve::CreatePolygon() const
 	NN<Math::Geometry::MultiPolygon> mpg;
 	NEW_CLASSNN(pg, Math::Geometry::Polygon(this->srid));
 	pg->AddFromPtOfst(this->partList.Arr(), this->partList.GetCount(), this->ptList.Arr(), this->ptList.GetCount(), zArr, mArr);
-	NEW_CLASSNN(mpg, Math::Geometry::MultiPolygon(this->srid));
-	mpg->AddGeometry(pg);
+	mpg = pg->CreateMultiPolygon();
+	pg.Delete();
 	return mpg;
 }
 

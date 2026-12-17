@@ -81,6 +81,55 @@ Bool Math::Geometry::LinearRing::InsideOrTouch(Math::Coord2DDbl coord) const
 	return (leftCnt & 1) != 0;
 }
 
+Bool Math::Geometry::LinearRing::ContainsRing(NN<const LinearRing> ring) const
+{
+	UIntOS count;
+	UnsafeArray<const Math::Coord2DDbl> points = ring->GetPointListRead(count);
+	if (count < 2 || this->nPoint < 3)
+		return false;
+	Math::RectAreaDbl outerBounds = this->GetBounds();
+	Math::RectAreaDbl innerBounds = ring->GetBounds();
+	if (!outerBounds.InsideOrTouch(innerBounds.min) || !outerBounds.InsideOrTouch(innerBounds.max))
+		return false;
+	Bool hasInterior = false;
+	Math::Coord2DDbl nearPt;
+	UIntOS i = 0;
+	while (i < count)
+	{
+		Math::Coord2DDbl pt = points[i];
+		Math::Coord2DDbl next = points[(i + 1) % count];
+		Math::Coord2DDbl midpoint = (pt + next) * 0.5;
+		if (!this->InsideOrTouch(pt) || !this->InsideOrTouch(midpoint))
+			return false;
+		if (!hasInterior && (this->CalBoundarySqrDistance(pt, nearPt) > 0 || this->CalBoundarySqrDistance(midpoint, nearPt) > 0))
+			hasInterior = true;
+		Math::Coord2DDbl edge = next - pt;
+		UIntOS j = 0;
+		while (j < this->nPoint)
+		{
+			Math::Coord2DDbl outerStart = this->pointArr[j];
+			Math::Coord2DDbl outerEnd = this->pointArr[(j + 1) % this->nPoint];
+			Math::Coord2DDbl outerEdge = outerEnd - outerStart;
+			Math::Coord2DDbl startDiff = outerStart - pt;
+			Math::Coord2DDbl endDiff = outerEnd - pt;
+			Double side1 = edge.x * startDiff.y - edge.y * startDiff.x;
+			Double side2 = edge.x * endDiff.y - edge.y * endDiff.x;
+			if ((side1 > 0 && side2 < 0) || (side1 < 0 && side2 > 0))
+			{
+				startDiff = pt - outerStart;
+				endDiff = next - outerStart;
+				side1 = outerEdge.x * startDiff.y - outerEdge.y * startDiff.x;
+				side2 = outerEdge.x * endDiff.y - outerEdge.y * endDiff.x;
+				if ((side1 > 0 && side2 < 0) || (side1 < 0 && side2 > 0))
+					return false;
+			}
+			j++;
+		}
+		i++;
+	}
+	return hasInterior;
+}
+
 Double Math::Geometry::LinearRing::CalArea() const
 {
 	Math::Coord2DDbl lastPt = this->pointArr[0];

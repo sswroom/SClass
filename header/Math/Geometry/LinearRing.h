@@ -16,6 +16,7 @@ namespace Math
 			virtual VectorType GetVectorType() const;
 			virtual NN<Math::Geometry::Vector2D> Clone() const;
 			virtual Bool InsideOrTouch(Math::Coord2DDbl coord) const;
+			Bool ContainsRing(NN<const LinearRing> ring) const;
 			virtual Double CalArea() const;
 			virtual Bool HasArea() const;
 			virtual Math::Coord2DDbl GetDisplayCenter() const;

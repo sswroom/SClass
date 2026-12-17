@@ -49,6 +49,21 @@ Double Math::Geometry::Polygon::CalBoundarySqrDistance(Math::Coord2DDbl pt, OutP
 	return minDist;
 }
 
+Double Math::Geometry::Polygon::CalArea() const
+{
+	NN<LinearRing> ring;
+	if (!this->geometries.GetItem(0).SetTo(ring))
+		return 0;
+	Double area = ring->CalArea();
+	UIntOS i = 1;
+	while (i < this->geometries.GetCount())
+	{
+		area -= this->geometries.GetItemNoCheck(i)->CalArea();
+		i++;
+	}
+	return area;
+}
+
 Bool Math::Geometry::Polygon::JoinVector(NN<const Math::Geometry::Vector2D> vec)
 {
 	if (vec->GetVectorType() != Math::Geometry::Vector2D::VectorType::Polygon || this->srid != vec->GetSRID())
@@ -370,37 +385,71 @@ NN<Math::Geometry::MultiPolygon> Math::Geometry::Polygon::CreateMultiPolygon() c
 		mpg->AddGeometry(NN<Math::Geometry::Polygon>::ConvertFrom(this->Clone()));
 		return mpg;
 	}
-	Data::ArrayListNN<Math::Geometry::Polygon> pgList;
-	NN<Math::Geometry::Polygon> pg;
-	NN<Math::Geometry::LinearRing> lr;
-	Data::ArrayIterator<NN<Math::Geometry::LinearRing>> it = this->geometries.Iterator();
-	UIntOS k;
-	Bool found;
-	while (it.HasNext())
+	Data::ArrayListNative<Double> areas;
+	Data::ArrayListNative<IntOS> parents;
+	Data::ArrayListNative<IntOS> polygonIndices;
+	UIntOS count = this->geometries.GetCount();
+	UIntOS i = 0;
+	while (i < count)
 	{
-		lr = it.Next();
-		found = false;
-		k = pgList.GetCount();
-		while (k-- > 0)
-		{
-			if (pgList.GetItem(k).SetTo(pg) && pg->InsideOrTouch(lr->GetPoint(0)))
-			{
-				found = true;
-				pg->AddGeometry(NN<LinearRing>::ConvertFrom(lr->Clone()));
-				break;
-			}
-		}
-		if (!found)
-		{
-			NEW_CLASSNN(pg, Math::Geometry::Polygon(this->srid));
-			pg->AddGeometry(NN<LinearRing>::ConvertFrom(lr->Clone()));
-			pgList.Add(pg);
-		}
+		areas.Add(this->geometries.GetItemNoCheck(i)->CalArea());
+		parents.Add(-1);
+		polygonIndices.Add(-1);
+		i++;
 	}
-	Data::ArrayIterator<NN<Math::Geometry::Polygon>> itPG = pgList.Iterator();
-	while (itPG.HasNext())
+	i = 0;
+	while (i < count)
 	{
-		mpg->AddGeometry(itPG.Next());
+		NN<LinearRing> ring = this->geometries.GetItemNoCheck(i);
+		Double area = areas.GetItem(i);
+		Double parentArea = 0;
+		IntOS parent = -1;
+		UIntOS j = 0;
+		while (j < count)
+		{
+			NN<LinearRing> candidate = this->geometries.GetItemNoCheck(j);
+			Double candidateArea = areas.GetItem(j);
+			if (candidateArea > area && (parent < 0 || candidateArea < parentArea) && candidate->ContainsRing(ring))
+			{
+				parent = (IntOS)j;
+				parentArea = candidateArea;
+			}
+			j++;
+		}
+		parents.SetItem(i, parent);
+		i++;
+	}
+	i = 0;
+	while (i < count)
+	{
+		UIntOS depth = 0;
+		IntOS parent = parents.GetItem(i);
+		while (parent >= 0)
+		{
+			depth++;
+			parent = parents.GetItem((UIntOS)parent);
+		}
+		if ((depth & 1) == 0)
+		{
+			NN<Math::Geometry::Polygon> pg;
+			NEW_CLASSNN(pg, Math::Geometry::Polygon(this->srid));
+			pg->AddGeometry(NN<LinearRing>::ConvertFrom(this->geometries.GetItemNoCheck(i)->Clone()));
+			polygonIndices.SetItem(i, (IntOS)mpg->GetCount());
+			mpg->AddGeometry(pg);
+		}
+		i++;
+	}
+	i = 0;
+	while (i < count)
+	{
+		if (polygonIndices.GetItem(i) < 0)
+		{
+			IntOS parent = parents.GetItem(i);
+			NN<Math::Geometry::Polygon> pg;
+			if (parent >= 0 && mpg->GetItem((UIntOS)polygonIndices.GetItem((UIntOS)parent)).SetTo(pg))
+				pg->AddGeometry(NN<LinearRing>::ConvertFrom(this->geometries.GetItemNoCheck(i)->Clone()));
+		}
+		i++;
 	}
 	return mpg;
 }

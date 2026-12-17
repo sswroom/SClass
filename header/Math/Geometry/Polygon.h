@@ -17,6 +17,7 @@ namespace Math
 			virtual VectorType GetVectorType() const;
 			virtual NN<Math::Geometry::Vector2D> Clone() const;
 			virtual Double CalBoundarySqrDistance(Math::Coord2DDbl pt, OutParam<Math::Coord2DDbl> nearPt) const;
+			virtual Double CalArea() const;
 			virtual Bool JoinVector(NN<const Math::Geometry::Vector2D> vec);
 			virtual Bool InsideOrTouch(Math::Coord2DDbl coord) const;
 			virtual Bool FixError();

@@ -750,6 +750,11 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 	UIntOS ofst;
 	ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, this->fieldOfst[fieldIndex], geometryLen);
 	ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, ofst, geometryType);
+	UInt64 shapeType = geometryType & 0xff;
+	Bool hasZ = (geometryType & 0x80000000) != 0 || shapeType == 9 || shapeType == 11 ||
+		shapeType == 10 || shapeType == 13 || shapeType == 19 || shapeType == 15;
+	Bool hasM = (geometryType & 0x40000000) != 0 || shapeType == 11 || shapeType == 21 ||
+		shapeType == 13 || shapeType == 23 || shapeType == 15 || shapeType == 25;
 	Double x;
 	Double y;
 	Double z = 0;
@@ -772,32 +777,33 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 #define SHPT_GENERALMULTIPOINT  53
 #define SHPT_GENERALMULTIPATCH  54*/
 
-	switch (geometryType & 0xff)
+	switch (shapeType)
 	{
 	case 1: //SHPT_POINT
 	case 9: //SHPT_POINTZ
 	case 11: //SHPT_POINTZM
 	case 21: //SHPT_POINTM
+	case 52: //SHPT_GENERALPOINT
 		ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, ofst, v);
-		x = UInt64_Double(v - 1) / this->tableInfo->xyScale + this->tableInfo->xOrigin;
+		x = v == 0 ? NAN : UInt64_Double(v - 1) / this->tableInfo->xyScale + this->tableInfo->xOrigin;
 		ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, ofst, v);
-		y = UInt64_Double(v - 1) / this->tableInfo->xyScale + this->tableInfo->yOrigin;
-		if (this->tableInfo->geometryFlags & 0x80)
+		y = v == 0 ? NAN : UInt64_Double(v - 1) / this->tableInfo->xyScale + this->tableInfo->yOrigin;
+		if (hasZ)
 		{
 			ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, ofst, v);
-			z = UInt64_Double(v - 1) / this->tableInfo->zScale + this->tableInfo->zOrigin;
+			z = v == 0 ? NAN : UInt64_Double(v - 1) / this->tableInfo->zScale + this->tableInfo->zOrigin;
 		}
-		if (this->tableInfo->geometryFlags & 0x40)
+		if (hasM)
 		{
 			ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, ofst, v);
-			m = UInt64_Double(v - 1) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+			m = v == 0 ? NAN : UInt64_Double(v - 1) / this->tableInfo->mScale + this->tableInfo->mOrigin;
 		}
 		srid = 0;
 		if (this->tableInfo->csys.SetTo(csys))
 		{
 			srid = csys->GetSRID();
 		}
-		switch (this->tableInfo->geometryFlags & 0xC0)
+		switch ((hasZ ? 0x80 : 0) | (hasM ? 0x40 : 0))
 		{
 		case 0:
 			{
@@ -858,7 +864,6 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 			UnsafeArray<Double> zArr;
 			UnsafeArray<Double> mArr;
 			NEW_CLASSNN(pl, Math::Geometry::Polyline(srid));
-			//, (UIntOS)nParts, (UIntOS)nPoints, (this->tableInfo->geometryFlags & 0x80) != 0, (this->tableInfo->geometryFlags & 0x40) != 0
 			ptOfstList = MemAllocArr(UInt32, (UIntOS)nParts);
 			ptOfstList[0] = 0;
 			UInt32 ptOfst = 0;
@@ -886,7 +891,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 				{
 					k = ptOfstList[i + 1] - ptOfstList[i];
 				}
-				NEW_CLASSNN(lineString, Math::Geometry::LineString(srid, k, (this->tableInfo->geometryFlags & 0x80) != 0, (this->tableInfo->geometryFlags & 0x40) != 0));
+				NEW_CLASSNN(lineString, Math::Geometry::LineString(srid, k, hasZ, hasM));
 				points = lineString->GetPointList(j);
 
 				j = 0;
@@ -902,33 +907,48 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 					points[j].y = y;
 					j++;
 				}
-				if ((this->tableInfo->geometryFlags & 0x80) && lineString->GetZList(j).SetTo(zArr))
-				{
-					j = 0;
-					while (j < k)
-					{
-						ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
-						dz += iv;
-						z = Int64_Double(dz) / this->tableInfo->zScale + this->tableInfo->zOrigin;
-						zArr[j] = z;
-						j++;
-					}
-				}
-				if ((this->tableInfo->geometryFlags & 0x40) && lineString->GetMList(j).SetTo(mArr))
-				{
-					j = 0;
-					while (j < k)
-					{
-						ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
-						dm += iv;
-						m = Int64_Double(dm) / this->tableInfo->mScale + this->tableInfo->mOrigin;
-						mArr[j] = m;
-						j++;
-					}
-				}
 				pl->AddGeometry(lineString);
-
 				i++;
+			}
+			if (hasZ)
+			{
+				Data::ArrayIterator<NN<Math::Geometry::LineString>> it = pl->Iterator();
+				while (it.HasNext())
+				{
+					lineString = it.Next();
+					if (lineString->GetZList(k).SetTo(zArr))
+					{
+						j = 0;
+						while (j < k)
+						{
+							ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
+							dz += iv;
+							z = Int64_Double(dz) / this->tableInfo->zScale + this->tableInfo->zOrigin;
+							zArr[j] = z;
+							j++;
+						}
+					}
+				}
+			}
+			if (hasM)
+			{
+				Data::ArrayIterator<NN<Math::Geometry::LineString>> it = pl->Iterator();
+				while (it.HasNext())
+				{
+					lineString = it.Next();
+					if (lineString->GetMList(k).SetTo(mArr))
+					{
+						j = 0;
+						while (j < k)
+						{
+							ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
+							dm += iv;
+							m = Int64_Double(dm) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+							mArr[j] = m;
+							j++;
+						}
+					}
+				}
 			}
 			MemFreeArr(ptOfstList);
 			return pl;
@@ -965,11 +985,11 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 			UnsafeArrayOpt<Double> zArr = nullptr;
 			UnsafeArrayOpt<Double> mArr = nullptr;
 			UnsafeArray<Double> nnArr;
-			if ((this->tableInfo->geometryFlags & 0x80) != 0)
+			if (hasZ)
 			{
 				zArr = MemAllocArr(Double, (UIntOS)nPoints);
 			}
-			if ((this->tableInfo->geometryFlags & 0x40) != 0)
+			if (hasM)
 			{
 				mArr = MemAllocArr(Double, (UIntOS)nPoints);
 			}
@@ -999,7 +1019,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 				points[i].y = y;
 				i++;
 			}
-			if (this->tableInfo->geometryFlags & 0x80 && zArr.SetTo(nnArr))
+			if (hasZ && zArr.SetTo(nnArr))
 			{
 				dx = 0;
 				i = 0;
@@ -1012,7 +1032,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 					i++;
 				}
 			}
-			if (this->tableInfo->geometryFlags & 0x40 && mArr.SetTo(nnArr))
+			if (hasM && mArr.SetTo(nnArr))
 			{
 				dx = 0;
 				i = 0;
@@ -1032,9 +1052,8 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 				MemFreeArr(nnArr);
 			MemFreeAArr(points);
 			MemFreeArr(parts);
-			NN<Math::Geometry::MultiPolygon> mpg;
-			NEW_CLASSNN(mpg, Math::Geometry::MultiPolygon(pg->GetSRID()));
-			mpg->AddGeometry(pg);
+			NN<Math::Geometry::MultiPolygon> mpg = pg->CreateMultiPolygon();
+			pg.Delete();
 			return mpg.Ptr();
 		}
 		break;
@@ -1071,7 +1090,6 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 			UnsafeArrayOpt<Double> mArr = nullptr;
 
 			UnsafeArray<Double> nnArr;
-			//, (UIntOS)nParts, (UIntOS)nPoints, (this->tableInfo->geometryFlags & 0x80) != 0, (this->tableInfo->geometryFlags & 0x40) != 0
 			ptOfstList = MemAllocArr(UInt32, (UIntOS)nParts);
 			ptOfstList[0] = 0;
 			UInt32 ptOfst = 0;
@@ -1102,7 +1120,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 				points[j].y = y;
 				j++;
 			}
-			if ((this->tableInfo->geometryFlags & 0x80))
+			if (hasZ)
 			{
 				nnArr = MemAllocArr(Double, (UIntOS)nPoints);
 				zArr = nnArr;
@@ -1116,7 +1134,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 					j++;
 				}
 			}
-			if ((this->tableInfo->geometryFlags & 0x40))
+			if (hasM)
 			{
 				nnArr = MemAllocArr(Double, (UIntOS)nPoints);
 				mArr = nnArr;
@@ -1240,7 +1258,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 				points[j].y = y;
 				j++;
 			}
-			if (geometryType & 0x80000000)
+			if (hasZ)
 			{
 				nnArr = MemAllocArr(Double, (UIntOS)nPoints);
 				zArr = nnArr;
@@ -1254,7 +1272,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 					j++;
 				}
 			}
-			if (geometryType & 0x40000000)
+			if (hasM)
 			{
 				nnArr = MemAllocArr(Double, (UIntOS)nPoints);
 				mArr = nnArr;

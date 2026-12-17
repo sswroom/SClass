@@ -8,7 +8,9 @@
 #include "Math/Geometry/CompoundCurve.h"
 #include "Math/Geometry/CurvePolygon.h"
 #include "Math/Geometry/MultiCurve.h"
+#include "Math/Geometry/MultiPolygon.h"
 #include "Math/Geometry/MultiSurface.h"
+#include "Math/Geometry/Polyline.h"
 
 static void AddUInt(NN<Data::ArrayListNative<UInt8>> data, UInt64 value)
 {
@@ -34,6 +36,17 @@ static void AddInt(NN<Data::ArrayListNative<UInt8>> data, Int32 value)
 		magnitude >>= 7;
 	}
 	if (first & 0x80) data->Add((UInt8)magnitude);
+}
+
+static Bool TestLargeVarUInt()
+{
+	Data::ArrayListNative<UInt8> data;
+	UInt64 expected = ((UInt64)1 << 40) + 123;
+	AddUInt(data, expected);
+	UInt64 value;
+	if (Map::ESRI::FileGDBUtil::ReadVarUInt(UnsafeArray<const UInt8>(data.Arr()), 0, value) != data.GetCount() || value != expected)
+		return false;
+	return Map::ESRI::FileGDBUtil::ReadVarUInt(Data::ByteArrayR(data.Arr(), data.GetCount()), 0, value) == data.GetCount() && value == expected;
 }
 
 static Bool CheckSurface(NN<Math::Geometry::Vector2D> vec, Bool hasM)
@@ -144,6 +157,298 @@ static Bool TestReader(Bool hasM)
 	return ok;
 }
 
+static Bool TestPolylineReader(Bool multipart, Bool hasZ, Bool hasM, Bool general, Bool mismatch)
+{
+	Int32 x[] = {100, 103, 50, 54};
+	Int32 y[] = {200, 204, 205, 208};
+	Int32 z[] = {10, 12, 9, 15};
+	Int32 m[] = {7, 10, 5, 8};
+	Data::ArrayListNative<UInt8> geometry;
+	AddUInt(geometry, general ? (50U | (hasZ ? 0x80000000U : 0U) | (hasM ? 0x40000000U : 0U)) : (UInt64)(hasZ ? (hasM ? 13 : 10) : (hasM ? 23 : 3)));
+	AddUInt(geometry, 4);
+	AddUInt(geometry, multipart ? 2 : 1);
+	AddUInt(geometry, 0);
+	AddUInt(geometry, 0);
+	AddUInt(geometry, 0);
+	AddUInt(geometry, 0);
+	if (multipart) AddUInt(geometry, 2);
+	Int32 lastX = 0;
+	Int32 lastY = 0;
+	Int32 lastZ = 0;
+	Int32 lastM = 0;
+	UIntOS i = 0;
+	while (i < 4)
+	{
+		AddInt(geometry, x[i] - lastX);
+		AddInt(geometry, y[i] - lastY);
+		lastX = x[i];
+		lastY = y[i];
+		i++;
+	}
+	i = 0;
+	while (hasZ && i < 4)
+	{
+		AddInt(geometry, z[i] - lastZ);
+		lastZ = z[i++];
+	}
+	i = 0;
+	while (hasM && i < 4)
+	{
+		AddInt(geometry, m[i] - lastM);
+		lastM = m[i++];
+	}
+
+	Data::ArrayListNative<UInt8> row;
+	UInt8 size[4];
+	WriteLUInt32(size, (UInt32)(geometry.GetCount() + 1));
+	row.AddRange(size, 4);
+	AddUInt(row, geometry.GetCount());
+	row.AddRange(geometry.Arr(), geometry.GetCount());
+	IO::StmData::MemoryDataRef data(row.Arr(), row.GetCount());
+	NN<Map::ESRI::FileGDBTableInfo> table = MemAllocNN(Map::ESRI::FileGDBTableInfo);
+	table.ZeroContent();
+	NEW_CLASSNN(table->fields, Data::ArrayListNN<Map::ESRI::FileGDBFieldInfo>());
+	NN<Map::ESRI::FileGDBFieldInfo> field = MemAllocNN(Map::ESRI::FileGDBFieldInfo);
+	field.ZeroContent();
+	field->name = Text::String::New(UTF8STRC("shape"));
+	field->fieldType = 7;
+	table->fields->Add(field);
+	table->geometryFlags = (hasZ ? 0x80 : 0) | (hasM ? 0x40 : 0);
+	if (mismatch) table->geometryFlags ^= 0xc0;
+	table->xyScale = 2;
+	table->xOrigin = 10;
+	table->yOrigin = -10;
+	table->zScale = 2;
+	table->zOrigin = 5;
+	table->mScale = 2;
+	table->mOrigin = -5;
+	Bool ok = false;
+	{
+		Map::ESRI::FileGDBReader reader(data, 0, table, nullptr, 0, 0, nullptr, 1024, 0);
+		NN<Math::Geometry::Vector2D> vec;
+		if (reader.ReadNext() && reader.GetVector(0).SetTo(vec))
+		{
+			if (vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::Polyline && vec->HasZ() == hasZ && vec->HasM() == hasM)
+			{
+				NN<Math::Geometry::Polyline> polyline = NN<Math::Geometry::Polyline>::ConvertFrom(vec);
+				UIntOS partCount = multipart ? 2 : 1;
+				ok = polyline->GetCount() == partCount;
+				i = 0;
+				while (ok && i < partCount)
+				{
+					NN<Math::Geometry::LineString> line;
+					if (!polyline->GetItem(i).SetTo(line))
+					{
+						ok = false;
+						break;
+					}
+					UIntOS count;
+					UnsafeArray<const Math::Coord2DDbl> points = line->GetPointListRead(count);
+					Double dummy[1];
+					UnsafeArray<Double> zs(dummy);
+					UnsafeArray<Double> ms(dummy);
+					if (count != (multipart ? 2 : 4) || (hasZ && !line->GetZList(count).SetTo(zs)) || (hasM && !line->GetMList(count).SetTo(ms)))
+					{
+						ok = false;
+						break;
+					}
+					UIntOS j = 0;
+					while (ok && j < count)
+					{
+						UIntOS index = multipart ? i * 2 + j : j;
+						ok = points[j] == Math::Coord2DDbl(10 + x[index] / 2.0, -10 + y[index] / 2.0) &&
+							(!hasZ || zs[j] == 5 + z[index] / 2.0) &&
+							(!hasM || ms[j] == -5 + m[index] / 2.0);
+						j++;
+					}
+					i++;
+				}
+			}
+			vec.Delete();
+		}
+	}
+	Map::ESRI::FileGDBUtil::FreeTableInfo(table);
+	return ok;
+}
+
+static Optional<Math::Geometry::Vector2D> ReadGeometry(NN<Data::ArrayListNative<UInt8>> geometry, UInt8 tableFlags)
+{
+	Data::ArrayListNative<UInt8> payload;
+	AddUInt(payload, geometry->GetCount());
+	payload.AddRange(geometry->Arr(), geometry->GetCount());
+	Data::ArrayListNative<UInt8> row;
+	UInt8 size[4];
+	WriteLUInt32(size, (UInt32)payload.GetCount());
+	row.AddRange(size, 4);
+	row.AddRange(payload.Arr(), payload.GetCount());
+	IO::StmData::MemoryDataRef data(row.Arr(), row.GetCount());
+	NN<Map::ESRI::FileGDBTableInfo> table = MemAllocNN(Map::ESRI::FileGDBTableInfo);
+	table.ZeroContent();
+	NEW_CLASSNN(table->fields, Data::ArrayListNN<Map::ESRI::FileGDBFieldInfo>());
+	NN<Map::ESRI::FileGDBFieldInfo> field = MemAllocNN(Map::ESRI::FileGDBFieldInfo);
+	field.ZeroContent();
+	field->name = Text::String::New(UTF8STRC("shape"));
+	field->fieldType = 7;
+	table->fields->Add(field);
+	table->geometryFlags = tableFlags;
+	table->xyScale = 2;
+	table->xOrigin = 10;
+	table->yOrigin = -10;
+	table->zScale = 2;
+	table->zOrigin = 5;
+	table->mScale = 2;
+	table->mOrigin = -5;
+	Optional<Math::Geometry::Vector2D> result = nullptr;
+	{
+		Map::ESRI::FileGDBReader reader(data, 0, table, nullptr, 0, 0, nullptr, 1024, 0);
+		if (reader.ReadNext()) result = reader.GetVector(0);
+	}
+	Map::ESRI::FileGDBUtil::FreeTableInfo(table);
+	return result;
+}
+
+static Bool TestPointReader(UInt32 shapeType, Bool hasZ, Bool hasM, Bool emptyX)
+{
+	Data::ArrayListNative<UInt8> geometry;
+	AddUInt(geometry, shapeType);
+	AddUInt(geometry, emptyX ? 0 : 101);
+	AddUInt(geometry, 201);
+	if (hasZ) AddUInt(geometry, 21);
+	if (hasM) AddUInt(geometry, 15);
+	NN<Math::Geometry::Vector2D> vec;
+	if (!ReadGeometry(geometry, 0xc0).SetTo(vec)) return false;
+	Math::Coord2DDbl pt = vec->GetCenter();
+	Double min;
+	Double max;
+	Bool ok = vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::Point &&
+		vec->HasZ() == hasZ && vec->HasM() == hasM &&
+		(emptyX ? Math::IsNAN(pt.x) : pt.x == 60) && pt.y == 90;
+	if (hasZ) ok = ok && vec->GetZBounds(min, max) && min == 15 && max == 15;
+	if (hasM) ok = ok && vec->GetMBounds(min, max) && min == 2 && max == 2;
+	vec.Delete();
+	return ok;
+}
+
+static Bool TestPointMissingOrdinates()
+{
+	Data::ArrayListNative<UInt8> geometry;
+	AddUInt(geometry, 11);
+	AddUInt(geometry, 101);
+	AddUInt(geometry, 201);
+	AddUInt(geometry, 0);
+	AddUInt(geometry, 0);
+	NN<Math::Geometry::Vector2D> vec;
+	if (!ReadGeometry(geometry, 0).SetTo(vec)) return false;
+	Double min;
+	Double max;
+	Bool ok = vec->HasZ() && vec->HasM() && vec->GetZBounds(min, max) && Math::IsNAN(min) &&
+		vec->GetMBounds(min, max) && Math::IsNAN(min);
+	vec.Delete();
+	return ok;
+}
+
+static Bool TestPolygonReader(Bool general, Bool hasZ, Bool hasM)
+{
+	Int32 x[] = {2, 6, 6, 2, 2, 0, 10, 10, 0, 0, 3, 4, 4, 3, 3, 20, 30, 30, 20, 20};
+	Int32 y[] = {2, 2, 6, 6, 2, 0, 0, 10, 10, 0, 3, 3, 4, 4, 3, 0, 0, 10, 10, 0};
+	Data::ArrayListNative<UInt8> geometry;
+	AddUInt(geometry, general ? (51U | (hasZ ? 0x80000000U : 0U) | (hasM ? 0x40000000U : 0U)) : (UInt64)(hasZ ? (hasM ? 15 : 19) : (hasM ? 25 : 5)));
+	AddUInt(geometry, 20);
+	AddUInt(geometry, 4);
+	AddUInt(geometry, 0);
+	AddUInt(geometry, 0);
+	AddUInt(geometry, 30);
+	AddUInt(geometry, 10);
+	AddUInt(geometry, 5);
+	AddUInt(geometry, 5);
+	AddUInt(geometry, 5);
+	Int32 lastX = 0;
+	Int32 lastY = 0;
+	UIntOS i = 0;
+	while (i < 20)
+	{
+		AddInt(geometry, x[i] - lastX);
+		AddInt(geometry, y[i] - lastY);
+		lastX = x[i];
+		lastY = y[i];
+		i++;
+	}
+	i = 0;
+	while (hasZ && i++ < 20) AddInt(geometry, 1);
+	i = 0;
+	while (hasM && i++ < 20) AddInt(geometry, 2);
+	NN<Math::Geometry::Vector2D> vec;
+	if (!ReadGeometry(geometry, 0xc0).SetTo(vec)) return false;
+	Bool ok = false;
+	if (vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::MultiPolygon && vec->HasZ() == hasZ && vec->HasM() == hasM)
+	{
+		NN<Math::Geometry::MultiPolygon> multi = NN<Math::Geometry::MultiPolygon>::ConvertFrom(vec);
+		NN<Math::Geometry::Polygon> first;
+		NN<Math::Geometry::Polygon> second;
+		NN<Math::Geometry::Polygon> third;
+		if (multi->GetCount() == 3 && multi->GetItem(0).SetTo(first) && multi->GetItem(1).SetTo(second) && multi->GetItem(2).SetTo(third))
+		{
+			NN<Math::Geometry::LinearRing> outer;
+			NN<Math::Geometry::LinearRing> hole;
+			if (first->GetCount() == 2 && second->GetCount() == 1 && third->GetCount() == 1 && first->GetItem(0).SetTo(outer) && first->GetItem(1).SetTo(hole))
+			{
+				Double dummy[1];
+				UnsafeArray<Double> zs(dummy);
+				UnsafeArray<Double> ms(dummy);
+				UIntOS count;
+				ok = multi->CalArea() == 46.25 && outer->GetPoint(0) == Math::Coord2DDbl(10, -10) && hole->GetPoint(0) == Math::Coord2DDbl(11, -9) &&
+					(!hasZ || (outer->GetZList(count).SetTo(zs) && zs[0] == 8)) &&
+					(!hasM || (hole->GetMList(count).SetTo(ms) && ms[0] == -4));
+			}
+		}
+	}
+	vec.Delete();
+	return ok;
+}
+
+static void AddDouble(NN<Data::ArrayListNative<UInt8>> data, Double value)
+{
+	UInt8 buff[8];
+	WriteLDouble(buff, value);
+	data->AddRange(buff, 8);
+}
+
+static Bool TestGeometryMetadata(Bool hasZ, Bool hasM)
+{
+	Data::ArrayListNative<UInt8> desc;
+	UInt8 header[14] = {};
+	header[11] = (hasZ ? 0x80 : 0) | (hasM ? 0x40 : 0);
+	header[12] = 1;
+	desc.AddRange(header, 14);
+	UInt8 field[] = {1, 's', 0, 0, 7, 0, 0, 0, 0, (UInt8)((hasZ ? 4 : 0) | (hasM ? 2 : 0))};
+	desc.AddRange(field, sizeof(field));
+	AddDouble(desc, 10);
+	AddDouble(desc, 20);
+	AddDouble(desc, 100);
+	if (hasM) { AddDouble(desc, 30); AddDouble(desc, 300); }
+	if (hasZ) { AddDouble(desc, 40); AddDouble(desc, 400); }
+	AddDouble(desc, 0.1);
+	if (hasM) AddDouble(desc, 0.3);
+	if (hasZ) AddDouble(desc, 0.4);
+	AddDouble(desc, 1);
+	AddDouble(desc, 2);
+	AddDouble(desc, 3);
+	AddDouble(desc, 4);
+	if (hasZ) { AddDouble(desc, 5); AddDouble(desc, 6); }
+	if (hasM) { AddDouble(desc, 7); AddDouble(desc, 8); }
+	UInt8 grids[5] = {};
+	desc.AddRange(grids, 5);
+	WriteLUInt32(desc.Arr().Ptr(), (UInt32)(desc.GetCount() - 4));
+	Math::ArcGISPRJParser parser;
+	NN<Map::ESRI::FileGDBTableInfo> table;
+	if (!Map::ESRI::FileGDBUtil::ParseFieldDesc(Data::ByteArray(desc.Arr(), desc.GetCount()), parser).SetTo(table)) return false;
+	Bool ok = table->xyScale == 100 && table->xOrigin == 10 && table->yOrigin == 20 &&
+		(!hasZ || (table->zOrigin == 40 && table->zScale == 400 && table->zTolerance == 0.4)) &&
+		(!hasM || (table->mOrigin == 30 && table->mScale == 300 && table->mTolerance == 0.3));
+	Map::ESRI::FileGDBUtil::FreeTableInfo(table);
+	return ok;
+}
+
 static Bool TestParts()
 {
 	UInt32 parts[] = {0, 5, 10};
@@ -203,6 +508,62 @@ static Bool TestParts()
 	ok = vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::Polyline && vec->HasZ() && vec->HasM();
 	vec.Delete();
 	return ok;
+}
+
+static Bool TestTouchingPolygonParts()
+{
+	UInt32 parts[] = {0, 5, 10};
+	Math::Coord2DDbl points[] = {
+		Math::Coord2DDbl(0, 0), Math::Coord2DDbl(0, 10), Math::Coord2DDbl(10, 10), Math::Coord2DDbl(10, 0), Math::Coord2DDbl(0, 0),
+		Math::Coord2DDbl(10, 10), Math::Coord2DDbl(10, 15), Math::Coord2DDbl(15, 15), Math::Coord2DDbl(15, 10), Math::Coord2DDbl(10, 10),
+		Math::Coord2DDbl(0, 0), Math::Coord2DDbl(2, 1), Math::Coord2DDbl(2, 2), Math::Coord2DDbl(1, 2), Math::Coord2DDbl(0, 0)
+	};
+	Map::ESRI::ESRICurve curve(0, parts, 3, points, 15, nullptr, nullptr);
+	NN<Math::Geometry::Vector2D> vec = curve.CreatePolygon();
+	Bool ok = false;
+	NN<Math::Geometry::Polygon> first;
+	NN<Math::Geometry::Polygon> second;
+	if (vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::MultiPolygon)
+	{
+		NN<Math::Geometry::MultiPolygon> multi = NN<Math::Geometry::MultiPolygon>::ConvertFrom(vec);
+		ok = multi->GetCount() == 2 && multi->GetItem(0).SetTo(first) && multi->GetItem(1).SetTo(second) &&
+			first->GetCount() == 2 && second->GetCount() == 1 && multi->CalArea() == 123;
+	}
+	vec.Delete();
+	if (!ok) return false;
+	curve.AddArc(5, Math::Coord2DDbl(9.8, 12.5), 0);
+	vec = curve.CreatePolygon();
+	ok = false;
+	if (vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::MultiSurface)
+	{
+		NN<Math::Geometry::MultiSurface> surface = NN<Math::Geometry::MultiSurface>::ConvertFrom(vec);
+		NN<Math::Geometry::Vector2D> firstSurface;
+		NN<Math::Geometry::Vector2D> secondSurface;
+		ok = surface->GetCount() == 2 && surface->GetItem(0).SetTo(firstSurface) && surface->GetItem(1).SetTo(secondSurface) &&
+			NN<Math::Geometry::CurvePolygon>::ConvertFrom(firstSurface)->GetCount() == 2 &&
+			NN<Math::Geometry::CurvePolygon>::ConvertFrom(secondSurface)->GetCount() == 1;
+	}
+	vec.Delete();
+	return ok;
+}
+
+static Bool TestConcaveRingContainment()
+{
+	Math::Coord2DDbl outerPoints[] = {
+		Math::Coord2DDbl(0, 0), Math::Coord2DDbl(10, 0), Math::Coord2DDbl(10, 10),
+		Math::Coord2DDbl(2, 10), Math::Coord2DDbl(2, 3), Math::Coord2DDbl(1, 3),
+		Math::Coord2DDbl(1, 10), Math::Coord2DDbl(0, 10), Math::Coord2DDbl(0, 0)
+	};
+	Math::Coord2DDbl crossingPoints[] = {
+		Math::Coord2DDbl(0.5, 8), Math::Coord2DDbl(8, 8), Math::Coord2DDbl(8, 7.5), Math::Coord2DDbl(0.5, 8)
+	};
+	Math::Coord2DDbl holePoints[] = {
+		Math::Coord2DDbl(0, 0), Math::Coord2DDbl(2, 1), Math::Coord2DDbl(1, 2), Math::Coord2DDbl(0, 0)
+	};
+	Math::Geometry::LinearRing outer(0, outerPoints, 9, nullptr, nullptr);
+	Math::Geometry::LinearRing crossing(0, crossingPoints, 4, nullptr, nullptr);
+	Math::Geometry::LinearRing hole(0, holePoints, 4, nullptr, nullptr);
+	return !outer.ContainsRing(crossing) && outer.ContainsRing(hole);
 }
 
 static Bool TestEllipse(UInt32 bits, Bool full, Bool major, Bool hasZ, Bool hasM)
@@ -303,7 +664,17 @@ static Bool TestEllipsePolygon()
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	return TestReader(false) && TestReader(true) && TestParts() &&
+	return TestLargeVarUInt() && TestReader(false) && TestReader(true) &&
+		TestPolylineReader(false, true, true, false, false) && TestPolylineReader(true, false, false, false, false) &&
+		TestPolylineReader(true, true, false, false, false) && TestPolylineReader(true, false, true, false, false) &&
+		TestPolylineReader(true, true, true, false, false) && TestPolylineReader(true, true, false, false, true) &&
+		TestPolylineReader(true, false, true, true, true) && TestPolylineReader(true, true, false, true, true) &&
+		TestPointReader(1, false, false, false) && TestPointReader(9, true, false, false) &&
+		TestPointReader(21, false, true, false) && TestPointReader(11, true, true, true) &&
+		TestPointReader(52, false, false, false) && TestPointReader(0xc0000034, true, true, false) && TestPointMissingOrdinates() &&
+		TestPolygonReader(false, true, false) && TestPolygonReader(false, false, true) &&
+		TestPolygonReader(true, false, false) && TestPolygonReader(true, true, true) &&
+		TestGeometryMetadata(false, false) && TestGeometryMetadata(true, false) && TestGeometryMetadata(false, true) && TestGeometryMetadata(true, true) && TestParts() && TestTouchingPolygonParts() && TestConcaveRingContainment() &&
 		TestEllipse(0x1800, false, false, true, true) &&
 		TestEllipse(0, false, true, false, true) &&
 		TestEllipse(0x2800, true, false, true, false) &&
