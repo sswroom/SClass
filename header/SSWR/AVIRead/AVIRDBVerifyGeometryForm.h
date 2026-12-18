@@ -23,14 +23,17 @@ namespace SSWR
 			NN<UI::GUITextBox> txtStatus;
 			NN<UI::GUIListView> lvProblems;
 			NN<SSWR::AVIRead::AVIRCore> core;
-			NN<DB::DBConn> db;
+			NN<DB::ReadingDB> source;
+			Optional<DB::DBConn> db;
 			NN<Text::String> schema;
 
 			static void __stdcall OnVerifyClicked(AnyType userObj);
 			void Verify();
+			void VerifyOtherSQL(NN<DB::DBConn> db, Text::CStringNN percentageText);
+			void VerifyFile(Double percentage);
 			void ShowDBError(Text::CStringNN context);
 		public:
-			AVIRDBVerifyGeometryForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::DBConn> db, NN<Text::String> schema);
+			AVIRDBVerifyGeometryForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> source, NN<Text::String> schema);
 			virtual ~AVIRDBVerifyGeometryForm();
 
 			virtual void OnMonitorChanged();

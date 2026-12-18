@@ -53,6 +53,7 @@ Optional<Math::Geometry::Vector2D> Math::Geometry::CircularString::ToSimpleShape
 				ret--;
 			}
 			ret += Math::GeometryTool::ArcToLine(this->pointArr[i - 2], pointArr[i - 1], pointArr[i], 2.5, ptList);
+			i += 2;
 		}
 		NN<Math::Geometry::LineString> ls;
 		NEW_CLASSNN(ls, Math::Geometry::LineString(this->srid, ptList.Arr(), ptList.GetCount(), nullptr, nullptr));

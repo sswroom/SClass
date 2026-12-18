@@ -1130,7 +1130,7 @@ UIntOS Math::GeometryTool::ArcToLine(Math::Coord2DDbl pt1, Math::Coord2DDbl pt2,
 				nPoints = 20;
 			}
 			Double ratio = 2 * Math::PI / UIntOS2Double(nPoints);
-			Double a = Math_ArcTan2(pt1.x - c.x, pt1.y - c.y);
+			Double a = Math_ArcTan2(pt1.y - c.y, pt1.x - c.x);
 			Double angle;
 			UIntOS i = 0;
 			while (i < nPoints)

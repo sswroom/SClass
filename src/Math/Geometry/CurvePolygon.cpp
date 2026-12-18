@@ -44,6 +44,19 @@ NN<Math::Geometry::Vector2D> Math::Geometry::CurvePolygon::Clone() const
 	return newObj;
 }
 
+Optional<Math::Geometry::Vector2D> Math::Geometry::CurvePolygon::ToSimpleShape() const
+{
+	Data::ArrayIterator<NN<Math::Geometry::Vector2D>> it = this->Iterator();
+	while (it.HasNext())
+	{
+		NN<Math::Geometry::Vector2D> vec = it.Next();
+		if (vec->GetVectorType() == VectorType::CircularString &&
+			(vec->GetPointCount() < 3 || (vec->GetPointCount() & 1) == 0))
+			return nullptr;
+	}
+	return this->CurveToLine();
+}
+
 NN<Math::Geometry::Vector2D> Math::Geometry::CurvePolygon::CurveToLine() const
 {
 	NN<Math::Geometry::Polygon> pg;
@@ -61,7 +74,7 @@ NN<Math::Geometry::Vector2D> Math::Geometry::CurvePolygon::CurveToLine() const
 		{
 			ptList.Clear();
 			NN<Math::Geometry::CompoundCurve>::ConvertFrom(vec)->GetDrawPoints(ptList);
-			if (ptList.GetItem(ptList.GetCount() - 1) != ptList.GetItem(0))
+			if (ptList.GetCount() > 0 && ptList.GetItem(ptList.GetCount() - 1) != ptList.GetItem(0))
 			{
 				ptList.Add(ptList.GetItem(0));
 			}
@@ -77,6 +90,17 @@ NN<Math::Geometry::Vector2D> Math::Geometry::CurvePolygon::CurveToLine() const
 		else if (vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::LinearRing)
 		{
 			pg->AddGeometry(NN<LinearRing>::ConvertFrom(vec->Clone()));
+		}
+		else if (vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::CircularString)
+		{
+			NN<Math::Geometry::Vector2D> simple;
+			if (vec->ToSimpleShape().SetTo(simple))
+			{
+				UnsafeArray<const Math::Coord2DDbl> ptArr = NN<Math::Geometry::LineString>::ConvertFrom(simple)->GetPointListRead(nPoint);
+				NEW_CLASSNN(lr, LinearRing(this->srid, ptArr, nPoint, nullptr, nullptr));
+				pg->AddGeometry(lr);
+				simple.Delete();
+			}
 		}
 		else
 		{

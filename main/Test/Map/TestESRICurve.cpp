@@ -5,6 +5,7 @@
 #include "Map/ESRI/ESRICurve.h"
 #include "Map/ESRI/FileGDBReader.h"
 #include "Math/Math_C.h"
+#include "Math/Geometry/CircularString.h"
 #include "Math/Geometry/CompoundCurve.h"
 #include "Math/Geometry/CurvePolygon.h"
 #include "Math/Geometry/MultiCurve.h"
@@ -182,6 +183,16 @@ static Bool TestReader(Bool hasM, Bool missingM, Bool polyline, Bool negativeM =
 			{
 				ok = CheckSurface(vec, hasM, missingM, negativeM);
 			}
+			NN<Math::Geometry::Vector2D> simple;
+			if (ok && vec->ToSimpleShape().SetTo(simple))
+			{
+				ok = polyline ? simple->GetVectorType() == Math::Geometry::Vector2D::VectorType::Polyline &&
+					NN<Math::Geometry::Polyline>::ConvertFrom(simple)->CalcHLength() > 0 :
+					simple->GetVectorType() == Math::Geometry::Vector2D::VectorType::MultiPolygon && simple->CalArea() > 0;
+				simple.Delete();
+			}
+			else
+				ok = false;
 			vec.Delete();
 		}
 	}
@@ -783,6 +794,124 @@ static Bool TestCurvedPolygonArea(Bool ellipse)
 	return ok;
 }
 
+static Bool TestSimpleCurves()
+{
+	Math::Coord2DDbl points[] = {
+		Math::Coord2DDbl(10, 0), Math::Coord2DDbl(0, 10), Math::Coord2DDbl(-10, 0),
+		Math::Coord2DDbl(0, -10), Math::Coord2DDbl(10, 0)
+	};
+	Math::Geometry::CircularString arc(0, points, 5, nullptr, nullptr);
+	NN<Math::Geometry::Vector2D> simple;
+	if (!arc.ToSimpleShape().SetTo(simple))
+		return false;
+	Double length = NN<Math::Geometry::LineString>::ConvertFrom(simple)->CalcHLength();
+	simple.Delete();
+	if (length < 60 || length > 64)
+		return false;
+
+	Math::Geometry::CompoundCurve compound(0);
+	NN<Math::Geometry::CircularString> part;
+	NEW_CLASSNN(part, Math::Geometry::CircularString(0, points, 5, nullptr, nullptr));
+	compound.AddGeometry(part);
+	if (!compound.ToSimpleShape().SetTo(simple))
+		return false;
+	length = NN<Math::Geometry::LineString>::ConvertFrom(simple)->CalcHLength();
+	simple.Delete();
+	if (length < 60 || length > 64)
+		return false;
+
+	Math::Coord2DDbl circle[] = {points[0], points[2], points[4]};
+	Math::Geometry::CurvePolygon polygon(0);
+	NEW_CLASSNN(part, Math::Geometry::CircularString(0, circle, 3, nullptr, nullptr));
+	polygon.AddGeometry(part);
+	if (!polygon.ToSimpleShape().SetTo(simple))
+		return false;
+	NN<Math::Geometry::LinearRing> ring;
+	Bool ok = NN<Math::Geometry::Polygon>::ConvertFrom(simple)->GetItem(0).SetTo(ring) &&
+		ring->GetPoint(0).CalcLengTo(points[0]) < 0.000001 &&
+		simple->CalArea() > 300 && simple->CalArea() < 315;
+	simple.Delete();
+	if (!ok)
+		return false;
+
+	Math::Geometry::CurvePolygon invalid(0);
+	NEW_CLASSNN(part, Math::Geometry::CircularString(0, points, 2, nullptr, nullptr));
+	invalid.AddGeometry(part);
+	if (invalid.ToSimpleShape().SetTo(simple))
+	{
+		simple.Delete();
+		return false;
+	}
+	return true;
+}
+
+static Bool TestRingValidity()
+{
+	Math::Coord2DDbl square[] = {
+		{0, 0}, {4, 0}, {4, 4}, {0, 4}, {0, 0}
+	};
+	Math::Coord2DDbl repeated[] = {
+		{0, 0}, {4, 0}, {4, 0}, {4, 4}, {0, 4}, {0, 0}, {0, 0}
+	};
+	Math::Coord2DDbl crossing[] = {
+		{0, 0}, {4, 4}, {0, 4}, {4, 0}, {0, 0}
+	};
+	Math::Coord2DDbl closingCross[] = {
+		{0, 0}, {4, 0}, {0, 4}, {4, 4}
+	};
+	Math::Coord2DDbl touching[] = {
+		{0, 0}, {4, 0}, {4, 4}, {2, 0}, {0, 4}, {0, 0}
+	};
+	Math::Coord2DDbl repeatedVertex[] = {
+		{0, 0}, {2, 0}, {2, 2}, {0, 0}, {-2, 0}, {-2, 2}, {0, 0}
+	};
+	Math::Coord2DDbl overlapping[] = {
+		{0, 0}, {4, 0}, {5, 1}, {3, 0}, {1, 0}, {-1, 1}, {0, 0}
+	};
+	Math::Coord2DDbl backtracking[] = {
+		{0, 0}, {4, 0}, {2, 0}, {0, 0}
+	};
+	Math::Coord2DDbl twoVertices[] = {
+		{0, 0}, {1, 0}, {0, 0}, {0, 0}
+	};
+	Math::Coord2DDbl closingOverlap[] = {
+		{0, 0}, {4, 0}, {4, 4}, {2, 0}, {0, 0}
+	};
+	Math::Coord2DDbl collinear[] = {
+		{0, 0}, {2, 0}, {4, 0}, {4, 4}, {0, 4}, {0, 0}
+	};
+	Math::Coord2DDbl nonfinite[] = {
+		{0, 0}, {4, 0}, {Math::GetNAN(), 4}, {0, 0}
+	};
+	Math::Geometry::LinearRing valid(0, square, 5, nullptr, nullptr);
+	Math::Geometry::LinearRing duplicates(0, repeated, 7, nullptr, nullptr);
+	Math::Geometry::LinearRing open(0, square, 4, nullptr, nullptr);
+	Math::Geometry::LinearRing empty(0, square, 0, nullptr, nullptr);
+	Math::Geometry::LinearRing shortRing(0, backtracking, 4, nullptr, nullptr);
+	Math::Geometry::LinearRing tooFew(0, twoVertices, 4, nullptr, nullptr);
+	Math::Geometry::LinearRing bowtie(0, crossing, 5, nullptr, nullptr);
+	Math::Geometry::LinearRing openBowtie(0, crossing, 4, nullptr, nullptr);
+	Math::Geometry::LinearRing closingBowtie(0, closingCross, 4, nullptr, nullptr);
+	Math::Geometry::LinearRing selfTouch(0, touching, 6, nullptr, nullptr);
+	Math::Geometry::LinearRing repeatedPoint(0, repeatedVertex, 7, nullptr, nullptr);
+	Math::Geometry::LinearRing overlap(0, overlapping, 7, nullptr, nullptr);
+	Math::Geometry::LinearRing lastOverlap(0, closingOverlap, 5, nullptr, nullptr);
+	Math::Geometry::LinearRing straightEdge(0, collinear, 6, nullptr, nullptr);
+	Math::Geometry::LinearRing nanRing(0, nonfinite, 4, nullptr, nullptr);
+	nonfinite[2].x = Math::GetInfinity();
+	Math::Geometry::LinearRing infRing(0, nonfinite, 4, nullptr, nullptr);
+	return valid.IsValid() && !valid.HasSelfCross() &&
+		duplicates.IsValid() && !duplicates.HasSelfCross() &&
+		straightEdge.IsValid() && !straightEdge.HasSelfCross() &&
+		!open.IsValid() && !empty.IsValid() && !empty.HasSelfCross() &&
+		!shortRing.IsValid() && !shortRing.HasSelfCross() && !tooFew.IsValid() &&
+		!bowtie.IsValid() && bowtie.HasSelfCross() &&
+		!openBowtie.IsValid() && openBowtie.HasSelfCross() && closingBowtie.HasSelfCross() &&
+		!selfTouch.IsValid() && !selfTouch.HasSelfCross() && !repeatedPoint.IsValid() && !repeatedPoint.HasSelfCross() &&
+		!overlap.IsValid() && !overlap.HasSelfCross() && !lastOverlap.IsValid() && !lastOverlap.HasSelfCross() &&
+		!nanRing.IsValid() && !infRing.IsValid();
+}
+
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	return TestLargeVarUInt() && TestReader(false, false, false) && TestReader(true, false, false) &&
@@ -806,5 +935,5 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		TestArcFlags(0x40, true, false) && TestArcFlags(0x20, false, false) &&
 		TestArcFlags(0x01, true, false) && TestArcFlags(0xc0, false, true) &&
 		TestArcFlags(0x81, false, true) && TestArcFlags(0xa0, false, false) &&
-		TestEllipsePolygon() && TestCurvedPolygonArea(false) && TestCurvedPolygonArea(true) ? 0 : 1;
+		TestEllipsePolygon() && TestCurvedPolygonArea(false) && TestCurvedPolygonArea(true) && TestSimpleCurves() && TestRingValidity() ? 0 : 1;
 }

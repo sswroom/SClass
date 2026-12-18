@@ -9,11 +9,6 @@ mcu:
 @MCU_SIM7000
 
 test:
-@TestOSGBParser
-@TestOBJParser
-@TestDAEParser
-@?(NO_UFBX == 0)TestFBXParser
-@TestGLTFParser
 @CangjieDataTest
 @AIAttachmentToolTest
 @AIAgentHandlerTest
@@ -51,23 +46,28 @@ test:
 @TestSignatureEC
 @TestAStruct
 @TestDateTime
-@TestOrganWebPhoto
 @TestFastStringMap
-@TestWebServerRequest
-@TestRAWIPv4Stack
 @TestFloat16
+@TestPostgreSQLCommandTag
+@TestESRICurve
 @TestBigFloat
 @TestBigInt
 @TestCoord
-@TestWKBReader
-@TestESRICurve
-@TestModel3DViewerPicking
 @TestFloat
+@TestModel3DViewerPicking
+@TestWKBReader
+@TestRAWIPv4Stack
+@TestWebServerRequest
+@TestDAEParser
+@?(NO_UFBX == 0)TestFBXParser
+@TestGLTFParser
+@TestOSGBParser
+@TestOBJParser
+@TestSQLParser
+@TestOrganWebPhoto
+@TestJSONBuilder
 @TestMyString
 @TestPunycode
-@TestJSONBuilder
-@TestSQLParser
-@TestPostgreSQLCommandTag
 @TestStrCompareICase
 @TestStrConcat
 @TestStrConcatF
@@ -1232,20 +1232,17 @@ TestAStruct:
 TestDateTime:
 @TestDateTime.o
 @ConsoleStartup.o
-TestOrganWebPhoto:
-@TestOrganWebPhoto.o
-@ConsoleStartup.o
 TestFastStringMap:
 @TestFastStringMap.o
 @ConsoleStartup.o
-TestWebServerRequest:
-@TestWebServerRequest.o
-@ConsoleStartup.o
-TestRAWIPv4Stack:
-@TestRAWIPv4Stack.o
-@ConsoleStartup.o
 TestFloat16:
 @TestFloat16.o
+@ConsoleStartup.o
+TestPostgreSQLCommandTag:
+@TestPostgreSQLCommandTag.o
+@ConsoleStartup.o
+TestESRICurve:
+@TestESRICurve.o
 @ConsoleStartup.o
 TestBigFloat:
 @TestBigFloat.o
@@ -1256,35 +1253,23 @@ TestBigInt:
 TestCoord:
 @TestCoord.o
 @ConsoleStartup.o
-TestWKBReader:
-@TestWKBReader.o
-@ConsoleStartup.o
-TestESRICurve:
-@TestESRICurve.o
+TestFloat:
+@TestFloat.o
 @ConsoleStartup.o
 TestModel3DViewerPicking:
 @TestModel3DViewerPicking.o
 @ConsoleStartup.o
-TestFloat:
-@TestFloat.o
+TestWKBReader:
+@TestWKBReader.o
 @ConsoleStartup.o
-TestMyString:
-@TestMyString.o
+TestRAWIPv4Stack:
+@TestRAWIPv4Stack.o
 @ConsoleStartup.o
-TestPunycode:
-@TestPunycode.o
-@ConsoleStartup.o
-TestJSONBuilder:
-@TestJSONBuilder.o
+TestWebServerRequest:
+@TestWebServerRequest.o
 @ConsoleStartup.o
 TestDAEParser:
 @TestDAEParser.o
-@ConsoleStartup.o
-TestOBJParser:
-@TestOBJParser.o
-@ConsoleStartup.o
-TestOSGBParser:
-@TestOSGBParser.o
 @ConsoleStartup.o
 TestFBXParser:
 @TestFBXParser.o
@@ -1292,11 +1277,26 @@ TestFBXParser:
 TestGLTFParser:
 @TestGLTFParser.o
 @ConsoleStartup.o
+TestOBJParser:
+@TestOBJParser.o
+@ConsoleStartup.o
+TestOSGBParser:
+@TestOSGBParser.o
+@ConsoleStartup.o
 TestSQLParser:
 @TestSQLParser.o
 @ConsoleStartup.o
-TestPostgreSQLCommandTag:
-@TestPostgreSQLCommandTag.o
+TestOrganWebPhoto:
+@TestOrganWebPhoto.o
+@ConsoleStartup.o
+TestJSONBuilder:
+@TestJSONBuilder.o
+@ConsoleStartup.o
+TestMyString:
+@TestMyString.o
+@ConsoleStartup.o
+TestPunycode:
+@TestPunycode.o
 @ConsoleStartup.o
 TestStrCompareICase:
 @TestStrCompareICase.o
@@ -1725,28 +1725,28 @@ TestSignature.o: ../../main/Test/Crypto/TestSignature.cpp
 TestSignatureEC.o: ../../main/Test/Crypto/TestSignatureEC.cpp
 TestAStruct.o: ../../main/Test/Data/TestAStruct.cpp
 TestDateTime.o: ../../main/Test/Data/TestDateTime.cpp
-TestOrganWebPhoto.o: ../../main/Test/SSWR/TestOrganWebPhoto.cpp
 TestFastStringMap.o: ../../main/Test/Data/TestFastStringMap.cpp
-TestWebServerRequest.o: ../../main/Test/Net/TestWebServerRequest.cpp
-TestRAWIPv4Stack.o: ../../main/Test/Net/TestRAWIPv4Stack.cpp
 TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
+TestPostgreSQLCommandTag.o: ../../main/Test/DB/TestPostgreSQLCommandTag.cpp
+TestESRICurve.o: ../../main/Test/Map/TestESRICurve.cpp
 TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
 TestCoord.o: ../../main/Test/Math/TestCoord.cpp
-TestWKBReader.o: ../../main/Test/Math/TestWKBReader.cpp
-TestESRICurve.o: ../../main/Test/Map/TestESRICurve.cpp
-TestModel3DViewerPicking.o: ../../main/Test/Math/TestModel3DViewerPicking.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
+TestModel3DViewerPicking.o: ../../main/Test/Math/TestModel3DViewerPicking.cpp
+TestWKBReader.o: ../../main/Test/Math/TestWKBReader.cpp
+TestRAWIPv4Stack.o: ../../main/Test/Net/TestRAWIPv4Stack.cpp
+TestWebServerRequest.o: ../../main/Test/Net/TestWebServerRequest.cpp
 TestDAEParser.o: ../../main/Test/Parser/TestDAEParser.cpp
-TestOBJParser.o: ../../main/Test/Parser/TestOBJParser.cpp
-TestOSGBParser.o: ../../main/Test/Parser/TestOSGBParser.cpp
 TestFBXParser.o: ../../main/Test/Parser/TestFBXParser.cpp
 TestGLTFParser.o: ../../main/Test/Parser/TestGLTFParser.cpp
-TestMyString.o: ../../main/Test/Text/TestMyString.cpp
-TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp
-TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
+TestOBJParser.o: ../../main/Test/Parser/TestOBJParser.cpp
+TestOSGBParser.o: ../../main/Test/Parser/TestOSGBParser.cpp
 TestSQLParser.o: ../../main/Test/Parser/TestSQLParser.cpp
-TestPostgreSQLCommandTag.o: ../../main/Test/DB/TestPostgreSQLCommandTag.cpp
+TestOrganWebPhoto.o: ../../main/Test/SSWR/TestOrganWebPhoto.cpp
+TestMyString.o: ../../main/Test/Text/TestMyString.cpp
+TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
+TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp
 TestStrCompareICase.o: ../../main/Test/Text/TestStrCompareICase.cpp
 TestStrConcat.o: ../../main/Test/Text/TestStrConcat.cpp
 TestStrConcatF.o: ../../main/Test/Text/TestStrConcatF.cpp

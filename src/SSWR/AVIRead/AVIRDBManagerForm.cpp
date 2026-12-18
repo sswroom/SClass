@@ -1875,21 +1875,8 @@ void SSWR::AVIRead::AVIRDBManagerForm::EventMenuClicked(UInt16 cmdId)
 			NN<Text::String> schemaName;
 			if (this->currDB.SetTo(db) && this->lbSchema->GetSelectedItemTextNew().SetTo(schemaName))
 			{
-				Optional<DB::DBConn> conn = nullptr;
-				if (db->IsFullConn())
-					conn = NN<DB::DBConn>::ConvertFrom(db);
-				else if (db->IsDBTool())
-					conn = NN<DB::ReadingDBTool>::ConvertFrom(db)->GetDBConn();
-				NN<DB::DBConn> dbConn;
-				if (conn.SetTo(dbConn) && dbConn->GetSQLType() == DB::SQLType::PostgreSQL)
-				{
-					SSWR::AVIRead::AVIRDBVerifyGeometryForm dlg(nullptr, this->ui, this->core, dbConn, schemaName);
-					dlg.ShowDialog(this);
-				}
-				else
-				{
-					this->ui->ShowMsgOK(CSTR("A PostgreSQL connection is required."), CSTR("Verify Geometries"), this);
-				}
+				SSWR::AVIRead::AVIRDBVerifyGeometryForm dlg(nullptr, this->ui, this->core, db, schemaName);
+				dlg.ShowDialog(this);
 				schemaName->Release();
 			}
 		}

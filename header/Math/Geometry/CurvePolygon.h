@@ -15,10 +15,10 @@ namespace Math
 			virtual void AddGeometry(NN<Vector2D> geometry);
 			virtual Vector2D::VectorType GetVectorType() const;
 			virtual NN<Vector2D> Clone() const;
+			virtual Optional<Vector2D> ToSimpleShape() const;
 			virtual NN<Vector2D> CurveToLine() const;
 			virtual Bool InsideOrTouch(Math::Coord2DDbl coord) const;
 			virtual Bool HasCurve() const { return true; }
-			virtual Optional<Vector2D> ToSimpleShape() const { return CurveToLine(); }
 		};
 	}
 }

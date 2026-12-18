@@ -1,7 +1,67 @@
 #include "Stdafx.h"
 #include "Data/ArrayListDbl.h"
 #include "Data/Sort/ArtificialQuickSort_C.h"
+#include "Math/Math_C.h"
 #include "Math/Geometry/LinearRing.h"
+
+void Math::Geometry::LinearRing::CollectVertices(UnsafeArray<const Math::Coord2DDbl> points, UIntOS count, NN<Data::ArrayListNative<UIntOS>> indices)
+{
+	UIntOS i = 0;
+	while (i < count)
+	{
+		if (indices->GetCount() == 0 || points[i] != points[indices->GetItem(indices->GetCount() - 1)])
+			indices->Add(i);
+		i++;
+	}
+	if (indices->GetCount() > 1 && points[indices->GetItem(0)] == points[indices->GetItem(indices->GetCount() - 1)])
+		indices->RemoveAt(indices->GetCount() - 1);
+}
+
+Int32 Math::Geometry::LinearRing::Orientation(Math::Coord2DDbl a, Math::Coord2DDbl b, Math::Coord2DDbl c)
+{
+	long double abx = (long double)b.x - (long double)a.x;
+	long double aby = (long double)b.y - (long double)a.y;
+	long double acx = (long double)c.x - (long double)a.x;
+	long double acy = (long double)c.y - (long double)a.y;
+	long double cross = abx * acy - aby * acx;
+	return (cross > 0) - (cross < 0);
+}
+
+Bool Math::Geometry::LinearRing::PointOnSegment(Math::Coord2DDbl a, Math::Coord2DDbl b, Math::Coord2DDbl p)
+{
+	return ((a.x <= p.x && p.x <= b.x) || (b.x <= p.x && p.x <= a.x)) &&
+		((a.y <= p.y && p.y <= b.y) || (b.y <= p.y && p.y <= a.y));
+}
+
+Bool Math::Geometry::LinearRing::EdgesIntersect(Math::Coord2DDbl a, Math::Coord2DDbl b, Math::Coord2DDbl c, Math::Coord2DDbl d, Bool properOnly)
+{
+	if ((a.x < c.x && a.x < d.x && b.x < c.x && b.x < d.x) ||
+		(a.x > c.x && a.x > d.x && b.x > c.x && b.x > d.x) ||
+		(a.y < c.y && a.y < d.y && b.y < c.y && b.y < d.y) ||
+		(a.y > c.y && a.y > d.y && b.y > c.y && b.y > d.y))
+		return false;
+	Int32 abC = Orientation(a, b, c);
+	Int32 abD = Orientation(a, b, d);
+	Int32 cdA = Orientation(c, d, a);
+	Int32 cdB = Orientation(c, d, b);
+	if (abC * abD < 0 && cdA * cdB < 0)
+		return true;
+	return !properOnly && ((abC == 0 && PointOnSegment(a, b, c)) ||
+		(abD == 0 && PointOnSegment(a, b, d)) ||
+		(cdA == 0 && PointOnSegment(c, d, a)) ||
+		(cdB == 0 && PointOnSegment(c, d, b)));
+}
+
+Bool Math::Geometry::LinearRing::AdjacentOverlap(Math::Coord2DDbl shared, Math::Coord2DDbl a, Math::Coord2DDbl b)
+{
+	if (Orientation(shared, a, b) != 0)
+		return false;
+	long double ax = (long double)a.x - (long double)shared.x;
+	long double ay = (long double)a.y - (long double)shared.y;
+	long double bx = (long double)b.x - (long double)shared.x;
+	long double by = (long double)b.y - (long double)shared.y;
+	return ax * bx + ay * by > 0;
+}
 
 Bool Math::Geometry::LinearRing::EdgeTouchesOrCrosses(Math::Coord2DDbl lastPt, Math::Coord2DDbl thisPt, Math::Coord2DDbl coord, Int32 &leftCnt)
 {
@@ -230,6 +290,76 @@ Bool Math::Geometry::LinearRing::IsOpen() const
 Bool Math::Geometry::LinearRing::IsClose() const
 {
 	return this->pointArr[0] == this->pointArr[this->nPoint - 1];
+}
+
+Bool Math::Geometry::LinearRing::HasSelfCross() const
+{
+	Data::ArrayListNative<UIntOS> indices;
+	CollectVertices(this->pointArr, this->nPoint, indices);
+	UIntOS count = indices.GetCount();
+	UIntOS i = 0;
+	while (i < count)
+	{
+		Math::Coord2DDbl a = this->pointArr[indices.GetItem(i)];
+		Math::Coord2DDbl b = this->pointArr[indices.GetItem((i + 1) % count)];
+		UIntOS j = i + 1;
+		while (j < count)
+		{
+			if (j != i + 1 && !(i == 0 && j == count - 1) &&
+				EdgesIntersect(a, b, this->pointArr[indices.GetItem(j)],
+					this->pointArr[indices.GetItem((j + 1) % count)], true))
+				return true;
+			j++;
+		}
+		i++;
+	}
+	return false;
+}
+
+Bool Math::Geometry::LinearRing::IsValid() const
+{
+	if (this->nPoint < 4 || this->pointArr[0] != this->pointArr[this->nPoint - 1])
+		return false;
+	UIntOS i = 0;
+	while (i < this->nPoint)
+	{
+		Math::Coord2DDbl pt = this->pointArr[i];
+		if (Math::IsNAN(pt.x) || Math::IsInfinity(pt.x) || Math::IsNAN(pt.y) || Math::IsInfinity(pt.y))
+			return false;
+		i++;
+	}
+	Data::ArrayListNative<UIntOS> indices;
+	CollectVertices(this->pointArr, this->nPoint, indices);
+	UIntOS count = indices.GetCount();
+	if (count < 3)
+		return false;
+	i = 0;
+	while (i < count)
+	{
+		Math::Coord2DDbl a = this->pointArr[indices.GetItem(i)];
+		Math::Coord2DDbl b = this->pointArr[indices.GetItem((i + 1) % count)];
+		UIntOS j = i + 1;
+		while (j < count)
+		{
+			Math::Coord2DDbl c = this->pointArr[indices.GetItem(j)];
+			Math::Coord2DDbl d = this->pointArr[indices.GetItem((j + 1) % count)];
+			if (j == i + 1)
+			{
+				if (AdjacentOverlap(b, a, d))
+					return false;
+			}
+			else if (i == 0 && j == count - 1)
+			{
+				if (AdjacentOverlap(a, b, c))
+					return false;
+			}
+			else if (EdgesIntersect(a, b, c, d, false))
+				return false;
+			j++;
+		}
+		i++;
+	}
+	return true;
 }
 
 Double Math::Geometry::LinearRing::GetIntersactsCenter(NN<Data::ArrayListNative<Double>> vals)

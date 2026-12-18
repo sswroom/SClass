@@ -3,15 +3,27 @@
 ## Database geometry verification
 
 In DB Manager, right-click a schema and select **Verify Geometries**, then
-press **Verify**. This requires PostgreSQL with PostGIS and scans ordinary and
-partitioned tables in the selected schema. The results list invalid geometries
-and line or area measurements with missing, non-finite, zero-reference, or
-absolute percentage differences above the entered threshold (10.0% by default)
-from `Shape_Length` or `Shape_Area`. The threshold must be a non-negative
-decimal number. Polygon
-curves are linearized with a 0.001-radian maximum angle for area and validity
-checks. Null geometries are skipped; missing OBJECTIDs are noted on problem
-records. A database error leaves the results incomplete.
+press **Verify**. PostgreSQL with PostGIS, MySQL with spatial functions, and
+SQL Server geometry and geography columns are supported. To check a File
+Geodatabase directly, drag its `.gdb` directory into DB Manager and select
+**Verify Geometries** on its schema entry.
+
+The results list invalid geometries and line or area measurements with missing
+or zero references, or absolute percentage differences above the entered
+threshold (10.0% by default) from `Shape_Length` or `Shape_Area`. The threshold
+must be a non-negative decimal number. Null geometries are skipped; missing
+OBJECTIDs are noted on problem records. SQL Server and MySQL use native
+measurements, including the spatial reference system's units. MySQL point
+counts are shown only for LineStrings. PostgreSQL also reports non-finite
+measurements and linearizes polygon curves with a 0.001-radian maximum angle
+for area and validity checks. A database error leaves the results incomplete.
+
+File-backed sources, including File Geodatabases, use a limited scan: planar
+line lengths and polygon areas are compared, and undecodable or unsupported
+geometries are reported. Curves are linearized before measurement, so their
+measurements are approximate; conversion failures are reported. This scan does
+not check geometry validity and cannot reliably detect read errors, so its
+status explicitly warns about both limitations.
 
 ## Parser engine
 

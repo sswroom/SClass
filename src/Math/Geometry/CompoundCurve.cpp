@@ -52,6 +52,8 @@ UIntOS Math::Geometry::CompoundCurve::GetDrawPoints(NN<Data::ArrayListA<Math::Co
 	{
 		ls = it.Next();
 		ptArr = ls->GetPointListRead(nPoint);
+		if (nPoint == 0)
+			continue;
 		if (nPoint > 2 && (nPoint & 1) != 0 && ls->GetVectorType() == Math::Geometry::Vector2D::VectorType::CircularString)
 		{
 			UIntOS i = 2;
@@ -63,7 +65,7 @@ UIntOS Math::Geometry::CompoundCurve::GetDrawPoints(NN<Data::ArrayListA<Math::Co
 					ret--;
 				}
 				ret += Math::GeometryTool::ArcToLine(ptArr[i - 2], ptArr[i - 1], ptArr[i], 2.5, ptList);
-				i++;
+				i += 2;
 			}
 		}
 		else
