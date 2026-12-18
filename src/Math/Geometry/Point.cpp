@@ -1,6 +1,7 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
 #include "Data/DataComparer.h"
+#include "Math/Math_C.h"
 #include "Math/Geometry/Point.h"
 
 Math::Geometry::Point::Point(UInt32 srid, Double x, Double y) : Vector2D(srid)
@@ -132,4 +133,12 @@ UIntOS Math::Geometry::Point::CalcHIntersacts(Double y, NN<Data::ArrayListNative
 Math::Coord2DDbl Math::Geometry::Point::GetDisplayCenter() const
 {
 	return this->pos;
+}
+
+Bool Math::Geometry::Point::IsValid() const
+{
+	if (Math::IsNAN(this->pos.x) && Math::IsNAN(this->pos.y))
+		return true;
+	return !Math::IsNAN(this->pos.x) && !Math::IsInfinity(this->pos.x) &&
+		!Math::IsNAN(this->pos.y) && !Math::IsInfinity(this->pos.y);
 }

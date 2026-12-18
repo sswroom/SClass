@@ -143,6 +143,15 @@ Math::Coord2DDbl Math::Geometry::PieArea::GetDisplayCenter() const
 	return this->GetCenter();
 }
 
+Bool Math::Geometry::PieArea::IsValid() const
+{
+	return !Math::IsNAN(this->center.x) && !Math::IsInfinity(this->center.x) &&
+		!Math::IsNAN(this->center.y) && !Math::IsInfinity(this->center.y) &&
+		this->r > 0 && !Math::IsInfinity(this->r) &&
+		!Math::IsNAN(this->arcAngle1) && !Math::IsInfinity(this->arcAngle1) &&
+		!Math::IsNAN(this->arcAngle2) && !Math::IsInfinity(this->arcAngle2);
+}
+
 Double Math::Geometry::PieArea::GetCX() const
 {
 	return this->center.x;

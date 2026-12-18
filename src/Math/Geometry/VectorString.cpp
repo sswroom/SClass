@@ -1,5 +1,6 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
+#include "Math/Math_C.h"
 #include "Math/Geometry/VectorString.h"
 #include "Text/MyString.h"
 
@@ -149,6 +150,14 @@ UIntOS Math::Geometry::VectorString::CalcHIntersacts(Double y, NN<Data::ArrayLis
 Math::Coord2DDbl Math::Geometry::VectorString::GetDisplayCenter() const
 {
 	return this->GetCenter();
+}
+
+Bool Math::Geometry::VectorString::IsValid() const
+{
+	return !Math::IsNAN(this->pos.x) && !Math::IsInfinity(this->pos.x) &&
+		!Math::IsNAN(this->pos.y) && !Math::IsInfinity(this->pos.y) &&
+		!Math::IsNAN(this->angleDegree) && !Math::IsInfinity(this->angleDegree) &&
+		this->buffSize >= 0 && !Math::IsInfinity(this->buffSize);
 }
 
 NN<Text::String> Math::Geometry::VectorString::GetString() const

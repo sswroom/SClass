@@ -8,10 +8,16 @@
 #include "Math/Geometry/CircularString.h"
 #include "Math/Geometry/CompoundCurve.h"
 #include "Math/Geometry/CurvePolygon.h"
+#include "Math/Geometry/Ellipse.h"
+#include "Math/Geometry/GeometryCollection.h"
 #include "Math/Geometry/MultiCurve.h"
+#include "Math/Geometry/MultiPoint.h"
 #include "Math/Geometry/MultiPolygon.h"
 #include "Math/Geometry/MultiSurface.h"
+#include "Math/Geometry/PieArea.h"
 #include "Math/Geometry/Polyline.h"
+#include "Math/Geometry/VectorImage.h"
+#include "Math/Geometry/VectorString.h"
 
 static void AddUInt(NN<Data::ArrayListNative<UInt8>> data, UInt64 value)
 {
@@ -912,6 +918,164 @@ static Bool TestRingValidity()
 		!nanRing.IsValid() && !infRing.IsValid();
 }
 
+static Bool TestVectorValidity()
+{
+	Double nan = Math::GetNAN();
+	Double inf = Math::GetInfinity();
+	Math::Geometry::Point point(0, 1, 2);
+	Math::Geometry::Point emptyPoint(0, nan, nan);
+	Math::Geometry::Point partialPoint(0, nan, 2);
+	Math::Geometry::Point infinitePoint(0, inf, 2);
+	const Math::Geometry::Vector2D &pointBase = point;
+	if (!pointBase.IsValid() || !emptyPoint.IsValid() || partialPoint.IsValid() || infinitePoint.IsValid())
+		return false;
+
+	Math::Coord2DDbl points[] = {{0, 0}, {2, 0}, {2, 2}, {0, 2}, {0, 0}};
+	Math::Coord2DDbl badPoints[] = {{0, 0}, {nan, 1}};
+	Math::Coord2DDbl repeated[] = {{1, 1}, {1, 1}};
+	Math::Geometry::LineString emptyLine(0, points, 0, nullptr, nullptr);
+	Math::Geometry::LineString onePoint(0, points, 1, nullptr, nullptr);
+	Math::Geometry::LineString line(0, points, 2, nullptr, nullptr);
+	Math::Geometry::LineString badLine(0, badPoints, 2, nullptr, nullptr);
+	Math::Geometry::LineString zeroLine(0, repeated, 2, nullptr, nullptr);
+	if (!emptyLine.IsValid() || onePoint.IsValid() || !line.IsValid() || badLine.IsValid() || zeroLine.IsValid())
+		return false;
+	Math::Geometry::LinearRing ring(0, points, 5, nullptr, nullptr);
+	const Math::Geometry::Vector2D &ringBase = ring;
+	if (!ringBase.IsValid())
+		return false;
+
+	Math::Geometry::Polygon polygon(0);
+	Math::Geometry::MultiPolygon multiPolygon(0);
+	Math::Geometry::Polyline polyline(0);
+	Math::Geometry::MultiPoint multiPoint(0);
+	Math::Geometry::GeometryCollection collection(0);
+	if (!polygon.IsValid() || !multiPolygon.IsValid() || !polyline.IsValid() || !multiPoint.IsValid() || !collection.IsValid())
+		return false;
+	polygon.AddGeometry(NN<Math::Geometry::LinearRing>::ConvertFrom(ring.Clone()));
+	if (!polygon.IsValid())
+		return false;
+	Math::Coord2DDbl outside[] = {{10, 10}, {12, 10}, {12, 12}, {10, 12}, {10, 10}};
+	NN<Math::Geometry::LinearRing> outsideRing;
+	NEW_CLASSNN(outsideRing, Math::Geometry::LinearRing(0, outside, 5, nullptr, nullptr));
+	polygon.AddGeometry(outsideRing);
+	if (!polygon.IsValid())
+		return false;
+	NN<Math::Geometry::LineString> newLine;
+	NEW_CLASSNN(newLine, Math::Geometry::LineString(0, badPoints, 2, nullptr, nullptr));
+	polyline.AddGeometry(newLine);
+	if (polyline.IsValid())
+		return false;
+	NN<Math::Geometry::Point> newPoint;
+	NEW_CLASSNN(newPoint, Math::Geometry::Point(0, nan, 1));
+	multiPoint.AddGeometry(newPoint);
+	if (multiPoint.IsValid())
+		return false;
+	collection.AddGeometry(polygon.Clone());
+	collection.AddGeometry(polyline.Clone());
+	if (collection.IsValid())
+		return false;
+	NN<Math::Geometry::Polygon> newPolygon;
+	NEW_CLASSNN(newPolygon, Math::Geometry::Polygon(0));
+	NN<Math::Geometry::LinearRing> badRing;
+	NEW_CLASSNN(badRing, Math::Geometry::LinearRing(0, points, 4, nullptr, nullptr));
+	newPolygon->AddGeometry(badRing);
+	multiPolygon.AddGeometry(newPolygon);
+	if (multiPolygon.IsValid())
+		return false;
+
+	Math::Coord2DDbl arcPoints[] = {{1, 0}, {0, 1}, {-1, 0}};
+	Math::Coord2DDbl circlePoints[] = {{1, 0}, {-1, 0}, {1, 0}};
+	Math::Coord2DDbl badArcPoints[] = {{1, 0}, {1, 0}, {-1, 0}};
+	Math::Geometry::CircularString arc(0, arcPoints, 3, nullptr, nullptr);
+	Math::Geometry::CircularString emptyArc(0, arcPoints, 0, nullptr, nullptr);
+	Math::Geometry::CircularString badArc(0, badArcPoints, 3, nullptr, nullptr);
+	Math::Geometry::CircularString evenArc(0, points, 4, nullptr, nullptr);
+	if (!arc.IsValid() || !emptyArc.IsValid() || badArc.IsValid() || evenArc.IsValid())
+		return false;
+	Math::Geometry::CompoundCurve compound(0);
+	if (!compound.IsValid())
+		return false;
+	NEW_CLASSNN(newLine, Math::Geometry::LineString(0, points, 2, nullptr, nullptr));
+	compound.AddGeometry(newLine);
+	if (!compound.IsValid())
+		return false;
+	NEW_CLASSNN(newLine, Math::Geometry::LineString(0, points + 2, 2, nullptr, nullptr));
+	compound.AddGeometry(newLine);
+	if (compound.IsValid())
+		return false;
+	Math::Geometry::CompoundCurve connected(0);
+	NEW_CLASSNN(newLine, Math::Geometry::LineString(0, points, 2, nullptr, nullptr));
+	connected.AddGeometry(newLine);
+	NEW_CLASSNN(newLine, Math::Geometry::LineString(0, points + 1, 4, nullptr, nullptr));
+	connected.AddGeometry(newLine);
+	if (!connected.IsValid())
+		return false;
+	Math::Geometry::CurvePolygon curvedPolygon(0);
+	Math::Geometry::MultiSurface surface(0);
+	Math::Geometry::MultiCurve curves(0);
+	if (!curvedPolygon.IsValid() || !surface.IsValid() || !curves.IsValid())
+		return false;
+	NN<Math::Geometry::CircularString> circle;
+	NEW_CLASSNN(circle, Math::Geometry::CircularString(0, circlePoints, 3, nullptr, nullptr));
+	curvedPolygon.AddGeometry(circle);
+	if (!curvedPolygon.IsValid())
+		return false;
+	Math::Geometry::CurvePolygon linearPolygon(0);
+	NEW_CLASSNN(newLine, Math::Geometry::LineString(0, points, 5, nullptr, nullptr));
+	linearPolygon.AddGeometry(newLine);
+	if (!linearPolygon.IsValid())
+		return false;
+	Math::Geometry::CurvePolygon compoundPolygon(0);
+	compoundPolygon.AddGeometry(connected.Clone());
+	if (!compoundPolygon.IsValid())
+		return false;
+	Math::Geometry::CurvePolygon degeneratePolygon(0);
+	NN<Math::Geometry::CompoundCurve> backtrack;
+	NEW_CLASSNN(backtrack, Math::Geometry::CompoundCurve(0));
+	NEW_CLASSNN(newLine, Math::Geometry::LineString(0, points, 2, nullptr, nullptr));
+	backtrack->AddGeometry(newLine);
+	Math::Coord2DDbl reverse[] = {{2, 0}, {0, 0}};
+	NEW_CLASSNN(newLine, Math::Geometry::LineString(0, reverse, 2, nullptr, nullptr));
+	backtrack->AddGeometry(newLine);
+	degeneratePolygon.AddGeometry(backtrack);
+	if (degeneratePolygon.IsValid())
+		return false;
+	curves.AddGeometry(compound.Clone());
+	if (curves.IsValid())
+		return false;
+	NN<Math::Geometry::CurvePolygon> openPolygon;
+	NEW_CLASSNN(openPolygon, Math::Geometry::CurvePolygon(0));
+	openPolygon->AddGeometry(arc.Clone());
+	surface.AddGeometry(openPolygon);
+	if (surface.IsValid())
+		return false;
+
+	Math::Geometry::Ellipse ellipse(0, Math::Coord2DDbl(0, 0), Math::Size2DDbl(1, 2));
+	Math::Geometry::Ellipse badEllipse(0, Math::Coord2DDbl(0, 0), Math::Size2DDbl(0, 2));
+	Math::Geometry::PieArea pie(0, Math::Coord2DDbl(0, 0), 1, 0, 1);
+	Math::Geometry::PieArea badPie(0, Math::Coord2DDbl(0, 0), -1, 0, 1);
+	Math::Geometry::VectorString text(0, CSTR("text"), Math::Coord2DDbl(0, 0), 0, 0, Media::DrawEngine::DRAW_POS_TOPLEFT);
+	Math::Geometry::VectorString badText(0, CSTR("text"), Math::Coord2DDbl(0, 0), nan, 0, Media::DrawEngine::DRAW_POS_TOPLEFT);
+	if (!ellipse.IsValid() || badEllipse.IsValid() || !pie.IsValid() || badPie.IsValid() || !text.IsValid() || badText.IsValid())
+		return false;
+	NN<Media::ImageList> images;
+	NN<Media::SharedImage> image;
+	NEW_CLASSNN(images, Media::ImageList(CSTR("test")));
+	NEW_CLASSNN(image, Media::SharedImage(images, nullptr));
+	Bool imageOK;
+	{
+		Math::Geometry::VectorImage vectorImage(0, image, Math::Coord2DDbl(0, 0), Math::Coord2DDbl(1, 1), Math::Coord2DDbl(1, 1), false, CSTR(""), 0, 0);
+		imageOK = vectorImage.IsValid();
+		vectorImage.SetHeight(inf);
+		imageOK = imageOK && !vectorImage.IsValid();
+		Math::Geometry::VectorImage badAnchor(0, image, Math::Coord2DDbl(0, 0), Math::Coord2DDbl(nan, 1), Math::Coord2DDbl(1, 1), true, CSTR(""), 0, 0);
+		imageOK = imageOK && !badAnchor.IsValid();
+	}
+	image.Delete();
+	return imageOK;
+}
+
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	return TestLargeVarUInt() && TestReader(false, false, false) && TestReader(true, false, false) &&
@@ -935,5 +1099,5 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		TestArcFlags(0x40, true, false) && TestArcFlags(0x20, false, false) &&
 		TestArcFlags(0x01, true, false) && TestArcFlags(0xc0, false, true) &&
 		TestArcFlags(0x81, false, true) && TestArcFlags(0xa0, false, false) &&
-		TestEllipsePolygon() && TestCurvedPolygonArea(false) && TestCurvedPolygonArea(true) && TestSimpleCurves() && TestRingValidity() ? 0 : 1;
+		TestEllipsePolygon() && TestCurvedPolygonArea(false) && TestCurvedPolygonArea(true) && TestSimpleCurves() && TestRingValidity() && TestVectorValidity() ? 0 : 1;
 }

@@ -19,6 +19,7 @@ namespace Math
 			virtual NN<Vector2D> CurveToLine() const;
 			virtual Bool InsideOrTouch(Math::Coord2DDbl coord) const;
 			virtual Bool HasCurve() const { return true; }
+			virtual Bool IsValid() const;
 		};
 	}
 }

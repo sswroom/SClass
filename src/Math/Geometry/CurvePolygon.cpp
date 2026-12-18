@@ -117,3 +117,57 @@ Bool Math::Geometry::CurvePolygon::InsideOrTouch(Math::Coord2DDbl coord) const
 	vec.Delete();
 	return inside;
 }
+
+Bool Math::Geometry::CurvePolygon::IsValid() const
+{
+	Data::ArrayIterator<NN<Vector2D>> it = this->Iterator();
+	while (it.HasNext())
+	{
+		NN<Vector2D> ring = it.Next();
+		if (!ring->IsValid())
+			return false;
+		VectorType type = ring->GetVectorType();
+		if (type == VectorType::CompoundCurve)
+		{
+			NN<CompoundCurve> curve = NN<CompoundCurve>::ConvertFrom(ring);
+			NN<LineString> first;
+			NN<LineString> last;
+			if (curve->GetCount() == 0 || !curve->GetItem(0).SetTo(first) ||
+				!curve->GetItem(curve->GetCount() - 1).SetTo(last) ||
+				first->GetPoint(0) != last->GetPoint(last->GetPointCount() - 1))
+				return false;
+			Bool hasArc = false;
+			Data::ArrayIterator<NN<LineString>> parts = curve->Iterator();
+			while (parts.HasNext())
+			{
+				if (parts.Next()->HasCurve())
+					hasArc = true;
+			}
+			if (!hasArc)
+			{
+				Data::ArrayListA<Math::Coord2DDbl> points;
+				curve->GetCoordinates(points);
+				LinearRing linearRing(this->srid, points.Arr(), points.GetCount(), nullptr, nullptr);
+				if (!linearRing.IsValid())
+					return false;
+			}
+		}
+		else if (type == VectorType::LineString || type == VectorType::CircularString)
+		{
+			NN<LineString> line = NN<LineString>::ConvertFrom(ring);
+			UIntOS count;
+			UnsafeArray<const Math::Coord2DDbl> points = line->GetPointListRead(count);
+			if (count == 0 || points[0] != points[count - 1])
+				return false;
+			if (type == VectorType::LineString)
+			{
+				LinearRing linearRing(this->srid, points, count, nullptr, nullptr);
+				if (!linearRing.IsValid())
+					return false;
+			}
+		}
+		else if (type != VectorType::LinearRing)
+			return false;
+	}
+	return true;
+}

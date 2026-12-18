@@ -1154,6 +1154,7 @@ MultiCurve.o: ../../src/Math/Geometry/MultiCurve.cpp
 MultiPoint.o: ../../src/Math/Geometry/MultiPoint.cpp
 MultiPolygon.o: ../../src/Math/Geometry/MultiPolygon.cpp
 MultiSurface.o: ../../src/Math/Geometry/MultiSurface.cpp
+PieArea.o: ../../src/Math/Geometry/PieArea.cpp
 Point.o: ../../src/Math/Geometry/Point.cpp
 PointM.o: ../../src/Math/Geometry/PointM.cpp
 PointZ.o: ../../src/Math/Geometry/PointZ.cpp

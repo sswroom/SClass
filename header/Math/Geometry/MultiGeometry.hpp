@@ -401,6 +401,17 @@ namespace Math
 				return updated;
 			}
 
+			virtual Bool IsValid() const
+			{
+				Data::ArrayIterator<NN<T>> it = this->geometries.Iterator();
+				while (it.HasNext())
+				{
+					if (!it.Next()->IsValid())
+						return false;
+				}
+				return true;
+			}
+
 		};
 	}
 }

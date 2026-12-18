@@ -609,6 +609,26 @@ Math::Coord2DDbl Math::Geometry::LineString::GetDisplayCenter() const
 	return Math::Coord2DDbl(xList.GetItem(xList.GetCount() >> 1), pt.y);
 }
 
+Bool Math::Geometry::LineString::IsValid() const
+{
+	if (this->nPoint == 0)
+		return true;
+	if (this->nPoint < 2)
+		return false;
+	Bool distinct = false;
+	UIntOS i = 0;
+	while (i < this->nPoint)
+	{
+		Math::Coord2DDbl pt = this->pointArr[i];
+		if (Math::IsNAN(pt.x) || Math::IsInfinity(pt.x) || Math::IsNAN(pt.y) || Math::IsInfinity(pt.y))
+			return false;
+		if (pt != this->pointArr[0])
+			distinct = true;
+		i++;
+	}
+	return distinct;
+}
+
 Math::Coord2DDbl Math::Geometry::LineString::GetPoint(UIntOS index) const
 {
 	if (index >= this->nPoint)

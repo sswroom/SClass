@@ -36,6 +36,7 @@ namespace Math
 			virtual Bool HasArea() const;
 			virtual UIntOS CalcHIntersacts(Double y, NN<Data::ArrayListNative<Double>> xList) const;
 			virtual Math::Coord2DDbl GetDisplayCenter() const;
+			virtual Bool IsValid() const;
 
 			Math::Coord2DDbl GetTL();
 			Math::Coord2DDbl GetBR();

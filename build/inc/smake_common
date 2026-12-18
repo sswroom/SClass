@@ -3423,6 +3423,7 @@ Math/Geometry/MultiPolygon.h:
 Math/Geometry/MultiSurface.h:
 @MultiSurface.o
 Math/Geometry/PieArea.h:
+@PieArea.o
 Math/Geometry/Point.h:
 @Point.o
 Math/Geometry/PointM.h:

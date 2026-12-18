@@ -19,6 +19,7 @@ namespace Math
 			UIntOS GetDrawPoints(NN<Data::ArrayListA<Math::Coord2DDbl>> ptList) const;
 			virtual Bool HasCurve() const { return true; }
 			virtual Optional<Vector2D> ToSimpleShape() const;
+			virtual Bool IsValid() const;
 		};
 	}
 }

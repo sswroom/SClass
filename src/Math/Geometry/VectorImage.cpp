@@ -357,6 +357,21 @@ Math::Coord2DDbl Math::Geometry::VectorImage::GetDisplayCenter() const
 	return this->GetCenter();
 }
 
+Bool Math::Geometry::VectorImage::IsValid() const
+{
+	return Vector2D::IsValid() &&
+		!Math::IsNAN(this->size.x) && !Math::IsInfinity(this->size.x) &&
+		!Math::IsNAN(this->size.y) && !Math::IsInfinity(this->size.y) &&
+		(!this->scnCoord || (!Math::IsNAN(this->br.x) && !Math::IsInfinity(this->br.x) &&
+			!Math::IsNAN(this->br.y) && !Math::IsInfinity(this->br.y))) &&
+		!Math::IsNAN(this->srcRect.min.x) && !Math::IsInfinity(this->srcRect.min.x) &&
+		!Math::IsNAN(this->srcRect.min.y) && !Math::IsInfinity(this->srcRect.min.y) &&
+		!Math::IsNAN(this->srcRect.max.x) && !Math::IsInfinity(this->srcRect.max.x) &&
+		!Math::IsNAN(this->srcRect.max.y) && !Math::IsInfinity(this->srcRect.max.y) &&
+		!Math::IsNAN(this->srcAlpha) && !Math::IsInfinity(this->srcAlpha) &&
+		(!this->hasHeight || (!Math::IsNAN(this->height) && !Math::IsInfinity(this->height)));
+}
+
 Optional<Text::String> Math::Geometry::VectorImage::GetSourceAddr() const
 {
 	return this->srcAddr;

@@ -93,3 +93,21 @@ Optional<Math::Geometry::Vector2D> Math::Geometry::CompoundCurve::ToSimpleShape(
 	NEW_CLASSNN(ls, Math::Geometry::LineString(this->srid, ptList.Arr(), ptList.GetCount(), nullptr, nullptr));
 	return ls;
 }
+
+Bool Math::Geometry::CompoundCurve::IsValid() const
+{
+	Data::ArrayIterator<NN<LineString>> it = this->Iterator();
+	Math::Coord2DDbl lastPt;
+	Bool hasLast = false;
+	while (it.HasNext())
+	{
+		NN<LineString> line = it.Next();
+		UIntOS count;
+		UnsafeArray<const Math::Coord2DDbl> points = line->GetPointListRead(count);
+		if (!line->IsValid() || count == 0 || (hasLast && lastPt != points[0]))
+			return false;
+		lastPt = points[count - 1];
+		hasLast = true;
+	}
+	return true;
+}

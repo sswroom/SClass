@@ -17,6 +17,7 @@ namespace Math
 			virtual NN<Math::Geometry::Vector2D> Clone() const;
 			virtual Bool HasCurve() const { return true; }
 			virtual Optional<Vector2D> ToSimpleShape() const;
+			virtual Bool IsValid() const;
 		};
 	}
 }

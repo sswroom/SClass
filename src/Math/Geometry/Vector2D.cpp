@@ -1,5 +1,6 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
+#include "Math/Math_C.h"
 #include "Math/Geometry/Vector2D.h"
 
 Double Math::Geometry::Vector2D::CalSqrDistance(Math::Coord2DDbl pt, OutParam<Math::Coord2DDbl> nearPt) const
@@ -10,6 +11,21 @@ Double Math::Geometry::Vector2D::CalSqrDistance(Math::Coord2DDbl pt, OutParam<Ma
 		return 0;
 	}
 	return this->CalBoundarySqrDistance(pt, nearPt);
+}
+
+Bool Math::Geometry::Vector2D::IsValid() const
+{
+	Data::ArrayListA<Math::Coord2DDbl> points;
+	this->GetCoordinates(points);
+	UIntOS i = 0;
+	while (i < points.GetCount())
+	{
+		Math::Coord2DDbl pt = points.GetItem(i);
+		if (Math::IsNAN(pt.x) || Math::IsInfinity(pt.x) || Math::IsNAN(pt.y) || Math::IsInfinity(pt.y))
+			return false;
+		i++;
+	}
+	return true;
 }
 
 Bool Math::Geometry::Vector2D::Contains(NN<Math::Geometry::Vector2D> vec) const

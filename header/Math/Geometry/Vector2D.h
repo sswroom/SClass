@@ -73,6 +73,9 @@ namespace Math
 			virtual Bool HasCurve() const { return false; }
 			virtual Optional<Vector2D> ToSimpleShape() const { return this->Clone(); }
 			virtual Bool FixError() { return false; }
+			// Checks XY coordinates and structure, not full polygon or collection topology.
+			// Empty spatial geometries are valid except for standalone LinearRing objects.
+			virtual Bool IsValid() const = 0;
 			Bool Contains(NN<Math::Geometry::Vector2D> vec) const;
 
 			UInt32 GetSRID() const { return this->srid; }

@@ -61,3 +61,19 @@ Optional<Math::Geometry::Vector2D> Math::Geometry::CircularString::ToSimpleShape
 	}
 	return nullptr;
 }
+
+Bool Math::Geometry::CircularString::IsValid() const
+{
+	if (this->nPoint == 0)
+		return true;
+	if (this->nPoint < 3 || (this->nPoint & 1) == 0 || !LineString::IsValid())
+		return false;
+	UIntOS i = 1;
+	while (i < this->nPoint)
+	{
+		if (this->pointArr[i] == this->pointArr[i - 1])
+			return false;
+		i++;
+	}
+	return true;
+}

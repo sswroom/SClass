@@ -36,7 +36,7 @@ namespace Math
 			Bool HasSelfCross() const;
 			// Requires a closed, simple ring with three distinct finite XY vertices.
 			// Consecutive duplicate points are allowed.
-			Bool IsValid() const;
+			virtual Bool IsValid() const;
 
 			static Double GetIntersactsCenter(NN<Data::ArrayListNative<Double>> vals);
 			static NN<LinearRing> CreateFromCircle(UInt32 srid, Math::Coord2DDbl center, Double radiusX, Double radiusY, UIntOS nPoints);

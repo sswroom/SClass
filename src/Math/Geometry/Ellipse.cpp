@@ -155,6 +155,14 @@ Math::Coord2DDbl Math::Geometry::Ellipse::GetDisplayCenter() const
 	return this->GetCenter();
 }
 
+Bool Math::Geometry::Ellipse::IsValid() const
+{
+	return !Math::IsNAN(this->tl.x) && !Math::IsInfinity(this->tl.x) &&
+		!Math::IsNAN(this->tl.y) && !Math::IsInfinity(this->tl.y) &&
+		this->size.x > 0 && !Math::IsInfinity(this->size.x) &&
+		this->size.y > 0 && !Math::IsInfinity(this->size.y);
+}
+
 Math::Coord2DDbl Math::Geometry::Ellipse::GetTL()
 {
 	return this->tl;

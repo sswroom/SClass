@@ -44,6 +44,7 @@ namespace Math
 			virtual Bool HasArea() const;
 			virtual UIntOS CalcHIntersacts(Double y, NN<Data::ArrayListNative<Double>> xList) const;
 			virtual Math::Coord2DDbl GetDisplayCenter() const;
+			virtual Bool IsValid() const;
 
 			UnsafeArray<Math::Coord2DDbl> GetPointList(OutParam<UIntOS> nPoint) { nPoint.Set(this->nPoint); return this->pointArr; }
 			UnsafeArray<const Math::Coord2DDbl> GetPointListRead(OutParam<UIntOS> nPoint) const { nPoint.Set(this->nPoint); return this->pointArr; }
