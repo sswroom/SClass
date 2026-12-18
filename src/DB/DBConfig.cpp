@@ -185,6 +185,7 @@ Optional<DB::DBTool> DB::DBConfig::LoadFromConfig(NN<Net::TCPClientFactory> clif
 		NN<Text::String> database;
 		NN<Text::String> userName;
 		NN<Text::String> password;
+		Bool utf8mb4 = false;
 		if (!cfg->GetCateValue(category, CSTR("MySQLServer")).SetTo(serverHost))
 		{
 			log->LogMessage(CSTR("MySQLServer is missing"), IO::LogHandler::LogLevel::Error);
@@ -214,7 +215,11 @@ Optional<DB::DBTool> DB::DBConfig::LoadFromConfig(NN<Net::TCPClientFactory> clif
 			log->LogMessage(CSTR("MySQLPassword is missing"), IO::LogHandler::LogLevel::Error);
 			return nullptr;
 		}
-		if (!Net::MySQLTCPClient::CreateDBTool(clif, nullptr, serverHost->ToCString(), port, database->ToCString(), userName->ToCString(), password->ToCString(), log, logPrefix).SetTo(db))
+		if (cfg->GetCateValue(category, CSTR("MySQLUTF8MB4")).SetTo(portStr))
+		{
+			utf8mb4 = portStr->v[0] == 't' || portStr->v[0] == 'T' || (portStr->ToInt32() != 0);
+		}
+		if (!Net::MySQLTCPClient::CreateDBTool(clif, nullptr, serverHost->ToCString(), port, database->ToCString(), userName->ToCString(), password->ToCString(), log, utf8mb4, logPrefix).SetTo(db))
 		{
 			log->LogMessage(CSTR("Error in connecting to MySQL database"), IO::LogHandler::LogLevel::Error);
 			return nullptr;

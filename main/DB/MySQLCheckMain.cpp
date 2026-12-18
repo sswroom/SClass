@@ -162,7 +162,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	else
 	{
 		Optional<Net::SSLEngine> ssl = Net::SSLEngineFactory::Create(clif, true);
-		NEW_CLASSNN(cli, Net::MySQLTCPClient(clif, ssl, addr, port, Text::String::OrEmpty(mysqlUser), Text::String::OrEmpty(mysqlPassword), nullptr));
+		NEW_CLASSNN(cli, Net::MySQLTCPClient(clif, ssl, addr, port, Text::String::OrEmpty(mysqlUser), Text::String::OrEmpty(mysqlPassword), nullptr, false));
 		if (cli->IsError())
 		{
 			console.WriteLine(CSTR("Error in connecting to MySQL server"));

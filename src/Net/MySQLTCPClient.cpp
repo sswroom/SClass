@@ -2327,7 +2327,7 @@ void Net::MySQLTCPClient::SendStmtClose(UInt32 stmtId)
 	}
 }
 
-Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, NN<Text::String> userName, NN<Text::String> password, Optional<Text::String> database) : DB::DBConn(CSTR("MySQLTCPClient"))
+Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, NN<Text::String> userName, NN<Text::String> password, Optional<Text::String> database, Bool utf8mb4) : DB::DBConn(CSTR("MySQLTCPClient"))
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -2346,6 +2346,7 @@ Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net
 	this->userName = userName->Clone();
 	this->password = password->Clone();
 	this->database = Text::String::CopyOrNull(database);
+	this->utf8mb4 = utf8mb4;
 	this->cmdSeqNum = 0;
 	this->cmdTCPReader = nullptr;
 	this->cmdBinReader = nullptr;
@@ -2355,7 +2356,7 @@ Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net
 	this->Reconnect();
 }
 
-Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Text::CStringNN userName, Text::CStringNN password, Text::CString database) : DB::DBConn(CSTR("MySQLTCPClient"))
+Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Text::CStringNN userName, Text::CStringNN password, Text::CString database, Bool utf8mb4) : DB::DBConn(CSTR("MySQLTCPClient"))
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -2367,6 +2368,7 @@ Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net
 	this->mode = ClientMode::Handshake;
 	this->svrVer = nullptr;
 	this->axisAware = false;
+	this->utf8mb4 = utf8mb4;
 	this->connId = 0;
 	this->authPluginDataSize = 0;
 	this->svrCap = 0;
@@ -2411,7 +2413,7 @@ Net::MySQLTCPClient::~MySQLTCPClient()
 
 DB::SQLType Net::MySQLTCPClient::GetSQLType() const
 {
-	return DB::SQLType::MySQL;
+	return this->utf8mb4 ? DB::SQLType::MySQLU8MB4 : DB::SQLType::MySQL;
 }
 
 Bool Net::MySQLTCPClient::IsAxisAware() const
@@ -2879,6 +2881,11 @@ void Net::MySQLTCPClient::SetReleaseSSL(Bool releaseSSL)
 	this->releaseSSL = releaseSSL;
 }
 
+Bool Net::MySQLTCPClient::UseUTF8MB4() const
+{
+	return this->utf8mb4;
+}
+
 NN<const Net::SocketUtil::AddressInfo> Net::MySQLTCPClient::GetConnAddr() const
 {
 	return this->addr;
@@ -2909,14 +2916,14 @@ UInt16 Net::MySQLTCPClient::GetDefaultPort()
 	return 3306;
 }
 
-Optional<DB::DBTool> Net::MySQLTCPClient::CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::String> serverName, UInt16 port, Optional<Text::String> dbName, NN<Text::String> uid, NN<Text::String> pwd, NN<IO::LogTool> log, Text::CString logPrefix)
+Optional<DB::DBTool> Net::MySQLTCPClient::CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::String> serverName, UInt16 port, Optional<Text::String> dbName, NN<Text::String> uid, NN<Text::String> pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix)
 {
 	NN<Net::MySQLTCPClient> conn;
 	NN<DB::DBTool> db;
 	Net::SocketUtil::AddressInfo addr;
 	if (clif->GetSocketFactory()->DNSResolveIP(serverName->ToCString(), addr))
 	{
-		NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, ssl, addr, port, uid, pwd, dbName));
+		NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, ssl, addr, port, uid, pwd, dbName, utf8mb4));
 		if (conn->IsError() == 0)
 		{
 			NEW_CLASSNN(db, DB::DBTool(conn, true, log, logPrefix));
@@ -2941,14 +2948,14 @@ Optional<DB::DBTool> Net::MySQLTCPClient::CreateDBTool(NN<Net::TCPClientFactory>
 	}
 }
 
-Optional<DB::DBTool> Net::MySQLTCPClient::CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN serverName, UInt16 port, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Text::CString logPrefix)
+Optional<DB::DBTool> Net::MySQLTCPClient::CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN serverName, UInt16 port, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix)
 {
 	NN<Net::MySQLTCPClient> conn;
 	NN<DB::DBTool> db;
 	Net::SocketUtil::AddressInfo addr;
 	if (clif->GetSocketFactory()->DNSResolveIP(serverName, addr))
 	{
-		NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, ssl, addr, port, uid, pwd, dbName));
+		NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, ssl, addr, port, uid, pwd, dbName, utf8mb4));
 		if (conn->IsError() == 0)
 		{
 			NEW_CLASSNN(db, DB::DBTool(conn, true, log, logPrefix));

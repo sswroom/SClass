@@ -2,6 +2,7 @@
 #define _SM_SSWR_AVIREAD_AVIRMYSQLCONNFORM
 #include "SSWR/AVIRead/AVIRCore.h"
 #include "UI/GUIButton.h"
+#include "UI/GUICheckBox.h"
 #include "UI/GUIForm.h"
 #include "UI/GUILabel.h"
 #include "UI/GUITextBox.h"
@@ -23,6 +24,8 @@ namespace SSWR
 			NN<UI::GUITextBox> txtPWD;
 			NN<UI::GUILabel> lblDatabase;
 			NN<UI::GUITextBox> txtDatabase;
+			NN<UI::GUILabel> lblUTF8MB4;
+			NN<UI::GUICheckBox> chkUTF8MB4;
 			NN<UI::GUIButton> btnOK;
 			NN<UI::GUIButton> btnCancel;
 

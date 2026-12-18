@@ -71,7 +71,15 @@ DB::ReadingDBTool::ReadingDBTool(NN<DB::DBConn> db, Bool needRelease, NN<IO::Log
 		this->AddLogMsgC(CSTR("Server type is MSSQL"), IO::LogHandler::LogLevel::Command);
 		break;
 	case DB::SQLType::MySQL:
-		this->AddLogMsgC(CSTR("Server type is MySQL"), IO::LogHandler::LogLevel::Command);
+	case DB::SQLType::MySQLU8MB4:
+		if (this->sqlType == DB::SQLType::MySQLU8MB4)
+		{
+			this->AddLogMsgC(CSTR("Server type is MySQL (UTF8MB4 enabled)"), IO::LogHandler::LogLevel::Command);
+		}
+		else
+		{
+			this->AddLogMsgC(CSTR("Server type is MySQL"), IO::LogHandler::LogLevel::Command);
+		}
 		if (this->axisAware)
 		{
 			this->AddLogMsgC(CSTR("DB is Axis-Aware"), IO::LogHandler::LogLevel::Command);
@@ -852,6 +860,7 @@ UIntOS DB::ReadingDBTool::GetDatabaseNames(NN<Data::ArrayListStringNN> arr)
 			return 0;
 		}
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 		if (this->ExecuteReader(CSTR("show databases")).SetTo(r))
 		{
 			UIntOS ret = 0;

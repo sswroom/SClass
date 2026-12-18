@@ -106,6 +106,7 @@ void DB::SQLGenerator::AppendColType(DB::SQLType sqlType, NN<DB::SQLBuilder> sql
 	switch (sqlType)
 	{
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 		switch (colType)
 		{
 		case DB::DBUtil::CT_UTF8Char:

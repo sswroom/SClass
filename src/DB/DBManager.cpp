@@ -140,6 +140,10 @@ Bool DB::DBManager::GetConnStr(NN<DB::DBTool> db, NN<Text::StringBuilderUTF8> co
 
 			connStr->AppendC(UTF8STRC(";PWD="));
 			connStr->Append(mysql->GetConnPWD());
+			if (mysql->UseUTF8MB4())
+			{
+				connStr->AppendC(UTF8STRC(";UTF8MB4=1"));
+			}
 			return true;
 		}
 		break;
@@ -412,6 +416,7 @@ Optional<DB::ReadingDB> DB::DBManager::OpenConn(Text::CStringNN connStr, NN<IO::
 		Optional<Text::String> uid = nullptr;
 		Optional<Text::String> pwd = nullptr;
 		Optional<Text::String> schema = nullptr;
+		Bool utf8mb4 = false;
 		addr.addrType = Net::AddrType::Unknown;
 		UIntOS cnt;
 		sb.Append(connStr.Substring(9));
@@ -443,6 +448,10 @@ Optional<DB::ReadingDB> DB::DBManager::OpenConn(Text::CStringNN connStr, NN<IO::
 				OPTSTR_DEL(schema);
 				schema = Text::String::New(sarr[0].v + 9, sarr[0].leng - 9);
 			}
+			else if (sarr[0].StartsWithICase(UTF8STRC("UTF8MB4=")))
+			{
+				utf8mb4 = (Text::StrToInt32(sarr[0].v + 8) != 0);
+			}
 			if (cnt != 2)
 			{
 				break;
@@ -454,7 +463,7 @@ Optional<DB::ReadingDB> DB::DBManager::OpenConn(Text::CStringNN connStr, NN<IO::
 		NN<Text::String> pwdStr;
 		if (uid.SetTo(uidStr) && pwd.SetTo(pwdStr))
 		{
-			NEW_CLASSOPT(cli, Net::MySQLTCPClient(clif, ssl, addr, port, uidStr, pwdStr, schema));
+			NEW_CLASSOPT(cli, Net::MySQLTCPClient(clif, ssl, addr, port, uidStr, pwdStr, schema, utf8mb4));
 		}
 		OPTSTR_DEL(uid);
 		OPTSTR_DEL(pwd);

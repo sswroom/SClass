@@ -75,6 +75,7 @@ namespace Net
 		Optional<MySQLTCPReader> cmdTCPReader;
 		Optional<MySQLTCPBinaryReader> cmdBinReader;
 		CmdResultType cmdResultType;
+		Bool utf8mb4;
 
 		static UInt32 __stdcall RecvThread(AnyType userObj);
 		void SetLastError(Text::CStringNN errMsg);
@@ -82,8 +83,8 @@ namespace Net
 		void SendExecuteStmt(UInt32 stmtId);
 		void SendStmtClose(UInt32 stmtId);
 	public:
-		MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, NN<Text::String> userName, NN<Text::String> password, Optional<Text::String> database);
-		MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Text::CStringNN userName, Text::CStringNN password, Text::CString database);
+		MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, NN<Text::String> userName, NN<Text::String> password, Optional<Text::String> database, Bool utf8mb4);
+		MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Text::CStringNN userName, Text::CStringNN password, Text::CString database, Bool utf8mb4);
 		virtual ~MySQLTCPClient();
 
 		virtual DB::SQLType GetSQLType() const;
@@ -120,6 +121,7 @@ namespace Net
 		UInt32 GetServerCap() const;
 		UInt16 GetServerCS() const;
 		void SetReleaseSSL(Bool releaseSSL);
+		Bool UseUTF8MB4() const;
 
 		NN<const Net::SocketUtil::AddressInfo> GetConnAddr() const;
 		UInt16 GetConnPort() const;
@@ -128,8 +130,8 @@ namespace Net
 		NN<Text::String> GetConnPWD() const;
 
 		static UInt16 GetDefaultPort();
-		static Optional<DB::DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::String> serverName, UInt16 port, Optional<Text::String> dbName, NN<Text::String> uid, NN<Text::String> pwd, NN<IO::LogTool> log, Text::CString logPrefix);
-		static Optional<DB::DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN serverName, UInt16 port, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Text::CString logPrefix);
+		static Optional<DB::DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::String> serverName, UInt16 port, Optional<Text::String> dbName, NN<Text::String> uid, NN<Text::String> pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix);
+		static Optional<DB::DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN serverName, UInt16 port, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix);
 	};
 }
 #endif

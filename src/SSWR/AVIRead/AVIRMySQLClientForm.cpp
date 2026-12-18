@@ -83,7 +83,7 @@ void __stdcall SSWR::AVIRead::AVIRMySQLClientForm::OnStartClicked(AnyType userOb
 	}
 	
 	me->cliConnected = false;
-	NEW_CLASSNN(cli, Net::MySQLTCPClient(me->core->GetTCPClientFactory(), me->ssl, addr, port, sbUser.ToCString(), sbPwd.ToCString(), sDatabase));
+	NEW_CLASSNN(cli, Net::MySQLTCPClient(me->core->GetTCPClientFactory(), me->ssl, addr, port, sbUser.ToCString(), sbPwd.ToCString(), sDatabase, me->chkUTF8MB4->IsChecked()));
 	if (cli->IsError())
 	{
 		sbUser.ClearStr();
@@ -298,13 +298,17 @@ SSWR::AVIRead::AVIRMySQLClientForm::AVIRMySQLClientForm(Optional<UI::GUIClientCo
 	this->lblDatabase->SetRect(4, 100, 100, 23, false);
 	this->txtDatabase = ui->NewTextBox(this->tpControl, CSTR(""));
 	this->txtDatabase->SetRect(104, 100, 200, 23, false);
+	this->lblUTF8MB4 = ui->NewLabel(this->tpControl, CSTR("UTF8MB4"));
+	this->lblUTF8MB4->SetRect(4, 124, 100, 23, false);
+	this->chkUTF8MB4 = ui->NewCheckBox(this->tpControl, CSTR("Enable"), false);
+	this->chkUTF8MB4->SetRect(104, 124, 100, 23, false);
 	this->btnStart = ui->NewButton(this->tpControl, CSTR("Start"));
-	this->btnStart->SetRect(104, 124, 75, 23, false);
+	this->btnStart->SetRect(104, 148, 75, 23, false);
 	this->btnStart->HandleButtonClick(OnStartClicked, this);
 	this->lblStatus = ui->NewLabel(this->tpControl, CSTR("Status"));
-	this->lblStatus->SetRect(4, 148, 100, 23, false);
+	this->lblStatus->SetRect(4, 172, 100, 23, false);
 	this->txtStatus = ui->NewTextBox(this->tpControl, CSTR("Not connected"));
-	this->txtStatus->SetRect(104, 148, 150, 23, false);
+	this->txtStatus->SetRect(104, 172, 150, 23, false);
 	this->txtStatus->SetReadOnly(true);
 
 	this->tpInfo = this->tcMain->AddTabPage(CSTR("Info"));

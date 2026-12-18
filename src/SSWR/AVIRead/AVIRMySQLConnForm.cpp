@@ -32,7 +32,7 @@ void __stdcall SSWR::AVIRead::AVIRMySQLConnForm::OnOKClicked(AnyType userObj)
 		me->ui->ShowMsgOK(CSTR("Error in resolving server host"), CSTR("MySQL Connection"), me);
 		return;
 	}
-	NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, me->ssl, addr, port, sb2.ToCString(), sb3.ToCString(), sb4.ToCString()));
+	NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, me->ssl, addr, port, sb2.ToCString(), sb3.ToCString(), sb4.ToCString(), me->chkUTF8MB4->IsChecked()));
 	if (conn->IsError())
 	{
 		conn.Delete();
@@ -83,11 +83,15 @@ SSWR::AVIRead::AVIRMySQLConnForm::AVIRMySQLConnForm(Optional<UI::GUIClientContro
 	this->lblDatabase->SetRect(4, 100, 100, 23, false);
 	this->txtDatabase = ui->NewTextBox(*this, CSTR(""));
 	this->txtDatabase->SetRect(104, 100, 200, 23, false);
+	this->lblUTF8MB4 = ui->NewLabel(*this, CSTR("UTF8MB4"));
+	this->lblUTF8MB4->SetRect(4, 124, 100, 23, false);
+	this->chkUTF8MB4 = ui->NewCheckBox(*this, CSTR("Enabled"), false);
+	this->chkUTF8MB4->SetRect(104, 124, 200, 23, false);
 	this->btnOK = ui->NewButton(*this, CSTR("OK"));
-	this->btnOK->SetRect(104, 128, 75, 23, false);
+	this->btnOK->SetRect(104, 148, 75, 23, false);
 	this->btnOK->HandleButtonClick(OnOKClicked, this);
 	this->btnCancel = ui->NewButton(*this, CSTR("Cancel"));
-	this->btnCancel->SetRect(184, 128, 75, 23, false);
+	this->btnCancel->SetRect(184, 148, 75, 23, false);
 	this->btnCancel->HandleButtonClick(OnCancelClicked, this);
 
 	this->SetDefaultButton(this->btnOK);

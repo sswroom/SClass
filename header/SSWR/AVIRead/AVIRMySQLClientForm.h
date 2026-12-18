@@ -3,6 +3,7 @@
 #include "Net/MySQLTCPClient.h"
 #include "SSWR/AVIRead/AVIRCore.h"
 #include "UI/GUIButton.h"
+#include "UI/GUICheckBox.h"
 #include "UI/GUIForm.h"
 #include "UI/GUILabel.h"
 #include "UI/GUIListView.h"
@@ -36,6 +37,8 @@ namespace SSWR
 			NN<UI::GUITextBox> txtPassword;
 			NN<UI::GUILabel> lblDatabase;
 			NN<UI::GUITextBox> txtDatabase;
+			NN<UI::GUILabel> lblUTF8MB4;
+			NN<UI::GUICheckBox> chkUTF8MB4;
 			NN<UI::GUIButton> btnStart;
 			NN<UI::GUILabel> lblStatus;
 			NN<UI::GUITextBox> txtStatus;

@@ -20,6 +20,7 @@ void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UI
 			sql->AppendCmdC(CSTR("(current_timestamp(3) at time zone 'utc')"));
 			break;
 		case DB::SQLType::MySQL:
+		case DB::SQLType::MySQLU8MB4:
 			sql->AppendCmdC(CSTR("utc_timestamp("));
 			sql->AppendUInt32((UInt32)colSize);
 			sql->AppendCmdC(CSTR(")"));
@@ -43,6 +44,7 @@ void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UI
 			sql->AppendStrC(CSTR("getdate()"));
 			break;
 		case DB::SQLType::MySQL:
+		case DB::SQLType::MySQLU8MB4:
 			sql->AppendCmdC(CSTR("now("));
 			sql->AppendUInt32((UInt32)colSize);
 			sql->AppendCmdC(CSTR(")"));

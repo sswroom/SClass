@@ -109,6 +109,93 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 		*sptr = 0;
 		return sptr;
 	}
+	else if (sqlType == DB::SQLType::MySQLU8MB4)
+	{
+		sptr = sqlstr;
+		*sptr++ = '\'';
+		while ((c = *val++) != 0)
+		{
+			if (c == '\\')
+			{
+				*sptr++ = '\\';
+				*sptr++ = '\\';
+			}
+			else if (c == '\'')
+			{
+				*sptr++ = '\\';
+				*sptr++ = '\'';
+			}
+			else if (c == '\"')
+			{
+				*sptr++ = '\\';
+				*sptr++ = '"';
+			}
+			else if (c == '\r')
+			{
+				*sptr++ = '\\';
+				*sptr++ = 'r';
+			}
+			else if (c == '\n')
+			{
+				*sptr++ = '\\';
+				*sptr++ = 'n';
+			}
+			else if (c == '\t')
+			{
+				*sptr++ = '\\';
+				*sptr++ = 't';
+			}
+			else if (c == '\b')
+			{
+				*sptr++ = '\\';
+				*sptr++ = 'b';
+			}
+			else if (c == 26)
+			{
+				*sptr++ = '\\';
+				*sptr++ = 'Z';
+			}
+			else if ((c & 0x80) == 0)
+			{
+				*sptr++ = c;
+			}
+			else if ((c & 0xe0) == 0xc0)
+			{
+				*sptr++ = c;
+				*sptr++ = *val++;
+			}
+			else if ((c & 0xf0) == 0xe0)
+			{
+				*sptr++ = c;
+				*sptr++ = *val++;
+				*sptr++ = *val++;
+			}
+			else if ((c & 0xf8) == 0xf0)
+			{
+				*sptr++ = c;
+				*sptr++ = *val++;
+				*sptr++ = *val++;
+				*sptr++ = *val++;
+			}
+			else if ((c & 0xfc) == 0xf8)
+			{
+				*sptr++ = '?';
+				val += 4;
+			}
+			else if ((c & 0xfe) == 0xfc)
+			{
+				*sptr++ = '?';
+				val += 5;
+			}
+			else
+			{
+				*sptr++ = '?';
+			}
+		}
+		*sptr++ = '\'';
+		*sptr = 0;
+		return sptr;
+	}
 	else if (sqlType == DB::SQLType::SQLite)
 	{
 		sptr = sqlstr;
@@ -502,6 +589,79 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 		}
 		leng += 2;
 		return leng;
+	}
+	else if (sqlType == DB::SQLType::MySQLU8MB4)
+	{
+		while ((c = *val++) != 0)
+		{
+			if (c == '\\')
+			{
+				leng += 2;
+			}
+			else if (c == '\'')
+			{
+				leng += 2;
+			}
+			else if (c == '\"')
+			{
+				leng += 2;
+			}
+			else if (c == '\r')
+			{
+				leng += 2;
+			}
+			else if (c == '\n')
+			{
+				leng += 2;
+			}
+			else if (c == '\t')
+			{
+				leng += 2;
+			}
+			else if (c == '\b')
+			{
+				leng += 2;
+			}
+			else if (c == 26)
+			{
+				leng += 2;
+			}
+			else if ((c & 0x80) == 0)
+			{
+				leng += 1;
+			}
+			else if ((c & 0xe0) == 0xc0)
+			{
+				leng += 2;
+				val += 1;
+			}
+			else if ((c & 0xf0) == 0xe0)
+			{
+				leng += 3;
+				val += 2;
+			}
+			else if ((c & 0xf8) == 0xf0)
+			{
+				leng += 4;
+				val += 3;
+			}
+			else if ((c & 0xfc) == 0xf8)
+			{
+				leng += 1;
+				val += 4;
+			}
+			else if ((c & 0xfe) == 0xfc)
+			{
+				leng += 1;
+				val += 5;
+			}
+			else
+			{
+				leng += 1;
+			}
+		}
+		leng += 2;
+		return leng;		
 	}
 	else if (sqlType == DB::SQLType::SQLite)
 	{
@@ -1421,6 +1581,7 @@ UIntOS DB::DBUtil::SDBTSLeng(const Data::Timestamp &ts, SQLType sqlType)
 	case DB::SQLType::SQLite:
 		return 25;
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 		return 28;
 	case DB::SQLType::PostgreSQL:
 		return 33;
@@ -1516,6 +1677,7 @@ UIntOS DB::DBUtil::SDBDateLeng(const Data::Date &d, SQLType sqlType)
 	case DB::SQLType::SQLite:
 		return 12;
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 		return 12;
 	case DB::SQLType::PostgreSQL:
 		return 12;
@@ -1934,6 +2096,7 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBColUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 	switch (sqlType)
 	{
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 		sptr = sqlstr;
 		*sptr++ = '`';
 		while ((c = *colName++) != 0)
@@ -2048,6 +2211,7 @@ UIntOS DB::DBUtil::SDBColUTF8Leng(UnsafeArray<const UTF8Char> colName, DB::SQLTy
 	switch (sqlType)
 	{
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 		while ((c = *colName++) != 0)
 		{
 			if (c == '`')
@@ -3110,6 +3274,8 @@ Text::CStringNN DB::SQLTypeGetName(SQLType val)
 		return CSTR("MSSQL");
 	case SQLType::MySQL:
 		return CSTR("MySQL");
+	case SQLType::MySQLU8MB4:
+		return CSTR("MySQLU8MB4");
 	case SQLType::Oracle:
 		return CSTR("Oracle");
 	case SQLType::Access:

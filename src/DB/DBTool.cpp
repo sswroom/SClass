@@ -202,6 +202,7 @@ Bool DB::DBTool::CreateDatabase(Text::CStringNN databaseName, const Collation *c
 	switch (this->sqlType)
 	{
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 	case DB::SQLType::MSSQL:
 	case DB::SQLType::Oracle:
 	case DB::SQLType::Access:
@@ -228,6 +229,7 @@ Bool DB::DBTool::DeleteDatabase(Text::CStringNN databaseName)
 	{
 	case DB::SQLType::MSSQL:
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 	case DB::SQLType::Oracle:
 	case DB::SQLType::Access:
 	case DB::SQLType::SQLite:
@@ -259,6 +261,7 @@ Bool DB::DBTool::CreateSchema(Text::CStringNN schemaName)
 		return this->ExecuteNonQuery(sql.ToCString()) >= -1;
 	}
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 	case DB::SQLType::Oracle:
 	case DB::SQLType::SQLite:
 	case DB::SQLType::MDBTools:
@@ -267,7 +270,7 @@ Bool DB::DBTool::CreateSchema(Text::CStringNN schemaName)
 	case DB::SQLType::Unknown:
 	default:
 		this->lastErrMsg.ClearStr();
-		this->lastErrMsg.AppendC(UTF8STRC("Delete schema is not supported"));
+		this->lastErrMsg.AppendC(UTF8STRC("Create schema is not supported"));
 		return false;
 	}
 }
@@ -284,6 +287,7 @@ Bool DB::DBTool::DeleteSchema(Text::CStringNN schemaName)
 		return this->ExecuteNonQuery(sql.ToCString()) >= -1;
 	}
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 	case DB::SQLType::Oracle:
 	case DB::SQLType::SQLite:
 	case DB::SQLType::MDBTools:

@@ -36,6 +36,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 	switch (this->GetSQLType())
 	{
 	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
 	{
 		IntOS i = 4;
 		Optional<DB::DBReader> tmpr = nullptr;

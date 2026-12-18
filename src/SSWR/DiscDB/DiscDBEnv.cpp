@@ -153,7 +153,7 @@ SSWR::DiscDB::DiscDBEnv::DiscDBEnv()
 				Text::String::OrEmpty(cfg->GetValue(CSTR("MySQLDB"))),
 				Text::String::OrEmpty(cfg->GetValue(CSTR("UID"))),
 				Text::String::OrEmpty(cfg->GetValue(CSTR("PWD"))),
-				this->log, CSTR("DB: "));
+				this->log, false, CSTR("DB: "));
 		}
 		else if (cfg->GetValue(CSTR("MDBFile")).SetTo(str))
 		{

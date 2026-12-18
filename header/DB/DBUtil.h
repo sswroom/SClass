@@ -40,6 +40,7 @@ namespace DB
 		Unknown,
 		MSSQL,
 		MySQL,
+		MySQLU8MB4,
 		Oracle,
 		Access,
 		SQLite,

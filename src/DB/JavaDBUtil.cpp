@@ -373,7 +373,17 @@ Optional<DB::DBTool> DB::JavaDBUtil::OpenJDBC(NN<Text::String> url, Optional<Tex
 			}
 			return nullptr;
 		}
-		Optional<DB::DBTool> db = Net::MySQLTCPClient::CreateDBTool(clif, nullptr, host, port, database, userName, pwd, log, LOGPREFIX);
+		Bool utf8mb4 = false;
+		UIntOS i = url->IndexOf(CSTR("characterEncoding="));
+		if (i != INVALID_INDEX)
+		{
+			i += 18;
+			if (url->StartsWithICase(i + 18, UTF8STRC("UTF-8")))
+			{
+				utf8mb4 = true;
+			}
+		}
+		Optional<DB::DBTool> db = Net::MySQLTCPClient::CreateDBTool(clif, nullptr, host, port, database, userName, pwd, log, utf8mb4, LOGPREFIX);
 		host->Release();
 		OPTSTR_DEL(database);
 		return db;
