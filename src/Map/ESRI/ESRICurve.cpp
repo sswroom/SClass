@@ -110,7 +110,7 @@ NN<Math::Geometry::Vector2D> Map::ESRI::ESRICurve::CreatePart(UIntOS start, UInt
 			{
 				NN<BezierCurveInfo> bezier = NN<BezierCurveInfo>::ConvertFrom(curve);
 				Data::ArrayListA<Math::Coord2DDbl> bezierPts;
-				Math::GeometryTool::BezierCurveToLine(this->ptList.GetItem(i), bezier->point1, bezier->point2, this->ptList.GetItem(i + 1), 10, bezierPts);
+				Math::GeometryTool::BezierCurveToLine(this->ptList.GetItem(i), bezier->point1, bezier->point2, this->ptList.GetItem(i + 1), ring ? 100 : 10, bezierPts);
 				UIntOS j = 1;
 				while (j + 1 < bezierPts.GetCount())
 				{
@@ -171,8 +171,8 @@ NN<Math::Geometry::Vector2D> Map::ESRI::ESRICurve::CreatePart(UIntOS start, UInt
 						}
 						else
 						{
-							// At most five degrees per chord, independent of coordinate units.
-							UIntOS steps = (UIntOS)Math_Ceil(Math_Abs(sweep) * 36 / Math::PI);
+							// Polygon areas need finer chords than line geometries.
+							UIntOS steps = (UIntOS)Math_Ceil(ring ? Math_Abs(sweep) / 0.001 : Math_Abs(sweep) * 36 / Math::PI);
 							if (steps < 2) steps = 2;
 							UIntOS j = 1;
 							while (j < steps)

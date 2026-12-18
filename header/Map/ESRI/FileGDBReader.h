@@ -32,7 +32,8 @@ namespace Map
 			UIntOS indexCnt;
 			UIntOS indexNext;
 			Data::ByteBuffer indexBuff;
-			
+
+			static Bool HasMissingM(Data::ByteArrayR data, UIntOS ofst, UIntOS nPoints, UIntOS nCurves);
 			UIntOS GetFieldIndex(UIntOS colIndex);
 		public:
 			FileGDBReader(NN<IO::StreamData> fd, UInt64 ofst, NN<FileGDBTableInfo> tableInfo, Optional<Data::ArrayListStringNN> columnNames, UIntOS dataOfst, UIntOS maxCnt, Optional<Data::QueryConditions> conditions, UInt32 maxRowSize, Int8 tzQhr);

@@ -63,6 +63,7 @@ namespace Math
 		WKBReader(UInt32 srid);
 		~WKBReader();
 
+		// Embedded EWKB SRIDs are inherited by child geometries unless overridden; point M values are not retained.
 		Optional<Math::Geometry::Vector2D> ParseWKB(UnsafeArray<const UInt8> wkb, UIntOS wkbLen, OptOut<UIntOS> sizeUsed);
 	};
 }

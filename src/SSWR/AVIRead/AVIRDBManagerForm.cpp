@@ -21,6 +21,7 @@
 #include "SSWR/AVIRead/AVIRDBCopyTablesForm.h"
 #include "SSWR/AVIRead/AVIRDBExportForm.h"
 #include "SSWR/AVIRead/AVIRDBManagerForm.h"
+#include "SSWR/AVIRead/AVIRDBVerifyGeometryForm.h"
 #include "SSWR/AVIRead/AVIRMySQLConnForm.h"
 #include "SSWR/AVIRead/AVIRMSSQLConnForm.h"
 #include "SSWR/AVIRead/AVIRODBCDSNForm.h"
@@ -50,6 +51,7 @@ typedef enum
 
 	MNU_SCHEMA_NEW,
 	MNU_SCHEMA_DELETE,
+	MNU_SCHEMA_VERIFY_GEOMETRY,
 
 	MNU_TABLE_JAVA,
 	MNU_TABLE_CPP_HEADER,
@@ -1620,6 +1622,7 @@ SSWR::AVIRead::AVIRDBManagerForm::AVIRDBManagerForm(Optional<UI::GUIClientContro
 	NEW_CLASSNN(this->mnuSchema, UI::GUIPopupMenu());
 	this->mnuSchema->AddItem(CSTR("New"), MNU_SCHEMA_NEW, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	this->mnuSchema->AddItem(CSTR("Delete"), MNU_SCHEMA_DELETE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	this->mnuSchema->AddItem(CSTR("Verify Geometries"), MNU_SCHEMA_VERIFY_GEOMETRY, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 
 	NEW_CLASSNN(this->mnuTable, UI::GUIPopupMenu());
 	this->mnuTable->AddItem(CSTR("Copy as Java Entity"), MNU_TABLE_JAVA, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
@@ -1862,6 +1865,30 @@ void SSWR::AVIRead::AVIRDBManagerForm::EventMenuClicked(UInt16 cmdId)
 							this->ui->ShowMsgOK(sb.ToCString(), CSTR("DB Manager"), this);
 						}
 					}
+				}
+				schemaName->Release();
+			}
+		}
+		break;
+	case MNU_SCHEMA_VERIFY_GEOMETRY:
+		{
+			NN<Text::String> schemaName;
+			if (this->currDB.SetTo(db) && this->lbSchema->GetSelectedItemTextNew().SetTo(schemaName))
+			{
+				Optional<DB::DBConn> conn = nullptr;
+				if (db->IsFullConn())
+					conn = NN<DB::DBConn>::ConvertFrom(db);
+				else if (db->IsDBTool())
+					conn = NN<DB::ReadingDBTool>::ConvertFrom(db)->GetDBConn();
+				NN<DB::DBConn> dbConn;
+				if (conn.SetTo(dbConn) && dbConn->GetSQLType() == DB::SQLType::PostgreSQL)
+				{
+					SSWR::AVIRead::AVIRDBVerifyGeometryForm dlg(nullptr, this->ui, this->core, dbConn, schemaName);
+					dlg.ShowDialog(this);
+				}
+				else
+				{
+					this->ui->ShowMsgOK(CSTR("A PostgreSQL connection is required."), CSTR("Verify Geometries"), this);
 				}
 				schemaName->Release();
 			}

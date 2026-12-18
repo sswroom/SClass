@@ -15,6 +15,59 @@
 
 #include <stdio.h>
 
+Bool Map::ESRI::FileGDBReader::HasMissingM(Data::ByteArrayR data, UIntOS ofst, UIntOS nPoints, UIntOS nCurves)
+{
+	if (ofst >= data.GetSize() || data[ofst] != 66)
+		return false;
+	if (nCurves == 0)
+		return ofst + 1 == data.GetSize();
+
+	// 0x42 is also a valid signed delta, so check whether a complete M array
+	// followed by valid curve records fits before treating it as the marker.
+	UIntOS pos = ofst;
+	UIntOS i = 0;
+	while (i++ < nPoints)
+	{
+		UIntOS count = 0;
+		UInt8 b;
+		do
+		{
+			if (pos >= data.GetSize() || count++ >= 10)
+				return true;
+			b = data[pos++];
+		} while ((b & 0x80) != 0);
+	}
+	i = 0;
+	while (i++ < nCurves)
+	{
+		UIntOS start = pos;
+		UIntOS count = 0;
+		UInt8 b;
+		do
+		{
+			if (pos >= data.GetSize() || count++ >= 9)
+				return true;
+			b = data[pos++];
+		} while ((b & 0x80) != 0);
+		UInt64 index;
+		Map::ESRI::FileGDBUtil::ReadVarUInt(data, start, index);
+		if (index >= nPoints - 1 || pos >= data.GetSize())
+			return true;
+		UIntOS size;
+		switch (data[pos++])
+		{
+		case 1: size = 20; break;
+		case 4: size = 32; break;
+		case 5: size = 44; break;
+		default: return true;
+		}
+		if (size > data.GetSize() - pos)
+			return true;
+		pos += size;
+	}
+	return pos != data.GetSize();
+}
+
 UIntOS Map::ESRI::FileGDBReader::GetFieldIndex(UIntOS colIndex)
 {
 	NN<Data::ArrayListNative<UIntOS>> columnIndices;
@@ -749,6 +802,12 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 	UInt64 geometryType;
 	UIntOS ofst;
 	ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, this->fieldOfst[fieldIndex], geometryLen);
+	if (ofst > this->rowData.GetSize() || geometryLen > this->rowData.GetSize() - ofst)
+	{
+		printf("FGDB: Geometry length exceeds row data\r\n");
+		return nullptr;
+	}
+	UIntOS geometryEnd = ofst + (UIntOS)geometryLen;
 	ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, ofst, geometryType);
 	UInt64 shapeType = geometryType & 0xff;
 	Bool hasZ = (geometryType & 0x80000000) != 0 || shapeType == 9 || shapeType == 11 ||
@@ -932,6 +991,8 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 			}
 			if (hasM)
 			{
+				Bool missingM = ofst + 1 == geometryEnd && this->rowData[ofst] == 66;
+				if (missingM) ofst++;
 				Data::ArrayIterator<NN<Math::Geometry::LineString>> it = pl->Iterator();
 				while (it.HasNext())
 				{
@@ -941,9 +1002,16 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 						j = 0;
 						while (j < k)
 						{
-							ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
-							dm += iv;
-							m = Int64_Double(dm) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+							if (missingM)
+							{
+								m = NAN;
+							}
+							else
+							{
+								ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
+								dm += iv;
+								m = Int64_Double(dm) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+							}
 							mArr[j] = m;
 							j++;
 						}
@@ -1034,13 +1102,22 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 			}
 			if (hasM && mArr.SetTo(nnArr))
 			{
+				Bool missingM = ofst + 1 == geometryEnd && this->rowData[ofst] == 66;
+				if (missingM) ofst++;
 				dx = 0;
 				i = 0;
 				while (i < nPoints)
 				{
-					ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
-					dx += iv;
-					m = Int64_Double(dx) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+					if (missingM)
+					{
+						m = NAN;
+					}
+					else
+					{
+						ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
+						dx += iv;
+						m = Int64_Double(dx) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+					}
 					nnArr[i] = m;
 					i++;
 				}
@@ -1136,14 +1213,23 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 			}
 			if (hasM)
 			{
+				Bool missingM = HasMissingM(Data::ByteArrayR(this->rowData.Arr(), geometryEnd), ofst, (UIntOS)nPoints, (UIntOS)nCurves);
+				if (missingM) ofst++;
 				nnArr = MemAllocArr(Double, (UIntOS)nPoints);
 				mArr = nnArr;
 				j = 0;
 				while (j < nPoints)
 				{
-					ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
-					dm += iv;
-					m = Int64_Double(dm) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+					if (missingM)
+					{
+						m = NAN;
+					}
+					else
+					{
+						ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
+						dm += iv;
+						m = Int64_Double(dm) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+					}
 					nnArr[j] = m;
 					j++;
 				}
@@ -1274,14 +1360,23 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBReader::GetVector(UIntOS co
 			}
 			if (hasM)
 			{
+				Bool missingM = HasMissingM(Data::ByteArrayR(this->rowData.Arr(), geometryEnd), ofst, (UIntOS)nPoints, (UIntOS)nCurves);
+				if (missingM) ofst++;
 				nnArr = MemAllocArr(Double, (UIntOS)nPoints);
 				mArr = nnArr;
 				j = 0;
 				while (j < nPoints)
 				{
-					ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
-					dm += iv;
-					m = IntOS2Double(dm) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+					if (missingM)
+					{
+						m = NAN;
+					}
+					else
+					{
+						ofst = Map::ESRI::FileGDBUtil::ReadVarInt(this->rowData, ofst, iv);
+						dm += iv;
+						m = IntOS2Double(dm) / this->tableInfo->mScale + this->tableInfo->mOrigin;
+					}
 					nnArr[j] = m;
 					j++;
 				}

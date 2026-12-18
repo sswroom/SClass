@@ -59,6 +59,7 @@ test:
 @TestBigFloat
 @TestBigInt
 @TestCoord
+@TestWKBReader
 @TestESRICurve
 @TestModel3DViewerPicking
 @TestFloat
@@ -1255,6 +1256,9 @@ TestBigInt:
 TestCoord:
 @TestCoord.o
 @ConsoleStartup.o
+TestWKBReader:
+@TestWKBReader.o
+@ConsoleStartup.o
 TestESRICurve:
 @TestESRICurve.o
 @ConsoleStartup.o
@@ -1729,6 +1733,7 @@ TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
 TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
 TestCoord.o: ../../main/Test/Math/TestCoord.cpp
+TestWKBReader.o: ../../main/Test/Math/TestWKBReader.cpp
 TestESRICurve.o: ../../main/Test/Map/TestESRICurve.cpp
 TestModel3DViewerPicking.o: ../../main/Test/Math/TestModel3DViewerPicking.cpp
 TestFloat.o: ../../main/Test/Math/TestFloat.cpp
@@ -4987,6 +4992,8 @@ SSWR/AVIRead/AVIRDBGenEnumForm.h:
 SSWR/AVIRead/AVIRDBManager.h:
 SSWR/AVIRead/AVIRDBManagerForm.h:
 @AVIRDBManagerForm.o
+SSWR/AVIRead/AVIRDBVerifyGeometryForm.h:
+@AVIRDBVerifyGeometryForm.o
 SSWR/AVIRead/AVIRDHCPServerForm.h:
 @AVIRDHCPServerForm.o
 SSWR/AVIRead/AVIRDHT22Form.h:

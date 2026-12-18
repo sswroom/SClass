@@ -72,10 +72,13 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 	UInt32 srid = this->srid;
 	if (geomType & 0x20000000)
 	{
+		if (wkbLen - ofst < 4)
+			return nullptr;
 		geomType = geomType & 0xDFFFFFFF;
 		srid = readUInt32(&wkb[ofst]);
 		ofst += 4;
 	}
+	Math::WKBReader childReader(srid);
 /*
 	0x80000000 = Z
 	0x40000000 = M
@@ -150,7 +153,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 		{
 			UInt32 numPoints = readUInt32(&wkb[ofst]);
 			ofst += 4;
-			if (numPoints < 2 || (ofst + numPoints * 16 > wkbLen))
+			if (numPoints < 2 || numPoints > (wkbLen - ofst) / 16)
 				return nullptr;
 			NN<Math::Geometry::LineString> pl;
 			UIntOS i;
@@ -174,7 +177,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 		{
 			UInt32 numPoints = readUInt32(&wkb[ofst]);
 			ofst += 4;
-			if (numPoints < 2 || (ofst + numPoints * 24 > wkbLen))
+			if (numPoints < 2 || numPoints > (wkbLen - ofst) / 24)
 				return nullptr;
 			NN<Math::Geometry::LineString> pl;
 			UIntOS i;
@@ -202,13 +205,13 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 		}
 	case 2002: //LineStringM
 	case 0x40000002:
-		if (wkbLen < 9)
+		if (wkbLen < ofst + 4)
 			return nullptr;
 		else
 		{
 			UInt32 numPoints = readUInt32(&wkb[ofst]);
 			ofst += 4;
-			if (numPoints < 2 || (ofst + numPoints * 24 > wkbLen))
+			if (numPoints < 2 || numPoints > (wkbLen - ofst) / 24)
 				return nullptr;
 			NN<Math::Geometry::LineString> pl;
 			UIntOS i;
@@ -236,13 +239,13 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 		}
 	case 3002: //LineStringZM
 	case 0xC0000002:
-		if (wkbLen < 9)
+		if (wkbLen < ofst + 4)
 			return nullptr;
 		else
 		{
 			UInt32 numPoints = readUInt32(&wkb[ofst]);
 			ofst += 4;
-			if (numPoints < 2 || (ofst + numPoints * 32 > wkbLen))
+			if (numPoints < 2 || numPoints > (wkbLen - ofst) / 32)
 				return nullptr;
 			NN<Math::Geometry::LineString> pl;
 			UIntOS i;
@@ -491,6 +494,12 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			return pg;
 		}
 	case 4: //MultiPoint
+	case 1004: //MultiPointZ
+	case 2004: //MultiPointM
+	case 3004: //MultiPointZM
+	case 0x80000004:
+	case 0x40000004:
+	case 0xC0000004:
 		if (wkbLen < ofst + 4)
 			return nullptr;
 		else
@@ -505,7 +514,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			i = 0;
 			while (i < nPoint)
 			{
-				if (!this->ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
+				if (!childReader.ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
 				{
 					mpt.Delete();
 					return nullptr;
@@ -528,6 +537,12 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			return mpt;
 		}
 	case 5: //MultiLineString
+	case 1005: //MultiLineStringZ
+	case 2005: //MultiLineStringM
+	case 3005: //MultiLineStringZM
+	case 0x80000005:
+	case 0x40000005:
+	case 0xC0000005:
 		{
 			if (wkbLen < ofst + 4)
 				return nullptr;
@@ -543,7 +558,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 				i = 0;
 				while (i < nLine)
 				{
-					if (!this->ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
+					if (!childReader.ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
 					{
 						pl.Delete();
 						return nullptr;
@@ -600,7 +615,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			i = 0;
 			while (i < nPolygon)
 			{
-				if (!this->ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
+				if (!childReader.ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
 				{
 					mpg.Delete();
 					return nullptr;
@@ -656,7 +671,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			i = 0;
 			while (i < nGeometry)
 			{
-				if (!this->ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
+				if (!childReader.ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
 				{
 					mpg.Delete();
 					return nullptr;
@@ -832,7 +847,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			i = 0;
 			while (i < nPolyline)
 			{
-				if (!this->ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
+				if (!childReader.ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
 				{
 					cpl.Delete();
 					return nullptr;
@@ -892,7 +907,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			i = 0;
 			while (i < nCPolyline)
 			{
-				if (!this->ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
+				if (!childReader.ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
 				{
 					cpg.Delete();
 					return nullptr;
@@ -952,7 +967,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			i = 0;
 			while (i < nCurve)
 			{
-				if (!this->ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
+				if (!childReader.ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
 				{
 					mc.Delete();
 					return nullptr;
@@ -960,7 +975,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 				else
 				{
 					Math::Geometry::Vector2D::VectorType t = vec->GetVectorType();
-					if (t == Math::Geometry::Vector2D::VectorType::CompoundCurve)// || t == Math::Geometry::Vector2D::VectorType::Polygon)
+					if (t == Math::Geometry::Vector2D::VectorType::CompoundCurve || t == Math::Geometry::Vector2D::VectorType::LineString)
 					{
 						mc->AddGeometry(vec);
 						ofst += thisSize;
@@ -1012,7 +1027,7 @@ Optional<Math::Geometry::Vector2D> Math::WKBReader::ParseWKB(UnsafeArray<const U
 			i = 0;
 			while (i < nCPolyline)
 			{
-				if (!this->ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
+				if (!childReader.ParseWKB(&wkb[ofst], wkbLen - ofst, thisSize).SetTo(vec))
 				{
 					cpg.Delete();
 					return nullptr;

@@ -2231,6 +2231,7 @@ AVIRDBExportForm.o: ../../src/SSWR/AVIRead/AVIRDBExportForm.cpp
 AVIRDBForm.o: ../../src/SSWR/AVIRead/AVIRDBForm.cpp
 AVIRDBGenEnumForm.o: ../../src/SSWR/AVIRead/AVIRDBGenEnumForm.cpp
 AVIRDBManagerForm.o: ../../src/SSWR/AVIRead/AVIRDBManagerForm.cpp
+AVIRDBVerifyGeometryForm.o: ../../src/SSWR/AVIRead/AVIRDBVerifyGeometryForm.cpp
 AVIRDHCPServerForm.o: ../../src/SSWR/AVIRead/AVIRDHCPServerForm.cpp
 AVIRDHT22Form.o: ../../src/SSWR/AVIRead/AVIRDHT22Form.cpp
 AVIRDNSClientForm.o: ../../src/SSWR/AVIRead/AVIRDNSClientForm.cpp
