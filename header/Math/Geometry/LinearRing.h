@@ -8,6 +8,10 @@ namespace Math
 	{
 		class LinearRing : public LineString
 		{
+		private:
+			static Bool EdgeTouchesOrCrosses(Math::Coord2DDbl lastPt, Math::Coord2DDbl thisPt, Math::Coord2DDbl coord, Int32 &leftCnt);
+			static Bool InsideOrTouchEdges(UnsafeArray<const Math::Coord2DDbl> points, UIntOS pointCount, UnsafeArray<const UIntOS> edges, UIntOS edgeCount, Math::Coord2DDbl coord);
+
 		public:
 			LinearRing(UInt32 srid, UIntOS nPoint, Bool hasZ, Bool hasM);
 			LinearRing(UInt32 srid, UnsafeArray<const Math::Coord2DDbl> pointArr, UIntOS nPoint, UnsafeArrayOpt<Double> zArr, UnsafeArrayOpt<Double> mArr);

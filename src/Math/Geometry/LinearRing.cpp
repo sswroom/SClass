@@ -3,6 +3,39 @@
 #include "Data/Sort/ArtificialQuickSort_C.h"
 #include "Math/Geometry/LinearRing.h"
 
+Bool Math::Geometry::LinearRing::EdgeTouchesOrCrosses(Math::Coord2DDbl lastPt, Math::Coord2DDbl thisPt, Math::Coord2DDbl coord, Int32 &leftCnt)
+{
+	if ((lastPt.y > coord.y) ^ (thisPt.y > coord.y))
+	{
+		Math::Coord2DDbl diff = lastPt - thisPt;
+		Double tmpX = lastPt.x - diff.x * (lastPt.y - coord.y) / diff.y;
+		if (tmpX == coord.x)
+			return true;
+		else if (tmpX < coord.x)
+			leftCnt++;
+	}
+	else if (thisPt.y == coord.y)
+	{
+		if (thisPt.x == coord.x)
+			return true;
+		else if (lastPt.y == coord.y && ((thisPt.x >= coord.x && lastPt.x <= coord.x) || (lastPt.x >= coord.x && thisPt.x <= coord.x)))
+			return true;
+	}
+	return false;
+}
+
+Bool Math::Geometry::LinearRing::InsideOrTouchEdges(UnsafeArray<const Math::Coord2DDbl> points, UIntOS pointCount, UnsafeArray<const UIntOS> edges, UIntOS edgeCount, Math::Coord2DDbl coord)
+{
+	Int32 leftCnt = 0;
+	while (edgeCount-- > 0)
+	{
+		UIntOS index = edges[edgeCount];
+		if (EdgeTouchesOrCrosses(points[(index + 1) % pointCount], points[index], coord, leftCnt))
+			return true;
+	}
+	return (leftCnt & 1) != 0;
+}
+
 Math::Geometry::LinearRing::LinearRing(UInt32 srid, UIntOS nPoint, Bool hasZ, Bool hasM) : LineString(srid, nPoint, hasZ, hasM)
 {
 }
@@ -40,44 +73,18 @@ NN<Math::Geometry::Vector2D> Math::Geometry::LinearRing::Clone() const
 
 Bool Math::Geometry::LinearRing::InsideOrTouch(Math::Coord2DDbl coord) const
 {
-	Math::Coord2DDbl thisPt;
-	Math::Coord2DDbl lastPt;
-	Math::Coord2DDbl diff;
-	UIntOS l;
 	Int32 leftCnt = 0;
-	Double tmpX;
-
-	l = this->nPoint;
-	lastPt = this->pointArr[0];
+	UIntOS l = this->nPoint;
+	Math::Coord2DDbl lastPt = this->pointArr[0];
 	while (l-- > 0)
 	{
-		thisPt = this->pointArr[l];
-		if ((lastPt.y > coord.y) ^ (thisPt.y > coord.y))
+		Math::Coord2DDbl thisPt = this->pointArr[l];
+		if (EdgeTouchesOrCrosses(lastPt, thisPt, coord, leftCnt))
 		{
-			diff = lastPt - thisPt;
-			tmpX = lastPt.x - diff.x * (lastPt.y - coord.y) / diff.y;
-			if (tmpX == coord.x)
-			{
-				return true;
-			}
-			else if (tmpX < coord.x)
-				leftCnt++;
+			return true;
 		}
-		else if (thisPt.y == coord.y)
-		{
-			if (thisPt.x == coord.x)
-			{
-				return true;
-			}
-			else if (lastPt.y == coord.y && ((thisPt.x >= coord.x && lastPt.x <= coord.x) || (lastPt.x >= coord.x && thisPt.x <= coord.x)))
-			{
-				return true;
-			}
-		}
-
 		lastPt = thisPt;
 	}
-
 	return (leftCnt & 1) != 0;
 }
 
@@ -91,6 +98,18 @@ Bool Math::Geometry::LinearRing::ContainsRing(NN<const LinearRing> ring) const
 	Math::RectAreaDbl innerBounds = ring->GetBounds();
 	if (!outerBounds.InsideOrTouch(innerBounds.min) || !outerBounds.InsideOrTouch(innerBounds.max))
 		return false;
+	// Only these edges can cross the inner ring or its horizontal test rays.
+	Data::ArrayListNative<UIntOS> edges;
+	UIntOS j = 0;
+	while (j < this->nPoint)
+	{
+		Math::Coord2DDbl a = this->pointArr[j];
+		Math::Coord2DDbl b = this->pointArr[(j + 1) % this->nPoint];
+		if (!((a.y < innerBounds.min.y && b.y < innerBounds.min.y) ||
+			(a.y > innerBounds.max.y && b.y > innerBounds.max.y)))
+			edges.Add(j);
+		j++;
+	}
 	Bool hasInterior = false;
 	Math::Coord2DDbl nearPt;
 	UIntOS i = 0;
@@ -99,16 +118,20 @@ Bool Math::Geometry::LinearRing::ContainsRing(NN<const LinearRing> ring) const
 		Math::Coord2DDbl pt = points[i];
 		Math::Coord2DDbl next = points[(i + 1) % count];
 		Math::Coord2DDbl midpoint = (pt + next) * 0.5;
-		if (!this->InsideOrTouch(pt) || !this->InsideOrTouch(midpoint))
+		if (!InsideOrTouchEdges(this->pointArr, this->nPoint, edges.Arr(), edges.GetCount(), pt) ||
+			!(midpoint.y >= innerBounds.min.y && midpoint.y <= innerBounds.max.y ?
+				InsideOrTouchEdges(this->pointArr, this->nPoint, edges.Arr(), edges.GetCount(), midpoint) :
+				this->InsideOrTouch(midpoint)))
 			return false;
 		if (!hasInterior && (this->CalBoundarySqrDistance(pt, nearPt) > 0 || this->CalBoundarySqrDistance(midpoint, nearPt) > 0))
 			hasInterior = true;
 		Math::Coord2DDbl edge = next - pt;
-		UIntOS j = 0;
-		while (j < this->nPoint)
+		j = 0;
+		while (j < edges.GetCount())
 		{
-			Math::Coord2DDbl outerStart = this->pointArr[j];
-			Math::Coord2DDbl outerEnd = this->pointArr[(j + 1) % this->nPoint];
+			UIntOS edgeIndex = edges.GetItem(j);
+			Math::Coord2DDbl outerStart = this->pointArr[edgeIndex];
+			Math::Coord2DDbl outerEnd = this->pointArr[(edgeIndex + 1) % this->nPoint];
 			Math::Coord2DDbl outerEdge = outerEnd - outerStart;
 			Math::Coord2DDbl startDiff = outerStart - pt;
 			Math::Coord2DDbl endDiff = outerEnd - pt;

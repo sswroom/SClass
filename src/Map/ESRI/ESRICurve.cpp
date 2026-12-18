@@ -68,7 +68,10 @@ NN<Math::Geometry::Vector2D> Map::ESRI::ESRICurve::CreatePart(UIntOS start, UInt
 		if (curveIndex < this->curveList.GetCount() && (curve = this->curveList.GetItemNoCheck(curveIndex))->startIndex == i)
 		{
 			curveIndex++;
-			if (curve->type == 1)
+			if (curve->type == 1 &&
+				(NN<ArcInfo>::ConvertFrom(curve)->bits & 0x20) == 0 &&
+				((NN<ArcInfo>::ConvertFrom(curve)->bits & 0x80) != 0 ||
+					(NN<ArcInfo>::ConvertFrom(curve)->bits & 0x41) == 0))
 			{
 				NN<Math::Geometry::LineString> ls;
 				if (points.GetCount() > 1)

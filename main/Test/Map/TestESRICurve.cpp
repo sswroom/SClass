@@ -566,6 +566,33 @@ static Bool TestConcaveRingContainment()
 	return !outer.ContainsRing(crossing) && outer.ContainsRing(hole);
 }
 
+static Bool TestRingContainmentFilteredEdges()
+{
+	Data::ArrayListA<Math::Coord2DDbl> outerPoints;
+	Int32 y = 0;
+	while (y <= 10000)
+	{
+		outerPoints.Add(Math::Coord2DDbl(0, y));
+		y++;
+	}
+	while (y-- > 0)
+	{
+		outerPoints.Add(Math::Coord2DDbl(10, y));
+	}
+	outerPoints.Add(Math::Coord2DDbl(0, 0));
+	Math::Geometry::LinearRing outer(0, outerPoints.Arr(), outerPoints.GetCount(), nullptr, nullptr);
+	Math::Coord2DDbl insidePoints[] = {{1, 5000}, {9, 5000}, {9, 5001}, {1, 5001}, {1, 5000}};
+	Math::Coord2DDbl touchingPoints[] = {{0, 5000}, {1, 5000}, {1, 5001}, {0, 5001}, {0, 5000}};
+	Math::Coord2DDbl outsidePoints[] = {{-1, 5000}, {1, 5000}, {1, 5001}, {-1, 5001}, {-1, 5000}};
+	Math::Coord2DDbl boundaryPoints[] = {{0, 5000}, {0, 5001}, {0, 5000}};
+	Math::Geometry::LinearRing inside(0, insidePoints, 5, nullptr, nullptr);
+	Math::Geometry::LinearRing touching(0, touchingPoints, 5, nullptr, nullptr);
+	Math::Geometry::LinearRing outside(0, outsidePoints, 5, nullptr, nullptr);
+	Math::Geometry::LinearRing boundary(0, boundaryPoints, 3, nullptr, nullptr);
+	return outer.ContainsRing(inside) && outer.ContainsRing(touching) &&
+		!outer.ContainsRing(outside) && !outer.ContainsRing(boundary);
+}
+
 static Bool TestEllipse(UInt32 bits, Bool full, Bool major, Bool hasZ, Bool hasM)
 {
 	UInt32 parts[] = {0};
@@ -636,6 +663,39 @@ static Bool TestEllipseLine()
 	return ok;
 }
 
+static Bool TestArcFlags(UInt32 bits, Bool point, Bool circular)
+{
+	UInt32 parts[] = {0};
+	Math::Coord2DDbl pts[] = {{0, 0}, {point ? 0.0 : 2.0, 0}, {3, 1}};
+	Math::Coord2DDbl intermediate(-2.0713506467336416, 6.283185307179586);
+	Map::ESRI::ESRICurve curve(0, parts, 1, pts, 3, nullptr, nullptr);
+	curve.AddArc(0, intermediate, bits);
+	NN<Math::Geometry::Vector2D> vec = curve.CreatePolyline();
+	NN<Math::Geometry::Vector2D> part;
+	Bool ok = vec->GetVectorType() == Math::Geometry::Vector2D::VectorType::MultiCurve &&
+		NN<Math::Geometry::MultiCurve>::ConvertFrom(vec)->GetItem(0).SetTo(part);
+	if (ok && circular)
+	{
+		NN<Math::Geometry::LineString> arc;
+		ok = part->GetVectorType() == Math::Geometry::Vector2D::VectorType::CompoundCurve &&
+			NN<Math::Geometry::CompoundCurve>::ConvertFrom(part)->GetItem(0).SetTo(arc) &&
+			arc->GetVectorType() == Math::Geometry::Vector2D::VectorType::CircularString &&
+			arc->GetPointCount() == 3 && arc->GetPoint(1) == intermediate;
+	}
+	else if (ok && part->GetVectorType() == Math::Geometry::Vector2D::VectorType::LineString)
+	{
+		NN<Math::Geometry::LineString> line = NN<Math::Geometry::LineString>::ConvertFrom(part);
+		ok = line->GetPointCount() == 3 && line->GetPoint(0) == pts[0] &&
+			line->GetPoint(1) == pts[1] && line->GetPoint(2) == pts[2];
+	}
+	else
+	{
+		ok = false;
+	}
+	vec.Delete();
+	return ok;
+}
+
 static Bool TestEllipsePolygon()
 {
 	UInt32 parts[] = {0, 4};
@@ -674,9 +734,13 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		TestPointReader(52, false, false, false) && TestPointReader(0xc0000034, true, true, false) && TestPointMissingOrdinates() &&
 		TestPolygonReader(false, true, false) && TestPolygonReader(false, false, true) &&
 		TestPolygonReader(true, false, false) && TestPolygonReader(true, true, true) &&
-		TestGeometryMetadata(false, false) && TestGeometryMetadata(true, false) && TestGeometryMetadata(false, true) && TestGeometryMetadata(true, true) && TestParts() && TestTouchingPolygonParts() && TestConcaveRingContainment() &&
+		TestGeometryMetadata(false, false) && TestGeometryMetadata(true, false) && TestGeometryMetadata(false, true) && TestGeometryMetadata(true, true) && TestParts() && TestTouchingPolygonParts() && TestConcaveRingContainment() && TestRingContainmentFilteredEdges() &&
 		TestEllipse(0x1800, false, false, true, true) &&
 		TestEllipse(0, false, true, false, true) &&
 		TestEllipse(0x2800, true, false, true, false) &&
-		TestEllipse(0x2000, true, false, false, false) && TestEllipseLine() && TestEllipsePolygon() ? 0 : 1;
+		TestEllipse(0x2000, true, false, false, false) && TestEllipseLine() &&
+		TestArcFlags(0x40, true, false) && TestArcFlags(0x20, false, false) &&
+		TestArcFlags(0x01, true, false) && TestArcFlags(0xc0, false, true) &&
+		TestArcFlags(0x81, false, true) && TestArcFlags(0xa0, false, false) &&
+		TestEllipsePolygon() ? 0 : 1;
 }
