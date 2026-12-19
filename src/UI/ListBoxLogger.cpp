@@ -108,11 +108,12 @@ void __stdcall UI::ListBoxLogger::OnListBoxSelChg(AnyType userObj)
 	}
 }
 
-UI::ListBoxLogger::ListBoxLogger(NN<UI::GUIForm> frm, NN<UI::GUIListBox> lb, UIntOS maxLog, Bool reverse)
+UI::ListBoxLogger::ListBoxLogger(NN<UI::GUIForm> frm, NN<UI::GUIListBox> lb, UIntOS maxLog, Bool reverse, UIntOS maxMessageBytes)
 {
 	UIntOS i;
 	this->lb = lb;
 	this->maxLog = maxLog;
+	this->maxMessageBytes = maxMessageBytes;
 	this->reverse = reverse;
 	this->frm = frm;
 	this->logArr = MemAllocArr(Optional<Text::String>, this->maxLog);
@@ -165,7 +166,26 @@ void UI::ListBoxLogger::LogAdded(const Data::Timestamp &logTime, Text::CStringNN
 		sb.AppendTSNoZone(logTime);
 	}
 	sb.AppendUTF8Char('\t');
-	sb.Append(logMsg);
+	if (this->maxMessageBytes > 0 && logMsg.leng > this->maxMessageBytes)
+	{
+		UIntOS len = this->maxMessageBytes;
+		while (len > 0 && (logMsg.v[len] & 0xc0) == 0x80)
+		{
+			len--;
+		}
+		sb.AppendC(logMsg.v, len);
+		sb.Append(CSTR("... [truncated] ... "));
+		UIntOS tailStart = logMsg.leng > 16 ? logMsg.leng - 16 : 0;
+		while (tailStart > 0 && (logMsg.v[tailStart] & 0xc0) == 0x80)
+		{
+			tailStart--;
+		}
+		sb.AppendC(logMsg.v + tailStart, logMsg.leng - tailStart);
+	}
+	else
+	{
+		sb.Append(logMsg);
+	}
 	if (this->logCnt < this->maxLog)
 	{
 		this->logCnt++;
@@ -182,7 +202,7 @@ void UI::ListBoxLogger::SetTimeFormat(UnsafeArray<const Char> timeFormat)
 	this->timeFormat = Text::StrCopyNewCh(timeFormat);
 }
 
-NN<UI::ListBoxLogger> UI::ListBoxLogger::CreateUI(NN<UI::GUIForm> frm, NN<UI::GUICore> ui, NN<UI::GUIClientControl> ctrl, UIntOS maxLog, Bool reverse)
+NN<UI::ListBoxLogger> UI::ListBoxLogger::CreateUI(NN<UI::GUIForm> frm, NN<UI::GUICore> ui, NN<UI::GUIClientControl> ctrl, UIntOS maxLog, Bool reverse, UIntOS maxMessageBytes)
 {
 	NN<UI::GUITextBox> txt;
 	NN<UI::GUIListBox> lb;
@@ -193,7 +213,7 @@ NN<UI::ListBoxLogger> UI::ListBoxLogger::CreateUI(NN<UI::GUIForm> frm, NN<UI::GU
 	txt->SetDockType(UI::GUIControl::DockType::Bottom);
 	lb = ui->NewListBox(ctrl, false);
 	lb->SetDockType(UI::GUIControl::DockType::Fill);
-	NEW_CLASSNN(logger, UI::ListBoxLogger(frm, lb, maxLog, reverse));
+	NEW_CLASSNN(logger, UI::ListBoxLogger(frm, lb, maxLog, reverse, maxMessageBytes));
 	logger->txt = txt;
 	lb->HandleSelectionChange(OnListBoxSelChg, logger.Ptr());
 	return logger;

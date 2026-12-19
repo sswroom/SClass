@@ -849,13 +849,34 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 					fileId = 0;
 					while (req->GetHTTPFormFile(CSTR("uploadfile"), fileId, (UTF8Char*)buff, sizeof(buff), sptr2, uplSize).SetTo(uplfile))
 					{
+						UIntOS fileNameLen = (UIntOS)(sptr2 - (UTF8Char*)buff);
+						Bool validFileName = fileNameLen > 0;
+						UIntOS fileNamePos = 0;
+						while (fileNamePos < fileNameLen)
+						{
+							if (buff[fileNamePos] == '/' || buff[fileNamePos] == '\\' || buff[fileNamePos] == 0)
+							{
+								validFileName = false;
+							}
+							fileNamePos++;
+						}
+						if ((fileNameLen == 1 && buff[0] == '.') || (fileNameLen == 2 && buff[0] == '.' && buff[1] == '.'))
+						{
+							validFileName = false;
+						}
+						if (!validFileName)
+						{
+							return resp->ResponseError(req, Net::WebStatus::SC_FORBIDDEN);
+						}
+
 						Text::StringBuilderUTF8 sbTmp;
 						sbTmp.AppendC(sb.ToString(), sb.GetLength());
 						sbTmp.AppendP((UTF8Char*)buff, sptr2);
-						if (IO::Path::GetPathType(sbTmp.ToCString()) == IO::Path::PathType::Unknown)
+						Text::CStringNN uploadPath = sbTmp.ToCString();
+						if (IO::Path::GetPathType(uploadPath) == IO::Path::PathType::Unknown)
 						{
 							NN<IO::FileStream> uplFS;
-							NEW_CLASSNN(uplFS, IO::FileStream(sbTmp.ToCString(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+							NEW_CLASSNN(uplFS, IO::FileStream(uploadPath, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 							uplFS->Write(Data::ByteArrayR(uplfile, uplSize));
 							uplFS.Delete();
 						}

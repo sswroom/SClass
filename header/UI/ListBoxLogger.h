@@ -16,6 +16,7 @@ namespace UI
 		NN<UI::GUITimer> tmr;
 		NN<UI::GUIForm> frm;
 		UIntOS maxLog;
+		UIntOS maxMessageBytes;
 		Bool reverse;
 		UnsafeArray<Optional<Text::String>> logArr;
 		UnsafeArray<Optional<Text::String>> tmpLogArr;
@@ -27,14 +28,15 @@ namespace UI
 		static void __stdcall TimerTick(AnyType userObj);
 		static void __stdcall OnListBoxSelChg(AnyType userObj);
 	public:
-		ListBoxLogger(NN<UI::GUIForm> frm, NN<UI::GUIListBox> lb, UIntOS maxLog, Bool reverse);
+		// A zero byte limit disables truncation; truncated messages retain at least the last 16 bytes.
+		ListBoxLogger(NN<UI::GUIForm> frm, NN<UI::GUIListBox> lb, UIntOS maxLog, Bool reverse, UIntOS maxMessageBytes = 0);
 		virtual ~ListBoxLogger();
 		virtual void LogClosed();
 		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, IO::LogHandler::LogLevel logLev);
 
 		void SetTimeFormat(UnsafeArray<const Char> timeFormat);
 
-		static NN<ListBoxLogger> CreateUI(NN<UI::GUIForm> frm, NN<UI::GUICore> ui, NN<UI::GUIClientControl> ctrl, UIntOS maxLog, Bool reverse);
+		static NN<ListBoxLogger> CreateUI(NN<UI::GUIForm> frm, NN<UI::GUICore> ui, NN<UI::GUIClientControl> ctrl, UIntOS maxLog, Bool reverse, UIntOS maxMessageBytes = 0);
 	};
 }
 #endif

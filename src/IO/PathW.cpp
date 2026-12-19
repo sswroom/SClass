@@ -961,6 +961,14 @@ IO::Path::PathType IO::Path::GetPathTypeW(UnsafeArray<const WChar> path)
 #endif
 }
 
+Bool IO::Path::IsSymlink(Text::CStringNN path)
+{
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(path.v);
+	UInt32 attr = GetFileAttributesW(wptr.Ptr());
+	Text::StrDelNew(wptr);
+	return attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_REPARSE_POINT) != 0;
+}
+
 Bool IO::Path::FileNameMatch(UnsafeArray<const UTF8Char> fileName, UIntOS fileNameLen, UnsafeArray<const UTF8Char> searchPattern, UIntOS patternLen)
 {
 	UnsafeArray<const UTF8Char> fileNameEnd = &fileName[fileNameLen];

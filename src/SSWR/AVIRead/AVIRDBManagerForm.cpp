@@ -20,6 +20,7 @@
 #include "SSWR/AVIRead/AVIRDBCheckChgForm.h"
 #include "SSWR/AVIRead/AVIRDBCopyTablesForm.h"
 #include "SSWR/AVIRead/AVIRDBExportForm.h"
+#include "SSWR/AVIRead/AVIRDBImportForm.h"
 #include "SSWR/AVIRead/AVIRDBManagerForm.h"
 #include "SSWR/AVIRead/AVIRDBVerifyGeometryForm.h"
 #include "SSWR/AVIRead/AVIRMySQLConnForm.h"
@@ -45,6 +46,7 @@ typedef enum
 	MNU_CONN_ACCESS,
 	MNU_CONN_POSTGRESQL,
 	MNU_TOOL_COPY_TABLES,
+	MNU_TOOL_IMPORT,
 
 	MNU_CONN_REMOVE,
 	MNU_CONN_COPY_STR,
@@ -52,6 +54,7 @@ typedef enum
 	MNU_SCHEMA_NEW,
 	MNU_SCHEMA_DELETE,
 	MNU_SCHEMA_VERIFY_GEOMETRY,
+	MNU_SCHEMA_IMPORT,
 
 	MNU_TABLE_JAVA,
 	MNU_TABLE_CPP_HEADER,
@@ -1596,7 +1599,7 @@ SSWR::AVIRead::AVIRDBManagerForm::AVIRDBManagerForm(Optional<UI::GUIClientContro
 	this->lbLog = ui->NewListBox(this->tpLog, false);
 	this->lbLog->SetDockType(UI::GUIControl::DockType::Fill);
 
-	NEW_CLASSNN(this->logger, UI::ListBoxLogger(*this, this->lbLog, 100, true));
+	NEW_CLASSNN(this->logger, UI::ListBoxLogger(*this, this->lbLog, 100, true, 4096));
 	this->log.AddLogHandler(this->logger, IO::LogHandler::LogLevel::Raw);
 
 
@@ -1613,6 +1616,7 @@ SSWR::AVIRead::AVIRDBManagerForm::AVIRDBManagerForm(Optional<UI::GUIClientContro
 	mnu2->AddItem(CSTR("PostgreSQL"), MNU_CONN_POSTGRESQL, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu = this->mnuMain->AddSubMenu(CSTR("&Tool"));
 	mnu->AddItem(CSTR("Copy Tables"), MNU_TOOL_COPY_TABLES, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	mnu->AddItem(CSTR("Import Database"), MNU_TOOL_IMPORT, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	this->SetMenu(this->mnuMain);
 
 	NEW_CLASSNN(this->mnuConn, UI::GUIPopupMenu());
@@ -1623,6 +1627,7 @@ SSWR::AVIRead::AVIRDBManagerForm::AVIRDBManagerForm(Optional<UI::GUIClientContro
 	this->mnuSchema->AddItem(CSTR("New"), MNU_SCHEMA_NEW, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	this->mnuSchema->AddItem(CSTR("Delete"), MNU_SCHEMA_DELETE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	this->mnuSchema->AddItem(CSTR("Verify Geometries"), MNU_SCHEMA_VERIFY_GEOMETRY, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	this->mnuSchema->AddItem(CSTR("Import"), MNU_SCHEMA_IMPORT, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 
 	NEW_CLASSNN(this->mnuTable, UI::GUIPopupMenu());
 	this->mnuTable->AddItem(CSTR("Copy as Java Entity"), MNU_TABLE_JAVA, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
@@ -1781,6 +1786,19 @@ void SSWR::AVIRead::AVIRDBManagerForm::EventMenuClicked(UInt16 cmdId)
 			dlg.ShowDialog(this);
 		}
 		break;
+	case MNU_TOOL_IMPORT:
+		if (this->currDB.SetTo(db) && db->IsDBTool() && NN<DB::ReadingDBTool>::ConvertFrom(db)->CanModify())
+		{
+			SSWR::AVIRead::AVIRDBImportForm dlg(nullptr, this->ui, this->core, NN<DB::DBTool>::ConvertFrom(db));
+			dlg.ShowDialog(this);
+			this->UpdateSchemaList();
+			this->UpdateTableList();
+		}
+		else
+		{
+			this->ui->ShowMsgOK(CSTR("Select a writable database first"), CSTR("DB Manager"), this);
+		}
+		break;
 	case MNU_CONN_REMOVE:
 		{
 			UIntOS i = this->lbConn->GetSelectedIndex();
@@ -1879,6 +1897,19 @@ void SSWR::AVIRead::AVIRDBManagerForm::EventMenuClicked(UInt16 cmdId)
 				dlg.ShowDialog(this);
 				schemaName->Release();
 			}
+		}
+		break;
+	case MNU_SCHEMA_IMPORT:
+		if (this->currDB.SetTo(db) && db->IsDBTool() && NN<DB::ReadingDBTool>::ConvertFrom(db)->CanModify())
+		{
+			SSWR::AVIRead::AVIRDBImportForm dlg(nullptr, this->ui, this->core, NN<DB::DBTool>::ConvertFrom(db));
+			dlg.ShowDialog(this);
+			this->UpdateSchemaList();
+			this->UpdateTableList();
+		}
+		else
+		{
+			this->ui->ShowMsgOK(CSTR("Select a writable database first"), CSTR("DB Manager"), this);
 		}
 		break;
 	case MNU_TABLE_JAVA:

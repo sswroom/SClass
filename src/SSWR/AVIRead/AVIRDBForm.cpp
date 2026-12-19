@@ -3,6 +3,7 @@
 #include "Data/Sort/ArtificialQuickSort.h"
 #include "DB/ColDef.h"
 #include "DB/DBExporter.h"
+#include "DB/DBTool.h"
 #include "DB/JavaDBUtil.h"
 #include "DB/SQLGenerator.h"
 #include "DB/SQLiteFile.h"
@@ -13,6 +14,8 @@
 #include "SSWR/AVIRead/AVIRDBExportForm.h"
 #include "SSWR/AVIRead/AVIRDBForm.h"
 #include "SSWR/AVIRead/AVIRDBGenEnumForm.h"
+#include "SSWR/AVIRead/AVIRDBImportForm.h"
+#include "SSWR/AVIRead/AVIRDBVerifyGeometryForm.h"
 #include "SSWR/AVIRead/AVIRLineChartForm.h"
 #include "Text/CharUtil.h"
 #include "UI/Clipboard.h"
@@ -27,6 +30,8 @@
 typedef enum
 {
 	MNU_FILE_SAVE = 100,
+	MNU_SCHEMA_VERIFY_GEOMETRY,
+	MNU_SCHEMA_IMPORT,
 	MNU_TABLE_CPP_HEADER,
 	MNU_TABLE_CPP_SOURCE,
 	MNU_TABLE_JAVA,
@@ -614,7 +619,7 @@ SSWR::AVIRead::AVIRDBForm::AVIRDBForm(Optional<UI::GUIClientControl> parent, NN<
 		this->txtSQL->SetDockType(UI::GUIControl::DockType::Fill);
 
 		this->tpLog = this->tcDB->AddTabPage(CSTR("Log"));
-		this->logger = UI::ListBoxLogger::CreateUI(*this, ui, this->tpLog, 200, false);
+		this->logger = UI::ListBoxLogger::CreateUI(*this, ui, this->tpLog, 200, false, 4096);
 		this->log.AddLogHandler(this->logger, IO::LogHandler::LogLevel::Raw);
 	}
 
@@ -623,6 +628,9 @@ SSWR::AVIRead::AVIRDBForm::AVIRDBForm(Optional<UI::GUIClientControl> parent, NN<
 	NEW_CLASSNN(this->mnuMain, UI::GUIMainMenu());
 	mnu = this->mnuMain->AddSubMenu(CSTR("&File"));
 	mnu->AddItem(CSTR("&Save as"), MNU_FILE_SAVE, UI::GUIMenu::KM_CONTROL, UI::GUIControl::GK_S);
+	mnu = this->mnuMain->AddSubMenu(CSTR("&Schema"));
+	mnu->AddItem(CSTR("Verify Geometries"), MNU_SCHEMA_VERIFY_GEOMETRY, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+	mnu->AddItem(CSTR("Import"), MNU_SCHEMA_IMPORT, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu = this->mnuMain->AddSubMenu(CSTR("&Table"));
 	mnu->AddItem(CSTR("Copy as CPP Header"), MNU_TABLE_CPP_HEADER, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 	mnu->AddItem(CSTR("Copy as CPP Source"), MNU_TABLE_CPP_SOURCE, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
@@ -773,6 +781,30 @@ void SSWR::AVIRead::AVIRDBForm::EventMenuClicked(UInt16 cmdId)
 	{
 	case MNU_FILE_SAVE:
 		this->core->SaveData(*this, this->db, L"DBSave");
+		break;
+	case MNU_SCHEMA_VERIFY_GEOMETRY:
+		{
+			NN<Text::String> schemaName;
+			if (this->lbSchema->GetSelectedItemTextNew().SetTo(schemaName))
+			{
+				SSWR::AVIRead::AVIRDBVerifyGeometryForm dlg(nullptr, this->ui, this->core, this->db, schemaName);
+				dlg.ShowDialog(this);
+				schemaName->Release();
+			}
+		}
+		break;
+	case MNU_SCHEMA_IMPORT:
+		if (this->db->IsFullConn())
+		{
+			DB::DBTool dbTool(NN<DB::DBConn>::ConvertFrom(this->db), false, this->log, CSTR("DB: "));
+			SSWR::AVIRead::AVIRDBImportForm dlg(nullptr, this->ui, this->core, dbTool);
+			dlg.ShowDialog(this);
+			this->UpdateSchemas();
+		}
+		else
+		{
+			this->ui->ShowMsgOK(CSTR("Database is read-only"), CSTR("Database"), this);
+		}
 		break;
 	case MNU_CHART_LINE:
 		if (this->lbTable->GetSelectedItemText(sbuff).SetTo(sptr))

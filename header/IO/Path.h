@@ -51,6 +51,7 @@ namespace IO
 		static void FindFileClose(NN<FindFileSession> session);
 		static PathType GetPathType(Text::CStringNN path);
 		static PathType GetPathTypeW(UnsafeArray<const WChar> path);
+		static Bool IsSymlink(Text::CStringNN path);
 		static Bool PathExists(UnsafeArray<const UTF8Char> path, UIntOS pathLen);
 		static Bool PathExistsW(UnsafeArray<const WChar> path);
 		static UnsafeArray<WChar> GetFullPathW(UnsafeArray<WChar> buff, UnsafeArray<const WChar> path);

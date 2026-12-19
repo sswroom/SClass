@@ -209,6 +209,11 @@ IO::Path::PathType IO::Path::GetPathTypeW(UnsafeArray<const WChar> path)
 	return IO::Path::PathType::Unknown;
 }
 
+Bool IO::Path::IsSymlink(Text::CStringNN path)
+{
+	return false;
+}
+
 Bool IO::Path::PathExists(UnsafeArray<const UTF8Char> path, UIntOS pathLen)
 {
 	return false;

@@ -632,6 +632,18 @@ IO::Path::PathType IO::Path::GetPathTypeW(UnsafeArray<const WChar> path)
 	return pt;
 }
 
+Bool IO::Path::IsSymlink(Text::CStringNN path)
+{
+#if defined(__USE_LARGEFILE64)
+	struct stat64 s;
+	int status = lstat64((const Char*)path.v.Ptr(), &s);
+#else
+	struct stat s;
+	int status = lstat((const Char*)path.v.Ptr(), &s);
+#endif
+	return status == 0 && S_ISLNK(s.st_mode);
+}
+
 Bool IO::Path::PathExists(UnsafeArray<const UTF8Char> path, UIntOS pathLen)
 {
 #if defined(__USE_LARGEFILE64)

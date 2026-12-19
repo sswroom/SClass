@@ -4990,6 +4990,8 @@ SSWR/AVIRead/AVIRDBForm.h:
 @AVIRDBForm.o
 SSWR/AVIRead/AVIRDBGenEnumForm.h:
 @AVIRDBGenEnumForm.o
+SSWR/AVIRead/AVIRDBImportForm.h:
+@AVIRDBImportForm.o
 SSWR/AVIRead/AVIRDBManager.h:
 SSWR/AVIRead/AVIRDBManagerForm.h:
 @AVIRDBManagerForm.o
