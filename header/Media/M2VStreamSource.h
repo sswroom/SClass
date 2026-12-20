@@ -20,7 +20,7 @@ namespace Media
 	private:
 		typedef struct
 		{
-			UInt8 *frame;
+			UnsafeArray<UInt8> frame;
 			Data::Duration frameTime;
 			UIntOS frameSize;
 			IntOS pictureStart;
@@ -39,7 +39,7 @@ namespace Media
 		UInt64 totalFrameSize;
 		UInt32 totalFrameCnt;
 
-		UInt8 *frameBuff;
+		UnsafeArray<UInt8> frameBuff;
 		UIntOS frameBuffSize;
 		Data::Duration thisFrameTime;
 		Data::Duration syncFrameTime;
@@ -56,7 +56,7 @@ namespace Media
 		Sync::Event playEvt;
 		Sync::Mutex playMut;
 		Sync::Mutex pbcMut;
-		FrameBuff *playBuff;
+		UnsafeArray<FrameBuff> playBuff;
 		IntOS playBuffStart;
 		IntOS playBuffEnd;
 		Double par;

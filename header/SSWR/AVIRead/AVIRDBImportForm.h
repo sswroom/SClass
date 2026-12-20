@@ -32,6 +32,8 @@ namespace SSWR
 			Data::ArrayListStringNN sourceFiles;
 			Data::ArrayListStringNN sourceSchemas;
 			Data::ArrayListNative<UIntOS> sourceRows;
+			Data::ArrayListStringNN resultSchemas;
+			Data::ArrayListStringNN resultTables;
 			Bool updatingSchema;
 
 			static void __stdcall OnDropFiles(AnyType userObj, Data::DataArray<NN<Text::String>> files);

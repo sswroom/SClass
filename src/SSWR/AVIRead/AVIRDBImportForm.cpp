@@ -98,7 +98,25 @@ Bool SSWR::AVIRead::AVIRDBImportForm::ExtractSchemaNameFromPath(Text::CStringNN 
 	{
 		return false;
 	}
-	sb->AppendC(path.v + start, dot - start);
+	Text::CStringNN name(path.v + start, dot - start);
+	name = name.TrimNZ();
+	if (name.EndsWith(CSTR("_FGDB")))
+	{
+		name.leng -= CSTR("_FGDB").leng;
+	}
+	else if (name.EndsWith(CSTR("_SHP")))
+	{
+		name.leng -= CSTR("_SHP").leng;
+	}
+	else if (name.EndsWith(CSTR("_GEOPACKAGE")))
+	{
+		name.leng -= CSTR("_GEOPACKAGE").leng;
+	}
+	if (name.EndsWith(CSTR("_Fullset_Seamless")))
+	{
+		name.leng -= CSTR("_Fullset_Seamless").leng;
+	}
+	sb->AppendC(name.v, name.leng);
 	sb->Trim();
 	return sb->GetLength() > 0;
 }
@@ -163,6 +181,8 @@ void SSWR::AVIRead::AVIRDBImportForm::SelectFiles(Data::DataArray<NN<Text::Strin
 	this->sourceSchemas.FreeAll();
 	this->sourceRows.Clear();
 	this->lvResult->ClearItems();
+	this->resultSchemas.FreeAll();
+	this->resultTables.FreeAll();
 	this->btnImport->SetEnabled(false);
 	this->txtSchema->SetText(CSTR(""));
 	this->txtSchema->SetEnabled(false);
@@ -227,6 +247,8 @@ void SSWR::AVIRead::AVIRDBImportForm::ImportFiles()
 
 	this->txtStatus->SetText(CSTR("Importing..."));
 	this->lvResult->ClearItems();
+	this->resultSchemas.FreeAll();
+	this->resultTables.FreeAll();
 	UIntOS totalInserted = 0;
 	UIntOS totalFailed = 0;
 	UIntOS fileIdx = 0;
@@ -510,8 +532,32 @@ void SSWR::AVIRead::AVIRDBImportForm::AddResultRow(Text::CStringNN source, Text:
 {
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
-	UIntOS row = this->lvResult->AddItem(source, 0);
-	this->lvResult->SetSubItem(row, 1, targetSchema.OrEmpty());
+	Text::CStringNN schema = targetSchema.OrEmpty();
+	UIntOS low = 0;
+	UIntOS high = this->resultSchemas.GetCount();
+	while (low < high)
+	{
+		UIntOS mid = low + (high - low) / 2;
+		NN<Text::String> existingSchema = this->resultSchemas.GetItemNoCheck(mid);
+		IntOS cmp = Text::StrCompareFastC(existingSchema->v, existingSchema->leng, schema.v, schema.leng);
+		if (cmp == 0)
+		{
+			NN<Text::String> existingTable = this->resultTables.GetItemNoCheck(mid);
+			cmp = Text::StrCompareFastC(existingTable->v, existingTable->leng, table.v, table.leng);
+		}
+		if (cmp <= 0)
+		{
+			low = mid + 1;
+		}
+		else
+		{
+			high = mid;
+		}
+	}
+	this->resultSchemas.Insert(low, Text::String::New(schema));
+	this->resultTables.Insert(low, Text::String::New(table));
+	UIntOS row = this->lvResult->InsertItem(low, source, 0);
+	this->lvResult->SetSubItem(row, 1, schema);
 	this->lvResult->SetSubItem(row, 2, table);
 	this->lvResult->SetSubItem(row, 3, action);
 	sptr = Text::StrUIntOS(sbuff, inserted);
@@ -586,6 +632,8 @@ SSWR::AVIRead::AVIRDBImportForm::~AVIRDBImportForm()
 	this->updatingSchema = true;
 	this->sourceFiles.FreeAll();
 	this->sourceSchemas.FreeAll();
+	this->resultSchemas.FreeAll();
+	this->resultTables.FreeAll();
 }
 
 void SSWR::AVIRead::AVIRDBImportForm::OnMonitorChanged()

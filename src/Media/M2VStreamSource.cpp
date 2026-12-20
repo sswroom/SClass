@@ -194,12 +194,12 @@ void Media::M2VStreamSource::SubmitFrame(UIntOS frameSize, UIntOS frameStart, UI
 				}
 #endif
 				Sync::MutexUsage mutUsage(this->playMut);
-				this->playBuff[this->playBuffEnd].frame = MemAlloc(UInt8, frameSize);
+				this->playBuff[this->playBuffEnd].frame = MemAllocArr(UInt8, frameSize);
 				this->playBuff[this->playBuffEnd].frameNum = this->frameNum;
 				this->playBuff[this->playBuffEnd].frameSize = frameSize;
 				this->playBuff[this->playBuffEnd].frameTime = this->thisFrameTime + fieldAdd;
 				this->playBuff[this->playBuffEnd].pictureStart = (IntOS)(pictureStart - frameStart);
-				MemCopyNO(this->playBuff[this->playBuffEnd].frame, &this->frameBuff[frameStart], frameSize);
+				MemCopyNO(&this->playBuff[this->playBuffEnd].frame[0], &this->frameBuff[frameStart], frameSize);
 
 				this->playBuffEnd = nextIndex;
 				this->playEvt.Set();
@@ -218,7 +218,7 @@ void Media::M2VStreamSource::ClearPlayBuff()
 	Sync::MutexUsage mutUsage(this->playMut);
 	while (this->playBuffStart != this->playBuffEnd)
 	{
-		MemFree(this->playBuff[this->playBuffStart].frame);
+		MemFreeArr(this->playBuff[this->playBuffStart].frame);
 
 		this->playBuffStart++;
 		if (this->playBuffStart >= PLAYBUFFSIZE)
@@ -426,7 +426,7 @@ Media::M2VStreamSource::M2VStreamSource(NN<Media::MediaStreamControl> pbc)
 	this->frameRateNorm = 0;
 	this->frameRateDenorm = 0;
 	this->maxFrameSize = 10485760;
-	this->frameBuff = MemAlloc(UInt8, this->maxFrameSize);
+	this->frameBuff = MemAllocArr(UInt8, this->maxFrameSize);
 	this->frameBuffSize = 0;
 	this->firstFrame = true;
 	this->frameStart = (UIntOS)-1;
@@ -450,7 +450,7 @@ Media::M2VStreamSource::M2VStreamSource(NN<Media::MediaStreamControl> pbc)
 
 	this->playing = false;
 	this->playToStop = false;
-	playBuff = MemAlloc(FrameBuff, PLAYBUFFSIZE);
+	playBuff = MemAllocArr(FrameBuff, PLAYBUFFSIZE);
 	playBuffStart = 0;
 	playBuffEnd = 0;
 }
@@ -460,8 +460,8 @@ Media::M2VStreamSource::~M2VStreamSource()
 	this->Stop();
 
 	this->ClearPlayBuff();
-	MemFree(this->frameBuff);
-	MemFree(playBuff);
+	MemFreeArr(this->frameBuff);
+	MemFreeArr(playBuff);
 #ifdef _DEBUG
 	this->debugLog.Delete();
 	this->debugFS.Delete();
@@ -738,7 +738,7 @@ void Media::M2VStreamSource::WriteFrameStream(UnsafeArray<UInt8> buff, UIntOS bu
 		}
 		if (i > 0)
 		{
-			MemCopyO(this->frameBuff, &this->frameBuff[i], this->frameBuffSize - i);
+			MemCopyO(&this->frameBuff[0], &this->frameBuff[i], this->frameBuffSize - i);
 			this->frameBuffSize -= i;
 		}
 		if (!found)
@@ -773,7 +773,7 @@ void Media::M2VStreamSource::WriteFrameStream(UnsafeArray<UInt8> buff, UIntOS bu
 	}
 	if (j > 0 && this->frameBuffSize > j)
 	{
-		MemCopyO(this->frameBuff, &this->frameBuff[j], this->frameBuffSize - j);
+		MemCopyO(&this->frameBuff[0], &this->frameBuff[j], this->frameBuffSize - j);
 		this->frameBuffSize -= j;
 		this->frameStart -= j;
 	}
