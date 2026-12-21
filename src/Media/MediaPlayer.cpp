@@ -171,18 +171,27 @@ Bool Media::MediaPlayer::SwitchAudioSource(NN<Media::AudioSource> asrc, Int32 sy
 	}
 	else
 	{
-		this->currADecoder = this->adecoders.DecodeAudio(asrc);
-		if (this->currADecoder.SetTo(adecoder))
+		if ((this->arenderer = audioDev->BindAudio(asrc)).NotNull())
 		{
-			if ((this->arenderer = audioDev->BindAudio(adecoder)).NotNull())
+			if (this->vrenderer.SetTo(vrenderer)) vrenderer->SetTimeDelay(syncTime);
+			this->currAStm = asrc.Ptr();
+			ret = true;
+		}
+		else
+		{
+			this->currADecoder = this->adecoders.DecodeAudio(asrc);
+			if (this->currADecoder.SetTo(adecoder))
 			{
-				if (this->vrenderer.SetTo(vrenderer)) vrenderer->SetTimeDelay(syncTime);
-				this->currAStm = asrc.Ptr();
-				ret = true;
-			}
-			else
-			{
-				this->currADecoder.Delete();
+				if ((this->arenderer = audioDev->BindAudio(adecoder)).NotNull())
+				{
+					if (this->vrenderer.SetTo(vrenderer)) vrenderer->SetTimeDelay(syncTime);
+					this->currAStm = asrc.Ptr();
+					ret = true;
+				}
+				else
+				{
+					this->currADecoder.Delete();
+				}
 			}
 		}
 	}

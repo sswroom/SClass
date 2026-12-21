@@ -606,8 +606,8 @@ SSWR::AVIRead::AVIRHQMPForm::AVIRHQMPForm(Optional<UI::GUIClientControl> parent,
 	mnu->AddSeperator();
 	mnu->AddItem(CSTR("&Previous Chapter"), MNU_PB_CHAP_PREV, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_LEFT);
 	mnu->AddItem(CSTR("&Next Chapter"), MNU_PB_CHAP_NEXT, UI::GUIMenu::KM_NONE, UI::GUIControl::GK_RIGHT);
-	mnu->AddItem(CSTR("A/V Offset Dec"), MNU_PB_AVOFST_DEC, UI::GUIMenu::KM_CONTROL, UI::GUIControl::GK_OEM_4); //'['
-	mnu->AddItem(CSTR("A/V Offset Inc"), MNU_PB_AVOFST_INC, UI::GUIMenu::KM_CONTROL, UI::GUIControl::GK_OEM_6); //']'
+	mnu->AddItem(CSTR("A/V Offset Dec"), MNU_PB_AVOFST_DEC, UI::GUIMenu::KM_CONTROL, UI::GUIControl::GK_OEM_4); // '['
+	mnu->AddItem(CSTR("A/V Offset Inc"), MNU_PB_AVOFST_INC, UI::GUIMenu::KM_CONTROL, UI::GUIControl::GK_OEM_6); // ']'
 	this->mnuChapters = mnu->AddSubMenu(CSTR("&Chapters"));
 
 	mnu = this->mnu->AddSubMenu(CSTR("&Video"));

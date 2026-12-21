@@ -49,7 +49,6 @@ SSWR::AVIRead::AVIRCoreWin::~AVIRCoreWin()
 
 void SSWR::AVIRead::AVIRCoreWin::OpenObject(NN<IO::ParsedObject> pobj)
 {
-	printf("AVIRCoreWin OpenObject: type = %s\n", IO::ParserTypeGetName(pobj->GetParserType()).v.Ptr());
 	NN<UI::GUIForm> frm;
 	IO::ParserType pt = pobj->GetParserType();
 	switch (pt)

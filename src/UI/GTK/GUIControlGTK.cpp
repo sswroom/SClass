@@ -1101,16 +1101,27 @@ UInt32 UI::GUIControl::GUIKey2OSKey(UI::GUIControl::GUIKey guiKey)
 	case UI::GUIControl::GK_NUMPAD_ENTER:
 		return GDK_KEY_KP_Enter;
 	case UI::GUIControl::GK_OEM_1:
+		return GDK_KEY_semicolon;
 	case UI::GUIControl::GK_OEM_PLUS:
+		return GDK_KEY_equal;
 	case UI::GUIControl::GK_OEM_COMMA:
+		return GDK_KEY_comma;
 	case UI::GUIControl::GK_OEM_MINUS:
+		return GDK_KEY_minus;
 	case UI::GUIControl::GK_OEM_PERIOD:
+		return GDK_KEY_period;
 	case UI::GUIControl::GK_OEM_2:
+		return GDK_KEY_slash;
 	case UI::GUIControl::GK_OEM_3:
+		return GDK_KEY_grave;
 	case UI::GUIControl::GK_OEM_4:
+		return GDK_KEY_bracketleft;
 	case UI::GUIControl::GK_OEM_5:
+		return GDK_KEY_backslash;
 	case UI::GUIControl::GK_OEM_6:
+		return GDK_KEY_bracketright;
 	case UI::GUIControl::GK_OEM_7:
+		return GDK_KEY_apostrophe;
 	case UI::GUIControl::GK_NONE:
 	default:
 		return GDK_KEY_VoidSymbol;
@@ -1187,6 +1198,28 @@ UI::GUIControl::GUIKey UI::GUIControl::OSKey2GUIKey(UInt32 osKey)
 		return UI::GUIControl::GK_DELETE;
 	case GDK_KEY_Help:
 		return UI::GUIControl::GK_HELP;
+	case GDK_KEY_semicolon:
+		return UI::GUIControl::GK_OEM_1;
+	case GDK_KEY_equal:
+		return UI::GUIControl::GK_OEM_PLUS;
+	case GDK_KEY_comma:
+		return UI::GUIControl::GK_OEM_COMMA;
+	case GDK_KEY_minus:
+		return UI::GUIControl::GK_OEM_MINUS;
+	case GDK_KEY_period:
+		return UI::GUIControl::GK_OEM_PERIOD;
+	case GDK_KEY_slash:
+		return UI::GUIControl::GK_OEM_2;
+	case GDK_KEY_grave:
+		return UI::GUIControl::GK_OEM_3;
+	case GDK_KEY_bracketleft:
+		return UI::GUIControl::GK_OEM_4;
+	case GDK_KEY_backslash:
+		return UI::GUIControl::GK_OEM_5;
+	case GDK_KEY_bracketright:
+		return UI::GUIControl::GK_OEM_6;
+	case GDK_KEY_apostrophe:
+		return UI::GUIControl::GK_OEM_7;
 	case GDK_KEY_0:
 		return UI::GUIControl::GK_0;
 	case GDK_KEY_1:
