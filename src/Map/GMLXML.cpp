@@ -127,7 +127,8 @@ Optional<Map::MapDrawLayer> Map::GMLXML::ParseFeatureCollection(NN<Text::XMLRead
 								UnsafeArray<const UTF8Char> fieldName = Text::StrCopyNew(nodeText->v + i + 1);
 								NN<Text::String> value;
 								Bool found = false;
-								while (reader->ReadNext())
+								Bool isEmpty = reader->IsElementEmpty();
+								while (!isEmpty && reader->ReadNext())
 								{
 									if (reader->GetNodeType() == Text::XMLNode::NodeType::Text)
 									{
@@ -486,8 +487,11 @@ Optional<Math::Geometry::Vector2D> Map::GMLXML::ParseGeometry(NN<Text::XMLReader
 						NEW_CLASSNN(pg, Math::Geometry::Polygon(env->srid));
 						while (reader->NextElementName().SetTo(nodeName))
 						{
-							if (nodeName->Equals(UTF8STRC("gml:exterior")))
+							if (nodeName->Equals(UTF8STRC("gml:exterior")) || nodeName->Equals(UTF8STRC("gml:interior")))
 							{
+								xPts.Clear();
+								yPts.Clear();
+								zPts.Clear();
 								while (reader->NextElementName().SetTo(nodeName))
 								{
 									if (nodeName->Equals(UTF8STRC("gml:LinearRing")))

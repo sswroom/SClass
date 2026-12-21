@@ -647,7 +647,7 @@ Bool Map::VectorLayer::GetColumnDef(UIntOS colIndex, NN<DB::ColDef> colDef) cons
 	else
 	{
 		colDef->SetColType(DB::DBUtil::CT_VarUTF8Char);
-		colDef->SetColSize(this->maxStrLen[colIndex]);
+		colDef->SetColSize(this->maxStrLen[colIndex]?this->maxStrLen[colIndex]:1);
 		colDef->SetColDP(0);
 		colDef->SetAttr(Text::CString(nullptr));
 		colDef->SetDefVal(Text::CString(nullptr));

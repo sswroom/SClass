@@ -59,6 +59,10 @@ namespace Map
 		virtual void WaitForLoad(Data::Duration maxWaitTime);
 		virtual UIntOS GetGeomCol() const;
 
+		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
+		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+
 		virtual ObjectClass GetObjectClass() const;
 		virtual NN<Math::CSys::CoordinateSystem> GetCoordinateSystem() const;
 		virtual void SetCoordinateSystem(NN<Math::CSys::CoordinateSystem> csys);

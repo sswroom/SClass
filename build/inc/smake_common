@@ -50,6 +50,7 @@ test:
 @TestFloat16
 @TestPostgreSQLCommandTag
 @TestESRICurve
+@TestGMLXML
 @TestBigFloat
 @TestBigInt
 @TestCoord
@@ -138,6 +139,7 @@ console:
 @SortStrSpeed
 @CSVFileTest
 @DBDataFileTest
+@DBParserTest
 @FileGDBTest
 @MDBFileTest
 @MongoDBTest
@@ -546,6 +548,9 @@ CSVFileTest:
 @ConsoleStartup.o
 DBDataFileTest:
 @DBDataFileTest.o
+@ConsoleStartup.o
+DBParserTest:
+@DBParserTest.o
 @ConsoleStartup.o
 FileGDBTest:
 @FileGDBTest.o
@@ -1244,6 +1249,9 @@ TestPostgreSQLCommandTag:
 TestESRICurve:
 @TestESRICurve.o
 @ConsoleStartup.o
+TestGMLXML:
+@TestGMLXML.o
+@ConsoleStartup.o
 TestBigFloat:
 @TestBigFloat.o
 @ConsoleStartup.o
@@ -1502,6 +1510,7 @@ SortStrCSpeed.o: ../../main/Data/SortStrCSpeed.cpp
 SortStrSpeed.o: ../../main/Data/SortStrSpeed.cpp
 CSVFileTest.o: ../../main/DB/CSVFileTest.cpp
 DBDataFileTest.o: ../../main/DB/DBDataFileTest.cpp
+DBParserTest.o: ../../main/DB/DBParserTest.cpp
 FileGDBTest.o: ../../main/DB/FileGDBTest.cpp
 MDBFileTest.o: ../../main/DB/MDBFileTest.cpp
 MongoDBTest.o: ../../main/DB/MongoDBTest.cpp
@@ -1729,6 +1738,7 @@ TestFastStringMap.o: ../../main/Test/Data/TestFastStringMap.cpp
 TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
 TestPostgreSQLCommandTag.o: ../../main/Test/DB/TestPostgreSQLCommandTag.cpp
 TestESRICurve.o: ../../main/Test/Map/TestESRICurve.cpp
+TestGMLXML.o: ../../main/Test/Map/TestGMLXML.cpp
 TestBigFloat.o: ../../main/Test/Math/TestBigFloat.cpp
 TestBigInt.o: ../../main/Test/Math/TestBigInt.cpp
 TestCoord.o: ../../main/Test/Math/TestCoord.cpp

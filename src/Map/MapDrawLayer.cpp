@@ -9,6 +9,7 @@
 #include "Math/Geometry/Point.h"
 #include "Map/CIPLayer2.h"
 #include "Map/MapDrawLayer.h"
+#include "Map/MapLayerCollection.h"
 #include "Map/ScaledMapView.h"
 #include "Map/SPDLayer.h"
 #include "Map/VectorLayer.h"
@@ -158,12 +159,16 @@ UIntOS Map::MapDrawLayer::QueryTableNames(Text::CString schemaName, NN<Data::Arr
 {
 	if (schemaName.leng != 0)
 		return 0;
-	names->Add(this->sourceName->Clone());
+	names->Add(ToNewTableName(this->sourceName));
 	return 1;
 }
 
 Optional<DB::DBReader> Map::MapDrawLayer::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
+	if (schemaName.leng != 0)
+		return nullptr;
+	if (!IsTableName(this->sourceName, tableName))
+		return nullptr;
 	NN<DB::DBReader> r;
 	NEW_CLASSNN(r, Map::MapLayerReader(*this));
 	return r;
@@ -171,6 +176,10 @@ Optional<DB::DBReader> Map::MapDrawLayer::QueryTableData(Text::CString schemaNam
 
 Optional<DB::TableDef> Map::MapDrawLayer::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
 {
+	if (schemaName.leng != 0)
+		return nullptr;
+	if (!IsTableName(this->sourceName, tableName))
+		return nullptr;
 	NN<DB::TableDef> tab;
 	NEW_CLASSNN(tab, DB::TableDef(schemaName, tableName));
 	NN<DB::ColDef> col;
@@ -958,6 +967,46 @@ Map::DrawLayerType Map::MapDrawLayer::VectorType2LayerType(Math::Geometry::Vecto
 	default:
 		return Map::DRAW_LAYER_UNKNOWN;
 	}
+}
+NN<Text::String> Map::MapDrawLayer::ToNewTableName(NN<Text::String> sourceName)
+{
+	UIntOS i = sourceName->LastIndexOf('/');
+	UIntOS j = sourceName->LastIndexOf('\\');
+	if (i == INVALID_INDEX && j != INVALID_INDEX)
+	{
+		i = j;
+	}
+	else if (i != INVALID_INDEX && j != INVALID_INDEX)
+	{
+		i = i > j ? i : j;
+	}
+	j = sourceName->IndexOf('.', i + 1);
+	if (i == INVALID_INDEX && j == INVALID_INDEX)
+	{
+		return sourceName->Clone();
+	}
+	return Text::String::New(&sourceName->v[i + 1], j - i - 1);
+}
+
+Bool Map::MapDrawLayer::IsTableName(NN<Text::String> sourceName, Text::CStringNN tableName)
+{
+	UIntOS i = sourceName->LastIndexOf('/');
+	UIntOS j = sourceName->LastIndexOf('\\');
+	if (i == INVALID_INDEX && j != INVALID_INDEX)
+	{
+		i = j;
+	}
+	else if (i != INVALID_INDEX && j != INVALID_INDEX)
+	{
+		i = i > j ? i : j;
+	}
+	j = sourceName->IndexOf('.', i + 1);
+	if (i == INVALID_INDEX && j == INVALID_INDEX)
+	{
+		return sourceName->Equals(tableName);
+	}
+	Text::CStringNN tn(&sourceName->v[i + 1], j - i - 1);
+	return tn.Equals(tableName);
 }
 
 Int64 Map::MapLayerReader::GetCurrObjId()

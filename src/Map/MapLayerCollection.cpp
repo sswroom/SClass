@@ -457,6 +457,57 @@ UIntOS Map::MapLayerCollection::GetGeomCol() const
 	return INVALID_INDEX;
 }
 
+UIntOS Map::MapLayerCollection::QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names)
+{
+	if (schemaName.leng != 0)
+		return 0;
+	UIntOS totalCnt = 0;
+	UIntOS i = 0;
+	UIntOS j = this->layerList.GetCount();
+	while (i < j)
+	{
+		totalCnt += this->layerList.GetItemNoCheck(i)->QueryTableNames(schemaName, names);
+		i++;
+	}
+	return totalCnt;
+}
+
+Optional<DB::DBReader> Map::MapLayerCollection::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+{
+	if (schemaName.leng != 0)
+		return nullptr;
+	NN<DB::DBReader> r;
+	UIntOS i = 0;
+	UIntOS j = this->layerList.GetCount();
+	while (i < j)
+	{
+		if (this->layerList.GetItemNoCheck(i)->QueryTableData(schemaName, tableName, columnNames, ofst, maxCnt, ordering, condition).SetTo(r))
+		{
+			return r;
+		}
+		i++;
+	}
+	return nullptr;
+}
+
+Optional<DB::TableDef> Map::MapLayerCollection::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+{
+	if (schemaName.leng != 0)
+		return nullptr;
+	NN<DB::TableDef> tab;
+	UIntOS i = 0;
+	UIntOS j = this->layerList.GetCount();
+	while (i < j)
+	{
+		if (this->layerList.GetItemNoCheck(i)->GetTableDef(schemaName, tableName).SetTo(tab))
+		{
+			return tab;
+		}
+		i++;
+	}
+	return nullptr;
+}
+
 Map::MapDrawLayer::ObjectClass Map::MapLayerCollection::GetObjectClass() const
 {
 	return Map::MapDrawLayer::OC_MAP_LAYER_COLL;

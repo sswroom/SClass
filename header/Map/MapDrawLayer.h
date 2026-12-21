@@ -189,6 +189,8 @@ namespace Map
 		void SetLabelVisible(Bool labelVisible);
 
 		static Map::DrawLayerType VectorType2LayerType(Math::Geometry::Vector2D::VectorType vtype);
+		static NN<Text::String> ToNewTableName(NN<Text::String> sourceName);
+		static Bool IsTableName(NN<Text::String> sourceName, Text::CStringNN tableName);
 	};
 
 	class MapLayerReader : public DB::DBReader

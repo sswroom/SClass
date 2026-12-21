@@ -876,6 +876,37 @@ void DB::DBManager::GetConnName(Text::CStringNN connStr, NN<Text::StringBuilderU
 			}
 		}
 	}
+	else if (connStr.StartsWith(UTF8STRC("postgresqltcp:")))
+	{
+		sbOut->AppendC(UTF8STRC("pgsqlt:"));
+		Text::StringBuilderUTF8 sb;
+		UIntOS cnt;
+		sb.Append(connStr.Substring(14));
+		Text::PString sarr[2];
+		sarr[1] = sb;
+		while (true)
+		{
+			cnt = Text::StrSplitP(sarr, 2, sarr[1], ';');
+			if (sarr[0].StartsWithICase(UTF8STRC("SERVER=")))
+			{
+				sbOut->Append(sarr[0].ToCString().Substring(7));
+			}
+			else if (sarr[0].StartsWithICase(UTF8STRC("PORT=")))
+			{
+				sbOut->AppendUTF8Char(':');
+				sbOut->Append(sarr[0].ToCString().Substring(5));
+			}
+			else if (sarr[0].StartsWithICase(UTF8STRC("DATABASE=")))
+			{
+				sbOut->AppendUTF8Char(',');
+				sbOut->Append(sarr[0].ToCString().Substring(9));
+			}
+			if (cnt != 2)
+			{
+				break;
+			}
+		}
+	}
 	else if (connStr.StartsWith(UTF8STRC("tds:")))
 	{
 		sbOut->AppendC(UTF8STRC("tds:"));

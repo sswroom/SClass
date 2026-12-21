@@ -116,6 +116,7 @@ void Parser::ObjParser::PKGMapParser::ParsePackage(NN<IO::PackageFile> pkg, NN<D
 						else
 							pobj.Delete();
 					}
+					fd.Delete();
 				}
 			}
 		}
