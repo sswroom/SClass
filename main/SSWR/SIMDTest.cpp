@@ -8,6 +8,7 @@
 #include <stdio.h>
 
 Bool failOnly = false;
+Bool testFailed = false;
 NN<IO::ConsoleWriter> console;
 
 void UInt8x4Cmp(UInt8x4 u8x4, UnsafeArray<const UTF8Char> funcName, UIntOS nameLen, UInt8 val1, UInt8 val2, UInt8 val3, UInt8 val4)
@@ -28,6 +29,7 @@ void UInt8x4Cmp(UInt8x4 u8x4, UnsafeArray<const UTF8Char> funcName, UIntOS nameL
 		sb.AppendC(UTF8STRC(" failed"));
 		succ = false;
 	}
+	if (!succ) testFailed = true;
 	if (!failOnly || !succ)
 	{
 		console->WriteLine(sb.ToCString());
@@ -52,6 +54,7 @@ void UInt8x8Cmp(UInt8x8 u8x8, UnsafeArray<const UTF8Char> funcName, UIntOS nameL
 		sb.AppendC(UTF8STRC(" failed"));
 		succ = false;
 	}
+	if (!succ) testFailed = true;
 	if (!failOnly || !succ)
 	{
 		console->WriteLine(sb.ToCString());
@@ -78,6 +81,7 @@ void UInt8x16Cmp(UInt8x16 u8x16, UnsafeArray<const UTF8Char> funcName, UIntOS na
 		sb.AppendC(UTF8STRC(" failed"));
 		succ = false;
 	}
+	if (!succ) testFailed = true;
 	if (!failOnly || !succ)
 	{
 		console->WriteLine(sb.ToCString());
@@ -102,6 +106,7 @@ void Int16x4Cmp(Int16x4 i16x4, UnsafeArray<const UTF8Char> funcName, UIntOS name
 		sb.AppendC(UTF8STRC(" failed"));
 		succ = false;
 	}
+	if (!succ) testFailed = true;
 	if (!failOnly || !succ)
 	{
 		console->WriteLine(sb.ToCString());
@@ -126,6 +131,7 @@ void UInt16x4Cmp(UInt16x4 u16x4, UnsafeArray<const UTF8Char> funcName, UIntOS na
 		sb.AppendC(UTF8STRC(" failed"));
 		succ = false;
 	}
+	if (!succ) testFailed = true;
 	if (!failOnly || !succ)
 	{
 		console->WriteLine(sb.ToCString());
@@ -150,6 +156,7 @@ void Int16x8Cmp(Int16x8 i16x8, UnsafeArray<const UTF8Char> funcName, UIntOS name
 		sb.AppendC(UTF8STRC(" failed"));
 		succ = false;
 	}
+	if (!succ) testFailed = true;
 	if (!failOnly || !succ)
 	{
 		console->WriteLine(sb.ToCString());
@@ -174,6 +181,7 @@ void UInt16x8Cmp(UInt16x8 u16x8, UnsafeArray<const UTF8Char> funcName, UIntOS na
 		sb.AppendC(UTF8STRC(" failed"));
 		succ = false;
 	}
+	if (!succ) testFailed = true;
 	if (!failOnly || !succ)
 	{
 		console->WriteLine(sb.ToCString());
@@ -198,6 +206,7 @@ void Int32x4Cmp(Int32x4 i32x4, UnsafeArray<const UTF8Char> funcName, UIntOS name
 		sb.AppendC(UTF8STRC(" failed"));
 		succ = false;
 	}
+	if (!succ) testFailed = true;
 	if (!failOnly || !succ)
 	{
 		console->WriteLine(sb.ToCString());
@@ -206,6 +215,7 @@ void Int32x4Cmp(Int32x4 i32x4, UnsafeArray<const UTF8Char> funcName, UIntOS name
 
 void CmpResult(Bool result, UnsafeArray<const UTF8Char> funcName, UIntOS nameLen)
 {
+	if (!result) testFailed = true;
 	if (!failOnly || !result)
 	{
 		Text::StringBuilderUTF8 sb;
@@ -222,6 +232,22 @@ void CmpResult(Bool result, UnsafeArray<const UTF8Char> funcName, UIntOS nameLen
 		console->WriteLine(sb.ToCString());
 	}
 }
+
+void Doublex2Cmp(Doublex2 val, UnsafeArray<const UTF8Char> funcName, UIntOS nameLen, Double lo, Double hi)
+{
+	alignas(16) Double buff[2];
+	PStoreDoublex2(buff, val);
+	CmpResult(buff[0] == lo && buff[1] == hi, funcName, nameLen);
+}
+
+#if defined(ENABLE_SSE) && (defined(CPU_X86_64) || defined(CPU_X86_32))
+void Singlex4Cmp(Singlex4 val, UnsafeArray<const UTF8Char> funcName, UIntOS nameLen, Single a, Single b, Single c, Single d)
+{
+	Single buff[4];
+	_mm_storeu_ps(buff, val);
+	CmpResult(buff[0] == a && buff[1] == b && buff[2] == c && buff[3] == d, funcName, nameLen);
+}
+#endif
 
 void PrintValUInt8x4(UInt8x4 val)
 {
@@ -452,19 +478,143 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Int16x8Cmp(PORW8(PMULM2HW8(PLoadInt16x8(&abuff[0]), PLoadInt16x8(&abuff[16])), PInt16x8SetA(1)), UTF8STRC("PMULM2HW8"), (Int16)0xFDBD, (Int16)0xEB93, (Int16)0xC733, (Int16)0x909F, (Int16)0xADF9, (Int16)0xDB85, (Int16)0xF6DD, (Int16)0xFFFF);
 	Int16x8Cmp(PORW8(PLoadInt16x8(&abuff[0]), PLoadInt16x8(&abuff[16])), UTF8STRC("PORW8"), (Int16)0xFFFF, (Int16)0xFFFF, (Int16)0xFFFF, (Int16)0xFFFF, (Int16)0xFFFF, (Int16)0xFFFF, (Int16)0xFFFF, (Int16)0xFFFF);
 
-/*
-#define SI16ToI8x4(v1) _mm_packs_epi16(v1, v1)
-#define SI16ToI8x8(v1) _mm_packs_epi16(v1, v1)
-#define SI16ToI8x16(v1, v2) _mm_packs_epi16(v1, v2)
-#define SU16ToU8x4(v1) _mm_packs_epi16(v1, v1)
-#define SI32ToU8x8(v1, v2) _mm_packus_epi16(_mm_packs_epi32(v1, v2), v1)
-#define SI32ToI16x4(v1) _mm_packs_epi32(v1, v1)
-#define SI32ToI16x8(v1, v2) _mm_packs_epi32(v1, v2)
-//#define PCONVI8x4_U(v) (v)
-//#define PCONVI8x8_U(v) (v)
-//#define PCONVI8x16_U(v) (v)
-*/
+	CmpResult(SI16ToI8(-129) == -128 && SI16ToI8(-128) == -128 && SI16ToI8(126) == 126 && SI16ToI8(128) == 127, UTF8STRC("SI16ToI8"));
+	CmpResult(SI32ToI16(-32769) == -32768 && SI32ToI16(-32768) == -32768 && SI32ToI16(32766) == 32766 && SI32ToI16(32768) == 32767, UTF8STRC("SI32ToI16"));
+	CmpResult(SI32ToU8(-1) == 0 && SI32ToU8(0) == 0 && SI32ToU8(254) == 254 && SI32ToU8(256) == 255, UTF8STRC("SI32ToU8"));
+	CmpResult(SI16ToU8(-1) == 0 && SI16ToU8(0) == 0 && SI16ToU8(254) == 254 && SI16ToU8(256) == 255, UTF8STRC("SI16ToU8"));
+	CmpResult(SU16ToU8(0) == 0 && SU16ToU8(254) == 254 && SU16ToU8(256) == 255 && SU16ToU8(65535) == 255, UTF8STRC("SU16ToU8"));
+	CmpResult(SU32ToU8(0) == 0 && SU32ToU8(254) == 254 && SU32ToU8(256) == 255 && SU32ToU8(0xffffffff) == 255, UTF8STRC("SU32ToU8"));
+
+	Int16 narrow16[16] = {-300, -128, -1, 0, 1, 127, 255, 300, 32767, -32768, 128, -129, 42, 254, 256, -2};
+	Int32 narrow32[8] = {-40000, -32768, -1, 0, 127, 255, 256, 40000};
+	Int16x4 n16x4 = PLoadInt16x4(narrow16);
+	Int16x8 n16lo = PLoadInt16x8(narrow16);
+	Int16x8 n16hi = PLoadInt16x8(&narrow16[8]);
+	Int32x4 n32lo = PLoadInt32x4(narrow32);
+	Int32x4 n32hi = PLoadInt32x4(&narrow32[4]);
+	UInt8x4Cmp(PCONVI8x4_U(SI16ToI8x4(n16x4)), UTF8STRC("SI16ToI8x4 / PCONVI8x4_U"), 128, 128, 255, 0);
+	UInt8x8Cmp(PCONVI8x8_U(SI16ToI8x8(n16lo)), UTF8STRC("SI16ToI8x8 / PCONVI8x8_U"), 128, 128, 255, 0, 1, 127, 127, 127);
+	UInt8x16Cmp(PCONVI8x16_U(SI16ToI8x16(n16lo, n16hi)), UTF8STRC("SI16ToI8x16 / PCONVI8x16_U"), 128, 128, 255, 0, 1, 127, 127, 127, 127, 128, 127, 128, 42, 127, 127, 254);
+	UInt8x16Cmp(SI16ToU8x16(n16lo, n16hi), UTF8STRC("SI16ToU8x16"), 0, 0, 0, 0, 1, 127, 255, 255, 255, 0, 128, 0, 42, 254, 255, 0);
+	UInt8x8Cmp(SI32ToU8x8(n32lo, n32hi), UTF8STRC("SI32ToU8x8"), 0, 0, 0, 0, 127, 255, 255, 255);
+	Int16x4Cmp(SI32ToI16x4(n32lo), UTF8STRC("SI32ToI16x4"), -32768, -32768, -1, 0);
+	Int16x8Cmp(SI32ToI16x8(n32lo, n32hi), UTF8STRC("SI32ToI16x8"), -32768, -32768, -1, 0, 127, 255, 256, 32767);
+
+	UInt16x8Cmp(PUNPCKUBW8(PLoadUInt8x8(&abuff[0]), PLoadUInt8x8(&abuff[16])), UTF8STRC("PUNPCKUBW8"), 0xFF00, 0xEE11, 0xDD22, 0xCC33, 0xBB44, 0xAA55, 0x9966, 0x8877);
+	Int16x8Cmp(PANDW8(PLoadInt16x8(&abuff[0]), PInt16x8SetA(0x0f0f)), UTF8STRC("PANDW8"), 0x0100, 0x0302, 0x0504, 0x0706, 0x0908, 0x0b0a, 0x0d0c, 0x0f0e);
+	Int16x4Cmp(PORW4(PInt16x4SetA(0x1010), PInt16x4SetA(0x0202)), UTF8STRC("PORW4"), 0x1212, 0x1212, 0x1212, 0x1212);
+	UInt8x16Cmp(PXORUB16(PLoadUInt8x16(&abuff[0]), PUInt8x16SetA(0xff)), UTF8STRC("PXORUB16"), 255, 238, 221, 204, 187, 170, 153, 136, 119, 102, 85, 68, 51, 34, 17, 0);
+#if !defined(ENABLE_SSE) || !(defined(CPU_X86_64) || defined(CPU_X86_32)) || defined(__SSSE3__) || defined(_MSC_VER)
+	UInt8x16Cmp(BSWAP128(PLoadUInt8x16(&abuff[0])), UTF8STRC("BSWAP128"), 255, 238, 221, 204, 187, 170, 153, 136, 119, 102, 85, 68, 51, 34, 17, 0);
+#endif
+	UInt8x16Cmp(PSHRBytes(PLoadUInt8x16(&abuff[0]), 3), UTF8STRC("PSHRBytes"), 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb, 0xcc, 0xdd, 0xee, 0xff, 0, 0, 0);
+	UInt8x16Cmp(PSHRDQ(PLoadUInt8x16(&abuff[0]), 4), UTF8STRC("PSHRDQ"), 0x10, 0x21, 0x32, 0x43, 0x54, 0x65, 0x76, 0x87, 0x98, 0xa9, 0xba, 0xcb, 0xdc, 0xed, 0xfe, 0x0f);
+#if !defined(ENABLE_SSE) || !(defined(CPU_X86_64) || defined(CPU_X86_32)) || defined(__SSE4_1__) || defined(_MSC_VER)
+	CmpResult(PEXTUB16(PLoadUInt8x16(&abuff[0]), 0) == 0 && PEXTUB16(PLoadUInt8x16(&abuff[0]), 15) == 255, UTF8STRC("PEXTUB16"));
+#endif
+	UInt8x16Cmp(PUInt64x2Set(0x7766554433221100ULL, 0xffeeddccbbaa9988ULL), UTF8STRC("PUInt64x2Set"), 0, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 255);
+
+	UnsafeArray<UInt8> out = MemAllocAArr(UInt8, 64);
+	UInt32 vals32[4] = {0, 0x12345678, 0xffffffff, 0x87654321};
+	UInt32 other32[4] = {0, 0xffffffff, 0, 0x87654321};
+	UInt32 stored32[4];
+	UInt32x4 uv = PLoadUInt32x4(vals32);
+	PStoreUInt32x4(stored32, uv);
+	CmpResult(stored32[0] == vals32[0] && stored32[1] == vals32[1] && stored32[2] == vals32[2] && stored32[3] == vals32[3], UTF8STRC("PLoadUInt32x4 / PStoreUInt32x4"));
+	PStoreUInt32x4(stored32, PUInt32x4SetA(0x87654321));
+	CmpResult(stored32[0] == 0x87654321 && stored32[1] == 0x87654321 && stored32[2] == 0x87654321 && stored32[3] == 0x87654321, UTF8STRC("PUInt32x4SetA"));
+	PStoreUInt32x4(stored32, PCMPEQUD4(uv, PLoadUInt32x4(other32)));
+	CmpResult(stored32[0] == 0xffffffff && stored32[1] == 0 && stored32[2] == 0 && stored32[3] == 0xffffffff, UTF8STRC("PCMPEQUD4"));
+	PStoreUInt32x4(stored32, PANDUD4(uv, PLoadUInt32x4(other32)));
+	CmpResult(stored32[0] == 0 && stored32[1] == 0x12345678 && stored32[2] == 0 && stored32[3] == 0x87654321, UTF8STRC("PANDUD4"));
+	PStoreUInt32x4(stored32, PXORUD4(uv, PLoadUInt32x4(other32)));
+	CmpResult(stored32[0] == 0 && stored32[1] == 0xedcba987 && stored32[2] == 0xffffffff && stored32[3] == 0, UTF8STRC("PXORUD4"));
+
+	((Int16*)&out[0])[2] = 12345;
+	PStoreInt16x2(&out[0], n16x4);
+	CmpResult(((Int16*)&out[0])[0] == -300 && ((Int16*)&out[0])[1] == -128 && ((Int16*)&out[0])[2] == 12345, UTF8STRC("PStoreInt16x2"));
+	PStoreInt16x8A(&out[0], n16lo);
+	Int16x8Cmp(PLoadInt16x8(&out[0]), UTF8STRC("PStoreInt16x8A"), -300, -128, -1, 0, 1, 127, 255, 300);
+	PStoreInt16x8NC(&out[0], n16hi);
+#if defined(ENABLE_SSE) && (defined(CPU_X86_64) || defined(CPU_X86_32))
+	_mm_sfence();
+#endif
+	Int16x8Cmp(PLoadInt16x8(&out[0]), UTF8STRC("PStoreInt16x8NC"), 32767, -32768, 128, -129, 42, 254, 256, -2);
+	PStoreInt32x4NC(&out[0], n32lo);
+#if defined(ENABLE_SSE) && (defined(CPU_X86_64) || defined(CPU_X86_32))
+	_mm_sfence();
+#endif
+	Int32x4Cmp(PLoadInt32x4(&out[0]), UTF8STRC("PStoreInt32x4NC"), -40000, -32768, -1, 0);
+
+#if !defined(ENABLE_NEON) || !(defined(__ARM_NEON) || defined(__ARM_NEON__) || defined(__ARM_ARCH_7) || defined(_M_ARM64) || defined(_M_ARM64EC))
+	PStoreInt32x8(&out[0], PInt32x8Clear());
+	CmpResult(((Int32*)&out[0])[0] == 0 && ((Int32*)&out[0])[1] == 0 && ((Int32*)&out[0])[2] == 0 && ((Int32*)&out[0])[3] == 0 && ((Int32*)&out[0])[4] == 0 && ((Int32*)&out[0])[5] == 0 && ((Int32*)&out[0])[6] == 0 && ((Int32*)&out[0])[7] == 0, UTF8STRC("PInt32x8Clear / PStoreInt32x8"));
+	PStoreInt32x8NC(&out[0], PLoadInt32x8(narrow32));
+#if defined(ENABLE_SSE) && (defined(CPU_X86_64) || defined(CPU_X86_32))
+	_mm_sfence();
+#endif
+	CmpResult(((Int32*)&out[0])[0] == -40000 && ((Int32*)&out[0])[1] == -32768 && ((Int32*)&out[0])[2] == -1 && ((Int32*)&out[0])[3] == 0 && ((Int32*)&out[0])[4] == 127 && ((Int32*)&out[0])[5] == 255 && ((Int32*)&out[0])[6] == 256 && ((Int32*)&out[0])[7] == 40000, UTF8STRC("PLoadInt32x8 / PStoreInt32x8NC"));
+	PResetAVX();
+#endif
+
+	Doublex2 d1 = PDoublex2Set(6.0, -8.0);
+	Doublex2 d2 = PDoublex2Set(2.0, 4.0);
+	Doublex2Cmp(d1, UTF8STRC("PDoublex2Set / PStoreDoublex2"), 6.0, -8.0);
+	Doublex2Cmp(PDoublex2SetA(3.0), UTF8STRC("PDoublex2SetA"), 3.0, 3.0);
+	Doublex2Cmp(PADDPD(d1, d2), UTF8STRC("PADDPD"), 8.0, -4.0);
+	Doublex2Cmp(PSUBPD(d1, d2), UTF8STRC("PSUBPD"), 4.0, -12.0);
+	Doublex2Cmp(PMULPD(d1, d2), UTF8STRC("PMULPD"), 12.0, -32.0);
+	Doublex2Cmp(PDIVPD(d1, d2), UTF8STRC("PDIVPD"), 3.0, -2.0);
+	Doublex2Cmp(PMINPD(d1, d2), UTF8STRC("PMINPD"), 2.0, -8.0);
+	Doublex2Cmp(PMAXPD(d1, d2), UTF8STRC("PMAXPD"), 6.0, 4.0);
+	Doublex2Cmp(HADDPD(d1, d2), UTF8STRC("HADDPD"), -2.0, 6.0);
+	CmpResult(Doublex2GetLo(d1) == 6.0 && Doublex2GetHi(d1) == -8.0, UTF8STRC("Doublex2GetLo / Doublex2GetHi"));
+
+#if defined(ENABLE_SSE) && (defined(CPU_X86_64) || defined(CPU_X86_32))
+	UInt8x4Cmp(SI16ToU8x4(n16x4), UTF8STRC("SI16ToU8x4"), 0, 0, 0, 0);
+	UInt8x8Cmp(PUNPCKBB8(PLoadUInt8x4(&abuff[0]), PLoadUInt8x4(&abuff[16])), UTF8STRC("PUNPCKBB8"), 0, 255, 17, 238, 34, 221, 51, 204);
+#if defined(__SSSE3__) || defined(_MSC_VER)
+	UInt8x16Cmp(PBYTESWAP(PLoadUInt8x16(&abuff[0])), UTF8STRC("PBYTESWAP"), 255, 238, 221, 204, 187, 170, 153, 136, 119, 102, 85, 68, 51, 34, 17, 0);
+#endif
+#if defined(__SSE4_1__) || defined(_MSC_VER)
+	UInt8x16Cmp(PINSUB16(PINSUB16(PLoadUInt8x16(&abuff[0]), 0, 0xa5), 15, 0x5a), UTF8STRC("PINSUB16"), 0xa5, 17, 34, 51, 68, 85, 102, 119, 136, 153, 170, 187, 204, 221, 238, 0x5a);
+#if defined(CPU_X86_64)
+	CmpResult(PEXTUQ2(PUInt64x2Set(0x123456789abcdef0ULL, 0xfedcba9876543210ULL), 0) == 0x123456789abcdef0ULL && PEXTUQ2(PUInt64x2Set(0x123456789abcdef0ULL, 0xfedcba9876543210ULL), 1) == 0xfedcba9876543210ULL, UTF8STRC("PEXTUQ2"));
+#endif
+#endif
+	PStoreUInt32x4(stored32, PUInt32x4Clear());
+	CmpResult(stored32[0] == 0 && stored32[1] == 0 && stored32[2] == 0 && stored32[3] == 0, UTF8STRC("PUInt32x4Clear"));
+	PStoreInt32x4A(&out[0], n32hi);
+	Int32x4Cmp(PLoadInt32x4(&out[0]), UTF8STRC("PStoreInt32x4A"), 127, 255, 256, 40000);
+	Double dvals[2] = {1.5, -2.5};
+	Doublex2Cmp(PLoadDoublex2(dvals), UTF8STRC("PLoadDoublex2"), 1.5, -2.5);
+	Singlex4 s1 = PSinglex4Set(6.0f, -8.0f, 4.0f, 12.0f);
+	Singlex4 s2 = PSinglex4Set(2.0f, 4.0f, -2.0f, 3.0f);
+	Singlex4Cmp(s1, UTF8STRC("PSinglex4Set"), 6, -8, 4, 12);
+	Singlex4Cmp(PSinglex4SetA(3.0f), UTF8STRC("PSinglex4SetA"), 3, 3, 3, 3);
+	Singlex4Cmp(PADDPS(s1, s2), UTF8STRC("PADDPS"), 8, -4, 2, 15);
+	Singlex4Cmp(PSUBPS(s1, s2), UTF8STRC("PSUBPS"), 4, -12, 6, 9);
+	Singlex4Cmp(PMULPS(s1, s2), UTF8STRC("PMULPS"), 12, -32, -8, 36);
+	Singlex4Cmp(PDIVPS(s1, s2), UTF8STRC("PDIVPS"), 3, -2, -2, 4);
+	Singlex4Cmp(PMINPS(s1, s2), UTF8STRC("PMINPS"), 2, -8, -2, 3);
+	Singlex4Cmp(PMAXPS(s1, s2), UTF8STRC("PMAXPS"), 6, 4, 4, 12);
+	Singlex4Cmp(MOVLHPS(s1, s2), UTF8STRC("MOVLHPS"), 6, -8, 2, 4);
+	Singlex4Cmp(MOVHLPS(s1, s2), UTF8STRC("MOVHLPS"), -2, 3, 4, 12);
+#elif defined(SIMD_SIMULATE)
+	UInt8x16Cmp(PUNPCKUBB8(PLoadUInt8x8(&abuff[0]), PLoadUInt8x8(&abuff[16])), UTF8STRC("PUNPCKUBB8"), 0, 255, 17, 238, 34, 221, 51, 204, 68, 187, 85, 170, 102, 153, 119, 136);
+	Int16x4Cmp(PUNPCKBSW4(PLoadUInt8x4(&abuff[0]), PLoadUInt8x4(&abuff[16])), UTF8STRC("PUNPCKBSW4"), (Int16)0xff00, (Int16)0xee11, (Int16)0xdd22, (Int16)0xcc33);
+	UInt16x8Cmp(PMergeW4(PLoadUInt16x4(&abuff[0]), PLoadUInt16x4(&abuff[16])), UTF8STRC("PMergeW4 unsigned"), 0x1100, 0x3322, 0x5544, 0x7766, 0xeeff, 0xccdd, 0xaabb, 0x8899);
+	UInt8x4Cmp(PSRADDWB4(PUInt16x4SetA(100), PUInt16x4SetA(300), 1), UTF8STRC("PSRADDWB4"), 200, 200, 200, 200);
+#else
+	UInt8x8Cmp(PUNPCKBB8(PLoadUInt8x4(&abuff[0]), PLoadUInt8x4(&abuff[16])), UTF8STRC("PUNPCKBB8"), 0, 255, 17, 238, 34, 221, 51, 204);
+	PStoreUInt16x8A(&out[0], PLoadUInt16x8(&abuff[0]));
+	UInt16x8Cmp(PLoadUInt16x8(&out[0]), UTF8STRC("PStoreUInt16x8A"), 0x1100, 0x3322, 0x5544, 0x7766, 0x9988, 0xbbaa, 0xddcc, 0xffee);
+	PStoreUInt16x8NC(&out[0], PLoadUInt16x8(&abuff[0]));
+	UInt16x8Cmp(PLoadUInt16x8(&out[0]), UTF8STRC("PStoreUInt16x8NC"), 0x1100, 0x3322, 0x5544, 0x7766, 0x9988, 0xbbaa, 0xddcc, 0xffee);
+	CmpResult(PEXTUQ2(PUInt64x2Set(0x123456789abcdef0ULL, 0xfedcba9876543210ULL), 0) == 0x123456789abcdef0ULL && PEXTUQ2(PUInt64x2Set(0x123456789abcdef0ULL, 0xfedcba9876543210ULL), 1) == 0xfedcba9876543210ULL, UTF8STRC("PEXTUQ2"));
+#endif
+	MemFreeAArr(out);
 	console.Delete();
 	MemFreeAArr(abuff);
-	return 0;
+	return testFailed ? 1 : 0;
 }
