@@ -24,7 +24,7 @@ UIntOS Manage::ThreadContextARM::GetRegisterCnt() const
 	return cnt;
 }
 
-UnsafeArrayOpt<UTF8Char> Manage::ThreadContextARM::GetRegister(UIntOS index, UnsafeArray<UTF8Char> buff, UInt8 *regVal, UInt32 *regBitCount) const
+UnsafeArrayOpt<UTF8Char> Manage::ThreadContextARM::GetRegister(UIntOS index, UnsafeArray<UTF8Char> buff, UnsafeArray<UInt8> regVal, OutParam<UInt32> regBitCount) const
 {
 	switch (index)
 	{
@@ -97,7 +97,7 @@ UnsafeArrayOpt<UTF8Char> Manage::ThreadContextARM::GetRegister(UIntOS index, Uns
 		regBitCount.Set(32);
 		return Text::StrConcatC(buff, UTF8STRC("Cpsr"));
 	default:
-		return 0;
+		return nullptr;
 	}
 }
 
@@ -113,7 +113,7 @@ void Manage::ThreadContextARM::ToString(NN<Text::StringBuilderUTF8> sb) const
 
 	while (i < j)
 	{
-		if (this->GetRegister(i, sbuff, regBuff, &bitCnt).SetTo(sptr))
+		if (this->GetRegister(i, sbuff, regBuff, bitCnt).SetTo(sptr))
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC(" = "));
 			k = bitCnt >> 3;
@@ -183,7 +183,7 @@ NN<Manage::ThreadContext> Manage::ThreadContextARM::Clone() const
 
 Bool Manage::ThreadContextARM::GetRegs(NN<Manage::Dasm::Dasm_Regs> regs) const
 {
-	NN<Manage::DasmARM::DasmARM_Regs> r = NN<Manage::DasmARM::DasmARM_Regs>::ConvertFrom(regs);
+	NN<Manage::DasmARM::Registers> r = NN<Manage::DasmARM::Registers>::ConvertFrom(regs);
 	r->R0 = ((ucontext_t*)this->context)->uc_mcontext.arm_r0;
 	r->R1 = ((ucontext_t*)this->context)->uc_mcontext.arm_r1;
 	r->R2 = ((ucontext_t*)this->context)->uc_mcontext.arm_r2;
@@ -198,7 +198,7 @@ Bool Manage::ThreadContextARM::GetRegs(NN<Manage::Dasm::Dasm_Regs> regs) const
 	r->FP = ((ucontext_t*)this->context)->uc_mcontext.arm_fp;
 	r->IP = ((ucontext_t*)this->context)->uc_mcontext.arm_ip;
 	r->SP = ((ucontext_t*)this->context)->uc_mcontext.arm_sp;
-	r->SP = ((ucontext_t*)this->context)->uc_mcontext.arm_pc;
+	r->PC = ((ucontext_t*)this->context)->uc_mcontext.arm_pc;
 	r->LR = ((ucontext_t*)this->context)->uc_mcontext.arm_lr;
 	r->CPSR = ((ucontext_t*)this->context)->uc_mcontext.arm_cpsr;
 	return true;	

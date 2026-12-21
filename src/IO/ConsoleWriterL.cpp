@@ -87,7 +87,7 @@ UnsafeArrayOpt<WChar> IO::ConsoleWriter::ReadLine(UnsafeArray<WChar> sbuff, UInt
 		return sbuff - 1;
 	}
 #else
-	return 0;
+	return nullptr;
 #endif
 }
 

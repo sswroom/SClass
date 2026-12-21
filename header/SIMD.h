@@ -72,7 +72,9 @@ typedef __m128i UInt32x4;
 typedef __m128d Doublex2;
 typedef __m128 Singlex4;
 
+#if defined(__SSSE3__) || defined(_MSC_VER)
 static UInt8x16 bswap128Mask = _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15);
+#endif
 
 #define PUInt8x4Clear() _mm_setzero_si128()
 #define PUInt8x8Clear() _mm_setzero_si128()
@@ -116,6 +118,8 @@ static UInt8x16 bswap128Mask = _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 #define PStoreInt16x8NC(ptr, v) _mm_stream_si128((__m128i*)(ptr), v)
 #define PStoreUInt16x4(ptr, v) _mm_storel_epi64((__m128i*)(ptr), v)
 #define PStoreUInt16x8(ptr, v) _mm_storeu_si128((__m128i*)(ptr), v)
+#define PStoreUInt16x8A(ptr, v) _mm_store_si128((__m128i*)(ptr), v)
+#define PStoreUInt16x8NC(ptr, v) _mm_stream_si128((__m128i*)(ptr), v)
 #define PStoreInt32x4(ptr, v) _mm_storeu_si128((__m128i*)(ptr), v)
 #define PStoreInt32x4A(ptr, v) _mm_store_si128((__m128i*)(ptr), v)
 #define PStoreInt32x4NC(ptr, v) _mm_stream_si128((__m128i*)(ptr), v)
@@ -127,7 +131,24 @@ static UInt8x16 bswap128Mask = _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 #define PCONVI8x16_U(v) (v)
 #define PCONVI16x4_U(v) (v)
 #define PCONVI16x8_U(v) (v)
+#if defined(__SSE4_1__) || defined(_MSC_VER)
 #define PEXTUB16(v, i) (UInt8)_mm_extract_epi8(v, i)
+#define PINSUB16(v, i, iv) _mm_insert_epi8(v, iv, i)
+#else
+UInt8 FORCEINLINE PEXTUB16(UInt8x16 v, UInt8 index)
+{
+	UInt8 vals[16];
+	PStoreUInt8x16(vals, v);
+	return vals[index];
+}
+UInt8x16 FORCEINLINE PINSUB16(UInt8x16 v, UInt8 index, UInt8 val)
+{
+	UInt8 vals[16];
+	PStoreUInt8x16(vals, v);
+	vals[index] = val;
+	return PLoadUInt8x16(vals);
+}
+#endif
 #define PEXTUW4(v, i) (UInt16)_mm_extract_epi16(v, i)
 #define PEXTUW8(v, i) (UInt16)_mm_extract_epi16(v, i)
 #define PEXTW4(v, i) (Int16)_mm_extract_epi16(v, i)
@@ -137,11 +158,20 @@ static UInt8x16 bswap128Mask = _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 #else
 #define PEXTD4(v, i) ((_mm_extract_epi16(v, i << 1) & 0xffff) | (_mm_extract_epi16(v, (i << 1) + 1) << 16))
 #endif
+#if defined(CPU_X86_64) && (defined(__SSE4_1__) || defined(_MSC_VER))
 #define PEXTUQ2(v, i) (UInt64)_mm_extract_epi64(v, i)
-#define PINSUB16(v, i, iv) _mm_insert_epi8(v, iv, i)
+#else
+UInt64 FORCEINLINE PEXTUQ2(UInt8x16 v, UInt8 index)
+{
+	UInt64 vals[2];
+	PStoreUInt8x16(vals, v);
+	return vals[index];
+}
+#endif
 #define PINSUW4(v, i, iv) _mm_insert_epi16(v, iv, i)
 #define PUNPCKBB8(v1, v2) _mm_unpacklo_epi8(v1, v2)
 #define PUNPCKUBB4(v1, v2) _mm_unpacklo_epi8(v1, v2)
+#define PUNPCKUBB8(v1, v2) _mm_unpacklo_epi8(v1, v2)
 #define PUNPCKUBW4(v1, v2) _mm_unpacklo_epi8(v1, v2)
 #define PUNPCKUBW8(v1, v2) _mm_unpacklo_epi8(v1, v2)
 #define PUNPCKLUBW8(v1, v2) _mm_unpacklo_epi8(v1, v2)
@@ -207,7 +237,17 @@ static UInt8x16 bswap128Mask = _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 #define SI32ToU8x8(v1, v2) _mm_packus_epi16(_mm_packs_epi32(v1, v2), v1)
 #define SI32ToI16x4(v1) _mm_packs_epi32(v1, v1)
 #define SI32ToI16x8(v1, v2) _mm_packs_epi32(v1, v2)
+#if defined(__SSSE3__) || defined(_MSC_VER)
 #define BSWAP128(v) _mm_shuffle_epi8(v, bswap128Mask)
+#else
+UInt8x16 FORCEINLINE BSWAP128(UInt8x16 v)
+{
+	v = _mm_or_si128(_mm_slli_epi16(v, 8), _mm_srli_epi16(v, 8));
+	v = _mm_shufflelo_epi16(v, _MM_SHUFFLE(0, 1, 2, 3));
+	v = _mm_shufflehi_epi16(v, _MM_SHUFFLE(0, 1, 2, 3));
+	return _mm_shuffle_epi32(v, _MM_SHUFFLE(1, 0, 3, 2));
+}
+#endif
 
 #define PSinglex4SetA(v) _mm_set1_ps(v)
 #define PSinglex4Set(x, y, z, w) _mm_set_ps(w, z, y, x)
@@ -217,6 +257,7 @@ static UInt8x16 bswap128Mask = _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 #define PDIVPS(v1, v2) _mm_div_ps(v1, v2)
 #define PMINPS(v1, v2) _mm_min_ps(v1, v2)
 #define PMAXPS(v1, v2) _mm_max_ps(v1, v2)
+#define PStoreSinglex4(ptr, v) _mm_storeu_ps(ptr, v)
 
 #define PDoublex2SetA(v) _mm_set1_pd(v)
 #define PDoublex2Set(lo, hi) _mm_set_pd(hi, lo)
@@ -237,7 +278,8 @@ static UInt8x16 bswap128Mask = _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 #define PStoreDoublex2(ptr, v) _mm_storeu_pd(ptr, v)
 #define Doublex2GetLo(v) _mm_cvtsd_f64(v)
 #define Doublex2GetHi(v) _mm_cvtsd_f64(_mm_unpackhi_pd(v, v))
-#define PBYTESWAP(v) _mm_shuffle_epi8(v, _mm_set_epi8(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15))
+#define PBYTESWAP(v) BSWAP128(v)
+#define PStoreFence() _mm_sfence()
 #if defined(__AVX__)
 typedef __m256i Int32x8;
 #define PResetAVX() _mm256_zeroupper()
@@ -311,6 +353,7 @@ typedef uint64x2_t UInt64x2;
 #define PInt16x8Clear() vdupq_n_s16(0)
 #define PUInt16x8Clear() vdupq_n_u16(0)
 #define PInt32x4Clear() vdupq_n_s32(0)
+#define PUInt32x4Clear() vdupq_n_u32(0)
 #define PUInt8x4SetA(v) vdup_n_u8(v)
 #define PUInt8x8SetA(v) vdup_n_u8(v)
 #define PUInt8x16SetA(v) vdupq_n_u8(v)
@@ -320,9 +363,9 @@ typedef uint64x2_t UInt64x2;
 #define PUInt16x8SetA(v) vdupq_n_u16(v)
 #define PInt32x4SetA(v) vdupq_n_s32(v)
 #define PUInt32x4SetA(v) vdupq_n_u32(v)
-#define PUInt64x2Set(v1, v2) vcombine_u64(vcreate_u64(v1), vcreate_u64(v2))
+#define PUInt64x2Set(v1, v2) vreinterpretq_u8_u64(vcombine_u64(vcreate_u64(v1), vcreate_u64(v2)))
 #if defined(_M_ARM64) || defined(_M_ARM64EC)
-#define PLoadUInt8x4(ptr) vreinterpret_u32_u8(vld1_u32((const UInt32*)ptr))
+#define PLoadUInt8x4(ptr) vreinterpret_u8_u32(vcreate_u32(*(const UInt32*)(ptr)))
 #define PLoadUInt8x8(ptr) (*(uint8x8_t*)(ptr))
 #define PLoadUInt8x16(ptr) (*(uint8x16_t*)(ptr))
 #define PLoadInt16x4(ptr) (*(int16x4_t*)(ptr))
@@ -335,10 +378,10 @@ typedef uint64x2_t UInt64x2;
 #define PLoadInt32x4A(ptr) (*(int32x4_t*)(ptr))
 #define PLoadUInt32x4(ptr) (*(uint32x4_t*)(ptr))
 #define PMLoadInt16x4(hi, lo) vcombine_s16(*(int16x4_t*)(lo), *(int16x4_t*)(hi))
-#define PStoreUInt8x4(ptr, v) *(UInt32*)(ptr) = vget_lane_u32(vreinterpret_u8_u32(v), 0)
+#define PStoreUInt8x4(ptr, v) *(UInt32*)(ptr) = vget_lane_u32(vreinterpret_u32_u8(v), 0)
 #define PStoreUInt8x8(ptr, v) *(uint8x8_t*)(ptr) = v
 #define PStoreUInt8x16(ptr, v) *(uint8x16_t*)(ptr) = v
-#define PStoreInt16x2(ptr, v) *(UInt32*)(ptr) = vget_lane_u32(vreinterpret_u8_u32(v), 0)
+#define PStoreInt16x2(ptr, v) *(UInt32*)(ptr) = vget_lane_u32(vreinterpret_u32_s16(v), 0)
 #define PStoreInt16x4(ptr, v) *(int16x4_t*)(ptr) = v
 #define PStoreUInt16x4(ptr, v) *(uint16x4_t*)(ptr) = v
 #define PStoreInt16x8(ptr, v) *(int16x8_t*)(ptr) = v
@@ -348,10 +391,11 @@ typedef uint64x2_t UInt64x2;
 #define PStoreUInt16x8A(ptr, v) *(uint16x8_t*)(ptr) = v
 #define PStoreUInt16x8NC(ptr, v) *(uint16x8_t*)(ptr) = v
 #define PStoreInt32x4(ptr, v) *(int32x4_t*)(ptr) = v
+#define PStoreInt32x4A(ptr, v) *(int32x4_t*)(ptr) = v
 #define PStoreUInt32x4(ptr, v) *(uint32x4_t*)(ptr) = v
 #define PStoreInt32x4NC(ptr, v) *(int32x4_t*)(ptr) = v
 #else
-#define PLoadUInt8x4(ptr) vreinterpret_u32_u8(vld1_u32((const UInt32*)ptr))
+#define PLoadUInt8x4(ptr) vreinterpret_u8_u32(vcreate_u32(*(const UInt32*)(ptr)))
 #define PLoadUInt8x8(ptr) (*(volatile uint8x8_t*)(ptr))
 #define PLoadUInt8x16(ptr) (*(volatile uint8x16_t*)(ptr))
 #define PLoadInt16x4(ptr) (*(volatile int16x4_t*)(ptr))
@@ -364,10 +408,10 @@ typedef uint64x2_t UInt64x2;
 #define PLoadInt32x4A(ptr) (*(volatile int32x4_t*)(ptr))
 #define PLoadUInt32x4(ptr) (*(volatile uint32x4_t*)(ptr))
 #define PMLoadInt16x4(hi, lo) vcombine_s16(*(int16x4_t*)(lo), *(int16x4_t*)(hi))
-#define PStoreUInt8x4(ptr, v) *(UInt32*)(ptr) = vget_lane_u32(vreinterpret_u8_u32(v), 0)
+#define PStoreUInt8x4(ptr, v) *(UInt32*)(ptr) = vget_lane_u32(vreinterpret_u32_u8(v), 0)
 #define PStoreUInt8x8(ptr, v) *(uint8x8_t*)(ptr) = v
 #define PStoreUInt8x16(ptr, v) *(uint8x16_t*)(ptr) = v
-#define PStoreInt16x2(ptr, v) *(UInt32*)(ptr) = vget_lane_u32(vreinterpret_u8_u32(v), 0)
+#define PStoreInt16x2(ptr, v) *(UInt32*)(ptr) = vget_lane_u32(vreinterpret_u32_s16(v), 0)
 #define PStoreInt16x4(ptr, v) *(int16x4_t*)(ptr) = v
 #define PStoreUInt16x4(ptr, v) *(uint16x4_t*)(ptr) = v
 #define PStoreInt16x8(ptr, v) *(int16x8_t*)(ptr) = v
@@ -377,23 +421,25 @@ typedef uint64x2_t UInt64x2;
 #define PStoreUInt16x8A(ptr, v) *(uint16x8_t*)(ptr) = v
 #define PStoreUInt16x8NC(ptr, v) *(uint16x8_t*)(ptr) = v
 #define PStoreInt32x4(ptr, v) *(int32x4_t*)(ptr) = v
+#define PStoreInt32x4A(ptr, v) *(int32x4_t*)(ptr) = v
 #define PStoreInt32x4NC(ptr, v) *(int32x4_t*)(ptr) = v
 #define PStoreUInt32x4(ptr, v) *(uint32x4_t*)(ptr) = v
 #endif
-#define PCONVI8x4_U(v) vreinterpret_s8_u8(v)
-#define PCONVI8x8_U(v) vreinterpret_s8_u8(v)
-#define PCONVI8x16_U(v) vreinterpretq_s8_u8(v)
-#define PCONVI16x4_U(v) vreinterpret_s16_u16(v)
-#define PCONVI16x8_U(v) vreinterpretq_s16_u16(v)
-#define PCONVU16x4_I(v) vreinterpret_u16_s16(v)
-#define PCONVU16x8_I(v) vreinterpretq_u16_s16(v)
+#define PCONVI8x4_U(v) vreinterpret_u8_s8(v)
+#define PCONVI8x8_U(v) vreinterpret_u8_s8(v)
+#define PCONVI8x16_U(v) vreinterpretq_u8_s8(v)
+#define PCONVI16x4_U(v) vreinterpret_u16_s16(v)
+#define PCONVI16x8_U(v) vreinterpretq_u16_s16(v)
+#define PCONVU16x4_I(v) vreinterpret_s16_u16(v)
+#define PCONVU16x8_I(v) vreinterpretq_s16_u16(v)
 #define PEXTUB16(v, i) vgetq_lane_u8(v, i)
 #define PEXTUW4(v, i) vget_lane_u16(v, i)
 #define PEXTUW8(v, i) vgetq_lane_u16(v, i)
 #define PEXTW4(v, i) vget_lane_s16(v, i)
 #define PEXTW8(v, i) vgetq_lane_s16(v, i)
 #define PEXTD4(v, i) vgetq_lane_s32(v, i)
-#define PEXTUQ2(v, i) vgetq_lane_u64(v, i)
+#define PEXTUQ2(v, i) vgetq_lane_u64(vreinterpretq_u64_u8(v), i)
+#define PINSUB16(v, i, iv) vsetq_lane_u8(iv, v, i)
 #define PINSUW4(v, i, iv) vset_lane_u16(iv, v, i)
 
 UInt8x8 FORCEINLINE PUNPCKBB8(UInt8x4 v1, UInt8x4 v2)
@@ -408,26 +454,32 @@ UInt8x8 FORCEINLINE PUNPCKUBB4(UInt8x4 v1, UInt8x4 v2)
 	return v.val[0];
 }
 
+UInt8x16 FORCEINLINE PUNPCKUBB8(UInt8x8 v1, UInt8x8 v2)
+{
+	uint8x8x2_t v = vzip_u8(v1, v2);
+	return vcombine_u8(v.val[0], v.val[1]);
+}
+
 UInt16x4 FORCEINLINE PUNPCKUBW4(UInt8x4 v1, UInt8x4 v2)
 {
 	uint8x8x2_t v = vzip_u8(v1, v2);
-	return vreinterpret_u8_u16(v.val[0]);
+	return vreinterpret_u16_u8(v.val[0]);
 }
 
 UInt16x8 FORCEINLINE PUNPCKUBW8(UInt8x8 v1, UInt8x8 v2)
 {
 	uint8x8x2_t v = vzip_u8(v1, v2);
-	return vreinterpretq_u8_u16(vcombine_u8(v.val[0], v.val[1]));
+	return vreinterpretq_u16_u8(vcombine_u8(v.val[0], v.val[1]));
 }
 
 UInt16x8 FORCEINLINE PUNPCKLUBW8(UInt8x16 v1, UInt8x16 v2)
 {
-	return vreinterpretq_u8_u16(vzipq_u8(v1, v2).val[0]);
+	return vreinterpretq_u16_u8(vzipq_u8(v1, v2).val[0]);
 }
 
 UInt16x8 FORCEINLINE PUNPCKHUBW8(UInt8x16 v1, UInt8x16 v2)
 {
-	return vreinterpretq_u8_u16(vzipq_u8(v1, v2).val[1]);
+	return vreinterpretq_u16_u8(vzipq_u8(v1, v2).val[1]);
 }
 
 Int16x8 FORCEINLINE PUNPCKWW4(Int16x4 v1, Int16x4 v2)
@@ -448,22 +500,29 @@ Int16x8 FORCEINLINE PUNPCKHWW8(Int16x8 v1, Int16x8 v2)
 
 Int32x4 FORCEINLINE PUNPCKLWD4(Int16x8 v1, Int16x8 v2)
 {
-	return vreinterpretq_s16_s32(vzipq_s16(v1, v2).val[0]);
+	return vreinterpretq_s32_s16(vzipq_s16(v1, v2).val[0]);
 }
 
 Int32x4 FORCEINLINE PUNPCKHWD4(Int16x8 v1, Int16x8 v2)
 {
-	return vreinterpretq_s16_s32(vzipq_s16(v1, v2).val[1]);
+	return vreinterpretq_s32_s16(vzipq_s16(v1, v2).val[1]);
 }
 
 Int32x4 FORCEINLINE PUNPCKWD4(Int16x4 v1, Int16x4 v2)
 {
 	int16x4x2_t v = vzip_s16(v1, v2);
-	return vreinterpretq_s16_s32(vcombine_s16(v.val[0], v.val[1]));
+	return vreinterpretq_s32_s16(vcombine_s16(v.val[0], v.val[1]));
 }
 
 //#define PUNPCKWD4(v1, v2) _mm_unpacklo_epi16(v1, v2)
-#define PMergeW4(v1, v2) vcombine_s16(v1, v2)
+Int16x8 FORCEINLINE PMergeW4(Int16x4 v1, Int16x4 v2)
+{
+	return vcombine_s16(v1, v2);
+}
+UInt16x8 FORCEINLINE PMergeW4(UInt16x4 v1, UInt16x4 v2)
+{
+	return vcombine_u16(v1, v2);
+}
 #define PMergeLW4(v1, v2) vcombine_s16(vget_low_s16(v1), vget_low_s16(v2))
 #define PMergeHW4(v1, v2) vcombine_s16(vget_high_s16(v1), vget_high_s16(v2))
 #define PMergeSARDW4(v1, v2, cnt) vcombine_s16(vqshrn_n_s32(v1, cnt), vqshrn_n_s32(v2, cnt))
@@ -480,7 +539,7 @@ template <int cnt> UInt8x16 FORCEINLINE SIMD_shift_by_byte(UInt8x16 v1)
 	}
 	else if (cnt < 16)
 	{
-		return vextq_u8(v1, v1, cnt);
+		return vextq_u8(v1, vdupq_n_u8(0), cnt);
 	}
 	else
 	{
@@ -498,7 +557,7 @@ template <int cnt> UInt8x16 FORCEINLINE SIMD_shift_by_bit(UInt8x16 v1)
 	UInt64 maskArray[2] = { 0xFFFFFFFFFFFFFFFFULL, 0x0ULL };
 	UInt64x2 mask = vld1q_u64((uint64_t*)maskArray);
 	spill = vandq_u64(spill, mask);
-	return vorrq_u64(shifted, spill);
+	return vreinterpretq_u8_u64(vorrq_u64(shifted, spill));
 }
 #define PSHRDQ(v1, cnt) SIMD_shift_by_bit<cnt>(v1)
 
@@ -573,7 +632,7 @@ Int16x8 FORCEINLINE PMULHW8(Int16x8 v1, Int16x8 v2)
 #define PMULULW4(v1, v2) vmul_u16(v1, v2)
 UInt16x8 FORCEINLINE PMULUHW8(UInt16x8 v1, UInt16x8 v2)
 {
-	return vcombine_u16(vqshrn_n_u32(vmull_u16(vget_low_u16(v1), vget_low_u16(v2)), 16), vqshrn_n_s32(vmull_u16(vget_high_u16(v1), vget_high_u16(v2)), 16));
+	return vcombine_u16(vqshrn_n_u32(vmull_u16(vget_low_u16(v1), vget_low_u16(v2)), 16), vqshrn_n_u32(vmull_u16(vget_high_u16(v1), vget_high_u16(v2)), 16));
 }
 #define PMULULW8(v1, v2) vmulq_u16(v1, v2)
 #define PMULM2HW4(v1, v2) vqdmulh_s16(v1, v2)
@@ -587,9 +646,10 @@ Int32x4 FORCEINLINE PMADDWD(Int16x8 v1, Int16x8 v2)
 #define PORW8(v1, v2) vorrq_s16(v1, v2)
 #define SI16ToI8x4(v1) vqmovn_s16(vcombine_s16(v1, v1))
 #define SI16ToI8x8(v1) vqmovn_s16(v1)
-#define SI16ToI8x16(v1, v2) vcombine_s16(vqmovn_s16(v1), vqmovn_s16(v2))
+#define SI16ToI8x16(v1, v2) vcombine_s8(vqmovn_s16(v1), vqmovn_s16(v2))
+#define SI16ToU8x4(v1) vqmovun_s16(vcombine_s16(v1, v1))
 #define SI16ToU8x16(v1, v2) vcombine_u8(vqmovun_s16(v1), vqmovun_s16(v2))
-#define SI32ToU8x8(v1, v2) vmovn_u16(vreinterpretq_s16_u16(vcombine_s16(vqmovn_s32(v1), vqmovn_s32(v2))))
+#define SI32ToU8x8(v1, v2) vqmovun_s16(vcombine_s16(vqmovn_s32(v1), vqmovn_s32(v2)))
 #define SI32ToI16x4(v1) vqmovn_s32(v1)
 #define SI32ToI16x8(v1, v2) vcombine_s16(vqmovn_s32(v1), vqmovn_s32(v2))
 UInt8x16 FORCEINLINE BSWAP128(UInt8x16 v)
@@ -598,12 +658,40 @@ UInt8x16 FORCEINLINE BSWAP128(UInt8x16 v)
 	return vcombine_u8(vget_high_u8(rev64), vget_low_u8(rev64));
 }
 
-/*#define PResetAVX() _mm256_zeroupper()
-#define PInt32x8Clear() _mm256_setzero_si256()
-#define PLoadInt32x8(ptr) _mm256_loadu_si256((__m256i*)ptr)
-#define PStoreInt32x8(ptr, v) _mm256_store_si256((__m256i*)ptr, v)
-#define PStoreInt32x8NC(ptr, v) _mm256_stream_si256((__m256i*)ptr, v)
-*/
+struct Int32x8
+{
+	Int32x4 vals[2];
+};
+
+void FORCEINLINE PResetAVX()
+{
+}
+
+Int32x8 FORCEINLINE PInt32x8Clear()
+{
+	Int32x8 ret;
+	ret.vals[0] = PInt32x4Clear();
+	ret.vals[1] = PInt32x4Clear();
+	return ret;
+}
+
+Int32x8 FORCEINLINE SIMDLoadInt32x8(UnsafeArray<const UInt8> ptr)
+{
+	Int32x8 ret;
+	ret.vals[0] = PLoadInt32x4(&ptr[0]);
+	ret.vals[1] = PLoadInt32x4(&ptr[16]);
+	return ret;
+}
+
+void FORCEINLINE SIMDStoreInt32x8(UnsafeArray<UInt8> ptr, Int32x8 v)
+{
+	PStoreInt32x4(&ptr[0], v.vals[0]);
+	PStoreInt32x4(&ptr[16], v.vals[1]);
+}
+
+#define PLoadInt32x8(ptr) SIMDLoadInt32x8(UnsafeArray<const UInt8>((const UInt8*)(ptr)))
+#define PStoreInt32x8(ptr, v) SIMDStoreInt32x8(UnsafeArray<UInt8>((UInt8*)(ptr)), v)
+#define PStoreInt32x8NC(ptr, v) PStoreInt32x8(ptr, v)
 
 #if 0//defined(_M_ARM64)
 typedef float64x2_t Doublex2;
@@ -706,7 +794,7 @@ Double FORCEINLINE Doublex2GetLo(Doublex2 val)
 
 Double FORCEINLINE Doublex2GetHi(Doublex2 val)
 {
-	return val.vals[0];
+	return val.vals[1];
 }
 
 #endif
@@ -1138,6 +1226,22 @@ UInt8 FORCEINLINE PEXTUB16(UInt8x16 v, UInt16 i)
 	return v.vals[i];
 }
 
+UInt64 FORCEINLINE PEXTUQ2(UInt8x16 v, UInt8 index)
+{
+	UInt64 ret = 0;
+	for (UInt32 i = 0; i < 8; i++)
+	{
+		ret |= (UInt64)v.vals[index * 8 + i] << (i * 8);
+	}
+	return ret;
+}
+
+UInt8x16 FORCEINLINE PINSUB16(UInt8x16 v, UInt8 index, UInt8 val)
+{
+	v.vals[index] = val;
+	return v;
+}
+
 UInt8x16 FORCEINLINE PSHRBytes(UInt8x16 v, UInt16 cnt)
 {
 	UInt8x16 ret;
@@ -1151,27 +1255,20 @@ UInt8x16 FORCEINLINE PSHRBytes(UInt8x16 v, UInt16 cnt)
 
 UInt8x16 FORCEINLINE PSHRDQ(UInt8x16 v, UInt16 cnt)
 {
-	UInt8x16 ret = v;
-	while (cnt >= 8)
+	UInt8x16 ret;
+	UInt32 byteCnt = cnt >> 3;
+	UInt32 bitCnt = cnt & 7;
+	for (UInt32 i = 0; i < 16; i++)
 	{
-		ret = PSHRBytes(ret, 8);
-		cnt -= 8;
-	}
-	if (cnt > 0)
-	{
-		UInt64 lo = 0;
-		UInt64 hi = 0;
-		for (Int32 i = 7; i >= 0; i--)
+		UInt32 src = i + byteCnt;
+		ret.vals[i] = 0;
+		if (src < 16)
 		{
-			lo = (lo << 8) | ret.vals[i];
-			hi = (hi << 8) | ret.vals[i + 8];
-		}
-		lo >>= cnt;
-		hi >>= cnt;
-		for (Int32 i = 0; i < 8; i++)
-		{
-			ret.vals[i] = (UInt8)(lo >> (i * 8));
-			ret.vals[i + 8] = (UInt8)(hi >> (i * 8));
+			ret.vals[i] = (UInt8)(v.vals[src] >> bitCnt);
+			if (bitCnt && src + 1 < 16)
+			{
+				ret.vals[i] |= (UInt8)(v.vals[src + 1] << (8 - bitCnt));
+			}
 		}
 	}
 	return ret;
@@ -2000,16 +2097,6 @@ Int32x4 FORCEINLINE PMADDWD(Int16x8 val1, Int16x8 val2)
 	return ret;
 }
 
-UInt8x4 FORCEINLINE PSRADDWB4(UInt16x4 val1, UInt16x4 val2, UInt8 cnt)
-{
-	UInt8x4 ret;
-	ret.vals[0] = SU32ToU8((val1.vals[0] + (UInt32)val2.vals[0]) >> cnt);
-	ret.vals[1] = SU32ToU8((val1.vals[1] + (UInt32)val2.vals[1]) >> cnt);
-	ret.vals[2] = SU32ToU8((val1.vals[2] + (UInt32)val2.vals[2]) >> cnt);
-	ret.vals[3] = SU32ToU8((val1.vals[3] + (UInt32)val2.vals[3]) >> cnt);
-	return ret;
-}
-
 Int16x4 FORCEINLINE PORW4(Int16x4 val1, Int16x4 val2)
 {
 	Int16x4 ret;
@@ -2203,7 +2290,124 @@ Double FORCEINLINE Doublex2GetLo(Doublex2 val)
 
 Double FORCEINLINE Doublex2GetHi(Doublex2 val)
 {
-	return val.vals[0];
+	return val.vals[1];
+}
+#endif
+
+#if defined(SIMD_SIMULATE)
+#define PUInt32x4Clear() PUInt32x4SetA(0)
+#define PStoreInt32x4A(ptr, v) PStoreInt32x4(ptr, v)
+#define PStoreUInt16x8A(ptr, v) PStoreUInt16x8(ptr, v)
+#define PStoreUInt16x8NC(ptr, v) PStoreUInt16x8(ptr, v)
+#define PUNPCKBB8(v1, v2) PUNPCKUBB4(v1, v2)
+
+UInt8x4 FORCEINLINE SI16ToU8x4(Int16x4 v)
+{
+	Int16 vals[4];
+	UInt8 result[4];
+	PStoreInt16x4(vals, v);
+	for (UIntOS i = 0; i < 4; i++)
+	{
+		result[i] = SI16ToU8(vals[i]);
+	}
+	return PLoadUInt8x4(result);
+}
+#else
+#define PUNPCKBSW4(v1, v2) PCONVU16x4_I(PUNPCKUBW4(v1, v2))
+#endif
+
+UInt8x4 FORCEINLINE PSRADDWB4(UInt16x4 v1, UInt16x4 v2, UInt8 cnt)
+{
+	UInt16 vals1[4];
+	UInt16 vals2[4];
+	UInt8 result[4];
+	PStoreUInt16x4(vals1, v1);
+	PStoreUInt16x4(vals2, v2);
+	for (UIntOS i = 0; i < 4; i++)
+	{
+		result[i] = cnt >= 17 ? 0 : SU32ToU8(((UInt32)vals1[i] + vals2[i]) >> cnt);
+	}
+	return PLoadUInt8x4(result);
+}
+
+#if !defined(ENABLE_SSE) || !(defined(CPU_X86_64) || defined(CPU_X86_32))
+#define PBYTESWAP(v) BSWAP128(v)
+
+void FORCEINLINE PStoreFence()
+{
+}
+
+Doublex2 FORCEINLINE PLoadDoublex2(UnsafeArray<const Double> ptr)
+{
+	return PDoublex2Set(ptr[0], ptr[1]);
+}
+
+struct Singlex4
+{
+	Single vals[4];
+};
+
+Singlex4 FORCEINLINE PSinglex4Set(Single x, Single y, Single z, Single w)
+{
+	Singlex4 ret;
+	ret.vals[0] = x;
+	ret.vals[1] = y;
+	ret.vals[2] = z;
+	ret.vals[3] = w;
+	return ret;
+}
+
+Singlex4 FORCEINLINE PSinglex4SetA(Single v)
+{
+	return PSinglex4Set(v, v, v, v);
+}
+
+void FORCEINLINE PStoreSinglex4(UnsafeArray<Single> ptr, Singlex4 v)
+{
+	for (UIntOS i = 0; i < 4; i++)
+	{
+		ptr[i] = v.vals[i];
+	}
+}
+
+Singlex4 FORCEINLINE PADDPS(Singlex4 v1, Singlex4 v2)
+{
+	return PSinglex4Set(v1.vals[0] + v2.vals[0], v1.vals[1] + v2.vals[1], v1.vals[2] + v2.vals[2], v1.vals[3] + v2.vals[3]);
+}
+
+Singlex4 FORCEINLINE PSUBPS(Singlex4 v1, Singlex4 v2)
+{
+	return PSinglex4Set(v1.vals[0] - v2.vals[0], v1.vals[1] - v2.vals[1], v1.vals[2] - v2.vals[2], v1.vals[3] - v2.vals[3]);
+}
+
+Singlex4 FORCEINLINE PMULPS(Singlex4 v1, Singlex4 v2)
+{
+	return PSinglex4Set(v1.vals[0] * v2.vals[0], v1.vals[1] * v2.vals[1], v1.vals[2] * v2.vals[2], v1.vals[3] * v2.vals[3]);
+}
+
+Singlex4 FORCEINLINE PDIVPS(Singlex4 v1, Singlex4 v2)
+{
+	return PSinglex4Set(v1.vals[0] / v2.vals[0], v1.vals[1] / v2.vals[1], v1.vals[2] / v2.vals[2], v1.vals[3] / v2.vals[3]);
+}
+
+Singlex4 FORCEINLINE PMINPS(Singlex4 v1, Singlex4 v2)
+{
+	return PSinglex4Set(v1.vals[0] < v2.vals[0] ? v1.vals[0] : v2.vals[0], v1.vals[1] < v2.vals[1] ? v1.vals[1] : v2.vals[1], v1.vals[2] < v2.vals[2] ? v1.vals[2] : v2.vals[2], v1.vals[3] < v2.vals[3] ? v1.vals[3] : v2.vals[3]);
+}
+
+Singlex4 FORCEINLINE PMAXPS(Singlex4 v1, Singlex4 v2)
+{
+	return PSinglex4Set(v1.vals[0] > v2.vals[0] ? v1.vals[0] : v2.vals[0], v1.vals[1] > v2.vals[1] ? v1.vals[1] : v2.vals[1], v1.vals[2] > v2.vals[2] ? v1.vals[2] : v2.vals[2], v1.vals[3] > v2.vals[3] ? v1.vals[3] : v2.vals[3]);
+}
+
+Singlex4 FORCEINLINE MOVLHPS(Singlex4 v1, Singlex4 v2)
+{
+	return PSinglex4Set(v1.vals[0], v1.vals[1], v2.vals[0], v2.vals[1]);
+}
+
+Singlex4 FORCEINLINE MOVHLPS(Singlex4 v1, Singlex4 v2)
+{
+	return PSinglex4Set(v2.vals[2], v2.vals[3], v1.vals[2], v1.vals[3]);
 }
 #endif
 #endif
