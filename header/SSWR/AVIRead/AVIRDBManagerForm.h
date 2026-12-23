@@ -107,6 +107,7 @@ namespace SSWR
 			NN<Media::ColorManagerSess> colorSess;
 			NN<Map::MapEnv> mapEnv;
 			NN<Map::DBMapLayer> dbLayer;
+			UIntOS mapSelectedLayerIndex;
 			Math::Coord2D<IntOS> mapDownPos;
 			Math::Coord2DDbl mapItemPt;
 			Optional<Data::QueryConditions> mapCond;
@@ -143,6 +144,7 @@ namespace SSWR
 			void UpdateSchemaList();
 			void UpdateTableList();
 			void UpdateMapTableList();
+			void UpdateMapSelectedShape();
 			void UpdateTableData(Text::CString schemaName, Optional<Text::String> tableName);
 			static void UpdateResult(NN<DB::DBReader> r, NN<UI::GUIListView> lv);
 			void UpdateVariableList();

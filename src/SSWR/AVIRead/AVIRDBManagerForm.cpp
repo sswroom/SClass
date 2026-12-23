@@ -13,6 +13,7 @@
 #include "IO/Path.h"
 #include "IO/StmData/FileData.h"
 #include "Map/BaseMapLayer.h"
+#include "Map/VectorLayer.h"
 #include "Math/Math_C.h"
 #include "Math/CSys/CoordinateSystemManager.h"
 #include "Net/SSLEngineFactory.h"
@@ -223,6 +224,9 @@ void __stdcall SSWR::AVIRead::AVIRDBManagerForm::OnMapTableSelChg(AnyType userOb
 	if (schemaName.SetTo(nnschemaName) && tableName.SetTo(nntableName))
 	{
 		me->dbLayer->SetDatabase(currDB, nnschemaName->ToCString(), nntableName->ToCString(), false);
+		me->cboMapItem->ClearItems();
+		me->lvMapRecord->ClearItems();
+		me->UpdateMapSelectedShape();
 		Math::RectAreaDbl rect;
 		if (me->dbLayer->GetBounds(rect))
 		{
@@ -277,6 +281,7 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRDBManagerForm::OnMapMouseUp(AnyType 
 			me->dbLayer->GetNearestObjectIds(sess, mapPt, ids, mapPt);
 			me->lvMapRecord->ClearItems();
 			me->cboMapItem->ClearItems();
+			me->UpdateMapSelectedShape();
 			me->mapItemPt = mapPt;
 			if (ids.GetCount() == 0)
 			{
@@ -552,6 +557,12 @@ void __stdcall SSWR::AVIRead::AVIRDBManagerForm::OnFileHandler(AnyType userObj, 
 void __stdcall SSWR::AVIRead::AVIRDBManagerForm::OnMapItemSelChg(AnyType userObj)
 {
 	NN<SSWR::AVIRead::AVIRDBManagerForm> me = userObj.GetNN<SSWR::AVIRead::AVIRDBManagerForm>();
+	me->UpdateMapSelectedShape();
+	if (me->cboMapItem->GetSelectedIndex() == INVALID_INDEX)
+	{
+		me->lvMapRecord->ClearItems();
+		return;
+	}
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	IntOS id = me->cboMapItem->GetSelectedItem().GetIntOS();
@@ -575,6 +586,33 @@ void __stdcall SSWR::AVIRead::AVIRDBManagerForm::OnMapItemSelChg(AnyType userObj
 		i++;
 	}
 	me->dbLayer->ReleaseNameArr(nameArr);	
+}
+
+void SSWR::AVIRead::AVIRDBManagerForm::UpdateMapSelectedShape()
+{
+	NN<Map::VectorLayer> selectedLayer;
+	NEW_CLASSNN(selectedLayer, Map::VectorLayer(Map::DRAW_LAYER_MIXED, CSTR("Selected Shape"), this->dbLayer->GetCoordinateSystem()->Clone(), nullptr));
+
+	if (this->cboMapItem->GetSelectedIndex() != INVALID_INDEX)
+	{
+		Int64 id = (Int64)this->cboMapItem->GetSelectedItem().GetIntOS();
+		NN<Map::GetObjectSess> sess = this->dbLayer->BeginGetObject();
+		Optional<Math::Geometry::Vector2D> selectedVec = this->dbLayer->GetNewVectorById(sess, id);
+		this->dbLayer->EndGetObject(sess);
+		NN<Math::Geometry::Vector2D> nnSelectedVec;
+		if (selectedVec.SetTo(nnSelectedVec))
+		{
+			Data::ArrayListStringNN emptyValues;
+			if (selectedLayer->AddVector2(nnSelectedVec, emptyValues) == -1)
+			{
+				nnSelectedVec.Delete();
+			}
+		}
+	}
+
+	this->mapEnv->ReplaceLayer(nullptr, this->mapSelectedLayerIndex, selectedLayer, true);
+	this->mapMain->UpdateMap();
+	this->mapMain->Redraw();
 }
 
 void __stdcall SSWR::AVIRead::AVIRDBManagerForm::OnMapFilterClicked(AnyType userObj)
@@ -1410,6 +1448,14 @@ SSWR::AVIRead::AVIRDBManagerForm::AVIRDBManagerForm(Optional<UI::GUIClientContro
 	this->mapEnv->GetLayerProp(settings, nullptr, i);
 	settings.fillStyle = 0xc0ff905b;
 	this->mapEnv->SetLayerProp(settings, nullptr, i);
+	NN<Map::VectorLayer> selectedLayer;
+	NEW_CLASSNN(selectedLayer, Map::VectorLayer(Map::DRAW_LAYER_MIXED, CSTR("Selected Shape"), this->dbLayer->GetCoordinateSystem()->Clone(), nullptr));
+	this->mapSelectedLayerIndex = this->mapEnv->AddLayer(nullptr, selectedLayer, true);
+	this->mapEnv->GetLayerProp(settings, nullptr, this->mapSelectedLayerIndex);
+	settings.fillStyle = 0xc0ffff00;
+	settings.lineColor = 0xffff0000;
+	settings.lineThick = 2.0;
+	this->mapEnv->SetLayerProp(settings, nullptr, this->mapSelectedLayerIndex);
 	this->colorSess = core->GetColorManager()->CreateSess(this->GetHMonitor());
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 
