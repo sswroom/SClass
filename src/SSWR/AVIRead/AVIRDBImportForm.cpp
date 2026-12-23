@@ -1,11 +1,17 @@
 #include "Stdafx.h"
 #include "DB/SQLGenerator.h"
 #include "DB/SQL/SQLCreateTableCommand.h"
+#include "Data/Sort/ArtificialQuickSort.h"
 #include "IO/DirectoryPackage.h"
 #include "IO/Path.h"
 #include "IO/StmData/FileData.h"
 #include "SSWR/AVIRead/AVIRDBImportForm.h"
 #include "Text/StringBuilderUTF8.h"
+
+SSWR::AVIRead::AVIRDBImportForm::SourceTables::~SourceTables()
+{
+	this->names.FreeAll();
+}
 
 void __stdcall SSWR::AVIRead::AVIRDBImportForm::OnDropFiles(AnyType userObj, Data::DataArray<NN<Text::String>> files)
 {
@@ -36,6 +42,26 @@ void __stdcall SSWR::AVIRead::AVIRDBImportForm::OnSourceSelChanged(AnyType userO
 		me->txtSchema->SetText(me->sourceSchemas.GetItemNoCheck(index)->ToCString());
 		me->txtSchema->SetEnabled(true);
 	}
+	if (index != me->tableSourceIndex)
+	{
+		me->SaveTableSelection();
+		me->tableSourceIndex = index;
+		me->lbTables->ClearItems();
+		NN<SourceTables> tables;
+		if (me->sourceTables.GetItem(index).SetTo(tables))
+		{
+			UIntOS i = 0;
+			while (i < tables->names.GetCount())
+			{
+				UIntOS row = me->lbTables->AddItem(tables->names.GetItemNoCheck(i), 0);
+				me->lbTables->SetItemChecked(row, tables->checked.GetItem(i));
+				i++;
+			}
+		}
+		Bool hasTables = me->lbTables->GetCount() > 0;
+		me->btnCheckAll->SetEnabled(hasTables);
+		me->btnUncheckAll->SetEnabled(hasTables);
+	}
 	me->updatingSchema = false;
 }
 
@@ -59,6 +85,16 @@ void __stdcall SSWR::AVIRead::AVIRDBImportForm::OnSchemaChanged(AnyType userObj)
 		me->lvSource->SetSubItem(row, 2, schema.ToCString());
 		me->updatingSchema = false;
 	}
+}
+
+void __stdcall SSWR::AVIRead::AVIRDBImportForm::OnCheckAllClicked(AnyType userObj)
+{
+	userObj.GetNN<SSWR::AVIRead::AVIRDBImportForm>()->SetAllTablesChecked(true);
+}
+
+void __stdcall SSWR::AVIRead::AVIRDBImportForm::OnUncheckAllClicked(AnyType userObj)
+{
+	userObj.GetNN<SSWR::AVIRead::AVIRDBImportForm>()->SetAllTablesChecked(false);
 }
 
 Bool SSWR::AVIRead::AVIRDBImportForm::ExtractSchemaNameFromPath(Text::CStringNN path, NN<Text::StringBuilderUTF8> sb)
@@ -169,6 +205,30 @@ Optional<DB::ReadingDB> SSWR::AVIRead::AVIRDBImportForm::OpenSource(NN<Text::Str
 	return Optional<DB::ReadingDB>::ConvertFrom(this->core->GetParserList()->ParseFileType(fd, IO::ParserType::ReadingDB));
 }
 
+void SSWR::AVIRead::AVIRDBImportForm::SaveTableSelection()
+{
+	NN<SourceTables> tables;
+	if (this->sourceTables.GetItem(this->tableSourceIndex).SetTo(tables))
+	{
+		UIntOS i = 0;
+		while (i < tables->checked.GetCount())
+		{
+			tables->checked.SetItem(i, this->lbTables->GetItemChecked(i));
+			i++;
+		}
+	}
+}
+
+void SSWR::AVIRead::AVIRDBImportForm::SetAllTablesChecked(Bool checked)
+{
+	UIntOS i = 0;
+	while (i < this->lbTables->GetCount())
+	{
+		this->lbTables->SetItemChecked(i, checked);
+		i++;
+	}
+}
+
 void SSWR::AVIRead::AVIRDBImportForm::SelectFiles(Data::DataArray<NN<Text::String>> files)
 {
 	if (files.GetCount() == 0)
@@ -180,6 +240,11 @@ void SSWR::AVIRead::AVIRDBImportForm::SelectFiles(Data::DataArray<NN<Text::Strin
 	this->sourceFiles.FreeAll();
 	this->sourceSchemas.FreeAll();
 	this->sourceRows.Clear();
+	this->lbTables->ClearItems();
+	this->btnCheckAll->SetEnabled(false);
+	this->btnUncheckAll->SetEnabled(false);
+	this->sourceTables.DeleteAll();
+	this->tableSourceIndex = INVALID_INDEX;
 	this->lvResult->ClearItems();
 	this->resultSchemas.FreeAll();
 	this->resultTables.FreeAll();
@@ -202,6 +267,14 @@ void SSWR::AVIRead::AVIRDBImportForm::SelectFiles(Data::DataArray<NN<Text::Strin
 			this->sourceFiles.Add(filePath->Clone());
 			this->sourceSchemas.Add(Text::String::New(detectedSchema.ToCString()));
 			this->sourceRows.Add(row);
+			NN<SourceTables> tables;
+			NEW_CLASSNN(tables, SourceTables());
+			srcDB->QueryTableNames(nullptr, tables->names);
+			while (tables->checked.GetCount() < tables->names.GetCount())
+			{
+				tables->checked.Add(true);
+			}
+			this->sourceTables.Add(tables);
 			srcDB.Delete();
 		}
 		else
@@ -219,11 +292,11 @@ void SSWR::AVIRead::AVIRDBImportForm::SelectFiles(Data::DataArray<NN<Text::Strin
 	this->btnImport->SetEnabled(this->sourceFiles.GetCount() > 0);
 	if (hasErrors)
 	{
-		this->txtStatus->SetText(CSTR("Some sources could not be parsed and will not be imported. Select a source to edit its schema."));
+		this->txtStatus->SetText(CSTR("Some sources could not be parsed. Select a valid source to choose its tables and schema."));
 	}
 	else
 	{
-		this->txtStatus->SetText(CSTR("Select a source to edit its schema, then click Import."));
+		this->txtStatus->SetText(CSTR("Select a source to choose its tables and edit its schema, then click Import."));
 	}
 }
 
@@ -231,6 +304,18 @@ void SSWR::AVIRead::AVIRDBImportForm::ImportFiles()
 {
 	if (this->sourceFiles.GetCount() == 0)
 	{
+		return;
+	}
+	this->SaveTableSelection();
+	UIntOS fileCnt = this->sourceTables.GetCount();
+	UIntOS fileIdx = 0;
+	while (fileIdx < fileCnt && this->sourceTables.GetItemNoCheck(fileIdx)->checked.IndexOf(true) == INVALID_INDEX)
+	{
+		fileIdx++;
+	}
+	if (fileIdx == fileCnt)
+	{
+		this->ui->ShowMsgOK(CSTR("No tables are selected for import."), CSTR("Import Database"), this);
 		return;
 	}
 	Text::StringBuilderUTF8 sqlGroupText;
@@ -251,10 +336,14 @@ void SSWR::AVIRead::AVIRDBImportForm::ImportFiles()
 	this->resultTables.FreeAll();
 	UIntOS totalInserted = 0;
 	UIntOS totalFailed = 0;
-	UIntOS fileIdx = 0;
-	UIntOS fileCnt = this->sourceFiles.GetCount();
 	while (fileIdx < fileCnt)
 	{
+		NN<SourceTables> tables = this->sourceTables.GetItemNoCheck(fileIdx);
+		if (tables->checked.IndexOf(true) == INVALID_INDEX)
+		{
+			fileIdx++;
+			continue;
+		}
 		NN<Text::String> filePath = this->sourceFiles.GetItemNoCheck(fileIdx);
 		Text::StringBuilderUTF8 schemaText;
 		schemaText.Append(this->sourceSchemas.GetItemNoCheck(fileIdx));
@@ -276,7 +365,7 @@ void SSWR::AVIRead::AVIRDBImportForm::ImportFiles()
 			{
 				UIntOS fileInserted = 0;
 				UIntOS fileFailed = 0;
-				this->ImportDatabase(filePath->ToCString(), srcDB, targetSchema, sqlGroup, skipGDB, fileInserted, fileFailed);
+				this->ImportDatabase(filePath->ToCString(), srcDB, tables, targetSchema, sqlGroup, skipGDB, fileInserted, fileFailed);
 				totalInserted += fileInserted;
 				totalFailed += fileFailed;
 			}
@@ -331,31 +420,36 @@ Bool SSWR::AVIRead::AVIRDBImportForm::EnsureSchema(Text::CString targetSchema, N
 	return true;
 }
 
-void SSWR::AVIRead::AVIRDBImportForm::ImportDatabase(Text::CStringNN sourcePath, NN<DB::ReadingDB> srcDB, Text::CString targetSchema, UIntOS sqlGroup, Bool skipGDB, OutParam<UIntOS> totalInserted, OutParam<UIntOS> totalFailed)
+void SSWR::AVIRead::AVIRDBImportForm::ImportDatabase(Text::CStringNN sourcePath, NN<DB::ReadingDB> srcDB, NN<SourceTables> tables, Text::CString targetSchema, UIntOS sqlGroup, Bool skipGDB, OutParam<UIntOS> totalInserted, OutParam<UIntOS> totalFailed)
 {
 	UIntOS srcInserted = 0;
 	UIntOS srcFailed = 0;
 	Data::ArrayListStringNN tableNames;
 	srcDB->QueryTableNames(nullptr, tableNames);
-	if (tableNames.GetCount() == 0)
-	{
-		this->AddResultRow(sourcePath, targetSchema, CSTR(""), CSTR("Skipped"), 0, 0, CSTR("No tables found"));
-		totalInserted.Set(0);
-		totalFailed.Set(0);
-		return;
-	}
+	Data::Sort::ArtificialQuickSort::Sort<NN<Text::String>>(tableNames, NN<Data::Comparator<NN<Text::String>>>(tableNames));
 
 	Text::StringBuilderUTF8 sbInsert;
 	Text::StringBuilderUTF8 firstErr;
 	DB::SQLBuilder sql(this->db);
 	UIntOS i = 0;
-	UIntOS j = tableNames.GetCount();
+	UIntOS j = tables->names.GetCount();
 	while (i < j)
 	{
-		NN<Text::String> tableName = tableNames.GetItemNoCheck(i);
+		if (!tables->checked.GetItem(i))
+		{
+			i++;
+			continue;
+		}
+		NN<Text::String> tableName = tables->names.GetItemNoCheck(i);
 		if (skipGDB && tableName->StartsWith(CSTR("GDB_")))
 		{
 			this->AddResultRow(sourcePath, targetSchema, tableName->ToCString(), CSTR("Skipped"), 0, 0, CSTR("Skipped GDB_ table"));
+			i++;
+			continue;
+		}
+		if (tableNames.SortedIndexOfC(tableName->ToCString()) < 0)
+		{
+			this->AddResultRow(sourcePath, targetSchema, tableName->ToCString(), CSTR("Error"), 0, 0, CSTR("Selected table was not found in the source"));
 			i++;
 			continue;
 		}
@@ -572,6 +666,7 @@ SSWR::AVIRead::AVIRDBImportForm::AVIRDBImportForm(Optional<UI::GUIClientControl>
 	this->core = core;
 	this->db = db;
 	this->updatingSchema = false;
+	this->tableSourceIndex = INVALID_INDEX;
 	this->SetFont(nullptr, 8.25, false);
 	Text::StringBuilderUTF8 title;
 	title.Append(CSTR("Import Database - "));
@@ -597,7 +692,7 @@ SSWR::AVIRead::AVIRDBImportForm::AVIRDBImportForm(Optional<UI::GUIClientControl>
 	this->btnImport->SetRect(590, 4, 80, 23, false);
 	this->btnImport->SetEnabled(false);
 	this->btnImport->HandleButtonClick(OnImportClicked, this);
-	this->txtStatus = ui->NewTextBox(this->pnlControl, CSTR("Drop database/FGDB files or folders here, then select a source to edit its schema."));
+	this->txtStatus = ui->NewTextBox(this->pnlControl, CSTR("Drop database/FGDB files or folders here, then select a source to choose its tables."));
 	this->txtStatus->SetRect(4, 32, 900, 23, false);
 	this->txtStatus->SetReadOnly(true);
 
@@ -611,6 +706,25 @@ SSWR::AVIRead::AVIRDBImportForm::AVIRDBImportForm(Optional<UI::GUIClientControl>
 	this->lvSource->AddColumn(CSTR("Import Schema"), 220);
 	this->lvSource->HandleSelChg(OnSourceSelChanged, this);
 	this->txtSchema->HandleTextChanged(OnSchemaChanged, this);
+
+	NN<UI::GUIPanel> pnlTables = ui->NewPanel(*this);
+	pnlTables->SetRect(0, 0, 260, 100, false);
+	pnlTables->SetDockType(UI::GUIControl::DockType::Left);
+	NN<UI::GUIPanel> pnlTableControl = ui->NewPanel(pnlTables);
+	pnlTableControl->SetRect(0, 0, 100, 54, false);
+	pnlTableControl->SetDockType(UI::GUIControl::DockType::Top);
+	NN<UI::GUILabel> lblTables = ui->NewLabel(pnlTableControl, CSTR("Tables to Import"));
+	lblTables->SetRect(4, 0, 140, 23, false);
+	this->btnCheckAll = ui->NewButton(pnlTableControl, CSTR("Check All"));
+	this->btnCheckAll->SetRect(4, 25, 86, 23, false);
+	this->btnCheckAll->SetEnabled(false);
+	this->btnCheckAll->HandleButtonClick(OnCheckAllClicked, this);
+	this->btnUncheckAll = ui->NewButton(pnlTableControl, CSTR("Uncheck All"));
+	this->btnUncheckAll->SetRect(94, 25, 86, 23, false);
+	this->btnUncheckAll->SetEnabled(false);
+	this->btnUncheckAll->HandleButtonClick(OnUncheckAllClicked, this);
+	this->lbTables = ui->NewCheckedListBox(pnlTables);
+	this->lbTables->SetDockType(UI::GUIControl::DockType::Fill);
 
 	this->lvResult = ui->NewListView(*this, UI::ListViewStyle::Table, 7);
 	this->lvResult->SetDockType(UI::GUIControl::DockType::Fill);
@@ -632,6 +746,7 @@ SSWR::AVIRead::AVIRDBImportForm::~AVIRDBImportForm()
 	this->updatingSchema = true;
 	this->sourceFiles.FreeAll();
 	this->sourceSchemas.FreeAll();
+	this->sourceTables.DeleteAll();
 	this->resultSchemas.FreeAll();
 	this->resultTables.FreeAll();
 }
