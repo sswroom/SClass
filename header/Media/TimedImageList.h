@@ -31,7 +31,7 @@ namespace Media
 
 		void ScanFile();
 	public:
-		TimedImageList(Text::CStringNN fileName);
+		TimedImageList(Text::CStringNZ fileName);
 		~TimedImageList();
 
 		Bool IsError();

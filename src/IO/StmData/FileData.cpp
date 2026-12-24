@@ -87,7 +87,7 @@ IO::StmData::FileData::FileData(NN<Text::String> fname, Bool deleteOnClose)
 	}
 }
 
-IO::StmData::FileData::FileData(Text::CStringZ fname, Bool deleteOnClose)
+IO::StmData::FileData::FileData(Text::CStringNZ fname, Bool deleteOnClose)
 {
 	this->fdh = nullptr;
 	NN<IO::FileStream> fs;

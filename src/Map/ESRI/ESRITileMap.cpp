@@ -292,7 +292,7 @@ Optional<IO::StreamData> Map::ESRI::ESRITileMap::LoadTileImageData(UIntOS level,
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, tileId.x);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".dat"));
-	NEW_CLASSNN(fd, IO::StmData::FileData({filePath, (UIntOS)(sptr - filePath)}, false));
+	NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(filePath, sptr), false));
 	if (fd->GetDataSize() > 0)
 	{
 		format.Set(TileFormat::PNG);
@@ -304,7 +304,7 @@ Optional<IO::StreamData> Map::ESRI::ESRITileMap::LoadTileImageData(UIntOS level,
 		return nullptr;
 
 	this->esriMap->TileLoadToFile(CSTRZP(filePath, sptr), level, tileId.x, tileId.y);
-	NEW_CLASSNN(fd, IO::StmData::FileData({filePath, (UIntOS)(sptr - filePath)}, false));
+	NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(filePath, sptr), false));
 	if (fd->GetDataSize() > 0)
 	{
 		format.Set(TileFormat::PNG);

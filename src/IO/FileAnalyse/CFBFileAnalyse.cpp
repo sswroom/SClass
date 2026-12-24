@@ -204,7 +204,7 @@ IO::FileAnalyse::CFBFileAnalyse::~CFBFileAnalyse()
 	this->frames.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::CFBFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::CFBFileAnalyse::GetFormatName()
 {
 	return CSTR("CFB");
 }
@@ -406,7 +406,7 @@ Bool IO::FileAnalyse::CFBFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::CFBFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::CFBFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

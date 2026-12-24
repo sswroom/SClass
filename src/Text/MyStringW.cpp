@@ -3279,6 +3279,14 @@ UnsafeArray<const WChar> Text::StrToWCharNew(UnsafeArray<const UTF8Char> str1)
 	return s;
 }
 
+UnsafeArray<const WChar> Text::StrToWCharNew(UnsafeArray<const UTF8Char> str1, UIntOS strLen)
+{
+	UIntOS charCnt = Text::StrUTF8_WCharCntC(str1, strLen);
+	UnsafeArray<WChar> s = MemAllocArr(WChar, charCnt + 1);
+	Text::StrUTF8_WCharC(s, str1, strLen, 0);
+	return s;
+}
+
 void Text::StrDelNew(UnsafeArray<const UTF16Char> newStr)
 {
 	MemFreeArr(newStr);

@@ -34,7 +34,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		UnsafeArray<UInt8> fileBuff;
 		UIntOS fileSize = 0;
 		NN<IO::FileStream> fs;
-		NEW_CLASSNN(fs, IO::FileStream({file, Text::StrCharCnt(file)}, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(fs, IO::FileStream(Text::CStringZ::FromPtr(file), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		fileSize = (UIntOS)fs->GetLength();
 		if (fileSize > 0)
 		{

@@ -95,7 +95,7 @@ IO::FileAnalyse::CCacheV2FileAnalyse::~CCacheV2FileAnalyse()
 	this->tags.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::CCacheV2FileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::CCacheV2FileAnalyse::GetFormatName()
 {
 	return CSTR("Compact Cache V2");
 }
@@ -224,12 +224,12 @@ Bool IO::FileAnalyse::CCacheV2FileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::CCacheV2FileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::CCacheV2FileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::CCacheV2FileAnalyse::TagTypeGetName(TagType tagType)
+Text::CStringZ IO::FileAnalyse::CCacheV2FileAnalyse::TagTypeGetName(TagType tagType)
 {
 	switch (tagType)
 	{

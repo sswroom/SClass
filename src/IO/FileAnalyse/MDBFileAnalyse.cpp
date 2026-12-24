@@ -78,7 +78,7 @@ IO::FileAnalyse::MDBFileAnalyse::~MDBFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::MDBFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::MDBFileAnalyse::GetFormatName()
 {
 	return CSTR("MDB");
 }
@@ -413,7 +413,7 @@ Bool IO::FileAnalyse::MDBFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::MDBFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::MDBFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

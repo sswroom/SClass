@@ -196,7 +196,7 @@ Net::HTTPData::HTTPData(NN<const Net::HTTPData> fd, UInt64 offset, UInt64 length
 	}
 }
 
-Net::HTTPData::HTTPData(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Net::HTTPQueue> queue, Text::CStringNN url, Text::CStringNN localFile, Bool forceReload)
+Net::HTTPData::HTTPData(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Net::HTTPQueue> queue, Text::CStringNZ url, Text::CStringNN localFile, Bool forceReload)
 {
 	UIntOS i;
 	Bool needReload = forceReload;

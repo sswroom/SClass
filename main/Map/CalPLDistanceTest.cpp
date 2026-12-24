@@ -9,7 +9,7 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN plFile = CSTR("20111022.csv");
+	Text::CStringZ plFile = CSTR("20111022.csv");
 	NN<IO::StmData::FileData> fd;
 	NN<Parser::ParserList> parsers;
 	NN<Exporter::KMLExporter> exporter;

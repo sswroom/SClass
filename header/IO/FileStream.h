@@ -29,7 +29,7 @@ namespace IO
 		void InitStream(UnsafeArrayOpt<const WChar> fileName, FileMode mode, FileShare share, BufferType buffType);
 	public:
 		FileStream(NN<Text::String> fileName, FileMode mode, FileShare share, BufferType buffType);
-		FileStream(Text::CStringZ fileName, FileMode mode, FileShare share, BufferType buffType);
+		FileStream(Text::CStringNZ fileName, FileMode mode, FileShare share, BufferType buffType);
 		virtual ~FileStream();
 
 		virtual Bool IsDown() const;

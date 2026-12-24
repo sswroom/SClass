@@ -168,7 +168,7 @@ IO::FileAnalyse::PCapngFileAnalyse::~PCapngFileAnalyse()
 	this->blockList.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::PCapngFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::PCapngFileAnalyse::GetFormatName()
 {
 	return CSTR("pcapng");
 }
@@ -393,7 +393,7 @@ Bool IO::FileAnalyse::PCapngFileAnalyse::GetFrameDetail(UIntOS index, NN<Text::S
 		}
 		sb->AppendC(UTF8STRC("\r\nLinkType="));
 		sb->AppendU16(linkType);
-		Text::CStringNN cstr;
+		Text::CStringZ cstr;
 		if (IO::RAWMonitor::LinkTypeGetName(linkType).SetTo(cstr))
 		{
 			sb->AppendC(UTF8STRC(" ("));
@@ -1417,7 +1417,7 @@ Bool IO::FileAnalyse::PCapngFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::PCapngFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::PCapngFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

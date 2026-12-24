@@ -19,7 +19,7 @@ Net::OSMGPXDownloader::OSMGPXDownloader(NN<Net::SocketFactory> sockf, Text::CStr
 	this->writer = writer;
 	this->storeDir = Text::String::New(sbuff, (UIntOS)(sptr - sbuff));
 	this->sockf = sockf;
-	NEW_CLASSNN(this->reader, Net::RSSReader(CSTR("http://www.openstreetmap.org/traces/rss"), sockf, 0, 900, *this, 60000, this->log));
+	NEW_CLASSNN(this->reader, Net::RSSReader(CSTR("http://www.openstreetmap.org/traces/rss"), sockf, nullptr, 900, *this, 60000, this->log));
 }
 
 Net::OSMGPXDownloader::~OSMGPXDownloader()
@@ -77,7 +77,7 @@ void Net::OSMGPXDownloader::ItemAdded(NN<Net::RSSItem> item)
 		while (retryCnt-- > 0)
 		{
 			NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
-			cli = Net::HTTPClient::CreateConnect(sockf, 0, CSTRZP(sbuff2, sptr2), Net::WebUtil::RequestMethod::HTTP_GET, true);
+			cli = Net::HTTPClient::CreateConnect(sockf, nullptr, CSTRZP(sbuff2, sptr2), Net::WebUtil::RequestMethod::HTTP_GET, true);
 
 			totalSize = 0;
 			while (true)

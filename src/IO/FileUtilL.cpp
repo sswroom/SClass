@@ -12,7 +12,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-Bool IO::FileUtil::DeleteFile(Text::CStringNN file, Bool deleteRdonlyFile)
+Bool IO::FileUtil::DeleteFile(Text::CStringZ file, Bool deleteRdonlyFile)
 {
 	IO::Path::PathType pt = IO::Path::GetPathType(file);
 	if (pt == IO::Path::PathType::Directory)
@@ -167,7 +167,7 @@ typedef struct
 	UInt64 fileSize;
 } CopySess;
 
-Bool IO::FileUtil::CopyFile(Text::CStringNN srcFile, Text::CStringNN destFile, FileExistAction fea, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::FileUtil::CopyFile(Text::CStringZ srcFile, Text::CStringZ destFile, FileExistAction fea, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	NN<IO::FileStream> fs2;
 	NN<IO::ActiveStreamReader> asr;
@@ -300,7 +300,7 @@ Bool IO::FileUtil::CopyFile(Text::CStringNN srcFile, Text::CStringNN destFile, F
 	return writeSize == fileSize;
 }
 
-Bool IO::FileUtil::CopyDir(Text::CStringNN srcDir, Text::CStringNN destDir, FileExistAction fea, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::FileUtil::CopyDir(Text::CStringNZ srcDir, Text::CStringNZ destDir, FileExistAction fea, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	UTF8Char sbuff[512];
 	UTF8Char dbuff[512];
@@ -312,7 +312,7 @@ Bool IO::FileUtil::CopyDir(Text::CStringNN srcDir, Text::CStringNN destDir, File
 //	UInt32 attr = GetFileAttributesW(srcDir);
 	sptr = srcDir.ConcatTo(sbuff);
 	dptr = destDir.ConcatTo(dbuff);
-	IO::Path::CreateDirectory(destDir);
+	IO::Path::CreateDirectory(CSTRZP(dbuff, dptr));
 //	if (attr != 0xffffffff)
 //		SetFileAttributesW(destDir, attr);
 	if (sptr[-1] != IO::Path::PATH_SEPERATOR)
@@ -368,7 +368,7 @@ Bool IO::FileUtil::CopyDir(Text::CStringNN srcDir, Text::CStringNN destDir, File
 	}
 }
 
-Bool IO::FileUtil::MoveFile(Text::CStringNN srcFile, Text::CStringNN destFile, FileExistAction fea, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::FileUtil::MoveFile(Text::CStringZ srcFile, Text::CStringZ destFile, FileExistAction fea, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	Bool samePart = IO::FileUtil::IsSamePartition(srcFile.v, destFile.v);
 	if (samePart)
@@ -399,7 +399,7 @@ Bool IO::FileUtil::MoveFile(Text::CStringNN srcFile, Text::CStringNN destFile, F
 	}
 }
 
-Bool IO::FileUtil::MoveDir(Text::CStringNN srcDir, Text::CStringNN destDir, FileExistAction fea, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::FileUtil::MoveDir(Text::CStringZ srcDir, Text::CStringZ destDir, FileExistAction fea, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	UTF8Char sbuff[512];
 	UTF8Char dbuff[512];

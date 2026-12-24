@@ -216,6 +216,7 @@ namespace Text
 	UnsafeArray<const UTF8Char> StrToUTF8New(UnsafeArray<const UTF16Char> str1);
 	UnsafeArray<const UTF8Char> StrToUTF8New(UnsafeArray<const UTF32Char> str1);
 	UnsafeArray<const WChar> StrToWCharNew(UnsafeArray<const UTF8Char> str1);
+	UnsafeArray<const WChar> StrToWCharNew(UnsafeArray<const UTF8Char> str1, UIntOS strLen);
 	void StrDelNew(UnsafeArray<const UTF16Char> newStr);
 	void StrDelNew(UnsafeArray<const UTF32Char> newStr);
 

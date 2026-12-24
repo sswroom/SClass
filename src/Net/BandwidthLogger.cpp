@@ -167,7 +167,7 @@ Net::BandwidthLogger::~BandwidthLogger()
 	this->dnsRes.FreeAll(DNSResultFree);
 }
 
-Bool Net::BandwidthLogger::BeginLogFile(Text::CStringNN fileName)
+Bool Net::BandwidthLogger::BeginLogFile(Text::CStringNZ fileName)
 {
 	NN<IO::Stream> stm;
 	NN<IO::Stream> stm2;

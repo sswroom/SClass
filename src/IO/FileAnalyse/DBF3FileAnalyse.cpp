@@ -112,7 +112,7 @@ IO::FileAnalyse::DBF3FileAnalyse::~DBF3FileAnalyse()
 	this->cols.FreeAll(FreeCol);
 }
 
-Text::CStringNN IO::FileAnalyse::DBF3FileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::DBF3FileAnalyse::GetFormatName()
 {
 	return CSTR("DBF3");
 }
@@ -248,12 +248,12 @@ Bool IO::FileAnalyse::DBF3FileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::DBF3FileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::DBF3FileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::DBF3FileAnalyse::PackTypeGetName(PackType packType)
+Text::CStringZ IO::FileAnalyse::DBF3FileAnalyse::PackTypeGetName(PackType packType)
 {
 	switch (packType)
 	{

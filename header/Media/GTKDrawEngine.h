@@ -19,7 +19,7 @@ namespace Media
 
 		virtual Optional<DrawImage> CreateImage32(Math::Size2D<UIntOS> size, Media::AlphaType atype);
 		NN<DrawImage> CreateImageScn(void *cr, Math::Coord2D<IntOS> tl, Math::Coord2D<IntOS> br, Optional<Media::ColorSess> colorSess);
-		virtual Optional<DrawImage> LoadImage(Text::CStringNN fileName);
+		virtual Optional<DrawImage> LoadImage(Text::CStringNZ fileName);
 		virtual Optional<DrawImage> LoadImageStream(NN<IO::SeekableStream> stm);
 		virtual Optional<DrawImage> ConvImage(NN<Media::RasterImage> img, Optional<Media::ColorSess> colorSess);
 		virtual Optional<DrawImage> CloneImage(NN<DrawImage> img);

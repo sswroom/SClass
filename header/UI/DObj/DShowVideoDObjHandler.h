@@ -30,7 +30,7 @@ namespace UI
 			virtual void DrawBkg(NN<Media::DrawImage> dimg);
 			void DrawVideo(NN<Media::DrawImage> dimg);
 		public:
-			DShowVideoDObjHandler(NN<UI::GUIForm> ownerFrm, NN<Media::DrawEngine> deng, Optional<Media::ColorSess> colorSess, Text::CStringNN imageFileName, Math::Coord2D<IntOS> videoPos, Math::Size2D<UIntOS> videoSize, Text::CStringNN videoFileName);
+			DShowVideoDObjHandler(NN<UI::GUIForm> ownerFrm, NN<Media::DrawEngine> deng, Optional<Media::ColorSess> colorSess, Text::CStringNZ imageFileName, Math::Coord2D<IntOS> videoPos, Math::Size2D<UIntOS> videoSize, Text::CStringNZ videoFileName);
 			virtual ~DShowVideoDObjHandler();
 		};
 	}

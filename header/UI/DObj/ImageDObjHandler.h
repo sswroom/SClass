@@ -17,7 +17,7 @@ namespace UI
 		protected:
 			virtual void DrawBkg(NN<Media::DrawImage> dimg);
 		public:
-			ImageDObjHandler(NN<Media::DrawEngine> deng, Text::CStringNN fileName, Optional<Media::ColorSess> colorSess);
+			ImageDObjHandler(NN<Media::DrawEngine> deng, Text::CStringNZ fileName, Optional<Media::ColorSess> colorSess);
 			virtual ~ImageDObjHandler();
 
 			void SetBGColor(UInt32 bgColor);

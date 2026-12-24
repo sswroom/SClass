@@ -74,7 +74,7 @@ void UI::DObj::VideoDObjHandler::DrawFromSurface(NN<Media::MonitorSurface> surfa
 	}
 }
 
-UI::DObj::VideoDObjHandler::VideoDObjHandler(NN<UI::GUIForm> ownerFrm, NN<Media::DrawEngine> deng, NN<Media::ColorManagerSess> colorSess, NN<Media::MonitorSurfaceMgr> surfaceMgr, NN<Parser::ParserList> parsers, Text::CStringNN imageFileName, Math::Coord2D<IntOS> videoTL, Math::Size2D<UIntOS> videoSize, Text::CStringNN videoFileName) : UI::DObj::ImageDObjHandler(deng, imageFileName, colorSess), Media::VideoRenderer(colorSess, surfaceMgr, 4, 4)
+UI::DObj::VideoDObjHandler::VideoDObjHandler(NN<UI::GUIForm> ownerFrm, NN<Media::DrawEngine> deng, NN<Media::ColorManagerSess> colorSess, NN<Media::MonitorSurfaceMgr> surfaceMgr, NN<Parser::ParserList> parsers, Text::CStringNZ imageFileName, Math::Coord2D<IntOS> videoTL, Math::Size2D<UIntOS> videoSize, Text::CStringNZ videoFileName) : UI::DObj::ImageDObjHandler(deng, imageFileName, colorSess), Media::VideoRenderer(colorSess, surfaceMgr, 4, 4)
 {
 #if defined(VERBOSE)
 	printf("VideoDObjHandler init: w = %d, h = %d\r\n", (UInt32)videoSize.x, (UInt32)videoSize.y);

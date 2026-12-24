@@ -32,7 +32,7 @@ namespace Media
 		virtual Optional<DrawImage> CreateImage32(Math::Size2D<UIntOS> size, Media::AlphaType atype);
 		Optional<GDIImage> CreateImage24(Math::Size2D<UIntOS> size);
 		NN<DrawImage> CreateImageScn(void *hdc, IntOS left, IntOS top, IntOS right, IntOS bottom, Optional<Media::ColorSess> colorSess);
-		virtual Optional<DrawImage> LoadImage(Text::CStringNN fileName);
+		virtual Optional<DrawImage> LoadImage(Text::CStringNZ fileName);
 		virtual Optional<DrawImage> LoadImageStream(NN<IO::SeekableStream> stm);
 		virtual Optional<DrawImage> ConvImage(NN<Media::RasterImage> img, Optional<Media::ColorSess> colorSess);
 		virtual Optional<DrawImage> CloneImage(NN<DrawImage> img);

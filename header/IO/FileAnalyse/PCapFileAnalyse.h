@@ -31,7 +31,7 @@ namespace IO
 			PCapFileAnalyse(NN<IO::StreamData> fd);
 			virtual ~PCapFileAnalyse();
 
-			virtual Text::CStringNN GetFormatName();
+			virtual Text::CStringZ GetFormatName();
 			virtual UIntOS GetFrameCount();
 			virtual Bool GetFrameName(UIntOS index, NN<Text::StringBuilderUTF8> sb);
 			virtual Bool GetFrameDetail(UIntOS index, NN<Text::StringBuilderUTF8> sb);
@@ -40,7 +40,7 @@ namespace IO
 
 			virtual Bool IsError();
 			virtual Bool IsParsing();
-			virtual Bool TrimPadding(Text::CStringNN outputFile);
+			virtual Bool TrimPadding(Text::CStringNZ outputFile);
 		};
 	}
 }

@@ -1019,7 +1019,7 @@ IO::FileAnalyse::OSGBFileAnalyse::~OSGBFileAnalyse()
 	this->sceneObjects.FreeAll(FreeSceneObject);
 }
 
-Text::CStringNN IO::FileAnalyse::OSGBFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::OSGBFileAnalyse::GetFormatName()
 {
 	return CSTR("OSGB");
 }
@@ -1243,7 +1243,7 @@ Bool IO::FileAnalyse::OSGBFileAnalyse::IsParsing()
 	return false;
 }
 
-Bool IO::FileAnalyse::OSGBFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::OSGBFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

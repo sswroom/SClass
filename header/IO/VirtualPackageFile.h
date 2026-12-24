@@ -125,9 +125,9 @@ namespace IO
 		virtual Bool IsCompressed(UIntOS index) const;
 		virtual Data::Compress::Decompressor::CompressMethod GetItemComp(UIntOS index) const;
 		virtual PackageFileType GetFileType() const;
-		virtual Bool CopyFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
+		virtual Bool CopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
 		virtual Bool MoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
-		virtual Bool RetryCopyFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
+		virtual Bool RetryCopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
 		virtual Bool RetryMoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
 		virtual Bool CopyTo(UIntOS index, Text::CStringNN destPath, Bool fullFileName);
 		virtual Optional<IO::StreamData> OpenStreamData(Text::CStringNN fileName) const;

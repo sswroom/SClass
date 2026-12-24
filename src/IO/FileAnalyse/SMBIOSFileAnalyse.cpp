@@ -58,7 +58,7 @@ IO::FileAnalyse::SMBIOSFileAnalyse::~SMBIOSFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::SMBIOSFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::SMBIOSFileAnalyse::GetFormatName()
 {
 	return CSTR("SMBIOS");
 }
@@ -1358,12 +1358,12 @@ Bool IO::FileAnalyse::SMBIOSFileAnalyse::IsParsing()
 	return false;
 }
 
-Bool IO::FileAnalyse::SMBIOSFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::SMBIOSFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::SMBIOSFileAnalyse::SMBIOSTypeGetName(UInt8 type)
+Text::CStringZ IO::FileAnalyse::SMBIOSFileAnalyse::SMBIOSTypeGetName(UInt8 type)
 {
 	switch (type)
 	{
@@ -1476,7 +1476,7 @@ Text::CStringNN IO::FileAnalyse::SMBIOSFileAnalyse::SMBIOSTypeGetName(UInt8 type
 	}
 }
 
-Text::CString IO::FileAnalyse::SMBIOSFileAnalyse::MemoryLocationGetName(UInt8 location)
+Text::CStringZ IO::FileAnalyse::SMBIOSFileAnalyse::MemoryLocationGetName(UInt8 location)
 {
 	switch (location)
 	{
@@ -1517,7 +1517,7 @@ Text::CString IO::FileAnalyse::SMBIOSFileAnalyse::MemoryLocationGetName(UInt8 lo
 	}
 }
 
-Text::CString IO::FileAnalyse::SMBIOSFileAnalyse::PointingDeviceInterfaceGetName(UInt8 v)
+Text::CStringZ IO::FileAnalyse::SMBIOSFileAnalyse::PointingDeviceInterfaceGetName(UInt8 v)
 {
 	switch (v)
 	{
@@ -1554,7 +1554,7 @@ Text::CString IO::FileAnalyse::SMBIOSFileAnalyse::PointingDeviceInterfaceGetName
 	}
 }
 
-Text::CString IO::FileAnalyse::SMBIOSFileAnalyse::SlotTypeGetName(UInt8 v)
+Text::CStringZ IO::FileAnalyse::SMBIOSFileAnalyse::SlotTypeGetName(UInt8 v)
 {
 	switch (v)
 	{

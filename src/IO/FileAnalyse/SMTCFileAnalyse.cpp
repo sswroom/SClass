@@ -74,7 +74,7 @@ IO::FileAnalyse::SMTCFileAnalyse::~SMTCFileAnalyse()
 	this->fd.Delete();
 }
 
-Text::CStringNN IO::FileAnalyse::SMTCFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::SMTCFileAnalyse::GetFormatName()
 {
 	return CSTR("SMTC");
 }
@@ -248,7 +248,7 @@ Bool IO::FileAnalyse::SMTCFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::SMTCFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::SMTCFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

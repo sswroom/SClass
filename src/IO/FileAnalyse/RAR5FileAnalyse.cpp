@@ -170,7 +170,7 @@ IO::FileAnalyse::RAR5FileAnalyse::~RAR5FileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::RAR5FileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::RAR5FileAnalyse::GetFormatName()
 {
 	return CSTR("RAR5");
 }
@@ -860,7 +860,7 @@ Bool IO::FileAnalyse::RAR5FileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::RAR5FileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::RAR5FileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 /*	UnsafeArray<UInt8> readBuff;
 	IntOS readSize;

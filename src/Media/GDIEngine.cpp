@@ -203,7 +203,7 @@ NN<Media::DrawImage> Media::GDIEngine::CreateImageScn(void *hdc, IntOS left, Int
 	return img;
 }
 
-Optional<Media::DrawImage> Media::GDIEngine::LoadImage(Text::CStringNN fileName)
+Optional<Media::DrawImage> Media::GDIEngine::LoadImage(Text::CStringNZ fileName)
 {
 	NN<IO::FileStream> fstm;
 

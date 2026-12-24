@@ -12,10 +12,10 @@
 #include <share.h>
 #endif
 
-IO::FileStream::FileStream(Text::CString fileName, IO::FileMode mode, FileShare share, IO::FileStream::BufferType bufferType) : IO::SeekableStream(fileName)
+IO::FileStream::FileStream(Text::CStringNZ fileName, IO::FileMode mode, FileShare share, IO::FileStream::BufferType bufferType) : IO::SeekableStream(fileName)
 {
 	handle = (void*)-1;
-	if (fileName.v == 0)
+	if (fileName.leng == 0)
 	{
 		this->currPos = -1;
 		handle = (void*)-1;

@@ -188,7 +188,7 @@ UIntOS Map::SPDLayer::GetAllObjectIds(NN<Data::ArrayListInt64> outArr, OptOut<Op
 		NN<IO::FileStream> cis;
 		sptr = Text::StrConcat(fileName, this->layerName);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".sps"));
-		NEW_CLASSNN(cis, IO::FileStream({fileName, (UIntOS)(sptr - fileName)}, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(cis, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		
 		while (k < this->nblks)
 		{
@@ -311,7 +311,7 @@ UIntOS Map::SPDLayer::GetObjectIds(NN<Data::ArrayListInt64> outArr, OptOut<Optio
 		NN<IO::FileStream> cis;
 		sptr = Text::StrConcat(fileName, this->layerName);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".sps"));
-		NEW_CLASSNN(cis, IO::FileStream({fileName, (UIntOS)(sptr - fileName)}, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(cis, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		
 		while ((UIntOS)k < this->nblks)
 		{
@@ -528,7 +528,7 @@ NN<Map::GetObjectSess> Map::SPDLayer::BeginGetObject()
 //	this->mut->Lock();
 	sptr = Text::StrConcat(fileName, this->layerName);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".spd"));
-	NEW_CLASSNN(cip, IO::FileStream({fileName, (UIntOS)(sptr - fileName)}, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(cip, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	return NN<Map::GetObjectSess>::ConvertFrom(cip);
 }
 

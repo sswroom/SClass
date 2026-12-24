@@ -25,7 +25,7 @@ void IO::SizeRotateFileLog::SwapFiles()
 	}
 }
 
-IO::SizeRotateFileLog::SizeRotateFileLog(Text::CStringNN fileName, UIntOS nFiles, UInt64 fileSize)
+IO::SizeRotateFileLog::SizeRotateFileLog(Text::CStringNZ fileName, UIntOS nFiles, UInt64 fileSize)
 {
 	this->nFiles = nFiles;
 	this->fileSize = fileSize;
@@ -89,7 +89,7 @@ void IO::SizeRotateFileLog::LogClosed()
 		closed = true;
 	}
 }
-void IO::SizeRotateFileLog::LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev)
+void IO::SizeRotateFileLog::LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev)
 {
 	Bool newFile = false;
 	UTF8Char buff[256];

@@ -39,14 +39,14 @@ namespace IO
 	public:
 		SPackageFile(NN<IO::SeekableStream> stm, Bool toRelease);
 		SPackageFile(NN<IO::SeekableStream> stm, Bool toRelease, Int32 customType, UIntOS customSize, Data::ByteArrayR customBuff);
-		SPackageFile(Text::CStringNN fileName);
+		SPackageFile(Text::CStringNZ fileName);
 		~SPackageFile();
 
 		Bool AddFile(NN<IO::StreamData> fd, Text::CStringNN fileName, const Data::Timestamp &modTime);
 		Bool AddFile(UnsafeArray<const UInt8> fileBuff, UIntOS fileSize, Text::CStringNN fileName, const Data::Timestamp &modTime);
 		Bool AddPackage(NN<IO::PackageFile> pkg, UTF8Char pathSeperator);
 		Bool Commit();
-		Bool OptimizeFile(Text::CStringNN newFile);
+		Bool OptimizeFile(Text::CStringNZ newFile);
 		void PauseCommit(Bool pauseCommit);
 
 		Optional<IO::StreamData> CreateStreamData(Text::CStringNN fileName);

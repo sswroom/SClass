@@ -147,7 +147,7 @@ IO::FileAnalyse::SPKFileAnalyse::~SPKFileAnalyse()
 	this->packs.FreeAll(FreePackInfo);
 }
 
-Text::CStringNN IO::FileAnalyse::SPKFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::SPKFileAnalyse::GetFormatName()
 {
 	return CSTR("SPK");
 }
@@ -351,7 +351,7 @@ Bool IO::FileAnalyse::SPKFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::SPKFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::SPKFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

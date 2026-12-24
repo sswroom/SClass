@@ -58,7 +58,7 @@ void UI::DObj::ImageDObjHandler::DrawBkg(NN<Media::DrawImage> dimg)
 	}
 }
 
-UI::DObj::ImageDObjHandler::ImageDObjHandler(NN<Media::DrawEngine> deng, Text::CStringNN fileName, Optional<Media::ColorSess> colorSess) : UI::DObj::DObjHandler(deng)
+UI::DObj::ImageDObjHandler::ImageDObjHandler(NN<Media::DrawEngine> deng, Text::CStringNZ fileName, Optional<Media::ColorSess> colorSess) : UI::DObj::DObjHandler(deng)
 {
 	this->bmpBkg = this->deng->LoadImage(fileName);
 	this->bmpBuff = nullptr;

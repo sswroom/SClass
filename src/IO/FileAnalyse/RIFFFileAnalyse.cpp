@@ -126,7 +126,7 @@ IO::FileAnalyse::RIFFFileAnalyse::~RIFFFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::RIFFFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::RIFFFileAnalyse::GetFormatName()
 {
 	return CSTR("RIFF");
 }
@@ -654,7 +654,7 @@ Bool IO::FileAnalyse::RIFFFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::RIFFFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::RIFFFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 /*	UnsafeArray<UInt8> readBuff;
 	IntOS readSize;

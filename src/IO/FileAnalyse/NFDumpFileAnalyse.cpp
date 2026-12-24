@@ -112,7 +112,7 @@ IO::FileAnalyse::NFDumpFileAnalyse::~NFDumpFileAnalyse()
 	}
 }
 
-Text::CStringNN IO::FileAnalyse::NFDumpFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::NFDumpFileAnalyse::GetFormatName()
 {
 	return CSTR("NFDump");
 }
@@ -1299,7 +1299,7 @@ Bool IO::FileAnalyse::NFDumpFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::NFDumpFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::NFDumpFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

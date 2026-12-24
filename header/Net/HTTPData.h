@@ -43,7 +43,7 @@ namespace Net
 		static UInt32 __stdcall LoadThread(AnyType userObj);
 	public:
 		HTTPData(NN<const HTTPData> fd, UInt64 offset, UInt64 length);
-		HTTPData(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Net::HTTPQueue> queue, Text::CStringNN url, Text::CStringNN localFile, Bool forceReload);
+		HTTPData(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Net::HTTPQueue> queue, Text::CStringNZ url, Text::CStringZ localFile, Bool forceReload);
 		virtual ~HTTPData();
 
 		virtual UIntOS GetRealData(UInt64 offset, UIntOS length, Data::ByteArray buffer);

@@ -44,7 +44,7 @@ namespace IO
 		public:
 			FileData(NN<const FileData> fd, UInt64 offset, UInt64 length);
 			FileData(NN<Text::String> fileName, Bool deleteOnClose);
-			FileData(Text::CStringZ fileName, Bool deleteOnClose);
+			FileData(Text::CStringNZ fileName, Bool deleteOnClose);
 			virtual ~FileData();
 
 			virtual UIntOS GetRealData(UInt64 offset, UIntOS length, Data::ByteArray buffer);

@@ -3,8 +3,8 @@
 #include "Core/ByteTool_C.h"
 #include "Data/UUID.h"
 #include "IO/FileAnalyse/FGDBTablxFileAnalyse.h"
-#include "Math/CoordinateSystemManager.h"
 #include "Math/Math_C.h"
+#include "Math/CSys/CoordinateSystemManager.h"
 #include "Text/MyStringW.h"
 #include "Text/StringBuilderUTF8.h"
 #include "Text/XLSUtil.h"
@@ -124,7 +124,7 @@ IO::FileAnalyse::FGDBTablxFileAnalyse::~FGDBTablxFileAnalyse()
 	this->tags.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::FGDBTablxFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::FGDBTablxFileAnalyse::GetFormatName()
 {
 	return CSTR("FGDB Tablx");
 }
@@ -277,7 +277,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBTablxFileAnalyse::Ge
 					*sptr = 0;
 					frame->AddField(ofst + 2, srsLen, CSTR("SRS"), CSTRZP(sbuff, sptr));
 					UIntOS csysLen = (UIntOS)(sptr - sbuff);
-					NN<Math::CoordinateSystem> csys;
+					NN<Math::CSys::CoordinateSystem> csys;
 					if (this->prjParser.ParsePRJBuff(fd->GetFullName()->ToCString(), sbuff, csysLen, csysLen).SetTo(csys))
 					{
 						Text::StringBuilderUTF8 sb;
@@ -940,12 +940,12 @@ Bool IO::FileAnalyse::FGDBTablxFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::FGDBTablxFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::FGDBTablxFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::FGDBTablxFileAnalyse::TagTypeGetName(TagType tagType)
+Text::CStringZ IO::FileAnalyse::FGDBTablxFileAnalyse::TagTypeGetName(TagType tagType)
 {
 	switch (tagType)
 	{

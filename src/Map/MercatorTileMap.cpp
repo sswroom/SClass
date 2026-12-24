@@ -250,7 +250,7 @@ Optional<Media::ImageList> Map::MercatorTileMap::LoadTileImage(UIntOS level, Mat
 		{
 			NN<IO::StmData::FileData> fd;
 			NN<IO::FileStream> fs;
-			NEW_CLASSNN(fd, IO::StmData::FileData({filePathU, (UIntOS)(sptru - filePathU)}, false));
+			NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(filePathU, sptru), false));
 			if (fd->GetDataSize() > 0 && fd->GetFileStream().SetTo(fs))
 			{
 				currTS = Data::Timestamp::UtcNow().AddDay(-7);
@@ -380,7 +380,7 @@ Optional<Media::ImageList> Map::MercatorTileMap::LoadTileImage(UIntOS level, Mat
 	Optional<IO::StreamData> fd = nullptr;
 	if (!this->cacheDir.IsNull())
 	{
-		NEW_CLASSNN(nnfd, IO::StmData::FileData({filePathU, (UIntOS)(sptru - filePathU)}, false));
+		NEW_CLASSNN(nnfd, IO::StmData::FileData(CSTRZP(filePathU, sptru), false));
 		fd = nnfd;
 	}
 	else if (this->spkg.SetTo(spkg))
@@ -478,7 +478,7 @@ Optional<IO::StreamData> Map::MercatorTileMap::LoadTileImageData(UIntOS level, M
 			break;
 		}
 		NN<IO::FileStream> fs;
-		NEW_CLASSNN(fd, IO::StmData::FileData({filePathU, (UIntOS)(sptru - filePathU)}, false));
+		NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(filePathU, sptru), false));
 		if (fd->GetDataSize() > 0 && NN<IO::StmData::FileData>::ConvertFrom(fd)->GetFileStream().SetTo(fs))
 		{
 			currTime.SetCurrTimeUTC();
@@ -517,7 +517,7 @@ Optional<IO::StreamData> Map::MercatorTileMap::LoadTileImageData(UIntOS level, M
 			sptru = Text::StrConcatC(sptru, UTF8STRC(".png"));
 			break;
 		}
-		if (spkg->CreateStreamData({filePathU, (UIntOS)(sptru - filePathU)}).SetTo(fd))
+		if (spkg->CreateStreamData(CSTRZP(filePathU, sptru)).SetTo(fd))
 		{
 			format.Set(tileFormat);
 			return fd;
@@ -543,7 +543,7 @@ Optional<IO::StreamData> Map::MercatorTileMap::LoadTileImageData(UIntOS level, M
 	printf("MercatorTileMap: URL = %s, Status = %d\r\n", url, (Int32)status);
 	if (status == 304)
 	{
-		IO::FileStream fs({filePathU, (UIntOS)(sptru - filePathU)}, IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(filePathU, sptru), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		dt.SetCurrTimeUTC();
 		fs.SetFileTimes(&dt, nullptr, nullptr);
 	}
@@ -567,7 +567,7 @@ Optional<IO::StreamData> Map::MercatorTileMap::LoadTileImageData(UIntOS level, M
 			{
 				if (!this->cacheDir.IsNull())
 				{
-					IO::FileStream fs({filePathU, (UIntOS)(sptru - filePathU)}, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+					IO::FileStream fs(CSTRZP(filePathU, sptru), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 					fs.Write(Data::ByteArrayR(imgBuff, (UIntOS)contLeng));
 					if (cli->GetLastModified(dt))
 					{
@@ -582,7 +582,7 @@ Optional<IO::StreamData> Map::MercatorTileMap::LoadTileImageData(UIntOS level, M
 				}
 				else if (this->spkg.SetTo(spkg))
 				{
-					spkg->AddFile(imgBuff, (UIntOS)contLeng, {filePathU, (UIntOS)(sptru - filePathU)}, Data::Timestamp::UtcNow());
+					spkg->AddFile(imgBuff, (UIntOS)contLeng, CSTRZP(filePathU, sptru), Data::Timestamp::UtcNow());
 				}
 			}
 			MemFreeArr(imgBuff);
@@ -594,12 +594,12 @@ Optional<IO::StreamData> Map::MercatorTileMap::LoadTileImageData(UIntOS level, M
 	Optional<IO::StreamData> optfd = nullptr;
 	if (!this->cacheDir.IsNull())
 	{
-		NEW_CLASSNN(fd, IO::StmData::FileData({filePathU, (UIntOS)(sptru - filePathU)}, false));
+		NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(filePathU, sptru), false));
 		optfd = fd;
 	}
 	else if (this->spkg.SetTo(spkg))
 	{
-		optfd = spkg->CreateStreamData({filePathU, (UIntOS)(sptru - filePathU)});
+		optfd = spkg->CreateStreamData(CSTRZP(filePathU, sptru));
 	}
 	if (optfd.SetTo(fd))
 	{

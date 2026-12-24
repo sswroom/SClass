@@ -106,7 +106,7 @@ IO::FileAnalyse::TXTFileAnalyse::~TXTFileAnalyse()
 	this->fd.Delete();
 }
 
-Text::CStringNN IO::FileAnalyse::TXTFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::TXTFileAnalyse::GetFormatName()
 {
 	return CSTR("Text");
 }
@@ -267,7 +267,7 @@ Bool IO::FileAnalyse::TXTFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::TXTFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::TXTFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

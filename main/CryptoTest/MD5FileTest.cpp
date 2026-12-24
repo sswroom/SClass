@@ -42,7 +42,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		NEW_CLASSNN(clk, Manage::HiResClock());
 
 		readSize = 0;
-		NEW_CLASSNN(fs, IO::FileStream(Text::CStringNN::FromPtr(argv[1]), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(fs, IO::FileStream(Text::CStringZ::FromPtr(argv[1]), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		if (fs->IsError())
 		{
 			console->WriteLine(CSTR("Error in opening file"));

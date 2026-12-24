@@ -27,7 +27,7 @@ void IO::LoopFileLog::SwapFiles()
 	IO::FileUtil::RenameFile(buff1, buff2);
 }
 
-IO::LoopFileLog::LoopFileLog(Text::CStringNN fileName, Int32 nFiles, LogType style)
+IO::LoopFileLog::LoopFileLog(Text::CStringNZ fileName, Int32 nFiles, LogType style)
 {
 	this->logStyle = style;
 	this->nFiles = nFiles;
@@ -41,7 +41,7 @@ IO::LoopFileLog::LoopFileLog(Text::CStringNN fileName, Int32 nFiles, LogType sty
 	SwapFiles();
 
 	sptr = Text::StrConcatC(fileName.ConcatTo(buff), UTF8STRC("0.log"));
-	NEW_CLASSNN(fileStm, IO::FileStream({buff, (UIntOS)(sptr - buff)}, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(fileStm, IO::FileStream(CSTRZP(buff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	NEW_CLASSNN(log, Text::UTF8Writer(fileStm));
 	log->WriteSignature();
 
@@ -144,7 +144,7 @@ void IO::LoopFileLog::LogAdded(const Data::Timestamp &time, Text::CStringNZ logM
 		SwapFiles();
 		sptr = Text::StrConcatC(this->fileName->ConcatTo(buff), UTF8STRC("0.log"));
 
-		NEW_CLASSNN(fileStm, IO::FileStream({buff, (UIntOS)(sptr - buff)}, IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(fileStm, IO::FileStream(CSTRZP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		NEW_CLASSNN(log, Text::UTF8Writer(fileStm));
 		log->WriteSignature();
 

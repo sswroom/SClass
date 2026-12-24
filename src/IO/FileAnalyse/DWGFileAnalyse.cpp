@@ -160,7 +160,7 @@ IO::FileAnalyse::DWGFileAnalyse::~DWGFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::DWGFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::DWGFileAnalyse::GetFormatName()
 {
 	return CSTR("DWG");
 }
@@ -351,12 +351,12 @@ Bool IO::FileAnalyse::DWGFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::DWGFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::DWGFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::DWGFileAnalyse::PackTypeGetName(PackType packType)
+Text::CStringZ IO::FileAnalyse::DWGFileAnalyse::PackTypeGetName(PackType packType)
 {
 	switch (packType)
 	{

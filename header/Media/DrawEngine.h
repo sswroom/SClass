@@ -69,7 +69,7 @@ namespace Media
 		virtual ~DrawEngine(){};
 
 		virtual Optional<DrawImage> CreateImage32(Math::Size2D<UIntOS> size, Media::AlphaType atype) = 0;
-		virtual Optional<DrawImage> LoadImage(Text::CStringNN fileName) = 0;
+		virtual Optional<DrawImage> LoadImage(Text::CStringNZ fileName) = 0;
 		virtual Optional<DrawImage> LoadImageStream(NN<IO::SeekableStream> stm) = 0;
 		virtual Optional<DrawImage> ConvImage(NN<Media::RasterImage> img, Optional<Media::ColorSess> colorSess) = 0;
 		virtual Optional<DrawImage> CloneImage(NN<DrawImage> img) = 0;

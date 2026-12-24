@@ -103,7 +103,7 @@ IO::FileAnalyse::SHPFileAnalyse::~SHPFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::SHPFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::SHPFileAnalyse::GetFormatName()
 {
 	return CSTR("ESRI Shapefile");
 }
@@ -281,7 +281,7 @@ Bool IO::FileAnalyse::SHPFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::SHPFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::SHPFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

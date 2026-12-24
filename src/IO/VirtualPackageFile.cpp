@@ -823,7 +823,7 @@ IO::PackageFileType IO::VirtualPackageFile::GetFileType() const
 	return PackageFileType::Virtual;
 }
 
-Bool IO::VirtualPackageFile::CopyFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::VirtualPackageFile::CopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	IO::Path::PathType pt = IO::Path::GetPathType(fileName);
 	if (pt == IO::Path::PathType::File)

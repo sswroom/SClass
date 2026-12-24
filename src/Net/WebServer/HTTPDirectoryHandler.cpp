@@ -872,7 +872,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 						Text::StringBuilderUTF8 sbTmp;
 						sbTmp.AppendC(sb.ToString(), sb.GetLength());
 						sbTmp.AppendP((UTF8Char*)buff, sptr2);
-						Text::CStringNN uploadPath = sbTmp.ToCString();
+						Text::CStringZ uploadPath = sbTmp.ToCString();
 						if (IO::Path::GetPathType(uploadPath) == IO::Path::PathType::Unknown)
 						{
 							NN<IO::FileStream> uplFS;

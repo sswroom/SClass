@@ -383,7 +383,7 @@ UIntOS Map::CIPLayer2::GetObjectIds(NN<Data::ArrayListInt64> outArr, OptOut<Opti
 		NN<IO::FileStream> cis;
 		sptr = this->layerName->ConcatTo(fileName);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".ciu"));
-		NEW_CLASSNN(cis, IO::FileStream({fileName, (UIntOS)(sptr - fileName)}, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(cis, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		
 		while ((UIntOS)k < this->nblks)
 		{
@@ -708,7 +708,7 @@ NN<Map::GetObjectSess> Map::CIPLayer2::BeginGetObject()
 		NEW_CLASSNN(objs, Data::Int32FastMapNN<Map::CIPLayer2::CIPFileObject>());
 		this->currObjs = objs;
 	}
-	NEW_CLASSNN(cip, IO::FileStream({fileName, (UIntOS)(sptr - fileName)}, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(cip, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	return NN<GetObjectSess>::ConvertFrom(cip);
 }
 

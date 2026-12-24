@@ -10,7 +10,7 @@ IO::FileStream::FileStream(NN<Text::String> fileName, IO::FileMode mode, FileSha
 	return;
 }
 
-IO::FileStream::FileStream(Text::CStringNN fileName, FileMode mode, FileShare share, IO::FileStream::BufferType buffType) : IO::SeekableStream(fileName)
+IO::FileStream::FileStream(Text::CStringNZ fileName, FileMode mode, FileShare share, IO::FileStream::BufferType buffType) : IO::SeekableStream(fileName)
 {
 	this->handle = 0;
 	this->currPos = -1;

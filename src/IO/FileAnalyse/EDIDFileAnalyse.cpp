@@ -224,7 +224,7 @@ IO::FileAnalyse::EDIDFileAnalyse::~EDIDFileAnalyse()
 	this->fd.Delete();
 }
 
-Text::CStringNN IO::FileAnalyse::EDIDFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::EDIDFileAnalyse::GetFormatName()
 {
 	return CSTR("EDID");
 }
@@ -314,7 +314,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::EDIDFileAnalyse::GetFram
 		sbuff[1] = (UTF8Char)(0x40 + ((buff[9] >> 5) | ((buff[8] << 3) & 0x1f)));
 		sbuff[2] = (UTF8Char)(0x40 + (buff[9] & 0x1f));
 		sbuff[3] = 0;
-		frame->AddField(8, 2, CSTR("Manufacturer ID"), Text::CStringNN(sbuff, 3));
+		frame->AddField(8, 2, CSTR("Manufacturer ID"), Text::CStringZ(sbuff, 3));
 		frame->AddHex16(10, CSTR("Manufacturer product code"), ReadLUInt16(&buff[10]));
 		frame->AddUInt(12, 4, CSTR("Serial number"), ReadLUInt32(&buff[12]));
 		frame->AddUInt(16, 1, CSTR("Week of manufacture"), buff[16]);
@@ -746,7 +746,7 @@ Bool IO::FileAnalyse::EDIDFileAnalyse::IsParsing()
 	return false;
 }
 
-Bool IO::FileAnalyse::EDIDFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::EDIDFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

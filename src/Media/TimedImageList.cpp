@@ -32,7 +32,7 @@ void Media::TimedImageList::ScanFile()
 	}
 }
 
-Media::TimedImageList::TimedImageList(Text::CStringNN fileName)
+Media::TimedImageList::TimedImageList(Text::CStringNZ fileName)
 {
 	UInt8 hdr[16];
 	NN<IO::FileStream> fs;

@@ -146,7 +146,7 @@ IO::FileAnalyse::MPEGFileAnalyse::~MPEGFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::MPEGFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::MPEGFileAnalyse::GetFormatName()
 {
 	return CSTR("MPEG");
 }
@@ -1212,7 +1212,7 @@ Bool IO::FileAnalyse::MPEGFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::MPEGFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::MPEGFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	UIntOS readSize;
 	UIntOS buffSize;

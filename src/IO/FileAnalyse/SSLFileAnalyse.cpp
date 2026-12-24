@@ -92,7 +92,7 @@ IO::FileAnalyse::SSLFileAnalyse::~SSLFileAnalyse()
 	this->packs.FreeAll(FreePackInfo);
 }
 
-Text::CStringNN IO::FileAnalyse::SSLFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::SSLFileAnalyse::GetFormatName()
 {
 	return CSTR("SSL");
 }
@@ -264,7 +264,7 @@ Bool IO::FileAnalyse::SSLFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::SSLFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::SSLFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

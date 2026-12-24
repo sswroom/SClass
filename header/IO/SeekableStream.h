@@ -10,7 +10,7 @@ namespace IO
 		SeekableStream(NN<Text::String> sourceName) : IO::Stream(sourceName)
 		{};
 
-		SeekableStream(Text::CStringNN sourceName) : IO::Stream(sourceName)
+		SeekableStream(Text::CStringNZ sourceName) : IO::Stream(sourceName)
 		{};
 
 		virtual ~SeekableStream(){};

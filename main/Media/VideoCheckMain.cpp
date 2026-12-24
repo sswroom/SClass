@@ -118,13 +118,13 @@ end:
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	Media::Decoder::FFMPEGDecoder::Enable();
-	Text::CStringNN fileName = CSTR("test.mp4");
+	Text::CStringZ fileName = CSTR("test.mp4");
 //	return sample_decode((const Char*)fileName);
 	UIntOS argc;
 	UnsafeArray<UnsafeArray<UTF8Char>> argv = progCtrl->GetCommandLines(progCtrl, argc);
 	if (argc >= 2)
 	{
-		fileName = Text::CStringNN::FromPtr(argv[1]);
+		fileName = Text::CStringZ::FromPtr(argv[1]);
 	}
 
 	NN<IO::ConsoleWriter> console;

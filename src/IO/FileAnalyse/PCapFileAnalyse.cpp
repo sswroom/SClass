@@ -78,7 +78,7 @@ IO::FileAnalyse::PCapFileAnalyse::~PCapFileAnalyse()
 	this->fd.Delete();
 }
 
-Text::CStringNN IO::FileAnalyse::PCapFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::PCapFileAnalyse::GetFormatName()
 {
 	return CSTR("pcap");
 }
@@ -146,7 +146,7 @@ Bool IO::FileAnalyse::PCapFileAnalyse::GetFrameDetail(UIntOS index, NN<Text::Str
 		UInt32 sigfigs;
 		UInt32 snaplen;
 		UInt32 network;
-		Text::CStringNN cstr;
+		Text::CStringZ cstr;
 		sb->AppendC(UTF8STRC("PCAP Header"));
 		fd->GetRealData(0, 24, this->packetBuff);
 		if (this->isBE)
@@ -358,7 +358,7 @@ Bool IO::FileAnalyse::PCapFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::PCapFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::PCapFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

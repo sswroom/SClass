@@ -85,7 +85,7 @@ IO::FileAnalyse::TTFFileAnalyse::~TTFFileAnalyse()
 	this->packs.FreeAll(FreePackInfo);
 }
 
-Text::CStringNN IO::FileAnalyse::TTFFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::TTFFileAnalyse::GetFormatName()
 {
 	return CSTR("TTF");
 }
@@ -504,7 +504,7 @@ Bool IO::FileAnalyse::TTFFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::TTFFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::TTFFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

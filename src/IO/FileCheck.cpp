@@ -15,7 +15,7 @@ typedef struct
 	Optional<IO::ProgressHandler> progress;
 } ReadSess;
 
-Optional<IO::FileCheck> IO::FileCheck::CreateCheck(Text::CStringNN path, Crypto::Hash::HashType chkType, Optional<IO::ProgressHandler> progress, Bool skipError)
+Optional<IO::FileCheck> IO::FileCheck::CreateCheck(Text::CStringZ path, Crypto::Hash::HashType chkType, Optional<IO::ProgressHandler> progress, Bool skipError)
 {
 	UTF8Char sbuff[1024];
 	UInt8 hashBuff[32];
@@ -243,7 +243,7 @@ IO::FileCheck::FileCheck(NN<Text::String> name, Crypto::Hash::HashType chkType) 
 	this->chkValues = MemAllocArr(UInt8, this->hashSize * this->chkCapacity);
 }
 
-IO::FileCheck::FileCheck(Text::CStringNN name, Crypto::Hash::HashType chkType) : IO::ParsedObject(name)
+IO::FileCheck::FileCheck(Text::CStringNZ name, Crypto::Hash::HashType chkType) : IO::ParsedObject(name)
 {
 	this->chkType = chkType;
 	NN<Crypto::Hash::HashAlgorithm> hash;
@@ -296,7 +296,7 @@ Bool IO::FileCheck::GetEntryHash(UIntOS index, UnsafeArray<UInt8> hashVal) const
 	return true;
 }
 
-void IO::FileCheck::AddEntry(Text::CStringNN fileName, UnsafeArray<UInt8> hashVal)
+void IO::FileCheck::AddEntry(Text::CStringNZ fileName, UnsafeArray<UInt8> hashVal)
 {
 	UIntOS index = this->fileNames.Add(Text::String::New(fileName));
 	if (index >= this->chkCapacity)

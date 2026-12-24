@@ -223,7 +223,7 @@ IO::FileAnalyse::MapsforgeFileAnalyse::~MapsforgeFileAnalyse()
 	this->wayTags.FreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::MapsforgeFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::MapsforgeFileAnalyse::GetFormatName()
 {
 	return CSTR("MFO");
 }
@@ -735,7 +735,7 @@ Bool IO::FileAnalyse::MapsforgeFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::MapsforgeFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::MapsforgeFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

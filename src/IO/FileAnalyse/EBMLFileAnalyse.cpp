@@ -459,7 +459,7 @@ IO::FileAnalyse::EBMLFileAnalyse::~EBMLFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::EBMLFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::EBMLFileAnalyse::GetFormatName()
 {
 	return CSTR("EMBL");
 }
@@ -937,7 +937,7 @@ Bool IO::FileAnalyse::EBMLFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::EBMLFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::EBMLFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 /*	UnsafeArray<UInt8> readBuff;
 	IntOS readSize;

@@ -805,7 +805,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 					sptr = Text::StrConcatC(sptr, UTF8STRC("\\index.html"));
 
 					NN<IO::FileStream> nnfs;
-					NEW_CLASSNN(nnfs, IO::FileStream({fullPath, (UIntOS)(sptr - fullPath)}, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+					NEW_CLASSNN(nnfs, IO::FileStream(CSTRZP(fullPath, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 					fs = nnfs.Ptr();
 					NEW_CLASSNN(nnwriter, Text::UTF8Writer(nnfs));
 					writer = nnwriter.Ptr();
@@ -863,7 +863,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 					sptr = Text::StrConcatC(sptr, UTF8STRC("\\index.html"));
 
 					NN<IO::FileStream> nnfs;
-					NEW_CLASSNN(nnfs, IO::FileStream({fullPath, (UIntOS)(sptr - fullPath)}, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+					NEW_CLASSNN(nnfs, IO::FileStream(CSTRZP(fullPath, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 					fs = nnfs.Ptr();
 					NEW_CLASSNN(nnwriter, Text::UTF8Writer(nnfs));
 					writer = nnwriter.Ptr();

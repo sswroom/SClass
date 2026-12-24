@@ -13,7 +13,7 @@ NN<Data::ArrayListInt32> cids;
 NN<Data::ArrayListDbl> lats;
 NN<Data::ArrayListDbl> lons;
 
-void LoadPeopleTxt(Text::CStringNN fileName)
+void LoadPeopleTxt(Text::CStringNZ fileName)
 {
 	UTF8Char buff[512];
 	UnsafeArray<UTF8Char> cols[3];

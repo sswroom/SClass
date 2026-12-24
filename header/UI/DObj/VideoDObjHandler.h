@@ -35,7 +35,7 @@ namespace UI
 			virtual void LockUpdateSize(NN<Sync::MutexUsage> mutUsage);
 			virtual void DrawFromSurface(NN<Media::MonitorSurface> surface, Math::Coord2D<IntOS> destTL, Math::Size2D<UIntOS> buffSize, Bool clearScn);
 		public:
-			VideoDObjHandler(NN<UI::GUIForm> ownerFrm, NN<Media::DrawEngine> deng, NN<Media::ColorManagerSess> colorSess, NN<Media::MonitorSurfaceMgr> surfaceMgr, NN<Parser::ParserList> parsers, Text::CStringNN imageFileName, Math::Coord2D<IntOS> videoTL, Math::Size2D<UIntOS> videoSize, Text::CStringNN videoFileName);
+			VideoDObjHandler(NN<UI::GUIForm> ownerFrm, NN<Media::DrawEngine> deng, NN<Media::ColorManagerSess> colorSess, NN<Media::MonitorSurfaceMgr> surfaceMgr, NN<Parser::ParserList> parsers, Text::CStringNZ imageFileName, Math::Coord2D<IntOS> videoTL, Math::Size2D<UIntOS> videoSize, Text::CStringNZ videoFileName);
 			virtual ~VideoDObjHandler();
 
 			void UpdateVideoArea(Math::Coord2D<IntOS> videoTL, Math::Size2D<UIntOS> videoSize);

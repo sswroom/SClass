@@ -245,7 +245,7 @@ IO::SPackageFile::SPackageFile(NN<IO::SeekableStream> stm, Bool toRelease, Int32
 	this->mstm.Write(Data::ByteArrayR(hdr, 16));
 }
 
-IO::SPackageFile::SPackageFile(Text::CStringNN fileName)
+IO::SPackageFile::SPackageFile(Text::CStringNZ fileName)
 {
 	UInt8 hdr[24];
 	UInt64 flength;
@@ -623,7 +623,7 @@ Bool IO::SPackageFile::Commit()
 	return succ;
 }
 
-Bool IO::SPackageFile::OptimizeFile(Text::CStringNN newFile)
+Bool IO::SPackageFile::OptimizeFile(Text::CStringNZ newFile)
 {
 	UInt8 hdr[24];
 	if ((this->flags & 2) == 0)

@@ -127,7 +127,7 @@ IO::FileAnalyse::QTFileAnalyse::~QTFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::QTFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::QTFileAnalyse::GetFormatName()
 {
 	return CSTR("Quicktime");
 }
@@ -1438,7 +1438,7 @@ Bool IO::FileAnalyse::QTFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::QTFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::QTFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 /*	UnsafeArray<UInt8> readBuff;
 	IntOS readSize;

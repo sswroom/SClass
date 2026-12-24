@@ -127,7 +127,7 @@ IO::FileAnalyse::JMVL01FileAnalyse::~JMVL01FileAnalyse()
 	this->tags.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::JMVL01FileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::JMVL01FileAnalyse::GetFormatName()
 {
 	return CSTR("JM-VL01");
 }
@@ -140,7 +140,7 @@ UIntOS IO::FileAnalyse::JMVL01FileAnalyse::GetFrameCount()
 Bool IO::FileAnalyse::JMVL01FileAnalyse::GetFrameName(UIntOS index, NN<Text::StringBuilderUTF8> sb)
 {
 	NN<IO::FileAnalyse::JMVL01FileAnalyse::JMVL01Tag> tag;
-	Text::CStringNN name;
+	Text::CStringZ name;
 	if (!this->tags.GetItem(index).SetTo(tag))
 		return false;
 	sb->AppendU64(tag->ofst);
@@ -317,7 +317,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 	case 0x94: //Information transmission packet
 		{
 			UInt8 infoType = tagData[currOfst + 1];
-			Text::CStringNN infoName = CSTR("Unknown");
+			Text::CStringZ infoName = CSTR("Unknown");
 			switch (infoType)
 			{
 			case 0x00:
@@ -482,7 +482,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 			frame->AddUInt(i + 1, 1, CSTR("Voltage Level"), tagData[i + 1]);
 			frame->AddUInt(i + 2, 1, CSTR("GSM Signal Strength"), tagData[i + 2]);
 			UInt16 alarm = ReadMUInt16(&tagData[i + 3]) >> 4;
-			Text::CStringNN alarmName = CSTR("Unknown");
+			Text::CStringZ alarmName = CSTR("Unknown");
 			switch (alarm)
 			{
 			case 0x00:
@@ -593,7 +593,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 			}
 			frame->AddHex16Name(i + 3, CSTR("Alarm Type"), alarm, alarmName);
 			UInt8 lang = tagData[i + 4] & 15;
-			Text::CStringNN langName = CSTR("Unknown");
+			Text::CStringZ langName = CSTR("Unknown");
 			switch (lang)
 			{
 			case 0:
@@ -635,7 +635,7 @@ Bool IO::FileAnalyse::JMVL01FileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::JMVL01FileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::JMVL01FileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

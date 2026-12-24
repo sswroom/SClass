@@ -231,7 +231,7 @@ Optional<DB::ReadingDB> DB::DBManager::OpenConn(NN<Text::String> connStr, NN<IO:
 	return OpenConn(connStr->ToCString(), log, clif, ssl, parsers);
 }
 
-Optional<DB::ReadingDB> DB::DBManager::OpenConn(Text::CStringNN connStr, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers)
+Optional<DB::ReadingDB> DB::DBManager::OpenConn(Text::CStringZ connStr, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers)
 {
 	Optional<DB::DBTool> db;
 	NN<DB::DBTool> nndb;
@@ -633,7 +633,7 @@ Optional<DB::ReadingDB> DB::DBManager::OpenConn(Text::CStringNN connStr, NN<IO::
 	}
 	else if (connStr.StartsWith(UTF8STRC("file:")))
 	{
-		Text::CStringNN fileName = connStr.Substring(5);
+		Text::CStringZ fileName = connStr.Substring(5);
 		NN<Parser::ParserList> nnparsers;
 		if (parsers.SetTo(nnparsers))
 		{
@@ -733,7 +733,7 @@ Optional<DB::ReadingDB> DB::DBManager::OpenConn(Text::CStringNN connStr, NN<IO::
 	return nullptr;
 }
 
-void DB::DBManager::GetConnName(Text::CStringNN connStr, NN<Text::StringBuilderUTF8> sbOut)
+void DB::DBManager::GetConnName(Text::CStringNZ connStr, NN<Text::StringBuilderUTF8> sbOut)
 {
 	if (connStr.StartsWith(UTF8STRC("odbc:")))
 	{
@@ -941,7 +941,7 @@ void DB::DBManager::GetConnName(Text::CStringNN connStr, NN<Text::StringBuilderU
 	}
 }
 
-Bool DB::DBManager::StoreConn(Text::CStringNN fileName, NN<Data::ArrayListNN<DB::DBManagerCtrl>> ctrlList)
+Bool DB::DBManager::StoreConn(Text::CStringNZ fileName, NN<Data::ArrayListNN<DB::DBManagerCtrl>> ctrlList)
 {
 	NN<IO::FileStream> fs;
 	NEW_CLASSNN(fs, IO::FileStream(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
@@ -990,7 +990,7 @@ Bool DB::DBManager::StoreConn(Text::CStringNN fileName, NN<Data::ArrayListNN<DB:
 	return true;
 }
 
-Bool DB::DBManager::RestoreConn(Text::CStringNN fileName, NN<Data::ArrayListNN<DB::DBManagerCtrl>> ctrlList, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers)
+Bool DB::DBManager::RestoreConn(Text::CStringNZ fileName, NN<Data::ArrayListNN<DB::DBManagerCtrl>> ctrlList, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers)
 {
 	NN<IO::FileStream> fs;
 	NEW_CLASSNN(fs, IO::FileStream(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));

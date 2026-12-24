@@ -134,7 +134,7 @@ void IO::MTFileLog::WriteArr(UnsafeArray<NN<Text::String>> msgArr, UnsafeArray<D
 			cstm.Delete();
 			fileStm.Delete();
 
-			NEW_CLASSNN(fileStm, FileStream({buff, (UIntOS)(sptr - buff)}, IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+			NEW_CLASSNN(fileStm, FileStream(CSTRZP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 			NEW_CLASSNN(cstm, IO::BufferedOutputStream(fileStm, 4096));
 			NEW_CLASSNN(log, Text::UTF8Writer(cstm));
 			log->WriteSignature();
@@ -247,7 +247,7 @@ void IO::MTFileLog::Init(LogType style, LogGroup groupStyle, UnsafeArrayOpt<cons
 	Data::DateTimeUtil::Instant2TimeValue(ts.inst.sec, ts.inst.nanosec, tval, ts.tzQhr);
 	sptr = GetNewName(buff, tval, ts.inst.nanosec, this->lastVal);
 
-	NEW_CLASSNN(fileStm, FileStream({buff, (UIntOS)(sptr - buff)}, IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(fileStm, FileStream(CSTRZP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	NEW_CLASSNN(cstm, IO::BufferedOutputStream(fileStm, 4096));
 	NEW_CLASSNN(log, Text::UTF8Writer(cstm));
 	if (fileStm->GetPosition() == 0)

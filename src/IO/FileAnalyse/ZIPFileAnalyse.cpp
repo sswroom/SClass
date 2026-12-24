@@ -623,7 +623,7 @@ IO::FileAnalyse::ZIPFileAnalyse::~ZIPFileAnalyse()
 	}
 }
 
-Text::CStringNN IO::FileAnalyse::ZIPFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::ZIPFileAnalyse::GetFormatName()
 {
 	return CSTR("ZIP");
 }
@@ -636,7 +636,7 @@ UIntOS IO::FileAnalyse::ZIPFileAnalyse::GetFrameCount()
 Bool IO::FileAnalyse::ZIPFileAnalyse::GetFrameName(UIntOS index, NN<Text::StringBuilderUTF8> sb)
 {
 	NN<IO::FileAnalyse::ZIPFileAnalyse::ZIPRecord> tag;
-	Text::CStringNN name;
+	Text::CStringZ name;
 	NN<Text::String> s;
 	if (!this->tags.GetItem(index).SetTo(tag))
 		return false;
@@ -839,7 +839,7 @@ Bool IO::FileAnalyse::ZIPFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::ZIPFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::ZIPFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

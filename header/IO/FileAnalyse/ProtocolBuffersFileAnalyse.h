@@ -17,7 +17,7 @@ namespace IO
 			ProtocolBuffersFileAnalyse(NN<IO::StreamData> fd, NN<IO::ProtocolBuffersMessage> msg);
 			virtual ~ProtocolBuffersFileAnalyse();
 
-			virtual Text::CStringNN GetFormatName();
+			virtual Text::CStringZ GetFormatName();
 			virtual UIntOS GetFrameCount();
 			virtual Bool GetFrameName(UIntOS index, NN<Text::StringBuilderUTF8> sb);
 			virtual UIntOS GetFrameIndex(UInt64 ofst);
@@ -25,7 +25,7 @@ namespace IO
 
 			virtual Bool IsError();
 			virtual Bool IsParsing();
-			virtual Bool TrimPadding(Text::CStringNN outputFile);
+			virtual Bool TrimPadding(Text::CStringNZ outputFile);
 		};
 
 		class ProtocolBuffersFileAnalyseCreator : public IO::FileAnalyse::FileAnalyserCreator

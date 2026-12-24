@@ -125,7 +125,7 @@ IO::FileAnalyse::FGDBFileAnalyse::~FGDBFileAnalyse()
 	this->tags.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::FGDBFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::FGDBFileAnalyse::GetFormatName()
 {
 	return CSTR("FGDB Table");
 }
@@ -943,12 +943,12 @@ Bool IO::FileAnalyse::FGDBFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::FGDBFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::FGDBFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::FGDBFileAnalyse::TagTypeGetName(TagType tagType)
+Text::CStringZ IO::FileAnalyse::FGDBFileAnalyse::TagTypeGetName(TagType tagType)
 {
 	switch (tagType)
 	{

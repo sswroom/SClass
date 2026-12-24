@@ -24,10 +24,10 @@ namespace IO
 
 		void SwapFiles();
 	public:
-		SizeRotateFileLog(Text::CStringNN fileName, UIntOS nFiles, UInt64 fileSize);
+		SizeRotateFileLog(Text::CStringNZ fileName, UIntOS nFiles, UInt64 fileSize);
 		virtual ~SizeRotateFileLog();
 		virtual void LogClosed();
-		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev);
+		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev);
 	};
 }
 #endif

@@ -202,7 +202,7 @@ IO::FileAnalyse::JPGFileAnalyse::~JPGFileAnalyse()
 	this->tags.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::JPGFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::JPGFileAnalyse::GetFormatName()
 {
 	return CSTR("JPEG");
 }
@@ -215,7 +215,7 @@ UIntOS IO::FileAnalyse::JPGFileAnalyse::GetFrameCount()
 Bool IO::FileAnalyse::JPGFileAnalyse::GetFrameName(UIntOS index, NN<Text::StringBuilderUTF8> sb)
 {
 	NN<IO::FileAnalyse::JPGFileAnalyse::JPGTag> tag;
-	Text::CStringNN name;
+	Text::CStringZ name;
 	if (!this->tags.GetItem(index).SetTo(tag))
 		return false;
 	sb->AppendU64(tag->ofst);
@@ -238,7 +238,7 @@ Bool IO::FileAnalyse::JPGFileAnalyse::GetFrameDetail(UIntOS index, NN<Text::Stri
 	UIntOS j;
 	UIntOS k;
 	Int32 v;
-	Text::CStringNN name;
+	Text::CStringZ name;
 	NN<IO::FileAnalyse::JPGFileAnalyse::JPGTag> tag;
 	NN<IO::StreamData> fd;
 	if (!this->tags.GetItem(index).SetTo(tag))
@@ -799,7 +799,7 @@ Bool IO::FileAnalyse::JPGFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::JPGFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::JPGFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

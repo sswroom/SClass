@@ -14,7 +14,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NN<Media::VectorGraph> g;
 	Exporter::PDFExporter exporter;
 	NN<IO::FileStream> fs;
-	Text::CStringNN fileName;
+	Text::CStringZ fileName;
 	Media::PaperSize psize(Media::PaperSize::PT_A4);
 	deng = Media::DrawEngineFactory::CreateDrawEngine();
 	NEW_CLASSNN(vdoc, Media::ImageList(CSTR("Test")));

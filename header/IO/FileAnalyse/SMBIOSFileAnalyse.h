@@ -25,7 +25,7 @@ namespace IO
 			SMBIOSFileAnalyse(NN<IO::StreamData> fd);
 			virtual ~SMBIOSFileAnalyse();
 
-			virtual Text::CStringNN GetFormatName();
+			virtual Text::CStringZ GetFormatName();
 			virtual UIntOS GetFrameCount();
 			virtual Bool GetFrameName(UIntOS index, NN<Text::StringBuilderUTF8> sb);
 			virtual UIntOS GetFrameIndex(UInt64 ofst);
@@ -33,12 +33,12 @@ namespace IO
 
 			virtual Bool IsError();
 			virtual Bool IsParsing();
-			virtual Bool TrimPadding(Text::CStringNN outputFile);
+			virtual Bool TrimPadding(Text::CStringNZ outputFile);
 
-			static Text::CStringNN SMBIOSTypeGetName(UInt8 type);
-			static Text::CString MemoryLocationGetName(UInt8 location);
-			static Text::CString PointingDeviceInterfaceGetName(UInt8 v);
-			static Text::CString SlotTypeGetName(UInt8 v);
+			static Text::CStringZ SMBIOSTypeGetName(UInt8 type);
+			static Text::CStringZ MemoryLocationGetName(UInt8 location);
+			static Text::CStringZ PointingDeviceInterfaceGetName(UInt8 v);
+			static Text::CStringZ SlotTypeGetName(UInt8 v);
 			static void AddString(NN<FrameDetail> frame, UIntOS ofst, Data::ByteArrayR packBuff, UnsafeArray<Text::CString> carr, Text::CStringNN name);
 			static void AddHex8(NN<FrameDetail> frame, UIntOS ofst, Data::ByteArrayR packBuff, UnsafeArray<Text::CString> carr, Text::CStringNN name);
 			static void AddHex16(NN<FrameDetail> frame, UIntOS ofst, Data::ByteArrayR packBuff, UnsafeArray<Text::CString> carr, Text::CStringNN name);

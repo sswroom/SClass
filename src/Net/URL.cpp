@@ -94,7 +94,7 @@ Optional<IO::ParsedObject> Net::URL::OpenObject(Text::CStringNN url, Text::CStri
 	return nullptr;
 }
 
-Optional<IO::Stream> Net::URL::OpenStream(Text::CStringNN url, Text::CString userAgent, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Data::Duration timeout, NN<IO::LogTool> log)
+Optional<IO::Stream> Net::URL::OpenStream(Text::CStringZ url, Text::CString userAgent, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Data::Duration timeout, NN<IO::LogTool> log)
 {
 	Optional<IO::Stream> stm;
 	UTF8Char sbuff[512];

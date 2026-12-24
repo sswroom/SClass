@@ -205,7 +205,7 @@ IO::FileStream::FileStream(NN<Text::String> fileName, FileMode mode, FileShare s
 	Text::StrDelNew(wptr);
 }
 
-IO::FileStream::FileStream(Text::CStringNN fileName, IO::FileMode mode, FileShare share, BufferType buffType) : IO::SeekableStream(fileName)
+IO::FileStream::FileStream(Text::CStringNZ fileName, IO::FileMode mode, FileShare share, BufferType buffType) : IO::SeekableStream(fileName)
 {
 	handle = (void*)-1;
 	if (fileName.leng == 0)
@@ -261,7 +261,7 @@ IO::FileStream::FileStream(Text::CStringNN fileName, IO::FileMode mode, FileShar
 	}
 
 
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(fileName.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(fileName.v, fileName.leng);
 	if (mode == IO::FileMode::Create)
 	{
 		handle = CreateFileW(wptr.Ptr(), GENERIC_READ | GENERIC_WRITE, shflag, &secAttr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL | fileFlag, 0);

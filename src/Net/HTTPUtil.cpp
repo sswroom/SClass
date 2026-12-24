@@ -2,7 +2,7 @@
 #include "IO/FileStream.h"
 #include "Net/HTTPUtil.h"
 
-Optional<IO::Stream> Net::HTTPUtil::DownloadAndOpen(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Text::CStringNN fileName, UInt64 maxSize)
+Optional<IO::Stream> Net::HTTPUtil::DownloadAndOpen(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Text::CStringNZ fileName, UInt64 maxSize)
 {
 	NN<IO::FileStream> fs;
 	NEW_CLASSNN(fs, IO::FileStream(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
@@ -20,7 +20,7 @@ Optional<IO::Stream> Net::HTTPUtil::DownloadAndOpen(NN<Net::TCPClientFactory> cl
 	return nullptr;
 }
 
-Bool Net::HTTPUtil::DownloadFile(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Text::CStringNN fileName, UInt64 maxSize)
+Bool Net::HTTPUtil::DownloadFile(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Text::CStringNZ fileName, UInt64 maxSize)
 {
 	NN<IO::Stream> stm;
 	if (DownloadAndOpen(clif, ssl, url, fileName, maxSize).SetTo(stm))

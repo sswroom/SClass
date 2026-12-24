@@ -16,7 +16,7 @@ namespace IO
 		public:
 			virtual ~FileAnalyser();
 
-			virtual Text::CStringNN GetFormatName() = 0;
+			virtual Text::CStringZ GetFormatName() = 0;
 			virtual UIntOS GetFrameCount() = 0;
 			virtual Bool GetFrameName(UIntOS index, NN<Text::StringBuilderUTF8> sb) = 0;
 			virtual Bool GetFrameDetail(UIntOS index, NN<Text::StringBuilderUTF8> sb);
@@ -25,7 +25,7 @@ namespace IO
 
 			virtual Bool IsError() = 0;
 			virtual Bool IsParsing() = 0;
-			virtual Bool TrimPadding(Text::CStringNN outputFile) = 0;
+			virtual Bool TrimPadding(Text::CStringNZ outputFile) = 0;
 
 			static Optional<FileAnalyser> AnalyseFile(NN<IO::StreamData> fd);
 			static void AddFilters(NN<IO::FileSelector> selector);

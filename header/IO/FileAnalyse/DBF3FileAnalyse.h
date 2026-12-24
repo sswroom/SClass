@@ -53,7 +53,7 @@ namespace IO
 			DBF3FileAnalyse(NN<IO::StreamData> fd);
 			virtual ~DBF3FileAnalyse();
 
-			virtual Text::CStringNN GetFormatName();
+			virtual Text::CStringZ GetFormatName();
 			virtual UIntOS GetFrameCount();
 			virtual Bool GetFrameName(UIntOS index, NN<Text::StringBuilderUTF8> sb);
 			virtual UIntOS GetFrameIndex(UInt64 ofst);
@@ -61,9 +61,9 @@ namespace IO
 
 			virtual Bool IsError();
 			virtual Bool IsParsing();
-			virtual Bool TrimPadding(Text::CStringNN outputFile);
+			virtual Bool TrimPadding(Text::CStringNZ outputFile);
 
-			static Text::CStringNN PackTypeGetName(PackType packType);
+			static Text::CStringZ PackTypeGetName(PackType packType);
 		};
 	}
 }

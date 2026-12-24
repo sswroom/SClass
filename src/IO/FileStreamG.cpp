@@ -16,17 +16,17 @@ IO::FileStream::FileStream(NN<Text::String> fileName, FileMode mode, FileShare s
 #ifndef SUPPORT_SHARE
 	if (mode == IO::FileMode::Create)
 	{
-		handle = fopen((const char*)fileName->v, "wb+");
+		handle = fopen((const char*)fileName->v.Ptr(), "wb+");
 		currPos = 0;
 	}
 	else if (mode == IO::FileMode::CreateWrite)
 	{
-		handle = fopen((const char*)fileName->v, "wb");
+		handle = fopen((const char*)fileName->v.Ptr(), "wb");
 		currPos = 0;
 	}
 	else if (mode == IO::FileMode::Append)
 	{
-		handle = fopen((const char*)fileName->v, "ab+");
+		handle = fopen((const char*)fileName->v.Ptr(), "ab+");
 		if (handle)
 		{
 			this->currPos = ftell((FILE*)handle);
@@ -34,7 +34,7 @@ IO::FileStream::FileStream(NN<Text::String> fileName, FileMode mode, FileShare s
 	}
 	else if (mode == IO::FileMode::ReadOnly)
 	{
-		handle = fopen((const char*)fileName->v, "rb");
+		handle = fopen((const char*)fileName->v.Ptr(), "rb");
 		currPos = 0;
 	}
 #else
@@ -110,11 +110,11 @@ UIntOS IO::FileStream::Read(const Data::ByteArray &buff)
 	return (UIntOS)readSize;
 }
 
-UIntOS IO::FileStream::Write(const UInt8 *buff, UIntOS size)
+UIntOS IO::FileStream::Write(Data::ByteArrayR buff)
 {
 	if (handle == 0)
 		return 0;
-	IntOS readSize = fwrite(buff, 1, size, (FILE*)handle);
+	IntOS readSize = fwrite(buff.Ptr(), 1, buff.GetSize(), (FILE*)handle);
 	this->currPos += (UIntOS)readSize;
 	return (UIntOS)readSize;
 }

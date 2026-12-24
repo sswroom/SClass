@@ -73,7 +73,7 @@ IO::FileAnalyse::PNGFileAnalyse::~PNGFileAnalyse()
 	this->tags.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::PNGFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::PNGFileAnalyse::GetFormatName()
 {
 	return CSTR("PNG");
 }
@@ -495,7 +495,7 @@ Bool IO::FileAnalyse::PNGFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::PNGFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::PNGFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

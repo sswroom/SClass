@@ -35,7 +35,7 @@ IO::FileAnalyse::TSFileAnalyse::~TSFileAnalyse()
 	this->fd.Delete();
 }
 
-Text::CStringNN IO::FileAnalyse::TSFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::TSFileAnalyse::GetFormatName()
 {
 	return CSTR("Transport Stream (TS)");
 }
@@ -428,7 +428,7 @@ Bool IO::FileAnalyse::TSFileAnalyse::IsParsing()
 	return false;
 }
 
-Bool IO::FileAnalyse::TSFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::TSFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

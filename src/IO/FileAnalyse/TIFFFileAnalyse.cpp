@@ -148,7 +148,7 @@ IO::FileAnalyse::TIFFFileAnalyse::~TIFFFileAnalyse()
 	this->packs.FreeAll(FreePackInfo);
 }
 
-Text::CStringNN IO::FileAnalyse::TIFFFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::TIFFFileAnalyse::GetFormatName()
 {
 	return CSTR("TIFF");
 }
@@ -322,7 +322,7 @@ Bool IO::FileAnalyse::TIFFFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::TIFFFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::TIFFFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

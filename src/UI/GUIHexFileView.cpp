@@ -392,7 +392,7 @@ void UI::GUIHexFileView::UpdateCaretPos()
 	this->SetCaretPos(Double2IntOS(currX), Double2IntOS(currY));
 }
 
-Bool UI::GUIHexFileView::LoadFile(Text::CStringNN fileName, Bool dynamicSize)
+Bool UI::GUIHexFileView::LoadFile(Text::CStringNZ fileName, Bool dynamicSize)
 {
 	if (dynamicSize)
 	{

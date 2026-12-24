@@ -32,7 +32,7 @@ namespace Net
 		~BandwidthLogger();
 
 		Bool IsError() const { return this->socMon.IsNull(); }
-		Bool BeginLogFile(Text::CStringNN fileName);
+		Bool BeginLogFile(Text::CStringNZ fileName);
 		void EndLogFile();
 		Bool IsLogging() const { return this->stm.NotNull(); }
 		NN<const Data::UInt32FastMapNN<Net::EthernetAnalyzer::BandwidthStat>> GetIPStats(NN<Sync::MutexUsage> mutUsage) const;

@@ -13,7 +13,7 @@ IO::FileAnalyse::ProtocolBuffersFileAnalyse::~ProtocolBuffersFileAnalyse()
 	this->fd.Delete();
 }
 
-Text::CStringNN IO::FileAnalyse::ProtocolBuffersFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::ProtocolBuffersFileAnalyse::GetFormatName()
 {
 	return CSTR("Protobuf");
 }
@@ -62,7 +62,7 @@ Bool IO::FileAnalyse::ProtocolBuffersFileAnalyse::IsParsing()
 	return false;
 }
 
-Bool IO::FileAnalyse::ProtocolBuffersFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::ProtocolBuffersFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

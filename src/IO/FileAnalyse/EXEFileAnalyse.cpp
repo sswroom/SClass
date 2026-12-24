@@ -283,7 +283,7 @@ IO::FileAnalyse::EXEFileAnalyse::~EXEFileAnalyse()
 	this->packs.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::EXEFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::EXEFileAnalyse::GetFormatName()
 {
 	return CSTR("EXE");
 }
@@ -1205,12 +1205,12 @@ Bool IO::FileAnalyse::EXEFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::EXEFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::EXEFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::EXEFileAnalyse::PackTypeGetName(Int32 packType)
+Text::CStringZ IO::FileAnalyse::EXEFileAnalyse::PackTypeGetName(Int32 packType)
 {
 	switch (packType)
 	{

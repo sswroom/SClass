@@ -144,7 +144,7 @@ IO::FileAnalyse::LNKFileAnalyse::~LNKFileAnalyse()
 	this->tags.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::LNKFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::LNKFileAnalyse::GetFormatName()
 {
 	return CSTR("SLNK");
 }
@@ -585,12 +585,12 @@ Bool IO::FileAnalyse::LNKFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::LNKFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::LNKFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::LNKFileAnalyse::TagTypeGetName(TagType tagType)
+Text::CStringZ IO::FileAnalyse::LNKFileAnalyse::TagTypeGetName(TagType tagType)
 {
 	switch (tagType)
 	{
@@ -617,7 +617,7 @@ Text::CStringNN IO::FileAnalyse::LNKFileAnalyse::TagTypeGetName(TagType tagType)
 	}
 }
 
-Text::CStringNN IO::FileAnalyse::LNKFileAnalyse::ShowWindowGetName(UInt32 showWindow)
+Text::CStringZ IO::FileAnalyse::LNKFileAnalyse::ShowWindowGetName(UInt32 showWindow)
 {
 	switch (showWindow)
 	{
@@ -631,7 +631,7 @@ Text::CStringNN IO::FileAnalyse::LNKFileAnalyse::ShowWindowGetName(UInt32 showWi
 	}
 }
 
-Text::CStringNN IO::FileAnalyse::LNKFileAnalyse::DriveTypeGetName(UInt32 driveType)
+Text::CStringZ IO::FileAnalyse::LNKFileAnalyse::DriveTypeGetName(UInt32 driveType)
 {
 	switch (driveType)
 	{
@@ -653,7 +653,7 @@ Text::CStringNN IO::FileAnalyse::LNKFileAnalyse::DriveTypeGetName(UInt32 driveTy
 	}
 }
 
-Text::CStringNN IO::FileAnalyse::LNKFileAnalyse::FontFamilyGetName(UInt32 fontFamily)
+Text::CStringZ IO::FileAnalyse::LNKFileAnalyse::FontFamilyGetName(UInt32 fontFamily)
 {
 	switch (fontFamily & 0xf0)
 	{

@@ -87,7 +87,7 @@ IO::FileAnalyse::PSTFileAnalyse::~PSTFileAnalyse()
 	this->items.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::PSTFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::PSTFileAnalyse::GetFormatName()
 {
 	return CSTR("PST");
 }
@@ -256,12 +256,12 @@ Bool IO::FileAnalyse::PSTFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::PSTFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::PSTFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::PSTFileAnalyse::PackTypeGetName(PackType packType)
+Text::CStringZ IO::FileAnalyse::PSTFileAnalyse::PackTypeGetName(PackType packType)
 {
 	switch (packType)
 	{

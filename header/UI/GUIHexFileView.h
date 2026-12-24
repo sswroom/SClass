@@ -45,7 +45,7 @@ namespace UI
 		virtual void DrawImage(NN<Media::DrawImage> dimg);
 		virtual void UpdateCaretPos();
 
-		Bool LoadFile(Text::CStringNN fileName, Bool dynamicSize);
+		Bool LoadFile(Text::CStringNZ fileName, Bool dynamicSize);
 		Bool LoadData(NN<IO::StreamData> data, Optional<IO::FileAnalyse::FileAnalyser> fileAnalyse);
 		void GetTextPos(Double scnPosX, Double scnPosY, UInt64 *byteOfst);
 		void GoToOffset(UInt64 ofst);

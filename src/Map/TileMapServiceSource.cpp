@@ -546,7 +546,7 @@ Optional<IO::StreamData> Map::TileMapServiceSource::LoadTileImageData(UIntOS lev
 	sptru = Text::StrInt32(sptru, tileId.y);
 	*sptru++ = '.';
 	sptru = Text::String::OrEmpty(this->tileExt)->ConcatTo(sptru);
-	NEW_CLASSNN(fd, IO::StmData::FileData({filePathU, (UIntOS)(sptru - filePathU)}, false));
+	NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(filePathU, sptru), false));
 	NN<IO::FileStream> fs;
 	if (fd->GetDataSize() > 0 && NN<IO::StmData::FileData>::ConvertFrom(fd)->GetFileStream().SetTo(fs))
 	{
@@ -591,7 +591,7 @@ Optional<IO::StreamData> Map::TileMapServiceSource::LoadTileImageData(UIntOS lev
 	Net::WebStatus::StatusCode status = cli->GetRespStatus();
 	if (status == 304)
 	{
-		IO::FileStream fs({filePathU, (UIntOS)(sptru - filePathU)}, IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(filePathU, sptru), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		dt.SetCurrTimeUTC();
 		fs.SetFileTimes(&dt, nullptr, nullptr);
 	}
@@ -600,7 +600,7 @@ Optional<IO::StreamData> Map::TileMapServiceSource::LoadTileImageData(UIntOS lev
 		IO::MemoryStream mstm;
 		if (cli->ReadAllContent(mstm, 16384, 10485760))
 		{
-			IO::FileStream fs({filePathU, (UIntOS)(sptru - filePathU)}, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+			IO::FileStream fs(CSTRZP(filePathU, sptru), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 			fs.Write(mstm.GetArray());
 			if (cli->GetLastModified(dt))
 			{
@@ -622,7 +622,7 @@ Optional<IO::StreamData> Map::TileMapServiceSource::LoadTileImageData(UIntOS lev
 	}
 	cli.Delete();
 
-	NEW_CLASSNN(fd, IO::StmData::FileData({filePathU, (UIntOS)(sptru - filePathU)}, false));
+	NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(filePathU, sptru), false));
 	if (fd->GetDataSize() > 0)
 	{
 		format.Set(Map::TileMap::TileFormat::PNG);

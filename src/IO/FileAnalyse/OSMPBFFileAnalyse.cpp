@@ -123,7 +123,7 @@ IO::FileAnalyse::OSMPBFFileAnalyse::~OSMPBFFileAnalyse()
 	this->packs.FreeAll(FreePackInfo);
 }
 
-Text::CStringNN IO::FileAnalyse::OSMPBFFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::OSMPBFFileAnalyse::GetFormatName()
 {
 	return CSTR("OSMPBF");
 }
@@ -352,12 +352,12 @@ Bool IO::FileAnalyse::OSMPBFFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::OSMPBFFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::OSMPBFFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }
 
-Text::CStringNN IO::FileAnalyse::OSMPBFFileAnalyse::PackTypeGetName(PackType packType)
+Text::CStringZ IO::FileAnalyse::OSMPBFFileAnalyse::PackTypeGetName(PackType packType)
 {
 	switch (packType)
 	{

@@ -103,7 +103,7 @@ void Media::AFilter::AudioCaptureFilter::PrintStreamChain() const
 	printf("-AudioCaptureFilter\n");
 }
 
-Bool Media::AFilter::AudioCaptureFilter::StartCapture(Text::CStringNN fileName)
+Bool Media::AFilter::AudioCaptureFilter::StartCapture(Text::CStringNZ fileName)
 {
 	this->StopCapture();
 	Media::AudioFormat format;

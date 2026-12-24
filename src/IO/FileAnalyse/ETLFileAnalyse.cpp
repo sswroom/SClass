@@ -124,7 +124,7 @@ IO::FileAnalyse::ETLFileAnalyse::~ETLFileAnalyse()
 	this->recordList.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::ETLFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::ETLFileAnalyse::GetFormatName()
 {
 	return CSTR("etl");
 }
@@ -259,7 +259,7 @@ Bool IO::FileAnalyse::ETLFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::ETLFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::ETLFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

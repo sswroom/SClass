@@ -15,7 +15,7 @@ IO::FileAnalyse::ASN1FileAnalyse::~ASN1FileAnalyse()
 	this->names.Delete();
 }
 
-Text::CStringNN IO::FileAnalyse::ASN1FileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::ASN1FileAnalyse::GetFormatName()
 {
 	return CSTR("ASN1");
 }
@@ -64,7 +64,7 @@ Bool IO::FileAnalyse::ASN1FileAnalyse::IsParsing()
 	return false;
 }
 
-Bool IO::FileAnalyse::ASN1FileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::ASN1FileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

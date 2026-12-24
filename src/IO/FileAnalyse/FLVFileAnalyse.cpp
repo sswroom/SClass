@@ -177,7 +177,7 @@ IO::FileAnalyse::FLVFileAnalyse::~FLVFileAnalyse()
 	this->tags.MemFreeAll();
 }
 
-Text::CStringNN IO::FileAnalyse::FLVFileAnalyse::GetFormatName()
+Text::CStringZ IO::FileAnalyse::FLVFileAnalyse::GetFormatName()
 {
 	return CSTR("FLV");
 }
@@ -438,7 +438,7 @@ Bool IO::FileAnalyse::FLVFileAnalyse::IsParsing()
 	return this->thread.IsRunning();
 }
 
-Bool IO::FileAnalyse::FLVFileAnalyse::TrimPadding(Text::CStringNN outputFile)
+Bool IO::FileAnalyse::FLVFileAnalyse::TrimPadding(Text::CStringNZ outputFile)
 {
 	return false;
 }

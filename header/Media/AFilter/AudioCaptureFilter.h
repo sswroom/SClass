@@ -37,7 +37,7 @@ namespace Media
 			virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size
 			virtual void PrintStreamChain() const;
 
-			Bool StartCapture(Text::CStringNN fileName);
+			Bool StartCapture(Text::CStringNZ fileName);
 			void StopCapture();
 		};
 	}

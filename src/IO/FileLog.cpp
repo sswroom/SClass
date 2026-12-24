@@ -127,7 +127,7 @@ void IO::FileLog::Init(LogType style, LogGroup groupStyle, UnsafeArrayOpt<const 
 	Data::DateTimeUtil::Instant2TimeValue(ts.inst.sec, ts.inst.nanosec, tval, ts.tzQhr);
 	sptr = GetNewName(buff, tval, ts.inst.nanosec);
 
-	NEW_CLASSNN(fileStm, FileStream({buff, (UIntOS)(sptr - buff)}, IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(fileStm, FileStream(CSTRZP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	NEW_CLASSNN(log, Text::UTF8Writer(fileStm));
 	log->WriteSignature();
 }
@@ -217,7 +217,7 @@ void IO::FileLog::LogAdded(const Data::Timestamp &time, Text::CStringNZ logMsg, 
 		log.Delete();
 		fileStm.Delete();
 
-		NEW_CLASSNN(fileStm, IO::FileStream({buff, (UIntOS)(sptr - buff)}, IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(fileStm, IO::FileStream(CSTRZP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		NEW_CLASSNN(log, Text::UTF8Writer(fileStm));
 		log->WriteSignature();
 
