@@ -12,6 +12,7 @@
 #include "IO/StmData/FileData.h"
 #include "Parser/FileParser/ClassParser.h"
 #include "SSWR/AVIRead/AVIRJavaSpringForm.h"
+#include "Text/Builder/MDTableBuilder.h"
 #include "UI/GUIFileDialog.h"
 
 void __stdcall SSWR::AVIRead::AVIRJavaSpringForm::FreeControllerRequest(NN<ControllerRequest> req)
@@ -30,28 +31,52 @@ void __stdcall SSWR::AVIRead::AVIRJavaSpringForm::OnControllerSaveClicked(AnyTyp
 	{
 		NN<UI::GUIFileDialog> dlg = me->ui->NewFileDialog(L"SSWR", L"AVIRead", L"JavaSpring", true);
 		dlg->AddFilter(CSTR("*.csv"), CSTR("CSV File"));
+		dlg->AddFilter(CSTR("*.md"), CSTR("Markdown File"));
 		if (dlg->ShowDialog(me->GetHandle()))
 		{
+			Bool isMD = dlg->GetFileName()->EndsWithICase(UTF8STRC(".md")) ||
+				(!dlg->GetFileName()->EndsWithICase(UTF8STRC(".csv")) && dlg->GetFilterIndex() == 1);
+			Text::CStringNN columns[5] = {CSTR("Path"), CSTR("Request Method"), CSTR("Return Type"), CSTR("Source File"), CSTR("Declaration Name")};
 			UnsafeArrayOpt<const UTF8Char> csvArr[5];
 			Text::StringBuilderUTF8 sb;
-			sb.AppendC(UTF8STRC("Path,Request Method,Return Type,Source File,Declaration Name\r\n"));
+			Text::Builder::MDTableBuilder md(sb);
+			if (isMD)
+				md.AppendHeader(Data::DataArray<Text::CStringNN>(columns, 5));
+			else
+				sb.AppendC(UTF8STRC("Path,Request Method,Return Type,Source File,Declaration Name\r\n"));
 			UIntOS i = 0;
 			UIntOS j = me->reqList.GetCount();
 			while (i < j)
 			{
 				NN<ControllerRequest> req = me->reqList.GetItemNoCheck(i);
-				csvArr[0] = UnsafeArray<const UTF8Char>(req->path->v);
-				csvArr[1] = Net::WebUtil::RequestMethodGetName(req->reqMethod).v;
-				csvArr[2] = UnsafeArray<const UTF8Char>(req->returnType->v);
-				csvArr[3] = UnsafeArray<const UTF8Char>(req->sourceFile->v);
-				csvArr[4] = UnsafeArray<const UTF8Char>(req->declName->v);
-				sb.AppendCSV(csvArr, 5);
-				sb.AppendC(UTF8STRC("\r\n"));
+				columns[0] = req->path->ToCString();
+				columns[1] = Net::WebUtil::RequestMethodGetName(req->reqMethod);
+				columns[2] = req->returnType->ToCString();
+				columns[3] = req->sourceFile->ToCString();
+				columns[4] = req->declName->ToCString();
+				if (isMD)
+				{
+					md.AppendRow(Data::DataArray<Text::CStringNN>(columns, 5));
+				}
+				else
+				{
+					csvArr[0] = columns[0].v;
+					csvArr[1] = columns[1].v;
+					csvArr[2] = columns[2].v;
+					csvArr[3] = columns[3].v;
+					csvArr[4] = columns[4].v;
+					sb.AppendCSV(csvArr, 5);
+					sb.AppendC(UTF8STRC("\r\n"));
+				}
 				i++;
 			}
 			IO::FileStream fs(dlg->GetFileName(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
-			fs.Write(sb.ToByteArray());
+			if (fs.IsError() || fs.Write(sb.ToByteArray()) != sb.GetLength())
+			{
+				me->ui->ShowMsgOK(CSTR("Error in saving the file"), CSTR("Java Spring"), me);
+			}
 		}
+		dlg.Delete();
 	}
 }
 

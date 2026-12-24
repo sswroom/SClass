@@ -1,5 +1,18 @@
 # AVIRead and Component Details
 
+## Java Spring controller export
+
+The Java Spring controller list can be saved as CSV (`.csv`, the default) or
+a Markdown table (`.md`) from its Save dialog. A `.csv` or `.md` filename
+extension selects the format, ignoring case; otherwise the selected dialog
+filter is used. Both formats contain Path, Request Method, Return Type,
+Source File, and Declaration Name.
+
+`Text::Builder::MDTableBuilder` appends a Markdown table to a UTF-8 string
+builder. Call `AppendHeader` once, followed by `AppendRow` for each data row,
+using the same number of columns. Cell text is escaped for Markdown and HTML;
+line breaks within cells become `<br>`.
+
 ## Database geometry verification
 
 In DB Manager, right-click a schema and select **Verify Geometries**, then

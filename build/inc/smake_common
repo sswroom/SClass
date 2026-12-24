@@ -67,6 +67,7 @@ test:
 @TestSQLParser
 @TestOrganWebPhoto
 @TestJSONBuilder
+@TestMDTableBuilder
 @TestMyString
 @TestPunycode
 @TestStrCompareICase
@@ -1300,6 +1301,9 @@ TestOrganWebPhoto:
 TestJSONBuilder:
 @TestJSONBuilder.o
 @ConsoleStartup.o
+TestMDTableBuilder:
+@TestMDTableBuilder.o
+@ConsoleStartup.o
 TestMyString:
 @TestMyString.o
 @ConsoleStartup.o
@@ -1756,6 +1760,7 @@ TestSQLParser.o: ../../main/Test/Parser/TestSQLParser.cpp
 TestOrganWebPhoto.o: ../../main/Test/SSWR/TestOrganWebPhoto.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
 TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
+TestMDTableBuilder.o: ../../main/Test/Text/TestMDTableBuilder.cpp
 TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp
 TestStrCompareICase.o: ../../main/Test/Text/TestStrCompareICase.cpp
 TestStrConcat.o: ../../main/Test/Text/TestStrConcat.cpp
@@ -5929,6 +5934,8 @@ Text/Builder/HTMLDocumentBuilder.h:
 @HTMLDocumentBuilder.o
 Text/Builder/HTMLHeaderBuilder.h:
 @HTMLHeaderBuilder.o
+Text/Builder/MDTableBuilder.h:
+@MDTableBuilder.o
 Text/Cpp/CppCodeParser.h:
 @CppCodeParser.o
 Text/Cpp/CppDemangler.h:
