@@ -367,13 +367,13 @@ Bool IO::VirtualPackageFile::MergePackage(NN<IO::PackageFile> pkg)
 					return false;
 				if (!needRelease)
 					ipkg = ipkg->Clone();
-				if (!this->AddOrReplacePack(ipkg, CSTRP(sbuff, sptr), pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), pkg->GetItemUnixAttr(i)))
+				if (!this->AddOrReplacePack(ipkg, CSTRZP(sbuff, sptr), pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), pkg->GetItemUnixAttr(i)))
 					return false;
 				break;
 			case IO::PackageFile::PackObjectType::StreamData:
 				if (!pkg->GetItemStmDataNew(i).SetTo(fd))
 					return false;
-				if (!this->AddOrReplaceData(fd, 0, fd->GetDataSize(), PackFileItem::HeaderType::No, CSTRP(sbuff, sptr), pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), pkg->GetItemUnixAttr(i)))
+				if (!this->AddOrReplaceData(fd, 0, fd->GetDataSize(), PackFileItem::HeaderType::No, CSTRZP(sbuff, sptr), pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), pkg->GetItemUnixAttr(i)))
 					return false;
 				break;
 			case IO::PackageFile::PackObjectType::ParsedObject:
@@ -531,13 +531,13 @@ Optional<IO::StreamData> IO::VirtualPackageFile::GetPItemStmDataNew(NN<const Pac
 		Bool diff = false;
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("temp"));
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrHexVal64(sptr, (UInt64)Data::DateTimeUtil::GetCurrTimeMillis());
 		*sptr++ = '_';
 		sptr = item->name->ConcatTo(sptr);
 		{
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			Crypto::Hash::HashStream hashStm(fs, hash);
 
 			hash->Clear();
@@ -575,7 +575,7 @@ Optional<IO::StreamData> IO::VirtualPackageFile::GetPItemStmDataNew(NN<const Pac
 		{
 			NN<IO::StmData::FileData> fd;
 			Text::StringBuilderUTF8 sb;
-			NEW_CLASSNN(fd, IO::StmData::FileData(CSTRP(sbuff, sptr), true));
+			NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(sbuff, sptr), true));
 			sb.Append(this->sourceName);
 			sb.AppendUTF8Char(IO::Path::PATH_SEPERATOR);
 			sb.Append(item->name);

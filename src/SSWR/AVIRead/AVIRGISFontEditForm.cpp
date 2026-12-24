@@ -92,7 +92,7 @@ void __stdcall SSWR::AVIRead::AVIRGISFontEditForm::OKClicked(AnyType userObj)
 		return;
 	if (me->txtStyleName->GetText(sbuff).SetTo(sptr) && sbuff[0] != 0)
 	{
-		me->env->SetFontStyleName(me->fontStyle, CSTRP(sbuff, sptr));
+		me->env->SetFontStyleName(me->fontStyle, CSTRZP(sbuff, sptr));
 	}
 
 	me->env->ChgFontStyle(me->fontStyle, currFontName, me->currFontSizePt, me->isBold, me->currColor, me->currBuffSize, me->currBuffColor);
@@ -133,15 +133,15 @@ void SSWR::AVIRead::AVIRGISFontEditForm::UpdateFontPreview()
 		if (this->currFontName.SetTo(currFontName))
 		{
 			f = dimg->NewFontPt(currFontName->ToCString(), this->currFontSizePt, this->isBold?((Media::DrawEngine::DrawFontStyle)(Media::DrawEngine::DFS_BOLD | Media::DrawEngine::DFS_ANTIALIAS)):Media::DrawEngine::DFS_ANTIALIAS, this->core->GetCurrCodePage());
-			sz = dimg->GetTextSize(f, CSTRP(sbuff, sptr));
+			sz = dimg->GetTextSize(f, CSTRZP(sbuff, sptr));
 			if (this->currBuffSize > 0)
 			{
 				b = dimg->NewBrushARGB(this->colorConv->ConvRGB8(this->currBuffColor));
-				dimg->DrawStringB((usz.ToDouble() - sz) * 0.5, CSTRP(sbuff, sptr), f, b, (UIntOS)Double2Int32(UIntOS2Double(this->currBuffSize) * this->GetHDPI() / this->GetDDPI()));
+				dimg->DrawStringB((usz.ToDouble() - sz) * 0.5, CSTRZP(sbuff, sptr), f, b, (UIntOS)Double2Int32(UIntOS2Double(this->currBuffSize) * this->GetHDPI() / this->GetDDPI()));
 				dimg->DelBrush(b);
 			}
 			b = dimg->NewBrushARGB(this->colorConv->ConvRGB8(this->currColor));
-			dimg->DrawString((usz.ToDouble() - sz) * 0.5, CSTRP(sbuff, sptr), f, b);
+			dimg->DrawString((usz.ToDouble() - sz) * 0.5, CSTRZP(sbuff, sptr), f, b);
 			dimg->DelBrush(b);
 			dimg->DelFont(f);
 		}
@@ -161,7 +161,7 @@ void SSWR::AVIRead::AVIRGISFontEditForm::UpdateDisplay()
 	NN<Text::String> fontName;
 	if (env->GetFontStyleName(this->fontStyle, sbuff).SetTo(sptr))
 	{
-		this->txtStyleName->SetText(CSTRP(sbuff, sptr));
+		this->txtStyleName->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{

@@ -13,7 +13,7 @@ Optional<IO::ConfigFile> IO::Java::JavaProperties::ParseAppProp()
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("application.properties"));
 	NN<IO::ConfigFile> cfg;
-	if (Parse(CSTRP(sbuff, sptr)).SetTo(cfg))
+	if (Parse(CSTRZP(sbuff, sptr)).SetTo(cfg))
 	{
 		NN<Text::String> profile;
 		if (cfg->GetValue(CSTR("spring.profiles.active")).SetTo(profile) && profile->IndexOf('/') == INVALID_INDEX && profile->IndexOf('\\') == INVALID_INDEX)
@@ -23,7 +23,7 @@ Optional<IO::ConfigFile> IO::Java::JavaProperties::ParseAppProp()
 			sptr = profile->ConcatTo(sptr);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(".properties"));
 			NN<IO::ConfigFile> profileCfg;
-			if (Parse(CSTRP(sbuff, sptr)).SetTo(profileCfg))
+			if (Parse(CSTRZP(sbuff, sptr)).SetTo(profileCfg))
 			{
 				cfg->MergeConfig(profileCfg);
 				profileCfg.Delete();
@@ -91,7 +91,7 @@ Optional<IO::ConfigFile> IO::Java::JavaProperties::ParseReader(Text::CStringNN f
 			}
 			nameEnd = EscapeStr(name, nameEnd);
 			valueEnd = EscapeStr(value, valueEnd);
-			cfg->SetValue(CSTR(""), CSTRP(name, nameEnd), CSTRP(value, valueEnd));
+			cfg->SetValue(CSTR(""), CSTRZP(name, nameEnd), CSTRZP(value, valueEnd));
 		}
 	}
 	return cfg;

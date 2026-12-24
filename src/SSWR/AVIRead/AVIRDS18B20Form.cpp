@@ -13,7 +13,7 @@ void __stdcall SSWR::AVIRead::AVIRDS18B20Form::OnSNClicked(AnyType userObj)
 	if (me->ds18b20->ReadSensorID(buff))
 	{
 		sptr = Text::StrHexBytes(sbuff, buff, 7, ' ');
-		me->txtSN->SetText(CSTRP(sbuff, sptr));
+		me->txtSN->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -40,7 +40,7 @@ void SSWR::AVIRead::AVIRDS18B20Form::ReadData()
 	if (this->ds18b20->ConvTemp() && this->ds18b20->ReadTemp(temp))
 	{
 		sptr = Text::StrDouble(sbuff, temp);
-		this->txtTemp->SetText(CSTRP(sbuff, sptr));
+		this->txtTemp->SetText(CSTRZP(sbuff, sptr));
 		this->txtStatus->SetText(CSTR("Success"));
 	}
 	else
@@ -59,7 +59,7 @@ SSWR::AVIRead::AVIRDS18B20Form::AVIRDS18B20Form(Optional<UI::GUIClientControl> p
 	NEW_CLASSNN(this->oneWire, IO::OneWireGPIO(this->pin));
 	NEW_CLASSNN(this->ds18b20, IO::Device::DS18B20(this->oneWire));
 	sptr = this->pin->GetName(Text::StrConcatC(sbuff, UTF8STRC("DS18B20 - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	this->SetNoResize(true);
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 

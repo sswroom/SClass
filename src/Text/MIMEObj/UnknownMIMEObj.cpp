@@ -32,7 +32,7 @@ Text::MIMEObj::UnknownMIMEObj::UnknownMIMEObj(UnsafeArray<UInt8> dataBuff, UIntO
 			{
 				sptr = Text::MIMEObj::MIMEMessage::ParseHeaderStr(sbuff, &sarr[0].v[5]);
 			}
-			this->SetSourceName(CSTRP(sbuff, sptr));
+			this->SetSourceName(CSTRZP(sbuff, sptr));
 		}
 
 	}

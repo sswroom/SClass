@@ -260,7 +260,7 @@ void SSWR::AVIRead::AVIRGISEditPointForm::UpdateList()
 		{
 			objId = objIds.GetItem(i);
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Object ")), i);
-			this->lbObjects->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)objId);
+			this->lbObjects->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)objId);
 			i++;
 		}
 	}

@@ -21,7 +21,7 @@ void __stdcall SSWR::AVIRead::AVIRCPUInfoForm::OnUploadClick(AnyType userObj)
 	}
 	else
 	{
-		Text::CString cpuModel = Manage::CPUDB::X86CPUNameToModel(CSTRP(sbuff, sptr));
+		Text::CString cpuModel = Manage::CPUDB::X86CPUNameToModel(CSTRZP(sbuff, sptr));
 		if (cpuModel.v.IsNull())
 		{
 			Int32 respStatus;

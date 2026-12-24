@@ -35,7 +35,7 @@ void __stdcall Net::DNSServer::PacketHdlr(NN<const Net::SocketUtil::AddressInfo>
 	i++;
 	if (me->reqHdlr)
 	{
-		me->reqHdlr(me->reqObj, CSTRP(sbuff, sptr), ReadMUInt16(&data[i]), ReadMUInt16(&data[i + 2]), addr, port, ReadMUInt16(&data[0]));
+		me->reqHdlr(me->reqObj, CSTRZP(sbuff, sptr), ReadMUInt16(&data[i]), ReadMUInt16(&data[i + 2]), addr, port, ReadMUInt16(&data[0]));
 	}
 }
 

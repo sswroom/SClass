@@ -102,8 +102,8 @@ void __stdcall SSWR::AVIReadCE::AVIRCEProcInfoForm::OnTimerTick(AnyType userObj)
 				me->procIds.Insert(i, procInfo->procId);
 				me->procList.Insert(i, procInfo);
 				sptr2 = Text::StrUInt32(sbuff2, procInfo->procId);
-				me->lvSummary->InsertItem(i, CSTRP(sbuff2, sptr2), procInfo);
-				me->lvSummary->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvSummary->InsertItem(i, CSTRZP(sbuff2, sptr2), procInfo);
+				me->lvSummary->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 				me->lbDetail->InsertItem(i, procInfo->procName->ToCString(), procInfo);
 			}
 
@@ -116,22 +116,22 @@ void __stdcall SSWR::AVIReadCE::AVIRCEProcInfoForm::OnTimerTick(AnyType userObj)
 			if (proc.GetMemoryInfo(&pageFault, &ws, &pagedPool, &nonPagedPool, &pageFile))
 			{
 				sptr = Text::StrIntOSS(sbuff, ws, ',', 3);
-				me->lvSummary->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvSummary->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrIntOSS(sbuff, pageFault, ',', 3);
-				me->lvSummary->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvSummary->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				sptr = Text::StrIntOSS(sbuff, pagedPool, ',', 3);
-				me->lvSummary->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+				me->lvSummary->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 				sptr = Text::StrIntOSS(sbuff, nonPagedPool, ',', 3);
-				me->lvSummary->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+				me->lvSummary->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 				sptr = Text::StrIntOSS(sbuff, pageFile, ',', 3);
-				me->lvSummary->SetSubItem(i, 6, CSTRP(sbuff, sptr));
+				me->lvSummary->SetSubItem(i, 6, CSTRZP(sbuff, sptr));
 
 				sptr = Text::StrUInt32(sbuff, proc.GetGDIObjCount());
-				me->lvSummary->SetSubItem(i, 7, CSTRP(sbuff, sptr));
+				me->lvSummary->SetSubItem(i, 7, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, proc.GetUserObjCount());
-				me->lvSummary->SetSubItem(i, 8, CSTRP(sbuff, sptr));
+				me->lvSummary->SetSubItem(i, 8, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, proc.GetHandleCount());
-				me->lvSummary->SetSubItem(i, 9, CSTRP(sbuff, sptr));
+				me->lvSummary->SetSubItem(i, 9, CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -270,13 +270,13 @@ void SSWR::AVIReadCE::AVIRCEProcInfoForm::UpdateProcModules()
 		{
 			module = it.Next();
 			sptr = module->GetModuleFileName(sbuff);
-			k = this->lvDetModule->AddItem(CSTRP(sbuff, sptr), 0, 0);
+			k = this->lvDetModule->AddItem(CSTRZP(sbuff, sptr), 0, 0);
 			if (module->GetModuleAddress(addr, size))
 			{
 				sptr = Text::StrHexValOS(sbuff, addr);
-				this->lvDetModule->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				this->lvDetModule->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrHexValOS(sbuff, size);
-				this->lvDetModule->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+				this->lvDetModule->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 			}
 			module.Delete();
 		}
@@ -311,17 +311,17 @@ void SSWR::AVIReadCE::AVIRCEProcInfoForm::UpdateProcThreads()
 		{
 			t = threadList.GetItemNoCheck(i);
 			sptr = Text::StrUInt32(sbuff, t->GetThreadId());
-			k = this->lvDetThread->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)t->GetThreadId(), 0);
+			k = this->lvDetThread->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)t->GetThreadId(), 0);
 			addr = t->GetStartAddress();
 			sptr = Text::StrHexVal64(sbuff, addr);
-			this->lvDetThread->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvDetThread->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 
 			if (this->currProcRes.SetTo(currProcRes))
 			{
 				sbuff[0] = 0;
 				sptr = currProcRes->ResolveName(sbuff, addr).Or(sbuff);
 				l = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '\\');
-				this->lvDetThread->SetSubItem(k, 2, CSTRP(&sbuff[l + 1], sptr));
+				this->lvDetThread->SetSubItem(k, 2, CSTRZP(&sbuff[l + 1], sptr));
 			}
 			t.Delete();
 			i++;
@@ -353,7 +353,7 @@ void SSWR::AVIReadCE::AVIRCEProcInfoForm::UpdateProcHeaps()
 		while (i < j)
 		{
 			sptr = Text::StrUInt32(sbuff, heapList.GetItem(i));
-			this->lbDetHeap->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)heapList.GetItem(i));
+			this->lbDetHeap->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)heapList.GetItem(i));
 			i++;
 		}
 	}
@@ -391,9 +391,9 @@ void SSWR::AVIReadCE::AVIRCEProcInfoForm::UpdateProcHeapDetail(Int32 heapId)
 		{
 			heap = heapList.GetItemNoCheck(i);
 			sptr = Text::StrHexValOS(Text::StrConcatC(sbuff, UTF8STRC("0x")), heap->startAddr);
-			k = this->lvDetHeap->AddItem(CSTRP(sbuff, sptr), 0, 0);
+			k = this->lvDetHeap->AddItem(CSTRZP(sbuff, sptr), 0, 0);
 			sptr = Text::StrUIntOS(sbuff, heap->size);
-			this->lvDetHeap->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvDetHeap->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			switch (heap->heapType)
 			{
 			case Manage::Process::HT_FIXED:

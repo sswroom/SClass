@@ -203,11 +203,11 @@ UInt32 __stdcall IO::BTController::LEScanThread(AnyType userObj)
 							case 8: //EIR_NAME_SHORT
 								if (name.leng == 0)
 								{
-									name = CSTRP(sbuff, Text::StrConcatC(sbuff, (const UTF8Char*)&ainfo->data[ofst + 2], (UIntOS)eirSize - 1));
+									name = CSTRZP(sbuff, Text::StrConcatC(sbuff, (const UTF8Char*)&ainfo->data[ofst + 2], (UIntOS)eirSize - 1));
 								}
 								break;
 							case 9: //EIR_NAME_COMPLETE
-								name = CSTRP(sbuff, Text::StrConcatC(sbuff, (const UTF8Char*)&ainfo->data[ofst + 2], (UIntOS)eirSize - 1));
+								name = CSTRZP(sbuff, Text::StrConcatC(sbuff, (const UTF8Char*)&ainfo->data[ofst + 2], (UIntOS)eirSize - 1));
 								break;
 							case 10: //EIR_TX_POWER
 								break;

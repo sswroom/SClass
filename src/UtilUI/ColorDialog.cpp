@@ -1305,17 +1305,17 @@ void UtilUI::ColorDialog::UpdateColor()
 	if (this->textUpdating != CT_RED)
 	{
 		sptr = Text::StrInt32(sbuff, rV);
-		this->txtR->SetText(CSTRP(sbuff, sptr));
+		this->txtR->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->textUpdating != CT_GREEN)
 	{
 		sptr = Text::StrInt32(sbuff, gV);
-		this->txtG->SetText(CSTRP(sbuff, sptr));
+		this->txtG->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->textUpdating != CT_BLUE)
 	{
 		sptr = Text::StrInt32(sbuff, bV);
-		this->txtB->SetText(CSTRP(sbuff, sptr));
+		this->txtB->SetText(CSTRZP(sbuff, sptr));
 	}
 
 	rgbv2 = RGB2YIQ(rgbv);
@@ -1337,17 +1337,17 @@ void UtilUI::ColorDialog::UpdateColor()
 	if (this->textUpdating != CT_YIQY)
 	{
 		sptr = Text::StrInt32(sbuff, rV);
-		this->txtYIQY->SetText(CSTRP(sbuff, sptr));
+		this->txtYIQY->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->textUpdating != CT_YIQI)
 	{
 		sptr = Text::StrInt32(sbuff, gV);
-		this->txtYIQI->SetText(CSTRP(sbuff, sptr));
+		this->txtYIQI->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->textUpdating != CT_YIQQ)
 	{
 		sptr = Text::StrInt32(sbuff, bV);
-		this->txtYIQQ->SetText(CSTRP(sbuff, sptr));
+		this->txtYIQQ->SetText(CSTRZP(sbuff, sptr));
 	}
 
 	rgbv2 = RGB2HSV(rgbv);
@@ -1369,17 +1369,17 @@ void UtilUI::ColorDialog::UpdateColor()
 	if (this->textUpdating != CT_HSVH)
 	{
 		sptr = Text::StrInt32(sbuff, rV);
-		this->txtHSVH->SetText(CSTRP(sbuff, sptr));
+		this->txtHSVH->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->textUpdating != CT_HSVS)
 	{
 		sptr = Text::StrInt32(sbuff, gV);
-		this->txtHSVS->SetText(CSTRP(sbuff, sptr));
+		this->txtHSVS->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->textUpdating != CT_HSVV)
 	{
 		sptr = Text::StrInt32(sbuff, bV);
-		this->txtHSVV->SetText(CSTRP(sbuff, sptr));
+		this->txtHSVV->SetText(CSTRZP(sbuff, sptr));
 	}
 
 	this->autoTextUpdate = false;
@@ -1652,7 +1652,7 @@ void UtilUI::ColorDialog::ShowAlpha()
 		this->lblAlpha = ui->NewLabel(*this, CSTR("Alpha"));
 		this->lblAlpha->SetRect(504, 548, 100, 23, false);
 		sptr = Text::StrDouble(sbuff, this->aVal * 255.0);
-		this->txtAlpha = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+		this->txtAlpha = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 		this->txtAlpha->SetRect(604, 548, 60, 23, false);
 		this->txtAlpha->HandleTextChanged(OnAlphaChange, this);
 	}	

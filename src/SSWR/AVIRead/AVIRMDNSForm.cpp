@@ -12,12 +12,12 @@ void __stdcall SSWR::AVIRead::AVIRMDNSForm::DNSRecordRecv(AnyType userData, NN<c
 	sbuff[0] = 0;
 	sptr = Net::SocketUtil::GetAddrName(sbuff, addr).Or(sbuff);
 	Sync::MutexUsage mutUsage(me->devMut);
-	if (!me->devMap.GetC(CSTRP(sbuff, sptr)).SetTo(dev))
+	if (!me->devMap.GetC(CSTRZP(sbuff, sptr)).SetTo(dev))
 	{
 		NEW_CLASSNN(dev, DeviceInfo());
 		dev->ip = Text::String::NewP(sbuff, sptr);
 		dev->name = nullptr;
-		me->devMap.PutC(CSTRP(sbuff, sptr), dev);
+		me->devMap.PutC(CSTRZP(sbuff, sptr), dev);
 		me->devUpdated = true;
 	}
 
@@ -226,10 +226,10 @@ void SSWR::AVIRead::AVIRMDNSForm::DisplayServices()
 			if (svc->port != 0)
 			{
 				sptr = Text::StrUInt16(sbuff, svc->port);
-				this->lvServices->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				this->lvServices->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			}
 			sptr = Text::StrUInt32(sbuff, svc->ptrTTL);
-			this->lvServices->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			this->lvServices->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			this->lvServices->SetSubItem(i, 3, svc->serviceName);
 			i++;
 		}

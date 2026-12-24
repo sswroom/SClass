@@ -69,7 +69,7 @@ Int32 Map::MapLayer::Draw(UInt8 *buff, Int32 width, Int32 height, Double lat, Do
 	sptr = Text::StrConcat(sptr, lang);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
 //	debugMut->Lock();
-	NEW_CLASSNN(fstm, IO::FileStream(CSTRP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(fstm, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	if (fstm->IsError())
 	{
 	}

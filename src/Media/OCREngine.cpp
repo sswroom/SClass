@@ -223,7 +223,7 @@ void Media::OCREngine::GetAvailableLanguages(NN<Data::ArrayListStringNN> langs) 
 	}
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("*.traineddata"));
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, 0, 0).SetTo(sptr2))
 		{

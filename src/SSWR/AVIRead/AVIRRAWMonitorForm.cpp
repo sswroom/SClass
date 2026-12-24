@@ -192,12 +192,12 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnPLogClicked(AnyType userObj)
 	if (me->cboPLog->GetSelectedIndex() == 1)
 	{
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".pcapng"));
-		NEW_CLASSNN(plogWriter, IO::PcapngWriter(CSTRP(sbuff, sptr), me->linkType, CSTR("AVIRead")));
+		NEW_CLASSNN(plogWriter, IO::PcapngWriter(CSTRZP(sbuff, sptr), me->linkType, CSTR("AVIRead")));
 	}
 	else
 	{
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".pcap"));
-		NEW_CLASSNN(plogWriter, IO::PcapWriter(CSTRP(sbuff, sptr), me->linkType));
+		NEW_CLASSNN(plogWriter, IO::PcapWriter(CSTRZP(sbuff, sptr), me->linkType));
 	}
 	if (plogWriter->IsError())
 	{
@@ -206,7 +206,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnPLogClicked(AnyType userObj)
 	else
 	{
 		me->plogWriter = plogWriter;
-		me->txtPLog->SetText(CSTRP(sptr2, sptr));
+		me->txtPLog->SetText(CSTRZP(sptr2, sptr));
 		me->btnPLog->SetText(CSTR("End Log"));
 	}
 }
@@ -262,7 +262,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnPingIPSelChg(AnyType userObj
 		UTF8Char sbuff[32];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrInt64(sbuff, currPingIP->count);
-		me->txtPingIPCount->SetText(CSTRP(sbuff, sptr));
+		me->txtPingIPCount->SetText(CSTRZP(sbuff, sptr));
 		me->txtPingIPName->SetText(currPingIP->name->ToCString());
 		me->txtPingIPCountry->SetText(currPingIP->country->ToCString());
 
@@ -299,9 +299,9 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnDNSReqv4SelChg(AnyType userO
 			me->txtDNSReqv4Name->SetText(name->ToCString());
 			reqTime.ToLocalTime();
 			sptr = reqTime.ToStringNoZone(sbuff);
-			me->txtDNSReqv4ReqTime->SetText(CSTRP(sbuff, sptr));
+			me->txtDNSReqv4ReqTime->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ttl);
-			me->txtDNSReqv4TTL->SetText(CSTRP(sbuff, sptr));
+			me->txtDNSReqv4TTL->SetText(CSTRZP(sbuff, sptr));
 			me->lvDNSReqv4->ClearItems();
 			i = 0;
 			j = ansList.GetCount();
@@ -310,11 +310,11 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnDNSReqv4SelChg(AnyType userO
 				ans = ansList.GetItemNoCheck(i);
 				me->lvDNSReqv4->AddItem(ans->name, ans);
 				sptr = Text::StrInt32(sbuff, ans->recType);
-				me->lvDNSReqv4->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvDNSReqv4->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, ans->recClass);
-				me->lvDNSReqv4->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvDNSReqv4->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, ans->ttl);
-				me->lvDNSReqv4->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvDNSReqv4->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				me->lvDNSReqv4->SetSubItem(i, 4, Text::String::OrEmpty(ans->rd));
 				i++;
 			}
@@ -341,9 +341,9 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnDNSReqv6SelChg(AnyType userO
 			me->txtDNSReqv6Name->SetText(name->ToCString());
 			reqTime.ToLocalTime();
 			sptr = reqTime.ToStringNoZone(sbuff);
-			me->txtDNSReqv6ReqTime->SetText(CSTRP(sbuff, sptr));
+			me->txtDNSReqv6ReqTime->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ttl);
-			me->txtDNSReqv6TTL->SetText(CSTRP(sbuff, sptr));
+			me->txtDNSReqv6TTL->SetText(CSTRZP(sbuff, sptr));
 			me->lvDNSReqv6->ClearItems();
 			i = 0;
 			j = ansList.GetCount();
@@ -352,11 +352,11 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnDNSReqv6SelChg(AnyType userO
 				ans = ansList.GetItemNoCheck(i);
 				me->lvDNSReqv6->AddItem(ans->name, ans);
 				sptr = Text::StrInt32(sbuff, ans->recType);
-				me->lvDNSReqv6->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvDNSReqv6->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, ans->recClass);
-				me->lvDNSReqv6->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvDNSReqv6->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, ans->ttl);
-				me->lvDNSReqv6->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvDNSReqv6->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				me->lvDNSReqv6->SetSubItem(i, 4, Text::String::OrEmpty(ans->rd));
 				i++;
 			}
@@ -383,9 +383,9 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnDNSReqOthSelChg(AnyType user
 			me->txtDNSReqOthName->SetText(name->ToCString());
 			reqTime.ToLocalTime();
 			sptr = reqTime.ToStringNoZone(sbuff);
-			me->txtDNSReqOthReqTime->SetText(CSTRP(sbuff, sptr));
+			me->txtDNSReqOthReqTime->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ttl);
-			me->txtDNSReqOthTTL->SetText(CSTRP(sbuff, sptr));
+			me->txtDNSReqOthTTL->SetText(CSTRZP(sbuff, sptr));
 			me->lvDNSReqOth->ClearItems();
 			i = 0;
 			j = ansList.GetCount();
@@ -394,11 +394,11 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnDNSReqOthSelChg(AnyType user
 				ans = ansList.GetItemNoCheck(i);
 				me->lvDNSReqOth->AddItem(ans->name, ans);
 				sptr = Text::StrInt32(sbuff, ans->recType);
-				me->lvDNSReqOth->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvDNSReqOth->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, ans->recClass);
-				me->lvDNSReqOth->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvDNSReqOth->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, ans->ttl);
-				me->lvDNSReqOth->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvDNSReqOth->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				me->lvDNSReqOth->SetSubItem(i, 4, Text::String::OrEmpty(ans->rd));
 				i++;
 			}
@@ -455,15 +455,15 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnMDNSSelChg(AnyType userObj)
 			sptr = typeId.ConcatTo(sptr);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(")"));
 		}
-		me->txtMDNSType->SetText(CSTRP(sbuff, sptr));
+		me->txtMDNSType->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, ans->recClass & 0x7fff);
 		if (ans->recClass & 0x8000)
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC(", cache flush"));
 		}
-		me->txtMDNSClass->SetText(CSTRP(sbuff, sptr));
+		me->txtMDNSClass->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ans->ttl);
-		me->txtMDNSTTL->SetText(CSTRP(sbuff, sptr));
+		me->txtMDNSTTL->SetText(CSTRZP(sbuff, sptr));
 		if (ans->rd.SetTo(s))
 		{
 			me->txtMDNSResult->SetText(s->ToCString());
@@ -509,9 +509,9 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnDNSClientSelChg(AnyType user
 			*sptr++ = ' ';
 			sptr = Text::StrInt32(sptr, hourInfo->hour);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(":00"));
-			me->lvDNSClient->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lvDNSClient->AddItem(CSTRZP(sbuff, sptr), 0);
 			sptr = Text::StrUInt64(sbuff, hourInfo->reqCount);
-			me->lvDNSClient->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvDNSClient->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			i++;
 		}
 		mutUsage.EndUse();
@@ -550,7 +550,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 	{
 		me->pingIPContUpdated = false;
 		sptr = Text::StrInt64(sbuff, currPingIP->count);
-		me->txtPingIPCount->SetText(CSTRP(sbuff, sptr));
+		me->txtPingIPCount->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (me->pingIPListUpdated)
 	{
@@ -566,7 +566,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 		{
 			pingIPInfo = me->pingIPMap.GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, pingIPInfo->ip);
-			me->lbPingIP->AddItem(CSTRP(sbuff, sptr), pingIPInfo);
+			me->lbPingIP->AddItem(CSTRZP(sbuff, sptr), pingIPInfo);
 			if (pingIPInfo.Ptr() == me->currPingIP.OrNull())
 			{
 				me->lbPingIP->SetSelectedIndex(i);
@@ -653,7 +653,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 		{
 			target = targetList.GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, target->ip);
-			me->lbDNSTarget->AddItem(CSTRP(sbuff, sptr), target);
+			me->lbDNSTarget->AddItem(CSTRZP(sbuff, sptr), target);
 			if (target.Ptr() == currSel)
 			{
 				me->lbDNSTarget->SetSelectedIndex(i);
@@ -701,7 +701,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 		{
 			cli = cliList.GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetAddrName(sbuff, cli->addr).Or(sbuff);
-			me->lbDNSClient->AddItem(CSTRP(sbuff, sptr), cli);
+			me->lbDNSClient->AddItem(CSTRZP(sbuff, sptr), cli);
 			if (cli.Ptr() == currSel)
 			{
 				me->lbDNSClient->SetSelectedIndex(i);
@@ -727,7 +727,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 		{
 			ipLog = ipLogList.GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ipLog->ip);
-			me->lbIPLog->AddItem(CSTRP(sbuff, sptr), ipLog);
+			me->lbIPLog->AddItem(CSTRZP(sbuff, sptr), ipLog);
 			if (ipLog.Ptr() == currSel)
 			{
 				me->lbIPLog->SetSelectedIndex(i);
@@ -799,7 +799,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 			{
 				ipTran = me->ipTranMap.GetItemNoCheck(i);
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, ipTran->ip);
-				me->lbIPTran->AddItem(CSTRP(sbuff, sptr), ipTran);
+				me->lbIPTran->AddItem(CSTRZP(sbuff, sptr), ipTran);
 				if (currSel == ipTran.Ptr())
 				{
 					me->lbIPTran->SetSelectedIndex(i);
@@ -819,19 +819,19 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 		{
 			syn = synList.GetItem(i);
 			sptr = syn.reqTime.ToString(sbuff);
-			me->lvTCP4SYN->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lvTCP4SYN->AddItem(CSTRZP(sbuff, sptr), 0);
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, syn.srcAddr);
-			me->lvTCP4SYN->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvTCP4SYN->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			if (me->analyzer->DNSTargetGetName(syn.srcAddr).SetTo(s))
 				me->lvTCP4SYN->SetSubItem(i, 2, s);
 			sptr = Text::StrUInt16(sbuff, syn.srcPort);
-			me->lvTCP4SYN->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvTCP4SYN->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, syn.destAddr);
-			me->lvTCP4SYN->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			me->lvTCP4SYN->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			if (me->analyzer->DNSTargetGetName(syn.destAddr).SetTo(s))
 				me->lvTCP4SYN->SetSubItem(i, 5, s);
 			sptr = Text::StrUInt16(sbuff, syn.destPort);
-			me->lvTCP4SYN->SetSubItem(i, 6, CSTRP(sbuff, sptr));
+			me->lvTCP4SYN->SetSubItem(i, 6, CSTRZP(sbuff, sptr));
 			i++;
 		}
 	}
@@ -879,25 +879,25 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 				{
 					stat->displayTime = dispTime;
 					sptr = Text::StrUInt64(sbuff, stat->lastStat.recvBytes);
-					me->lvBandwidth->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+					me->lvBandwidth->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 					sptr = Text::StrUIntOS(sbuff, stat->lastStat.recvCnt);
-					me->lvBandwidth->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+					me->lvBandwidth->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 					sptr = Text::StrUInt64(sbuff, stat->lastStat.sendBytes);
-					me->lvBandwidth->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+					me->lvBandwidth->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 					sptr = Text::StrUIntOS(sbuff, stat->lastStat.sendCnt);
-					me->lvBandwidth->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+					me->lvBandwidth->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 				}
 				else if (dispTime == stat->currStat.time)
 				{
 					stat->displayTime = dispTime;
 					sptr = Text::StrUInt64(sbuff, stat->currStat.recvBytes);
-					me->lvBandwidth->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+					me->lvBandwidth->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 					sptr = Text::StrUIntOS(sbuff, stat->currStat.recvCnt);
-					me->lvBandwidth->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+					me->lvBandwidth->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 					sptr = Text::StrUInt64(sbuff, stat->currStat.sendBytes);
-					me->lvBandwidth->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+					me->lvBandwidth->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 					sptr = Text::StrUIntOS(sbuff, stat->currStat.sendCnt);
-					me->lvBandwidth->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+					me->lvBandwidth->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 				}
 				else if (stat->displayTime == stat->lastStat.time)
 				{
@@ -920,7 +920,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 				ip = stat->ip;
 #endif
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-				me->lvBandwidth->InsertItem(i, CSTRP(sbuff, sptr), stat);
+				me->lvBandwidth->InsertItem(i, CSTRZP(sbuff, sptr), stat);
 				j++;
 				stat->displayTime = stat->lastStat.time;
 				if (me->analyzer->DNSTargetGetName(ip).SetTo(s))
@@ -929,13 +929,13 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 					me->lvBandwidth->SetSubItem(i, 1, s);
 				}
 				sptr = Text::StrUInt64(sbuff, stat->lastStat.recvBytes);
-				me->lvBandwidth->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvBandwidth->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUIntOS(sbuff, stat->lastStat.recvCnt);
-				me->lvBandwidth->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvBandwidth->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, stat->lastStat.sendBytes);
-				me->lvBandwidth->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+				me->lvBandwidth->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUIntOS(sbuff, stat->lastStat.sendCnt);
-				me->lvBandwidth->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+				me->lvBandwidth->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 			}
 			i++;
 		}
@@ -950,7 +950,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 			ip = stat->ip;
 #endif
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-			me->lvBandwidth->InsertItem(i, CSTRP(sbuff, sptr), stat);
+			me->lvBandwidth->InsertItem(i, CSTRZP(sbuff, sptr), stat);
 			stat->displayTime = stat->lastStat.time;
 			if (me->analyzer->DNSTargetGetName(ip).SetTo(s))
 			{
@@ -958,13 +958,13 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 				me->lvBandwidth->SetSubItem(i, 1, s);
 			}
 			sptr = Text::StrUInt64(sbuff, stat->lastStat.recvBytes);
-			me->lvBandwidth->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			me->lvBandwidth->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUIntOS(sbuff, stat->lastStat.recvCnt);
-			me->lvBandwidth->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvBandwidth->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, stat->lastStat.sendBytes);
-			me->lvBandwidth->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			me->lvBandwidth->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUIntOS(sbuff, stat->lastStat.sendCnt);
-			me->lvBandwidth->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+			me->lvBandwidth->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 			i++;
 		}
 	}
@@ -981,21 +981,21 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 			if (currSel->recvStatus.SetTo(status))
 			{
 				sptr = Text::StrUInt64(sbuff, status->tcpCnt);
-				me->lvIPTranInfo->SetSubItem(0, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(0, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->tcpSize);
-				me->lvIPTranInfo->SetSubItem(2, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(2, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->udpCnt);
-				me->lvIPTranInfo->SetSubItem(4, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(4, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->udpSize);
-				me->lvIPTranInfo->SetSubItem(6, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(6, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->icmpCnt);
-				me->lvIPTranInfo->SetSubItem(8, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(8, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->icmpSize);
-				me->lvIPTranInfo->SetSubItem(10, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(10, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->otherCnt);
-				me->lvIPTranInfo->SetSubItem(12, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(12, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->otherSize);
-				me->lvIPTranInfo->SetSubItem(14, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(14, 1, CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -1012,21 +1012,21 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 			if (currSel->sendStatus.SetTo(status))
 			{
 				sptr = Text::StrUInt64(sbuff, status->tcpCnt);
-				me->lvIPTranInfo->SetSubItem(1, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(1, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->tcpSize);
-				me->lvIPTranInfo->SetSubItem(3, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(3, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->udpCnt);
-				me->lvIPTranInfo->SetSubItem(5, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(5, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->udpSize);
-				me->lvIPTranInfo->SetSubItem(7, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(7, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->icmpCnt);
-				me->lvIPTranInfo->SetSubItem(9, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(9, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->icmpSize);
-				me->lvIPTranInfo->SetSubItem(11, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(11, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->otherCnt);
-				me->lvIPTranInfo->SetSubItem(13, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(13, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, status->otherSize);
-				me->lvIPTranInfo->SetSubItem(15, 1, CSTRP(sbuff, sptr));
+				me->lvIPTranInfo->SetSubItem(15, 1, CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -1059,7 +1059,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 				mac = macList->GetItemNoCheck(i);
 				WriteMUInt64(macBuff, mac->mac64Addr);
 				sptr = Text::StrHexBytes(sbuff, &macBuff[0], 6, ':');
-				me->lvDevice->AddItem(CSTRP(sbuff, sptr), mac);
+				me->lvDevice->AddItem(CSTRZP(sbuff, sptr), mac);
 				addrType = Net::MACInfo::GetAddressType(macBuff);
 				if (addrType == Net::MACInfo::AddressType::UniversalMulticast)
 				{
@@ -1094,17 +1094,17 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 		{
 			mac = macList->GetItemNoCheck(i);
 			sptr = Text::StrUInt64(sbuff, mac->ipv4SrcCnt);
-			me->lvDevice->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			me->lvDevice->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, mac->ipv4DestCnt);
-			me->lvDevice->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvDevice->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, mac->ipv6SrcCnt);
-			me->lvDevice->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			me->lvDevice->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, mac->ipv6DestCnt);
-			me->lvDevice->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+			me->lvDevice->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, mac->othSrcCnt);
-			me->lvDevice->SetSubItem(i, 6, CSTRP(sbuff, sptr));
+			me->lvDevice->SetSubItem(i, 6, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, mac->othDestCnt);
-			me->lvDevice->SetSubItem(i, 7, CSTRP(sbuff, sptr));
+			me->lvDevice->SetSubItem(i, 7, CSTRZP(sbuff, sptr));
 
 			if (mac->ipv4Addr[0])
 			{
@@ -1112,12 +1112,12 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 				{
 					sptr = Text::StrConcatC(Net::SocketUtil::GetIPv4Name(sbuff, mac->ipv4Addr[0]), UTF8STRC(", "));
 					sptr = Net::SocketUtil::GetAddrName(sptr, mac->ipv6Addr).Or(sptr);
-					me->lvDevice->SetSubItem(i, 9, CSTRP(sbuff, sptr));
+					me->lvDevice->SetSubItem(i, 9, CSTRZP(sbuff, sptr));
 				}
 				else
 				{
 					sptr = Net::SocketUtil::GetIPv4Name(sbuff, mac->ipv4Addr[0]);
-					me->lvDevice->SetSubItem(i, 9, CSTRP(sbuff, sptr));
+					me->lvDevice->SetSubItem(i, 9, CSTRZP(sbuff, sptr));
 				}
 			}
 			else
@@ -1125,7 +1125,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 				if (mac->ipv6Addr.addrType == Net::AddrType::IPv6)
 				{
 					sptr = Net::SocketUtil::GetAddrName(sbuff, mac->ipv6Addr).Or(sbuff);
-					me->lvDevice->SetSubItem(i, 9, CSTRP(sbuff, sptr));
+					me->lvDevice->SetSubItem(i, 9, CSTRZP(sbuff, sptr));
 				}
 				else
 				{
@@ -1159,7 +1159,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 				dhcp = dhcpList->GetItemNoCheck(i);
 				WriteMUInt64(mac, dhcp->iMAC64);
 				sptr = Text::StrHexBytes(sbuff, &mac[0], 6, ':');
-				me->lvDHCP->AddItem(CSTRP(sbuff, sptr), dhcp);
+				me->lvDHCP->AddItem(CSTRZP(sbuff, sptr), dhcp);
 				macInfo = Net::MACInfo::GetMAC64Info(dhcp->iMAC64);
 				me->lvDHCP->SetSubItem(i, 1, {macInfo->name, macInfo->nameLen});
 				if (dhcp.Ptr() == currSel.OrNull())
@@ -1182,11 +1182,11 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 				Sync::MutexUsage mutUsage(dhcp->mut);
 				dhcp->updated = false;
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, dhcp->ipAddr);
-				me->lvDHCP->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, dhcp->subnetMask);
-				me->lvDHCP->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, dhcp->gwAddr);
-				me->lvDHCP->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 				sbuff[0] = 0;
 				sptr = sbuff;
 				k = 0;
@@ -1201,19 +1201,19 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnTimerTick(AnyType userObj)
 					sptr = Net::SocketUtil::GetIPv4Name(sptr, dhcp->dns[k]);
 					k++;
 				}
-				me->lvDHCP->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, dhcp->dhcpServer);
-				me->lvDHCP->SetSubItem(i, 6, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 6, CSTRZP(sbuff, sptr));
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, dhcp->router);
-				me->lvDHCP->SetSubItem(i, 7, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 7, CSTRZP(sbuff, sptr));
 				sptr = dhcp->ipAddrTime.ToLocalTime().ToStringNoZone(sbuff);
-				me->lvDHCP->SetSubItem(i, 8, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 8, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, dhcp->ipAddrLease);
-				me->lvDHCP->SetSubItem(i, 9, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 9, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, dhcp->renewTime);
-				me->lvDHCP->SetSubItem(i, 10, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 10, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, dhcp->rebindTime);
-				me->lvDHCP->SetSubItem(i, 11, CSTRP(sbuff, sptr));
+				me->lvDHCP->SetSubItem(i, 11, CSTRZP(sbuff, sptr));
 				if (dhcp->hostName.SetTo(s))
 					me->lvDHCP->SetSubItem(i, 12, s);
 				if (dhcp->vendorClass.SetTo(s))
@@ -1700,7 +1700,7 @@ SSWR::AVIRead::AVIRRAWMonitorForm::AVIRRAWMonitorForm(Optional<UI::GUIClientCont
 			if (ip == 0)
 				break;
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-			this->cboIP->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)ip);
+			this->cboIP->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)ip);
 			k++;
 		}
 		connInfo.Delete();

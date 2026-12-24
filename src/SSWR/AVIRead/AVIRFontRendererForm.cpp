@@ -41,7 +41,7 @@ SSWR::AVIRead::AVIRFontRendererForm::AVIRFontRendererForm(Optional<UI::GUIClient
 	while (i <= j)
 	{
 		sptr = Text::StrHexVal32V(Text::StrConcatC(sbuff, UTF8STRC("0x")), (UInt32)i);
-		this->lbChar->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)i);
+		this->lbChar->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)i);
 		i++;
 	}
 }

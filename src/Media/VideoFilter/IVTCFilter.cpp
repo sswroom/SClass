@@ -571,7 +571,7 @@ void Media::VideoFilter::IVTCFilter::do_IVTC(Data::Duration frameTime, UInt32 fr
 								sptr = Text::StrIntOS(sptr, pFieldStat.field3Cnt);
 								sptr = Text::StrConcatC(sptr, UTF8STRC("\t");
 								sptr = Text::StrIntOS(sptr, pFieldStat.field4Cnt);*/
-								debugLog->WriteLine(CSTRP(sbuff, sptr));
+								debugLog->WriteLine(CSTRZP(sbuff, sptr));
 							}
 #endif
 						}
@@ -1176,7 +1176,7 @@ void Media::VideoFilter::IVTCFilter::do_IVTC(Data::Duration frameTime, UInt32 fr
 						sptr = Text::StrConcatC(sptr, UTF8STRC("Interlaced (No deinterlace)"));
 						break;
 					}
-					debugLog->WriteLine(CSTRP(sbuff, sptr));
+					debugLog->WriteLine(CSTRZP(sbuff, sptr));
 				}
 #endif
 			}
@@ -1285,7 +1285,7 @@ UInt32 __stdcall Media::VideoFilter::IVTCFilter::CalcThread(AnyType userObj)
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("IVTCFilterC")), tStat->index);
-	Sync::ThreadUtil::SetName(CSTRP(sbuff, sptr));
+	Sync::ThreadUtil::SetName(CSTRZP(sbuff, sptr));
 	Sync::ThreadUtil::SetPriority(Sync::ThreadUtil::TP_HIGHEST);
 	tStat->threadStat = 1;
 	{

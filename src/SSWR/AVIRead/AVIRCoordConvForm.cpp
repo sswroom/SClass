@@ -507,20 +507,20 @@ void SSWR::AVIRead::AVIRCoordConvForm::UpdateList()
 		y = this->yList.GetItem(i);
 		z = this->zList.GetItem(i);
 		sptr = Text::StrDouble(sbuff, x);
-		this->lvCoord->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		this->lvCoord->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, y);
-		this->lvCoord->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+		this->lvCoord->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, z);
-		this->lvCoord->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+		this->lvCoord->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 		if (srcCoord.SetTo(srcCsys) && destCoord.SetTo(destCsys))
 		{
 			destPos = Math::CSys::CoordinateSystem::Convert3D(srcCsys, destCsys, Math::Vector3D(x, y, z));
 			sptr = Text::StrDouble(sbuff, destPos.GetX());
-			this->lvCoord->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+			this->lvCoord->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, destPos.GetY());
-			this->lvCoord->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+			this->lvCoord->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, destPos.GetZ());
-			this->lvCoord->SetSubItem(k, 6, CSTRP(sbuff, sptr));
+			this->lvCoord->SetSubItem(k, 6, CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}

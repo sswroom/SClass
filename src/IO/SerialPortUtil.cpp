@@ -21,7 +21,7 @@ void IO::SerialPortUtil::FillPortSelector(NN<UI::ItemSelector> selector, UIntOS 
 		sptr = Text::StrConcatC(sptr, UTF8STRC(" ("));
 		sptr = IO::SerialPort::SerialPortTypeGetName(portTypeList.GetItem(i)).ConcatTo(sptr);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(")"));
-		currIndex = selector->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)currPort);
+		currIndex = selector->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)currPort);
 		if (currPort == defPort)
 		{
 			defIndex = currIndex;

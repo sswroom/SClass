@@ -74,7 +74,7 @@ Optional<IO::ParsedObject> Parser::FileParser::TILParser::ParseFileHdr(NN<IO::St
 			{
 				srcPtr = Text::StrConcatC(srcPtr, UTF8STRC(".jpg"));
 			}
-			pf->AddData(fd, ReadLUInt64(&indexBuff[i + 16]), ReadLUInt64(&indexBuff[i + 24]), IO::PackFileItem::HeaderType::No, CSTRP(fileName, srcPtr), Data::Timestamp(timeTicks, 0), nullptr, nullptr, 0);
+			pf->AddData(fd, ReadLUInt64(&indexBuff[i + 16]), ReadLUInt64(&indexBuff[i + 24]), IO::PackFileItem::HeaderType::No, CSTRZP(fileName, srcPtr), Data::Timestamp(timeTicks, 0), nullptr, nullptr, 0);
 			i += 32;
 		}
 	}
@@ -101,7 +101,7 @@ Optional<IO::ParsedObject> Parser::FileParser::TILParser::ParseFileHdr(NN<IO::St
 			{
 				srcPtr = Text::StrConcatC(srcPtr, UTF8STRC(".jpg"));
 			}
-			pf->AddData(fd, fileOfst, ReadLUInt64(&indexBuff[24]), IO::PackFileItem::HeaderType::No, CSTRP(fileName, srcPtr), Data::Timestamp(timeTicks, 0), nullptr, nullptr, 0);
+			pf->AddData(fd, fileOfst, ReadLUInt64(&indexBuff[24]), IO::PackFileItem::HeaderType::No, CSTRZP(fileName, srcPtr), Data::Timestamp(timeTicks, 0), nullptr, nullptr, 0);
 		}
 	}
 	else

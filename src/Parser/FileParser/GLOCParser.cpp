@@ -297,8 +297,8 @@ Optional<IO::ParsedObject> Parser::FileParser::GLOCParser::ParseFileHdr(NN<IO::S
 
 	NN<Map::GPSTrack> track;
 	sptr = Text::StrInt64(sbuff, devId);
-	NEW_CLASSNN(track, Map::GPSTrack(fd->GetFullName()->ToCString(), true, 0, CSTRP(sbuff, sptr)));
-	track->SetTrackName(CSTRP(sbuff, sptr));
+	NEW_CLASSNN(track, Map::GPSTrack(fd->GetFullName()->ToCString(), true, 0, CSTRZP(sbuff, sptr)));
+	track->SetTrackName(CSTRZP(sbuff, sptr));
 	NN<GLOCExtraParser> parser;
 	NEW_CLASSNN(parser, GLOCExtraParser());
 	track->SetExtraParser(parser);

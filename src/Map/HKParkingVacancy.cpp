@@ -213,7 +213,7 @@ void Map::HKParkingVacancy::LoadVacancy()
 				{
 					if (r->GetStr(colInd[0], sbuff, 512).SetTo(sptr))
 					{
-						if (this->parkingMap.GetC(CSTRP(sbuff, sptr)).SetTo(parking))
+						if (this->parkingMap.GetC(CSTRZP(sbuff, sptr)).SetTo(parking))
 						{
 							parking->vacancy = r->GetInt32(colInd[1]);
 							parking->lastupdate = r->GetTimestamp(colInd[2]);
@@ -536,7 +536,7 @@ Bool Map::HKParkingVacancy::GetColumnDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 	}
 	sbuff[0] = 0;
 	sptr = this->GetColumnName(sbuff, colIndex).Or(sbuff);
-	colDef->SetColName(CSTRP(sbuff, sptr));
+	colDef->SetColName(CSTRZP(sbuff, sptr));
 	return true;
 }
 

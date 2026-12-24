@@ -31,7 +31,7 @@ void Net::IAMSmartAPI::InitHTTPClient(NN<Net::HTTPClient> cli, Text::CStringNN c
 	cli->AddHeaderC(CSTR("signatureMethod"), signatureMethod);
 	sptr = Text::StrInt64(sbuff, timestamp);
 	hmac.Calc(sbuff, (UIntOS)(sptr - sbuff));
-	cli->AddHeaderC(CSTR("timestamp"), CSTRP(sbuff, sptr));
+	cli->AddHeaderC(CSTR("timestamp"), CSTRZP(sbuff, sptr));
 	this->rand.NextBytes(buff, 18);
 	sptr = Text::StrHexBytes(sbuff, buff, 18, 0);
 	hmac.Calc(sbuff, (UIntOS)(sptr - sbuff));
@@ -40,12 +40,12 @@ void Net::IAMSmartAPI::InitHTTPClient(NN<Net::HTTPClient> cli, Text::CStringNN c
 		hmac.Calc(content.v, content.leng);
 		cli->AddContentType(CSTR("application/json"));
 	}
-	cli->AddHeaderC(CSTR("nonce"), CSTRP(sbuff, sptr));
+	cli->AddHeaderC(CSTR("nonce"), CSTRZP(sbuff, sptr));
 	hmac.GetValue(buff);
 	Text::StringBuilderUTF8 sbSignature;
 	Text::TextBinEnc::Base64Enc b64;
 	sptr = b64.EncodeBin(sbuff, buff, hmac.GetResultSize());
-	Text::TextBinEnc::FormEncoding::FormEncode(sbSignature, CSTRP(sbuff, sptr));
+	Text::TextBinEnc::FormEncoding::FormEncode(sbSignature, CSTRZP(sbuff, sptr));
 	cli->AddHeaderC(CSTR("signature"), sbSignature.ToCString());
 	cli->AddContentLength(content.leng);
 	if (content.leng > 0)

@@ -80,11 +80,11 @@ void __stdcall SSWR::AVIRead::AVIRLineCounterForm::OnCalcClicked(AnyType userObj
 	{
 		fi = me->resList.GetItemNoCheck(i);
 		sptr = Text::StrUIntOS(sbuff, fi->totalLineCnt);
-		k = me->lvResult->AddItem(CSTRP(sbuff, sptr), fi);
+		k = me->lvResult->AddItem(CSTRZP(sbuff, sptr), fi);
 		sptr = Text::StrUIntOS(sbuff, fi->nonEmpyCnt);
-		me->lvResult->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		me->lvResult->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, fi->codeCnt);
-		me->lvResult->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+		me->lvResult->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		me->lvResult->SetSubItem(k, 3, fi->fileName);
 		totalLine += fi->totalLineCnt;
 		nonEmpty += fi->nonEmpyCnt;
@@ -92,11 +92,11 @@ void __stdcall SSWR::AVIRead::AVIRLineCounterForm::OnCalcClicked(AnyType userObj
 		i++;
 	}
 	sptr = Text::StrUIntOS(sbuff, totalLine);
-	me->txtTotalLine->SetText(CSTRP(sbuff, sptr));
+	me->txtTotalLine->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, nonEmpty);
-	me->txtNonEmpty->SetText(CSTRP(sbuff, sptr));
+	me->txtNonEmpty->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, codeCnt);
-	me->txtCode->SetText(CSTRP(sbuff, sptr));
+	me->txtCode->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRLineCounterForm::OnResultSaveClicked(AnyType userObj)
@@ -150,7 +150,7 @@ void SSWR::AVIRead::AVIRLineCounterForm::CalcDir(UnsafeArray<UTF8Char> pathBuff,
 
 	*pathBuffEnd++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(pathBuffEnd, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(pathBuff, sptr)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(pathBuff, sptr)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(pathBuffEnd, sess, 0, pt, 0).SetTo(sptr))
 		{

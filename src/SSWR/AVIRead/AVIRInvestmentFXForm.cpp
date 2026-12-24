@@ -191,7 +191,7 @@ SSWR::AVIRead::AVIRInvestmentFXForm::AVIRInvestmentFXForm(Optional<UI::GUIClient
 	this->lblDate = ui->NewLabel(*this, CSTR("Date"));
 	this->lblDate->SetRect(4, 4, 100, 23, false);
 	sptr = Data::Date::Today().ToString(sbuff);
-	this->txtDate = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtDate = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtDate->SetRect(104, 4, 150, 23, false);
 	this->lblCurrency1 = ui->NewLabel(*this, CSTR("Currency1"));
 	this->lblCurrency1->SetRect(4, 28, 100, 23, false);

@@ -340,7 +340,7 @@ Optional<IO::ParsedObject> Parser::FileParser::TXTParser::ParseFileHdr(NN<IO::St
 			}
 			else if (Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("15,")))
 			{
-				currGroup = env->AddGroup(nullptr, CSTRP(&sbuff[3], sptr));
+				currGroup = env->AddGroup(nullptr, CSTRZP(&sbuff[3], sptr));
 			}
 		}
 
@@ -351,7 +351,7 @@ Optional<IO::ParsedObject> Parser::FileParser::TXTParser::ParseFileHdr(NN<IO::St
 	{
 		fileName = fd->GetFullName()->ConcatTo(sbuff4);
 		fileName = Text::StrConcatC(&fileName[-4], UTF8STRC("_Coord.txt"));
-		if (IO::Path::GetPathType(CSTRP(sbuff4, fileName)) != IO::Path::PathType::File)
+		if (IO::Path::GetPathType(CSTRZP(sbuff4, fileName)) != IO::Path::PathType::File)
 		{
 			return nullptr;
 		}

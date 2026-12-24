@@ -58,12 +58,12 @@ void SSWR::OrganWeb::OrganWebEnv::CleanupDeletedFiles()
 				book->userfileId = 0;
 		}
 		sptr = this->UserfileGetPath(sbuff, file);
-		if (!this->DeleteUserfilePath(CSTRP(sbuff, sptr)))
+		if (!this->DeleteUserfilePath(CSTRZP(sbuff, sptr)))
 			continue;
 		if (file->fileType == FileType::Audio)
 		{
 			sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("png"));
-			if (!this->DeleteUserfilePath(CSTRP(sbuff, sptr)))
+			if (!this->DeleteUserfilePath(CSTRZP(sbuff, sptr)))
 				continue;
 		}
 		NN<Text::String> cacheDir;
@@ -80,7 +80,7 @@ void SSWR::OrganWeb::OrganWebEnv::CleanupDeletedFiles()
 			sptr = dt.ToString(sptr, "yyyyMM");
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 			sptr = file->dataFileName->ConcatTo(sptr);
-			if (!this->DeleteUserfilePath(CSTRP(sbuff, sptr)))
+			if (!this->DeleteUserfilePath(CSTRZP(sbuff, sptr)))
 				continue;
 		}
 		sql.Clear();
@@ -203,7 +203,7 @@ void SSWR::OrganWeb::OrganWebEnv::LoadLangs()
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Langs"));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 		{
@@ -219,7 +219,7 @@ void SSWR::OrganWeb::OrganWebEnv::LoadLangs()
 //					printf("LangId = %d\r\n", langId);
 					if (langId)
 					{
-						if (IO::IniFile::Parse(CSTRP(sbuff, sptr), 65001).SetTo(lang))
+						if (IO::IniFile::Parse(CSTRZP(sbuff, sptr), 65001).SetTo(lang))
 						{
 							if (this->langMap.Put(langId, lang).SetTo(lang))
 							{
@@ -1010,7 +1010,7 @@ SSWR::OrganWeb::OrganWebEnv::OrganWebEnv(NN<Net::TCPClientFactory> clif, Optiona
 	this->osmHdlr->AddAlternateURL(CSTR("http://c.tile.openstreetmap.org/"));
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("node_modules"));
-	NEW_CLASSNN(this->nodeHdlr, Net::WebServer::NodeModuleHandler(CSTRP(sbuff, sptr), 0));
+	NEW_CLASSNN(this->nodeHdlr, Net::WebServer::NodeModuleHandler(CSTRZP(sbuff, sptr), 0));
 
 	this->db = db;
 	if (this->db.IsNull())
@@ -1031,7 +1031,7 @@ SSWR::OrganWeb::OrganWebEnv::OrganWebEnv(NN<Net::TCPClientFactory> clif, Optiona
 		NN<SSWR::OrganWeb::OrganWebHandler> webHdlr;
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("web"));
-		NEW_CLASSNN(webHdlr, SSWR::OrganWeb::OrganWebHandler(*this, this->scnSize, CSTRP(sbuff, sptr)));
+		NEW_CLASSNN(webHdlr, SSWR::OrganWeb::OrganWebHandler(*this, this->scnSize, CSTRZP(sbuff, sptr)));
 		webHdlr->HandlePath(CSTR("/js"), this->nodeHdlr, false);
 		webHdlr->HandlePath(CSTR("/osm"), this->osmHdlr, false);
 
@@ -1439,7 +1439,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::BookFileExist(NN<BookInfo> book)
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, book->id);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".pdf"));
-	return IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::File;
+	return IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::File;
 }
 
 Bool SSWR::OrganWeb::OrganWebEnv::BookSetPhoto(NN<Sync::RWMutexUsage> mutUsage, Int32 bookId, Int32 userfileId)
@@ -1600,7 +1600,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::UserGPSGetPos(NN<Sync::RWMutexUsage> mutUsage,
 				sptr = Text::StrConcatC(sptr, UTF8STRC("DataFile"));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = dataFile->dataFileName->ConcatTo(sptr);
-				IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+				IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 				NN<Map::MapDrawLayer> lyr;
 				if (Optional<Map::MapDrawLayer>::ConvertFrom(this->parsers.ParseFileType(fd, IO::ParserType::MapLayer)).SetTo(lyr))
 				{
@@ -2440,7 +2440,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesAddWebfile(NN<Sync::RWMutexUsage> mutUs
 		sptr2 = Text::StrConcatC(sptr2, UTF8STRC("WebFile"));
 		*sptr2++ = IO::Path::PATH_SEPERATOR;
 		sptr2 = Text::StrInt32(sptr2, id >> 10);
-		IO::Path::CreateDirectory(CSTRP(sbuff2, sptr2));
+		IO::Path::CreateDirectory(CSTRZP(sbuff2, sptr2));
 
 		*sptr2++ = IO::Path::PATH_SEPERATOR;
 		sptr2 = Text::StrInt32(sptr2, id);
@@ -2448,7 +2448,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesAddWebfile(NN<Sync::RWMutexUsage> mutUs
 
 		UnsafeArray<UInt8> buff = mstm.GetBuff(i);
 		{
-			IO::FileStream fs(CSTRP(sbuff2, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff2, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			fs.Write(Data::ByteArrayR(buff, i));
 		}
 
@@ -2906,7 +2906,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 				sptr = Text::StrInt32(sptr, userId);
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = fileTime.ToUTCTime().ToString(sptr, "yyyyMM");
-				IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+				IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				dataFileName = sptr;
 				sptr = Text::StrInt64(sptr, ticks);
@@ -2920,7 +2920,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 
 				Bool succ;
 				{
-					IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+					IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 					succ = (fs.Write(Data::ByteArrayR(fileCont, fileSize)) == fileSize);
 				}
 				if (succ)
@@ -3134,7 +3134,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 				sptr = Text::StrInt32(sptr, userId);
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = fileTime.ToUTCTime().ToString(sptr, "yyyyMM");
-				IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+				IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				dataFileName = sptr;
 				sptr = Text::StrInt64(sptr, ticks);
@@ -3147,7 +3147,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 				}
 				Bool succ;
 				{
-					IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+					IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 					succ = (fs.Write(Data::ByteArrayR(fileCont, fileSize)) == fileSize);
 				}
 				if (succ)
@@ -3242,14 +3242,14 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 						sptr = Text::StrInt32(sptr, userId);
 						*sptr++ = IO::Path::PATH_SEPERATOR;
 						sptr = fileTime.ToUTCTime().ToString(sptr, "yyyyMM");
-						IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+						IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 						*sptr++ = IO::Path::PATH_SEPERATOR;
 						sptr = Text::StrInt64(sptr, ticks);
 						sptr = Text::StrConcatC(sptr, UTF8STRC("_"));
 						sptr = Text::StrHexVal32(sptr, crcVal);
 						sptr = Text::StrConcatC(sptr, UTF8STRC(".png"));
 						{
-							IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+							IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 							nngraphImg->SavePng(fs);
 						}
 						this->eng->DeleteImage(nngraphImg);
@@ -3679,7 +3679,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::DataFileAdd(NN<Sync::RWMutexUsage> mutUsage, I
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr = Text::StrConcatC(sptr, UTF8STRC("DataFile"));
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	dataFileName = sptr;
 	sptr = Text::StrInt32(sptr, webuserId);
@@ -3707,14 +3707,14 @@ Bool SSWR::OrganWeb::OrganWebEnv::DataFileAdd(NN<Sync::RWMutexUsage> mutUsage, I
 	if (db->ExecuteNonQuery(sql.ToCString()) >= 1)
 	{
 		Bool succ = true;
-		if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::Unknown)
+		if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::Unknown)
 		{
 			errMsg.Set(CSTR("Datafile already exist in disk"));
 			succ = false;
 		}
 		else
 		{
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			succ = (fs.WriteCont(fileCont, fileSize) == fileSize);
 			if (!succ)
 			{
@@ -3774,11 +3774,11 @@ Optional<IO::ParsedObject> SSWR::OrganWeb::OrganWebEnv::DataFileParse(NN<DataFil
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr = Text::StrConcatC(sptr, UTF8STRC("DataFile"));
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = dataFile->dataFileName->ConcatTo(sptr);
 
-	IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+	IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 	switch (dataFile->fileType)
 	{
 	case DataFileType::GPSTrack:

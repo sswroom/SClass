@@ -22,7 +22,7 @@ namespace
 		while (Space(*text)) text++;
 		UnsafeArray<UTF8Char> start = text;
 		while (*text && !Space(*text)) text++;
-		Text::CStringNN result = CSTRP(start, text);
+		Text::CStringNN result = CSTRZP(start, text);
 		if (*text) *text++ = 0;
 		return result;
 	}
@@ -91,7 +91,7 @@ namespace
 		return true;
 	}
 
-	static Bool Index(Text::CStringNN text, UIntOS count, OutParam<UIntOS> index)
+	static Bool Index(Text::CStringNZ text, UIntOS count, OutParam<UIntOS> index)
 	{
 		UIntOS i = 0, n = 0;
 		Bool negative = text.leng > 0 && text.v[0] == '-';
@@ -110,7 +110,7 @@ namespace
 		return true;
 	}
 
-	static Bool RelativePath(Text::CStringNN base, Text::CStringNN name, NN<Text::StringBuilderUTF8> path)
+	static Bool RelativePath(Text::CStringNZ base, Text::CStringNN name, NN<Text::StringBuilderUTF8> path)
 	{
 		path->ClearStr();
 		if (name.leng == 0 || name.leng > 4096 || name.v[0] == '/' || name.v[0] == '\\') return false;
@@ -123,7 +123,7 @@ namespace
 				if (name.v[i] == ':' || name.v[i] == 0) return false;
 				continue;
 			}
-			Text::CStringNN part = name.SubstringNoZ(start, i - start);
+			Text::CStringNZ part = name.SubstringNoZ(start, i - start);
 			if (part.Equals(CSTR(".."))) return false;
 			if (part.leng && !part.Equals(CSTR(".")))
 			{
@@ -203,7 +203,7 @@ namespace
 		{
 			if (data->GetDataSize() > 16777216) return false;
 			UIntOS sep = path.LastIndexOf('/');
-			Text::CStringNN base = sep == INVALID_INDEX ? CSTR("") : path.SubstringNoZ(0, sep + 1);
+			Text::CStringNZ base = sep == INVALID_INDEX ? CSTR("") : path.SubstringNoZ(0, sep + 1);
 			IO::StreamDataStream stream(data);
 			Text::UTF8Reader reader(stream);
 			Text::StringBuilderUTF8 line;
@@ -266,7 +266,7 @@ namespace
 				{
 					Text::CStringNN rest = token.Substring(slash + 1);
 					UIntOS second = rest.IndexOf('/');
-					Text::CStringNN uvText = second == INVALID_INDEX ? rest : rest.SubstringNoZ(0, second);
+					Text::CStringNZ uvText = second == INVALID_INDEX ? rest : rest.SubstringNoZ(0, second);
 					if (uvText.leng)
 					{
 						if (!Index(uvText, this->uvs.GetCount() / 2, uv)) return false;

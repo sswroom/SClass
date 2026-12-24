@@ -56,7 +56,7 @@ Optional<Text::JSONBase> Text::JSONBase::GetValue(Text::CStringNN path)
 		{
 			if (json->GetType() == JSONType::Object)
 			{
-				return ((Text::JSONObject*)json)->GetObjectValue(CSTRP(sptr, sptrEnd));
+				return ((Text::JSONObject*)json)->GetObjectValue(CSTRZP(sptr, sptrEnd));
 			}
 			else if (json->GetType() == JSONType::Array)
 			{

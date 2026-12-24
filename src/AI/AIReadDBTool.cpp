@@ -860,7 +860,7 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 			{
 				if (r->GetName(col, sbuff).SetTo(sptr))
 				{
-					sheet->SetCellString(row, col, CSTRP(sbuff, sptr));
+					sheet->SetCellString(row, col, CSTRZP(sbuff, sptr));
 				}
 				colTypes[col] = r->GetColType(col, nullptr);
 				col++;
@@ -1020,7 +1020,7 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 						printf("AIReadDBTool: failed to get column name at index %d\n", (Int32)i);
 						return false;
 					}
-					if (!r->GetVariItem(i, item) || !json.ObjectAddVarItem(CSTRP(nameBuff, nameEnd), item))
+					if (!r->GetVariItem(i, item) || !json.ObjectAddVarItem(CSTRZP(nameBuff, nameEnd), item))
 					{
 						conn->CloseReader(r);
 						printf("AIReadDBTool: failed to get column value at index %d\n", (Int32)i);
@@ -1130,7 +1130,7 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 				printf("AIReadDBTool: failed to get column name at index %d\n", (Int32)i);
 				return false;
 			}
-			if (!reader->GetVariItem(i, item) || !json.ObjectAddVarItem(CSTRP(nameBuff, nameEnd), item))
+			if (!reader->GetVariItem(i, item) || !json.ObjectAddVarItem(CSTRZP(nameBuff, nameEnd), item))
 			{
 				this->CloseReader(reader);
 				printf("AIReadDBTool: failed to get column value at index %d\n", (Int32)i);

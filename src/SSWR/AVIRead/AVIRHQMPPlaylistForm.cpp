@@ -112,7 +112,7 @@ Bool SSWR::AVIRead::AVIRHQMPPlaylistForm::AddFolder(UnsafeArray<UTF8Char> folder
 	IO::Path::PathType pt;
 	sptr = Text::StrConcatC(folderBuffEnd, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(folderBuff, sptr)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(folderBuff, sptr)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(folderBuffEnd, sess, 0, pt, 0).SetTo(sptr))
 		{

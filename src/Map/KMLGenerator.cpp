@@ -29,14 +29,14 @@ Bool Map::KMLGenerator::GenKMLPoints(NN<IO::Stream> fs, NN<Data::ArrayListString
 		writer.WriteLine(CSTR("      <Placemark>"));
 		writer.Write(CSTR("        <name>"));
 		sptr = Text::XML::ToXMLText(buff, names->GetItemNoCheck(i)->v);
-		writer.Write(CSTRP(buff, sptr));
+		writer.Write(CSTRZP(buff, sptr));
 		writer.WriteLine(CSTR("</name>"));
 		writer.Write(CSTR("        <Point><coordinates>"));
 		sptr = Text::StrDouble(buff, lons->GetItem(i));
-		writer.Write(CSTRP(buff, sptr));
+		writer.Write(CSTRZP(buff, sptr));
 		writer.Write(CSTR(","));
 		sptr = Text::StrDouble(buff, lats->GetItem(i));
-		writer.Write(CSTRP(buff, sptr));
+		writer.Write(CSTRZP(buff, sptr));
 		writer.WriteLine(CSTR(",0</coordinates></Point>"));
 		writer.WriteLine(CSTR("      </Placemark>"));
 		i++;

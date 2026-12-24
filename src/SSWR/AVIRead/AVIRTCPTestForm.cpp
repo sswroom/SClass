@@ -122,13 +122,13 @@ void __stdcall SSWR::AVIRead::AVIRTCPTestForm::OnTimerTick(AnyType userObj)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUInt32(sbuff, me->connLeftCnt);
-	me->txtConnLeftCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtConnLeftCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, me->threadCurrCnt);
-	me->txtThreadCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtThreadCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, me->connCnt);
-	me->txtSuccCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtSuccCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, me->failCnt);
-	me->txtFailCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtFailCnt->SetText(CSTRZP(sbuff, sptr));
 }
 
 void SSWR::AVIRead::AVIRTCPTestForm::StopThreads()

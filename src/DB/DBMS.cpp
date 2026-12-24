@@ -402,7 +402,7 @@ namespace DB
 			else
 			{
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("column")), colIndex + 1);
-				colDef->SetColName(CSTRP(sbuff, sptr));
+				colDef->SetColName(CSTRZP(sbuff, sptr));
 			}
 			colDef->SetColType(nncolTypes[colIndex]);
 			colDef->SetColSize(256);
@@ -984,7 +984,7 @@ void DB::DBMS::SysVarColumn(NN<DB::DBMSReader> reader, UIntOS colIndex, UnsafeAr
 	if (!colName.SetTo(nncolName) || nncolName.leng == 0)
 	{
 		sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("@@")), varName);
-		nncolName = CSTRP(sbuff, sptr);
+		nncolName = CSTRZP(sbuff, sptr);
 	}
 	UIntOS varNameLen = Text::StrCharCnt(varName);
 	
@@ -1222,7 +1222,7 @@ void DB::DBMS::UserVarColumn(NN<DB::DBMSReader> reader, UIntOS colIndex, UnsafeA
 	if (!colName.SetTo(nncolName) || nncolName.leng == 0)
 	{
 		sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("@")), varName);
-		nncolName = CSTRP(sbuff, sptr);
+		nncolName = CSTRZP(sbuff, sptr);
 	}
 
 	reader->SetColumn(colIndex, nncolName, DB::DBUtil::CT_VarUTF8Char);
@@ -2371,7 +2371,7 @@ Optional<DB::DBReader> DB::DBMS::ExecuteReader(Int32 sessId, UnsafeArray<const U
 					}
 				}
 				*namePtr = 0;
-				if (this->SysVarExist(sess, CSTRP(nameBuff, namePtr), isGlobal?(DB::DBMS::AT_SET_GLOBAL):(DB::DBMS::AT_SET_SESSION)))
+				if (this->SysVarExist(sess, CSTRZP(nameBuff, namePtr), isGlobal?(DB::DBMS::AT_SET_GLOBAL):(DB::DBMS::AT_SET_SESSION)))
 				{
 					while (Text::CharUtil::PtrIsWS(sptr1));
 					Bool valid = true;
@@ -2787,7 +2787,7 @@ Optional<DB::DBReader> DB::DBMS::ExecuteReader(Int32 sessId, UnsafeArray<const U
 					}
 				}
 				*namePtr = 0;
-				if (this->SysVarExist(sess, CSTRP(nameBuff + 1, namePtr), DB::DBMS::AT_SET_SESSION))
+				if (this->SysVarExist(sess, CSTRZP(nameBuff + 1, namePtr), DB::DBMS::AT_SET_SESSION))
 				{
 					while (Text::CharUtil::PtrIsWS(sptr1));
 					Bool valid = true;

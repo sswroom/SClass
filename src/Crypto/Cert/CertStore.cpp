@@ -4,7 +4,7 @@
 #include "Parser/FileParser/JKSParser.h"
 #include "Parser/FileParser/X509Parser.h"
 
-Crypto::Cert::CertStore::CertStore(Text::CStringNN name)
+Crypto::Cert::CertStore::CertStore(Text::CStringNZ name)
 {
 	this->storeName = Text::String::New(name);
 }
@@ -40,7 +40,7 @@ NN<Crypto::Cert::CertStore> Crypto::Cert::CertStore::Clone() const
 	return newStore;
 }
 
-Bool Crypto::Cert::CertStore::LoadDir(Text::CStringNN certsDir)
+Bool Crypto::Cert::CertStore::LoadDir(Text::CStringZ certsDir)
 {
 	if (IO::Path::GetPathType(certsDir) != IO::Path::PathType::Directory)
 	{
@@ -59,14 +59,14 @@ Bool Crypto::Cert::CertStore::LoadDir(Text::CStringNN certsDir)
 	NN<IO::Path::FindFileSession> sess;
 	IO::Path::PathType pt;
 	UInt64 fileSize;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, fileSize).SetTo(sptr2))
 		{
 			if (pt == IO::Path::PathType::File)
 			{
 				NN<IO::ParsedObject> pobj;
-				if (parser.ParseFilePath(CSTRP(sbuff, sptr2)).SetTo(pobj))
+				if (parser.ParseFilePath(CSTRZP(sbuff, sptr2)).SetTo(pobj))
 				{
 					if (pobj->GetParserType() == IO::ParserType::ASN1Data)
 					{
@@ -104,7 +104,7 @@ Bool Crypto::Cert::CertStore::LoadDir(Text::CStringNN certsDir)
 	}
 }
 
-Bool Crypto::Cert::CertStore::LoadJavaCACerts(Text::CStringNN jksPath)
+Bool Crypto::Cert::CertStore::LoadJavaCACerts(Text::CStringZ jksPath)
 {
 	Parser::FileParser::JKSParser parser;
 	NN<IO::PackageFile> pkg;
@@ -173,7 +173,7 @@ NN<Text::String> Crypto::Cert::CertStore::GetStoreName() const
 	return this->storeName;
 }
 
-Optional<Crypto::Cert::X509Cert> Crypto::Cert::CertStore::GetCertByCN(Text::CStringNN commonName)
+Optional<Crypto::Cert::X509Cert> Crypto::Cert::CertStore::GetCertByCN(Text::CStringNZ commonName)
 {
 	return this->certMap.GetC(commonName);
 }

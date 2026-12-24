@@ -87,7 +87,7 @@ void __stdcall SSWR::AVIRead::AVIRFileAnalyseForm::OnTimerTick(AnyType userObj)
 					sptr = Text::StrConcatC(sptr, UTF8STRC(" - "));
 					sptr = Text::StrInt32(sptr, (Int32)(currCnt - 1));
 					me->lbPackList->RemoveItem((UIntOS)j);
-					me->lbPackList->AddItem(CSTRP(sbuff, sptr), 0);
+					me->lbPackList->AddItem(CSTRZP(sbuff, sptr), 0);
 					j++;
 				}
 				else
@@ -96,7 +96,7 @@ void __stdcall SSWR::AVIRead::AVIRFileAnalyseForm::OnTimerTick(AnyType userObj)
 					sptr = Text::StrConcatC(sptr, UTF8STRC(" - "));
 					sptr = Text::StrInt32(sptr, (Int32)(j * PER_PAGE + PER_PAGE - 1));
 					me->lbPackList->RemoveItem((UIntOS)j);
-					me->lbPackList->AddItem(CSTRP(sbuff, sptr), 0);
+					me->lbPackList->AddItem(CSTRZP(sbuff, sptr), 0);
 
 				}
 			}
@@ -105,14 +105,14 @@ void __stdcall SSWR::AVIRead::AVIRFileAnalyseForm::OnTimerTick(AnyType userObj)
 				sptr = Text::StrInt32(sbuff, (Int32)j * PER_PAGE);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" - "));
 				sptr = Text::StrInt32(sptr, (Int32)(j * PER_PAGE + PER_PAGE - 1));
-				me->lbPackList->AddItem(CSTRP(sbuff, sptr), 0);
+				me->lbPackList->AddItem(CSTRZP(sbuff, sptr), 0);
 			}
 			if (j == i)
 			{
 				sptr = Text::StrInt32(sbuff, (Int32)j * PER_PAGE);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" - "));
 				sptr = Text::StrInt32(sptr, (Int32)(currCnt - 1));
-				me->lbPackList->AddItem(CSTRP(sbuff, sptr), 0);
+				me->lbPackList->AddItem(CSTRZP(sbuff, sptr), 0);
 				j++;
 			}
 

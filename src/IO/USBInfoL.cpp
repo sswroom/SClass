@@ -90,24 +90,24 @@ UIntOS IO::USBInfo::GetUSBList(NN<Data::ArrayListNN<USBInfo>> usbList)
 	IO::Path::PathType pt;
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("/sys/bus/usb/devices/"));
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 		{
 			if (sptr[0] != '.')
 			{
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/idVendor"));
-				clsData.idVendor = USBInfo_ReadI16(CSTRP(sbuff, sptr3));
+				clsData.idVendor = USBInfo_ReadI16(CSTRZP(sbuff, sptr3));
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/idProduct"));
-				clsData.idProduct = USBInfo_ReadI16(CSTRP(sbuff, sptr3));
+				clsData.idProduct = USBInfo_ReadI16(CSTRZP(sbuff, sptr3));
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/bcdDevice"));
-				clsData.bcdDevice = USBInfo_ReadI16(CSTRP(sbuff, sptr3));
+				clsData.bcdDevice = USBInfo_ReadI16(CSTRZP(sbuff, sptr3));
 				if (clsData.idVendor != 0)
 				{
 					{
 						sb.ClearStr();
 						sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/manufacturer"));
-						IO::FileStream fs(CSTRP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+						IO::FileStream fs(CSTRZP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 						if (!fs.IsError())
 						{
 							readSize = fs.Read(BYTEARR(cbuff).WithSize(250));
@@ -133,7 +133,7 @@ UIntOS IO::USBInfo::GetUSBList(NN<Data::ArrayListNN<USBInfo>> usbList)
 					
 					{
 						sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/product"));
-						IO::FileStream fs(CSTRP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+						IO::FileStream fs(CSTRZP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 						if (!fs.IsError())
 						{
 							readSize = fs.Read(BYTEARR(cbuff).WithSize(250));

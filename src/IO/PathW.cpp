@@ -360,7 +360,7 @@ UnsafeArray<WChar> IO::Path::GetFileExtW(UnsafeArray<WChar> fileBuff, UnsafeArra
 	}
 }
 
-UnsafeArray<UTF8Char> IO::Path::AppendPath(UnsafeArray<UTF8Char> path, UnsafeArray<UTF8Char> pathEnd, Text::CStringNN toAppend)
+UnsafeArray<UTF8Char> IO::Path::AppendPath(UnsafeArray<UTF8Char> path, UnsafeArray<UTF8Char> pathEnd, Text::CStringNZ toAppend)
 {
 	UTF8Char pathTmp[512];
 	UnsafeArray<UTF8Char> lastSep;
@@ -370,11 +370,11 @@ UnsafeArray<UTF8Char> IO::Path::AppendPath(UnsafeArray<UTF8Char> path, UnsafeArr
 	UIntOS j;
 	UInt32 i;
 	Int32 k;
-	if (toAppend.v[1] == ':' && toAppend.v[2] == '\\')
+	if (toAppend.leng >= 3 && toAppend.v[1] == ':' && toAppend.v[2] == '\\')
 	{
 		return toAppend.ConcatTo(path);
 	}
-	else if (toAppend.v[0] == '\\' && toAppend.v[1] == '\\')
+	else if (toAppend.leng >= 2 && toAppend.v[0] == '\\' && toAppend.v[1] == '\\')
 	{
 		return toAppend.ConcatTo(path);
 	}
@@ -414,7 +414,7 @@ UnsafeArray<UTF8Char> IO::Path::AppendPath(UnsafeArray<UTF8Char> path, UnsafeArr
 		if (Text::StrIndexOfChar(lastSep, '*') != INVALID_INDEX)
 		{
 		}
-		else if (IO::Path::GetPathType(CSTRP(path, pathEnd)) == PathType::Directory)
+		else if (IO::Path::GetPathType(CSTRZP(path, pathEnd)) == PathType::Directory)
 		{
 			lastSep = pathEnd;
 			*lastSep = '\\';
@@ -509,6 +509,8 @@ UnsafeArray<WChar> IO::Path::AppendPathW(UnsafeArray<WChar> path, UnsafeArray<co
 	UIntOS j;
 	UInt32 i;
 	Int32 k;
+	if (toAppend[0] == 0)
+		return path;
 	if (toAppend[1] == ':' && toAppend[2] == '\\')
 	{
 		return Text::StrConcat(path, toAppend);
@@ -647,13 +649,13 @@ Bool IO::Path::AppendPath(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8
 	UIntOS j;
 	UInt32 i;
 	Int32 k;
-	if (toAppend[1] == ':' && toAppend[2] == '\\')
+	if (toAppendLen >= 3 && toAppend[1] == ':' && toAppend[2] == '\\')
 	{
 		sb->ClearStr();
 		sb->AppendC(toAppend, toAppendLen);
 		return true;
 	}
-	else if (toAppend[0] == '\\' && toAppend[1] == '\\')
+	else if (toAppendLen >= 2 && toAppend[0] == '\\' && toAppend[1] == '\\')
 	{
 		sb->ClearStr();
 		sb->AppendC(toAppend, toAppendLen);
@@ -699,7 +701,7 @@ Bool IO::Path::AppendPath(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8
 		if (Text::StrIndexOfChar(lastSep, '*') != INVALID_INDEX)
 		{
 		}
-		else if (IO::Path::GetPathType(CSTRP(path, pathEnd)) == PathType::Directory)
+		else if (IO::Path::GetPathType(CSTRZP(path, pathEnd)) == PathType::Directory)
 		{
 			lastSep = pathEnd;
 			*lastSep = '\\';
@@ -788,7 +790,7 @@ Bool IO::Path::AppendPath(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8
 	}
 }
 
-Optional<IO::Path::FindFileSession> IO::Path::FindFile(Text::CStringNN path)
+Optional<IO::Path::FindFileSession> IO::Path::FindFile(Text::CStringNZ path)
 {
 	WChar wbuff[MAX_PATH];
 	NN<FindFileSession> sess;
@@ -967,6 +969,38 @@ Bool IO::Path::IsSymlink(Text::CStringNN path)
 	UInt32 attr = GetFileAttributesW(wptr.Ptr());
 	Text::StrDelNew(wptr);
 	return attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_REPARSE_POINT) != 0;
+}
+
+Bool IO::Path::PathExists(UnsafeArray<const UTF8Char> path, UIntOS pathLen)
+{
+	UnsafeArray<const WChar> wpath = Text::StrToWCharNew(path);
+	Bool exists = PathExistsW(wpath);
+	Text::StrDelNew(wpath);
+	return exists;
+}
+
+Bool IO::Path::PathExistsW(UnsafeArray<const WChar> path)
+{
+	return GetFileAttributesW(path.Ptr()) != INVALID_FILE_ATTRIBUTES;
+}
+
+UnsafeArray<WChar> IO::Path::GetFullPathW(UnsafeArray<WChar> buff, UnsafeArray<const WChar> path)
+{
+#ifdef _WIN32_WCE
+	return Text::StrConcat(buff, path);
+#else
+	DWORD size = GetFullPathNameW(path.Ptr(), 0, 0, 0);
+	if (size != 0)
+	{
+		DWORD length = GetFullPathNameW(path.Ptr(), size, buff.Ptr(), 0);
+		if (length != 0 && length < size)
+		{
+			return buff + (UIntOS)length;
+		}
+	}
+	buff[0] = 0;
+	return buff;
+#endif
 }
 
 Bool IO::Path::FileNameMatch(UnsafeArray<const UTF8Char> fileName, UIntOS fileNameLen, UnsafeArray<const UTF8Char> searchPattern, UIntOS patternLen)

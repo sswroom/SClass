@@ -20,7 +20,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("ACMEKey.pem"));
-	NEW_CLASSNN(acme, Net::ACMEClient(clif, CSTR("acme-staging-v02.api.letsencrypt.org"), 0, CSTRP(sbuff, sptr)));
+	NEW_CLASSNN(acme, Net::ACMEClient(clif, CSTR("acme-staging-v02.api.letsencrypt.org"), 0, CSTRZP(sbuff, sptr)));
 	NN<Net::ACMEConn> conn = acme->GetConn();
 	NN<Net::ACMEConn::Order> order;
 	if (conn->OrderNew(domain.v, domain.leng).SetTo(order))

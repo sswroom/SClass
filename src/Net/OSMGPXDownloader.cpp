@@ -48,15 +48,15 @@ void Net::OSMGPXDownloader::ItemAdded(NN<Net::RSSItem> item)
 
 	sptr = this->storeDir->ConcatTo(sbuff);
 	sptr = Text::String::OrEmpty(item->author)->ConcatTo(sptr);
-	pt = IO::Path::GetPathType(CSTRP(sbuff, sptr));
+	pt = IO::Path::GetPathType(CSTRZP(sbuff, sptr));
 	if (pt == IO::Path::PathType::Unknown)
 	{
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	}
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcat(sptr, gpxId);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".gpx"));
-	pt = IO::Path::GetPathType(CSTRP(sbuff, sptr));
+	pt = IO::Path::GetPathType(CSTRZP(sbuff, sptr));
 	if (pt == IO::Path::PathType::File)
 	{
 	}
@@ -76,8 +76,8 @@ void Net::OSMGPXDownloader::ItemAdded(NN<Net::RSSItem> item)
 
 		while (retryCnt-- > 0)
 		{
-			NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
-			cli = Net::HTTPClient::CreateConnect(sockf, 0, CSTRP(sbuff2, sptr2), Net::WebUtil::RequestMethod::HTTP_GET, true);
+			NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			cli = Net::HTTPClient::CreateConnect(sockf, 0, CSTRZP(sbuff2, sptr2), Net::WebUtil::RequestMethod::HTTP_GET, true);
 
 			totalSize = 0;
 			while (true)

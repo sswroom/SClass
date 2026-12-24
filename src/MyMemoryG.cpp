@@ -109,10 +109,10 @@ Int32 MemCheckError()
 		Int32 cnt = mcMemoryCnt;
 		IO::ConsoleWriter writer;
 		sptr = Data::Timestamp::Now().ToString(buff, "HH:mm:ss");
-		writer.Write(CSTRP(buff, sptr));
+		writer.Write(CSTRZP(buff, sptr));
 		writer.Write(CSTR(" Memory leaks occurs for "));
 		sptr = Text::StrInt32(buff, cnt);
-		writer.Write(CSTRP(buff, sptr));
+		writer.Write(CSTRZP(buff, sptr));
 		writer.WriteLine(CSTR(" times"));
 		found = true;
 	}

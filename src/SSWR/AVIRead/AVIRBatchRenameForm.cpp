@@ -27,7 +27,7 @@ void __stdcall SSWR::AVIRead::AVIRBatchRenameForm::OnRenameExtUpperClicked(AnyTy
 	sptr2 = sb.ConcatTo(sbuff2);
 	sptrEnd = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptrEnd)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptrEnd)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptrEnd))
@@ -72,7 +72,7 @@ void __stdcall SSWR::AVIRead::AVIRBatchRenameForm::OnRenameExtLowerClicked(AnyTy
 	sptr2 = sb.ConcatTo(sbuff2);
 	sptrEnd = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptrEnd)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptrEnd)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptrEnd))

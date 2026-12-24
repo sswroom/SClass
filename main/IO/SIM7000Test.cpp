@@ -23,7 +23,7 @@ void __stdcall OnUDPData(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 por
 	sptr = Net::SocketUtil::GetAddrName(sptr, addr, port).Or(sptr);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(", Size = "));
 	sptr = Text::StrUIntOS(sptr, data.GetSize());
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 }
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
@@ -140,7 +140,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 					if (sockf->DNSResolveIPDef("www.google.com", addr))
 					{
 						sptr = Net::SocketUtil::GetAddrName(sbuff, addr).Or(sbuff);
-						console->WriteLine(CSTRP(sbuff, sptr));
+						console->WriteLine(CSTRZP(sbuff, sptr));
 					}
 					else
 					{
@@ -212,7 +212,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 					if (sockf->DNSResolveIP(CSTR("www.google.com"), addr))
 					{
 						sptr = Net::SocketUtil::GetAddrName(sbuff, addr).Or(sbuff);
-						console->WriteLine(CSTRP(sbuff, sptr));
+						console->WriteLine(CSTRZP(sbuff, sptr));
 					}
 					else
 					{
@@ -237,7 +237,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 						if (sockf->DNSResolveIPDef("sswroom.no-ip.org", addr))
 						{
 							sptr = Net::SocketUtil::GetAddrName(sbuff, addr).Or(sbuff);
-							console->WriteLine(CSTRP(sbuff, sptr));
+							console->WriteLine(CSTRZP(sbuff, sptr));
 						}
 						else
 						{

@@ -20,7 +20,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	val->SetLn(val2);
 	console->WriteLine(CSTR("Step 2"));
 	sptr = val->ToString(sbuff);
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 
 	console.Delete();
 	val2.Delete();

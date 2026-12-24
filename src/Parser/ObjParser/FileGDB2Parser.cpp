@@ -116,7 +116,7 @@ Optional<IO::ParsedObject> Parser::ObjParser::FileGDB2Parser::ParseObject(NN<IO:
 			NEW_CLASSNN(db, DB::SharedReadingDB(fgdb));
 			sptr = pobj->GetSourceNameObj()->ConcatTo(sbuff);
 			i = Text::StrLastIndexOfC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
-			NEW_CLASSNN(layerColl, Map::MapLayerCollection(CSTRP(sbuff, sptr), CSTRP(&sbuff[i + 1], sptr)));
+			NEW_CLASSNN(layerColl, Map::MapLayerCollection(CSTRZP(sbuff, sptr), CSTRZP(&sbuff[i + 1], sptr)));
 			i = 0;
 			j = layers.GetCount();
 			while (i < j)

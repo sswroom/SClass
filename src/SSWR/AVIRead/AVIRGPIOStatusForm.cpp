@@ -61,7 +61,7 @@ SSWR::AVIRead::AVIRGPIOStatusForm::AVIRGPIOStatusForm(Optional<UI::GUIClientCont
 		while (i < j)
 		{
 			sptr2 = Text::StrUIntOS(sptr, i);
-			this->lvStatus->AddItem(CSTRP(sbuff, sptr2), 0);
+			this->lvStatus->AddItem(CSTRZP(sbuff, sptr2), 0);
 			states[i].pinMode = this->ctrl->GetPinMode(i);
 			states[i].isHigh = this->ctrl->IsPinHigh(i);
 			this->lvStatus->SetSubItem(i, 1, IO::GPIOControl::PinModeGetName(i, states[i].pinMode));

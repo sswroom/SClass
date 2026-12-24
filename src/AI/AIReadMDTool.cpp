@@ -94,7 +94,7 @@ Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 		{
 			if (pathType == IO::Path::PathType::File && Text::StrEndsWithC(fileName, (UIntOS)(fileNameEnd - fileName), UTF8STRC(".md")))
 			{
-				json.ArrayAddStr(CSTRP(fileName, fileNameEnd));
+				json.ArrayAddStr(CSTRZP(fileName, fileNameEnd));
 			}
 		}
 		IO::Path::FindFileClose(findSession);
@@ -162,7 +162,7 @@ Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 					if (Text::StrIndexOfICase(line.ToString(), keyword->v) != INVALID_INDEX)
 					{
 						json.ArrayBeginObject();
-						json.ObjectAddStr(CSTR("fileName"), CSTRP(fileNameBuff, fileNameEnd));
+						json.ObjectAddStr(CSTR("fileName"), CSTRZP(fileNameBuff, fileNameEnd));
 						json.ObjectAddUInt64(CSTR("lineNumber"), lineNumber);
 						json.ObjectAddStr(CSTR("line"), line.ToCString());
 						json.ObjectEnd();
@@ -178,7 +178,7 @@ Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 			if (line.GetLength() > 0 && Text::StrIndexOfICase(line.ToString(), keyword->v) != INVALID_INDEX)
 			{
 				json.ArrayBeginObject();
-				json.ObjectAddStr(CSTR("fileName"), CSTRP(fileNameBuff, fileNameEnd));
+				json.ObjectAddStr(CSTR("fileName"), CSTRZP(fileNameBuff, fileNameEnd));
 				json.ObjectAddUInt64(CSTR("lineNumber"), lineNumber);
 				json.ObjectAddStr(CSTR("line"), line.ToCString());
 				json.ObjectEnd();

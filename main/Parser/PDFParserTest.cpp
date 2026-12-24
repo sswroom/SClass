@@ -1413,7 +1413,7 @@ Int32 PDFAllTest()
 	NN<IO::Path::FindFileSession> sess;
 	NN<Media::ImageList> imgList;
 	Parser::FullParserList parsers;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sptr, sess, nullptr, pt, nullptr).SetTo(sptr2))
@@ -1421,7 +1421,7 @@ Int32 PDFAllTest()
 			if (pt == IO::Path::PathType::File)
 			{
 				//UIntOS imgCnt = 0;
-				if (parser.ParseFilePath(CSTRP(sbuff, sptr2)).SetTo(pobj))
+				if (parser.ParseFilePath(CSTRZP(sbuff, sptr2)).SetTo(pobj))
 				{
 					NN<Media::PDFDocument> pdf = NN<Media::PDFDocument>::ConvertFrom(pobj);
 					UIntOS i = 0;

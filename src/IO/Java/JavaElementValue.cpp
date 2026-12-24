@@ -217,7 +217,7 @@ Optional<IO::Java::JavaAnnotation> IO::Java::JavaElementValue::ParseAnnotation(N
 			{
 				NN<JavaType> type;
 				NN<JavaAnnotation> ann;
-				NEW_CLASSNN(type, JavaType(CSTRP(sbuff, sptr)));
+				NEW_CLASSNN(type, JavaType(CSTRZP(sbuff, sptr)));
 				NEW_CLASSNN(ann, JavaAnnotation(type, names, values));
 				annoPtr.Set(anno);
 				return ann;
@@ -241,7 +241,7 @@ Optional<IO::Java::JavaAnnotation> IO::Java::JavaElementValue::ParseAnnotation(N
 		{
 			NN<JavaType> type;
 			NN<JavaAnnotation> ann;
-			NEW_CLASSNN(type, JavaType(CSTRP(sbuff, sptr)));
+			NEW_CLASSNN(type, JavaType(CSTRZP(sbuff, sptr)));
 			NEW_CLASSNN(ann, JavaAnnotation(type, nullptr, nullptr));
 			annoPtr.Set(anno);
 			return ann;

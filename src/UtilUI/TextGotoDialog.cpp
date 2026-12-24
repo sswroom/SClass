@@ -68,7 +68,7 @@ void UtilUI::TextGotoDialog::SetLineNumber(UIntOS currLine)
 	UnsafeArray<UTF8Char> sptr;
 	this->currLine = currLine;
 	sptr = Text::StrUIntOS(sbuff, currLine);
-	this->txtLine->SetText(CSTRP(sbuff, sptr));
+	this->txtLine->SetText(CSTRZP(sbuff, sptr));
 }
 
 UIntOS UtilUI::TextGotoDialog::GetLineNumber()

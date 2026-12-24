@@ -146,24 +146,24 @@ UIntOS IO::USBInfo::GetUSBList(NN<Data::ArrayListNN<USBInfo>> usbList)
 		IO::Path::PathType pt;
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("Z:\\sys\\bus\\usb\\devices\\"));
 		sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-		if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+		if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 		{
 			while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 			{
 				if (sptr[0] != '.')
 				{
 					sptr2End = Text::StrConcatC(sptr2, UTF8STRC("\\idVendor"));
-					clsData.idVendor = USBInfo_ReadI16(CSTRP(sbuff, sptr2End));
+					clsData.idVendor = USBInfo_ReadI16(CSTRZP(sbuff, sptr2End));
 					sptr2End = Text::StrConcatC(sptr2, UTF8STRC("\\idProduct"));
-					clsData.idProduct = USBInfo_ReadI16(CSTRP(sbuff, sptr2End));
+					clsData.idProduct = USBInfo_ReadI16(CSTRZP(sbuff, sptr2End));
 					sptr2End = Text::StrConcatC(sptr2, UTF8STRC("\\bcdDevice"));
-					clsData.bcdDevice = USBInfo_ReadI16(CSTRP(sbuff, sptr2End));
+					clsData.bcdDevice = USBInfo_ReadI16(CSTRZP(sbuff, sptr2End));
 					if (clsData.idVendor != 0)
 					{
 						{
 							sb.ClearStr();
 							sptr2End = Text::StrConcatC(sptr2, UTF8STRC("\\manufacturer"));
-							IO::FileStream fs(CSTRP(sbuff, sptr2End), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+							IO::FileStream fs(CSTRZP(sbuff, sptr2End), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 							if (!fs.IsError())
 							{
 								readSize = fs.Read(BYTEARR(cbuff).WithSize(250));
@@ -189,7 +189,7 @@ UIntOS IO::USBInfo::GetUSBList(NN<Data::ArrayListNN<USBInfo>> usbList)
 						
 						{
 							sptr2End = Text::StrConcatC(sptr2, UTF8STRC("\\product"));
-							IO::FileStream fs(CSTRP(sbuff, sptr2End), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+							IO::FileStream fs(CSTRZP(sbuff, sptr2End), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 							if (!fs.IsError())
 							{
 								readSize = fs.Read(Data::ByteArray(cbuff, 250));

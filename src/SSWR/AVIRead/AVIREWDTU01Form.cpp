@@ -137,7 +137,7 @@ void __stdcall SSWR::AVIRead::AVIREWDTU01Form::OnTimerTick(AnyType userObj)
 		{
 			entry = me->dataMap.GetItemNoCheck(i);
 			sptr = Text::StrHexBytes(sbuff, entry->mac, 6, ':');
-			me->lvDevices->AddItem(CSTRP(sbuff, sptr), entry);
+			me->lvDevices->AddItem(CSTRZP(sbuff, sptr), entry);
 			if (entry->name.SetTo(s))
 			{
 				me->lvDevices->SetSubItem(i, 1, s);
@@ -145,7 +145,7 @@ void __stdcall SSWR::AVIRead::AVIREWDTU01Form::OnTimerTick(AnyType userObj)
 			macEntry = Net::MACInfo::GetMAC64Info(entry->mac64Int);
 			me->lvDevices->SetSubItem(i, 2, {macEntry->name, macEntry->nameLen});
 			sptr = Text::StrInt32(sbuff, entry->rssi);
-			me->lvDevices->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvDevices->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			if (entry->remark.SetTo(s))
 			{
 				me->lvDevices->SetSubItem(i, 4, s);

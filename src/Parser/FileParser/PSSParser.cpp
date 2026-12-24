@@ -116,7 +116,7 @@ Optional<IO::ParsedObject> Parser::FileParser::PSSParser::ParseFileHdr(NN<IO::St
 			while (true)
 			{
 				sptr2 = Text::StrConcatC(Text::StrInt32(sptr, stmId), UTF8STRC(".vob"));
-				NEW_CLASSNN(fd, IO::StmData::FileData(CSTRP(sbuff, sptr2), false));
+				NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(sbuff, sptr2), false));
 				if (fd->GetDataSize() <= 0)
 				{
 					fd.Delete();

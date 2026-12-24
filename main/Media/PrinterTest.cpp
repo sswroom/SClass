@@ -59,7 +59,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	{
 		if (Media::Printer::GetPrinterName(sbuff, i).SetTo(sptr))
 		{
-			console->WriteLine(CSTRP(sbuff, sptr));
+			console->WriteLine(CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}

@@ -100,11 +100,11 @@ void __stdcall SSWR::AVIRead::AVIRDNSClientForm::OnAnswerSelChg(AnyType userObj)
 			*sptr++ = ')';
 			*sptr = 0;
 		}
-		me->txtAnsType->SetText(CSTRP(sbuff, sptr));
+		me->txtAnsType->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, ans->recClass);
-		me->txtAnsClass->SetText(CSTRP(sbuff, sptr));
+		me->txtAnsClass->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ans->ttl);
-		me->txtAnsTTL->SetText(CSTRP(sbuff, sptr));
+		me->txtAnsTTL->SetText(CSTRZP(sbuff, sptr));
 		if (ans->rd.SetTo(s))
 		{
 			me->txtAnsRD->SetText(s->ToCString());
@@ -204,7 +204,7 @@ SSWR::AVIRead::AVIRDNSClientForm::AVIRDNSClientForm(Optional<UI::GUIClientContro
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Net::SocketUtil::GetAddrName(sbuff, addr).Or(sbuff);
-	this->txtServer->SetText(CSTRP(sbuff, sptr));
+	this->txtServer->SetText(CSTRZP(sbuff, sptr));
 }
 
 SSWR::AVIRead::AVIRDNSClientForm::~AVIRDNSClientForm()

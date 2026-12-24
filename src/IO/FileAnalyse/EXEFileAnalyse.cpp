@@ -832,9 +832,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::EXEFileAnalyse::GetFrame
 	NN<IO::FileAnalyse::FrameDetail> frame;
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(pack->fileOfst, pack->packSize));
 	sptr = PackTypeGetName(pack->packType).ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Type=")));
-	frame->AddText(0, CSTRP(sbuff, sptr));
+	frame->AddText(0, CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt64(Text::StrConcatC(sbuff, UTF8STRC("Size=")), pack->packSize);
-	frame->AddText(0, CSTRP(sbuff, sptr));
+	frame->AddText(0, CSTRZP(sbuff, sptr));
 
 	if (pack->packType == 0)
 	{
@@ -954,7 +954,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::EXEFileAnalyse::GetFrame
 		Data::DateTime dt;
 		dt.SetUnixTimestamp(ReadLUInt32(&packBuff[8]));
 		sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-		frame->AddField(8, 4, CSTR("TimeDateStamp"), CSTRP(sbuff, sptr));
+		frame->AddField(8, 4, CSTR("TimeDateStamp"), CSTRZP(sbuff, sptr));
 		frame->AddHex32(12, CSTR("PointerToSymbolTable"), ReadLUInt32(&packBuff[12]));
 		frame->AddUInt(16, 4, CSTR("NumberOfSymbols"), ReadLUInt32(&packBuff[16]));
 		frame->AddUInt(20, 2, CSTR("SizeOfOptionalHeader"), ReadLUInt16(&packBuff[20]));
@@ -1152,7 +1152,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::EXEFileAnalyse::GetFrame
 		Data::DateTime dt;
 		dt.SetUnixTimestamp(ReadLUInt32(&this->imageBuff[(UIntOS)pack->fileOfst + 4]));
 		sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-		frame->AddField(4, 4, CSTR("Timestamp"), CSTRP(sbuff, sptr));
+		frame->AddField(4, 4, CSTR("Timestamp"), CSTRZP(sbuff, sptr));
 		frame->AddUInt(8, 2, CSTR("VersionMajor"), ReadLUInt16(&this->imageBuff[(UIntOS)pack->fileOfst + 8]));
 		frame->AddUInt(10, 2, CSTR("VersionMinor"), ReadLUInt16(&this->imageBuff[(UIntOS)pack->fileOfst + 10]));
 		frame->AddStrS(12, 4, CSTR("Name"), &this->imageBuff[ReadLUInt32(&this->imageBuff[(UIntOS)pack->fileOfst + 12])]);
@@ -1184,7 +1184,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::EXEFileAnalyse::GetFrame
 		Data::DateTime dt;
 		dt.SetUnixTimestamp(ReadLUInt32(&this->imageBuff[(UIntOS)pack->fileOfst + 4]));
 		sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-		frame->AddField(4, 4, CSTR("Timestamp"), CSTRP(sbuff, sptr));
+		frame->AddField(4, 4, CSTR("Timestamp"), CSTRZP(sbuff, sptr));
 		frame->AddUInt(8, 4, CSTR("Forwarder Chain"), ReadLUInt32(&this->imageBuff[(UIntOS)pack->fileOfst + 8]));
 		frame->AddHex32(12, CSTR("Name RVA"), ReadLUInt32(&this->imageBuff[(UIntOS)pack->fileOfst + 12]));
 		frame->AddHex32(16, CSTR("Import Address Table RVA"), ReadLUInt32(&this->imageBuff[(UIntOS)pack->fileOfst + 16]));

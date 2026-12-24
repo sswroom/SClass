@@ -141,7 +141,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::UploadReq(NN<SSWR::Benchmar
 				Int64 t = dt.ToTicks();
 				sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 				sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Benchmark"));
-				IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+				IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = Text::StrConcatC(sptr, UTF8STRC("SBench_"));
 				sptrTmp = sptr;
@@ -152,7 +152,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::UploadReq(NN<SSWR::Benchmar
 				sptr = Text::StrInt64(sptr, t);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
 
-				IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				if (fs.IsError())
 				{
 					printf("Error in creating file\r\n");
@@ -194,7 +194,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 		sptr = IO::Path::AppendPath(path, sptr, CSTR("CPUInfo"));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrConcat(sptr, fileName);
-		IO::FileStream fs(CSTRP(path, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(path, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		fileSize = (UIntOS)fs.GetLength();
 		if (fileSize > 0)
 		{
@@ -227,7 +227,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 			{
 				sptr = IO::Path::GetProcessFileName(path).Or(path);
 				sptr = IO::Path::AppendPath(path, sptr, CSTR("X86CPUInfo.txt"));
-				IO::FileStream fs(CSTRP(path, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(path, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 
 				sptr = Text::StrInt32(fileName, cpuFamily);
 				*sptr++ = '\t';
@@ -287,18 +287,18 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 				Text::CStringNN nncpuModel;
 				if (cpuModel.SetTo(nncpuModel))
 				{
-					msg = CSTRP(fileName, fileNameEnd);
+					msg = CSTRZP(fileName, fileNameEnd);
 					nncpuModel.ConcatTo(Text::StrConcatC(fileName, UTF8STRC("Identified as ")));
 
 					sptr = IO::Path::GetProcessFileName(path).Or(path);
 					sptr = IO::Path::AppendPath(path, sptr, CSTR("CPUInfo"));
-					IO::Path::CreateDirectory(CSTRP(path, sptr));
+					IO::Path::CreateDirectory(CSTRZP(path, sptr));
 					*sptr++ = IO::Path::PATH_SEPERATOR;
 					sptr = nncpuModel.ConcatTo(sptr);
 
-					if (IO::Path::GetPathType(CSTRP(path, sptr)) == IO::Path::PathType::Unknown)
+					if (IO::Path::GetPathType(CSTRZP(path, sptr)) == IO::Path::PathType::Unknown)
 					{
-						IO::FileStream fs(CSTRP(path, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+						IO::FileStream fs(CSTRZP(path, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 						if (fileSize == fs.Write(Data::ByteArrayR(nnfileBuff, fileSize)))
 						{
 						}
@@ -310,12 +310,12 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 					dt.SetCurrTimeUTC();
 					sptr = IO::Path::GetProcessFileName(path).Or(path);
 					sptr = IO::Path::AppendPath(path, sptr, CSTR("CPUInfo"));
-					IO::Path::CreateDirectory(CSTRP(path, sptr));
+					IO::Path::CreateDirectory(CSTRZP(path, sptr));
 					*sptr++ = IO::Path::PATH_SEPERATOR;
 					sptr = Text::StrConcatC(sptr, UTF8STRC("Unknown_"));
 					sptr = Text::StrInt64(sptr, dt.ToTicks());
 
-					IO::FileStream fs(CSTRP(path, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+					IO::FileStream fs(CSTRZP(path, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 					if (fileSize == fs.Write(Data::ByteArrayR(nnfileBuff, fileSize)))
 					{
 						msg = CSTR("File uploaded successfully");
@@ -343,11 +343,11 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 	sbOut.AppendC(UTF8STRC("<tr><td>Model</td><td>Brand</td><td>Name</td><td>Archtecture</td></tr>\r\n"));
 	sptr = IO::Path::GetProcessFileName(path).Or(path);
 	sptr = IO::Path::AppendPath(path, sptr, CSTR("CPUInfo"));
-	IO::Path::CreateDirectory(CSTRP(path, sptr));
+	IO::Path::CreateDirectory(CSTRZP(path, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(path, sptr)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(path, sptr)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
@@ -372,7 +372,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 					sbOut.AppendC(UTF8STRC("\">"));
 					sbOut.AppendP(sptr, sptr2);
 					sbOut.AppendC(UTF8STRC("</a></td><td>"));
-					if (Manage::CPUDB::GetCPUSpec(CSTRP(sptr, sptr2)).SetTo(cpu))
+					if (Manage::CPUDB::GetCPUSpec(CSTRZP(sptr, sptr2)).SetTo(cpu))
 					{
 						sbOut.Append(Manage::CPUVendor::GetBrandName(cpu->brand));
 						sbOut.AppendC(UTF8STRC("</td><td>"));

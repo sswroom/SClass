@@ -271,7 +271,7 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRGISQueryForm::OnMouseMove(AnyType us
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrDouble(sbuff, d);
-		me->txtDist->SetText(CSTRP(sbuff, sptr));
+		me->txtDist->SetText(CSTRZP(sbuff, sptr));
 		if (currVec->InsideOrTouch(mapPos))
 		{
 			me->txtInside->SetText(CSTR("Inside"));
@@ -565,8 +565,8 @@ void SSWR::AVIRead::AVIRGISQueryForm::ShowLayerNames()
 	{
 		sbuff[0] = 0;
 		sptr = this->lyr->GetColumnName(sbuff, i).Or(sbuff);
-		this->lvInfo->AddItem(CSTRP(sbuff, sptr), 0);
-		this->cboObjName->AddItem(CSTRP(sbuff, sptr), 0);
+		this->lvInfo->AddItem(CSTRZP(sbuff, sptr), 0);
+		this->cboObjName->AddItem(CSTRZP(sbuff, sptr), 0);
 		i++;
 	}
 	if (this->nameCol < j)
@@ -665,13 +665,13 @@ void SSWR::AVIRead::AVIRGISQueryForm::SetQueryItem(UIntOS index)
 	this->txtShapeArea->SetText(sb.ToCString());
 
 	sptr = Text::StrDouble(sbuff, bounds.min.x);
-	this->txtMinX->SetText(CSTRP(sbuff, sptr));
+	this->txtMinX->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, bounds.min.y);
-	this->txtMinY->SetText(CSTRP(sbuff, sptr));
+	this->txtMinY->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, bounds.max.x);
-	this->txtMaxX->SetText(CSTRP(sbuff, sptr));
+	this->txtMaxX->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, bounds.max.y);
-	this->txtMaxY->SetText(CSTRP(sbuff, sptr));
+	this->txtMaxY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void SSWR::AVIRead::AVIRGISQueryForm::DownloadURL(NN<Text::String> url)

@@ -22,7 +22,7 @@ void __stdcall SSWR::AVIRead::AVIRImageUploaderForm::OnFileDrop(AnyType userObj,
 			me->items.Add(file);
 			j = me->lvStatus->AddItem(file->fileName, file);
 			sptr = Text::StrUInt64(sbuff, file->fileSize);
-			me->lvStatus->SetSubItem(j, 1, CSTRP(sbuff, sptr));
+			me->lvStatus->SetSubItem(j, 1, CSTRZP(sbuff, sptr));
 			me->lvStatus->SetSubItem(j, 2, CSTR("-"));
 		}
 		i++;

@@ -19,7 +19,7 @@ SSWR::AVIRead::AVIRSectorForm::AVIRSectorForm(Optional<UI::GUIClientControl> par
 	this->data = data;
 	this->core = core;
 	sptr = data->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Sector Viewer - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	this->SetFont(nullptr, 8.25, false);
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 

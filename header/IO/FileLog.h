@@ -25,10 +25,10 @@ namespace IO
 		void Init(LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat);
 	public:
 		FileLog(NN<Text::String> fileName, LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat);
-		FileLog(Text::CStringNN fileName, LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat);
+		FileLog(Text::CStringNZ fileName, LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat);
 		virtual ~FileLog();
 		virtual void LogClosed();
-		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev);
+		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev);
 	};
 }
 #endif

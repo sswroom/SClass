@@ -299,7 +299,7 @@ Bool Net::RTSPClient::GetOptions(Text::CStringNN url, NN<Data::ArrayListArr<cons
 			writer.WriteLine(CSTR(" RTSP/1.0"));
 			writer.Write(CSTR("CSeq: "));
 			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRP(sbuff, sptr));
+			writer.WriteLine(CSTRZP(sbuff, sptr));
 			writer.WriteLine(CSTR("User-Agent: RTSPClient"));
 			writer.WriteLine();
 		}
@@ -349,7 +349,7 @@ Optional<Net::SDPFile> Net::RTSPClient::GetMediaInfo(Text::CStringNN url)
 			writer.WriteLine(CSTR(" RTSP/1.0"));
 			writer.Write(CSTR("CSeq: "));
 			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRP(sbuff, sptr));
+			writer.WriteLine(CSTRZP(sbuff, sptr));
 			writer.WriteLine(CSTR("Content-Type: application/sdp"));
 			writer.WriteLine();
 		}
@@ -387,10 +387,10 @@ UnsafeArrayOpt<UTF8Char> Net::RTSPClient::SetupRTP(UnsafeArray<UTF8Char> sessIdO
 			writer.WriteLine(CSTR(" RTSP/1.0"));
 			writer.Write(CSTR("CSeq: "));
 			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRP(sbuff, sptr));
+			writer.WriteLine(CSTRZP(sbuff, sptr));
 			writer.Write(CSTR("Transport: "));
 			sptr = rtpChannel->GetTransportDesc(sbuff);
-			writer.WriteLine(CSTRP(sbuff, sptr));
+			writer.WriteLine(CSTRZP(sbuff, sptr));
 			writer.WriteLine();
 		}
 		buff = stm.GetBuff(buffSize);
@@ -424,7 +424,7 @@ Optional<IO::ParsedObject> Net::RTSPClient::ParseURL(NN<Net::TCPClientFactory> c
 		port = 554;
 	}
 
-	NEW_CLASSNN(cli, Net::RTSPClient(clif, CSTRP(sbuff, sptr), port, timeout));
+	NEW_CLASSNN(cli, Net::RTSPClient(clif, CSTRZP(sbuff, sptr), port, timeout));
 
 	NN<Net::SDPFile> sdp;
 	if (cli->GetMediaInfo(url).SetTo(sdp))
@@ -503,7 +503,7 @@ Bool Net::RTSPClient::Play(Text::CStringNN url, Text::CStringNN sessId)
 			writer.WriteLine(CSTR(" RTSP/1.0"));
 			writer.Write(CSTR("CSeq: "));
 			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRP(sbuff, sptr));
+			writer.WriteLine(CSTRZP(sbuff, sptr));
 			writer.Write(CSTR("Session: "));
 			writer.WriteLine(sessId);
 			writer.WriteLine();
@@ -542,7 +542,7 @@ Bool Net::RTSPClient::Close(Text::CStringNN url, Text::CStringNN sessId)
 			writer.WriteLine(CSTR(" RTSP/1.0"));
 			writer.Write(CSTR("CSeq: "));
 			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRP(sbuff, sptr));
+			writer.WriteLine(CSTRZP(sbuff, sptr));
 			writer.Write(CSTR("Session: "));
 			writer.WriteLine(sessId);
 			writer.WriteLine();

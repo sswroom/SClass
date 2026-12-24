@@ -561,7 +561,7 @@ UIntOS Map::MapEnv::AddLayer(Optional<Map::MapEnv::GroupItem> group, NN<Map::Map
 		NN<Map::MapLayerCollection> layerColl = NN<Map::MapLayerCollection>::ConvertFrom(layer);
 		sptr = layerColl->GetName()->ConcatTo(sbuff);
 		sptr2 = &sbuff[Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '\\') + 1];
-		NN<Map::MapEnv::GroupItem> grp = this->AddGroup(group, CSTRP(sptr2, sptr));
+		NN<Map::MapEnv::GroupItem> grp = this->AddGroup(group, CSTRZP(sptr2, sptr));
 
 		NN<Map::MapDrawLayer> layer;
 		UIntOS k;

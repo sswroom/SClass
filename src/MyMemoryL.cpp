@@ -298,7 +298,7 @@ Int32 MemCheckError()
 		sptr = Text::StrInt32(buff, mcMemoryCnt);
 		console = MemOpenWriter();
 		console->Write(CSTR("Memory leaks occurs for "));
-		console->Write(CSTRP(buff, sptr));
+		console->Write(CSTRZP(buff, sptr));
 		console->WriteLine(CSTR(" times"));
 		delete console;
 		found = true;

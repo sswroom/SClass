@@ -139,11 +139,11 @@ void Media::VideoRenderer::ProcessVideo(NN<ThreadStat> tstat, VideoBuff *vbuff, 
 			sptr = Text::StrConcatC(sptr, UTF8STRC("Snapshot"));
 			sptr = dt.ToString(sptr, "yyyyMMdd_HHmmssfff");
 			sptr = Text::StrConcatC(sptr, UTF8STRC(".png"));
-			Media::ImageList imgList(CSTRP(sbuff, sptr));
+			Media::ImageList imgList(CSTRZP(sbuff, sptr));
 			imgList.AddImage(simg, 0);
 			Exporter::PNGExporter exporter;
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
-			exporter.ExportFile(fs, CSTRP(sbuff, sptr), imgList, nullptr);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			exporter.ExportFile(fs, CSTRZP(sbuff, sptr), imgList, nullptr);
 			csconv.Delete();
 		}
 	}

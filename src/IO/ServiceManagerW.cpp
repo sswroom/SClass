@@ -30,7 +30,7 @@ IO::ServiceInfo::RunStatus ServiceManager_CurrentState2RunStatus(DWORD dwCurrent
 
 IntOS IO::ServiceManager::ServiceComparator::Compare(NN<ServiceItem> a, NN<ServiceItem> b) const
 {
-	return a->name->CompareTo(b->name);
+	return a->name->CompareToZ(b->name);
 }
 
 IO::ServiceManager::ServiceManager()

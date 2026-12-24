@@ -1249,10 +1249,10 @@ Bool DB::SQLGenerator::GenCreateDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStrin
 		{
 			sql->AppendCmdC(CSTR(" CHARACTER SET "));
 			sptr = DB::DBUtil::SDBCharset(sbuff, nncollation->charset, SQLType::MySQL);
-			sql->AppendCmdC(CSTRP(sbuff, sptr));
+			sql->AppendCmdC(CSTRZP(sbuff, sptr));
 			sql->AppendCmdC(CSTR(" COLLATE "));
 			sptr = DB::DBUtil::SDBCollation(sbuff, nncollation, SQLType::MySQL);
-			sql->AppendCmdC(CSTRP(sbuff, sptr));
+			sql->AppendCmdC(CSTRZP(sbuff, sptr));
 		}
 	}
 	return true;

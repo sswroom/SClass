@@ -27,10 +27,10 @@ void __stdcall SSWR::AVIRead::AVIRWebSite48IdolForm::OnRequestPageClicked(AnyTyp
 		{
 			item = itemList.GetItemNoCheck(i);
 			sptr = Text::StrInt32(sbuff, item->id);
-			me->lvItems->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lvItems->AddItem(CSTRZP(sbuff, sptr), 0);
 			dt.SetTicks(item->recTime);
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			me->lvItems->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvItems->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			sb.ClearStr();
 			Net::WebSite::WebSite48IdolControl::Title2DisplayName(item->title, sb);
 			me->lvItems->SetSubItem(i, 2, sb.ToCString());

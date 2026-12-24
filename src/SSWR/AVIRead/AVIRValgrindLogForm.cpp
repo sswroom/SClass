@@ -46,7 +46,7 @@ void __stdcall SSWR::AVIRead::AVIRValgrindLogForm::OnLeakSelChg(AnyType userObj)
 		{
 			stack = leak->stacks.GetItemNoCheck(i);
 			sptr = Text::StrHexVal64V(Text::StrConcatC(sbuff, UTF8STRC("0x")), stack->address);
-			k = me->lvLeakDetail->AddItem(CSTRP(sbuff, sptr), stack);
+			k = me->lvLeakDetail->AddItem(CSTRZP(sbuff, sptr), stack);
 			me->lvLeakDetail->SetSubItem(k, 1, stack->funcName);
 			if (stack->source.SetTo(s))
 			{
@@ -75,7 +75,7 @@ void __stdcall SSWR::AVIRead::AVIRValgrindLogForm::OnErrorSelChg(AnyType userObj
 		{
 			stack = err->stacks.GetItemNoCheck(i);
 			sptr = Text::StrHexVal64V(Text::StrConcatC(sbuff, UTF8STRC("0x")), stack->address);
-			k = me->lvErrorDetail->AddItem(CSTRP(sbuff, sptr), stack);
+			k = me->lvErrorDetail->AddItem(CSTRZP(sbuff, sptr), stack);
 			me->lvErrorDetail->SetSubItem(k, 1, stack->funcName);
 			if (stack->source.SetTo(s))
 			{
@@ -87,7 +87,7 @@ void __stdcall SSWR::AVIRead::AVIRValgrindLogForm::OnErrorSelChg(AnyType userObj
 		Text::StringBuilderUTF8 sb;
 		me->lvErrorDetail->AddItem(CSTR(""), 0);
 		sptr = Text::StrHexVal64V(Text::StrConcatC(sbuff, UTF8STRC("0x")), err->accessAddress);
-		k = me->lvErrorDetail->AddItem(CSTRP(sbuff, sptr), 0);
+		k = me->lvErrorDetail->AddItem(CSTRZP(sbuff, sptr), 0);
 		switch (err->addrType)
 		{
 		case IO::ValgrindLog::AddressType::NoAddress:
@@ -116,7 +116,7 @@ void __stdcall SSWR::AVIRead::AVIRValgrindLogForm::OnErrorSelChg(AnyType userObj
 			{
 				stack = err->allocStacks.GetItemNoCheck(i);
 				sptr = Text::StrHexVal64V(Text::StrConcatC(sbuff, UTF8STRC("0x")), stack->address);
-				k = me->lvErrorDetail->AddItem(CSTRP(sbuff, sptr), stack);
+				k = me->lvErrorDetail->AddItem(CSTRZP(sbuff, sptr), stack);
 				me->lvErrorDetail->SetSubItem(k, 1, stack->funcName);
 				if (stack->source.SetTo(s))
 				{
@@ -141,21 +141,21 @@ Bool SSWR::AVIRead::AVIRValgrindLogForm::LoadFile(NN<Text::String> file)
 		this->log.Delete();
 		this->log = log;
 		sptr = Text::StrUIntOS(sbuff, log->GetPPID());
-		this->txtPPID->SetText(CSTRP(sbuff, sptr));
+		this->txtPPID->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, log->GetMainPID());
-		this->txtPID->SetText(CSTRP(sbuff, sptr));
+		this->txtPID->SetText(CSTRZP(sbuff, sptr));
 		this->txtVersion->SetText(Text::String::OrEmpty(log->GetVersion())->ToCString());
 		this->txtCommandLine->SetText(Text::String::OrEmpty(log->GetCommandLine())->ToCString());
 		sptr = Text::StrUInt32(sbuff, log->GetBlocksInUse());
-		this->txtBlocksInUse->SetText(CSTRP(sbuff, sptr));
+		this->txtBlocksInUse->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt64(sbuff, log->GetBytesInUse());
-		this->txtBytesInUse->SetText(CSTRP(sbuff, sptr));
+		this->txtBytesInUse->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, log->GetBlocksAllocs());
-		this->txtBlocksAllocs->SetText(CSTRP(sbuff, sptr));
+		this->txtBlocksAllocs->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, log->GetBlocksFrees());
-		this->txtBlocksFrees->SetText(CSTRP(sbuff, sptr));
+		this->txtBlocksFrees->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt64(sbuff, log->GetBytesAllocs());
-		this->txtBytesAllocs->SetText(CSTRP(sbuff, sptr));
+		this->txtBytesAllocs->SetText(CSTRZP(sbuff, sptr));
 
 		this->lvError->ClearItems();
 		this->lvErrorDetail->ClearItems();

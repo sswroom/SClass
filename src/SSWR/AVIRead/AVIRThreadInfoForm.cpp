@@ -189,11 +189,11 @@ void __stdcall SSWR::AVIRead::AVIRThreadInfoForm::OnThreadContext(NN<Manage::Thr
 	{
 		currAddr = tracer.GetCurrentAddr();
 		sptr = Text::StrHexVal64(sbuff, currAddr);
-		i = me->lvStack->AddItem(CSTRP(sbuff, sptr), 0, 0);
+		i = me->lvStack->AddItem(CSTRZP(sbuff, sptr), 0, 0);
 		if (symbol->ResolveName(sbuff, currAddr).SetTo(sptr))
 		{
 			j = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '\\');
-			me->lvStack->SetSubItem(i, 1, CSTRP(&sbuff[j + 1], sptr));
+			me->lvStack->SetSubItem(i, 1, CSTRZP(&sbuff[j + 1], sptr));
 		}
 		if (!tracer.GoToNextLevel())
 			break;
@@ -486,36 +486,36 @@ void __stdcall SSWR::AVIRead::AVIRThreadInfoForm::OnThreadContext(NN<Manage::Thr
 	{
 		sbuff[0] = 0;
 		sptr = context->GetRegister(i, sbuff, buff, bitCnt).Or(sbuff);
-		k = me->lvContext->AddItem(CSTRP(sbuff, sptr), 0);
+		k = me->lvContext->AddItem(CSTRZP(sbuff, sptr), 0);
 		if (bitCnt == 8)
 		{
 			sptr = Text::StrHexByte(sbuff, buff[0]);
-			me->lvContext->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvContext->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		}
 		else if (bitCnt == 16)
 		{
 			sptr = Text::StrHexVal16(sbuff, ReadLUInt16(buff));
-			me->lvContext->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvContext->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		}
 		else if (bitCnt == 32)
 		{
 			sptr = Text::StrHexVal32(sbuff, ReadLUInt32(buff));
-			me->lvContext->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvContext->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		}
 		else if (bitCnt == 64)
 		{
 			sptr = Text::StrHexVal64(sbuff, ReadLUInt64(buff));
-			me->lvContext->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvContext->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		}
 		else if (bitCnt == 128)
 		{
 			sptr = Text::StrHexVal64(Text::StrHexVal64(sbuff, ReadLUInt64(buff)), ReadLUInt64(&buff[8]));
-			me->lvContext->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvContext->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		}
 		else if (bitCnt == 80)
 		{
 			sptr = Text::StrDouble(sbuff, (Double)*(LDouble*)&buff[0]);
-			me->lvContext->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvContext->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -568,17 +568,17 @@ SSWR::AVIRead::AVIRThreadInfoForm::AVIRThreadInfoForm(Optional<UI::GUIClientCont
 
 	startAddr = thread.GetStartAddress();
 	sptr = Text::StrUInt32(sbuff, threadId);
-	this->txtThreadId->SetText(CSTRP(sbuff, sptr));
+	this->txtThreadId->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal64(sbuff, startAddr);
-	this->txtStartAddr->SetText(CSTRP(sbuff, sptr));
+	this->txtStartAddr->SetText(CSTRZP(sbuff, sptr));
 	if (symbol->ResolveName(sbuff, startAddr).SetTo(sptr))
 	{
 		i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '\\');
-		this->txtStartName->SetText(CSTRP(&sbuff[i + 1], sptr));
+		this->txtStartName->SetText(CSTRZP(&sbuff[i + 1], sptr));
 	}
 	if (thread.GetName(sbuff).SetTo(sptr))
 	{
-		this->txtThreadName->SetText(CSTRP(sbuff, sptr));
+		this->txtThreadName->SetText(CSTRZP(sbuff, sptr));
 	}
 
 	this->tpContext = this->tcMain->AddTabPage(CSTR("Context"));

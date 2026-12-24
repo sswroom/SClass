@@ -109,13 +109,13 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 	else
 	{
 		sptr = Text::StrUInt32(sbuff, hdr[5]);
-		exef->AddProp(CSTR("Endianness"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Endianness"), CSTRZP(sbuff, sptr));
 		readInt64 = TReadLInt64;
 		readInt32 = TReadLInt32;
 		readInt16 = TReadLInt16;
 	}
 	sptr = Text::StrUInt32(sbuff, hdr[6]);
-	exef->AddProp(CSTR("Format Version"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("Format Version"), CSTRZP(sbuff, sptr));
 	switch (hdr[7])
 	{
 	case 0:
@@ -171,7 +171,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 		break;
 	default:
 		sptr = Text::StrHexByte(Text::StrConcatC(sbuff, UTF8STRC("0x")), hdr[7]);
-		exef->AddProp(CSTR("OS ABI"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("OS ABI"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	switch (readInt16(&hdr[16]))
@@ -190,7 +190,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 		break;
 	default:
 		sptr = Text::StrUInt32(sbuff, (UInt16)readInt16(&hdr[16]));
-		exef->AddProp(CSTR("Type"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Type"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	switch (readInt16(&hdr[18]))
@@ -245,11 +245,11 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 		break;
 	default:
 		sptr = Text::StrUInt32(sbuff, (UInt16)readInt16(&hdr[18]));
-		exef->AddProp(CSTR("Machine"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Machine"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	sptr = Text::StrUInt32(sbuff, (UInt32)readInt32(&hdr[20]));
-	exef->AddProp(CSTR("Version"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("Version"), CSTRZP(sbuff, sptr));
 	UInt32 phSize;
 	UInt32 phCnt;
 	UInt32 shSize;
@@ -267,25 +267,25 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 		shSize = (UInt16)readInt16(&hdr[46]);
 		shCnt = (UInt16)readInt16(&hdr[48]);
 		sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), entryPt);
-		exef->AddProp(CSTR("Entry Point"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Entry Point"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), pht);
-		exef->AddProp(CSTR("Program Header Table"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Program Header Table"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), sht);
-		exef->AddProp(CSTR("Section Header Table"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Section Header Table"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), (UInt32)readInt32(&hdr[36]));
-		exef->AddProp(CSTR("Flags"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Flags"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, (UInt16)readInt16(&hdr[40]));
-		exef->AddProp(CSTR("Header Size"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Header Size"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, phSize);
-		exef->AddProp(CSTR("Program Header Table Entry Size"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Program Header Table Entry Size"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, phCnt);
-		exef->AddProp(CSTR("Program Header Table Entry Count"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Program Header Table Entry Count"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, shSize);
-		exef->AddProp(CSTR("Section Header Table Entry Size"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Section Header Table Entry Size"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, shCnt);
-		exef->AddProp(CSTR("Section Header Table Entry Count"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Section Header Table Entry Count"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, secNameInd = (UInt16)readInt16(&hdr[50]));
-		exef->AddProp(CSTR("Section Name Index"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Section Name Index"), CSTRZP(sbuff, sptr));
 
 		if (phSize >= 32)
 		{
@@ -302,72 +302,72 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				switch ((UInt32)readInt32(&progHdr[j]))
 				{
 				case 0:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("0 (Null)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("0 (Null)"));
 					break;
 				case 1:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("1 (Load)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("1 (Load)"));
 					break;
 				case 2:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("2 (Dynamic)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("2 (Dynamic)"));
 					break;
 				case 3:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("3 (Interp)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("3 (Interp)"));
 					break;
 				case 4:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("4 (Note)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("4 (Note)"));
 					break;
 				case 5:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("5 (ShLib)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("5 (ShLib)"));
 					break;
 				case 6:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("6 (PHdr)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("6 (PHdr)"));
 					break;
 				default:
 					sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&progHdr[j]));
-					exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 					break;
 				}
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Offset"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&progHdr[j + 4]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Virtual Address"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&progHdr[j + 8]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Physical Address"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&progHdr[j + 12]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" File Size"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&progHdr[j + 16]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Memory Size"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&progHdr[j + 20]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Flags"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&progHdr[j + 24]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Align"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&progHdr[j + 28]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				i++;
 				j += phSize;
@@ -396,7 +396,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Name Offset"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&secHdr[j + 0]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				if (progHdr.GetSize() > 0)
 				{
@@ -404,7 +404,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 					sptr = Text::StrUIntOS(sptr, i);
 					sptr = Text::StrConcatC(sptr, UTF8STRC(" Name Offset"));
 					sptr2 = &progHdr[readInt32(&secHdr[j + 0])];
-					exef->AddProp(CSTRP(sbuff, sptr), Text::CStringNN(UnsafeArray<const UTF8Char>(sptr2), Text::StrCharCnt(sptr2)));
+					exef->AddProp(CSTRZP(sbuff, sptr), Text::CStringNN(UnsafeArray<const UTF8Char>(sptr2), Text::StrCharCnt(sptr2)));
 				}
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
@@ -413,62 +413,62 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				switch ((UInt32)readInt32(&secHdr[j + 4]))
 				{
 				case 0:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("0 (Null)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("0 (Null)"));
 					break;
 				case 1:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("1 (Program Data)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("1 (Program Data)"));
 					break;
 				case 2:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("2 (Symbol Table)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("2 (Symbol Table)"));
 					break;
 				case 3:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("3 (String Table)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("3 (String Table)"));
 					break;
 				case 4:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("4 (Relocation Entries with addends)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("4 (Relocation Entries with addends)"));
 					break;
 				case 5:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("5 (Symbol Hash Table)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("5 (Symbol Hash Table)"));
 					break;
 				case 6:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("6 (Dynamic Linking Info)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("6 (Dynamic Linking Info)"));
 					break;
 				case 7:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("7 (Notes)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("7 (Notes)"));
 					break;
 				case 8:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("8 (Program space with no data)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("8 (Program space with no data)"));
 					break;
 				case 9:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("9 (Relocation Entries)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("9 (Relocation Entries)"));
 					break;
 				case 10:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("10 (ShLib)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("10 (ShLib)"));
 					break;
 				case 11:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("11 (Dynamic Linker Symbol Table)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("11 (Dynamic Linker Symbol Table)"));
 					break;
 				case 14:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("14 (Array of Constructors)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("14 (Array of Constructors)"));
 					break;
 				case 15:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("15 (Array of Destructors)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("15 (Array of Destructors)"));
 					break;
 				case 16:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("16 (Array of Pre-constructors)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("16 (Array of Pre-constructors)"));
 					break;
 				case 17:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("17 (Section Group)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("17 (Section Group)"));
 					break;
 				case 18:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("18 (Extended Section Indices)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("18 (Extended Section Indices)"));
 					break;
 				case 19:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("19 (Number of defined types)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("19 (Number of defined types)"));
 					break;
 				default:
 					sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&secHdr[j + 4]));
-					exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 					break;
 				}
 
@@ -476,49 +476,49 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Flags"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&secHdr[j + 8]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Virtual Address"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&secHdr[j + 12]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Offset"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&secHdr[j + 16]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Size"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&secHdr[j + 20]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Associated Section"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&secHdr[j + 24]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Extra info"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&secHdr[j + 28]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Align"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&secHdr[j + 32]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Entry Size"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&secHdr[j + 36]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				if (progHdr.GetSize() > 0)
 				{
@@ -543,7 +543,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 							{
 								tmpVal = (UInt32)readInt32(&symTab[l]);
 								sptr2 = Text::Cpp::CppDemangler::ToFuncName(sbuff2, &strTab[tmpVal]);
-								exef->AddExportFunc(CSTRP(sbuff2, sptr2));
+								exef->AddExportFunc(CSTRZP(sbuff2, sptr2));
 							}
 							else
 							{
@@ -613,7 +613,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 									sptr2 = Text::StrConcatC(sptr2, UTF8STRC(" (TLS)"));
 									break;
 								}
-								exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+								exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 							}
 
 							k++;
@@ -636,25 +636,25 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 		shSize = (UInt16)readInt16(&hdr[58]);
 		shCnt = (UInt16)readInt16(&hdr[60]);
 		sptr = Text::StrHexVal64(Text::StrConcatC(sbuff, UTF8STRC("0x")), entryPt);
-		exef->AddProp(CSTR("Entry Point"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Entry Point"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal64(Text::StrConcatC(sbuff, UTF8STRC("0x")), pht);
-		exef->AddProp(CSTR("Program Header Table"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Program Header Table"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal64(Text::StrConcatC(sbuff, UTF8STRC("0x")), sht);
-		exef->AddProp(CSTR("Section Header Table"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Section Header Table"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), (UInt32)readInt32(&hdr[48]));
-		exef->AddProp(CSTR("Flags"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Flags"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, (UInt16)readInt16(&hdr[52]));
-		exef->AddProp(CSTR("Header Size"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Header Size"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, phSize);
-		exef->AddProp(CSTR("Program Header Table Entry Size"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Program Header Table Entry Size"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, phCnt);
-		exef->AddProp(CSTR("Program Header Table Entry Count"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Program Header Table Entry Count"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, shSize);
-		exef->AddProp(CSTR("Section Header Table Entry Size"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Section Header Table Entry Size"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, shCnt);
-		exef->AddProp(CSTR("Section Header Table Entry Count"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Section Header Table Entry Count"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, secNameInd = (UInt16)readInt16(&hdr[62]));
-		exef->AddProp(CSTR("Section Name Index"), CSTRP(sbuff, sptr));
+		exef->AddProp(CSTR("Section Name Index"), CSTRZP(sbuff, sptr));
 
 		if (phSize >= 56)
 		{
@@ -671,29 +671,29 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				switch ((UInt32)readInt32(&progHdr[j]))
 				{
 				case 0:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("0 (Null)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("0 (Null)"));
 					break;
 				case 1:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("1 (Load)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("1 (Load)"));
 					break;
 				case 2:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("2 (Dynamic)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("2 (Dynamic)"));
 					break;
 				case 3:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("3 (Interp)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("3 (Interp)"));
 					break;
 				case 4:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("4 (Note)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("4 (Note)"));
 					break;
 				case 5:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("5 (ShLib)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("5 (ShLib)"));
 					break;
 				case 6:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("6 (PHdr)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("6 (PHdr)"));
 					break;
 				default:
 					sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&progHdr[j]));
-					exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 					break;
 				}
 
@@ -701,43 +701,43 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Flags"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&progHdr[j + 4]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Offset"));
 				sptr2 = Text::StrHexVal64(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt64)readInt64(&progHdr[j + 8]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Virtual Address"));
 				sptr2 = Text::StrHexVal64(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt64)readInt64(&progHdr[j + 16]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Physical Address"));
 				sptr2 = Text::StrHexVal64(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt64)readInt64(&progHdr[j + 24]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" File Size"));
 				sptr2 = Text::StrInt64(sbuff2, readInt64(&progHdr[j + 32]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Memory Size"));
 				sptr2 = Text::StrInt64(sbuff2, readInt32(&progHdr[j + 40]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Program Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Align"));
 				sptr2 = Text::StrInt64(sbuff2, readInt64(&progHdr[j + 48]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				i++;
 				j += phSize;
@@ -767,7 +767,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Name Offset"));
 				sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&secHdr[j + 0]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				if (progHdr.GetSize() > 0)
 				{
@@ -775,7 +775,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 					sptr = Text::StrUIntOS(sptr, i);
 					sptr = Text::StrConcatC(sptr, UTF8STRC(" Name Offset"));
 					sptr2 = &progHdr[readInt32(&secHdr[j + 0])];
-					exef->AddProp(CSTRP(sbuff, sptr), Text::CStringNN(UnsafeArray<const UTF8Char>(sptr2), Text::StrCharCnt(sptr2)));
+					exef->AddProp(CSTRZP(sbuff, sptr), Text::CStringNN(UnsafeArray<const UTF8Char>(sptr2), Text::StrCharCnt(sptr2)));
 				}
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
@@ -784,62 +784,62 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				switch ((UInt32)readInt32(&secHdr[j + 4]))
 				{
 				case 0:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("0 (Null)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("0 (Null)"));
 					break;
 				case 1:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("1 (Program Data)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("1 (Program Data)"));
 					break;
 				case 2:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("2 (Symbol Table)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("2 (Symbol Table)"));
 					break;
 				case 3:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("3 (String Table)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("3 (String Table)"));
 					break;
 				case 4:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("4 (Relocation Entries with addends)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("4 (Relocation Entries with addends)"));
 					break;
 				case 5:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("5 (Symbol Hash Table)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("5 (Symbol Hash Table)"));
 					break;
 				case 6:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("6 (Dynamic Linking Info)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("6 (Dynamic Linking Info)"));
 					break;
 				case 7:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("7 (Notes)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("7 (Notes)"));
 					break;
 				case 8:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("8 (Program space with no data)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("8 (Program space with no data)"));
 					break;
 				case 9:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("9 (Relocation Entries)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("9 (Relocation Entries)"));
 					break;
 				case 10:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("10 (ShLib)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("10 (ShLib)"));
 					break;
 				case 11:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("11 (Dynamic Linker Symbol Table)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("11 (Dynamic Linker Symbol Table)"));
 					break;
 				case 14:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("14 (Array of Constructors)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("14 (Array of Constructors)"));
 					break;
 				case 15:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("15 (Array of Destructors)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("15 (Array of Destructors)"));
 					break;
 				case 16:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("16 (Array of Pre-constructors)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("16 (Array of Pre-constructors)"));
 					break;
 				case 17:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("17 (Section Group)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("17 (Section Group)"));
 					break;
 				case 18:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("18 (Extended Section Indices)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("18 (Extended Section Indices)"));
 					break;
 				case 19:
-					exef->AddProp(CSTRP(sbuff, sptr), CSTR("19 (Number of defined types)"));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTR("19 (Number of defined types)"));
 					break;
 				default:
 					sptr2 = Text::StrHexVal32(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt32)readInt32(&secHdr[j + 4]));
-					exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+					exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 					break;
 				}
 
@@ -847,49 +847,49 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Flags"));
 				sptr2 = Text::StrHexVal64(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt64)readInt64(&secHdr[j + 8]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Virtual Address"));
 				sptr2 = Text::StrHexVal64(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt64)readInt64(&secHdr[j + 16]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Offset"));
 				sptr2 = Text::StrHexVal64(Text::StrConcatC(sbuff2, UTF8STRC("0x")), (UInt64)readInt64(&secHdr[j + 24]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Size"));
 				sptr2 = Text::StrUInt64(sbuff2, (UInt64)readInt64(&secHdr[j + 32]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Associated Section"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&secHdr[j + 40]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Extra info"));
 				sptr2 = Text::StrUInt32(sbuff2, (UInt32)readInt32(&secHdr[j + 44]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Align"));
 				sptr2 = Text::StrUInt64(sbuff2, (UInt64)readInt64(&secHdr[j + 48]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Section Header "));
 				sptr = Text::StrUIntOS(sptr, i);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" Entry Size"));
 				sptr2 = Text::StrUInt64(sbuff2, (UInt64)readInt64(&secHdr[j + 56]));
-				exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 				if (progHdr.GetSize() > 0)
 				{
@@ -927,7 +927,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 							{
 								tmpVal = (UInt32)readInt32(&symTab[l]);
 								sptr2 = Text::Cpp::CppDemangler::ToFuncName(sbuff2, &strTab[tmpVal]);
-								exef->AddExportFunc(CSTRP(sbuff2, sptr2));
+								exef->AddExportFunc(CSTRZP(sbuff2, sptr2));
 							}
 							thisAddr = (UInt64)readInt64(&symTab[l + 8]);
 							thisSize = (UInt64)readInt64(&symTab[l + 16]);
@@ -942,7 +942,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 										funcBuff.ChangeSizeAndIgnoreData((UIntOS)thisSize);
 									}
 									fd->GetRealData(thisAddr, (UIntOS)thisSize, funcBuff);
-									//exef->AddFunc(CSTRP(sbuff2, sptr2), thisAddr, thisSize, funcBuff);
+									//exef->AddFunc(CSTRZP(sbuff2, sptr2), thisAddr, thisSize, funcBuff);
 								}
 							}
 
@@ -1012,7 +1012,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ELFParser::ParseFileHdr(NN<IO::St
 								sptr2 = Text::StrConcatC(sptr2, UTF8STRC(" (TLS)"));
 								break;
 							}
-							exef->AddProp(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+							exef->AddProp(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 
 							k++;
 							l += 24;

@@ -282,7 +282,7 @@ void __stdcall SSWR::AVIRead::AVIRLDAPExplorerForm::OnObjectsDblClk(AnyType user
 	}
 	else
 	{
-		UIntOS j = me->lbPath->AddItem(CSTRP(sbuff, sptr), 0);
+		UIntOS j = me->lbPath->AddItem(CSTRZP(sbuff, sptr), 0);
 		me->lbPath->SetSelectedIndex(j);
 	}
 }

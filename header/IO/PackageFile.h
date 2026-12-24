@@ -29,7 +29,7 @@ namespace IO
 
 	public:
 		PackageFile(NN<Text::String> fileName);
-		PackageFile(Text::CStringNN fileName);
+		PackageFile(Text::CStringNZ fileName);
 		virtual ~PackageFile();
 
 		virtual IO::ParserType GetParserType() const;

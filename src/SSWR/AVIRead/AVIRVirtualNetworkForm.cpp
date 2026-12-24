@@ -17,7 +17,7 @@ void __stdcall SSWR::AVIRead::AVIRVirtualNetworkForm::OnRandomMACClicked(AnyType
 	mac[0] = (UInt8)((mac[0] & 0xfc) | 2);
 	UTF8Char buff[18];
 	UnsafeArray<UTF8Char> end = Text::StrHexBytes(buff, mac, 6, ':');
-	me->txtMAC->SetText(CSTRP(buff, end));
+	me->txtMAC->SetText(CSTRZP(buff, end));
 }
 
 void __stdcall SSWR::AVIRead::AVIRVirtualNetworkForm::OnCalculatedMACClicked(AnyType userObj)
@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRVirtualNetworkForm::OnCalculatedMACClicked(Any
 	mac[5] ^= 1;
 	UTF8Char buff[18];
 	UnsafeArray<UTF8Char> end = Text::StrHexBytes(buff, mac, 6, ':');
-	me->txtMAC->SetText(CSTRP(buff, end));
+	me->txtMAC->SetText(CSTRZP(buff, end));
 }
 
 void __stdcall SSWR::AVIRead::AVIRVirtualNetworkForm::OnStartClicked(AnyType userObj)
@@ -210,7 +210,7 @@ SSWR::AVIRead::AVIRVirtualNetworkForm::AVIRVirtualNetworkForm(Optional<UI::GUICl
 			if (adapter->GetName(buff).SetTo(end) && end != buff)
 			{
 				this->adapters.Add(adapter);
-				this->cboNetworkAdapter->AddItem(CSTRP(buff, end), adapter);
+				this->cboNetworkAdapter->AddItem(CSTRZP(buff, end), adapter);
 				continue;
 			}
 		}

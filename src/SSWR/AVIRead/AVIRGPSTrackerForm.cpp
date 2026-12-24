@@ -60,41 +60,41 @@ void __stdcall SSWR::AVIRead::AVIRGPSTrackerForm::OnTimerTick(AnyType userObj)
 		Sync::MutexUsage mutUsage(me->recMut);
 		dt.SetInstant(me->recCurr.recTime);
 		sptr = dt.ToStringNoZone(sbuff);
-		me->txtGPSTime->SetText(CSTRP(sbuff, sptr));
+		me->txtGPSTime->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->recCurr.pos.GetLat());
-		me->txtLatitude->SetText(CSTRP(sbuff, sptr));
+		me->txtLatitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->recCurr.pos.GetLon());
-		me->txtLongitude->SetText(CSTRP(sbuff, sptr));
+		me->txtLongitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->recCurr.altitude);
-		me->txtAltitude->SetText(CSTRP(sbuff, sptr));
+		me->txtAltitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->recCurr.speed);
-		me->txtSpeed->SetText(CSTRP(sbuff, sptr));
+		me->txtSpeed->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->recCurr.heading);
-		me->txtHeading->SetText(CSTRP(sbuff, sptr));
+		me->txtHeading->SetText(CSTRZP(sbuff, sptr));
 		if (me->recCurr.valid)
 			me->txtGPSValid->SetText(CSTR("Valid"));
 		else
 			me->txtGPSValid->SetText(CSTR("Invalid"));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateUsed);
-		me->txtNSateUsed->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateUsed->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateUsedGPS);
-		me->txtNSateUsedGPS->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateUsedGPS->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateUsedSBAS);
-		me->txtNSateUsedSBAS->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateUsedSBAS->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateUsedGLO);
-		me->txtNSateUsedGLO->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateUsedGLO->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateViewGPS);
-		me->txtNSateViewGPS->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateViewGPS->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateViewGLO);
-		me->txtNSateViewGLO->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateViewGLO->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateViewGA);
-		me->txtNSateViewGA->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateViewGA->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateViewQZSS);
-		me->txtNSateViewQZSS->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateViewQZSS->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->recCurr.nSateViewBD);
-		me->txtNSateViewBD->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateViewBD->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->dist);
-		me->txtDistance->SetText(CSTRP(sbuff, sptr));
+		me->txtDistance->SetText(CSTRZP(sbuff, sptr));
 
 		me->lvSate->ClearItems();
 		UIntOS i = 0;
@@ -102,15 +102,15 @@ void __stdcall SSWR::AVIRead::AVIRGPSTrackerForm::OnTimerTick(AnyType userObj)
 		{
 			me->lvSate->AddItem(Map::LocationService::SateTypeGetName(me->recSates[i].sateType), 0);
 			sptr = Text::StrUInt16(sbuff, me->recSates[i].prn);
-			me->lvSate->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvSate->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, me->recSates[i].elev);
-			me->lvSate->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			me->lvSate->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, me->recSates[i].azimuth);
-			me->lvSate->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvSate->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			if (me->recSates[i].snr >= 0)
 			{
 				sptr = Text::StrInt16(sbuff, me->recSates[i].snr);
-				me->lvSate->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+				me->lvSate->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			}
 			i++;
 		}

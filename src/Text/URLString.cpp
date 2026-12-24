@@ -238,7 +238,7 @@ UnsafeArrayOpt<UTF8Char> Text::URLString::AppendURLPath(UnsafeArray<UTF8Char> sb
 			Text::StrReplace(sbuff, '/', '\\');
 			return sptr;
 		}
-		IO::Path::PathType pt = IO::Path::GetPathType(CSTRP(sbuff, sbuffEnd));
+		IO::Path::PathType pt = IO::Path::GetPathType(CSTRZP(sbuff, sbuffEnd));
 		if (pt != IO::Path::PathType::Unknown)
 		{
 			return IO::Path::AppendPath(sbuff, sbuffEnd, path);

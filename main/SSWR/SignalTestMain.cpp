@@ -12,7 +12,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("SignalTestS.txt"));
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		fs.Write(CSTR("Start").ToByteArray());
 	}
 	console.WriteLine(CSTR("SignalTest Started"));
@@ -21,7 +21,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("SignalTestE.txt"));
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		fs.Write(CSTR("Ended").ToByteArray());
 	}
 	return 0;

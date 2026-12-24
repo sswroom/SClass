@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRCodeProjectForm::OnItemSelected(AnyType userOb
 				env->InitEnvStatus(status);
 				status->AddGlobalDef(CSTR("__STDC__"), CSTR("0"));
 				status->AddGlobalDef(CSTR("__cplusplus"), CSTR("201103"));
-				parser->ParseFile(CSTRP(sbuff, sptr), errMsgs, status);
+				parser->ParseFile(CSTRZP(sbuff, sptr), errMsgs, status);
 				if (errMsgs.GetCount() > 0)
 				{
 					sb.AppendC(UTF8STRC("Parse Error:\r\n"));
@@ -64,7 +64,7 @@ void __stdcall SSWR::AVIRead::AVIRCodeProjectForm::OnItemSelected(AnyType userOb
 				NEW_CLASSNN(status, Text::Cpp::CppParseStatus(me->proj->GetSourceNameObj()));
 				env->InitEnvStatus(status);
 				status->AddGlobalDef(CSTR("__STDC__"), CSTR("1"));
-				parser->ParseFile(CSTRP(sbuff, sptr), errMsgs, status);
+				parser->ParseFile(CSTRZP(sbuff, sptr), errMsgs, status);
 				if (errMsgs.GetCount() == 0)
 				{
 					me->DisplayStatus(sb, status);

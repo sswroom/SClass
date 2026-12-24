@@ -74,7 +74,7 @@ Text::CString IO::StmData::BufferedStreamData::GetShortName() const
 	return this->stmData->GetShortName();
 }
 
-void IO::StmData::BufferedStreamData::SetFullName(Text::CStringNN fullName)
+void IO::StmData::BufferedStreamData::SetFullName(Text::CStringNZ fullName)
 {
 	this->stmData->SetFullName(fullName);
 }

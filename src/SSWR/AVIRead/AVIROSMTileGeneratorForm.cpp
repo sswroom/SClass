@@ -229,9 +229,9 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileNa
 	json.ObjectAddStr(CSTR("format"), formatName);
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr = Text::StrUIntOS(sbuff, (UIntOS)minLevel);
-	json.ObjectAddStr(CSTR("minzoom"), CSTRP(sbuff, sptr));
+	json.ObjectAddStr(CSTR("minzoom"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, (UIntOS)maxLevel);
-	json.ObjectAddStr(CSTR("maxzoom"), CSTRP(sbuff, sptr));
+	json.ObjectAddStr(CSTR("maxzoom"), CSTRZP(sbuff, sptr));
 	json.ObjectAddStr(CSTR("scale"), CSTR("1.000000"));
 	json.ObjectBeginArray(CSTR("bounds"));
 	json.ArrayAddFloat64(minLon);
@@ -268,7 +268,7 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileNa
 			sptr = Text::StrUIntOS(sbuff, level);
 			*sptr++ = '/';
 			*sptr = 0;
-			success = zip.AddDir(CSTRP(sbuff, sptr), now, now, now, 0);
+			success = zip.AddDir(CSTRZP(sbuff, sptr), now, now, now, 0);
 			Int32 x = x1;
 			while (success && x <= x2)
 			{
@@ -277,7 +277,7 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileNa
 				sptr = Text::StrInt32(sptr, x);
 				*sptr++ = '/';
 				*sptr = 0;
-				success = zip.AddDir(CSTRP(sbuff, sptr), now, now, now, 0);
+				success = zip.AddDir(CSTRZP(sbuff, sptr), now, now, now, 0);
 				Int32 y = y1;
 				while (success && y <= y2)
 				{
@@ -371,7 +371,7 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileNa
 						*sptr++ = '/';
 						sptr = Text::StrInt32(sptr, y);
 						sptr = extension.ConcatTo(sptr);
-						success = zip.AddFile(CSTRP(path, sptr), imageStream.GetBuff(), (UIntOS)imageStream.GetLength(), now, now, now, Data::Compress::Deflater::CompLevel::NoCompression, 0);
+						success = zip.AddFile(CSTRZP(path, sptr), imageStream.GetBuff(), (UIntOS)imageStream.GetLength(), now, now, now, Data::Compress::Deflater::CompLevel::NoCompression, 0);
 					}
 					y++;
 				}
@@ -419,8 +419,8 @@ SSWR::AVIRead::AVIROSMTileGeneratorForm::AVIROSMTileGeneratorForm(Optional<UI::G
 	{
 		UTF8Char sbuff[16];
 		UnsafeArray<UTF8Char> sptr = Text::StrUIntOS(sbuff, i);
-		this->cboMinLevel->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)i);
-		this->cboMaxLevel->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)i);
+		this->cboMinLevel->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)i);
+		this->cboMaxLevel->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)i);
 		i++;
 	}
 	this->cboMinLevel->SetSelectedIndex(0);

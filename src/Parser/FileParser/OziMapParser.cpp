@@ -279,7 +279,7 @@ Optional<IO::ParsedObject> Parser::FileParser::OziMapParser::ParseFileHdr(NN<IO:
 			sptr = fd->GetFullFileName()->ConcatTo(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, nnfileName->ToCString());
 			{
-				IO::StmData::FileData imgFd(CSTRP(sbuff, sptr), false);
+				IO::StmData::FileData imgFd(CSTRZP(sbuff, sptr), false);
 				imgList = Optional<Media::ImageList>::ConvertFrom(parsers->ParseFileType(imgFd, IO::ParserType::ImageList));
 			}
 
@@ -293,7 +293,7 @@ Optional<IO::ParsedObject> Parser::FileParser::OziMapParser::ParseFileHdr(NN<IO:
 					Data::ArrayListNN<Media::StaticImage> prevList;
 					Media::ImagePreviewTool::CreatePreviews(nnimgList, prevList, 640);
 					NEW_CLASSNN(shimg, Media::SharedImage(nnimgList, prevList));
-					NEW_CLASSNN(vimg, Math::Geometry::VectorImage(gcs->GetSRID(), shimg, Math::Coord2DDbl(0, 0), Math::Coord2DDbl(imgW, imgH), Math::Coord2DDbl(imgW, imgH), false, CSTRP(sbuff, sptr), 0, 0));
+					NEW_CLASSNN(vimg, Math::Geometry::VectorImage(gcs->GetSRID(), shimg, Math::Coord2DDbl(0, 0), Math::Coord2DDbl(imgW, imgH), Math::Coord2DDbl(imgW, imgH), false, CSTRZP(sbuff, sptr), 0, 0));
 					vimg->SetCoordinates(tl, tr, br, bl);
 					UIntOS i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
 					NN<Text::String> s = Text::String::New(&sbuff[i + 1], (UIntOS)(sptr - &sbuff[i + 1]));

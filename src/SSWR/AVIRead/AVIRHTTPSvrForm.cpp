@@ -180,7 +180,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPSvrForm::OnStartClick(AnyType userObj)
 		NN<Net::WebServer::HTTPDirectoryHandler> dirHdlr;
 		NN<Net::WebServer::WebListener> svr;
 		NEW_CLASSNN(dirHdlr, Net::WebServer::HTTPDirectoryHandler(sb.ToCString(), me->chkAllowBrowse->IsChecked(), cacheSize, true));
-		NEW_CLASSNN(svr, Net::WebServer::WebListener(me->core->GetTCPClientFactory(), ssl, dirHdlr, port, 120, 2, Sync::ThreadUtil::GetThreadCnt(), CSTRP(sbuff, sptr), me->chkAllowProxy->IsChecked(), (Net::WebServer::KeepAlive)me->cboKeepAlive->GetSelectedItem().GetIntOS(), false));
+		NEW_CLASSNN(svr, Net::WebServer::WebListener(me->core->GetTCPClientFactory(), ssl, dirHdlr, port, 120, 2, Sync::ThreadUtil::GetThreadCnt(), CSTRZP(sbuff, sptr), me->chkAllowProxy->IsChecked(), (Net::WebServer::KeepAlive)me->cboKeepAlive->GetSelectedItem().GetIntOS(), false));
 		if (svr->IsError())
 		{
 			valid = false;
@@ -332,37 +332,37 @@ void __stdcall SSWR::AVIRead::AVIRHTTPSvrForm::OnTimerTick(AnyType userObj)
 		{
 			me->lastStatus.currConn = status.currConn;
 			sptr = Text::StrUInt32(sbuff, status.currConn);
-			me->txtConnCurr->SetText(CSTRP(sbuff, sptr));
+			me->txtConnCurr->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->lastStatus.connCnt != status.connCnt)
 		{
 			me->lastStatus.connCnt = status.connCnt;
 			sptr = Text::StrUInt32(sbuff, status.connCnt);
-			me->txtConnTotal->SetText(CSTRP(sbuff, sptr));
+			me->txtConnTotal->SetText(CSTRZP(sbuff, sptr));
 		}
 		sptr = Text::StrUInt64(sbuff, status.totalRead - me->lastStatus.totalRead);
-		me->txtDataRateR->SetText(CSTRP(sbuff, sptr));
+		me->txtDataRateR->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt64(sbuff, status.totalWrite - me->lastStatus.totalWrite);
-		me->txtDataRateW->SetText(CSTRP(sbuff, sptr));
+		me->txtDataRateW->SetText(CSTRZP(sbuff, sptr));
 		if (me->lastStatus.totalRead != status.totalRead)
 		{
 			me->lastStatus.totalRead = status.totalRead;
 			sptr = Text::StrUInt64(sbuff, status.totalRead);
-			me->txtDataTotalR->SetText(CSTRP(sbuff, sptr));
+			me->txtDataTotalR->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->lastStatus.totalWrite != status.totalWrite)
 		{
 			me->lastStatus.totalWrite = status.totalWrite;
 			sptr = Text::StrUInt64(sbuff, status.totalWrite);
-			me->txtDataTotalW->SetText(CSTRP(sbuff, sptr));
+			me->txtDataTotalW->SetText(CSTRZP(sbuff, sptr));
 		}
 		sptr = Text::StrUInt32(sbuff, status.reqCnt - me->lastStatus.reqCnt);
-		me->txtReqRate->SetText(CSTRP(sbuff, sptr));
+		me->txtReqRate->SetText(CSTRZP(sbuff, sptr));
 		if (me->lastStatus.reqCnt != status.reqCnt)
 		{
 			me->lastStatus.reqCnt = status.reqCnt;
 			sptr = Text::StrUInt32(sbuff, status.reqCnt);
-			me->txtReqTotal->SetText(CSTRP(sbuff, sptr));
+			me->txtReqTotal->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 
@@ -503,13 +503,13 @@ SSWR::AVIRead::AVIRHTTPSvrForm::AVIRHTTPSvrForm(Optional<UI::GUIClientControl> p
 		sbuff[i] = 0;
 		sptr = &sbuff[i];
 	}
-	this->txtDocDir = ui->NewTextBox(this->grpParam, CSTRP(sbuff, sptr));
+	this->txtDocDir = ui->NewTextBox(this->grpParam, CSTRZP(sbuff, sptr));
 	this->txtDocDir->SetRect(108, 32, 500, 23, false);
 	this->lblLogDir = ui->NewLabel(this->grpParam, CSTR("Log Path"));
 	this->lblLogDir->SetRect(8, 56, 100, 23, false);
 	sbuff[i] = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(&sbuff[i+1], UTF8STRC("log"));
-	this->txtLogDir = ui->NewTextBox(this->grpParam, CSTRP(sbuff, sptr));
+	this->txtLogDir = ui->NewTextBox(this->grpParam, CSTRZP(sbuff, sptr));
 	this->txtLogDir->SetRect(108, 56, 500, 23, false);
 	this->lblSSL = ui->NewLabel(this->grpParam, CSTR("SSL"));
 	this->lblSSL->SetRect(8, 80, 100, 23, false);
@@ -523,7 +523,7 @@ SSWR::AVIRead::AVIRHTTPSvrForm::AVIRHTTPSvrForm(Optional<UI::GUIClientControl> p
 	this->lblWorkerCnt = ui->NewLabel(this->grpParam, CSTR("Worker Count"));
 	this->lblWorkerCnt->SetRect(8, 104, 100, 23, false);
 	sptr = Text::StrUIntOS(sbuff, Sync::ThreadUtil::GetThreadCnt());
-	this->txtWorkerCnt = ui->NewTextBox(this->grpParam, CSTRP(sbuff, sptr));
+	this->txtWorkerCnt = ui->NewTextBox(this->grpParam, CSTRZP(sbuff, sptr));
 	this->txtWorkerCnt->SetRect(108, 104, 100, 23, false);
 	this->lblAllowBrowse = ui->NewLabel(this->grpParam, CSTR("Directory Browsing"));
 	this->lblAllowBrowse->SetRect(8, 128, 100, 23, false);
@@ -655,7 +655,7 @@ void SSWR::AVIRead::AVIRHTTPSvrForm::SetPort(Int32 port)
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt32(sbuff, port);
-	this->txtPort->SetText(CSTRP(sbuff, sptr));
+	this->txtPort->SetText(CSTRZP(sbuff, sptr));
 }
 
 void SSWR::AVIRead::AVIRHTTPSvrForm::SetDocPath(Text::CStringNN docPath)

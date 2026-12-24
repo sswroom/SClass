@@ -13,7 +13,7 @@ void __stdcall SSWR::SHPConv::SHPConvCurrFilterForm::OnAddClicked(AnyType userOb
 		UnsafeArray<UTF8Char> sptr;
 		me->filters->Add(filter);
 		sptr = filter->ToString(sbuff);
-		me->lbFilters->AddItem(CSTRP(sbuff, sptr), filter);
+		me->lbFilters->AddItem(CSTRZP(sbuff, sptr), filter);
 	}
 }
 
@@ -69,7 +69,7 @@ SSWR::SHPConv::SHPConvCurrFilterForm::SHPConvCurrFilterForm(Optional<UI::GUIClie
 	{
 		filter = this->filters->GetItemNoCheck(i);
 		sptr = filter->ToString(sbuff);
-		this->lbFilters->AddItem(CSTRP(sbuff, sptr), filter);
+		this->lbFilters->AddItem(CSTRZP(sbuff, sptr), filter);
 		i++;
 	}
 }

@@ -54,7 +54,7 @@ void __stdcall SSWR::AVIRead::AVIRSetDPIForm::OnDPIChanged(AnyType userObj, UInt
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrDouble(sbuff, UIntOS2Double(newVal) * 0.1);
-	me->lblDPIV->SetText(CSTRP(sbuff, sptr));
+	me->lblDPIV->SetText(CSTRZP(sbuff, sptr));
 	me->UpdatePreview();
 }
 
@@ -71,7 +71,7 @@ void __stdcall SSWR::AVIRead::AVIRSetDPIForm::On1xClicked(AnyType userObj)
 	UnsafeArray<UTF8Char> sptr;
 	sbuff[0] = 0;
 	sptr = me->lblDPIV->GetText(sbuff).Or(sbuff);
-	me->txtDesktopDPI->SetText(CSTRP(sbuff, sptr));
+	me->txtDesktopDPI->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRSetDPIForm::OnLaptopClicked(AnyType userObj)
@@ -146,9 +146,9 @@ void SSWR::AVIRead::AVIRSetDPIForm::UpdatePreview()
 				if (currX >= lastX + 20)
 				{
 					sptr = Text::StrInt32(sbuff, currV);
-					sz = gimg->GetTextSize(f, CSTRP(sbuff, sptr));
+					sz = gimg->GetTextSize(f, CSTRZP(sbuff, sptr));
 					gimg->DrawLine(currX, 0, currX, UIntOS2Double(usz.y) - sz.y, p);
-					gimg->DrawString(Math::Coord2DDbl(currX - sz.x * 0.5, UIntOS2Double(usz.y) - sz.y), CSTRP(sbuff, sptr), f, b);
+					gimg->DrawString(Math::Coord2DDbl(currX - sz.x * 0.5, UIntOS2Double(usz.y) - sz.y), CSTRZP(sbuff, sptr), f, b);
 					lastX = currX;
 				}
 				currV++;
@@ -225,10 +225,10 @@ SSWR::AVIRead::AVIRSetDPIForm::AVIRSetDPIForm(Optional<UI::GUIClientControl> par
 
 	Double v = ui->GetMagnifyRatio(this->GetHMonitor());
 	sptr = Text::StrDouble(sbuff, v);
-	this->txtMagnifyRatio->SetText(CSTRP(sbuff, sptr));
+	this->txtMagnifyRatio->SetText(CSTRZP(sbuff, sptr));
 	v = this->core->GetMonitorDDPI(this->GetHMonitor());
 	sptr = Text::StrDouble(sbuff, v);
-	this->txtDesktopDPI->SetText(CSTRP(sbuff, sptr));
+	this->txtDesktopDPI->SetText(CSTRZP(sbuff, sptr));
 	OnDPIChanged(this, this->hsbDPI->GetPos());
 }
 
@@ -245,9 +245,9 @@ void SSWR::AVIRead::AVIRSetDPIForm::OnMonitorChanged()
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrDouble(sbuff, ddpi);
-	this->txtDesktopDPI->SetText(CSTRP(sbuff, sptr));
+	this->txtDesktopDPI->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, r);
-	this->txtMagnifyRatio->SetText(CSTRP(sbuff, sptr));
+	this->txtMagnifyRatio->SetText(CSTRZP(sbuff, sptr));
 	this->hsbDPI->SetPos((UIntOS)Double2IntOS(hdpi * 10));
 	this->SetDPI(hdpi, ddpi);
 	OnDPIChanged(this, this->hsbDPI->GetPos());

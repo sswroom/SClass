@@ -845,7 +845,7 @@ SSWR::AVIRead::AVIRImageForm::AVIRImageForm(Optional<UI::GUIClientControl> paren
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = imgList->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Image Form - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	this->SetFormState(UI::GUIForm::FS_MAXIMIZED);
 
 	this->core = core;
@@ -907,7 +907,7 @@ SSWR::AVIRead::AVIRImageForm::AVIRImageForm(Optional<UI::GUIClientControl> paren
 	while (i < j)
 	{
 		sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Image")), i);
-		this->lbImages->AddItem(CSTRP(sbuff, sptr), 0);
+		this->lbImages->AddItem(CSTRZP(sbuff, sptr), 0);
 		i++;
 	}
 	if (j > 0)
@@ -944,7 +944,7 @@ void SSWR::AVIRead::AVIRImageForm::EventMenuClicked(UInt16 cmdId)
 				UTF8Char sbuff[512];
 				UnsafeArray<UTF8Char> sptr;
 				sptr = imgList->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Image Form - ")));
-				this->SetText(CSTRP(sbuff, sptr));
+				this->SetText(CSTRZP(sbuff, sptr));
 			}
 		}
 		break;

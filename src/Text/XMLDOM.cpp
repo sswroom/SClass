@@ -962,12 +962,12 @@ UnsafeArrayOpt<UTF8Char> Text::XMLDocument::ParseNode(NN<XMLNode> parentNode, Un
 					{
 						if (!xmlNameEn.SetTo(nnxmlNameEn) || !xmlValSt.SetTo(nnxmlValSt))
 						{
-							NEW_CLASSNN(attr, XMLAttrib(CSTRP(nnxmlNameSt, currPtr), nullptr));
+							NEW_CLASSNN(attr, XMLAttrib(CSTRZP(nnxmlNameSt, currPtr), nullptr));
 							node->AddAttrib(attr);
 						}
 						else
 						{
-							NEW_CLASSNN(attr, XMLAttrib(CSTRP(nnxmlNameSt, nnxmlNameEn), CSTRP(nnxmlValSt, currPtr)));
+							NEW_CLASSNN(attr, XMLAttrib(CSTRZP(nnxmlNameSt, nnxmlNameEn), CSTRZP(nnxmlValSt, currPtr)));
 							node->AddAttrib(attr);
 						}
 					}
@@ -982,7 +982,7 @@ UnsafeArrayOpt<UTF8Char> Text::XMLDocument::ParseNode(NN<XMLNode> parentNode, Un
 					{
 						xmlValEn = currPtr;
 
-						NEW_CLASSNN(attr, XMLAttrib(CSTRP(nnxmlNameSt, nnxmlNameEn), CSTRP(nnxmlValSt, xmlValEn)));
+						NEW_CLASSNN(attr, XMLAttrib(CSTRZP(nnxmlNameSt, nnxmlNameEn), CSTRZP(nnxmlValSt, xmlValEn)));
 						node->AddAttrib(attr);
 
 						xmlNameSt = nullptr;
@@ -1036,7 +1036,7 @@ UnsafeArrayOpt<UTF8Char> Text::XMLDocument::ParseNode(NN<XMLNode> parentNode, Un
 					{
 						xmlValEn = currPtr;
 
-						NEW_CLASSNN(attr, XMLAttrib(CSTRP(nnxmlNameSt, nnxmlNameEn), CSTRP(nnxmlValSt, xmlValEn)));
+						NEW_CLASSNN(attr, XMLAttrib(CSTRZP(nnxmlNameSt, nnxmlNameEn), CSTRZP(nnxmlValSt, xmlValEn)));
 						node->AddAttrib(attr);
 
 						xmlNameSt = nullptr;
@@ -1063,7 +1063,7 @@ UnsafeArrayOpt<UTF8Char> Text::XMLDocument::ParseNode(NN<XMLNode> parentNode, Un
 					{
 						if (xmlNameSt.SetTo(nnxmlNameSt) && xmlNameEn.SetTo(nnxmlNameEn))
 						{
-							NEW_CLASSNN(attr, XMLAttrib(CSTRP(nnxmlNameSt, nnxmlNameEn), nullptr));
+							NEW_CLASSNN(attr, XMLAttrib(CSTRZP(nnxmlNameSt, nnxmlNameEn), nullptr));
 							node->AddAttrib(attr);
 							xmlNameSt = nullptr;
 						}
@@ -1138,7 +1138,7 @@ UnsafeArrayOpt<UTF8Char> Text::XMLDocument::ParseNode(NN<XMLNode> parentNode, Un
 					{
 						if (optnode.SetTo(node))
 						{
-							NEW_CLASSNN(attr, XMLAttrib(CSTRP(nnxmlNameSt, nnxmlNameEn), nullptr));
+							NEW_CLASSNN(attr, XMLAttrib(CSTRZP(nnxmlNameSt, nnxmlNameEn), nullptr));
 							node->AddAttrib(attr);
 						}
 
@@ -1276,7 +1276,7 @@ Bool Text::XMLDocument::ParseBuff(NN<Text::EncodingFactory> encFact, UnsafeArray
 						while (src < attValEnd)
 							*dest++ = *src++;
 						*dest = 0;
-						Text::Encoding enc(encFact->GetCodePage(CSTRP(sbuff, dest)));
+						Text::Encoding enc(encFact->GetCodePage(CSTRZP(sbuff, dest)));
 						docLeng = enc.CountUTF8Chars(buff, size);
 						newDoc = MemAllocArr(UTF8Char, docLeng + 1);
 						enc.UTF8FromBytes(newDoc, buff, size, 0);
@@ -1322,7 +1322,7 @@ Bool Text::XMLDocument::ParseBuff(NN<Text::EncodingFactory> encFact, UnsafeArray
 						while (src < attValEnd)
 							*dest++ = *src++;
 						*dest = 0;
-						Text::Encoding enc(encFact->GetCodePage(CSTRP(sbuff, dest)));
+						Text::Encoding enc(encFact->GetCodePage(CSTRZP(sbuff, dest)));
 						this->docLeng = enc.CountUTF8Chars(buff, size);
 						newDoc = MemAllocArr(UTF8Char, docLeng + 1);
 						enc.UTF8FromBytes(newDoc, buff, size, 0);

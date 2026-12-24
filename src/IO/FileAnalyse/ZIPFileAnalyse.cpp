@@ -541,13 +541,13 @@ void IO::FileAnalyse::ZIPFileAnalyse::ParseExtraTag(NN<IO::FileAnalyse::FrameDet
 				{
 					t = ReadLUInt64(&tagData[k]);
 					sptr = Data::Timestamp::FromFILETIME(&t, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-					frame->AddUInt64Name(k, 8, CSTR("File last modification time"), t, CSTRP(sbuff, sptr));
+					frame->AddUInt64Name(k, 8, CSTR("File last modification time"), t, CSTRZP(sbuff, sptr));
 					t = ReadLUInt64(&tagData[k + 8]);
 					sptr = Data::Timestamp::FromFILETIME(&t, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-					frame->AddUInt64Name(k + 8, 8, CSTR("File last access time"), t, CSTRP(sbuff, sptr));
+					frame->AddUInt64Name(k + 8, 8, CSTR("File last access time"), t, CSTRZP(sbuff, sptr));
 					t = ReadLUInt64(&tagData[k + 16]);
 					sptr = Data::Timestamp::FromFILETIME(&t, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-					frame->AddUInt64Name(k + 16, 8, CSTR("File creation time"), t, CSTRP(sbuff, sptr));
+					frame->AddUInt64Name(k + 16, 8, CSTR("File creation time"), t, CSTRZP(sbuff, sptr));
 				}
 				k += ntfsSize;
 			}
@@ -561,19 +561,19 @@ void IO::FileAnalyse::ZIPFileAnalyse::ParseExtraTag(NN<IO::FileAnalyse::FrameDet
 			{
 				t = ReadLUInt64(&tagData[k + 1]);
 				sptr = Data::Timestamp::FromEpochSec(ReadLUInt32(&tagData[k + 1]), Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-				frame->AddUIntName(k + 1, 4, CSTR("File last modification time"), ReadLUInt32(&tagData[k + 1]), CSTRP(sbuff, sptr));
+				frame->AddUIntName(k + 1, 4, CSTR("File last modification time"), ReadLUInt32(&tagData[k + 1]), CSTRZP(sbuff, sptr));
 			}
 			if (k + 9 <= l)
 			{
 				t = ReadLUInt64(&tagData[k + 5]);
 				sptr = Data::Timestamp::FromEpochSec(ReadLUInt32(&tagData[k + 5]), Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-				frame->AddUIntName(k + 5, 4, CSTR("File last access time"), ReadLUInt32(&tagData[k + 5]), CSTRP(sbuff, sptr));
+				frame->AddUIntName(k + 5, 4, CSTR("File last access time"), ReadLUInt32(&tagData[k + 5]), CSTRZP(sbuff, sptr));
 			}
 			if (k + 13 <= l)
 			{
 				t = ReadLUInt64(&tagData[k + 9]);
 				sptr = Data::Timestamp::FromEpochSec(ReadLUInt32(&tagData[k + 9]), Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-				frame->AddUIntName(k + 9, 4, CSTR("File creation time"), ReadLUInt32(&tagData[k + 9]), CSTRP(sbuff, sptr));
+				frame->AddUIntName(k + 9, 4, CSTR("File creation time"), ReadLUInt32(&tagData[k + 9]), CSTRZP(sbuff, sptr));
 			}
 		}
 		else if (extraTag == 0x7875)
@@ -699,7 +699,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::ZIPFileAnalyse::GetFrame
 		return nullptr;
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(tag->ofst, tag->size));
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Packet ")), index);
-	frame->AddHeader(CSTRP(sbuff, sptr));
+	frame->AddHeader(CSTRZP(sbuff, sptr));
 
 	if (tag->tagType == 0)
 	{
@@ -725,9 +725,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::ZIPFileAnalyse::GetFrame
 		frame->AddUIntName(8, 2, CSTR("Compression method"), ReadLUInt16(&tagData[8]), GetCompName(ReadLUInt16(&tagData[8])));
 		ts = Data::Timestamp::FromMSDOSTime(ReadLUInt16(&tagData[12]), ReadLUInt16(&tagData[10]), Data::DateTimeUtil::GetLocalTzQhr());
 		sptr = ts.ToString(sbuff, "HH:mm:ss");
-		frame->AddUIntName(10, 2, CSTR("File last modification time"), ReadLUInt16(&tagData[10]), CSTRP(sbuff, sptr));
+		frame->AddUIntName(10, 2, CSTR("File last modification time"), ReadLUInt16(&tagData[10]), CSTRZP(sbuff, sptr));
 		sptr = ts.ToString(sbuff, "yyyy-MM-dd");
-		frame->AddUIntName(12, 2, CSTR("File last modification date"), ReadLUInt16(&tagData[12]), CSTRP(sbuff, sptr));
+		frame->AddUIntName(12, 2, CSTR("File last modification date"), ReadLUInt16(&tagData[12]), CSTRZP(sbuff, sptr));
 		frame->AddHex32(14, CSTR("CRC-32 of uncompressed data"), ReadLUInt32(&tagData[14]));
 		frame->AddUInt(18, 4, CSTR("Compressed size"), compSize = ReadLUInt32(&tagData[18]));
 		frame->AddUInt(22, 4, CSTR("Uncompressed size"), uncompSize = ReadLUInt32(&tagData[22]));
@@ -747,9 +747,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::ZIPFileAnalyse::GetFrame
 		frame->AddUIntName(10, 2, CSTR("Compression method"), ReadLUInt16(&tagData[10]), GetCompName(ReadLUInt16(&tagData[10])));
 		ts = Data::Timestamp::FromMSDOSTime(ReadLUInt16(&tagData[14]), ReadLUInt16(&tagData[12]), Data::DateTimeUtil::GetLocalTzQhr());
 		sptr = ts.ToString(sbuff, "HH:mm:ss");
-		frame->AddUIntName(12, 2, CSTR("File last modification time"), ReadLUInt16(&tagData[12]), CSTRP(sbuff, sptr));
+		frame->AddUIntName(12, 2, CSTR("File last modification time"), ReadLUInt16(&tagData[12]), CSTRZP(sbuff, sptr));
 		sptr = ts.ToString(sbuff, "yyyy-MM-dd");
-		frame->AddUIntName(14, 2, CSTR("File last modification date"), ReadLUInt16(&tagData[14]), CSTRP(sbuff, sptr));
+		frame->AddUIntName(14, 2, CSTR("File last modification date"), ReadLUInt16(&tagData[14]), CSTRZP(sbuff, sptr));
 		frame->AddHex32(16, CSTR("CRC-32 of uncompressed data"), ReadLUInt32(&tagData[16]));
 		compSize = ReadLUInt32(&tagData[20]);
 		if (compSize == 0xffffffff)

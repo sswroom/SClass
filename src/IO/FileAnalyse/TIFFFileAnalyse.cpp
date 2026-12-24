@@ -240,7 +240,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::TIFFFileAnalyse::GetFram
 		break;
 	}
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Size=")), pack->packSize);
-	frame->AddText(0, CSTRP(sbuff, sptr));
+	frame->AddText(0, CSTRZP(sbuff, sptr));
 
 	if (pack->packType == PT_HEADER)
 	{

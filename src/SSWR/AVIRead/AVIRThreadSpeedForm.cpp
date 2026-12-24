@@ -32,13 +32,13 @@ void __stdcall SSWR::AVIRead::AVIRThreadSpeedForm::OnTestClicked(AnyType userObj
 
 	i = me->lvResult->AddItem(CSTR("Thread Count"), 0);
 	sptr = Text::StrUIntOS(sbuff, Sync::ThreadUtil::GetThreadCnt());
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 	me->clk.Start();
 	t = me->clk.GetTimeDiff();
 	i = me->lvResult->AddItem(CSTR("Check Time"), 0);
 	sptr = Text::StrDouble(sbuff, t);
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 	me->clk.Start();
 	i = 1000;
@@ -49,7 +49,7 @@ void __stdcall SSWR::AVIRead::AVIRThreadSpeedForm::OnTestClicked(AnyType userObj
 	t = me->clk.GetTimeDiff();
 	i = me->lvResult->AddItem(CSTR("GetThreadId"), 0);
 	sptr = Text::StrDouble(sbuff, t / 1000.0);
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 	me->clk.Start();
 	i = 1000;
@@ -60,7 +60,7 @@ void __stdcall SSWR::AVIRead::AVIRThreadSpeedForm::OnTestClicked(AnyType userObj
 	t = me->clk.GetTimeDiff();
 	i = me->lvResult->AddItem(CSTR("Mutex Lock Unlock"), 0);
 	sptr = Text::StrDouble(sbuff, t / 1000.0);
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 	me->clk.Start();
 	i = 1000;
@@ -71,7 +71,7 @@ void __stdcall SSWR::AVIRead::AVIRThreadSpeedForm::OnTestClicked(AnyType userObj
 	t = me->clk.GetTimeDiff();
 	i = me->lvResult->AddItem(CSTR("Interlocked Increment"), 0);
 	sptr = Text::StrDouble(sbuff, t / 1000.0);
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 	me->clk.Start();
 	i = 1000;
@@ -82,7 +82,7 @@ void __stdcall SSWR::AVIRead::AVIRThreadSpeedForm::OnTestClicked(AnyType userObj
 	t = me->clk.GetTimeDiff();
 	i = me->lvResult->AddItem(CSTR("Event.Set"), 0);
 	sptr = Text::StrDouble(sbuff, t / 1000.0);
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 	me->mainEvt.Clear();
 	me->t = 0;
@@ -92,10 +92,10 @@ void __stdcall SSWR::AVIRead::AVIRThreadSpeedForm::OnTestClicked(AnyType userObj
 	t = me->clk.GetTimeDiff();
 	i = me->lvResult->AddItem(CSTR("Thread Create"), 0);
 	sptr = Text::StrDouble(sbuff, me->t);
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 	i = me->lvResult->AddItem(CSTR("Event Wake"), 0);
 	sptr = Text::StrDouble(sbuff, t);
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 	Sync::SimpleThread::Sleep(100);
 	{
@@ -104,7 +104,7 @@ void __stdcall SSWR::AVIRead::AVIRThreadSpeedForm::OnTestClicked(AnyType userObj
 	}
 	i = me->lvResult->AddItem(CSTR("Mutex Lock Relase"), 0);
 	sptr = Text::StrDouble(sbuff, t);
-	me->lvResult->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvResult->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 }
 
 SSWR::AVIRead::AVIRThreadSpeedForm::AVIRThreadSpeedForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core) : UI::GUIForm(parent, 800, 600, ui)

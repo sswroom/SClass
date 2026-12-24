@@ -48,7 +48,7 @@ void __stdcall SSWR::ColorDemo::ColorDemoForm::OnValueChanged(AnyType userObj, U
 	Double v = (scrollPos - 400) * 0.01;
 	sptr = Text::StrDouble(sbuff, v);
 	me->currValue = Math_Pow(2, v);
-	me->lblValue->SetText(CSTRP(sbuff, sptr));
+	me->lblValue->SetText(CSTRZP(sbuff, sptr));
 
 	if (me->currImage.NotNull())
 	{

@@ -14,7 +14,7 @@ Optional<IO::ParsedObject> IO::FileParser::ParseFile(NN<IO::StreamData> fd, Opti
 	return ParseFileHdr(fd, pkgFile, targetType, BYTEARR(hdr));
 }
 
-Optional<IO::ParsedObject> IO::FileParser::ParseFilePath(Text::CStringNN filePath)
+Optional<IO::ParsedObject> IO::FileParser::ParseFilePath(Text::CStringZ filePath)
 {
 	Optional<IO::PackageFile> pkg = nullptr;
 	UIntOS i = filePath.LastIndexOf(IO::Path::PATH_SEPERATOR);

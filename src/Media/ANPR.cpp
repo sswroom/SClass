@@ -58,7 +58,7 @@ void __stdcall Media::ANPR::NumPlateArea(AnyType userObj, NN<Media::OpenCV::OCVF
 
 				Exporter::PNGExporter exporter;
 				sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("OCRRes")), status->me->parsedCnt), UTF8STRC(".png"));
-				Media::ImageList imgList(CSTRP(sbuff, sptr));
+				Media::ImageList imgList(CSTRZP(sbuff, sptr));
 				imgList.AddImage(plainImg->Clone(), 0);
 				imgList.ToStaticImage(0);
 				exporter.ExportNewFile(imgList.GetSourceNameObj()->ToCString(), &imgList, 0);*/

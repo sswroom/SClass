@@ -15,7 +15,7 @@ Net::TCPClientFactory::~TCPClientFactory()
 {
 }
 
-void Net::TCPClientFactory::SetProxy(Text::CStringNN proxyHost, UInt16 proxyPort, Text::CString proxyUser, Text::CString proxyPwd)
+void Net::TCPClientFactory::SetProxy(Text::CStringZ proxyHost, UInt16 proxyPort, Text::CString proxyUser, Text::CString proxyPwd)
 {
 	this->proxyHost = proxyHost;
 	this->proxyPort = proxyPort;
@@ -51,7 +51,7 @@ Text::CString Net::TCPClientFactory::GetProxyPwd() const
 NN<Net::TCPClient> Net::TCPClientFactory::Create(Text::CStringNN name, UInt16 port, Data::Duration timeout)
 {
 	NN<TCPClient> cli;
-	Text::CStringNN proxyHost;
+	Text::CStringZ proxyHost;
 	if (this->proxyHost.SetTo(proxyHost) && proxyPort)
 	{
 		NEW_CLASSNN(cli, Net::HTTPProxyTCPClient(this->sockf, proxyHost, proxyPort, (this->proxyUser.IsNull() || this->proxyPwd.IsNull())?Net::HTTPProxyTCPClient::PWDT_NONE:Net::HTTPProxyTCPClient::PWDT_BASIC, this->proxyUser.v, this->proxyPwd.v, name, port))
@@ -66,13 +66,13 @@ NN<Net::TCPClient> Net::TCPClientFactory::Create(Text::CStringNN name, UInt16 po
 NN<Net::TCPClient> Net::TCPClientFactory::Create(UInt32 ip, UInt16 port, Data::Duration timeout)
 {
 	NN<TCPClient> cli;
-	Text::CStringNN proxyHost;
+	Text::CStringZ proxyHost;
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	if (this->proxyHost.SetTo(proxyHost) && proxyPort)
 	{
 		sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-		NEW_CLASSNN(cli, Net::HTTPProxyTCPClient(this->sockf, proxyHost, proxyPort, (this->proxyUser.IsNull() || this->proxyPwd.IsNull())?Net::HTTPProxyTCPClient::PWDT_NONE:Net::HTTPProxyTCPClient::PWDT_BASIC, this->proxyUser.v, this->proxyPwd.v, CSTRP(sbuff, sptr), port))
+		NEW_CLASSNN(cli, Net::HTTPProxyTCPClient(this->sockf, proxyHost, proxyPort, (this->proxyUser.IsNull() || this->proxyPwd.IsNull())?Net::HTTPProxyTCPClient::PWDT_NONE:Net::HTTPProxyTCPClient::PWDT_BASIC, this->proxyUser.v, this->proxyPwd.v, CSTRZP(sbuff, sptr), port))
 	}
 	else
 	{
@@ -86,11 +86,11 @@ NN<Net::TCPClient> Net::TCPClientFactory::Create(NN<const Net::SocketUtil::Addre
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	NN<TCPClient> cli;
-	Text::CStringNN proxyHost;
+	Text::CStringZ proxyHost;
 	if (this->proxyHost.SetTo(proxyHost) && proxyPort)
 	{
 		sptr = Net::SocketUtil::GetAddrName(sbuff, addr).Or(sbuff);
-		NEW_CLASSNN(cli, Net::HTTPProxyTCPClient(this->sockf, proxyHost, proxyPort, (this->proxyUser.IsNull() || this->proxyPwd.IsNull())?Net::HTTPProxyTCPClient::PWDT_NONE:Net::HTTPProxyTCPClient::PWDT_BASIC, this->proxyUser.v, this->proxyPwd.v, CSTRP(sbuff, sptr), port))
+		NEW_CLASSNN(cli, Net::HTTPProxyTCPClient(this->sockf, proxyHost, proxyPort, (this->proxyUser.IsNull() || this->proxyPwd.IsNull())?Net::HTTPProxyTCPClient::PWDT_NONE:Net::HTTPProxyTCPClient::PWDT_BASIC, this->proxyUser.v, this->proxyPwd.v, CSTRZP(sbuff, sptr), port))
 	}
 	else
 	{

@@ -31,7 +31,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCopyTablesForm::OnSourceDBChg(AnyType userOb
 			if (dbt->GetDBCollation(dbName->ToCString(), collation))
 			{
 				sptr = DB::DBUtil::SDBCollation(sbuff, collation, dbt->GetSQLType());
-				me->txtSourceCollation->SetText(CSTRP(sbuff, sptr));
+				me->txtSourceCollation->SetText(CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -78,7 +78,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCopyTablesForm::OnSourceSelectClicked(AnyTyp
 	if (!me->cboSourceSchema->GetSelectedItemText(sbuff).SetTo(sptr))
 		return;
 	Data::ArrayListStringNN tableNames;
-	db->QueryTableNames(CSTRP(sbuff, sptr), tableNames);
+	db->QueryTableNames(CSTRZP(sbuff, sptr), tableNames);
 	if (tableNames.GetCount() == 0)
 	{
 		me->ui->ShowMsgOK(CSTR("Tables not found"), CSTR("Copy Tables"), me);
@@ -259,7 +259,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCopyTablesForm::OnCopyClicked(AnyType userOb
 				else
 				{
 					sql.Clear();
-					if (!DB::SQLGenerator::GenDropTableCmd(sql, CSTRP(destSchema, destSchemaEnd), tableName->ToCString()))
+					if (!DB::SQLGenerator::GenDropTableCmd(sql, CSTRZP(destSchema, destSchemaEnd), tableName->ToCString()))
 					{
 						me->lvData->SetSubItem(i, 2, CSTR("Error in generating drop command"));
 						succ = false;
@@ -284,7 +284,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCopyTablesForm::OnCopyClicked(AnyType userOb
 				else
 				{
 					sql.Clear();
-					if (!DB::SQLGenerator::GenCreateTableCmd(sql, CSTRP(destSchema, destSchemaEnd), tableName->ToCString(), nntabDef, false))
+					if (!DB::SQLGenerator::GenCreateTableCmd(sql, CSTRZP(destSchema, destSchemaEnd), tableName->ToCString(), nntabDef, false))
 					{
 						me->lvData->SetSubItem(i, 2, CSTR("Error in generating create command"));
 						succ = false;
@@ -304,7 +304,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCopyTablesForm::OnCopyClicked(AnyType userOb
 			}
 			else if (succ && destTableType == 1)
 			{
-				succ = destDBTool->DeleteTableData(CSTRP(destSchema, destSchemaEnd), tableName->ToCString());
+				succ = destDBTool->DeleteTableData(CSTRZP(destSchema, destSchemaEnd), tableName->ToCString());
 				if (!succ)
 				{
 					me->lvData->SetSubItem(i, 2, CSTR("Error in deleting table data"));
@@ -322,9 +322,9 @@ void __stdcall SSWR::AVIRead::AVIRDBCopyTablesForm::OnCopyClicked(AnyType userOb
 					{
 						sql.Clear();
 						if (tabDef.NotNull())
-							DB::SQLGenerator::GenInsertCmd(sql, CSTRP(destSchema, destSchemaEnd), tableName->ToCString(), tabDef, r);
+							DB::SQLGenerator::GenInsertCmd(sql, CSTRZP(destSchema, destSchemaEnd), tableName->ToCString(), tabDef, r);
 						else
-							DB::SQLGenerator::GenInsertCmd(sql, CSTRP(destSchema, destSchemaEnd), tableName->ToCString(), r);
+							DB::SQLGenerator::GenInsertCmd(sql, CSTRZP(destSchema, destSchemaEnd), tableName->ToCString(), r);
 						UIntOS k = sql.ToCString().IndexOf(UTF8STRC(" values ("));
 						if (true) //k == INVALID_INDEX)
 						{

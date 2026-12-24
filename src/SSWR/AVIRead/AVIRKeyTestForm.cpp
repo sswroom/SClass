@@ -9,9 +9,9 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRKeyTestForm::OnKeyInputKeyDown(AnyTy
 	UI::GUIControl::GUIKey key = UI::GUIControl::OSKey2GUIKey(osKey);
 	me->txtGUIKey->SetText(UI::GUIControl::GUIKeyGetName(key));
 	sptr = Text::StrUInt32(sbuff, osKey);
-	me->txtOSKey->SetText(CSTRP(sbuff, sptr));
+	me->txtOSKey->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal32V(sbuff, osKey);
-	me->txtOSKeyHex->SetText(CSTRP(sbuff, sptr));
+	me->txtOSKeyHex->SetText(CSTRZP(sbuff, sptr));
 	return UI::EventState::StopEvent;
 }
 

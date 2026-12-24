@@ -303,7 +303,7 @@ void __stdcall SSWR::AVIRead::AVIRMQTTPublishTestForm::OnTimerTick(AnyType userO
 		else
 		{
 			sptr = Text::StrUInt64(Text::StrConcatC(Text::StrUInt64(Text::StrConcatC(sbuff, UTF8STRC("Up: ")), client->GetTotalUpload()), UTF8STRC(", Dn: ")), client->GetTotalDownload());
-			me->lblStatus->SetText(CSTRP(sbuff, sptr));
+			me->lblStatus->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 
@@ -317,12 +317,12 @@ void __stdcall SSWR::AVIRead::AVIRMQTTPublishTestForm::OnTimerTick(AnyType userO
 	{
 		Double rate = (Double)(thisCount - me->dispCount) / ts.DiffSecDbl(me->lastDispTime);
 		sptr = Text::StrDouble(sbuff, rate);
-		me->txtRecvRate->SetText(CSTRP(sbuff, sptr));
+		me->txtRecvRate->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (thisCount != me->dispCount)
 	{
 		sptr = Text::StrUInt64(sbuff, thisCount);
-		me->txtTotalCount->SetText(CSTRP(sbuff, sptr));
+		me->txtTotalCount->SetText(CSTRZP(sbuff, sptr));
 	}
 	me->dispCount = thisCount;
 	me->lastDispTime = ts;

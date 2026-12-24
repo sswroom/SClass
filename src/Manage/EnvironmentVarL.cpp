@@ -22,7 +22,7 @@ Manage::EnvironmentVar::EnvironmentVar()
 		if (j != INVALID_INDEX && j > 0)
 		{
 			sptr = Text::StrConcatC(sbuff, (const UTF8Char*)environ[i], j);
-			this->names.Put(CSTRP(sbuff, sptr), (const UTF8Char*)&environ[i][j + 1]);
+			this->names.Put(CSTRZP(sbuff, sptr), (const UTF8Char*)&environ[i][j + 1]);
 		}
 		i++;
 	}

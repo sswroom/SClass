@@ -20,8 +20,8 @@ void Media::Batch::BatchSavePNG::ImageOutput(NN<Media::ImageList> imgList, Text:
 	sptr = fileId.ConcatTo(sbuff);
 	Optional<IO::FileExporter::ParamData> param;
 	sptr = Text::StrConcatC(targetId.ConcatTo(sptr), UTF8STRC(".png"));
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 	param = this->exporter.CreateParam(imgList);
-	this->exporter.ExportFile(fs, CSTRP(sbuff, sptr), imgList, param);
+	this->exporter.ExportFile(fs, CSTRZP(sbuff, sptr), imgList, param);
 	this->exporter.DeleteParam(param);
 }

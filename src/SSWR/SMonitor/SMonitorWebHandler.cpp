@@ -158,7 +158,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::IndexReq(NN<SSWR::SMonitor::S
 				dt.SetTicks(dev->readingTime);
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff zzzz");
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 			}
 			writer->Write(CSTR("</td><td>"));
 			k = 0;
@@ -167,16 +167,16 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::IndexReq(NN<SSWR::SMonitor::S
 			{
 				writer->Write(CSTR("<img src=\"devreadingimg?id="));
 				sptr = Text::StrInt64(sbuff, dev->cliId);
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR("&sensor="));
 				sptr = Text::StrInt32(sbuff, ReadLInt16(dev->readings[k].status));
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR("&reading="));
 				sptr = Text::StrInt32(sbuff, ReadLInt16(&dev->readings[k].status[4]));
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR("&readingType="));
 				sptr = Text::StrInt32(sbuff, ReadLInt16(&dev->readings[k].status[6]));
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR("\"/>"));
 
 				if (ReadLInt16(&dev->readings[k].status[6]) == SSWR::SMonitor::SAnalogSensor::RT_RHUMIDITY)
@@ -184,16 +184,16 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::IndexReq(NN<SSWR::SMonitor::S
 					writer->Write(CSTR("<br/>"));
 					writer->Write(CSTR("<img src=\"devreadingimg?id="));
 					sptr = Text::StrInt64(sbuff, dev->cliId);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("&sensor="));
 					sptr = Text::StrInt32(sbuff, ReadLInt16(dev->readings[k].status));
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("&reading="));
 					sptr = Text::StrInt32(sbuff, ReadLInt16(&dev->readings[k].status[4]));
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("&readingType="));
 					sptr = Text::StrInt32(sbuff, SSWR::SMonitor::SAnalogSensor::RT_AHUMIDITY);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\"/>"));
 				}
 				k++;
@@ -216,7 +216,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::IndexReq(NN<SSWR::SMonitor::S
 				{
 					writer->Write(CSTR("Digital "));
 					sptr = Text::StrUIntOS(sbuff, k);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 				}
 				writer->Write(CSTR(": "));
 				writer->Write((dev->digitalVals & (UInt32)(1 << k))?CSTR("1"):CSTR("0"));
@@ -234,20 +234,20 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::IndexReq(NN<SSWR::SMonitor::S
 			{
 				writer->Write(CSTR("Output "));
 				sptr = Text::StrUIntOS(sbuff, k);
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR(": "));
 				writer->Write(CSTR("<a href=\"index?devid="));
 				sptr = Text::StrInt64(sbuff, dev->cliId);
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR("&output="));
 				sptr = Text::StrUIntOS(sbuff, k);
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR(",1\">On</a> <a href=\"index?devid="));
 				sptr = Text::StrInt64(sbuff, dev->cliId);
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR("&output="));
 				sptr = Text::StrUIntOS(sbuff, k);
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR(",0\">Off</a>"));
 				k++;
 				if (k != l)
@@ -440,7 +440,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReq(NN<SSWR::SMonitor::
 			dt.SetTicks(dev->version);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 		}
 		writer->Write(CSTR("</td><td>"));
 		if (dev->readingTime == 0)
@@ -452,7 +452,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReq(NN<SSWR::SMonitor::
 			dt.SetTicks(dev->readingTime);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff zzzz");
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 		}
 		writer->Write(CSTR("</td><td>"));
 		k = 0;
@@ -467,14 +467,14 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReq(NN<SSWR::SMonitor::
 			{
 				writer->Write(CSTR("Sensor "));
 				sptr = Text::StrInt32(sbuff, ReadLInt16(dev->readings[k].status));
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 				writer->Write(CSTR(" "));
 				writer->Write(SSWR::SMonitor::SAnalogSensor::GetReadingTypeName((SSWR::SMonitor::SAnalogSensor::ReadingType)ReadLUInt16(&dev->readings[k].status[6])));
 			}
 
 			writer->Write(CSTR(" = "));
 			sptr = Text::StrDouble(sbuff, dev->readings[k].reading);
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 			k++;
 			if (k != l)
 			{
@@ -494,7 +494,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReq(NN<SSWR::SMonitor::
 			{
 				writer->Write(CSTR("Digital "));
 				sptr = Text::StrUIntOS(sbuff, k);
-				writer->Write(CSTRP(sbuff, sptr));
+				writer->Write(CSTRZP(sbuff, sptr));
 			}
 			writer->Write(CSTR(": "));
 			writer->Write((dev->digitalVals & (UInt32)(1 << k))?CSTR("1"):CSTR("0"));
@@ -506,16 +506,16 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReq(NN<SSWR::SMonitor::
 		}
 		writer->Write(CSTR("</td><td><a href=\"devedit?id="));
 		sptr = Text::StrInt64(sbuff, dev->cliId);
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\">Edit</a><br/>"));
 		writer->Write(CSTR("<a href=\"devreading?id="));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\">Reading Names</a><br/>"));
 		writer->Write(CSTR("<a href=\"devdigitals?id="));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\">Digital Names</a><br/>"));
 		writer->Write(CSTR("<a href=\"device?photo="));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\">Capture Photo</a>"));
 		mutUsage.EndUse();
 		writer->WriteLine(CSTR("</td></tr>"));
@@ -609,7 +609,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceEditReq(NN<SSWR::SMonit
 	writer->WriteLine(CSTR("<h2>Edit Device</h2>"));
 	writer->Write(CSTR("<form name=\"modifyForm\" method=\"POST\" action=\"devedit?id="));
 	sptr = Text::StrInt64(sbuff, cliId);
-	writer->Write(CSTRP(sbuff, sptr));
+	writer->Write(CSTRZP(sbuff, sptr));
 	writer->WriteLine(CSTR("\">"));
 	writer->WriteLine(CSTR("<table width=\"100%\" border=\"1\">"));
 	writer->Write(CSTR("<input type=\"hidden\" name=\"action\" value=\"modify\"/>"));
@@ -707,7 +707,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReadingReq(NN<SSWR::SMo
 					sb.AppendC(UTF8STRC("|"));
 				}
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("readingName")), i);
-				if (req->GetHTTPFormStr(CSTRP(sbuff, sptr)).SetTo(s))
+				if (req->GetHTTPFormStr(CSTRZP(sbuff, sptr)).SetTo(s))
 				{
 					sb.Append(s);
 				}
@@ -739,7 +739,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReadingReq(NN<SSWR::SMo
 	writer->WriteLine(CSTR("<h2>Reading Names</h2>"));
 	writer->Write(CSTR("<form name=\"modifyForm\" method=\"POST\" action=\"devreading?id="));
 	sptr = Text::StrInt64(sbuff, cliId);
-	writer->Write(CSTRP(sbuff, sptr));
+	writer->Write(CSTRZP(sbuff, sptr));
 	writer->WriteLine(CSTR("\">"));
 	writer->Write(CSTR("<input type=\"hidden\" name=\"action\" value=\"reading\"/>"));
 	writer->WriteLine(CSTR("<table width=\"100%\" border=\"1\">"));
@@ -750,9 +750,9 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReadingReq(NN<SSWR::SMo
 	{
 		writer->Write(CSTR("<tr><td>Reading "));
 		sptr = Text::StrUIntOS(sbuff, i);
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("</td><td><input type=\"text\" name=\"readingName"));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\" "));
 
 		if (dev->readingNames[i].SetTo(nns))
@@ -762,7 +762,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReadingReq(NN<SSWR::SMo
 		}
 		writer->Write(CSTR("/></td><td>Sensor "));
 		sptr = Text::StrInt32(sbuff, ReadLInt16(&dev->readings[i].status[0]));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		if (ReadLInt16(&dev->readings[i].status[2]) != SSWR::SMonitor::SAnalogSensor::ST_UNKNOWN)
 		{
 			writer->Write(CSTR(" ("));
@@ -771,7 +771,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReadingReq(NN<SSWR::SMo
 		}
 		writer->Write(CSTR(" Reading "));
 		sptr = Text::StrInt32(sbuff, ReadLInt16(&dev->readings[i].status[4]));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		if (ReadLInt16(&dev->readings[i].status[6]) != SSWR::SMonitor::SAnalogSensor::RT_UNKNOWN)
 		{
 			writer->Write(CSTR(" "));
@@ -848,7 +848,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceDigitalsReq(NN<SSWR::SM
 					sb.AppendC(UTF8STRC("|"));
 				}
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("digitalName")), i);
-				if (req->GetHTTPFormStr(CSTRP(sbuff, sptr)).SetTo(s))
+				if (req->GetHTTPFormStr(CSTRZP(sbuff, sptr)).SetTo(s))
 				{
 					sb.Append(s);
 				}
@@ -880,7 +880,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceDigitalsReq(NN<SSWR::SM
 	writer->WriteLine(CSTR("<h2>Digital Names</h2>"));
 	writer->Write(CSTR("<form name=\"modifyForm\" method=\"POST\" action=\"devdigitals?id="));
 	sptr = Text::StrInt64(sbuff, cliId);
-	writer->Write(CSTRP(sbuff, sptr));
+	writer->Write(CSTRZP(sbuff, sptr));
 	writer->WriteLine(CSTR("\">"));
 	writer->Write(CSTR("<input type=\"hidden\" name=\"action\" value=\"digitals\"/>"));
 	writer->WriteLine(CSTR("<table width=\"100%\" border=\"1\">"));
@@ -891,9 +891,9 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceDigitalsReq(NN<SSWR::SM
 	{
 		writer->Write(CSTR("<tr><td>Digital "));
 		sptr = Text::StrUIntOS(sbuff, i);
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("</td><td><input type=\"text\" name=\"digitalName"));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\" "));
 
 		if (dev->digitalNames[i].SetTo(nns))
@@ -1498,7 +1498,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DevicePastDataReq(NN<SSWR::SM
 		writer->WriteLine(CSTR("cli = new Object();"));
 		writer->Write(CSTR("cli.cliId = "));
 		sptr = Text::StrInt64(sbuff, dev->cliId);
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->WriteLine(CSTR(";"));
 		Sync::RWMutexUsage mutUsage(dev->mut, false);
 		writer->Write(CSTR("cli.name = "));
@@ -1531,11 +1531,11 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DevicePastDataReq(NN<SSWR::SM
 			writer->WriteLine(CSTR(";"));
 			writer->Write(CSTR("reading.sensor = "));
 			sptr = Text::StrInt32(sbuff, ReadLInt16(dev->readings[k].status));
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 			writer->WriteLine(CSTR(";"));
 			writer->Write(CSTR("reading.reading = "));
 			sptr = Text::StrInt32(sbuff, ReadLInt16(&dev->readings[k].status[4]));
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 			writer->WriteLine(CSTR(";"));
 
 			writer->WriteLine(CSTR("cli.readings.push(reading);"));
@@ -1934,10 +1934,10 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::UsersReq(NN<SSWR::SMonitor::S
 		WriteHTMLText(writer, user->userName);
 		mutUsage.EndUse();
 		writer->Write(CSTR("</td><td><a href=\"userreset?id="));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\">Reset Password</a>"));
 		writer->Write(CSTR("<br/><a href=\"userassign?id="));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\">Assign Devices</a>"));
 		writer->WriteLine(CSTR("</td></tr>"));
 		i++;
@@ -2106,7 +2106,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::UserAssignReq(NN<SSWR::SMonit
 	writer->WriteLine(CSTR("<br/>"));
 	writer->Write(CSTR("<form name=\"userassign\" method=\"POST\" action=\"userassign?id="));
 	sptr = Text::StrInt32(sbuff, user->userId);
-	writer->Write(CSTRP(sbuff, sptr));
+	writer->Write(CSTRZP(sbuff, sptr));
 	writer->WriteLine(CSTR("\">"));
 	writer->WriteLine(CSTR("<input type=\"hidden\" name=\"action\" value=\"userassign\"/>"));
 	writer->WriteLine(CSTR("Device List<br/>"));
@@ -2118,16 +2118,16 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::UserAssignReq(NN<SSWR::SMonit
 		Sync::RWMutexUsage devMutUsage(dev->mut, false);
 		writer->Write(CSTR("<input type=\"checkbox\" name=\"device\" id=\"device"));
 		sptr = Text::StrInt64(sbuff, dev->cliId);
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\" value=\""));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\""));
 		if (user->devMap.Get(dev->cliId).NotNull())
 		{
 			writer->Write(CSTR(" checked"));
 		}
 		writer->Write(CSTR("/><label for=\"device"));
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->Write(CSTR("\">"));
 		if (dev->devName.SetTo(s))
 		{

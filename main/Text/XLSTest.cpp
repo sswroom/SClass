@@ -86,7 +86,7 @@ void TestChart()
 			NN<WorkbookDataSource> valSource;
 			NEW_CLASSNN(valSource, WorkbookDataSource(dataSheet, rowNum, rowNum, 1, j))
 			sptr2 = dt.ToString(sbuff2, "yyyy-MM-dd");
-			chart->AddSeries(chainageSource, valSource, CSTRP(sbuff2, sptr2), testRowCnt > 1);
+			chart->AddSeries(chainageSource, valSource, CSTRZP(sbuff2, sptr2), testRowCnt > 1);
 		}
 	}
 

@@ -784,10 +784,10 @@ Int32 TestPage48()
 							}
 							vals[1] = OPTSTR_CSTR(cusName);
 							sptr = Text::StrUInt32(sbuff, preCnts[i]);
-							vals[2] = CSTRP(sbuff, sptr);
+							vals[2] = CSTRZP(sbuff, sptr);
 							sptr++;
 							sptr2 = Text::StrUInt32(sptr, postCnts[i]);
-							vals[3] = CSTRP(sptr, sptr2);
+							vals[3] = CSTRZP(sptr, sptr2);
 							newDB.AddTableData(vals, 4);
 							id->Release();
 							OPTSTR_DEL(cusName);

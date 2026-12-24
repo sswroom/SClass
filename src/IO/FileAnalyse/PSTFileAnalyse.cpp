@@ -176,7 +176,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PSTFileAnalyse::GetFrame
 			{
 				sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("rgnid[")), i), UTF8STRC("]"));
 				v32 = ReadLUInt32(&packData[44 + i * 4]);
-				frame->AddHex32Name(44 + i * 4, CSTRP(sbuff, sptr), v32, NIDTypeGetName(v32));
+				frame->AddHex32Name(44 + i * 4, CSTRZP(sbuff, sptr), v32, NIDTypeGetName(v32));
 				i++;
 			}
 			frame->AddUInt64(172, CSTR("qwUnused"), ReadLUInt64(&packData[172]));
@@ -215,7 +215,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PSTFileAnalyse::GetFrame
 			{
 				sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("rgnid[")), i), UTF8STRC("]"));
 				v32 = ReadLUInt32(&packData[36 + i * 4]);
-				frame->AddHex32Name(36 + i * 4, CSTRP(sbuff, sptr), v32, NIDTypeGetName(v32));
+				frame->AddHex32Name(36 + i * 4, CSTRZP(sbuff, sptr), v32, NIDTypeGetName(v32));
 				i++;
 			}
 			frame->AddUInt(164, 4, CSTR("ROOT.dwReserved"), ReadLUInt32(&packData[164]));

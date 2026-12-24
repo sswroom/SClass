@@ -147,7 +147,7 @@ void Net::PacketAnalyzerBluetooth::AddRSSI(NN<IO::FileAnalyse::FrameDetailHandle
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcatC(Text::StrInt16(sbuff, rssi), UTF8STRC("dBm"));
-	frame->AddField(frameOfst, 1, CSTR("RSSI"), CSTRP(sbuff, sptr));
+	frame->AddField(frameOfst, 1, CSTR("RSSI"), CSTRZP(sbuff, sptr));
 }
 
 void Net::PacketAnalyzerBluetooth::AddAdvData(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UnsafeArray<const UInt8> packet, UIntOS packetSize)
@@ -824,7 +824,7 @@ void Net::PacketAnalyzerBluetooth::AddTxPower(NN<IO::FileAnalyse::FrameDetailHan
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcatC(Text::StrInt16(sbuff, txPower), UTF8STRC("dBm"));
-	frame->AddField(frameOfst, 1, CSTR("TxPower"), CSTRP(sbuff, sptr));
+	frame->AddField(frameOfst, 1, CSTR("TxPower"), CSTRZP(sbuff, sptr));
 }
 
 void Net::PacketAnalyzerBluetooth::AddPeriodicAdv(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt16 interval)

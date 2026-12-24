@@ -151,7 +151,7 @@ Optional<Text::MIMEObject> Text::MailCreator::ParseContentHTML(UnsafeArray<const
 					if (!found)
 					{
 						*sptr = 0;
-						if (Text::MIMEObject::ParseFromFile(CSTRP(sbuff, sptr)).SetTo(obj))
+						if (Text::MIMEObject::ParseFromFile(CSTRZP(sbuff, sptr)).SetTo(obj))
 						{
 							imgs.Add(obj);
 							sbc.AppendC((const UTF8Char*)&buff[j], i - j);

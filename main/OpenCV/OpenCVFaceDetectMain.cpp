@@ -89,8 +89,8 @@ void __stdcall OnDetectResult(AnyType userObj, UIntOS objCnt, UnsafeArrayOpt<con
 				dt.SetCurrTime();
 				sptr = dt.ToString(sptr, "yyyyMMdd_HHmmssfff");
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".jpg"));
-				IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
-				nnexporter->ExportFile(fs, CSTRP(sbuff, sptr), imgList, nullptr);
+				IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				nnexporter->ExportFile(fs, CSTRZP(sbuff, sptr), imgList, nullptr);
 			}		
 		}
 	}

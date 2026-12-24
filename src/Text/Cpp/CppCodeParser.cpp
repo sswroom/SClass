@@ -1417,7 +1417,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 				{
 					sptr[-1] = 0;
 					sbuff2[0] = 0;
-					sptr2 = this->env->GetIncludeFilePath(sbuff2, CSTRP(nnwordStart, sptr - 1), status->GetCurrCodeFile().Ptr()).Or(sbuff2);
+					sptr2 = this->env->GetIncludeFilePath(sbuff2, CSTRZP(nnwordStart, sptr - 1), status->GetCurrCodeFile().Ptr()).Or(sbuff2);
 					sptr[-1] = c;
 
 					if (sbuff2[0] == 0)
@@ -1426,13 +1426,13 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 						sptr[-1] = 0;
 						sptr2 = Text::StrConcatC(Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("Include file ")), nnwordStart), UTF8STRC(" not found"));
 						sptr[-1] = c;
-						this->LogError(status, CSTRP(sbuff, sptr2), errMsgs);
+						this->LogError(status, CSTRZP(sbuff, sptr2), errMsgs);
 						nextLine = true;
 						break;
 					}
 					else
 					{
-						if (ParseFile(CSTRP(sbuff2, sptr2), errMsgs, status))
+						if (ParseFile(CSTRZP(sbuff2, sptr2), errMsgs, status))
 						{
 							fileStatus->currMode = Text::Cpp::CppParseStatus::PM_SHARPEND;
 							break;
@@ -1461,18 +1461,18 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 				{
 					sptr[-1] = 0;
 					sbuff2[0] = 0;
-					sptr2 = this->env->GetIncludeFilePath(sbuff2, CSTRP(nnwordStart, sptr - 1), 0).Or(sbuff2);
+					sptr2 = this->env->GetIncludeFilePath(sbuff2, CSTRZP(nnwordStart, sptr - 1), 0).Or(sbuff2);
 					sptr[-1] = c;
 
 					if (sbuff2[0] == 0)
 					{
 						parseStatus = false;
 						sptr2 = Text::StrConcatC(Text::StrConcatC(Text::StrConcatC(sbuff, UTF8STRC("Include file ")), nnwordStart, (UIntOS)(sptr - nnwordStart - 1)), UTF8STRC(" not found"));
-						this->LogError(status, CSTRP(sbuff, sptr2), errMsgs);
+						this->LogError(status, CSTRZP(sbuff, sptr2), errMsgs);
 					}
 					else
 					{
-						if (ParseFile(CSTRP(sbuff2, sptr2), errMsgs, status))
+						if (ParseFile(CSTRZP(sbuff2, sptr2), errMsgs, status))
 						{
 							fileStatus->currMode = Text::Cpp::CppParseStatus::PM_SHARPEND;
 						}
@@ -1531,7 +1531,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 					if (wordStart.SetTo(nnwordStart))
 					{
 						sptr[-1] = 0;
-						fileStatus->ifValid.Add((!status->IsDefined(CSTRP(nnwordStart, sptr - 1)))?1:0);
+						fileStatus->ifValid.Add((!status->IsDefined(CSTRZP(nnwordStart, sptr - 1)))?1:0);
 						fileStatus->currMode = Text::Cpp::CppParseStatus::PM_SHARPEND;
 						break;
 					}
@@ -1562,7 +1562,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 				if (wordStart.SetTo(nnwordStart))
 				{
 					sptr[-1] = 0;
-					fileStatus->ifValid.Add((!status->IsDefined(CSTRP(nnwordStart, sptr - 1)))?1:0);
+					fileStatus->ifValid.Add((!status->IsDefined(CSTRZP(nnwordStart, sptr - 1)))?1:0);
 					fileStatus->currMode = Text::Cpp::CppParseStatus::PM_NORMAL;
 					nextLine = true;
 					break;
@@ -1585,7 +1585,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 					if (wordStart.SetTo(nnwordStart))
 					{
 						sptr[-1] = 0;
-						fileStatus->ifValid.Add((status->IsDefined(CSTRP(nnwordStart, sptr - 1)))?1:0);
+						fileStatus->ifValid.Add((status->IsDefined(CSTRZP(nnwordStart, sptr - 1)))?1:0);
 						fileStatus->currMode = Text::Cpp::CppParseStatus::PM_SHARPEND;
 						break;
 					}
@@ -1616,7 +1616,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 				if (wordStart.SetTo(nnwordStart))
 				{
 					sptr[-1] = 0;
-					fileStatus->ifValid.Add((status->IsDefined(CSTRP(nnwordStart, sptr - 1)))?1:0);
+					fileStatus->ifValid.Add((status->IsDefined(CSTRZP(nnwordStart, sptr - 1)))?1:0);
 					fileStatus->currMode = Text::Cpp::CppParseStatus::PM_NORMAL;
 					nextLine = true;
 					break;
@@ -1696,7 +1696,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 								if (lastV == 0)
 								{
 									Bool ifRes;
-									if (!EvalSharpIf(CSTRP(nnwordStart, sptr - 1), status, errMsgs, ifRes))
+									if (!EvalSharpIf(CSTRZP(nnwordStart, sptr - 1), status, errMsgs, ifRes))
 									{
 										parseStatus = false;
 										nextLine = true;
@@ -1722,7 +1722,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 							else
 							{
 								Bool ifRes;
-								if (!EvalSharpIf(CSTRP(nnwordStart, sptr - 1), status, errMsgs, ifRes))
+								if (!EvalSharpIf(CSTRZP(nnwordStart, sptr - 1), status, errMsgs, ifRes))
 								{
 									parseStatus = false;
 									nextLine = true;
@@ -1873,7 +1873,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 								{
 									if (paramPtr.IsNull())
 									{
-										if (status->AddDef(CSTRP(nnwordStart, tmpPtr - 1), nullptr, nullptr, fileStatus->lineNum))
+										if (status->AddDef(CSTRZP(nnwordStart, tmpPtr - 1), nullptr, nullptr, fileStatus->lineNum))
 										{
 											fileStatus->modeStatus = 1;
 										}
@@ -1887,7 +1887,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 									}
 									else
 									{
-										if (status->AddDef(CSTRP(nnwordStart, wordEnd.Ptr()), CSTRP(paramPtr.Ptr(), tmpPtr - 1), nullptr, fileStatus->lineNum))
+										if (status->AddDef(CSTRZP(nnwordStart, wordEnd.Ptr()), CSTRZP(paramPtr.Ptr(), tmpPtr - 1), nullptr, fileStatus->lineNum))
 										{
 											fileStatus->modeStatus = 1;
 										}
@@ -1962,7 +1962,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 									}
 									else if (mode == 2 || mode == 7)
 									{
-										if (status->AddDef(CSTRP(nnwordStart, wordEnd.Ptr()), CSTRP(paramPtr.Ptr(), paramPtrEnd.Ptr()), Text::CString::FromPtr(&tmpPtr[-1]), fileStatus->lineNum))
+										if (status->AddDef(CSTRZP(nnwordStart, wordEnd.Ptr()), CSTRZP(paramPtr.Ptr(), paramPtrEnd.Ptr()), Text::CString::FromPtr(&tmpPtr[-1]), fileStatus->lineNum))
 										{
 											fileStatus->modeStatus = 1;
 										}
@@ -2008,7 +2008,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 						if (wordStart.SetTo(nnwordStart))
 						{
 							sptr[-1] = 0;
-							if (status->Undefine(CSTRP(nnwordStart, sptr - 1)))
+							if (status->Undefine(CSTRZP(nnwordStart, sptr - 1)))
 							{
 								fileStatus->currMode = Text::Cpp::CppParseStatus::PM_SHARPEND;
 								break;
@@ -2028,7 +2028,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 					{
 						sptr[-1] = 0;
 
-						if (wordStart.SetTo(nnwordStart) && status->Undefine(CSTRP(nnwordStart, sptr - 1)))
+						if (wordStart.SetTo(nnwordStart) && status->Undefine(CSTRZP(nnwordStart, sptr - 1)))
 						{
 							nextLine = true;
 							break;
@@ -2049,7 +2049,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 						{
 							sptr[-1] = 0;
 
-							if (status->Undefine(CSTRP(nnwordStart, sptr - 1)))
+							if (status->Undefine(CSTRZP(nnwordStart, sptr - 1)))
 							{
 								fileStatus->pastModes.Add(Text::Cpp::CppParseStatus::PM_SHARPEND);
 								fileStatus->currMode = Text::Cpp::CppParseStatus::PM_COMMENTPARA;
@@ -2086,7 +2086,7 @@ Bool Text::Cpp::CppCodeParser::ParseLine(UnsafeArray<UTF8Char> lineBuff, UnsafeA
 				{
 					if (wordStart.SetTo(nnwordStart))
 					{
-						if (status->Undefine(CSTRP(nnwordStart, sptr - 1)))
+						if (status->Undefine(CSTRZP(nnwordStart, sptr - 1)))
 						{
 							fileStatus->currMode = Text::Cpp::CppParseStatus::PM_NORMAL;
 							nextLine = true;

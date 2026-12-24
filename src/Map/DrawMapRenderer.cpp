@@ -2947,7 +2947,7 @@ void Map::DrawMapRenderer::DrawCharsL(NN<Map::DrawMapRenderer::DrawEnv> denv, Te
 			
 		}
 
-		szThis = denv->img->GetTextSize(df, CSTRP(lbl, nextPos));
+		szThis = denv->img->GetTextSize(df, CSTRZP(lbl, nextPos));
 		dist = (szLast.x + szThis.x) * 0.5;
 		nextPt.x = currPt.x + (dist * cosAngle);
 		nextPt.y = currPt.y - (dist * sinAngle);
@@ -3141,17 +3141,17 @@ void Map::DrawMapRenderer::DrawCharsL(NN<Map::DrawMapRenderer::DrawEnv> denv, Te
 			{
 				if (font && font->buffSize > 0 && font->buffBrush.SetTo(buffBrush))
 				{
-					denv->img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), df, buffBrush, lastAngle, font->buffSize);
+					denv->img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), df, buffBrush, lastAngle, font->buffSize);
 				}
-				denv->img->DrawStringRot(currPt, CSTRP(lbl, nextPos), df, db, lastAngle);
+				denv->img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), df, db, lastAngle);
 			}
 			else
 			{
 				if (font && font->buffSize > 0 && font->buffBrush.SetTo(buffBrush))
 				{
-					denv->img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), df, buffBrush, lastAngle, font->buffSize);
+					denv->img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), df, buffBrush, lastAngle, font->buffSize);
 				}
-				denv->img->DrawStringRot(currPt, CSTRP(lbl, nextPos), df, db, lastAngle);
+				denv->img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), df, db, lastAngle);
 			}
 		}
 		else
@@ -3185,17 +3185,17 @@ void Map::DrawMapRenderer::DrawCharsL(NN<Map::DrawMapRenderer::DrawEnv> denv, Te
 			{
 				if (font && font->buffSize > 0 && font->buffBrush.SetTo(buffBrush))
 				{
-					denv->img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), df, buffBrush, angleDegree, font->buffSize);
+					denv->img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), df, buffBrush, angleDegree, font->buffSize);
 				}
-				denv->img->DrawStringRot(currPt, CSTRP(lbl, nextPos), df, db, angleDegree);
+				denv->img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), df, db, angleDegree);
 			}
 			else
 			{
 				if (font && font->buffSize > 0 && font->buffBrush.SetTo(buffBrush))
 				{
-					denv->img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), df, buffBrush, angleDegree, font->buffSize);
+					denv->img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), df, buffBrush, angleDegree, font->buffSize);
 				}
-				denv->img->DrawStringRot(currPt, CSTRP(lbl, nextPos), df, db, angleDegree);
+				denv->img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), df, db, angleDegree);
 			}
 
 		}
@@ -3567,7 +3567,7 @@ void Map::DrawMapRenderer::DrawCharsLA(NN<DrawEnv> denv, Text::CStringNN str1, U
 		nextChar = *nextPos;
 		*nextPos = 0;
 
-		szThis = denv->img->GetTextSize(df, CSTRP(lbl, nextPos));
+		szThis = denv->img->GetTextSize(df, CSTRZP(lbl, nextPos));
 		while (true)
 		{
 			if (angleDegree <= 90)
@@ -3753,17 +3753,17 @@ void Map::DrawMapRenderer::DrawCharsLA(NN<DrawEnv> denv, Text::CStringNN str1, U
 		{
 			if (font && font->buffSize > 0 && font->buffBrush.SetTo(buffBrush))
 			{
-				denv->img->DrawStringB(currPt, CSTRP(lbl, nextPos), df, buffBrush, (UInt32)Double2Int32(UIntOS2Double(font->buffSize) * denv->img->GetHDPI() / 96.0));
+				denv->img->DrawStringB(currPt, CSTRZP(lbl, nextPos), df, buffBrush, (UInt32)Double2Int32(UIntOS2Double(font->buffSize) * denv->img->GetHDPI() / 96.0));
 			}
-			denv->img->DrawString(currPt, CSTRP(lbl, nextPos), df, db);
+			denv->img->DrawString(currPt, CSTRZP(lbl, nextPos), df, db);
 		}
 		else
 		{
 			if (font && font->buffSize > 0 && font->buffBrush.SetTo(buffBrush))
 			{
-				denv->img->DrawStringB(currPt, CSTRP(lbl, nextPos), df, buffBrush, (UInt32)Double2Int32(UIntOS2Double(font->buffSize) * denv->img->GetHDPI() / 96.0));
+				denv->img->DrawStringB(currPt, CSTRZP(lbl, nextPos), df, buffBrush, (UInt32)Double2Int32(UIntOS2Double(font->buffSize) * denv->img->GetHDPI() / 96.0));
 			}
-			denv->img->DrawString(currPt, CSTRP(lbl, nextPos), df, db);
+			denv->img->DrawString(currPt, CSTRZP(lbl, nextPos), df, db);
 		}
 		szLast = szThis;
 	}

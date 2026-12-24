@@ -16,7 +16,7 @@ Map::TileMapOruxWriter::TileMapOruxWriter(Text::CStringNN fileName, UIntOS minLe
 	sptr = fileName.ConcatTo(sbuff);
 	UIntOS i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
 	sptr = Text::StrConcatC(&sbuff[i + 1], UTF8STRC("OruxMapsImages.db"));
-	NEW_CLASSNN(this->db, DB::SQLiteFile(CSTRP(sbuff, sptr)));
+	NEW_CLASSNN(this->db, DB::SQLiteFile(CSTRZP(sbuff, sptr)));
 	this->sess = nullptr;
 	if (!this->db->IsError())
 	{

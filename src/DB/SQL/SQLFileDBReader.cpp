@@ -703,7 +703,7 @@ Bool DB::SQL::SQLFileDBReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 	}
 	UIntOS colSize;
 	DB::DBUtil::ColType colType = this->GetColType(colIndex, colSize);
-	colDef->SetColName(CSTRP(sbuff, sptr.Or(sbuff)));
+	colDef->SetColName(CSTRZP(sbuff, sptr.Or(sbuff)));
 	colDef->SetColType(colType);
 	colDef->SetColSize(colSize);
 	colDef->SetColDP(colType == DB::DBUtil::CT_Double ? 20 : 0);

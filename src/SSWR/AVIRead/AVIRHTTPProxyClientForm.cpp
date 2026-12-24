@@ -94,7 +94,7 @@ UInt32 __stdcall SSWR::AVIRead::AVIRHTTPProxyClientForm::ProcessThread(AnyType u
 			password = Text::String::CopyOrNull(me->reqPwd);
 			me->reqURL = nullptr;
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, me->proxyIP);
-			clif.SetProxy(CSTRP(sbuff, sptr), me->proxyPort, OPTSTR_CSTR(userName), OPTSTR_CSTR(password));
+			clif.SetProxy(CSTRZP(sbuff, sptr), me->proxyPort, OPTSTR_CSTR(userName), OPTSTR_CSTR(password));
 			cli = Net::HTTPClient::CreateClient(clif, ssl, nullptr, false, currURL->StartsWith(CSTR("https://")));
 			cli->Connect(currURL->ToCString(), Net::WebUtil::RequestMethod::HTTP_GET, me->respTimeDNS, me->respTimeConn, false);
 			cli->AddHeaderC(CSTR("User-Agent"), CSTR("Test/1.0"));
@@ -144,7 +144,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPProxyClientForm::OnTimerTick(AnyType userO
 	if (me->respChanged)
 	{
 		sptr = Net::SocketUtil::GetAddrName(sbuff, me->respSvrAddr).Or(sbuff);
-		me->txtSvrIP->SetText(CSTRP(sbuff, sptr));
+		me->txtSvrIP->SetText(CSTRZP(sbuff, sptr));
 		if (me->respTimeDNS == -1)
 		{
 			me->txtTimeDNS->SetText(CSTR("-1"));
@@ -152,7 +152,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPProxyClientForm::OnTimerTick(AnyType userO
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeDNS, "0.0000000000");
-			me->txtTimeDNS->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeDNS->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeConn == -1)
 		{
@@ -161,7 +161,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPProxyClientForm::OnTimerTick(AnyType userO
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeConn - me->respTimeDNS, "0.0000000000");
-			me->txtTimeConn->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeConn->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeReq == -1)
 		{
@@ -170,7 +170,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPProxyClientForm::OnTimerTick(AnyType userO
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeReq - me->respTimeConn, "0.0000000000");
-			me->txtTimeSendHdr->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeSendHdr->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeResp == -1)
 		{
@@ -179,7 +179,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPProxyClientForm::OnTimerTick(AnyType userO
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeResp - me->respTimeReq, "0.0000000000");
-			me->txtTimeResp->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeResp->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeTotal == -1)
 		{
@@ -188,12 +188,12 @@ void __stdcall SSWR::AVIRead::AVIRHTTPProxyClientForm::OnTimerTick(AnyType userO
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeTotal - me->respTimeResp, "0.0000000000");
-			me->txtTimeTotal->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeTotal->SetText(CSTRZP(sbuff, sptr));
 		}
 		sptr = Text::StrInt32(sbuff, (Int32)me->respStatus);
-		me->txtStatus->SetText(CSTRP(sbuff, sptr));
+		me->txtStatus->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt64(sbuff, me->respDownSize);
-		me->txtDownSize->SetText(CSTRP(sbuff, sptr));
+		me->txtDownSize->SetText(CSTRZP(sbuff, sptr));
 
 		me->lvHeaders->ClearItems();
 		i = 0;

@@ -65,7 +65,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	}
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
 
-	NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	NEW_CLASSNN(writer, IO::StreamWriter(fs, 65001));
 
 	sb.ClearStr();

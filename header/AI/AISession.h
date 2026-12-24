@@ -41,11 +41,11 @@ namespace AI
 		Bool allowTools;
 
 		static NN<Text::String> NewAISessionId();
-		void AddTurn(Text::CStringNN question, Text::CStringNN answer);
+		void AddTurn(Text::CStringNZ question, Text::CStringNZ answer);
 		void ClearDataText();
 		void AddTokenUsage(NN<Net::OpenAIResult> result);
 	public:
-		AISession(Text::CStringNN modelName, Text::CStringNN systemPrompt);
+		AISession(Text::CStringNZ modelName, Text::CStringNZ systemPrompt);
 		~AISession();
 		Text::CStringNN GetSessionId() const;
 		NN<Text::String> GetText() const;
@@ -65,7 +65,7 @@ namespace AI
 		Bool AppendMapLayers(NN<Text::JSONBuilder> json) const;
 		// The returned string is owned by the session and changes with each tool invocation.
 		Optional<Text::String> GetDataText() const;
-		void SetDataText(Text::CStringNN text);
+		void SetDataText(Text::CStringNZ text);
 		// Takes ownership; flush only after all tool results in the current round.
 		void QueueFileMessage(NN<Net::OpenAIMessage> message);
 		void FlushFileMessages();

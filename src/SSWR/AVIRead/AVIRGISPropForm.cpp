@@ -357,21 +357,21 @@ SSWR::AVIRead::AVIRGISPropForm::AVIRGISPropForm(Optional<UI::GUIClientControl> p
 	this->lblCSysMin = ui->NewLabel(this->pnlCSysBounds, CSTR("Min"));
 	this->lblCSysMin->SetRect(104, 4, 100, 23, false);
 	sptr = Text::StrDouble(sbuff, bounds.min.x);
-	this->txtCSysMinX = ui->NewTextBox(this->pnlCSysBounds, CSTRP(sbuff, sptr));
+	this->txtCSysMinX = ui->NewTextBox(this->pnlCSysBounds, CSTRZP(sbuff, sptr));
 	this->txtCSysMinX->SetRect(204, 4, 100, 23, false);
 	this->txtCSysMinX->SetReadOnly(true);
 	sptr = Text::StrDouble(sbuff, bounds.min.y);
-	this->txtCSysMinY = ui->NewTextBox(this->pnlCSysBounds, CSTRP(sbuff, sptr));
+	this->txtCSysMinY = ui->NewTextBox(this->pnlCSysBounds, CSTRZP(sbuff, sptr));
 	this->txtCSysMinY->SetRect(304, 4, 100, 23, false);
 	this->txtCSysMinY->SetReadOnly(true);
 	this->lblCSysMax = ui->NewLabel(this->pnlCSysBounds, CSTR("Max"));
 	this->lblCSysMax->SetRect(104, 28, 100, 23, false);
 	sptr = Text::StrDouble(sbuff, bounds.max.x);
-	this->txtCSysMaxX = ui->NewTextBox(this->pnlCSysBounds, CSTRP(sbuff, sptr));
+	this->txtCSysMaxX = ui->NewTextBox(this->pnlCSysBounds, CSTRZP(sbuff, sptr));
 	this->txtCSysMaxX->SetRect(204, 28, 100, 23, false);
 	this->txtCSysMaxX->SetReadOnly(true);
 	sptr = Text::StrDouble(sbuff, bounds.max.y);
-	this->txtCSysMaxY = ui->NewTextBox(this->pnlCSysBounds, CSTRP(sbuff, sptr));
+	this->txtCSysMaxY = ui->NewTextBox(this->pnlCSysBounds, CSTRZP(sbuff, sptr));
 	this->txtCSysMaxY->SetRect(304, 28, 100, 23, false);
 	this->txtCSysMaxY->SetReadOnly(true);
 	this->txtCSysCurr = ui->NewTextBox(this->tpCSys, CSTR(""), true);
@@ -430,7 +430,7 @@ SSWR::AVIRead::AVIRGISPropForm::AVIRGISPropForm(Optional<UI::GUIClientControl> p
 		{
 			if (lyr->layer->GetColumnName(sbuff, i).SetTo(sptr))
 			{
-				this->cboColName->AddItem(CSTRP(sbuff, sptr), 0);
+				this->cboColName->AddItem(CSTRZP(sbuff, sptr), 0);
 			}
 			else
 			{
@@ -440,11 +440,11 @@ SSWR::AVIRead::AVIRGISPropForm::AVIRGISPropForm(Optional<UI::GUIClientControl> p
 		}
 
 		sptr = Text::StrDouble(sbuff, setting.minScale);
-		this->txtMinScale->SetText(CSTRP(sbuff, sptr));
+		this->txtMinScale->SetText(CSTRZP(sbuff, sptr));
 		sptr =Text::StrDouble(sbuff, setting.maxScale);
-		this->txtMaxScale->SetText(CSTRP(sbuff, sptr));
+		this->txtMaxScale->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, setting.priority);
-		this->txtPriority->SetText(CSTRP(sbuff, sptr));
+		this->txtPriority->SetText(CSTRZP(sbuff, sptr));
 
 		NN<Media::DrawImage> dimg;
 		Math::Size2D<UIntOS> sz = this->pbLineStyle->GetSizeP();

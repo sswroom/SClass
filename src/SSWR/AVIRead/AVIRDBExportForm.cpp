@@ -41,7 +41,7 @@ void __stdcall SSWR::AVIRead::AVIRDBExportForm::OnExportClicked(AnyType userObj)
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".sql"));
 	NN<UI::GUIFileDialog> dlg = me->ui->NewFileDialog(L"SSWR", L"AVIRead", L"DBExport", true);
 	dlg->AddFilter(CSTR("*.sql"), CSTR("SQL File"));
-	dlg->SetFileName(CSTRP(sbuff, sptr));
+	dlg->SetFileName(CSTRZP(sbuff, sptr));
 	if (dlg->ShowDialog(me->GetHandle()))
 	{
 		DB::SQLBuilder sql((DB::SQLType)me->cboDBType->GetSelectedItem().GetIntOS(), me->chkAxisAware->IsChecked(), 0);
@@ -139,7 +139,7 @@ SSWR::AVIRead::AVIRDBExportForm::AVIRDBExportForm(Optional<UI::GUIClientControl>
 			i = this->lvTables->AddItem(col->GetColName(), (void*)1);
 			this->lvTables->SetSubItem(i, 1, CSTR("yes"));
 			sptr = DB::DBUtil::ColTypeGetString(sbuff, col->GetColType(), col->GetColSize(), col->GetColDP());
-			this->lvTables->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			this->lvTables->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 		}
 		tab.Delete();
 	}

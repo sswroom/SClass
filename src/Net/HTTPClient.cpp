@@ -91,7 +91,7 @@ void Net::HTTPClient::AddTimeHeader(Text::CStringNN name, NN<Data::DateTime> dt)
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Net::WebUtil::Date2Str(sbuff, dt);
-	this->AddHeaderC(name, CSTRP(sbuff, sptr));
+	this->AddHeaderC(name, CSTRZP(sbuff, sptr));
 }
 
 void Net::HTTPClient::AddTimeHeader(Text::CStringNN name, Data::Timestamp ts)
@@ -99,7 +99,7 @@ void Net::HTTPClient::AddTimeHeader(Text::CStringNN name, Data::Timestamp ts)
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Net::WebUtil::Date2Str(sbuff, ts);
-	this->AddHeaderC(name, CSTRP(sbuff, sptr));
+	this->AddHeaderC(name, CSTRZP(sbuff, sptr));
 }
 
 void Net::HTTPClient::AddContentType(Text::CStringNN contType)
@@ -112,7 +112,7 @@ void Net::HTTPClient::AddContentLength(UInt64 leng)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUInt64(sbuff, leng);
-	this->AddHeaderC(CSTR("Content-Length"), CSTRP(sbuff, sptr));
+	this->AddHeaderC(CSTR("Content-Length"), CSTRZP(sbuff, sptr));
 }
 
 Bool Net::HTTPClient::WriteContent(Text::CStringNN contType, Text::CStringNN content)
@@ -273,7 +273,7 @@ Bool Net::HTTPClient::GetLastModified(NN<Data::DateTime> dt)
 	this->EndRequest(0, 0);
 	if (this->GetRespHeader(CSTR("Last-Modified"), sbuff).SetTo(sptr))
 	{
-		ParseDateStr(dt, CSTRP(sbuff, sptr));
+		ParseDateStr(dt, CSTRZP(sbuff, sptr));
 		return true;
 	}
 	return false;
@@ -286,7 +286,7 @@ Bool Net::HTTPClient::GetLastModified(OutParam<Data::Timestamp> ts)
 	this->EndRequest(0, 0);
 	if (this->GetRespHeader(CSTR("Last-Modified"), sbuff).SetTo(sptr))
 	{
-		ts.Set(ParseDateStr(CSTRP(sbuff, sptr)));
+		ts.Set(ParseDateStr(CSTRZP(sbuff, sptr)));
 		return true;
 	}
 	return false;
@@ -299,7 +299,7 @@ Bool Net::HTTPClient::GetServerDate(NN<Data::DateTime> dt)
 	this->EndRequest(0, 0);
 	if (this->GetRespHeader(CSTR("Date"), sbuff).SetTo(sptr))
 	{
-		ParseDateStr(dt, CSTRP(sbuff, sptr));
+		ParseDateStr(dt, CSTRZP(sbuff, sptr));
 		return true;
 	}
 	return false;

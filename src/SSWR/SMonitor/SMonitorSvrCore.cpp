@@ -513,7 +513,7 @@ void SSWR::SMonitor::SMonitorSvrCore::DataParsed(NN<IO::Stream> stm, AnyType stm
 			if (!this->devMap.Get(cliId).SetTo(dev))
 			{
 				mutUsage.EndUse();
-				if (this->DevAdd(cliId, CSTRP(sbuff, sbuffEnd), CSTRP(sbuff2, sbuff2End)).SetTo(dev))
+				if (this->DevAdd(cliId, CSTRZP(sbuff, sbuffEnd), CSTRZP(sbuff2, sbuff2End)).SetTo(dev))
 				{
 					status->dev = dev;
 					dev->stm = stm.Ptr();
@@ -851,12 +851,12 @@ void SSWR::SMonitor::SMonitorSvrCore::SaveDatas()
 				sptr = dt.ToString(sptr, "yyyyMM");
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = Text::StrInt64(sptr, dev->cliId);
-				IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+				IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = dt.ToString(sptr, "yyyyMMdd");
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".rec"));
 
-				NEW_CLASSNN(nnfs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+				NEW_CLASSNN(nnfs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 				if (nnfs->IsError())
 				{
 					nnfs.Delete();
@@ -920,11 +920,11 @@ void SSWR::SMonitor::SMonitorSvrCore::SavePhoto(Int64 cliId, Int64 photoTime, In
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("Photo"));
 	sptr = dt.ToString(sptr, "yyyyMMdd");
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt64(sptr, photoTime);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".jpg"));
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	fs.Write(Data::ByteArrayR(photoBuff, photoSize));
 	
 	/////////////////////////////////////////////
@@ -1225,7 +1225,7 @@ SSWR::SMonitor::SMonitorSvrCore::SMonitorSvrCore(NN<IO::Writer> writer, NN<Media
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("UserAgent.txt"));
 		{
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			Text::UTF8Reader reader(fs);
 			this->uaLog.ReadLogs(reader);
 		}
@@ -1233,7 +1233,7 @@ SSWR::SMonitor::SMonitorSvrCore::SMonitorSvrCore(NN<IO::Writer> writer, NN<Media
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Referer.txt"));
 		{
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			Text::UTF8Reader reader(fs);
 			this->refererLog.ReadLogs(reader);
 		}
@@ -2177,7 +2177,7 @@ UIntOS SSWR::SMonitor::SMonitorSvrCore::DeviceQueryRec(Int64 cliId, Int64 startT
 		sptr = dt.ToString(sptr, "yyyyMMdd");
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".rec"));
 
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		if (!fs.IsError())
 		{
 			fileBuffSize = 0;
@@ -2639,7 +2639,7 @@ void SSWR::SMonitor::SMonitorSvrCore::UserAgentStore()
 		UnsafeArray<UTF8Char> sptr;
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("UserAgent.txt"));
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		Text::UTF8Writer writer(fs);
 		this->uaLog.WriteLogs(writer);
 	}
@@ -2666,7 +2666,7 @@ void SSWR::SMonitor::SMonitorSvrCore::RefererStore()
 		UnsafeArray<UTF8Char> sptr;
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Referer.txt"));
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		Text::UTF8Writer writer(fs);
 		this->refererLog.WriteLogs(writer);
 	}

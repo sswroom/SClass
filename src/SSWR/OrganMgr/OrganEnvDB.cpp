@@ -550,60 +550,60 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetGroupImages(NN<Data::ArrayListNN<OrganImag
 				if (!exist)
 				{
 					sptr2 = Text::StrConcatC(sptr, UTF8STRC(".jpg"));
-					if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 					{
 						exist = true;
-						item->SetFullName(CSTRP(sbuff, sptr2));
+						item->SetFullName(CSTRZP(sbuff, sptr2));
 						item->SetFileType(OrganImageItem::FileType::JPEG);
 					}
 				}
 				if (!exist)
 				{
 					sptr2 = Text::StrConcatC(sptr, UTF8STRC(".tif"));
-					if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 					{
 						exist = true;
-						item->SetFullName(CSTRP(sbuff, sptr2));
+						item->SetFullName(CSTRZP(sbuff, sptr2));
 						item->SetFileType(OrganImageItem::FileType::TIFF);
 					}
 				}
 				if (!exist)
 				{
 					sptr2 = Text::StrConcatC(sptr, UTF8STRC(".wav"));
-					if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 					{
 						exist = true;
-						item->SetFullName(CSTRP(sbuff, sptr2));
+						item->SetFullName(CSTRZP(sbuff, sptr2));
 						item->SetFileType(OrganImageItem::FileType::WAV);
 					}
 				}
 				if (!exist)
 				{
 					sptr2 = Text::StrConcatC(sptr, UTF8STRC(".avi"));
-					if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 					{
 						exist = true;
-						item->SetFullName(CSTRP(sbuff, sptr2));
+						item->SetFullName(CSTRZP(sbuff, sptr2));
 						item->SetFileType(OrganImageItem::FileType::AVI);
 					}
 				}
 				if (!exist)
 				{
 					sptr2 = Text::StrConcatC(sptr, UTF8STRC(".mts"));
-					if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 					{
 						exist = true;
-						item->SetFullName(CSTRP(sbuff, sptr2));
+						item->SetFullName(CSTRZP(sbuff, sptr2));
 						item->SetFileType(OrganImageItem::FileType::AVI);
 					}
 				}
 				if (!exist)
 				{
 					sptr2 = Text::StrConcatC(sptr, UTF8STRC(".m2ts"));
-					if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 					{
 						exist = true;
-						item->SetFullName(CSTRP(sbuff, sptr2));
+						item->SetFullName(CSTRZP(sbuff, sptr2));
 						item->SetFileType(OrganImageItem::FileType::AVI);
 					}
 				}
@@ -695,7 +695,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 
 			NEW_CLASSNN(imgItem, OrganImageItem(0));
 			sptr = Text::StrConcatC(Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("web\\")), webFile->id), UTF8STRC(".jpg"));
-			imgItem->SetDispName(CSTRP(sbuff, sptr));
+			imgItem->SetDispName(CSTRZP(sbuff, sptr));
 			imgItem->SetIsCoverPhoto(webFile->id == coverWId);
 
 			sptr = this->cfgDataPath->ConcatTo(sbuff2);
@@ -709,7 +709,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 			sptr = Text::StrInt32(sptr, webFile->id);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(".jpg"));
-			imgItem->SetFullName(CSTRP(sbuff2, sptr));
+			imgItem->SetFullName(CSTRZP(sbuff2, sptr));
 			imgItem->SetPhotoDate(0);
 			imgItem->SetRotateType(OrganImageItem::RotateType::None);
 			imgItem->SetFileType(OrganImageItem::FileType::WebFile);
@@ -735,7 +735,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 	sptr = Text::String::OrEmpty(sp->GetDirName())->ConcatTo(sptr);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		/*
             currImageDir = di->FullName;
@@ -770,11 +770,11 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 				}
 				else if (Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".JPG")))
 				{
-					Optional<Media::EXIFData> exif = ParseJPGExif(CSTRP(sbuff, sptr2));
+					Optional<Media::EXIFData> exif = ParseJPGExif(CSTRZP(sbuff, sptr2));
 					NEW_CLASSNN(imgItem, OrganImageItem(this->userId));
-					imgItem->SetDispName(CSTRP(sptr, sptr2));
+					imgItem->SetDispName(CSTRZP(sptr, sptr2));
 					imgItem->SetIsCoverPhoto(isCoverPhoto);
-					imgItem->SetFullName(CSTRP(sbuff, sptr2));
+					imgItem->SetFullName(CSTRZP(sbuff, sptr2));
 					NN<Media::EXIFData> nnexif;
 					if (exif.SetTo(nnexif))
 					{
@@ -799,11 +799,11 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 				}
 				else if (Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".TIF")))
 				{
-					Optional<Media::EXIFData> exif = ParseTIFExif(CSTRP(sbuff, sptr2));
+					Optional<Media::EXIFData> exif = ParseTIFExif(CSTRZP(sbuff, sptr2));
 					NEW_CLASSNN(imgItem, OrganImageItem(this->userId));
-					imgItem->SetDispName(CSTRP(sptr, sptr2));
+					imgItem->SetDispName(CSTRZP(sptr, sptr2));
 					imgItem->SetIsCoverPhoto(isCoverPhoto);
-					imgItem->SetFullName(CSTRP(sbuff, sptr2));
+					imgItem->SetFullName(CSTRZP(sbuff, sptr2));
 					NN<Media::EXIFData> nnexif;
 					if (exif.SetTo(nnexif))
 					{
@@ -832,9 +832,9 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 					 Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".PNG")))
 				{
 					NEW_CLASSNN(imgItem, OrganImageItem(this->userId));
-					imgItem->SetDispName(CSTRP(sptr, sptr2));
+					imgItem->SetDispName(CSTRZP(sptr, sptr2));
 					imgItem->SetIsCoverPhoto(isCoverPhoto);
-					imgItem->SetFullName(CSTRP(sbuff, sptr2));
+					imgItem->SetFullName(CSTRZP(sbuff, sptr2));
 					imgItem->SetRotateType(OrganImageItem::RotateType::None);
 					imgItem->SetFileType(OrganImageItem::FileType::TIFF);
 					items->Add(imgItem);
@@ -844,9 +844,9 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 				else if (Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".AVI")) || Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".MOV")) == 0 || Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".MTS")) || Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".M2TS")))
 				{
 					NEW_CLASSNN(imgItem, OrganImageItem(this->userId));
-					imgItem->SetDispName(CSTRP(sptr, sptr2));
+					imgItem->SetDispName(CSTRZP(sptr, sptr2));
 					imgItem->SetIsCoverPhoto(isCoverPhoto);
-					imgItem->SetFullName(CSTRP(sbuff, sptr2));
+					imgItem->SetFullName(CSTRZP(sbuff, sptr2));
 					imgItem->SetRotateType(OrganImageItem::RotateType::None);
 					imgItem->SetFileType(OrganImageItem::FileType::AVI);
 					items->Add(imgItem);
@@ -856,9 +856,9 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 				else if (Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".WAV")))
 				{
 					NEW_CLASSNN(imgItem, OrganImageItem(this->userId));
-					imgItem->SetDispName(CSTRP(sptr, sptr2));
+					imgItem->SetDispName(CSTRZP(sptr, sptr2));
 					imgItem->SetIsCoverPhoto(isCoverPhoto);
-					imgItem->SetFullName(CSTRP(sbuff, sptr2));
+					imgItem->SetFullName(CSTRZP(sbuff, sptr2));
 					imgItem->SetRotateType(OrganImageItem::RotateType::None);
 					imgItem->SetFileType(OrganImageItem::FileType::WAV);
 					items->Add(imgItem);
@@ -870,9 +870,9 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 		IO::Path::FindFileClose(sess);
 
 		sptr2 = Text::StrConcatC(sptr, UTF8STRC("web.txt"));
-		if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+		if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 		{
-			IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
+			IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 			Text::UTF8Reader reader(fs);
 
 			while (reader.ReadLine(sbuff2, 511).SetTo(sptr2))
@@ -881,7 +881,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 				{
 					NEW_CLASSNN(imgItem, OrganImageItem(0));
 					sptr2 = cols[0].ConcatTo(Text::StrConcatC(sptr, UTF8STRC("web\\")));
-					imgItem->SetDispName(CSTRP(sptr, sptr2));
+					imgItem->SetDispName(CSTRZP(sptr, sptr2));
 					imgItem->SetIsCoverPhoto(false);
 					if (coverName.SetTo(nncoverName))
 					{
@@ -890,7 +890,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 							imgItem->SetIsCoverPhoto(true);
 						}
 					}
-					imgItem->SetFullName(CSTRP(sbuff, sptr2));
+					imgItem->SetFullName(CSTRZP(sbuff, sptr2));
 					imgItem->SetRotateType(OrganImageItem::RotateType::None);
 					imgItem->SetFileType(OrganImageItem::FileType::Webimage);
 					imgItem->SetImgURL(cols[1].ToCString());
@@ -1328,9 +1328,9 @@ Bool SSWR::OrganMgr::OrganEnvDB::CreateSpeciesDir(NN<OrganSpecies> sp)
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = GetSpeciesDir(sp, sbuff);
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::Directory)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::Directory)
 		return true;
-	return IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	return IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 }
 
 Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(UnsafeArray<const UTF8Char> sName)
@@ -1674,7 +1674,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 				sptr = Text::StrInt32(sptr, this->userId);
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = fileTime.ToUTCTime().ToString(sptr, "yyyyMM");
-				IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+				IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				dataFileName = sptr;
 				sptr = Text::StrInt64(sptr, ts.ToTicks());
@@ -1685,11 +1685,11 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 				Bool succ;
 				if (moveFile)
 				{
-					succ = IO::FileUtil::MoveFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
+					succ = IO::FileUtil::MoveFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
 				}
 				else
 				{
-					succ = IO::FileUtil::CopyFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
+					succ = IO::FileUtil::CopyFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
 				}
 				if (succ)
 				{
@@ -1903,7 +1903,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 				sptr = Text::StrInt32(sptr, this->userId);
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = fileTime.ToUTCTime().ToString(sptr, "yyyyMM");
-				IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+				IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				dataFileName = sptr;
 				sptr = Text::StrInt64(sptr, ts.ToTicks());
@@ -1914,11 +1914,11 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 				Bool succ;
 				if (moveFile)
 				{
-					succ = IO::FileUtil::MoveFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
+					succ = IO::FileUtil::MoveFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
 				}
 				else
 				{
-					succ = IO::FileUtil::CopyFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
+					succ = IO::FileUtil::CopyFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
 				}
 				if (succ)
 				{
@@ -1998,13 +1998,13 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 							sptr = Text::StrInt32(sptr, this->userId);
 							*sptr++ = IO::Path::PATH_SEPERATOR;
 							sptr = fileTime.ToUTCTime().ToString(sptr, "yyyyMM");
-							IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+							IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 							*sptr++ = IO::Path::PATH_SEPERATOR;
 							sptr = Text::StrInt64(sptr, ts.ToTicks());
 							sptr = Text::StrConcatC(sptr, UTF8STRC("_"));
 							sptr = Text::StrHexVal32(sptr, crcVal);
 							sptr = Text::StrConcatC(sptr, UTF8STRC(".png"));
-							IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+							IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 							nngraphImg->SavePng(fs);
 							this->drawEng->DeleteImage(nngraphImg);
 							return FS_SUCCESS;
@@ -2045,7 +2045,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 		sptr = this->GetSpeciesDir(sp, sbuff);
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = fileName.Substring(i + 1).ConcatTo(sptr);
-		if (IO::FileUtil::CopyFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
+		if (IO::FileUtil::CopyFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
 		{
 			if (firstPhoto)
 			{
@@ -2169,7 +2169,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesWeb
 		sptr2 = Text::StrConcatC(sptr2, UTF8STRC("WebFile"));
 		*sptr2++ = IO::Path::PATH_SEPERATOR;
 		sptr2 = Text::StrInt32(sptr2, id >> 10);
-		IO::Path::CreateDirectory(CSTRP(sbuff2, sptr2));
+		IO::Path::CreateDirectory(CSTRZP(sbuff2, sptr2));
 
 		*sptr2++ = IO::Path::PATH_SEPERATOR;
 		sptr2 = Text::StrInt32(sptr2, id);
@@ -2177,7 +2177,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesWeb
 
 		UnsafeArray<UInt8> buff = mstm.GetBuff(i);
 		{
-			IO::FileStream fs(CSTRP(sbuff2, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff2, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			fs.Write(Data::ByteArrayR(buff, i));
 		}
 
@@ -2212,9 +2212,9 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesWeb
 	sptr = this->GetSpeciesDir(sp, sbuff);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("web"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::Unknown)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::Unknown)
 	{
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	}
 
 	Bool firstPhoto = false;
@@ -2283,7 +2283,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesWeb
 	{
 		Text::StringBuilderUTF8 sb;
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		Text::UTF8Writer writer(fs);
 		writer.WriteSignature();
 		sb.AppendP(fileName, fileNameEnd);
@@ -2302,7 +2302,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesWeb
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("web"));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrConcatC(sptr, fileName, i);
-		sp->SetPhoto(CSTRP(sbuff, sptr));
+		sp->SetPhoto(CSTRZP(sbuff, sptr));
 		this->SaveSpecies(sp);
 	}
 	UnsafeArray<UTF8Char> nnwebFileName;
@@ -2367,7 +2367,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::UpdateSpeciesWebFileOld(NN<OrganSpecies> sp, Un
 		Text::UTF8Writer writer(mstm);
 		writer.WriteSignature();
 
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		Text::UTF8Reader reader(fs);
 		sb.ClearStr();
 		while (reader.ReadLine(sb, 4095))
@@ -2393,7 +2393,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::UpdateSpeciesWebFileOld(NN<OrganSpecies> sp, Un
 	}
 	if (found)
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		UIntOS size;
 		UnsafeArray<UInt8> buff = mstm.GetBuff(size);
 		fs.Write(Data::ByteArrayR(buff, size));
@@ -2760,13 +2760,13 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveImages(NN<Data::ArrayListNN<OrganImages>> i
 					moveWeb = true;
 					sptr[0] = IO::Path::PATH_SEPERATOR;
 					sptrEnd = Text::StrConcatC(sptr + 1, UTF8STRC("web"));
-					IO::Path::CreateDirectory(CSTRP(sbuff, sptrEnd));
+					IO::Path::CreateDirectory(CSTRZP(sbuff, sptrEnd));
 				}
 			}
 			else
 			{
 				sptr[0] = 0;
-				IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+				IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 				sptr2 = sptr;
 			}
 			*sptr2++ = IO::Path::PATH_SEPERATOR;
@@ -2775,7 +2775,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveImages(NN<Data::ArrayListNN<OrganImages>> i
 			{
 				break;
 			}
-			if (!IO::FileUtil::MoveFile(Text::String::OrEmpty(img->GetImgItem()->GetFullName())->ToCString(), CSTRP(sbuff, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
+			if (!IO::FileUtil::MoveFile(Text::String::OrEmpty(img->GetImgItem()->GetFullName())->ToCString(), CSTRZP(sbuff, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
 			{
 				Text::StringBuilderUTF8 sb;
 				NN<Text::String> s;
@@ -2808,7 +2808,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveImages(NN<Data::ArrayListNN<OrganImages>> i
 		{
 			j = i;
 			i = 0;
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal);
 			Text::UTF8Writer writer(fs);
 			while (i < j)
 			{
@@ -2841,7 +2841,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveImages(NN<Data::ArrayListNN<OrganImages>> i
 			Text::PString sarr[4];
 			Bool found;
 			{
-				IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
+				IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 				Text::UTF8Reader reader(fs);
 				sb.ClearStr();
 				while (reader.ReadLine(sb, 512))
@@ -2878,7 +2878,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveImages(NN<Data::ArrayListNN<OrganImages>> i
 			sptr = Text::StrConcatC(sptr, UTF8STRC("web.txt"));
 			if (webLines.GetCount() > 0)
 			{
-				IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				Text::UTF8Writer writer(fs);
 				writer.WriteLines(webLines.Iterator());
 				webLines.FreeAll();
@@ -3313,7 +3313,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddDataFile(Text::CStringNN fileName)
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 		}
 		sptr = Text::StrConcatC(sptr, UTF8STRC("DataFile"));
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		dataFileName = sptr;
 		sptr = Text::StrInt32(sptr, this->userId);
@@ -3324,7 +3324,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddDataFile(Text::CStringNN fileName)
 		{
 			sptr = Text::StrConcatC(sptr, &fileName.v[i], fileName.leng - i);
 		}
-		if (IO::FileUtil::CopyFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
+		if (IO::FileUtil::CopyFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
 		{
 			DB::SQLBuilder sql(db);
 			sql.AppendCmdC(CSTR("insert into datafile (fileType, startTime, endTime, oriFileName, dataFileName, webuser_id) values ("));
@@ -3424,7 +3424,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::DelDataFile(NN<DataFileInfo> dataFile)
 	sptr = Text::StrConcatC(sptr, UTF8STRC("DataFile"));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, dataFile->fileName->v, dataFile->fileName->leng);
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 		return false;
 	IO::Path::DeleteFile(sbuff);
 	DB::SQLBuilder sql(db);
@@ -3519,7 +3519,7 @@ Optional<Map::GPSTrack> SSWR::OrganMgr::OrganEnvDB::OpenGPSTrack(NN<DataFileInfo
 	sptr = Text::StrConcatC(sptr, UTF8STRC("DataFile"));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = dataFile->fileName->ConcatTo(sptr);
-	IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+	IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 	Optional<Map::GPSTrack> trk = nullptr;
 	NN<Map::MapDrawLayer> lyr;
 	if (Optional<Map::MapDrawLayer>::ConvertFrom(this->parsers.ParseFileType(fd, IO::ParserType::MapLayer)).SetTo(lyr))
@@ -3720,7 +3720,7 @@ void SSWR::OrganMgr::OrganEnvDB::TripReload(Int32 cateId)
 		{
 			sbuffEnd = r->GetStr(1, sbuff, sizeof(sbuff)).Or(sbuff);
 			sbuff2End = r->GetStr(2, sbuff2, sizeof(sbuff2)).Or(sbuff2);
-			NEW_CLASSNN(locT, LocationType(r->GetInt32(0), CSTRP(sbuff, sbuffEnd), CSTRP(sbuff2, sbuff2End)))
+			NEW_CLASSNN(locT, LocationType(r->GetInt32(0), CSTRZP(sbuff, sbuffEnd), CSTRZP(sbuff2, sbuff2End)))
 			this->locType.Add(locT);
 		}
 		db->CloseReader(r);
@@ -3736,7 +3736,7 @@ void SSWR::OrganMgr::OrganEnvDB::TripReload(Int32 cateId)
 		{
 			sbuffEnd = r->GetStr(2, sbuff, sizeof(sbuff)).Or(sbuff);
 			sbuff2End = r->GetStr(3, sbuff2, sizeof(sbuff2)).Or(sbuff2);
-			NEW_CLASSNN(loc, Location(r->GetInt32(0), r->GetInt32(1), CSTRP(sbuff, sbuffEnd), CSTRP(sbuff2, sbuff2End), r->GetInt32(4)));
+			NEW_CLASSNN(loc, Location(r->GetInt32(0), r->GetInt32(1), CSTRZP(sbuff, sbuffEnd), CSTRZP(sbuff2, sbuff2End), r->GetInt32(4)));
 			this->locs.Add(loc);
 		}
 		db->CloseReader(r);
@@ -3977,7 +3977,7 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseImage(NN<OrganImageI
 			}
 			NN<IO::ParsedObject> pobj;
 			{
-				IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+				IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 				if (!this->parsers.ParseFile(fd).SetTo(pobj))
 				{
 					return nullptr;
@@ -4041,7 +4041,7 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseImage(NN<OrganImageI
 
 			NN<IO::ParsedObject> pobj;
 			{
-				IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+				IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 				if (!this->parsers.ParseFile(fd).SetTo(pobj))
 				{
 					return nullptr;
@@ -4161,7 +4161,7 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseSpImage(NN<OrganSpec
 	sptr = Text::String::OrEmpty(sp->GetDirName())->ConcatTo(sptr);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(coverName.OrEmpty().ConcatTo(sptr), UTF8STRC(".*"));
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		if (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 		{
@@ -4174,12 +4174,12 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseSpImage(NN<OrganSpec
 				}
 				else if (Text::StrCompareICase(&sptr[i], (const UTF8Char*)".JPG") == 0)
 				{
-					IO::StmData::FileData fd(CSTRP(sbuff, sptr2), false);
+					IO::StmData::FileData fd(CSTRZP(sbuff, sptr2), false);
 					pobj = this->parsers.ParseFile(fd);
 				}
 				else if (Text::StrCompareICase(&sptr[i], (const UTF8Char*)".TIF") == 0)
 				{
-					IO::StmData::FileData fd(CSTRP(sbuff, sptr2), false);
+					IO::StmData::FileData fd(CSTRZP(sbuff, sptr2), false);
 					pobj = this->parsers.ParseFile(fd);
 				}
 				else if (Text::StrCompareICase(&sptr[i], (const UTF8Char*)".AVI") == 0)
@@ -4195,9 +4195,9 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseSpImage(NN<OrganSpec
 		if (pobj.IsNull())
 		{
 			sptr2 = Text::StrConcatC(sptr, UTF8STRC("web.txt"));
-			if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+			if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 			{
-				IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
+				IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 				Text::UTF8Reader reader(fs);
 				
 				while (reader.ReadLine(sbuff2, 511).NotNull())
@@ -4209,7 +4209,7 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseSpImage(NN<OrganSpec
 						sptr2 = Text::StrConcat(sptr2, cols[0]);
 						if (Text::StrStartsWith(sptr, coverName.OrEmpty().v))
 						{
-							IO::StmData::FileData fd(CSTRP(sbuff, sptr2), false);
+							IO::StmData::FileData fd(CSTRZP(sbuff, sptr2), false);
 							pobj = this->parsers.ParseFile(fd);
 							break;
 						}
@@ -4253,7 +4253,7 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseFileImage(NN<UserFil
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = userFile->dataFileName->ConcatTo(sptr);
 	{
-		IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+		IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 		if (!this->parsers.ParseFile(fd).SetTo(pobj))
 		{
 			return nullptr;
@@ -4309,7 +4309,7 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseWebImage(NN<WebFileI
 	sptr = Text::StrInt32(sptr, wfile->id);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".jpg"));
 	{
-		IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+		IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 		if (!this->parsers.ParseFile(fd).SetTo(pobj))
 		{
 			return nullptr;
@@ -4436,8 +4436,8 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Un
 			NEW_CLASSNN(group, OrganGroup());
 			foundGroup = group;
 			group->SetGroupId(r->GetInt32(0));
-			group->SetCName(CSTRP(sbuff2, sptr2));
-			group->SetEName(CSTRP(sbuff, sptr));
+			group->SetCName(CSTRZP(sbuff2, sptr2));
+			group->SetEName(CSTRZP(sbuff, sptr));
 			group->SetGroupType(r->GetInt32(1));
 			sb.ClearStr();
 			r->GetStr(4, sb);
@@ -4867,11 +4867,11 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeDB2()
 		sptr = sp->dirName->ConcatTo(sptr);
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr2 = Text::StrConcatC(sptr, UTF8STRC("web.txt"));
-		if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+		if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 		{
 			allSucc = true;
 			{
-				IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
+				IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 				Text::UTF8Reader reader(fs);
 
 				while (reader.ReadLine(sbuff2, 511).SetTo(sptr2))
@@ -4945,12 +4945,12 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeDB2()
 								sptr2 = Text::StrConcatC(sptr2, UTF8STRC("WebFile"));
 								*sptr2++ = IO::Path::PATH_SEPERATOR;
 								sptr2 = Text::StrInt32(sptr2, id >> 10);
-								IO::Path::CreateDirectory(CSTRP(sbuff2, sptr2));
+								IO::Path::CreateDirectory(CSTRZP(sbuff2, sptr2));
 
 								*sptr2++ = IO::Path::PATH_SEPERATOR;
 								sptr2 = Text::StrInt32(sptr2, id);
 								sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".jpg"));
-								if (!IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
+								if (!IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
 								{
 									allSucc = false;
 
@@ -5051,7 +5051,7 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeFileStruct(NN<OrganSpecies> sp)
 	sptr = Text::String::OrEmpty(sp->GetDirName())->ConcatTo(sptr);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 	
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
@@ -5075,7 +5075,7 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeFileStruct(NN<OrganSpecies> sp)
 				else if (Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".JPG")) || Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".PCX")) || Text::StrEqualsICaseC(&sptr[i], (UIntOS)(sptr2 - &sptr[i]), UTF8STRC(".WAV")))
 				{
 					Int32 fileId = 0;
-					this->AddSpeciesFile(sp, CSTRP(sbuff, sptr2), isCoverPhoto, true, fileId);
+					this->AddSpeciesFile(sp, CSTRZP(sbuff, sptr2), isCoverPhoto, true, fileId);
 				}
 			}
 		}
@@ -5103,7 +5103,7 @@ void SSWR::OrganMgr::OrganEnvDB::ExportLite(UnsafeArray<const UTF8Char> folder)
 	}
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("OrganWeb64.cfg"));
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		if (fs.IsError())
 		{
 			valid = false;
@@ -5124,15 +5124,15 @@ void SSWR::OrganMgr::OrganEnvDB::ExportLite(UnsafeArray<const UTF8Char> folder)
 	if (!valid || !this->db.SetTo(db))
 		return;
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("Cache"));
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr2));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr2));
 	Exporter::MDBExporter exporter;
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("OrganWeb.mdb"));
 	
 	IO::NullStream nstm;
-	exporter.ExportFile(nstm, CSTRP(sbuff, sptr2), db->GetDBConn(), nullptr);
+	exporter.ExportFile(nstm, CSTRZP(sbuff, sptr2), db->GetDBConn(), nullptr);
 
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("Image"));
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr2));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr2));
 	*sptr2++ = IO::Path::PATH_SEPERATOR;
 	sptr3 = this->cfgImgDirBase->ConcatTo(sbuff2);
 	*sptr3++ = IO::Path::PATH_SEPERATOR;
@@ -5147,21 +5147,21 @@ void SSWR::OrganMgr::OrganEnvDB::ExportLite(UnsafeArray<const UTF8Char> folder)
 			{
 				sptr2End = Text::StrConcatC(sptr2, sb.ToString(), sb.GetLength());
 				sptr3End = Text::StrConcatC(sptr3, sb.ToString(), sb.GetLength());
-				IO::FileUtil::CopyDir(CSTRP(sbuff2, sptr3End), CSTRP(sbuff, sptr2End), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
+				IO::FileUtil::CopyDir(CSTRZP(sbuff2, sptr3End), CSTRZP(sbuff, sptr2End), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
 			}
 		}
 		db->CloseReader(r);
 	}
 
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("Data"));
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr2));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr2));
 	*sptr2++ = IO::Path::PATH_SEPERATOR;
 	sptr2End = Text::StrConcatC(sptr2, UTF8STRC("DataFile"));
 
 	sptr3 = this->cfgDataPath->ConcatTo(sbuff2);
 	*sptr3++ = IO::Path::PATH_SEPERATOR;
 	sptr3End = Text::StrConcatC(sptr3, UTF8STRC("DataFile"));
-	IO::FileUtil::CopyDir(CSTRP(sbuff2, sptr3End), CSTRP(sbuff, sptr2End), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
+	IO::FileUtil::CopyDir(CSTRZP(sbuff2, sptr3End), CSTRZP(sbuff, sptr2End), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
 
 	if (db->ExecuteReader(CSTR("select fileType, fileTime, webuser_id, dataFileName from userfile")).SetTo(r))
 	{
@@ -5189,14 +5189,14 @@ void SSWR::OrganMgr::OrganEnvDB::ExportLite(UnsafeArray<const UTF8Char> folder)
 			sptr2End = dt.ToString(sptr2, "yyyyMM");
 			sb.AppendP(sptr2, sptr2End);
 			sptr2End = Text::StrConcatC(sptr2, sb.ToString(), sb.GetLength());
-			IO::Path::CreateDirectory(CSTRP(sbuff, sptr2End));
+			IO::Path::CreateDirectory(CSTRZP(sbuff, sptr2End));
 
 			sb.AppendChar(IO::Path::PATH_SEPERATOR, 1);
 			r->GetStr(3, sb);
 			
 			sptr2End = Text::StrConcatC(sptr2, sb.ToString(), sb.GetLength());
 			sptr3End = Text::StrConcatC(sptr3, sb.ToString(), sb.GetLength());
-			if (IO::Path::GetPathType(CSTRP(sbuff, sptr2End)) == IO::Path::PathType::Unknown)
+			if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2End)) == IO::Path::PathType::Unknown)
 			{
 				if (fileType == 1 && Text::StrEndsWithICaseC(sptr2, (UIntOS)(sptr2End - sptr2), UTF8STRC(".jpg")))
 				{
@@ -5228,8 +5228,8 @@ void SSWR::OrganMgr::OrganEnvDB::ExportLite(UnsafeArray<const UTF8Char> folder)
 						param = exporter.CreateParam(nnimgList);
 						exporter.SetParamInt32(param, 0, 95);
 						{
-							IO::FileStream fs(CSTRP(sbuff, sptr2End), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
-							exporter.ExportFile(fs, CSTRP(sbuff, sptr2End), nnimgList, param);
+							IO::FileStream fs(CSTRZP(sbuff, sptr2End), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+							exporter.ExportFile(fs, CSTRZP(sbuff, sptr2End), nnimgList, param);
 						}
 						nnimgList.Delete();
 					}
@@ -5240,7 +5240,7 @@ void SSWR::OrganMgr::OrganEnvDB::ExportLite(UnsafeArray<const UTF8Char> folder)
 				}
 				else
 				{
-					IO::FileUtil::CopyFile(CSTRP(sbuff2, sptr3End), CSTRP(sbuff, sptr2End), IO::FileUtil::FileExistAction::Overwrite, nullptr, 0);
+					IO::FileUtil::CopyFile(CSTRZP(sbuff2, sptr3End), CSTRZP(sbuff, sptr2End), IO::FileUtil::FileExistAction::Overwrite, nullptr, 0);
 				}
 			}
 		}

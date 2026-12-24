@@ -8,7 +8,7 @@ IO::Stream::Stream(NN<Text::String> sourceName) : IO::ParsedObject(sourceName)
 {
 }
 
-IO::Stream::Stream(const Text::CStringNN &sourceName) : IO::ParsedObject(sourceName)
+IO::Stream::Stream(const Text::CStringNZ &sourceName) : IO::ParsedObject(sourceName)
 {
 }
 
@@ -143,7 +143,7 @@ UIntOS IO::Stream::WriteCont(UnsafeArray<const UInt8> buff, UIntOS size)
 	return totalWrite;
 }
 
-Text::CStringNN IO::StreamTypeGetName(StreamType st)
+Text::CStringZ IO::StreamTypeGetName(StreamType st)
 {
 	switch (st)
 	{

@@ -35,12 +35,12 @@ void SSWR::AVIRead::AVIRLUTForm::UpdateValues()
 			{
 				this->lut->GetValueUInt8(inputValues, values);
 				sptr = Text::StrUInt32(sbuff, inputValues[0]);
-				j = this->lvValues->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)inputValues[0]);
+				j = this->lvValues->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)inputValues[0]);
 				i = 0;
 				while (i < outputCh)
 				{
 					sptr = Text::StrUInt32(sbuff, values[i]);
-					this->lvValues->SetSubItem(j, 1, CSTRP(sbuff, sptr));
+					this->lvValues->SetSubItem(j, 1, CSTRZP(sbuff, sptr));
 					i++;
 				}
 				
@@ -57,12 +57,12 @@ void SSWR::AVIRead::AVIRLUTForm::UpdateValues()
 			{
 				this->lut->GetValueUInt8(inputValues, values);
 				sptr = Text::StrUInt32(sbuff, inputValues[currCh]);
-				j = this->lvValues->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)inputValues[currCh]);
+				j = this->lvValues->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)inputValues[currCh]);
 				i = 1;
 				while (i < outputCh)
 				{
 					sptr = Text::StrUInt32(sbuff, values[i]);
-					this->lvValues->SetSubItem(j, i, CSTRP(sbuff, sptr));
+					this->lvValues->SetSubItem(j, i, CSTRZP(sbuff, sptr));
 					i++;
 				}
 				
@@ -80,12 +80,12 @@ void SSWR::AVIRead::AVIRLUTForm::UpdateValues()
 			{
 				this->lut->GetValueUInt16(inputValues, values);
 				sptr = Text::StrUInt32(sbuff, inputValues[0]);
-				j = this->lvValues->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)inputValues[0]);
+				j = this->lvValues->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)inputValues[0]);
 				i = 0;
 				while (i < outputCh)
 				{
 					sptr = Text::StrUInt32(sbuff, values[i]);
-					this->lvValues->SetSubItem(j, i + 1, CSTRP(sbuff, sptr));
+					this->lvValues->SetSubItem(j, i + 1, CSTRZP(sbuff, sptr));
 					i++;
 				}
 				
@@ -102,12 +102,12 @@ void SSWR::AVIRead::AVIRLUTForm::UpdateValues()
 			{
 				this->lut->GetValueUInt16(inputValues, values);
 				sptr = Text::StrUInt32(sbuff, inputValues[currCh]);
-				j = this->lvValues->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)inputValues[currCh]);
+				j = this->lvValues->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)inputValues[currCh]);
 				i = 0;
 				while (i < outputCh)
 				{
 					sptr = Text::StrUInt32(sbuff, values[i]);
-					this->lvValues->SetSubItem(j, i + 1, CSTRP(sbuff, sptr));
+					this->lvValues->SetSubItem(j, i + 1, CSTRZP(sbuff, sptr));
 					i++;
 				}
 				
@@ -125,12 +125,12 @@ void SSWR::AVIRead::AVIRLUTForm::UpdateValues()
 			{
 				this->lut->GetValueSingle(inputValues, values);
 				sptr = Text::StrUInt32(sbuff, inputValues[0]);
-				j = this->lvValues->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)inputValues[0]);
+				j = this->lvValues->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)inputValues[0]);
 				i = 0;
 				while (i < outputCh)
 				{
 					sptr = Text::StrDouble(sbuff, values[i]);
-					this->lvValues->SetSubItem(j, i + 1, CSTRP(sbuff, sptr));
+					this->lvValues->SetSubItem(j, i + 1, CSTRZP(sbuff, sptr));
 					i++;
 				}
 				
@@ -147,12 +147,12 @@ void SSWR::AVIRead::AVIRLUTForm::UpdateValues()
 			{
 				this->lut->GetValueSingle(inputValues, values);
 				sptr = Text::StrUInt32(sbuff, inputValues[currCh]);
-				j = this->lvValues->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)inputValues[currCh]);
+				j = this->lvValues->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)inputValues[currCh]);
 				i = 0;
 				while (i < outputCh)
 				{
 					sptr = Text::StrDouble(sbuff, values[i]);
-					this->lvValues->SetSubItem(j, i + 1, CSTRP(sbuff, sptr));
+					this->lvValues->SetSubItem(j, i + 1, CSTRZP(sbuff, sptr));
 					i++;
 				}
 				
@@ -170,7 +170,7 @@ SSWR::AVIRead::AVIRLUTForm::AVIRLUTForm(Optional<UI::GUIClientControl> parent, N
 	UIntOS j;
 	this->lut = lut;
 	sptr = lut->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("LUT Viewer - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	this->SetFont(nullptr, 8.25, false);
 	this->core = core;
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
@@ -208,8 +208,8 @@ SSWR::AVIRead::AVIRLUTForm::AVIRLUTForm(Optional<UI::GUIClientControl> parent, N
 	while (i < j)
 	{
 		sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Channel ")), i);
-		this->cboChannels->AddItem(CSTRP(sbuff, sptr), (void*)i);
-		this->lvValues->AddColumn(CSTRP(sbuff, sptr), 60);
+		this->cboChannels->AddItem(CSTRZP(sbuff, sptr), (void*)i);
+		this->lvValues->AddColumn(CSTRZP(sbuff, sptr), 60);
 		i++;
 	}
 	this->cboChannels->AddItem(CSTR("All Channels"), (void*)-1);

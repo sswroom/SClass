@@ -92,7 +92,7 @@ void IO::LoopFileLog::LogClosed()
 		closed = true;
 	}
 }
-void IO::LoopFileLog::LogAdded(const Data::Timestamp &time, Text::CStringNN logMsg, LogLevel logLev)
+void IO::LoopFileLog::LogAdded(const Data::Timestamp &time, Text::CStringNZ logMsg, LogLevel logLev)
 {
 	Bool newFile = false;
 	UTF8Char buff[256];
@@ -149,7 +149,7 @@ void IO::LoopFileLog::LogAdded(const Data::Timestamp &time, Text::CStringNN logM
 		log->WriteSignature();
 
 		sptr = Text::StrConcatC(time.ToString(buff, "yyyy-MM-dd HH:mm:ss.fff\t"), UTF8STRC("Program running"));
-		log->WriteLine(CSTRP(buff, sptr));
+		log->WriteLine(CSTRZP(buff, sptr));
 		fileStm->Flush();
 	}
 

@@ -234,19 +234,19 @@ void Media::SVGElement::SetPenStyle(NN<Media::DrawPen> pen)
 		sptr = sbuff;
 		*sptr++ = '#';
 		sptr = Text::StrHexVal24(sptr, col);
-		this->SetStyle(CSTR("stroke"), CSTRP(sbuff, sptr));
+		this->SetStyle(CSTR("stroke"), CSTRZP(sbuff, sptr));
 	}
 	if ((col & 0xff000000) != 0xff000000)
 	{
 		Double alpha = (col >> 24) / 255.0;
 		sptr = Text::StrDouble(sbuff, alpha);
-		this->SetStyle(CSTR("stroke-opacity"), CSTRP(sbuff, sptr));
+		this->SetStyle(CSTR("stroke-opacity"), CSTRZP(sbuff, sptr));
 	}
 	Double thick = svgPen->GetThick();
 	if (thick > 0)
 	{
 		sptr = Text::StrDouble(sbuff, thick);
-		this->SetStyle(CSTR("stroke-width"), CSTRP(sbuff, sptr));
+		this->SetStyle(CSTR("stroke-width"), CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -266,13 +266,13 @@ void Media::SVGElement::SetBrushStyle(NN<Media::DrawBrush> brush)
 		sptr = sbuff;
 		*sptr++ = '#';
 		sptr = Text::StrHexVal24(sptr, col);
-		this->SetStyle(CSTR("fill"), CSTRP(sbuff, sptr));
+		this->SetStyle(CSTR("fill"), CSTRZP(sbuff, sptr));
 	}
 	if ((col & 0xff000000) != 0xff000000)
 	{
 		Double alpha = (col >> 24) / 255.0;
 		sptr = Text::StrDouble(sbuff, alpha);
-		this->SetStyle(CSTR("fill-opacity"), CSTRP(sbuff, sptr));
+		this->SetStyle(CSTR("fill-opacity"), CSTRZP(sbuff, sptr));
 	}
 	if (svgBrush->GetFillRule() == Media::SVGFillRule::EvenOdd)
 	{
@@ -305,7 +305,7 @@ void Media::SVGElement::SetFontStyle(NN<Media::DrawFont> font)
 	else
 	{
 		sptr = Text::StrDouble(sbuff, svgFont->GetFontSizePx());
-		this->SetStyle(CSTR("font-size"), CSTRP(sbuff, sptr));
+		this->SetStyle(CSTR("font-size"), CSTRZP(sbuff, sptr));
 	}
 	if (svgFont->GetStyle() & Media::DrawEngine::DFS_BOLD)
 	{
@@ -346,13 +346,13 @@ Media::SVGLine::SVGLine(NN<const SVGContainer> parent, Math::Coord2DDbl pt1, Mat
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrDouble(sbuff, pt1.x);
-		this->SetAttr(CSTR("x1"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("x1"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, pt1.y);
-		this->SetAttr(CSTR("y1"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("y1"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, pt2.x);
-		this->SetAttr(CSTR("x2"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("x2"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, pt2.y);
-		this->SetAttr(CSTR("y2"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("y2"), CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -526,13 +526,13 @@ Media::SVGRect::SVGRect(NN<const SVGContainer> parent, Math::Coord2DDbl tl, Math
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrDouble(sbuff, tl.x);
-		this->SetAttr(CSTR("x"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("x"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, tl.y);
-		this->SetAttr(CSTR("y"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("y"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, size.x);
-		this->SetAttr(CSTR("width"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("width"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, size.y);
-		this->SetAttr(CSTR("height"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("height"), CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -574,13 +574,13 @@ Media::SVGEllipse::SVGEllipse(NN<const SVGContainer> parent, Math::Coord2DDbl ce
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrDouble(sbuff, center.x);
-		this->SetAttr(CSTR("cx"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("cx"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, center.y);
-		this->SetAttr(CSTR("cy"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("cy"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, radius.x);
-		this->SetAttr(CSTR("rx"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("rx"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, radius.y);
-		this->SetAttr(CSTR("ry"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("ry"), CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -765,9 +765,9 @@ Media::SVGText::SVGText(NN<const SVGContainer> parent, NN<SVGTextComponent> comp
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrDouble(sbuff, tl.x);
-		this->SetAttr(CSTR("x"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("x"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, tl.y);
-		this->SetAttr(CSTR("y"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("y"), CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -858,13 +858,13 @@ Media::SVGImage::SVGImage(NN<const SVGContainer> parent, Math::Coord2DDbl tl, Ma
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrDouble(sbuff, tl.x);
-		this->SetAttr(CSTR("x"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("x"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, tl.y);
-		this->SetAttr(CSTR("y"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("y"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, size.x);
-		this->SetAttr(CSTR("width"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("width"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, size.y);
-		this->SetAttr(CSTR("height"), CSTRP(sbuff, sptr));
+		this->SetAttr(CSTR("height"), CSTRZP(sbuff, sptr));
 		this->SetAttr(CSTR("xlink:href"), href);
 	}
 }
@@ -1909,10 +1909,10 @@ void Media::SVGDocument::SetSizeCreate(UIntOS width, UIntOS height, Math::Unit::
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUIntOS(sbuff, width);
 	sptr = Math::Unit::Distance::GetUnitShortName(this->unit).ConcatTo(sptr);
-	this->SetAttr(CSTR("width"), CSTRP(sbuff, sptr));
+	this->SetAttr(CSTR("width"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, height);
 	sptr = Math::Unit::Distance::GetUnitShortName(this->unit).ConcatTo(sptr);
-	this->SetAttr(CSTR("height"), CSTRP(sbuff, sptr));
+	this->SetAttr(CSTR("height"), CSTRZP(sbuff, sptr));
 }
 
 void Media::SVGDocument::SetViewBoxCreate(Math::RectArea<IntOS> viewBox)
@@ -1929,7 +1929,7 @@ void Media::SVGDocument::SetViewBoxCreate(Math::RectArea<IntOS> viewBox)
 	sptr = Text::StrIntOS(sptr, viewBox.GetWidth());
 	*sptr++ = ' ';
 	sptr = Text::StrIntOS(sptr, viewBox.GetHeight());
-	this->SetAttr(CSTR("viewBox"), CSTRP(sbuff, sptr));
+	this->SetAttr(CSTR("viewBox"), CSTRZP(sbuff, sptr));
 }
 
 Double Media::SVGDocument::GetHDrawScale()

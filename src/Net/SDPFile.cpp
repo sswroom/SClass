@@ -216,8 +216,8 @@ void Net::SDPFile::SetDefaults()
 	sptr = Text::StrInt64(sbuff, dt.ToDotNetTicks());
 
 	this->SetUserName(CSTR("-"));
-	this->SetSessId(CSTRP(sbuff, sptr));
-	this->SetSessVer(CSTRP(sbuff, sptr));
+	this->SetSessId(CSTRZP(sbuff, sptr));
+	this->SetSessVer(CSTRZP(sbuff, sptr));
 	this->SetUserAddrType(CSTR("IP4"));
 	this->SetUserAddrHost(CSTR("127.0.0.1"));
 	this->SetSessName(CSTR("Unnamed"));

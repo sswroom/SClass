@@ -44,13 +44,13 @@ namespace IO
 		public:
 			FileData(NN<const FileData> fd, UInt64 offset, UInt64 length);
 			FileData(NN<Text::String> fileName, Bool deleteOnClose);
-			FileData(Text::CStringNN fileName, Bool deleteOnClose);
+			FileData(Text::CStringZ fileName, Bool deleteOnClose);
 			virtual ~FileData();
 
 			virtual UIntOS GetRealData(UInt64 offset, UIntOS length, Data::ByteArray buffer);
 			virtual NN<Text::String> GetFullName() const;
 			virtual Text::CString GetShortName() const;
-			virtual void SetFullName(Text::CStringNN fullName);
+			virtual void SetFullName(Text::CStringNZ fullName);
 			virtual UInt64 GetDataSize() const;
 			virtual UnsafeArrayOpt<const UInt8> GetPointer() const;
 

@@ -38,21 +38,21 @@ void __stdcall SSWR::AVIRead::AVIRSNMPTrapMonitorForm::OnResultSelChg(AnyType us
 	Net::ASN1OIDDB::OIDToNameString(Data::ByteArrayR(packet->trap.entOID, packet->trap.entOIDLen), sb);
 	me->txtEnterpriseName->SetText(sb.ToCString());
 	sptr = Net::SocketUtil::GetAddrName(sbuff, packet->addr).Or(sbuff);
-	me->txtRemoteIP->SetText(CSTRP(sbuff, sptr));
+	me->txtRemoteIP->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt16(sbuff, packet->port);
-	me->txtRemotePort->SetText(CSTRP(sbuff, sptr));
+	me->txtRemotePort->SetText(CSTRZP(sbuff, sptr));
 	sptr = Net::SocketUtil::GetIPv4Name(sbuff, packet->trap.agentIPv4);
-	me->txtAgentAddr->SetText(CSTRP(sbuff, sptr));
+	me->txtAgentAddr->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, packet->trap.genericTrap);
-	me->txtGenericTrap->SetText(CSTRP(sbuff, sptr));
+	me->txtGenericTrap->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, packet->trap.specificTrap);
-	me->txtSpecificTrap->SetText(CSTRP(sbuff, sptr));
+	me->txtSpecificTrap->SetText(CSTRZP(sbuff, sptr));
 	dt.SetTicks(packet->t);
 	dt.ToLocalTime();
 	sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-	me->txtRecvTime->SetText(CSTRP(sbuff, sptr));
+	me->txtRecvTime->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, packet->trap.timeStamp);
-	me->txtTrapTime->SetText(CSTRP(sbuff, sptr));
+	me->txtTrapTime->SetText(CSTRZP(sbuff, sptr));
 
 	NN<Net::SNMPUtil::BindingItem> item;
 	me->lvResults->ClearItems();
@@ -96,7 +96,7 @@ void __stdcall SSWR::AVIRead::AVIRSNMPTrapMonitorForm::OnTimerTick(AnyType userO
 			dt.SetTicks(packet->t);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-			me->lbResults->AddItem(CSTRP(sbuff, sptr), packet);
+			me->lbResults->AddItem(CSTRZP(sbuff, sptr), packet);
 			i++;
 		}
 	}

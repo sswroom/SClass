@@ -156,7 +156,7 @@ Bool Exporter::SPKExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 						sptr = Text::StrInt32(sptr, tileY + yAdd);
 						sptr = Text::StrConcatC(sptr, UTF8STRC(".png"));
 						fileBuff = mstm.GetBuff(fileSize);
-						spkg->AddFile(fileBuff, fileSize, CSTRP(sbuff, sptr), Data::Timestamp(modTimeTicks, 0));
+						spkg->AddFile(fileBuff, fileSize, CSTRZP(sbuff, sptr), Data::Timestamp(modTimeTicks, 0));
 					}
 				}
 				orux->ReleaseNameArr(nameArr);

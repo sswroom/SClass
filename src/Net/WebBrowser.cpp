@@ -39,7 +39,7 @@ UnsafeArrayOpt<UTF8Char> Net::WebBrowser::GetLocalFileName(UnsafeArray<UTF8Char>
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr2 = Text::URLString::GetURLHost(sptr, url, urlLen);
 		Text::StrReplace(sptr, ':', '+');
-		IO::Path::CreateDirectory(CSTRP(buff, sptr2));
+		IO::Path::CreateDirectory(CSTRZP(buff, sptr2));
 		sptr = sptr2;
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		url = &url[Text::StrIndexOfCharC(url, urlLen, ':') + 3];
@@ -94,7 +94,7 @@ Optional<IO::StreamData> Net::WebBrowser::GetData(Text::CStringNN url, Bool forc
 		if (Text::URLString::GetURLFilePath(sbuff, url.v, url.leng).SetTo(sptr))
 			return nullptr;
 		NN<IO::StmData::FileData> fd;
-		NEW_CLASSNN(fd, IO::StmData::FileData(CSTRP(sbuff, sptr), false));
+		NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(sbuff, sptr), false));
 		if (contentType.SetTo(nncontentType))
 		{
 			Text::CStringNN mime = Net::MIME::GetMIMEFromFileName(url.v, url.leng);
@@ -107,7 +107,7 @@ Optional<IO::StreamData> Net::WebBrowser::GetData(Text::CStringNN url, Bool forc
 		if (!GetLocalFileName(sbuff, url.v, url.leng).SetTo(sptr))
 			return nullptr;
 		NN<Net::HTTPData> data;
-		NEW_CLASSNN(data, Net::HTTPData(this->clif, this->ssl, &this->queue, url, CSTRP(sbuff, sptr), forceReload));
+		NEW_CLASSNN(data, Net::HTTPData(this->clif, this->ssl, &this->queue, url, CSTRZP(sbuff, sptr), forceReload));
 		return data;
 	}
 	else if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("HTTPS")))
@@ -118,7 +118,7 @@ Optional<IO::StreamData> Net::WebBrowser::GetData(Text::CStringNN url, Bool forc
 #if defined(VERBOSE)
 		printf("WebBrowser: Loading HTTPS: %s\r\n", url.v);
 #endif
-		NEW_CLASSNN(data, Net::HTTPData(this->clif, this->ssl, &this->queue, url, CSTRP(sbuff, sptr), forceReload));
+		NEW_CLASSNN(data, Net::HTTPData(this->clif, this->ssl, &this->queue, url, CSTRZP(sbuff, sptr), forceReload));
 		return data;
 	}
 	else if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("FTP")))
@@ -182,9 +182,9 @@ Optional<IO::StreamData> Net::WebBrowser::GetData(Text::CStringNN url, Bool forc
 			textSize = (UIntOS)(urlEnd - urlPtr + 7);
 			strTemp = MemAllocArr(UTF8Char, textSize + 1);
 			sptr = Text::TextBinEnc::URIEncoding::URIDecode(strTemp, urlPtr + 7);
-			binSize = b64.CalcBinSize(CSTRP(strTemp, sptr));
+			binSize = b64.CalcBinSize(CSTRZP(strTemp, sptr));
 			Data::ByteBuffer binTemp(binSize);
-			b64.DecodeBin(CSTRP(strTemp, sptr), binTemp.Arr().Ptr());
+			b64.DecodeBin(CSTRZP(strTemp, sptr), binTemp.Arr().Ptr());
 			NEW_CLASSNN(fd, IO::StmData::MemoryDataCopy(binTemp));
 			MemFreeArr(strTemp);
 			return fd;

@@ -84,7 +84,7 @@ SSWR::AVIRead::AVIRWOLForm::AVIRWOLForm(Optional<UI::GUIClientControl> parent, N
 				if (ip == 0)
 					break;
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-				this->cboAdapter->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)ip);
+				this->cboAdapter->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)ip);
 				k++;
 			}
 		}

@@ -91,7 +91,7 @@ Bool Media::MediaPlayerInterface::OpenVideo(NN<Media::MediaFile> mf)
 			if (j != INVALID_INDEX)
 			{
 				sptr = Text::StrConcatC(&sbuff[i + j + 1], IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-				if (IO::Path::FindFile(CSTRP(sbuff, sptr)).SetTo(sess))
+				if (IO::Path::FindFile(CSTRZP(sbuff, sptr)).SetTo(sess))
 				{
 					while (IO::Path::FindNextFile(&sbuff[i + 1], sess, 0, pt, fileSize).SetTo(sptr))
 					{
@@ -119,7 +119,7 @@ Bool Media::MediaPlayerInterface::OpenVideo(NN<Media::MediaFile> mf)
 							if (audFile)
 							{
 								NN<Media::MediaFile> audFile;
-								IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+								IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 								if (Optional<Media::MediaFile>::ConvertFrom(this->parsers->ParseFileType(fd, IO::ParserType::MediaFile)).SetTo(audFile))
 								{
 									Int32 syncTime;

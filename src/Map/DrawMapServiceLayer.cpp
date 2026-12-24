@@ -276,7 +276,7 @@ Bool Map::DrawMapServiceLayer::GetColumnDef(UIntOS colIndex, NN<DB::ColDef> colD
 		colDef->SetPK(true);
 		sbuff[0] = 0;
 		sptr = this->GetColumnName(sbuff, colIndex).Or(sbuff);
-		colDef->SetColName(CSTRP(sbuff, sptr));
+		colDef->SetColName(CSTRZP(sbuff, sptr));
 		colDef->SetColType(this->GetColumnType(colIndex, colSize));
 		colDef->SetColSize(colSize);
 		colDef->SetColDP(0);

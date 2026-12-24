@@ -470,7 +470,7 @@ void __stdcall SSWR::AVIRead::AVIRMODBUSMasterForm::OnTimerTick(AnyType userObj)
 			}
 			sptr = Math::Unit::UnitBase::GetUnitShortName(entry->vt, entry->unit).ConcatTo(sptr);
 
-			me->lvDevice->SetSubItem(entry->lvIndex, 3, CSTRP(sbuff, sptr));
+			me->lvDevice->SetSubItem(entry->lvIndex, 3, CSTRZP(sbuff, sptr));
 			i++;
 		}
 	}
@@ -536,11 +536,11 @@ void __stdcall SSWR::AVIRead::AVIRMODBUSMasterForm::OnMODBUSEntry(AnyType userOb
 	entry->unit = unit;
 	entry->denorm = denorm;
 	sptr = Text::StrUInt16(sbuff, devAddr);
-	entry->lvIndex = me->lvDevice->AddItem(CSTRP(sbuff, sptr), entry);
+	entry->lvIndex = me->lvDevice->AddItem(CSTRZP(sbuff, sptr), entry);
 	entry->val = 0;
 	me->entryList.Add(entry);
 	sptr = Text::StrUInt16(sbuff, (UInt16)regAddr);
-	me->lvDevice->SetSubItem(entry->lvIndex, 1, CSTRP(sbuff, sptr));
+	me->lvDevice->SetSubItem(entry->lvIndex, 1, CSTRZP(sbuff, sptr));
 	me->lvDevice->SetSubItem(entry->lvIndex, 2, entry->name);
 	me->lvDevice->SetSubItem(entry->lvIndex, 3, CSTR("-"));
 }

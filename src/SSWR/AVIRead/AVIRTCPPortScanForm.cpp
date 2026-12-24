@@ -69,7 +69,7 @@ void __stdcall SSWR::AVIRead::AVIRTCPPortScanForm::OnTimerTick(AnyType userObj)
 			{
 				port = portList.GetItem(i);
 				sptr = Text::StrUInt16(sbuff, port);
-				me->lvPort->AddItem(CSTRP(sbuff, sptr), (void*)(UIntOS)port);
+				me->lvPort->AddItem(CSTRZP(sbuff, sptr), (void*)(UIntOS)port);
 				if (Net::PacketAnalyzerEthernet::TCPPortGetName(port).SetTo(cstr))
 				{
 					me->lvPort->SetSubItem(i, 1, cstr);

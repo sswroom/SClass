@@ -88,7 +88,7 @@ Bool Exporter::SHPExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	}
 	fileName.ConcatTo(fileName2);
 	sptr = IO::Path::ReplaceExt(fileName2, UTF8STRC("shx"));
-	NEW_CLASSNN(shx, IO::FileStream(CSTRP(fileName2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(shx, IO::FileStream(CSTRZP(fileName2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	if (shx->IsError())
 	{
 		shx.Delete();
@@ -430,8 +430,8 @@ Bool Exporter::SHPExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 		IO::MemoryStream mstm;
 		Exporter::DBFExporter exporter;
 		exporter.SetCodePage(this->codePage);
-		exporter.ExportFile(mstm, CSTRP(fileName2, sptr), layer, nullptr);
-		IO::FileStream fs(CSTRP(fileName2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		exporter.ExportFile(mstm, CSTRZP(fileName2, sptr), layer, nullptr);
+		IO::FileStream fs(CSTRZP(fileName2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		mstm.SeekFromBeginning(0);
 		mstm.ReadToEnd(fs, 1048576);
 	}
@@ -441,7 +441,7 @@ Bool Exporter::SHPExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	UTF8Char projArr[1024];
 	Math::SRESRIWKTWriter wkt;
 	UnsafeArray<UTF8Char> cptr = wkt.WriteCSys(csys, projArr, 0, Text::LineBreakType::None);
-	IO::FileStream fs(CSTRP(fileName2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(fileName2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	fs.Write(Data::ByteArrayR((UInt8*)projArr, (UIntOS)(cptr - projArr)));
 	return true;
 }

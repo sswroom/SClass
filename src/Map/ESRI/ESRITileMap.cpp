@@ -213,7 +213,7 @@ Optional<Media::ImageList> Map::ESRI::ESRITileMap::LoadTileImage(UIntOS level, M
 	sptr = Text::StrInt32(sptr, (Int32)level);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, tileId.y);
-	IO::Path::CreateDirectory(CSTRP(filePath, sptr));
+	IO::Path::CreateDirectory(CSTRZP(filePath, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, tileId.x);
 	filePathEnd = Text::StrConcatC(sptr, UTF8STRC(".dat"));
@@ -235,7 +235,7 @@ Optional<Media::ImageList> Map::ESRI::ESRITileMap::LoadTileImage(UIntOS level, M
 	if (localOnly)
 		return nullptr;
 
-	this->esriMap->TileLoadToFile(CSTRP(filePath, filePathEnd), level, tileId.x, tileId.y);
+	this->esriMap->TileLoadToFile(CSTRZP(filePath, filePathEnd), level, tileId.x, tileId.y);
 	IO::StmData::FileData fd({filePath, (UIntOS)(filePathEnd - filePath)}, false);
 	if (fd.GetDataSize() > 0)
 	{
@@ -288,7 +288,7 @@ Optional<IO::StreamData> Map::ESRI::ESRITileMap::LoadTileImageData(UIntOS level,
 	sptr = Text::StrUIntOS(sptr, level);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, tileId.y);
-	IO::Path::CreateDirectory(CSTRP(filePath, sptr));
+	IO::Path::CreateDirectory(CSTRZP(filePath, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, tileId.x);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".dat"));
@@ -303,7 +303,7 @@ Optional<IO::StreamData> Map::ESRI::ESRITileMap::LoadTileImageData(UIntOS level,
 	if (localOnly)
 		return nullptr;
 
-	this->esriMap->TileLoadToFile(CSTRP(filePath, sptr), level, tileId.x, tileId.y);
+	this->esriMap->TileLoadToFile(CSTRZP(filePath, sptr), level, tileId.x, tileId.y);
 	NEW_CLASSNN(fd, IO::StmData::FileData({filePath, (UIntOS)(sptr - filePath)}, false));
 	if (fd->GetDataSize() > 0)
 	{

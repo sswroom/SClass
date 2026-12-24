@@ -840,7 +840,7 @@ Data::Timestamp DB::CSVReader::GetTimestamp(UIntOS colIndex)
 	UTF8Char buff[60];
 	UnsafeArray<UTF8Char> sptr;
 	if (this->GetStr(colIndex, buff, sizeof(buff)).SetTo(sptr))
-		return Data::Timestamp(CSTRP(buff, sptr), this->tzQhr);
+		return Data::Timestamp(CSTRZP(buff, sptr), this->tzQhr);
 	return nullptr;
 }
 

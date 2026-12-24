@@ -27,7 +27,7 @@ UnsafeArrayOpt<UInt8> DDCReader_GetMonitorEDID(void *hMon, OutParam<UIntOS> edid
 	IO::Path::PathType pt;
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("/sys/devices/pci0000:00/"));
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 		{
@@ -36,23 +36,23 @@ UnsafeArrayOpt<UInt8> DDCReader_GetMonitorEDID(void *hMon, OutParam<UIntOS> edid
 			{
 
 			}
-			else if (IO::Path::GetPathType(CSTRP(sbuff, sptr2 + 4)) == IO::Path::PathType::Directory)
+			else if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2 + 4)) == IO::Path::PathType::Directory)
 			{
 				sptr2 = Text::StrConcatC(sptr2, UTF8STRC("/drm/"));
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("card?"));
-				if (IO::Path::FindFile(CSTRP(sbuff, sptr3)).SetTo(sess2))
+				if (IO::Path::FindFile(CSTRZP(sbuff, sptr3)).SetTo(sess2))
 				{
 					while (IO::Path::FindNextFile(sptr2, sess2, 0, pt, 0).SetTo(sptr3))
 					{
 						*sptr3++ = IO::Path::PATH_SEPERATOR;
 						sptr4 = Text::StrConcatC(sptr3, sptr2, 5);
 						sptr4 = Text::StrConcatC(sptr4, UTF8STRC("-*"));
-						if (IO::Path::FindFile(CSTRP(sbuff, sptr4)).SetTo(sess3))
+						if (IO::Path::FindFile(CSTRZP(sbuff, sptr4)).SetTo(sess3))
 						{
 							while (IO::Path::FindNextFile(sptr3, sess3, 0, pt, 0).SetTo(sptr4))
 							{
 								sptr4 = Text::StrConcatC(sptr4, UTF8STRC("/edid"));
-								IO::FileStream fs(CSTRP(sbuff, sptr4), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+								IO::FileStream fs(CSTRZP(sbuff, sptr4), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 								if (!fs.IsError())
 								{
 									edidSize = fs.Read(Data::ByteArray(edid, 1024));
@@ -80,7 +80,7 @@ UnsafeArrayOpt<UInt8> DDCReader_GetMonitorEDID(void *hMon, OutParam<UIntOS> edid
 			{
 				*sptr2++ = IO::Path::PATH_SEPERATOR;
 				sptr3 = Text::StrConcatC(sptr2, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-				if (IO::Path::FindFile(CSTRP(sbuff, sptr3)).SetTo(sess2))
+				if (IO::Path::FindFile(CSTRZP(sbuff, sptr3)).SetTo(sess2))
 				{
 					while (IO::Path::FindNextFile(sptr2, sess2, 0, pt, 0).SetTo(sptr3))
 					{
@@ -88,19 +88,19 @@ UnsafeArrayOpt<UInt8> DDCReader_GetMonitorEDID(void *hMon, OutParam<UIntOS> edid
 						{
 							sptr3 = Text::StrConcatC(sptr3, UTF8STRC("/drm/"));
 							sptr4 = Text::StrConcatC(sptr3, UTF8STRC("card?"));
-							if (IO::Path::FindFile(CSTRP(sbuff, sptr4)).SetTo(sess3))
+							if (IO::Path::FindFile(CSTRZP(sbuff, sptr4)).SetTo(sess3))
 							{
 								while (IO::Path::FindNextFile(sptr3, sess3, 0, pt, 0).SetTo(sptr4))
 								{
 									*sptr4++ = IO::Path::PATH_SEPERATOR;
 									sptr5 = Text::StrConcatC(sptr4, sptr3, 5);
 									sptr5 = Text::StrConcatC(sptr5, UTF8STRC("-*"));
-									if (IO::Path::FindFile(CSTRP(sbuff, sptr5)).SetTo(sess4))
+									if (IO::Path::FindFile(CSTRZP(sbuff, sptr5)).SetTo(sess4))
 									{
 										while (IO::Path::FindNextFile(sptr4, sess4, 0, pt, 0).SetTo(sptr5))
 										{
 											sptr5 = Text::StrConcatC(sptr5, UTF8STRC("/edid"));
-											IO::FileStream fs(CSTRP(sbuff, sptr5), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+											IO::FileStream fs(CSTRZP(sbuff, sptr5), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 											if (!fs.IsError())
 											{
 												edidSize = fs.Read(Data::ByteArray(edid, 1024));
@@ -236,7 +236,7 @@ UIntOS Media::DDCReader::CreateDDCReaders(NN<Data::ArrayListNN<DDCReader>> reade
 	IO::Path::PathType pt;
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("/sys/devices/pci0000:00/"));
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 		{
@@ -245,23 +245,23 @@ UIntOS Media::DDCReader::CreateDDCReaders(NN<Data::ArrayListNN<DDCReader>> reade
 			{
 
 			}
-			else if (IO::Path::GetPathType(CSTRP(sbuff, sptr2 + 4)) == IO::Path::PathType::Directory)
+			else if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2 + 4)) == IO::Path::PathType::Directory)
 			{
 				sptr2 = Text::StrConcatC(sptr2, UTF8STRC("/drm/"));
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("card?"));
-				if (IO::Path::FindFile(CSTRP(sbuff, sptr3)).SetTo(sess2))
+				if (IO::Path::FindFile(CSTRZP(sbuff, sptr3)).SetTo(sess2))
 				{
 					while (IO::Path::FindNextFile(sptr2, sess2, 0, pt, 0).SetTo(sptr3))
 					{
 						sptr3 += IO::Path::PATH_SEPERATOR;
 						sptr4 = Text::StrConcatC(sptr3, sptr2, 5);
 						sptr4 = Text::StrConcatC(sptr2, UTF8STRC("-*"));
-						if (IO::Path::FindFile(CSTRP(sbuff, sptr4)).SetTo(sess3))
+						if (IO::Path::FindFile(CSTRZP(sbuff, sptr4)).SetTo(sess3))
 						{
 							while (IO::Path::FindNextFile(sptr3, sess3, 0, pt, 0).SetTo(sptr4))
 							{
 								sptr4 = Text::StrConcatC(sptr4, UTF8STRC("/edid"));
-								IO::FileStream fs(CSTRP(sbuff, sptr4), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+								IO::FileStream fs(CSTRZP(sbuff, sptr4), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 								if (!fs.IsError())
 								{
 									edidSize = fs.Read(Data::ByteArray(edid, 1024));
@@ -283,7 +283,7 @@ UIntOS Media::DDCReader::CreateDDCReaders(NN<Data::ArrayListNN<DDCReader>> reade
 			{
 				*sptr2++ = IO::Path::PATH_SEPERATOR;
 				sptr3 = Text::StrConcatC(sptr2, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-				if (IO::Path::FindFile(CSTRP(sbuff, sptr3)).SetTo(sess2))
+				if (IO::Path::FindFile(CSTRZP(sbuff, sptr3)).SetTo(sess2))
 				{
 					while (IO::Path::FindNextFile(sptr2, sess2, 0, pt, 0).SetTo(sptr3))
 					{
@@ -291,12 +291,12 @@ UIntOS Media::DDCReader::CreateDDCReaders(NN<Data::ArrayListNN<DDCReader>> reade
 						{
 							sptr3 = Text::StrConcatC(sptr3, UTF8STRC("/drm/card0/"));
 							sptr4 = Text::StrConcatC(sptr3, UTF8STRC("card0-*"));
-							if (IO::Path::FindFile(CSTRP(sbuff, sptr4)).SetTo(sess3))
+							if (IO::Path::FindFile(CSTRZP(sbuff, sptr4)).SetTo(sess3))
 							{
 								while (IO::Path::FindNextFile(sptr3, sess3, 0, pt, 0).SetTo(sptr4))
 								{
 									sptr4 = Text::StrConcatC(sptr4, UTF8STRC("/edid"));
-									IO::FileStream fs(CSTRP(sbuff, sptr4), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+									IO::FileStream fs(CSTRZP(sbuff, sptr4), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 									if (!fs.IsError())
 									{
 										edidSize = fs.Read(Data::ByteArray(edid, 1024));

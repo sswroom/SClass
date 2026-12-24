@@ -173,9 +173,9 @@ void __stdcall SSWR::AVIRead::AVIRTCPLoadBalancerForm::OnTargetAddClicked(AnyTyp
 	me->targetList.Add(target);
 	sbuff[0] = 0;
 	sptr = Net::SocketUtil::GetAddrName(sbuff, target->targetAddr).Or(sbuff);
-	UIntOS i = me->lvTarget->AddItem(CSTRP(sbuff, sptr), target);
+	UIntOS i = me->lvTarget->AddItem(CSTRZP(sbuff, sptr), target);
 	sptr = Text::StrUInt16(sbuff, target->targetPort);
-	me->lvTarget->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvTarget->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 	if (me->nextTarget == i)
 	{
 		me->lvTarget->SetSubItem(i, 2, CSTR("*"));
@@ -247,23 +247,23 @@ void __stdcall SSWR::AVIRead::AVIRTCPLoadBalancerForm::OnTimerTick(AnyType userO
 				sess->displayed = true;
 				sbuff[0] = 0;
 				sptr = sess->sourceCli->GetRemoteName(sbuff).Or(sbuff);
-				k = me->lvSession->AddItem(CSTRP(sbuff, sptr), sess);
+				k = me->lvSession->AddItem(CSTRZP(sbuff, sptr), sess);
 				sbuff[0] = 0;
 				sptr = sess->targetCli->GetRemoteName(sbuff).Or(sbuff);
-				me->lvSession->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				me->lvSession->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, sess->sourceDataSize);
-				me->lvSession->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+				me->lvSession->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, sess->targetDataSize);
-				me->lvSession->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+				me->lvSession->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 				sptr = sess->sessCreatedTime.ToStringNoZone(sbuff);
-				me->lvSession->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+				me->lvSession->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 			}
 			else
 			{
 				sptr = Text::StrUInt64(sbuff, sess->sourceDataSize);
-				me->lvSession->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvSession->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, sess->targetDataSize);
-				me->lvSession->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvSession->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			}
 			i++;
 		}

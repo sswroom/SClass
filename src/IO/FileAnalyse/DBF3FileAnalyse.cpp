@@ -173,9 +173,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::DBF3FileAnalyse::GetFram
 	NN<IO::FileAnalyse::FrameDetail> frame;
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(pack->fileOfst, pack->packSize));
 	sptr = PackTypeGetName(pack->packType).ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Type=")));
-	frame->AddText(0, CSTRP(sbuff, sptr));
+	frame->AddText(0, CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt64(Text::StrConcatC(sbuff, UTF8STRC("Size=")), pack->packSize);
-	frame->AddText(0, CSTRP(sbuff, sptr));
+	frame->AddText(0, CSTRZP(sbuff, sptr));
 
 	if (pack->packType == PackType::TableHeader)
 	{

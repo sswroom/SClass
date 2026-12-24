@@ -12,7 +12,7 @@ IO::SearchSess::SearchSess(UnsafeArray<const UTF8Char> searchName)
 	sptr = Text::StrConcat(this->nameBuff, searchName);
 	i = Text::StrLastIndexOfCharC(this->nameBuff, (UIntOS)(sptr - this->nameBuff), IO::Path::PATH_SEPERATOR);
 	this->nameStart = &this->nameBuff[i + 1];
-	this->sess = IO::Path::FindFile(CSTRP(this->nameBuff, sptr));
+	this->sess = IO::Path::FindFile(CSTRZP(this->nameBuff, sptr));
 }
 
 IO::SearchSess::~SearchSess()

@@ -107,7 +107,7 @@ void __stdcall SSWR::AVIRead::AVIRRESTfulForm::OnStartClick(AnyType userObj)
 				tableName = tableNames.GetItem(i).OrEmpty();
 				k = me->lvTable->AddItem(tableName, 0);
 				sptr = Text::StrIntOS(sbuff, dbCache->GetRowCount(tableName));
-				me->lvTable->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				me->lvTable->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 				i++;
 			}
 			
@@ -225,7 +225,7 @@ SSWR::AVIRead::AVIRRESTfulForm::AVIRRESTfulForm(Optional<UI::GUIClientControl> p
 	i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
 	sbuff[i] = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(&sbuff[i+1], UTF8STRC("log"));
-	this->txtLogDir = ui->NewTextBox(this->grpParam, CSTRP(sbuff, sptr));
+	this->txtLogDir = ui->NewTextBox(this->grpParam, CSTRZP(sbuff, sptr));
 	this->txtLogDir->SetRect(108, 32, 500, 23, false);
 	this->lblAllowProxy = ui->NewLabel(this->grpParam, CSTR("Proxy Connection"));
 	this->lblAllowProxy->SetRect(8, 56, 100, 23, false);

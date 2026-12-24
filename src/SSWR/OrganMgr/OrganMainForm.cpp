@@ -277,7 +277,7 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnObjSelChg(AnyType userObj)
 		Text::StringBuilderUTF8 sb;
 		spe = (OrganSpecies*)gi;
 		sptr = Text::StrInt32(sbuff, spe->GetSpeciesId());
-		me->txtSpeciesId->SetText(CSTRP(sbuff, sptr));
+		me->txtSpeciesId->SetText(CSTRZP(sbuff, sptr));
 		me->txtSpeciesEName->SetText(Text::String::OrEmpty(spe->GetEName())->ToCString());
 		me->txtSpeciesCName->SetText(Text::String::OrEmpty(spe->GetCName())->ToCString());
 		me->txtSpeciesSName->SetText(Text::String::OrEmpty(spe->GetSName())->ToCString());
@@ -316,7 +316,7 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnObjSelChg(AnyType userObj)
 		OrganGroup *grp;
 		grp = (OrganGroup*)gi;
 		sptr = Text::StrInt32(sbuff, grp->GetGroupId());
-		me->txtGroupId->SetText(CSTRP(sbuff, sptr));
+		me->txtGroupId->SetText(CSTRZP(sbuff, sptr));
 		me->SelectGroup(me->cboGroupType, grp->GetGroupType());
 		me->txtGroupEName->SetText(Text::String::OrEmpty(grp->GetEName())->ToCString());
 		me->txtGroupCName->SetText(Text::String::OrEmpty(grp->GetCName())->ToCString());
@@ -696,7 +696,7 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnImgDirClicked(AnyType userObj)
 
 		o = NN<OrganSpecies>::ConvertFrom(gi);
 		sptr = me->env->GetSpeciesDir(o, sbuff);
-		Manage::Process::OpenPath(CSTRP(sbuff, sptr));
+		Manage::Process::OpenPath(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -1087,15 +1087,15 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnSpPasteSNameClicked(AnyType user
 					{
 						if (!found || !sciPtr.SetTo(nnsciPtr))
 							return;
-						me->txtSpeciesDesc->SetText(CSTRP(nnsciPtr, sb.GetEndPtr()));
+						me->txtSpeciesDesc->SetText(CSTRZP(nnsciPtr, sb.GetEndPtr()));
 						sptr[-1] = 0;
 						sptr = Text::StrRTrim(nnsciPtr);
-						me->txtSpeciesSName->SetText(CSTRP(nnsciPtr, sptr));
+						me->txtSpeciesSName->SetText(CSTRZP(nnsciPtr, sptr));
 						if (chiPtr.SetTo(nnchiPtr))
 						{
 							nnsciPtr[-1] = 0;
 							sptr = Text::StrRTrim(nnchiPtr);
-							me->txtSpeciesCName->SetText(CSTRP(nnchiPtr, sptr));
+							me->txtSpeciesCName->SetText(CSTRZP(nnchiPtr, sptr));
 						}
 						return;
 					}
@@ -2058,7 +2058,7 @@ void SSWR::OrganMgr::OrganMainForm::UpdateImgDir()
 					sptr = wfile->location->ConcatTo(sptr);
 				}
 
-				this->lbImage->AddItem(CSTRP(sbuff, sptr), imgItem);
+				this->lbImage->AddItem(CSTRZP(sbuff, sptr), imgItem);
 
 				if (this->initSelImg.SetTo(initSelImg) && Text::StringTool::Equals(imgItem->GetDispName(), initSelImg))
 				{
@@ -2086,7 +2086,7 @@ void SSWR::OrganMgr::OrganMainForm::UpdateImgDir()
 			{
 				o = NN<OrganGroup>::ConvertFrom(gi);
 				sptr = o->GetItemName(sbuff);
-				this->lbImage->AddItem(CSTRP(sbuff, sptr), o);
+				this->lbImage->AddItem(CSTRZP(sbuff, sptr), o);
 			}
 			i += 1;
 		}
@@ -2239,11 +2239,11 @@ Bool SSWR::OrganMgr::OrganMainForm::ToSaveSpecies()
 				i = Text::StrLastIndexOfCharC(sbuff2, (UIntOS)(sptr2 - sbuff2), IO::Path::PATH_SEPERATOR);
 				sptr2 = this->txtSpeciesDName->GetText(&sbuff2[i + 1]).Or(sptr2);
 				
-				if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::Directory)
+				if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::Directory)
 				{
-					if (IO::FileUtil::MoveFile(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
+					if (IO::FileUtil::MoveFile(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, 0))
 					{
-						this->lastSpeciesObj->SetDirName(CSTRP(&sbuff2[i + 1], sptr2));
+						this->lastSpeciesObj->SetDirName(CSTRZP(&sbuff2[i + 1], sptr2));
 					}
 					else
 					{
@@ -2253,7 +2253,7 @@ Bool SSWR::OrganMgr::OrganMainForm::ToSaveSpecies()
 				}
 				else
 				{
-					this->lastSpeciesObj->SetDirName(CSTRP(&sbuff2[i + 1], sptr2));
+					this->lastSpeciesObj->SetDirName(CSTRZP(&sbuff2[i + 1], sptr2));
 				}
 			}
 			Text::StringBuilderUTF8 sb;
@@ -2378,7 +2378,7 @@ void SSWR::OrganMgr::OrganMainForm::FillGroupCboBox()
 	{
 		grpType = grpTypes->GetItemNoCheck(i);
 		sptr = grpType->ToString(sbuff);
-		this->cboGroupType->AddItem(CSTRP(sbuff, sptr), grpType);
+		this->cboGroupType->AddItem(CSTRZP(sbuff, sptr), grpType);
 		i++;
 	}
 }
@@ -2430,7 +2430,7 @@ void SSWR::OrganMgr::OrganMainForm::GoToDir(NN<OrganGroup> grp, Int32 parentId)
 	{
 		grp = this->groupList.GetItemNoCheck(i);
 		sptr = grp->GetItemName(sbuff);
-		this->lbDir->AddItem(CSTRP(sbuff, sptr), grp);
+		this->lbDir->AddItem(CSTRZP(sbuff, sptr), grp);
 		i++;
 	}
 	this->lbDir->SetSelectedIndex(j - 1);
@@ -2470,7 +2470,7 @@ NN<SSWR::OrganMgr::OrganSpImgLayer> SSWR::OrganMgr::OrganMainForm::GetImgLayer(U
 	NEW_CLASSNN(imgList, Media::ImageList(CSTR("PointImage")));
 	imgList->AddImage(stimg, 0);
 	sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("Image")), mapColor);
-	imgInd = this->mapEnv->AddImage(CSTRP(sbuff, sptr), imgList);
+	imgInd = this->mapEnv->AddImage(CSTRZP(sbuff, sptr), imgList);
 	lyrInd = this->mapEnv->AddLayer(nullptr, lyr, true);
 	this->mapEnv->GetLayerProp(sett, nullptr, lyrInd);
 	sett.fontStyle = this->imgFontStyle;
@@ -2801,7 +2801,7 @@ SSWR::OrganMgr::OrganMainForm::OrganMainForm(NN<UI::GUICore> ui, Optional<UI::GU
 	this->rootGroup->SetPhotoGroup(-1);
 	this->rootGroup->SetIDKey(CSTR(""));
 	sptr = this->rootGroup->GetItemName(sbuff);
-	this->lbDir->AddItem(CSTRP(sbuff, sptr), this->rootGroup);
+	this->lbDir->AddItem(CSTRZP(sbuff, sptr), this->rootGroup);
 	this->groupList.Add(this->rootGroup);
 
 	UpdateSpBookList();
@@ -2876,7 +2876,7 @@ void SSWR::OrganMgr::OrganMainForm::EventMenuClicked(UInt16 cmdId)
 			NEW_CLASSNN(g, OrganGroup());
 			g->SetGroupId(-1);
 			sptr = Text::StrWChar_UTF8(sbuff, L"所有品種");
-			g->SetCName(CSTRP(sbuff, sptr));
+			g->SetCName(CSTRZP(sbuff, sptr));
 			g->SetEName(CSTR("All species"));
 			g->SetGroupType(0);
 			g->SetDesc(CSTR(""));
@@ -2885,7 +2885,7 @@ void SSWR::OrganMgr::OrganMainForm::EventMenuClicked(UInt16 cmdId)
 			g->SetIDKey(CSTR(""));
 			this->groupList.Add(g);
 			sptr = g->GetItemName(sbuff);
-			this->lbDir->SetSelectedIndex(this->lbDir->AddItem(CSTRP(sbuff, sptr), g));
+			this->lbDir->SetSelectedIndex(this->lbDir->AddItem(CSTRZP(sbuff, sptr), g));
 
 			Data::ArrayListNN<OrganSpecies> spList;
 			this->env->GetGroupAllSpecies(spList, selObj);
@@ -2896,7 +2896,7 @@ void SSWR::OrganMgr::OrganMainForm::EventMenuClicked(UInt16 cmdId)
 				item = spList.GetItemNoCheck(i);
 				this->groupItems.Add(item);
 				sptr = item->GetItemName(sbuff);
-				this->lbObj->AddItem(CSTRP(sbuff, sptr), item);
+				this->lbObj->AddItem(CSTRZP(sbuff, sptr), item);
 				i++;
 			}
 

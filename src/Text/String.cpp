@@ -38,7 +38,7 @@ NN<Text::String> Text::String::NewNotNullSlow(UnsafeArray<const UTF8Char> str)
 
 Optional<Text::String> Text::String::NewOrNull(Text::CString str)
 {
-	Text::CStringNN nnstr;
+	Text::CStringZ nnstr;
 	if (!str.SetTo(nnstr)) return nullptr;
 	if (nnstr.leng == 0) return NewEmpty();
 	Text::String *s = (Text::String*)MemAllocA(UInt8, nnstr.leng + sizeof(String));
@@ -175,7 +175,7 @@ NN<Text::String> Text::String::NewCSVRec(UnsafeArray<const UTF8Char> str)
 	return s;
 }
 
-NN<Text::String> Text::String::NewSubstr(Text::CStringNN s, UIntOS index, UIntOS maxLen)
+NN<Text::String> Text::String::NewSubstr(Text::CStringNZ s, UIntOS index, UIntOS maxLen)
 {
 	if (s.leng < index || maxLen <= 0)
 		return NewEmpty();

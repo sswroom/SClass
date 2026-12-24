@@ -94,13 +94,13 @@ void __stdcall SSWR::AVIRead::AVIRBruteForceForm::OnTimerTick(AnyType userObj)
 			sptr = bforce->GetCurrKey(sptr).Or(sptr);
 			me->lastCnt = thisCnt;
 			me->lastTime = thisTime;
-			me->txtStatus->SetText(CSTRP(sbuff, sptr));
+			me->txtStatus->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
 			if (bforce->GetResult(Text::StrConcatC(sbuff, UTF8STRC("Pwd="))).SetTo(sptr))
 			{
-				me->txtStatus->SetText(CSTRP(sbuff, sptr));
+				me->txtStatus->SetText(CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -138,7 +138,7 @@ SSWR::AVIRead::AVIRBruteForceForm::AVIRBruteForceForm(Optional<UI::GUIClientCont
 		if (Crypto::Hash::HashCreator::CreateHash(currHash).SetTo(hash))
 		{
 			sptr = hash->GetName(sbuff);
-			this->cboHashType->AddItem(CSTRP(sbuff, sptr), (void*)currHash);
+			this->cboHashType->AddItem(CSTRZP(sbuff, sptr), (void*)currHash);
 			hash.Delete();
 		}
 		currHash = (Crypto::Hash::HashType)((IntOS)currHash + 1);

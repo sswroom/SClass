@@ -112,7 +112,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			{
 				sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 				sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTile"));
-				osmCacheDir = CSTRP(sbuff, sptr);
+				osmCacheDir = CSTRZP(sbuff, sptr);
 			}
 			NN<Text::String> imageDir;
 			NN<Text::String> dataDir;

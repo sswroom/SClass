@@ -17,7 +17,7 @@ SSWR::AVIRead::AVIRFileChkForm::AVIRFileChkForm(Optional<UI::GUIClientControl> p
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 	this->SetFont(nullptr, 8.25, false);
 	sptr = fileChk->GetSourceName(Text::StrConcatC(sbuff, UTF8STRC("File Check - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	
 	NEW_CLASSNN(this->mnu, UI::GUIMainMenu());
 	NN<UI::GUIMenu> mnu = this->mnu->AddSubMenu(CSTR("&File"));
@@ -64,14 +64,14 @@ SSWR::AVIRead::AVIRFileChkForm::AVIRFileChkForm(Optional<UI::GUIClientControl> p
 		this->lvFileChk->AddItem(Text::String::OrEmpty(this->fileChk->GetEntryName(i)), 0);
 		this->fileChk->GetEntryHash(i, hash);
 		sptr = Text::StrHexBytes(sbuff, hash, hashSize, 0);
-		this->lvFileChk->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+		this->lvFileChk->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 		this->lvFileChk->SetSubItem(i, 2, CSTR("-"));
 		this->lvFileChk->SetSubItem(i, 3, CSTR("-"));
 		i++;
 	}
 	this->txtStatus->SetText(CSTR("Idle"));
 	sptr = Text::StrUIntOS(sbuff, this->fileChk->GetCount());
-	this->txtTotalFiles->SetText(CSTRP(sbuff, sptr));
+	this->txtTotalFiles->SetText(CSTRZP(sbuff, sptr));
 	this->txtValidFiles->SetText(CSTR("0"));
 	MemFree(hash);
 }
@@ -117,7 +117,7 @@ void SSWR::AVIRead::AVIRFileChkForm::EventMenuClicked(UInt16 cmdId)
 				if (this->fileChk->CheckEntryHash(i, hash, this, writer))
 				{
 					sptr = Text::StrHexBytes(sbuff, hash, hashSize, 0);
-					this->lvFileChk->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+					this->lvFileChk->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 					this->fileChk->GetEntryHash(i, hash2);
 					eq = true;
 					k = hashSize;
@@ -145,7 +145,7 @@ void SSWR::AVIRead::AVIRFileChkForm::EventMenuClicked(UInt16 cmdId)
 				{
 					lastUpdateTime = now;
 					sptr = Text::StrUIntOS(sbuff, validCnt);
-					this->txtValidFiles->SetText(CSTRP(sbuff, sptr));
+					this->txtValidFiles->SetText(CSTRZP(sbuff, sptr));
 					this->ui->ProcessMessages();
 				}
 				i++;
@@ -153,7 +153,7 @@ void SSWR::AVIRead::AVIRFileChkForm::EventMenuClicked(UInt16 cmdId)
 			MemFree(hash2);
 			MemFree(hash);
 			sptr = Text::StrUIntOS(sbuff, validCnt);
-			this->txtValidFiles->SetText(CSTRP(sbuff, sptr));
+			this->txtValidFiles->SetText(CSTRZP(sbuff, sptr));
 			this->txtStatus->SetText(CSTR("Idle"));
 		}
 		break;

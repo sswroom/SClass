@@ -76,25 +76,25 @@ void __stdcall SSWR::AVIRead::AVIRGISReplayForm::OnLbRecordChg(AnyType userObj)
 		Data::DateTime dt;
 		dt.SetInstant(recs[i].recTime);
 		sptr = dt.ToStringNoZone(sbuff);
-		me->txtGPSTime->SetText(CSTRP(sbuff, sptr));
+		me->txtGPSTime->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, recs[i].pos.GetLat());
-		me->txtLatitude->SetText(CSTRP(sbuff, sptr));
+		me->txtLatitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, recs[i].pos.GetLon());
-		me->txtLongitude->SetText(CSTRP(sbuff, sptr));
+		me->txtLongitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDoubleFmt(sbuff, recs[i].altitude, "0.##########");
-		me->txtAltitude->SetText(CSTRP(sbuff, sptr));
+		me->txtAltitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDoubleFmt(sbuff, recs[i].speed, "0.##########");
-		me->txtSpeedKnot->SetText(CSTRP(sbuff, sptr));
+		me->txtSpeedKnot->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDoubleFmt(sbuff, recs[i].speed * 1.852, "0.##########");
-		me->txtSpeedKM->SetText(CSTRP(sbuff, sptr));
+		me->txtSpeedKM->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, recs[i].heading);
-		me->txtHeading->SetText(CSTRP(sbuff, sptr));
+		me->txtHeading->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, recs[i].valid);
-		me->txtValid->SetText(CSTRP(sbuff, sptr));
+		me->txtValid->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, recs[i].nSateViewGPS);
-		me->txtNSateView->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateView->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, recs[i].nSateUsed);
-		me->txtNSateUsed->SetText(CSTRP(sbuff, sptr));
+		me->txtNSateUsed->SetText(CSTRZP(sbuff, sptr));
 		if (me->names.SetTo(names))
 		{
 			if (!names[i].SetTo(s))
@@ -351,7 +351,7 @@ SSWR::AVIRead::AVIRGISReplayForm::AVIRGISReplayForm(Optional<UI::GUIClientContro
 		if (!nameArr.GetItem(i).SetTo(s))
 		{
 			sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("Track")), (Int32)i);
-			this->cboName->AddItem(CSTRP(sbuff, sptr), 0);
+			this->cboName->AddItem(CSTRZP(sbuff, sptr), 0);
 		}
 		else
 		{
@@ -386,7 +386,7 @@ void SSWR::AVIRead::AVIRGISReplayForm::EventMenuClicked(UInt16 cmdId)
 			this->startMark = (UIntOS)this->lbRecord->GetSelectedIndex();
 			sbuff[0] = 0;
 			sptr = this->lbRecord->GetItemText(sbuff, this->startMark).Or(sbuff);
-			this->txtStartMark->SetText(CSTRP(sbuff, sptr));
+			this->txtStartMark->SetText(CSTRZP(sbuff, sptr));
 		}
 		break;
 	case MNU_MARK_END:
@@ -394,7 +394,7 @@ void SSWR::AVIRead::AVIRGISReplayForm::EventMenuClicked(UInt16 cmdId)
 			this->endMark = (UIntOS)this->lbRecord->GetSelectedIndex();
 			sbuff[0] = 0;
 			sptr = this->lbRecord->GetItemText(sbuff, this->endMark).Or(sbuff);
-			this->txtEndMark->SetText(CSTRP(sbuff, sptr));
+			this->txtEndMark->SetText(CSTRZP(sbuff, sptr));
 		}
 		break;
 	case MNU_MARK_COPY:
@@ -471,7 +471,7 @@ void SSWR::AVIRead::AVIRGISReplayForm::UpdateRecList()
 		}
 		this->track->EndGetObject(sess);
 		sptr = Text::StrConcatC(Text::StrDoubleFmt(Text::StrConcatC(sbuff, UTF8STRC("Distance: ")), dist, "0.0"), UTF8STRC(" m"));
-		this->lblDist->SetText(CSTRP(sbuff, sptr));
+		this->lblDist->SetText(CSTRZP(sbuff, sptr));
 
 		i = 0;
 		this->lbRecord->ClearItems();
@@ -479,7 +479,7 @@ void SSWR::AVIRead::AVIRGISReplayForm::UpdateRecList()
 		{
 			dt.SetInstant(recs[i].recTime);
 			sptr = dt.ToStringNoZone(sbuff);
-			this->lbRecord->AddItem(CSTRP(sbuff, sptr), 0);
+			this->lbRecord->AddItem(CSTRZP(sbuff, sptr), 0);
 			if (this->navi->InMap(recs[i].pos))
 			{
 				Math::Coord2DDbl diff = recs[i].pos - mapPos;
@@ -507,10 +507,10 @@ void SSWR::AVIRead::AVIRGISReplayForm::UpdateRecList()
 
 			sbuff[0] = 0;
 			sptr = this->lbRecord->GetItemText(sbuff, this->startMark).Or(sbuff);
-			this->txtStartMark->SetText(CSTRP(sbuff, sptr));
+			this->txtStartMark->SetText(CSTRZP(sbuff, sptr));
 			sbuff[0] = 0;
 			sptr = this->lbRecord->GetItemText(sbuff, this->endMark).Or(sbuff);
-			this->txtEndMark->SetText(CSTRP(sbuff, sptr));
+			this->txtEndMark->SetText(CSTRZP(sbuff, sptr));
 
 			if (this->navi->HasKMap())
 			{

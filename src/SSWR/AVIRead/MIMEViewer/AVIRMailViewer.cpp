@@ -67,16 +67,16 @@ SSWR::AVIRead::MIMEViewer::AVIRMailViewer::AVIRMailViewer(NN<SSWR::AVIRead::AVIR
 	Data::DateTime dt;
 	if (this->mail->GetFromAddr(sbuff).SetTo(sptr))
 	{
-		this->txtFrom->SetText(CSTRP(sbuff, sptr));
+		this->txtFrom->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->mail->GetSubject(sbuff).SetTo(sptr))
 	{
-		this->txtSubject->SetText(CSTRP(sbuff, sptr));
+		this->txtSubject->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->mail->GetDate(&dt))
 	{
 		sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff zzzz");
-		this->txtDate->SetText(CSTRP(sbuff, sptr));
+		this->txtDate->SetText(CSTRZP(sbuff, sptr));
 	}
 	Data::ArrayListNN<Text::MIMEObj::MailMessage::MailAddress> addrList;
 	NN<Text::MIMEObj::MailMessage::MailAddress> addr;

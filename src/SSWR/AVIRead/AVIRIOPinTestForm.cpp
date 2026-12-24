@@ -72,7 +72,7 @@ SSWR::AVIRead::AVIRIOPinTestForm::AVIRIOPinTestForm(Optional<UI::GUIClientContro
 	this->core = core;
 	this->isOutput = false;
 	sptr = this->pin->GetName(Text::StrConcatC(sbuff, UTF8STRC("IO Pin Test - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	this->pin->SetPinOutput(false);
 	this->SetNoResize(true);
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));

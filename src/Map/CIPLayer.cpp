@@ -46,7 +46,7 @@ Map::CIPLayer::CIPLayer(Text::CStringNN layerName) : Map::MapDrawLayer(layerName
 
 	UnsafeArray<CIPBlock> blks;
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC(".blk"));
-	NEW_CLASSNN(file, IO::FileStream(CSTRP(fname, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(file, IO::FileStream(CSTRZP(fname, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	NEW_CLASSNN(bstm, IO::BufferedInputStream(file, 65536));
 	if (!file->IsError())
 	{
@@ -85,7 +85,7 @@ Map::CIPLayer::CIPLayer(Text::CStringNN layerName) : Map::MapDrawLayer(layerName
 	file.Delete();
 
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC(".cix"));
-	NEW_CLASSNN(file, IO::FileStream(CSTRP(fname, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(file, IO::FileStream(CSTRZP(fname, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	if (!file->IsError())
 	{
 		i = (Int32)file->GetLength();
@@ -99,7 +99,7 @@ Map::CIPLayer::CIPLayer(Text::CStringNN layerName) : Map::MapDrawLayer(layerName
 	if (!IsError() && this->blks.SetTo(blks))
 	{
 		sptr2 = Text::StrConcatC(sptr, UTF8STRC(".cip"));
-		NEW_CLASSNN(file, IO::FileStream(CSTRP(fname, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(file, IO::FileStream(CSTRZP(fname, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		if (!file->IsError())
 		{
 			file->Read(Data::ByteArray((UInt8*)&i, 4));
@@ -112,7 +112,7 @@ Map::CIPLayer::CIPLayer(Text::CStringNN layerName) : Map::MapDrawLayer(layerName
 		file.Delete();
 
 		sptr2 = Text::StrConcatC(sptr, UTF8STRC(".ciu"));
-		NEW_CLASSNN(file, IO::FileStream(CSTRP(fname, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(file, IO::FileStream(CSTRZP(fname, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		NEW_CLASSNN(bstm, IO::BufferedInputStream(file, 65536));
 		if (!file->IsError())
 		{
@@ -229,7 +229,7 @@ UIntOS Map::CIPLayer::GetAllObjectIds(NN<Data::ArrayListInt64> outArr, OptOut<Op
 		NN<IO::FileStream> cis;
 		sptr = this->layerName->ConcatTo(fileName);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".ciu"));
-		NEW_CLASSNN(cis, IO::FileStream(CSTRP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(cis, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		
 		k = 0;
 		while (k < this->nblks)
@@ -392,11 +392,11 @@ UIntOS Map::CIPLayer::GetObjectIds(NN<Data::ArrayListInt64> outArr, OptOut<Optio
 //			NEW_CLASSNN(fs, IO::FileStream(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 //			NEW_CLASSNN(cis, IO::BufferedInputStream(fs, 8192));
 
-			NEW_CLASSNN(cis, IO::FileViewStream(CSTRP(fileName, sptr)));
+			NEW_CLASSNN(cis, IO::FileViewStream(CSTRZP(fileName, sptr)));
 		}
 		else
 		{
-			NEW_CLASSNN(cis, IO::FileStream(CSTRP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+			NEW_CLASSNN(cis, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		}
 		
 		while (k < (IntOS)this->nblks)
@@ -729,7 +729,7 @@ NN<Map::GetObjectSess> Map::CIPLayer::BeginGetObject()
 	sptr = this->layerName->ConcatTo(fileName);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".cip"));
 	this->mut.Lock();
-	NEW_CLASSNN(cip, IO::FileStream(CSTRP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(cip, IO::FileStream(CSTRZP(fileName, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	//NEW_CLASSNN(cip, IO::FileViewStream(fileName));
 	return NN<Map::GetObjectSess>::ConvertFrom(cip);
 }

@@ -145,7 +145,7 @@ Bool IO::Device::SIM7000SocketFactory::NetworkStart()
 			return false;
 		}
 
-		if (!modem->NetSetAPN(CSTRP(sbuff, sptr)))
+		if (!modem->NetSetAPN(CSTRZP(sbuff, sptr)))
 		{
 	//		return false;
 		}
@@ -571,7 +571,7 @@ UIntOS IO::Device::SIM7000SocketFactory::GetConnInfoList(NN<Data::ArrayListNN<Ne
 		ent.name = nullptr;
 		ent.description = nullptr;
 		ent.dnsSuffix = nullptr;
-		ent.ipaddr.Add(Net::SocketUtil::GetIPAddr(CSTRP(sbuff, sptr)));
+		ent.ipaddr.Add(Net::SocketUtil::GetIPAddr(CSTRZP(sbuff, sptr)));
 		ent.defGW = 0;
 		ent.dhcpSvr = 0;
 		ent.physicalAddr = 0;

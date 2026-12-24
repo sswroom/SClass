@@ -46,7 +46,7 @@ UnsafeArray<WChar> IO::Path::GetTempFileW(UnsafeArray<WChar> buff, UnsafeArray<c
 	return Text::StrConcat(Text::StrConcat(buff, L"/tmp/"), fileName);
 }
 
-Bool IO::Path::IsDirectoryExist(Text::CStringNN dir)
+Bool IO::Path::IsDirectoryExist(Text::CStringZ dir)
 {
 	return GetPathType(dir) == PathType::Directory;
 }
@@ -56,7 +56,7 @@ Bool IO::Path::IsDirectoryExistW(UnsafeArray<const WChar> dir)
 	return GetPathTypeW(dir) == PathType::Directory;
 }
 
-Bool IO::Path::CreateDirectory(Text::CStringNN dirInput)
+Bool IO::Path::CreateDirectory(Text::CStringZ dirInput)
 {
 	UIntOS i = dirInput.LastIndexOf('/');
 	if (i != INVALID_INDEX && i > 0)
@@ -289,7 +289,7 @@ UnsafeArray<WChar> IO::Path::GetFileExtW(UnsafeArray<WChar> fileBuff, UnsafeArra
 	}
 }
 
-UnsafeArray<UTF8Char> IO::Path::AppendPath(UnsafeArray<UTF8Char> path, UnsafeArray<UTF8Char> pathEnd, Text::CStringNN toAppend)
+UnsafeArray<UTF8Char> IO::Path::AppendPath(UnsafeArray<UTF8Char> path, UnsafeArray<UTF8Char> pathEnd, Text::CStringNZ toAppend)
 {
 	if (toAppend.v[0] == '/')
 		return toAppend.ConcatTo(path);
@@ -392,12 +392,12 @@ Bool IO::Path::AppendPath(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8
 	return true;
 }
 
-Optional<IO::Path::FindFileSession> IO::Path::FindFile(Text::CStringNN path)
+Optional<IO::Path::FindFileSession> IO::Path::FindFile(Text::CStringNZ path)
 {
 	NN<FindFileSession> sess;
 	UnsafeArray<const UTF8Char> searchPattern;
 	UIntOS searchPatternLen;
-	Text::CStringNN searchDir;
+	Text::CStringZ searchDir;
 	UIntOS i = path.LastIndexOf('/');
 	DIR *dirObj;
 	if (i == INVALID_INDEX)
@@ -442,8 +442,8 @@ Optional<IO::Path::FindFileSession> IO::Path::FindFileW(UnsafeArray<const WChar>
 {
 	NN<FindFileSession> sess;
 	NN<Text::String> utfPath = Text::String::NewNotNull(path);
-	Text::CStringNN searchPattern;
-	Text::CStringNN searchDir;
+	Text::CStringZ searchPattern;
+	Text::CStringZ searchDir;
 	UIntOS i = Text::StrLastIndexOfCharC(utfPath->v, utfPath->leng, '/');
 	DIR *dirObj;
 	if (i == INVALID_INDEX)
@@ -576,7 +576,7 @@ void IO::Path::FindFileClose(NN<IO::Path::FindFileSession> sess)
 	MemFreeNN(sess);
 }
 
-IO::Path::PathType IO::Path::GetPathType(Text::CStringNN path)
+IO::Path::PathType IO::Path::GetPathType(Text::CStringZ path)
 {
 #if defined(__USE_LARGEFILE64)
 	struct stat64 s;
@@ -617,9 +617,9 @@ IO::Path::PathType IO::Path::GetPathType(Text::CStringNN path)
 		if (i != INVALID_INDEX)
 		{
 			pathBuff[i + 1] = 0;
-			pathBuffEnd = IO::Path::AppendPath(pathBuff, &pathBuff[i + 1], Text::CStringNN((const UTF8Char*)cbuff, (UIntOS)size));
+			pathBuffEnd = IO::Path::AppendPath(pathBuff, &pathBuff[i + 1], Text::CStringZ((const UTF8Char*)cbuff, (UIntOS)size));
 		}
-		return GetPathType(CSTRP(pathBuff, pathBuffEnd));
+		return GetPathType(CSTRZP(pathBuff, pathBuffEnd));
 	}
 	return PathType::Unknown;
 }
@@ -632,7 +632,7 @@ IO::Path::PathType IO::Path::GetPathTypeW(UnsafeArray<const WChar> path)
 	return pt;
 }
 
-Bool IO::Path::IsSymlink(Text::CStringNN path)
+Bool IO::Path::IsSymlink(Text::CStringZ path)
 {
 #if defined(__USE_LARGEFILE64)
 	struct stat64 s;
@@ -972,7 +972,7 @@ UnsafeArrayOpt<UTF8Char> IO::Path::GetUserHome(UnsafeArray<UTF8Char> buff)
 	return nullptr;
 }
 
-Bool IO::Path::GetFileTime(Text::CStringNN path, OptOut<Data::Timestamp> modTime, OptOut<Data::Timestamp> createTime, OptOut<Data::Timestamp> accessTime)
+Bool IO::Path::GetFileTime(Text::CStringZ path, OptOut<Data::Timestamp> modTime, OptOut<Data::Timestamp> createTime, OptOut<Data::Timestamp> accessTime)
 {
 #if defined(__USE_LARGEFILE64)
 	struct stat64 s;
@@ -1031,7 +1031,7 @@ Data::Timestamp IO::Path::GetModifyTime(UnsafeArray<const UTF8Char> path)
 #endif
 }
 
-UInt32 IO::Path::GetFileUnixAttr(Text::CStringNN path)
+UInt32 IO::Path::GetFileUnixAttr(Text::CStringZ path)
 {
 #if defined(__USE_LARGEFILE64)
 	struct stat64 s;

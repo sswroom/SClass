@@ -144,7 +144,7 @@ Optional<IO::ParsedObject> Parser::FileParser::CUEParser::ParseFileHdr(NN<IO::St
 		NN<IO::ParsedObject> pobj;
 		sptr = fd->GetFullName()->ConcatTo(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, nnfileName->ToCString());
-		IO::StmData::FileData data(CSTRP(sbuff, sptr), false);
+		IO::StmData::FileData data(CSTRZP(sbuff, sptr), false);
 		if (parsers->ParseFile(data).SetTo(pobj))
 		{
 			if (pobj->GetParserType() == IO::ParserType::MediaFile)
@@ -171,7 +171,7 @@ Optional<IO::ParsedObject> Parser::FileParser::CUEParser::ParseFileHdr(NN<IO::St
 					{
 						sptr = Text::StrInt32(Text::StrConcatC(sptr, UTF8STRC("Track ")), (Int32)i);
 					}
-					chapters->AddChapter(stmTime[i], CSTRP(sbuff, sptr), artists[i].SetTo(s)?s->ToCString():Text::String::OrEmpty(artists[0])->ToCString());
+					chapters->AddChapter(stmTime[i], CSTRZP(sbuff, sptr), artists[i].SetTo(s)?s->ToCString():Text::String::OrEmpty(artists[0])->ToCString());
 
 					lastTime = stmTime[i];
 					i++;

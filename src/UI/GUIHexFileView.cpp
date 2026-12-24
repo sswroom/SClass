@@ -339,7 +339,7 @@ void UI::GUIHexFileView::DrawImage(NN<Media::DrawImage> dimg)
 						{
 							sptr = Text::StrWriteChar(sbuff, wc);
 							*sptr = 0;
-							dimg->DrawString(currPos, CSTRP(sbuff, sptr), fnt, textBrush);
+							dimg->DrawString(currPos, CSTRZP(sbuff, sptr), fnt, textBrush);
 						}
 						currPos.x += hHeight * IntOS2Double(textPtr2 - textPtr);
 						j += (UIntOS)(textPtr2 - textPtr);

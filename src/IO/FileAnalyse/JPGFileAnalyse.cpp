@@ -558,14 +558,14 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JPGFileAnalyse::GetFrame
 	
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(tag->ofst, tag->size));
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Tag")), index);
-	frame->AddHeader(CSTRP(sbuff, sptr));
+	frame->AddHeader(CSTRZP(sbuff, sptr));
 	if (tag->tagType != 0)
 	{
 		frame->AddHex8(0, CSTR("Start of Tag"), 0xFF);
 		frame->AddHex8Name(1, CSTR("TagType"), tag->tagType, GetTagName(tag->tagType));
 	}
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Size=")), tag->size);
-	frame->AddText(2, CSTRP(sbuff, sptr));
+	frame->AddText(2, CSTRZP(sbuff, sptr));
 	if (tag->tagType == 0xc4)
 	{
 		Data::ByteBuffer tagData(tag->size);
@@ -577,7 +577,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JPGFileAnalyse::GetFrame
 		while (i < 16)
 		{
 			sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Code length ")), i + 1), UTF8STRC(" count"));
-			frame->AddUInt(5 + i, 1, CSTRP(sbuff, sptr), tagData[5 + i]);
+			frame->AddUInt(5 + i, 1, CSTRZP(sbuff, sptr), tagData[5 + i]);
 
 			i++;
 		}
@@ -602,7 +602,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JPGFileAnalyse::GetFrame
 		while (i < tagData[9])
 		{
 			sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Component ")), i), UTF8STRC(":"));
-			frame->AddText((UInt32)j, CSTRP(sbuff, sptr));
+			frame->AddText((UInt32)j, CSTRZP(sbuff, sptr));
 			frame->AddUInt(j, 1, CSTR("Component identifier"), tagData[j]);
 			frame->AddUInt(j + 1, 1, CSTR("Horizontal sampling factor"), (UInt16)(tagData[j + 1] >> 4));
 			frame->AddUInt(j + 1, 1, CSTR("Vertical sampling factor"), tagData[j + 1] & 15);
@@ -623,7 +623,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JPGFileAnalyse::GetFrame
 		while (i < tagData[4])
 		{
 			sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Component ")), i), UTF8STRC(":"));
-			frame->AddText((UInt32)j, CSTRP(sbuff, sptr));
+			frame->AddText((UInt32)j, CSTRZP(sbuff, sptr));
 			frame->AddUInt(j, 1, CSTR("Scan component selector"), tagData[j]);
 			frame->AddUInt(j + 1, 1, CSTR("DC entropy coding selector"), (UInt16)(tagData[j + 1] >> 4));
 			frame->AddUInt(j + 1, 1, CSTR("AC entropy coding selector"), tagData[j + 1] & 15);

@@ -67,9 +67,9 @@ void __stdcall SSWR::AVIRead::AVIRGISExportTemplateForm::OnIdSelChg(AnyType user
 	UnsafeArray<UTF8Char> sptr;
 	doc = parent->GetDoc();
 	sptr = Text::StrDouble(sbuff, rect->GetWidth() * doc->GetHDrawScale());
-	me->txtDimensionW->SetText(CSTRP(sbuff, sptr));
+	me->txtDimensionW->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, rect->GetHeight() * doc->GetVDrawScale());
-	me->txtDimensionH->SetText(CSTRP(sbuff, sptr));
+	me->txtDimensionH->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRGISExportTemplateForm::OnExportClicked(AnyType userObj)
@@ -189,17 +189,17 @@ SSWR::AVIRead::AVIRGISExportTemplateForm::AVIRGISExportTemplateForm(Optional<UI:
 	this->lblCenterX = ui->NewLabel(*this, CSTR("Center X"));
 	this->lblCenterX->SetRect(4, 4, 100, 23, false);
 	sptr = Text::StrDouble(sbuff, center.x);
-	this->txtCenterX = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtCenterX = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtCenterX->SetRect(104, 4, 150, 23, false);
 	this->lblCenterY = ui->NewLabel(*this, CSTR("Center Y"));
 	this->lblCenterY->SetRect(4, 28, 100, 23, false);
 	sptr = Text::StrDouble(sbuff, center.y);
-	this->txtCenterY = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtCenterY = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtCenterY->SetRect(104, 28, 150, 23, false);
 	this->lblScale = ui->NewLabel(*this, CSTR("Scale"));
 	this->lblScale->SetRect(4, 52, 100, 23, false);
 	sptr = Text::StrDouble(sbuff, scale);
-	this->txtScale = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtScale = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtScale->SetRect(104, 52, 150, 23, false);
 	this->lblTemplate = ui->NewLabel(*this, CSTR("Template"));
 	this->lblTemplate->SetRect(4, 100, 100, 23, false);

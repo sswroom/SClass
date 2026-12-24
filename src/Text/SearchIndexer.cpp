@@ -31,10 +31,10 @@ void Text::SearchIndexer::IndexString(UnsafeArray<const UTF8Char> str, Int64 key
 	while (this->ta->NextWord(sbuff, sess).SetTo(sptr))
 	{
 		NN<Data::ArrayListInt64> tmpVal;
-		if (!this->strIndex.Get(CSTRP(sbuff, sptr)).SetTo(tmpVal))
+		if (!this->strIndex.Get(CSTRZP(sbuff, sptr)).SetTo(tmpVal))
 		{
 			NEW_CLASSNN(tmpVal, Data::ArrayListInt64());
-			this->strIndex.Put(CSTRP(sbuff, sptr), tmpVal);
+			this->strIndex.Put(CSTRZP(sbuff, sptr), tmpVal);
 		}
 		i = tmpVal->SortedIndexOf(key);
 		if (i < 0)
@@ -56,7 +56,7 @@ UIntOS Text::SearchIndexer::SearchString(NN<Data::ArrayListInt64> outArr, Unsafe
 	Data::ArrayListInt32 resultListCnt;
 	while (this->ta->NextWord(sbuff, sess).SetTo(sptr))
 	{
-		if (!this->strIndex.Get(CSTRP(sbuff, sptr)).SetTo(tmpIndex))
+		if (!this->strIndex.Get(CSTRZP(sbuff, sptr)).SetTo(tmpIndex))
 		{
 			this->ta->EndAnalyze(sess);
 			return 0;

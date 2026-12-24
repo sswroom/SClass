@@ -43,7 +43,7 @@ UI::GTK::GTKDropData::GTKDropData(AnyType widget, AnyType context, UInt32 time, 
 				sptr = Text::StrIntOS(Text::StrConcatC(sbuff, UTF8STRC("Format ")), (IntOS)target);
 			}
 //			printf("%s\r\n", sbuff);
-			this->targetMap.Put(CSTRP(sbuff, sptr), (IntOS)target);
+			this->targetMap.Put(CSTRZP(sbuff, sptr), (IntOS)target);
 
 			if (readData)
 			{

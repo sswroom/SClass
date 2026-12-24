@@ -16,7 +16,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrInt64(sbuff, Data::DateTimeUtil::GetCurrTimeMillis());
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".csv"));
-		if (logger.BeginLogFile(CSTRP(sbuff, sptr)))
+		if (logger.BeginLogFile(CSTRZP(sbuff, sptr)))
 		{
 			Text::StringBuilderUTF8 sb;
 			sb.Append(CSTR("Logging to "));

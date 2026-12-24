@@ -12,7 +12,7 @@ public:
 
 	virtual IntOS Compare(NN<MD5Entry> a, NN<MD5Entry> b) const
 	{
-		return a->fileName->CompareTo(b->fileName);
+		return a->fileName->CompareToZ(b->fileName);
 	}
 };
 
@@ -23,7 +23,7 @@ void __stdcall SSWR::AVIRead::AVIRMD5CompareForm::FreeMD5Entry(NN<MD5Entry> entr
 	MemFreeNN(entry);
 }
 
-void SSWR::AVIRead::AVIRMD5CompareForm::LoadMD5(Text::CStringNN fileName, NN<Data::ArrayListNN<MD5Entry>> md5List)
+void SSWR::AVIRead::AVIRMD5CompareForm::LoadMD5(Text::CStringZ fileName, NN<Data::ArrayListNN<MD5Entry>> md5List)
 {
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
@@ -46,7 +46,7 @@ void SSWR::AVIRead::AVIRMD5CompareForm::LoadMD5(Text::CStringNN fileName, NN<Dat
 	}
 }
 
-Optional<SSWR::AVIRead::AVIRMD5CompareForm::MD5Entry> SSWR::AVIRead::AVIRMD5CompareForm::MD5FindEntry(NN<Data::ArrayListNN<MD5Entry>> md5List, Text::CStringNN fileName)
+Optional<SSWR::AVIRead::AVIRMD5CompareForm::MD5Entry> SSWR::AVIRead::AVIRMD5CompareForm::MD5FindEntry(NN<Data::ArrayListNN<MD5Entry>> md5List, Text::CStringZ fileName)
 {
 	IntOS i = 0;
 	IntOS j = (IntOS)md5List->GetCount() - 1;
@@ -57,7 +57,7 @@ Optional<SSWR::AVIRead::AVIRMD5CompareForm::MD5Entry> SSWR::AVIRead::AVIRMD5Comp
 	{
 		k = (i + j) >> 1;
 		entry = md5List->GetItemNoCheck((UIntOS)k);
-		l = entry->fileName->CompareTo(fileName);
+		l = entry->fileName->CompareToZ(fileName);
 		if (l == 0)
 		{
 			return entry;

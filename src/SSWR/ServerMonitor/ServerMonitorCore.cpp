@@ -114,13 +114,13 @@ SSWR::ServerMonitor::ServerMonitorCore::ServerMonitorCore() : checkThread(CheckT
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Log"));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("SM"));
-	this->log.AddFileLog(CSTRP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, nullptr, false);
+	this->log.AddFileLog(CSTRZP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, nullptr, false);
 
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("cfg"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		fs.Write(CSTR("Port=8080\r\n").ToByteArray());
 	}
 	if (this->ssl.IsNull())
@@ -130,7 +130,7 @@ SSWR::ServerMonitor::ServerMonitorCore::ServerMonitorCore() : checkThread(CheckT
 	else
 	{
 		NN<IO::ConfigFile> cfg;
-		if (IO::IniFile::Parse(CSTRP(sbuff, sptr), 0).SetTo(cfg))
+		if (IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0).SetTo(cfg))
 		{
 			UInt16 port;
 			NN<Text::String> s;
@@ -144,7 +144,7 @@ SSWR::ServerMonitor::ServerMonitorCore::ServerMonitorCore() : checkThread(CheckT
 				sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("ServerMonitor.sqlite"));
 			}
 			NN<DB::DBTool> db;
-			this->db = DB::SQLiteFile::CreateDBTool(CSTRP(sbuff, sptr), this->log, CSTR("DB: "));
+			this->db = DB::SQLiteFile::CreateDBTool(CSTRZP(sbuff, sptr), this->log, CSTR("DB: "));
 			if (!this->db.SetTo(db))
 			{
 				this->console.WriteLine(CSTR("Error in opening database file"));
@@ -276,7 +276,7 @@ SSWR::ServerMonitor::ServerMonitorCore::ServerMonitorCore() : checkThread(CheckT
 					sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 					sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("web"));
 				}
-				NEW_CLASSNN(webHdlr, SSWR::ServerMonitor::ServerMonitorHandler(*this, CSTRP(sbuff, sptr)));
+				NEW_CLASSNN(webHdlr, SSWR::ServerMonitor::ServerMonitorHandler(*this, CSTRZP(sbuff, sptr)));
 				this->webHdlr = webHdlr;
 
 				if (cfg->GetValue(CSTR("Port")).SetTo(s) && s->ToUInt16(port))

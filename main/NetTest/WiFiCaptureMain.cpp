@@ -27,7 +27,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	}
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Error.txt"));
-	NEW_CLASSNN(exHdlr, Manage::ExceptionRecorder(CSTRP(sbuff, sptr), Manage::ExceptionRecorder::EA_RESTART));
+	NEW_CLASSNN(exHdlr, Manage::ExceptionRecorder(CSTRZP(sbuff, sptr), Manage::ExceptionRecorder::EA_RESTART));
 	NEW_CLASSNN(capturer, Net::WiFiCapturer());
 	if (capturer->IsError())
 	{

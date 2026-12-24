@@ -23,28 +23,28 @@ void SSWR::MapReplay::MapReplayForm::LoadMap(Int32 mapType)
 	{
 	case 0:
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTile"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.openstreetmap.org/"), CSTRP(sbuff, sptr), 0, 18, clif, nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.openstreetmap.org/"), CSTRZP(sbuff, sptr), 0, 18, clif, nullptr));
 		tileMap->AddAlternateURL(CSTR("http://b.tile.openstreetmap.org/"));
 		tileMap->AddAlternateURL(CSTR("http://c.tile.openstreetmap.org/"));
 		this->tileMap = tileMap;
 		break;
 	case 1:
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMOpenCycleMap"));
-        NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.opencyclemap.org/cycle/"), CSTRP(sbuff, sptr), 0, 18, clif, nullptr));
+        NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.opencyclemap.org/cycle/"), CSTRZP(sbuff, sptr), 0, 18, clif, nullptr));
 		tileMap->AddAlternateURL(CSTR("http://b.tile.opencyclemap.org/cycle/"));
 		tileMap->AddAlternateURL(CSTR("http://c.tile.opencyclemap.org/cycle/"));
 		this->tileMap = tileMap;
 		break;
 	case 2:
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTransport"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile2.opencyclemap.org/transport/"), CSTRP(sbuff, sptr), 0, 18, clif, nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile2.opencyclemap.org/transport/"), CSTRZP(sbuff, sptr), 0, 18, clif, nullptr));
 		tileMap->AddAlternateURL(CSTR("http://b.tile2.opencyclemap.org/transport/"));
 		tileMap->AddAlternateURL(CSTR("http://c.tile2.opencyclemap.org/transport/"));
 		this->tileMap = tileMap;
 		break;
 	default:
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMMapQuest"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://otile1.mqcdn.com/tiles/1.0.0/osm/"), CSTRP(sbuff, sptr), 0, 18, clif, nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://otile1.mqcdn.com/tiles/1.0.0/osm/"), CSTRZP(sbuff, sptr), 0, 18, clif, nullptr));
 		tileMap->AddAlternateURL(CSTR("http://otile2.mqcdn.com/tiles/1.0.0/osm/"));
 		tileMap->AddAlternateURL(CSTR("http://otile3.mqcdn.com/tiles/1.0.0/osm/"));
 		tileMap->AddAlternateURL(CSTR("http://otile4.mqcdn.com/tiles/1.0.0/osm/"));

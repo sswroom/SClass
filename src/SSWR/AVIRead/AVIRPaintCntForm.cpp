@@ -11,7 +11,7 @@ void __stdcall SSWR::AVIRead::AVIRPaintCntForm::OnTimerTick(AnyType userObj)
 		UnsafeArray<UTF8Char> sptr;
 		me->dispCnt = me->paintCnt;
 		sptr = Text::StrInt64(sbuff, me->dispCnt);
-		me->txtCnt->SetText(CSTRP(sbuff, sptr));
+		me->txtCnt->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 

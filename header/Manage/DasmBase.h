@@ -38,7 +38,7 @@ namespace Manage
 		virtual ~Dasm();
 
 		virtual RegBitDepth GetRegBitDepth() const = 0;
-		virtual Text::CStringNN GetHeader(Bool fullRegs) const = 0;
+		virtual Text::CStringZ GetHeader(Bool fullRegs) const = 0;
 		virtual NN<Dasm_Regs> CreateRegs() const = 0;
 		virtual void FreeRegs(NN<Dasm_Regs> regs) const = 0;
 	};

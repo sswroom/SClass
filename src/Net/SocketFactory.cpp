@@ -89,10 +89,10 @@ Bool Net::SocketFactory::DNSResolveIP(Text::CStringNN host, NN<Net::SocketUtil::
 	mutUsage.EndUse();
 	if (!this->noV6DNS)
 	{
-		if (dnsHdlr->GetByDomainNamev6(addr, CSTRP(sbuff, sptr)))
+		if (dnsHdlr->GetByDomainNamev6(addr, CSTRZP(sbuff, sptr)))
 			return true;
 	}
-	Bool succ = dnsHdlr->GetByDomainNamev4(addr, CSTRP(sbuff, sptr));
+	Bool succ = dnsHdlr->GetByDomainNamev4(addr, CSTRZP(sbuff, sptr));
 	if (!succ)
 	{
 		Net::SocketUtil::AddressInfo dnsAddr;
@@ -125,9 +125,9 @@ UIntOS Net::SocketFactory::DNSResolveIPs(Text::CStringNN host, Data::DataArray<N
 	UIntOS ret = 0;
 	if (!this->noV6DNS)
 	{
-		ret = dnsHdlr->GetByDomainNamesv6(addrs, CSTRP(sbuff, sptr));
+		ret = dnsHdlr->GetByDomainNamesv6(addrs, CSTRZP(sbuff, sptr));
 	}
-	ret += dnsHdlr->GetByDomainNamesv4(addrs.SubArray(ret), CSTRP(sbuff, sptr));
+	ret += dnsHdlr->GetByDomainNamesv4(addrs.SubArray(ret), CSTRZP(sbuff, sptr));
 	if (ret == 0)
 	{
 		Net::SocketUtil::AddressInfo dnsAddr;
@@ -160,7 +160,7 @@ UInt32 Net::SocketFactory::DNSResolveIPv4(Text::CStringNN host)
 		this->LoadHosts(dnsHdlr);
 	}
 	mutUsage.EndUse();
-	if (dnsHdlr->GetByDomainNamev4(addr, CSTRP(sbuff, sptr)))
+	if (dnsHdlr->GetByDomainNamev4(addr, CSTRZP(sbuff, sptr)))
 	{
 		return *(UInt32*)addr.addr;
 	}

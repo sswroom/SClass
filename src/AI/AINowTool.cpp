@@ -28,7 +28,7 @@ Bool AI::AINowTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr = Data::Timestamp::Now().ToString(sbuff);
-	session->SetDataText(CSTRP(sbuff, sptr));
+	session->SetDataText(CSTRZP(sbuff, sptr));
 	return true;
 }
 

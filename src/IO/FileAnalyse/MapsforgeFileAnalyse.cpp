@@ -314,7 +314,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 		frame->AddUInt(24, 4, CSTR("File version"), ReadMUInt32(&packBuff[24]));
 		frame->AddUInt64(28, CSTR("File size"), ReadMUInt64(&packBuff[28]));
 		sptr = Data::Timestamp(ReadMInt64(&packBuff[36]), Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff);
-		frame->AddUInt64Name(36, 8, CSTR("Date of creation"), ReadMUInt64(&packBuff[36]), CSTRP(sbuff, sptr));
+		frame->AddUInt64Name(36, 8, CSTR("Date of creation"), ReadMUInt64(&packBuff[36]), CSTRZP(sbuff, sptr));
 		frame->AddFloat(44, 4, CSTR("Min Lat"), ReadMInt32(&packBuff[44]) * 0.000001);
 		frame->AddFloat(48, 4, CSTR("Min Lon"), ReadMInt32(&packBuff[48]) * 0.000001);
 		frame->AddFloat(52, 4, CSTR("Max Lat"), ReadMInt32(&packBuff[52]) * 0.000001);
@@ -371,7 +371,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 		{
 			nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
 			sptr = Text::StrUIntOS(sbuff, i);
-			frame->AddField(ofst, nextOfst + v - ofst, CSTR("POI tag ID"), CSTRP(sbuff, sptr));
+			frame->AddField(ofst, nextOfst + v - ofst, CSTR("POI tag ID"), CSTRZP(sbuff, sptr));
 			frame->AddField(ofst, nextOfst + v - ofst, CSTR("POI tag"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
 			ofst = nextOfst + (UIntOS)v;
 			i++;
@@ -385,7 +385,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 		{
 			nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
 			sptr = Text::StrUIntOS(sbuff, i);
-			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Way tag ID"), CSTRP(sbuff, sptr));
+			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Way tag ID"), CSTRZP(sbuff, sptr));
 			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Way tag"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
 			ofst = nextOfst + (UIntOS)v;
 			i++;

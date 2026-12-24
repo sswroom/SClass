@@ -78,7 +78,7 @@ Bool Exporter::GPXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 
 	writer.Write(CSTR("<?xml version=\"1.0\" encoding=\""));
 	sptr = Text::EncodingFactory::GetInternetName(sbuff, this->codePage);
-	writer.Write(CSTRP(sbuff, sptr));
+	writer.Write(CSTRZP(sbuff, sptr));
 	writer.WriteLine(CSTR("\"?>"));
 	writer.WriteLine(CSTR("<gpx version=\"v1.0\" creator=\"iTravel Tech Inc. - http://www.itravel-tech.com\">"));
 	writer.WriteLine(CSTR("<trk>"));
@@ -95,40 +95,40 @@ Bool Exporter::GPXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 			{
 				writer.Write(CSTR("<trkpt lat=\""));
 				sptr = Text::StrDouble(sbuff, recs[k].pos.GetLat());
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.Write(CSTR("\" lon=\""));
 				sptr = Text::StrDouble(sbuff, recs[k].pos.GetLon());
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.WriteLine(CSTR("\">"));
 				
 				writer.Write(CSTR("<ele>"));
 				sptr = Text::StrDouble(sbuff, recs[k].altitude);
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.WriteLine(CSTR("</ele>"));
 
 				writer.Write(CSTR("<time>"));
 				dt.SetInstant(recs[k].recTime);
 				sptr = dt.ToString(sbuff, "yyyy-MM-ddTHH:mm:ssZ");
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.WriteLine(CSTR("</time>"));
 
 				writer.Write(CSTR("<desc>lat.="));
 				sptr = Text::StrDoubleFmt(sbuff, recs[k].pos.GetLat(), "0.000000");
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.Write(CSTR(", lon.="));
 				sptr = Text::StrDoubleFmt(sbuff, recs[k].pos.GetLon(), "0.000000");
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.Write(CSTR(", Alt.="));
 				sptr = Text::StrDoubleFmt(sbuff, recs[k].altitude, "0.000000");
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.Write(CSTR("m, Speed="));
 				sptr = Text::StrDoubleFmt(sbuff, recs[k].speed * 1.852, "0.000000");
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.WriteLine(CSTR("m/h.</desc>"));
 
 				writer.Write(CSTR("<speed>"));
 				sptr = Text::StrDoubleFmt(sbuff, recs[k].speed * 1.852 / 3.6, "0.000000");
-				writer.Write(CSTRP(sbuff, sptr));
+				writer.Write(CSTRZP(sbuff, sptr));
 				writer.WriteLine(CSTR("</speed>"));
 
 				writer.WriteLine(CSTR("</trkpt>"));

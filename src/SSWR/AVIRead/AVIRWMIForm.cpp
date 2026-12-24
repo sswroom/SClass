@@ -92,7 +92,7 @@ SSWR::AVIRead::AVIRWMIForm::AVIRWMIForm(Optional<UI::GUIClientControl> parent, N
 	while (i < j)
 	{
 		sptr = Text::StrWChar_UTF8(sbuff, nsList.GetItemNoCheck(i));
-		this->lbNS->AddItem(CSTRP(sbuff, sptr), 0);
+		this->lbNS->AddItem(CSTRZP(sbuff, sptr), 0);
 		i++;
 	}
 	Win32::WMIQuery::FreeNSList(nsList);

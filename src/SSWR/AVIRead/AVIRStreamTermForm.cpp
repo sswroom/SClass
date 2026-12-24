@@ -203,7 +203,7 @@ void SSWR::AVIRead::AVIRStreamTermForm::UpdateRecvDisp()
 				j += 16;
 			}
 			sptr = Text::StrHexBytes(sptr, &buff[j], buffSize - j, ' ');
-			this->txtRecvDisp->SetText(CSTRP(sbuff, sptr));
+			this->txtRecvDisp->SetText(CSTRZP(sbuff, sptr));
 			MemFreeArr(sbuff);
 		}
 		else
@@ -244,7 +244,7 @@ void SSWR::AVIRead::AVIRStreamTermForm::UpdateSendDisp()
 				j += 16;
 			}
 			sptr = Text::StrHexBytes(sptr, &buff[j], buffSize - j, ' ');
-			this->txtSendDisp->SetText(CSTRP(sbuff, sptr));
+			this->txtSendDisp->SetText(CSTRZP(sbuff, sptr));
 			MemFreeArr(sbuff);
 		}
 		else

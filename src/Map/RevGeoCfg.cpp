@@ -42,7 +42,7 @@ Map::RevGeoCfg::RevGeoCfg(Text::CStringNN fileName, Map::MapSearchManager *mapSr
 							continue;
 
 						filePathNameEnd = sptrs[1].ConcatTo(filePathName);
-						mdata = mapSrchMgr->LoadLayer(CSTRP(filePath, filePathNameEnd));
+						mdata = mapSrchMgr->LoadLayer(CSTRZP(filePath, filePathNameEnd));
 						if (!mdata->IsError())
 						{
 							layer = MemAllocNN(Map::RevGeoCfg::SearchLayer);

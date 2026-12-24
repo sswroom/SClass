@@ -358,7 +358,7 @@ Bool IO::FileUtil::CopyDir(Text::CStringNN srcDir, Text::CStringNN destDir, File
 		*dptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		Bool succ = true;
@@ -367,7 +367,7 @@ Bool IO::FileUtil::CopyDir(Text::CStringNN srcDir, Text::CStringNN destDir, File
 			if (pt == IO::Path::PathType::File)
 			{
 				dptr2 = Text::StrConcatC(dptr, sptr, (UIntOS)(sptr2 - sptr));
-				if (!CopyFile(CSTRP(sbuff, sptr2), CSTRP(dbuff, dptr2), fea, progHdlr, bnt))
+				if (!CopyFile(CSTRZP(sbuff, sptr2), CSTRZP(dbuff, dptr2), fea, progHdlr, bnt))
 				{
 					succ = false;
 					break;
@@ -384,7 +384,7 @@ Bool IO::FileUtil::CopyDir(Text::CStringNN srcDir, Text::CStringNN destDir, File
 				else
 				{
 					dptr2 = Text::StrConcatC(dptr, sptr, (UIntOS)(sptr2 - sptr));
-					if (!CopyDir(CSTRP(sbuff, sptr2), CSTRP(dbuff, dptr2), fea, progHdlr, bnt))
+					if (!CopyDir(CSTRZP(sbuff, sptr2), CSTRZP(dbuff, dptr2), fea, progHdlr, bnt))
 					{
 						succ = false;
 						break;
@@ -475,7 +475,7 @@ Bool IO::FileUtil::MoveDir(Text::CStringNN srcDir, Text::CStringNN destDir, File
 	}
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	succ = true;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
@@ -491,7 +491,7 @@ Bool IO::FileUtil::MoveDir(Text::CStringNN srcDir, Text::CStringNN destDir, File
 				if (pt == IO::Path::PathType::File)
 				{
 					dptr2 = Text::StrConcatC(dptr, sptr, (UIntOS)(sptr2 - sptr));
-					succ = IO::FileUtil::MoveFile(CSTRP(sbuff, sptr2), CSTRP(dbuff, dptr2), fea, progHdlr, bnt);
+					succ = IO::FileUtil::MoveFile(CSTRZP(sbuff, sptr2), CSTRZP(dbuff, dptr2), fea, progHdlr, bnt);
 					if (!succ)
 					{
 						break;
@@ -500,7 +500,7 @@ Bool IO::FileUtil::MoveDir(Text::CStringNN srcDir, Text::CStringNN destDir, File
 				else if (pt == IO::Path::PathType::Directory)
 				{
 					dptr2 = Text::StrConcatC(dptr, sptr, (UIntOS)(sptr2 - sptr));
-					succ = IO::FileUtil::MoveDir(CSTRP(sbuff, sptr2), CSTRP(dbuff, dptr2), fea, progHdlr, bnt);
+					succ = IO::FileUtil::MoveDir(CSTRZP(sbuff, sptr2), CSTRZP(dbuff, dptr2), fea, progHdlr, bnt);
 					if (!succ)
 					{
 						break;
@@ -545,7 +545,7 @@ Bool IO::FileUtil::DeleteDir(UnsafeArray<UTF8Char> dir, UnsafeArray<UTF8Char> di
 	Bool succ = true;
 	IO::Path::PathType pt;
 	NN<IO::Path::FindFileSession> sess;
-	if (!IO::Path::FindFile(CSTRP(dir, sptr2)).SetTo(sess))
+	if (!IO::Path::FindFile(CSTRZP(dir, sptr2)).SetTo(sess))
 		return false;
 	while (succ && IO::Path::FindNextFile(dirEnd, sess, 0, pt, 0).SetTo(sptr2))
 	{

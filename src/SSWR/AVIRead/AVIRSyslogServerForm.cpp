@@ -26,7 +26,7 @@ void __stdcall SSWR::AVIRead::AVIRSyslogServerForm::OnStartClick(AnyType userObj
 		{
 			sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("LogSvr"));
-			NEW_CLASSNN(svr, Net::SyslogServer(me->core->GetSocketFactory(), port, CSTRP(sbuff, sptr), me->core->GetLog(), false));
+			NEW_CLASSNN(svr, Net::SyslogServer(me->core->GetSocketFactory(), port, CSTRZP(sbuff, sptr), me->core->GetLog(), false));
 			if (svr->IsError())
 			{
 				me->ui->ShowMsgOK(CSTR("Error in listening the port"), CSTR("Error"), me);
@@ -104,7 +104,7 @@ void __stdcall SSWR::AVIRead::AVIRSyslogServerForm::OnTimerTick(AnyType userObj)
 		while (i < j)
 		{
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, me->ipMap.GetKey(i));
-			me->lbClient->AddItem(CSTRP(sbuff, sptr), me->ipMap.GetItemNoCheck(i));
+			me->lbClient->AddItem(CSTRZP(sbuff, sptr), me->ipMap.GetItemNoCheck(i));
 			i++;
 		}
 	}

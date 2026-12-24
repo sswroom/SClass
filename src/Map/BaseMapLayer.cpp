@@ -67,13 +67,13 @@ Optional<Map::MapDrawLayer> Map::BaseMapLayer::CreateLayer(BaseLayerType blt, NN
 	case BLT_OSM_TILE:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTile"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("https://tile.openstreetmap.org/"), CSTRP(sbuff, sptr), 0, 18, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("https://tile.openstreetmap.org/"), CSTRZP(sbuff, sptr), 0, 18, clif, ssl));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
 		return lyr;
 	case BLT_OSM_CYCLE:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMOpenCycleMap"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/cycle/"), CSTRP(sbuff, sptr), 0, 18, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/cycle/"), CSTRZP(sbuff, sptr), 0, 18, clif, ssl));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/cycle/"));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/cycle/"));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
@@ -81,7 +81,7 @@ Optional<Map::MapDrawLayer> Map::BaseMapLayer::CreateLayer(BaseLayerType blt, NN
 	case BLT_OSM_TRANSP:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTransport"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/transport/"), CSTRP(sbuff, sptr), 0, 18, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/transport/"), CSTRZP(sbuff, sptr), 0, 18, clif, ssl));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/transport/"));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/transport/"));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
@@ -89,7 +89,7 @@ Optional<Map::MapDrawLayer> Map::BaseMapLayer::CreateLayer(BaseLayerType blt, NN
 	case BLT_OSM_LANDSCAPE:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMLandscape"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/landscape/"), CSTRP(sbuff, sptr), 0, 18, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/landscape/"), CSTRZP(sbuff, sptr), 0, 18, clif, ssl));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/landscape/"));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/landscape/"));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
@@ -97,7 +97,7 @@ Optional<Map::MapDrawLayer> Map::BaseMapLayer::CreateLayer(BaseLayerType blt, NN
 	case BLT_OSM_OUTDOORS:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMOutdoors"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/outdoors/"), CSTRP(sbuff, sptr), 0, 18, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/outdoors/"), CSTRZP(sbuff, sptr), 0, 18, clif, ssl));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/outdoors/"));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/outdoors/"));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
@@ -105,7 +105,7 @@ Optional<Map::MapDrawLayer> Map::BaseMapLayer::CreateLayer(BaseLayerType blt, NN
 	case BLT_OSM_TRANSP_DARK:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTransportDark"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/transport-dark/"), CSTRP(sbuff, sptr), 0, 18, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/transport-dark/"), CSTRZP(sbuff, sptr), 0, 18, clif, ssl));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/transport-dark/"));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/transport-dark/"));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
@@ -113,7 +113,7 @@ Optional<Map::MapDrawLayer> Map::BaseMapLayer::CreateLayer(BaseLayerType blt, NN
 	case BLT_OSM_SPINAL:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMSpinalMap"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/spinal-map/"), CSTRP(sbuff, sptr), 0, 18, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/spinal-map/"), CSTRZP(sbuff, sptr), 0, 18, clif, ssl));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/spinal-map/"));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/spinal-map/"));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
@@ -121,7 +121,7 @@ Optional<Map::MapDrawLayer> Map::BaseMapLayer::CreateLayer(BaseLayerType blt, NN
 	case BLT_OSM_MAPQUEST:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMMapQuest"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://otile1.mqcdn.com/tiles/1.0.0/osm/"), CSTRP(sbuff, sptr), 0, 18, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://otile1.mqcdn.com/tiles/1.0.0/osm/"), CSTRZP(sbuff, sptr), 0, 18, clif, ssl));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://otile2.mqcdn.com/tiles/1.0.0/osm/"));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://otile3.mqcdn.com/tiles/1.0.0/osm/"));
 		((Map::OSM::OSMTileMap*)tileMap.Ptr())->AddAlternateURL(CSTR("http://otile4.mqcdn.com/tiles/1.0.0/osm/"));
@@ -130,25 +130,25 @@ Optional<Map::MapDrawLayer> Map::BaseMapLayer::CreateLayer(BaseLayerType blt, NN
 	case BLT_GMAP_MAP:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("GMap"));
-		NEW_CLASSNN(tileMap, Map::GoogleMap::GoogleTileMap(CSTRP(sbuff, sptr), Map::GoogleMap::GoogleTileMap::MT_MAP, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::GoogleMap::GoogleTileMap(CSTRZP(sbuff, sptr), Map::GoogleMap::GoogleTileMap::MT_MAP, clif, ssl));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
 		return lyr;
 	case BLT_GMAP_TRAIN:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("GMapTrain"));
-		NEW_CLASSNN(tileMap, Map::GoogleMap::GoogleTileMap(CSTRP(sbuff, sptr), Map::GoogleMap::GoogleTileMap::MT_TRAIN, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::GoogleMap::GoogleTileMap(CSTRZP(sbuff, sptr), Map::GoogleMap::GoogleTileMap::MT_TRAIN, clif, ssl));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
 		return lyr;
 	case BLT_GMAP_HYBRID:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("GMapHybrid"));
-		NEW_CLASSNN(tileMap, Map::GoogleMap::GoogleTileMap(CSTRP(sbuff, sptr), Map::GoogleMap::GoogleTileMap::MT_HYBRID, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::GoogleMap::GoogleTileMap(CSTRZP(sbuff, sptr), Map::GoogleMap::GoogleTileMap::MT_HYBRID, clif, ssl));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
 		return lyr;
 	case BLT_GMAP_SATELITE:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("GMapSatelite"));
-		NEW_CLASSNN(tileMap, Map::GoogleMap::GoogleTileMap(CSTRP(sbuff, sptr), Map::GoogleMap::GoogleTileMap::MT_SATELITE, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::GoogleMap::GoogleTileMap(CSTRZP(sbuff, sptr), Map::GoogleMap::GoogleTileMap::MT_SATELITE, clif, ssl));
 		NEW_CLASSNN(lyr, Map::TileMapLayer(tileMap, parsers));
 		return lyr;
 	default:

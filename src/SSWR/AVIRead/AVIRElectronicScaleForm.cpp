@@ -51,7 +51,7 @@ void __stdcall SSWR::AVIRead::AVIRElectronicScaleForm::OnTimerTick(AnyType userO
 		UnsafeArray<UTF8Char> sptr;
 		UIntOS strSize;
 		sptr = Text::StrDouble(sbuff, Math::Unit::Mass::Convert(me->currWeightUnit, Math::Unit::Mass::MU_GRAM, me->currWeight));
-		me->txtWeight->SetText(CSTRP(sbuff, sptr));
+		me->txtWeight->SetText(CSTRZP(sbuff, sptr));
 		strSize = (UIntOS)(sptr - sbuff);
 
 		Math::Size2D<UIntOS> usz = me->pbsDisplay->GetSizeP();

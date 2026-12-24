@@ -114,7 +114,7 @@ public:
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("0"));
 		}
-		writer->WriteLine(CSTRP(sbuff, sptr));
+		writer->WriteLine(CSTRZP(sbuff, sptr));
 	}
 
 	void AddStringL(UnsafeArray<const UTF8Char> label, UnsafeArray<Math::Coord2DDbl> mapPts, UnsafeArray<Math::Coord2DDbl> scnPts, UIntOS nPoints, UInt32 thisPt, Double scaleN, Double scaleD, UInt32 fontStyle, Bool isAlign, const Math::RectAreaDbl *bounds)
@@ -161,7 +161,7 @@ public:
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("0"));
 		}
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		i = 0;
 		while (i < nPoints)
 		{
@@ -176,7 +176,7 @@ public:
 			sptr = Text::StrConcatC(sptr, UTF8STRC("}"));
 			mapPts += 1;
 			scnPts += 1;
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 			i++;
 		}
 
@@ -897,7 +897,7 @@ void Map::MapConfig2TGen::DrawCharsLA(NN<Media::DrawImage> img, Text::CStringNN 
 				nextChar = *nextPos;
 				*nextPos = 0;
 
-				szThis = img->GetTextSize(font->font, CSTRP(lbl, nextPos));
+				szThis = img->GetTextSize(font->font, CSTRZP(lbl, nextPos));
 				while (true)
 				{
 					if (angleDegree <= 90)
@@ -1082,22 +1082,22 @@ void Map::MapConfig2TGen::DrawCharsLA(NN<Media::DrawImage> img, Text::CStringNN 
 				{
 					if (font->fontType == 0)
 					{
-						img->DrawString(currPt, CSTRP(lbl, nextPos), font->font, b);
+						img->DrawString(currPt, CSTRZP(lbl, nextPos), font->font, b);
 					}
 					else
 					{
-						img->DrawStringB(currPt, CSTRP(lbl, nextPos), font->font, b, (UInt32)Double2Int32(font->thick));
+						img->DrawStringB(currPt, CSTRZP(lbl, nextPos), font->font, b, (UInt32)Double2Int32(font->thick));
 					}
 				}
 				else
 				{
 					if (font->fontType == 0)
 					{
-						img->DrawString(currPt, CSTRP(lbl, nextPos), font->font, b);
+						img->DrawString(currPt, CSTRZP(lbl, nextPos), font->font, b);
 					}
 					else
 					{
-						img->DrawStringB(currPt, CSTRP(lbl, nextPos), font->font, b, (UInt32)Double2Int32(font->thick));
+						img->DrawStringB(currPt, CSTRZP(lbl, nextPos), font->font, b, (UInt32)Double2Int32(font->thick));
 					}
 				}
 				szLast = szThis;
@@ -1965,7 +1965,7 @@ void Map::MapConfig2TGen::DrawCharsL(NN<Media::DrawImage> img, Text::CStringNN s
 					}
 				}
 
-				szThis = img->GetTextSize(font->font, CSTRP(lbl, nextPos));
+				szThis = img->GetTextSize(font->font, CSTRZP(lbl, nextPos));
 				dist = (szLast.x + szThis.x) * 0.5;
 				nextPt.x = currPt.x + dist * cosAngle;
 				nextPt.y = currPt.y - dist * sinAngle;
@@ -2191,22 +2191,22 @@ void Map::MapConfig2TGen::DrawCharsL(NN<Media::DrawImage> img, Text::CStringNN s
 					{
 						if (font->fontType == 0)
 						{
-							img->DrawStringRot(currPt, CSTRP(lbl, nextPos), font->font, b, lastAngle);
+							img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), font->font, b, lastAngle);
 						}
 						else
 						{
-							img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), font->font, b, lastAngle, (UInt32)Double2Int32(font->thick));
+							img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), font->font, b, lastAngle, (UInt32)Double2Int32(font->thick));
 						}
 					}
 					else
 					{
 						if (font->fontType == 0)
 						{
-							img->DrawStringRot(currPt, CSTRP(lbl, nextPos), font->font, b, lastAngle);
+							img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), font->font, b, lastAngle);
 						}
 						else
 						{
-							img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), font->font, b, lastAngle, (UInt32)Double2Int32(font->thick));
+							img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), font->font, b, lastAngle, (UInt32)Double2Int32(font->thick));
 						}
 					}
 				}
@@ -2240,22 +2240,22 @@ void Map::MapConfig2TGen::DrawCharsL(NN<Media::DrawImage> img, Text::CStringNN s
 					{
 						if (font->fontType == 0)
 						{
-							img->DrawStringRot(currPt, CSTRP(lbl, nextPos), font->font, b, angleDegree);
+							img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), font->font, b, angleDegree);
 						}
 						else
 						{
-							img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), font->font, b, angleDegree, (UInt32)Double2Int32(font->thick));
+							img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), font->font, b, angleDegree, (UInt32)Double2Int32(font->thick));
 						}
 					}
 					else
 					{
 						if (font->fontType == 0)
 						{
-							img->DrawStringRot(currPt, CSTRP(lbl, nextPos), font->font, b, angleDegree);
+							img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), font->font, b, angleDegree);
 						}
 						else
 						{
-							img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), font->font, b, angleDegree, (UInt32)Double2Int32(font->thick));
+							img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), font->font, b, angleDegree, (UInt32)Double2Int32(font->thick));
 						}
 					}
 
@@ -4127,7 +4127,7 @@ void Map::MapConfig2TGen::LoadLabels(NN<Media::DrawImage> img, UnsafeArray<MapLa
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".db"));
 
 		NN<IO::FileStream> nnfs;
-		NEW_CLASSNN(nnfs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(nnfs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal));
 		if (nnfs->IsError())
 		{
 			nnfs.Delete();
@@ -4507,7 +4507,7 @@ Map::MapConfig2TGen::MapConfig2TGen(Text::CStringNN fileName, NN<Media::DrawEngi
 				if (currLayer->minScale < maxScale && currLayer->maxScale >= minScale && this->drawList.SetTo(drawList))
 				{
 					layerNameEnd = strs[1].ConcatTo(baseDir);
-					if (!GetDrawLayer(CSTRP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
+					if (!GetDrawLayer(CSTRZP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
 					{
 						MemFreeNN(currLayer);
 					}
@@ -4535,7 +4535,7 @@ Map::MapConfig2TGen::MapConfig2TGen(Text::CStringNN fileName, NN<Media::DrawEngi
 				if (currLayer->minScale < maxScale && currLayer->maxScale >= minScale && this->drawList.SetTo(drawList))
 				{
 					layerNameEnd = strs[1].ConcatTo(baseDir);
-					if (!GetDrawLayer(CSTRP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
+					if (!GetDrawLayer(CSTRZP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
 					{
 						MemFreeNN(currLayer);
 					}
@@ -4567,7 +4567,7 @@ Map::MapConfig2TGen::MapConfig2TGen(Text::CStringNN fileName, NN<Media::DrawEngi
 				if (currLayer->minScale < maxScale && currLayer->maxScale >= minScale && this->drawList.SetTo(drawList))
 				{
 					layerNameEnd = strs[1].ConcatTo(baseDir);
-					if (!GetDrawLayer(CSTRP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
+					if (!GetDrawLayer(CSTRZP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
 					{
 						MemFreeNN(currLayer);
 					}
@@ -4599,7 +4599,7 @@ Map::MapConfig2TGen::MapConfig2TGen(Text::CStringNN fileName, NN<Media::DrawEngi
 					sptr = fileName.ConcatTo(sbuff);
 					sptr = IO::Path::AppendPath(sbuff, sptr, strs[4].ToCString());
 					{
-						IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+						IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 						if (parserList->ParseFile(fd).SetTo(obj))
 						{
 							if (obj->GetParserType() == IO::ParserType::ImageList)
@@ -4649,7 +4649,7 @@ Map::MapConfig2TGen::MapConfig2TGen(Text::CStringNN fileName, NN<Media::DrawEngi
 					else
 					{
 						layerNameEnd = strs[1].ConcatTo(baseDir);
-						if (!GetDrawLayer(CSTRP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
+						if (!GetDrawLayer(CSTRZP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
 						{
 							this->drawEng->DeleteImage(img);
 							MemFreeNN(currLayer);

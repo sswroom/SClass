@@ -23,7 +23,7 @@ SSWR::AVIRead::AVIRSNMPWalkForm::AVIRSNMPWalkForm(Optional<UI::GUIClientControl>
 	this->lblAgent->SetRect(4, 4, 100, 23, false);
 	sbuff[0] = 0;
 	sptr = Net::SocketUtil::GetAddrName(sbuff, addr).Or(sbuff);
-	this->txtAgent = ui->NewTextBox(this->pnlRequest, CSTRP(sbuff, sptr));
+	this->txtAgent = ui->NewTextBox(this->pnlRequest, CSTRZP(sbuff, sptr));
 	this->txtAgent->SetRect(104, 4, 150, 23, false);
 	this->txtAgent->SetReadOnly(true);
 	this->lvResults = ui->NewListView(*this, UI::ListViewStyle::Table, 4);

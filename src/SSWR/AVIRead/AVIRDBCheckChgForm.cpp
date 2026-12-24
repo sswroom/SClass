@@ -87,7 +87,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCheckChgForm::OnSQLClicked(AnyType userObj)
 	*sptr++ = '_';
 	sptr = Data::Timestamp::Now().ToString(sptr, "yyyyMMdd_HHmmss");
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".sql"));
-	dlg->SetFileName(CSTRP(sbuff, sptr));
+	dlg->SetFileName(CSTRZP(sbuff, sptr));
 	if (dlg->ShowDialog(me->GetHandle()))
 	{
 		Bool succ;
@@ -105,7 +105,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCheckChgForm::OnSQLClicked(AnyType userObj)
 		}
 		Double t = Data::Timestamp::UtcNow().DiffSecDbl(sess.startTime);
 		sptr = Text::StrDouble(sbuff, t);
-		me->txtStatTime->SetText(CSTRP(sbuff, sptr));
+		me->txtStatTime->SetText(CSTRZP(sbuff, sptr));
 		if (succ)
 		{
 			Text::StringBuilderUTF8 sb;
@@ -516,15 +516,15 @@ Bool SSWR::AVIRead::AVIRDBCheckChgForm::CheckDataFile()
 	if (succ)
 	{
 		sptr = Text::StrUIntOS(sbuff, checker.GetDataFileRowCnt());
-		this->txtDataFileRow->SetText(CSTRP(sbuff, sptr));
+		this->txtDataFileRow->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, checker.GetNoChgCnt());
-		this->txtNoChg->SetText(CSTRP(sbuff, sptr));
+		this->txtNoChg->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, checker.GetUpdateCnt());
-		this->txtUpdated->SetText(CSTRP(sbuff, sptr));
+		this->txtUpdated->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, checker.GetNewRowCnt());
-		this->txtNewRow->SetText(CSTRP(sbuff, sptr));
+		this->txtNewRow->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, checker.GetDelRowCnt());
-		this->txtDeletedRow->SetText(CSTRP(sbuff, sptr));
+		this->txtDeletedRow->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{

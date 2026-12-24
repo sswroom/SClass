@@ -34,7 +34,7 @@ void __stdcall SSWR::AVIRead::AVIRGISEditImageForm::OnImageChg(AnyType userObj)
 			UIntOS scrollPos = (UIntOS)Double2IntOS(img->GetSrcAlpha() * 200);
 			me->trkAlpha->SetPos(scrollPos);
 			sptr = Text::StrDouble(sbuff, img->GetSrcAlpha());
-			me->txtAlpha->SetText(CSTRP(sbuff, sptr));
+			me->txtAlpha->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -57,13 +57,13 @@ void SSWR::AVIRead::AVIRGISEditImageForm::UpdateImgStat()
 	{
 		bounds = vec->GetBounds();
 		sptr = Text::StrDouble(sbuff,  bounds.min.x);
-		this->txtLeft->SetText(CSTRP(sbuff, sptr));
+		this->txtLeft->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, bounds.min.y);
-		this->txtBottom->SetText(CSTRP(sbuff, sptr));
+		this->txtBottom->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, bounds.max.x);
-		this->txtRight->SetText(CSTRP(sbuff, sptr));
+		this->txtRight->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, bounds.max.y);
-		this->txtTop->SetText(CSTRP(sbuff, sptr));
+		this->txtTop->SetText(CSTRZP(sbuff, sptr));
 		this->imgMin = bounds.min;
 		this->imgMax = bounds.max;
 		vec.Delete();
@@ -907,7 +907,7 @@ void __stdcall SSWR::AVIRead::AVIRGISEditImageForm::OnAlphaScrolled(AnyType user
 		Double alpha = (Double)scrollPos * 0.005;
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr = Text::StrDouble(sbuff, alpha);
-		me->txtAlpha->SetText(CSTRP(sbuff, sptr));
+		me->txtAlpha->SetText(CSTRZP(sbuff, sptr));
 		img->SetSrcAlpha(alpha);
 		me->lyr->ReplaceVector(me->currImage, img);
 		changed = true;
@@ -1099,7 +1099,7 @@ SSWR::AVIRead::AVIRGISEditImageForm::AVIRGISEditImageForm(Optional<UI::GUIClient
 		while (i < j)
 		{
 			sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("Image ")), (Int32)i);
-			this->lbImages->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)objIds.GetItem(i));
+			this->lbImages->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)objIds.GetItem(i));
 			i++;
 		}
 	}

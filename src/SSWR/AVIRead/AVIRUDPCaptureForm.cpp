@@ -80,7 +80,7 @@ void __stdcall SSWR::AVIRead::AVIRUDPCaptureForm::OnTimerTick(AnyType userObj)
 			dt.SetTicks(me->packets[i].recvTime);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "HH:mm:ss.fff");
-			me->lbData->AddItem(CSTRP(sbuff, sptr), (void*)i);
+			me->lbData->AddItem(CSTRZP(sbuff, sptr), (void*)i);
 
 			if (i == me->packetCurr)
 				break;
@@ -139,7 +139,7 @@ void __stdcall SSWR::AVIRead::AVIRUDPCaptureForm::OnPortsDblClk(AnyType userObj,
 	if (port != 0)
 	{
 		sptr = Text::StrUInt16(sbuff, port);
-		me->txtPort->SetText(CSTRP(sbuff, sptr));
+		me->txtPort->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 

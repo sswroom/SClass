@@ -104,7 +104,7 @@ void IO::BTCapturer::StoreStatus()
 		sptr = Text::StrConcatC(sptr, UTF8STRC("bt"));
 		sptr = dt.ToString(sptr, "yyyyMMddHHmmss");
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
-		if (btLog.StoreFile(CSTRP(sbuff, sptr)))
+		if (btLog.StoreFile(CSTRZP(sbuff, sptr)))
 		{
 			UnsafeArray<const UTF8Char> lastFileName;
 			if (this->lastFileName.SetTo(lastFileName))

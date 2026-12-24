@@ -588,7 +588,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 			{
 				NN<Media::MediaFile> mf;
 				sptr = capture->GetSourceName(sbuff).Or(sbuff);
-				NEW_CLASSNN(mf, Media::MediaFile(CSTRP(sbuff, sptr)));
+				NEW_CLASSNN(mf, Media::MediaFile(CSTRZP(sbuff, sptr)));
 				mf->AddSource(capture, 0);
 				this->core->OpenObject(mf);
 			}
@@ -662,7 +662,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_OSM_TILE:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTile"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.openstreetmap.org/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.openstreetmap.org/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://b.tile.openstreetmap.org/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://c.tile.openstreetmap.org/"));
 		NEW_CLASSNN(mapLyr, Map::TileMapLayer(tileMap, this->core->GetParserList()));
@@ -671,7 +671,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_OSM_CYCLE:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMOpenCycleMap"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/cycle/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/cycle/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/cycle/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/cycle/"));
 		NEW_CLASSNN(mapLyr, Map::TileMapLayer(tileMap, this->core->GetParserList()));
@@ -680,7 +680,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_OSM_TRANSP:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTransport"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/transport/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/transport/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/transport/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/transport/"));
 		NEW_CLASSNN(mapLyr, Map::TileMapLayer(tileMap, this->core->GetParserList()));
@@ -689,7 +689,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_OSM_LANDSCAPE:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMLandscape"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/landscape/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/landscape/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/landscape/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/landscape/"));
 		NEW_CLASSNN(mapLyr, Map::TileMapLayer(tileMap, this->core->GetParserList()));
@@ -698,7 +698,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_OSM_OUTDOORS:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMOutdoors"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/outdoors/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/outdoors/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/outdoors/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/outdoors/"));
 		NEW_CLASSNN(mapLyr, Map::TileMapLayer(tileMap, this->core->GetParserList()));
@@ -707,7 +707,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_OSM_TRANSP_DARK:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTransportDark"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/transport-dark/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/transport-dark/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/transport-dark/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/transport-dark/"));
 		NEW_CLASSNN(mapLyr, Map::TileMapLayer(tileMap, this->core->GetParserList()));
@@ -716,7 +716,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_OSM_SPINAL:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMSpinalMap"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/spinal-map/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://a.tile.thunderforest.com/spinal-map/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://b.tile.thunderforest.com/spinal-map/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://c.tile.thunderforest.com/spinal-map/"));
 		NEW_CLASSNN(mapLyr, Map::TileMapLayer(tileMap, this->core->GetParserList()));
@@ -725,7 +725,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_OSM_MAPQUEST:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMMapQuest"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://otile1.mqcdn.com/tiles/1.0.0/osm/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://otile1.mqcdn.com/tiles/1.0.0/osm/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), nullptr));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://otile2.mqcdn.com/tiles/1.0.0/osm/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://otile3.mqcdn.com/tiles/1.0.0/osm/"));
 		NN<Map::OSM::OSMTileMap>::ConvertFrom(tileMap)->AddAlternateURL(CSTR("http://otile4.mqcdn.com/tiles/1.0.0/osm/"));
@@ -745,10 +745,10 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 				crc.GetValue(crcVal);
 				sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 				sptr2 = Text::StrInt32(sbuff2, ReadMInt32(crcVal));
-				sptr = IO::Path::AppendPath(sbuff, sptr, CSTRP(sbuff2, sptr2));
+				sptr = IO::Path::AppendPath(sbuff, sptr, CSTRZP(sbuff2, sptr2));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				*sptr = 0;
-				NEW_CLASSNN(map, Map::ESRI::ESRITileMap(url, CSTRP(sbuff, sptr), this->core->GetSocketFactory(), nullptr));
+				NEW_CLASSNN(map, Map::ESRI::ESRITileMap(url, CSTRZP(sbuff, sptr), this->core->GetSocketFactory(), nullptr));
 				NEW_CLASSNN(mapLyr, Map::TileMapLayer(map, this->core->GetParserList()));
 				this->core->OpenObject(mapLyr);
 			}
@@ -1217,7 +1217,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_TEST:
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMCacheTest"));
-		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://127.0.0.1/"), CSTRP(sbuff, sptr), 18, this->core->GetSocketFactory(), 0));
+		NEW_CLASSNN(tileMap, Map::OSM::OSMTileMap(CSTR("http://127.0.0.1/"), CSTRZP(sbuff, sptr), 18, this->core->GetSocketFactory(), 0));
 		NEW_CLASSNN(mapLyr, Map::TileMapLayer(tileMap, this->core->GetParserList()));
 		this->core->OpenObject(mapLyr);
 		break;

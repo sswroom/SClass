@@ -579,7 +579,7 @@ void __stdcall SSWR::AVIRead::AVIRDBManagerForm::OnMapItemSelChg(AnyType userObj
 	{
 		sbuff[0] = 0;
 		sptr = me->dbLayer->GetColumnName(sbuff, i).Or(sbuff);
-		me->lvMapRecord->AddItem(CSTRP(sbuff, sptr), nullptr);
+		me->lvMapRecord->AddItem(CSTRZP(sbuff, sptr), nullptr);
 		sb.ClearStr();
 		me->dbLayer->GetString(sb, nameArr, id, i);
 		me->lvMapRecord->SetSubItem(i, 1, sb.ToCString());
@@ -785,7 +785,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::UpdateTableData(Text::CString schemaName,
 				col = it.Next();
 				k = this->lvTable->AddItem(col->GetColName(), nullptr);
 				sptr = col->ToColTypeStr(sbuff);
-				this->lvTable->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				this->lvTable->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 				if (col->GetNativeType().SetTo(s))
 					this->lvTable->SetSubItem(k, 2, s);
 				this->lvTable->SetSubItem(k, 3, col->IsNotNull()?CSTR("NOT NULL"):CSTR("NULL"));
@@ -800,7 +800,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::UpdateTableData(Text::CString schemaName,
 					sptr = Text::StrConcatC(sptr, UTF8STRC(", "));
 					sptr = Text::StrInt64(sptr, col->GetAutoIncStep());
 					sptr = Text::StrConcatC(sptr, UTF8STRC(")"));
-					this->lvTable->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+					this->lvTable->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 				}
 				if (col->GetDefVal().SetTo(s))
 					this->lvTable->SetSubItem(k, 6, s);
@@ -819,7 +819,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::UpdateTableData(Text::CString schemaName,
 				r->GetColDef(i, col);
 				k = this->lvTable->AddItem(col.GetColName(), nullptr);
 				sptr = col.ToColTypeStr(sbuff);
-				this->lvTable->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				this->lvTable->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 				if (col.GetNativeType().SetTo(s))
 					this->lvTable->SetSubItem(k, 2, s);
 				this->lvTable->SetSubItem(k, 3, col.IsNotNull()?CSTR("NOT NULL"):CSTR("NULL"));
@@ -958,14 +958,14 @@ void SSWR::AVIRead::AVIRDBManagerForm::UpdateSvrConnList()
 		{
 			conn = conns.GetItemNoCheck(i);
 			sptr = Text::StrInt32(sbuff, conn->id);
-			this->lvSvrConn->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)conn->id);
+			this->lvSvrConn->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)conn->id);
 			if (conn->status.SetTo(s)) this->lvSvrConn->SetSubItem(i, 1, s);
 			if (conn->user.SetTo(s)) this->lvSvrConn->SetSubItem(i, 2, s);
 			if (conn->clientHostName.SetTo(s)) this->lvSvrConn->SetSubItem(i, 3, s);
 			if (conn->dbName.SetTo(s)) this->lvSvrConn->SetSubItem(i, 4, s);
 			if (conn->cmd.SetTo(s)) this->lvSvrConn->SetSubItem(i, 5, s);
 			sptr = Text::StrInt32(sbuff, conn->timeUsed);
-			this->lvSvrConn->SetSubItem(i, 6, CSTRP(sbuff, sptr));
+			this->lvSvrConn->SetSubItem(i, 6, CSTRZP(sbuff, sptr));
 			if (conn->sql.SetTo(s)) this->lvSvrConn->SetSubItem(i, 7, s);
 			i++;
 		}
@@ -1156,7 +1156,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::ExportTableData(DB::SQLType sqlType, Bool
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".sql"));
 	NN<UI::GUIFileDialog> dlg = this->ui->NewFileDialog(L"SSWR", L"AVIRead", L"DBManagerExportTable", true);
 	dlg->AddFilter(CSTR("*.sql"), CSTR("SQL File"));
-	dlg->SetFileName(CSTRP(sbuff, sptr));
+	dlg->SetFileName(CSTRZP(sbuff, sptr));
 	if (dlg->ShowDialog(this->GetHandle()))
 	{
 		IO::FileStream fs(dlg->GetFileName(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -1197,7 +1197,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::ExportTableCSV()
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".csv"));
 		NN<UI::GUIFileDialog> dlg = this->ui->NewFileDialog(L"SSWR", L"AVIRead", L"DBManagerExportCSV", true);
 		dlg->AddFilter(CSTR("*.csv"), CSTR("Comma-Seperated-Value File"));
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		if (dlg->ShowDialog(this->GetHandle()))
 		{
 			IO::FileStream fs(dlg->GetFileName(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -1239,7 +1239,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::ExportTableSQLite()
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".sqlite"));
 		NN<UI::GUIFileDialog> dlg = this->ui->NewFileDialog(L"SSWR", L"AVIRead", L"DBManagerExportSQLite", true);
 		dlg->AddFilter(CSTR("*.sqlite"), CSTR("SQLite File"));
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		if (dlg->ShowDialog(this->GetHandle()))
 		{
 			Text::StringBuilderUTF8 sb;
@@ -1282,7 +1282,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::ExportTableHTML()
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".html"));
 		NN<UI::GUIFileDialog> dlg = this->ui->NewFileDialog(L"SSWR", L"AVIRead", L"DBManagerExportHTML", true);
 		dlg->AddFilter(CSTR("*.html"), CSTR("HTML File"));
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		if (dlg->ShowDialog(this->GetHandle()))
 		{
 			IO::FileStream fs(dlg->GetFileName(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -1324,7 +1324,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::ExportTablePList()
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".plist"));
 		NN<UI::GUIFileDialog> dlg = this->ui->NewFileDialog(L"SSWR", L"AVIRead", L"DBManagerExportPList", true);
 		dlg->AddFilter(CSTR("*.plist"), CSTR("PList File"));
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		if (dlg->ShowDialog(this->GetHandle()))
 		{
 			IO::FileStream fs(dlg->GetFileName(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -1366,7 +1366,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::ExportTableXLSX()
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".xlsx"));
 		NN<UI::GUIFileDialog> dlg = this->ui->NewFileDialog(L"SSWR", L"AVIRead", L"DBManagerExportXLSX", true);
 		dlg->AddFilter(CSTR("*.xlsx"), CSTR("Excel 2007 File"));
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		if (dlg->ShowDialog(this->GetHandle()))
 		{
 			Text::StringBuilderUTF8 sb;
@@ -1409,7 +1409,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::ExportTableExcelXML()
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".xml"));
 		NN<UI::GUIFileDialog> dlg = this->ui->NewFileDialog(L"SSWR", L"AVIRead", L"DBManagerExportXML", true);
 		dlg->AddFilter(CSTR("*.xml"), CSTR("Excel XML File"));
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		if (dlg->ShowDialog(this->GetHandle()))
 		{
 			Text::StringBuilderUTF8 sb;
@@ -1702,7 +1702,7 @@ SSWR::AVIRead::AVIRDBManagerForm::AVIRDBManagerForm(Optional<UI::GUIClientContro
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, DBCONNFILE);
-	if (DB::DBManager::RestoreConn(CSTRP(sbuff, sptr), this->dbList, this->log, this->core->GetTCPClientFactory(), this->ssl, this->core->GetParserList()))
+	if (DB::DBManager::RestoreConn(CSTRZP(sbuff, sptr), this->dbList, this->log, this->core->GetTCPClientFactory(), this->ssl, this->core->GetParserList()))
 	{
 		Text::StringBuilderUTF8 sb;
 		NN<DB::DBManagerCtrl> ctrl;
@@ -1740,7 +1740,7 @@ SSWR::AVIRead::AVIRDBManagerForm::~AVIRDBManagerForm()
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, DBCONNFILE);
-	DB::DBManager::StoreConn(CSTRP(sbuff, sptr), this->dbList);
+	DB::DBManager::StoreConn(CSTRZP(sbuff, sptr), this->dbList);
 	UIntOS i = this->dbList.GetCount();
 	NN<DB::DBManagerCtrl> ctrl;
 	while (i-- > 0)
@@ -1988,7 +1988,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::EventMenuClicked(UInt16 cmdId)
 		{
 			Optional<Text::String> schemaName = this->lbSchema->GetSelectedItemTextNew();
 			NN<Data::Class> cls;
-			if (this->CreateTableClass(OPTSTR_CSTR(schemaName), CSTRP(sbuff, sptr)).SetTo(cls))
+			if (this->CreateTableClass(OPTSTR_CSTR(schemaName), CSTRZP(sbuff, sptr)).SetTo(cls))
 			{
 				Text::PString hdr = {sbuff2, 0};
 				UIntOS i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '.');
@@ -2007,7 +2007,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::EventMenuClicked(UInt16 cmdId)
 		{
 			Optional<Text::String> schemaName = this->lbSchema->GetSelectedItemTextNew();
 			NN<Data::Class> cls;
-			if (this->CreateTableClass(OPTSTR_CSTR(schemaName), CSTRP(sbuff, sptr)).SetTo(cls))
+			if (this->CreateTableClass(OPTSTR_CSTR(schemaName), CSTRZP(sbuff, sptr)).SetTo(cls))
 			{
 				Text::PString hdr = {sbuff2, 0};
 				UIntOS i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '.');

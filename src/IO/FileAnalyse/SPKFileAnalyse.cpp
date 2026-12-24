@@ -248,7 +248,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::SPKFileAnalyse::GetFrame
 		frame->AddText(0, CSTR("Type=Data Block"));
 	}
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Size=")), pack->packSize);
-	frame->AddText(0, CSTRP(sbuff, sptr));
+	frame->AddText(0, CSTRZP(sbuff, sptr));
 
 	if (pack->fileName.SetTo(s))
 	{
@@ -291,9 +291,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::SPKFileAnalyse::GetFrame
 				while (urlI < urlCnt)
 				{
 					sptr = Text::StrUInt16(Text::StrConcatC(sbuff, UTF8STRC("-Length")), urlI);
-					frame->AddUInt(endOfst + 8 + customOfst, 1, CSTRP(sbuff, sptr), packBuff[endOfst + 8 + customOfst]);
+					frame->AddUInt(endOfst + 8 + customOfst, 1, CSTRZP(sbuff, sptr), packBuff[endOfst + 8 + customOfst]);
 					sptr = Text::StrUInt16(Text::StrConcatC(sbuff, UTF8STRC("-URL")), urlI);
-					frame->AddStrC(endOfst + 8 + customOfst + 1, packBuff[endOfst + 8 + customOfst], CSTRP(sbuff, sptr), &packBuff[endOfst + 8 + customOfst + 1]);
+					frame->AddStrC(endOfst + 8 + customOfst + 1, packBuff[endOfst + 8 + customOfst], CSTRZP(sbuff, sptr), &packBuff[endOfst + 8 + customOfst + 1]);
 					customOfst += (UIntOS)packBuff[endOfst + 8 + customOfst] + 1;
 					urlI++;
 				}

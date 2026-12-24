@@ -72,37 +72,37 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 	UIntOS codeLen;
 
 	sptr = Text::StrInt32(sbuff, ReadLUInt16(&hdr[2]));
-	exef->AddProp(CSTR("(DOS)Bytes on last page of file"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Bytes on last page of file"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, ReadLUInt16(&hdr[4]));
-	exef->AddProp(CSTR("(DOS)Pages in file"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Pages in file"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, ReadLUInt16(&hdr[6]));
-	exef->AddProp(CSTR("(DOS)Relocations"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Relocations"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, ReadLUInt16(&hdr[8]));
-	exef->AddProp(CSTR("(DOS)Size of header in paragraphs"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Size of header in paragraphs"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, ReadLUInt16(&hdr[0xa]));
-	exef->AddProp(CSTR("(DOS)Minimum extra paragraphs needed"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Minimum extra paragraphs needed"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, ReadLUInt16(&hdr[0xc]));
-	exef->AddProp(CSTR("(DOS)Maximum extra paragraphs needed"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Maximum extra paragraphs needed"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0xe]));
-	exef->AddProp(CSTR("(DOS)Initial (relative) SS value"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Initial (relative) SS value"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0x10]));
-	exef->AddProp(CSTR("(DOS)Initial SP value"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Initial SP value"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0x12]));
-	exef->AddProp(CSTR("(DOS)Checksum"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Checksum"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0x14]));
-	exef->AddProp(CSTR("(DOS)Initial IP value"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Initial IP value"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0x16]));
-	exef->AddProp(CSTR("(DOS)Initial (relative) CS value"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Initial (relative) CS value"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0x18]));
-	exef->AddProp(CSTR("(DOS)File address of relocation table"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)File address of relocation table"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, ReadLUInt16(&hdr[0x1a]));
-	exef->AddProp(CSTR("(DOS)Overlay number"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Overlay number"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0x24]));
-	exef->AddProp(CSTR("(DOS)OEM identifier"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)OEM identifier"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0x26]));
-	exef->AddProp(CSTR("(DOS)OEM information"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)OEM information"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&hdr[0x3c]));
-	exef->AddProp(CSTR("(DOS)Offset to extended header"), CSTRP(sbuff, sptr));
+	exef->AddProp(CSTR("(DOS)Offset to extended header"), CSTRZP(sbuff, sptr));
 
 
 	exef->AddDOSEnv(fileSize - hdrSize + 256, regs, 0x70);
@@ -264,21 +264,21 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" MIPS little-endian WCE v2"));
 				break;
 			}
-			exef->AddProp(CSTR("Machine"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Machine"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, numberOfSections);
-			exef->AddProp(CSTR("Number Of Sections"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Number Of Sections"), CSTRZP(sbuff, sptr));
 			Data::DateTime dt;
 			dt.SetUnixTimestamp((UInt32)timeDateStamp);
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss zzzz");
-			exef->AddProp(CSTR("File Time"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("File Time"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), pointerToSymbolTable);
-			exef->AddProp(CSTR("Pointer to symbol table"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Pointer to symbol table"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, numberOfSymbols);
-			exef->AddProp(CSTR("Number Of Symbools"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Number Of Symbools"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, sizeOfOptionalHeader);
-			exef->AddProp(CSTR("Size Of Optional Header"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Size Of Optional Header"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), characteristics);
-			exef->AddProp(CSTR("Characteristics"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Characteristics"), CSTRZP(sbuff, sptr));
 
 			if (sizeOfOptionalHeader >= 96)
 			{
@@ -301,61 +301,61 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 						sptr = Text::StrConcatC(sptr, UTF8STRC(" ROM image"));
 						break;
 					}
-					exef->AddProp(CSTR("Magic"), CSTRP(sbuff, sptr));
+					exef->AddProp(CSTR("Magic"), CSTRZP(sbuff, sptr));
 					sptr = Text::StrInt32(sbuff, optionalHdr[2]);
 					if (magic == 0x10b || magic == 0x20b)
 					{
 						UInt32 sizeOfImage;
 
-						exef->AddProp(CSTR("Major Linker Version"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Major Linker Version"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, optionalHdr[3]);
-						exef->AddProp(CSTR("Minor Linker Version"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Minor Linker Version"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[4]));
-						exef->AddProp(CSTR("Size Of Code"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Size Of Code"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[8]));
-						exef->AddProp(CSTR("Size Of Initialized Data"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Size Of Initialized Data"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[12]));
-						exef->AddProp(CSTR("Size Of Uninitialized Data"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Size Of Uninitialized Data"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[16]));
-						exef->AddProp(CSTR("Address Of Entry Point"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Address Of Entry Point"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[20]));
-						exef->AddProp(CSTR("Base Of Code"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Base Of Code"), CSTRZP(sbuff, sptr));
 						if (magic == 0x10b)
 						{
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[24]));
-							exef->AddProp(CSTR("Base Of Data"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Base Of Data"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[28]));
-							exef->AddProp(CSTR("Image Base"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Image Base"), CSTRZP(sbuff, sptr));
 						}
 						else
 						{
 							sptr = Text::StrHexVal64(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt64(&optionalHdr[24]));
-							exef->AddProp(CSTR("Image Base"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Image Base"), CSTRZP(sbuff, sptr));
 						}
 						sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[32]));
-						exef->AddProp(CSTR("Section Alignment"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Section Alignment"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[36]));
-						exef->AddProp(CSTR("File Alignment"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("File Alignment"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLUInt16(&optionalHdr[40]));
-						exef->AddProp(CSTR("Major Operating System Version"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Major Operating System Version"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLUInt16(&optionalHdr[42]));
-						exef->AddProp(CSTR("Minor Operating System Version"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Minor Operating System Version"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLUInt16(&optionalHdr[44]));
-						exef->AddProp(CSTR("Major Image Version"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Major Image Version"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLUInt16(&optionalHdr[46]));
-						exef->AddProp(CSTR("Minor Image Version"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Minor Image Version"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLUInt16(&optionalHdr[48]));
-						exef->AddProp(CSTR("Major Subsystem Version"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Major Subsystem Version"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLUInt16(&optionalHdr[50]));
-						exef->AddProp(CSTR("Minor Subsystem Version"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Minor Subsystem Version"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[52]));
-						exef->AddProp(CSTR("Win32 Version Value"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Win32 Version Value"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrUInt32(sbuff, sizeOfImage = ReadLUInt32(&optionalHdr[56]));
-						exef->AddProp(CSTR("Size Of Image"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Size Of Image"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrUInt32(sbuff, ReadLUInt32(&optionalHdr[60]));
-						exef->AddProp(CSTR("Size Of Headers"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Size Of Headers"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[64]));
-						exef->AddProp(CSTR("Check Sum"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Check Sum"), CSTRZP(sbuff, sptr));
 						Int32 subsys = ReadLUInt16(&optionalHdr[68]);
 						sptr = Text::StrInt32(sbuff, subsys);
 						switch (subsys)
@@ -394,103 +394,103 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 							sptr = Text::StrConcatC(sptr, UTF8STRC(" XBOX"));
 							break;
 						}
-						exef->AddProp(CSTR("Subsystem"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("Subsystem"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&optionalHdr[70]));
-						exef->AddProp(CSTR("DLL Characteristics"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("DLL Characteristics"), CSTRZP(sbuff, sptr));
 						if (magic == 0x10b)
 						{
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[72]));
-							exef->AddProp(CSTR("Size Of Stack Reserve"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Size Of Stack Reserve"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[76]));
-							exef->AddProp(CSTR("Size Of Stack Commit"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Size Of Stack Commit"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[80]));
-							exef->AddProp(CSTR("Size Of Heap Reserve"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Size Of Heap Reserve"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[84]));
-							exef->AddProp(CSTR("Size Of Heap Commit"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Size Of Heap Commit"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[88]));
-							exef->AddProp(CSTR("Loader Flags"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Loader Flags"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrUInt32(sbuff, rvaSize = ReadLUInt32(&optionalHdr[92]));
-							exef->AddProp(CSTR("Number Of Rva And Sizes"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Number Of Rva And Sizes"), CSTRZP(sbuff, sptr));
 							ofst = 96;
 						}
 						else
 						{
 							sptr = Text::StrInt64(sbuff, ReadLInt64(&optionalHdr[72]));
-							exef->AddProp(CSTR("Size Of Stack Reserve"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Size Of Stack Reserve"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt64(sbuff, ReadLInt64(&optionalHdr[80]));
-							exef->AddProp(CSTR("Size Of Stack Commit"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Size Of Stack Commit"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt64(sbuff, ReadLInt64(&optionalHdr[88]));
-							exef->AddProp(CSTR("Size Of Heap Reserve"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Size Of Heap Reserve"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt64(sbuff, ReadLInt64(&optionalHdr[96]));
-							exef->AddProp(CSTR("Size Of Heap Commit"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Size Of Heap Commit"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[104]));
-							exef->AddProp(CSTR("Loader Flags"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Loader Flags"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrUInt32(sbuff, rvaSize = ReadLUInt32(&optionalHdr[108]));
-							exef->AddProp(CSTR("Number Of Rva And Sizes"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Number Of Rva And Sizes"), CSTRZP(sbuff, sptr));
 							ofst = 112;
 						}
 						if (rvaSize >= 16)
 						{
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 0]));
-							exef->AddProp(CSTR("Export Table Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Export Table Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 4]));
-							exef->AddProp(CSTR("Export Table Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Export Table Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 8]));
-							exef->AddProp(CSTR("Import Table Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Import Table Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 12]));
-							exef->AddProp(CSTR("Import Table Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Import Table Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 16]));
-							exef->AddProp(CSTR("Resource Table Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Resource Table Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 20]));
-							exef->AddProp(CSTR("Resource Table Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Resource Table Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 24]));
-							exef->AddProp(CSTR("Exception Table Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Exception Table Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 28]));
-							exef->AddProp(CSTR("Exception Table Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Exception Table Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 32]));
-							exef->AddProp(CSTR("Certificate Table Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Certificate Table Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 36]));
-							exef->AddProp(CSTR("Certificate Table Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Certificate Table Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 40]));
-							exef->AddProp(CSTR("Base Relocation Table Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Base Relocation Table Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 44]));
-							exef->AddProp(CSTR("Base Relocation Table Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Base Relocation Table Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 48]));
-							exef->AddProp(CSTR("Debug Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Debug Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 52]));
-							exef->AddProp(CSTR("Debug Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Debug Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 64]));
-							exef->AddProp(CSTR("Global Ptr. Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Global Ptr. Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 68]));
-							exef->AddProp(CSTR("Global Ptr. Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Global Ptr. Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 72]));
-							exef->AddProp(CSTR("TLS Table Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("TLS Table Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 76]));
-							exef->AddProp(CSTR("TLS Table Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("TLS Table Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 80]));
-							exef->AddProp(CSTR("Load Config Table Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Load Config Table Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 84]));
-							exef->AddProp(CSTR("Load Config Table Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Load Config Table Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 88]));
-							exef->AddProp(CSTR("Bound Import Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Bound Import Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 92]));
-							exef->AddProp(CSTR("Bound Import Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Bound Import Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 96]));
-							exef->AddProp(CSTR("IAT Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("IAT Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 100]));
-							exef->AddProp(CSTR("IAT Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("IAT Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 104]));
-							exef->AddProp(CSTR("Delay Import Descriptor Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Delay Import Descriptor Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 108]));
-							exef->AddProp(CSTR("Delay Import Descriptor Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("Delay Import Descriptor Size"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&optionalHdr[ofst + 112]));
-							exef->AddProp(CSTR("CLR Runtime Header Address"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("CLR Runtime Header Address"), CSTRZP(sbuff, sptr));
 							sptr = Text::StrInt32(sbuff, ReadLInt32(&optionalHdr[ofst + 116]));
-							exef->AddProp(CSTR("CLR Runtime Size"), CSTRP(sbuff, sptr));
+							exef->AddProp(CSTR("CLR Runtime Size"), CSTRZP(sbuff, sptr));
 						}
 
 						sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), sizeOfOptionalHeader + peOfst + 24);
-						exef->AddProp(CSTR("End Of Optional Header"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("End Of Optional Header"), CSTRZP(sbuff, sptr));
 
 						UInt32 rva;
 //						UInt32 tabSize;
@@ -516,7 +516,7 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Name"));
 							sptr = Text::StrConcatS(sbuff, &sectionHeaders[sOfst], 9);
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							if (virtSize < dataSize)
 							{
@@ -554,63 +554,63 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Virtual Size"));
 							sptr = Text::StrUInt32(sbuff, virtSize);
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							sb.ClearStr();
 							sb.AppendC(UTF8STRC("Section "));
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Virtual Address"));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), virtAddr);
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							sb.ClearStr();
 							sb.AppendC(UTF8STRC("Section "));
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Size Of Raw Data"));
 							sptr = Text::StrUInt32(sbuff, dataSize);
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							sb.ClearStr();
 							sb.AppendC(UTF8STRC("Section "));
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Pointer To Raw Data"));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), dataAddr);
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							sb.ClearStr();
 							sb.AppendC(UTF8STRC("Section "));
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Pointer To Relocations"));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&sectionHeaders[sOfst + 24]));
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							sb.ClearStr();
 							sb.AppendC(UTF8STRC("Section "));
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Pointer To Line numbers"));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&sectionHeaders[sOfst + 28]));
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							sb.ClearStr();
 							sb.AppendC(UTF8STRC("Section "));
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Number Of Relocations"));
 							sptr = Text::StrInt32(sbuff, ReadLUInt16(&sectionHeaders[sOfst + 32]));
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							sb.ClearStr();
 							sb.AppendC(UTF8STRC("Section "));
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Number Of Line numbers"));
 							sptr = Text::StrInt32(sbuff, ReadLUInt16(&sectionHeaders[sOfst + 34]));
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							sb.ClearStr();
 							sb.AppendC(UTF8STRC("Section "));
 							sb.AppendUIntOS(i);
 							sb.AppendC(UTF8STRC(" Characteristics"));
 							sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&sectionHeaders[sOfst + 36]));
-							exef->AddProp(sb.ToCString(), CSTRP(sbuff, sptr));
+							exef->AddProp(sb.ToCString(), CSTRZP(sbuff, sptr));
 
 							if (dataSize > 0)
 							{
@@ -640,7 +640,7 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 									break;
 								}
 								sptr = Text::StrConcatS(sbuff, &exeImage[nameRVA], 64);
-								j = exef->AddImportModule(CSTRP(sbuff, sptr));
+								j = exef->AddImportModule(CSTRZP(sbuff, sptr));
 								if (magic == 0x10b)
 								{
 									UInt32 funcRVA;
@@ -652,12 +652,12 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 										if (funcRVA & 0x80000000)
 										{
 											sptr = Text::StrConcatC(Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("(by ordinal ")), funcRVA & 0x7fff), UTF8STRC(")"));
-											exef->AddImportFunc(j, CSTRP(sbuff, sptr));
+											exef->AddImportFunc(j, CSTRZP(sbuff, sptr));
 										}
 										else
 										{
 											sptr = Text::StrConcatC(sbuff, &exeImage[funcRVA + 2], 64);
-											exef->AddImportFunc(j, CSTRP(sbuff, sptr));
+											exef->AddImportFunc(j, CSTRZP(sbuff, sptr));
 										}
 										ilut += 4;
 									}
@@ -673,12 +673,12 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 										if (funcRVA & 0x8000000000000000LL)
 										{
 											sptr = Text::StrConcatC(Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("(by ordinal ")), (Int32)(funcRVA & 0x7fff)), UTF8STRC(")"));
-											exef->AddImportFunc(j, CSTRP(sbuff, sptr));
+											exef->AddImportFunc(j, CSTRZP(sbuff, sptr));
 										}
 										else
 										{
 											sptr = Text::StrConcatC(sbuff, &exeImage[(UIntOS)(funcRVA + 2) & 0x7fffffff], 64);
-											exef->AddImportFunc(j, CSTRP(sbuff, sptr));
+											exef->AddImportFunc(j, CSTRZP(sbuff, sptr));
 										}
 										ilut += 8;
 									}
@@ -707,7 +707,7 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 									if (rva == 0)
 										break;
 									sptr = Text::StrConcatS(sbuff, &exeImage[rva], 64);
-									exef->AddExportFunc(CSTRP(sbuff, sptr));
+									exef->AddExportFunc(CSTRZP(sbuff, sptr));
 									namePtrRVA += 4;
 								}
 							}
@@ -724,53 +724,53 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 
 			exef->AddProp(CSTR("Extended Header Format"), CSTR("New Executable"));
 			sptr = Text::StrInt32(sbuff, neBuff[2]);
-			exef->AddProp(CSTR("Version of this linker"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Version of this linker"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, neBuff[3]);
-			exef->AddProp(CSTR("Revision of this linker"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Revision of this linker"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&neBuff[4]));
-			exef->AddProp(CSTR("Entry table file offset"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Entry table file offset"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[6]));
-			exef->AddProp(CSTR("Number of bytes in the entry table"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Number of bytes in the entry table"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&neBuff[8]));
-			exef->AddProp(CSTR("32-bit CRC of entire contents of file"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("32-bit CRC of entire contents of file"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&neBuff[12]));
-			exef->AddProp(CSTR("Flag word"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Flag word"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[14]));
-			exef->AddProp(CSTR("Segment number of automatic data segment"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Segment number of automatic data segment"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[16]));
-			exef->AddProp(CSTR("Initial size, in bytes, of dynamic heap added to the data segment"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Initial size, in bytes, of dynamic heap added to the data segment"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[18]));
-			exef->AddProp(CSTR("Initial size, in bytes, of stack added to the data segment"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Initial size, in bytes, of stack added to the data segment"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(Text::StrHexVal16(sbuff, ReadLUInt16(&neBuff[22])), UTF8STRC(":")), ReadLUInt16(&neBuff[20]));
-			exef->AddProp(CSTR("CS:IP"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("CS:IP"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(Text::StrHexVal16(sbuff, ReadLUInt16(&neBuff[26])), UTF8STRC(":")), ReadLUInt16(&neBuff[24]));
-			exef->AddProp(CSTR("SS:SP"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("SS:SP"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[28]));
-			exef->AddProp(CSTR("Number of entries in the Segment Table"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Number of entries in the Segment Table"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[30]));
-			exef->AddProp(CSTR("Number of entries in the Module Reference Table"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Number of entries in the Module Reference Table"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[32]));
-			exef->AddProp(CSTR("Number of bytes in the Non-Resident Name Table"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Number of bytes in the Non-Resident Name Table"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&neBuff[34]));
-			exef->AddProp(CSTR("Segment Table file offset"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Segment Table file offset"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&neBuff[36]));
-			exef->AddProp(CSTR("Resource Table file offset"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Resource Table file offset"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&neBuff[38]));
-			exef->AddProp(CSTR("Resident Name Table file offset"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Resident Name Table file offset"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&neBuff[40]));
-			exef->AddProp(CSTR("Module Reference Table file offset"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Module Reference Table file offset"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&neBuff[42]));
-			exef->AddProp(CSTR("Imported Names Table file offset"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Imported Names Table file offset"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt32(&neBuff[44]));
-			exef->AddProp(CSTR("Non-Resident Name Table offset"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Non-Resident Name Table offset"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[48]));
-			exef->AddProp(CSTR("Number of movable entries in the Entry Table"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Number of movable entries in the Entry Table"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[50]));
-			exef->AddProp(CSTR("Logical sector alignment shift count"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Logical sector alignment shift count"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLUInt16(&neBuff[52]));
-			exef->AddProp(CSTR("Number of resource entries"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Number of resource entries"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, neBuff[54]);
-			exef->AddProp(CSTR("Executable type"), CSTRP(sbuff, sptr));
+			exef->AddProp(CSTR("Executable type"), CSTRZP(sbuff, sptr));
 
 			UIntOS tableStart;
 			UIntOS tableSize;
@@ -787,7 +787,7 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 				while (j < tableSize && nameTable[j] != 0)
 				{
 					sptr = Text::StrConcatC(sbuff, &nameTable[j + 1], nameTable[j]);
-					exef->AddProp(CSTR("ResidentName"), CSTRP(sbuff, sptr));
+					exef->AddProp(CSTR("ResidentName"), CSTRZP(sbuff, sptr));
 
 					i++;
 					j += (UIntOS)nameTable[j] + 1;
@@ -805,7 +805,7 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 				while (j < tableSize && nameTable[j] != 0)
 				{
 					sptr = Text::StrConcatC(sbuff, &nameTable[j + 1], nameTable[j]);
-					exef->AddProp(CSTR("NonResidentName"), CSTRP(sbuff, sptr));
+					exef->AddProp(CSTR("NonResidentName"), CSTRZP(sbuff, sptr));
 
 					i++;
 					j += (UIntOS)nameTable[j] + 1;
@@ -820,7 +820,7 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 				Data::ByteBuffer nameTable(tableSize);
 				fd->GetRealData(tableStart, tableSize, nameTable);
 				sptr = Text::StrInt32(sbuff, ReadLUInt16(&nameTable[0]));
-				exef->AddProp(CSTR("Resource Table: Alignment shift count"), CSTRP(sbuff, sptr));
+				exef->AddProp(CSTR("Resource Table: Alignment shift count"), CSTRZP(sbuff, sptr));
 				j = 2;
 				while (j < tableSize)
 				{
@@ -831,28 +831,28 @@ Optional<IO::ParsedObject> Parser::FileParser::EXEParser::ParseFileHdr(NN<IO::St
 					}
 					IO::EXEFile::ResourceType rt = GetResourceType(ReadLUInt16(&nameTable[j]) & 0x7fff);
 					sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&nameTable[j]));
-					exef->AddProp(CSTR("-Type ID"), CSTRP(sbuff, sptr));
+					exef->AddProp(CSTR("-Type ID"), CSTRZP(sbuff, sptr));
 					i = ReadLUInt16(&nameTable[j + 2]);
 					sptr = Text::StrIntOS(sbuff, ReadLUInt16(&nameTable[j + 2]));
-					exef->AddProp(CSTR("-Number of resources for this type"), CSTRP(sbuff, sptr));
+					exef->AddProp(CSTR("-Number of resources for this type"), CSTRZP(sbuff, sptr));
 					j += 8;
 					while (j < tableSize && i-- > 0)
 					{
 						sptr = Text::StrConcatC(Text::StrHexVal32(Text::StrConcatC(Text::StrInt32(sbuff, ReadLUInt16(&nameTable[j])), UTF8STRC(" (0x")), (UInt32)(ReadLUInt16(&nameTable[j]) << ReadLUInt16(&nameTable[0]))), UTF8STRC(")"));
-						exef->AddProp(CSTR("--File offset to the contents of the resource data"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("--File offset to the contents of the resource data"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt32(sbuff, ReadLUInt16(&nameTable[j + 2]));
-						exef->AddProp(CSTR("--Length of the resource in the file"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("--Length of the resource in the file"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&nameTable[j + 4]));
-						exef->AddProp(CSTR("--Flag word"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("--Flag word"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ReadLUInt16(&nameTable[j + 6]));
-						exef->AddProp(CSTR("--Resource ID"), CSTRP(sbuff, sptr));
+						exef->AddProp(CSTR("--Resource ID"), CSTRZP(sbuff, sptr));
 
 						UIntOS resSize = (UIntOS)ReadLUInt16(&nameTable[j + 2]) << ReadLUInt16(&nameTable[0]);
 						Data::ByteBuffer resBuff(resSize);
 						fd->GetRealData((UInt64)(ReadLUInt16(&nameTable[j]) << ReadLUInt16(&nameTable[0])), resSize, resBuff);
 
 						sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("Resource 0x")), ReadLUInt16(&nameTable[j + 6]));
-						exef->AddResource(CSTRP(sbuff, sptr), resBuff.Arr().Ptr(), resSize, 0, rt);
+						exef->AddResource(CSTRZP(sbuff, sptr), resBuff.Arr().Ptr(), resSize, 0, rt);
 						j += 12;
 					}
 				}
@@ -923,7 +923,7 @@ void Parser::FileParser::EXEParser::ParseResourceData(NN<IO::EXEFile> exef, UInt
 	UInt32 size = ReadLUInt32(&resBuff[resOfst + 4]);
 	UInt32 codePage = ReadLUInt32(&resBuff[resOfst + 8]);
 	IO::EXEFile::ResourceType rt = GetResourceType(resType);
-	exef->AddResource(CSTRP(sbuff, sbuffEnd), &exeImage[dataRVA], size, codePage, rt);
+	exef->AddResource(CSTRZP(sbuff, sbuffEnd), &exeImage[dataRVA], size, codePage, rt);
 }
 
 IO::EXEFile::ResourceType Parser::FileParser::EXEParser::GetResourceType(UInt32 resType)

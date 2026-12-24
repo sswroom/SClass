@@ -117,7 +117,7 @@ int OpenSSLEngine_alpn_select_cb(SSL *ssl, const unsigned char **out, unsigned c
 	{
 		if (inlen == 0 || (UIntOS)in[0] + 1 > inlen)
 			return SSL_TLSEXT_ERR_NOACK;
-		if (clsData->alpnSupports.SetTo(alpnSupports) && alpnSupports->GetC(Text::CStringNN(in + 1, in[0])))
+		if (clsData->alpnSupports.SetTo(alpnSupports) && alpnSupports->GetC(Text::CStringZ(in + 1, in[0])))
 		{
 			*out = in + 1;
 			*outlen = in[0];
@@ -136,7 +136,7 @@ int OpenSSLEngine_next_proto_select_cb(SSL *s, unsigned char **out, unsigned cha
 	{
 		if ((UIntOS)in[0] + 1 > inlen)
 			return SSL_TLSEXT_ERR_NOACK;
-		if (clsData->alpnSupports.SetTo(alpnSupports) && alpnSupports->GetC(Text::CStringNN(in + 1, in[0])))
+		if (clsData->alpnSupports.SetTo(alpnSupports) && alpnSupports->GetC(Text::CStringZ(in + 1, in[0])))
 		{
 			*out = (unsigned char*)in + 1;
 			*outlen = in[0];
@@ -281,7 +281,7 @@ Optional<Net::SSLClient> Net::OpenSSLEngine::CreateServerConn(NN<Socket> s)
 	}
 }
 
-Optional<Net::SSLClient> Net::OpenSSLEngine::CreateClientConn(void *sslObj, NN<Socket> s, Text::CStringNN hostName, OptOut<ErrorType> err)
+Optional<Net::SSLClient> Net::OpenSSLEngine::CreateClientConn(void *sslObj, NN<Socket> s, Text::CStringZ hostName, OptOut<ErrorType> err)
 {
 	SSL *ssl = (SSL*)sslObj;
 	this->clif->GetSocketFactory()->SetNoDelay(s, true);
@@ -594,7 +594,7 @@ Bool Net::OpenSSLEngine::ServerSetRequireClientCert(ClientCertType cliCert)
 	return true;
 }
 
-Bool Net::OpenSSLEngine::ServerSetClientCA(Text::CStringNN clientCA)
+Bool Net::OpenSSLEngine::ServerSetClientCA(Text::CStringZ clientCA)
 {
 	if (this->clsData->ctx == 0)
 	{
@@ -613,7 +613,7 @@ Bool Net::OpenSSLEngine::ServerSetClientCA(Text::CStringNN clientCA)
 	return true;
 }
 
-Bool Net::OpenSSLEngine::ServerAddALPNSupport(Text::CStringNN proto)
+Bool Net::OpenSSLEngine::ServerAddALPNSupport(Text::CStringZ proto)
 {
 #if OPENSSL_VERSION_NUMBER >= 0x10002000L
 	NN<Data::FastStringMapNative<Bool>> alpnSupports;
@@ -651,7 +651,7 @@ void Net::OpenSSLEngine::ClientSetSkipCertCheck(Bool skipCertCheck)
 }
 
 
-Optional<Net::SSLClient> Net::OpenSSLEngine::ClientConnect(Text::CStringNN hostName, UInt16 port, OptOut<ErrorType> err, Data::Duration timeout)
+Optional<Net::SSLClient> Net::OpenSSLEngine::ClientConnect(Text::CStringZ hostName, UInt16 port, OptOut<ErrorType> err, Data::Duration timeout)
 {
 	Net::SocketUtil::AddressInfo addr[5];
 	UIntOS addrCnt = this->clif->GetSocketFactory()->DNSResolveIPs(hostName, Data::DataArray<SocketUtil::AddressInfo>(addr, 5));
@@ -701,7 +701,7 @@ Optional<Net::SSLClient> Net::OpenSSLEngine::ClientConnect(Text::CStringNN hostN
 	return nullptr;
 }
 
-Optional<Net::SSLClient> Net::OpenSSLEngine::ClientInit(NN<Socket> s, Text::CStringNN hostName, OptOut<ErrorType> err)
+Optional<Net::SSLClient> Net::OpenSSLEngine::ClientInit(NN<Socket> s, Text::CStringZ hostName, OptOut<ErrorType> err)
 {
 	SSL *ssl = SSL_new(this->clsData->ctx);
 	if (ssl == 0)
@@ -732,7 +732,7 @@ UnsafeArray<UTF8Char> Net::OpenSSLEngine::GetErrorDetail(UnsafeArray<UTF8Char> s
 	return &sbuff[Text::StrCharCnt(sbuff)];
 }
 
-Bool Net::OpenSSLEngine::GenerateCert(Text::CString country, Text::CString company, Text::CStringNN commonName, OutParam<NN<Crypto::Cert::X509Cert>> certASN1, OutParam<NN<Crypto::Cert::X509File>> keyASN1, UIntOS keyLength)
+Bool Net::OpenSSLEngine::GenerateCert(Text::CString country, Text::CString company, Text::CStringZ commonName, OutParam<NN<Crypto::Cert::X509Cert>> certASN1, OutParam<NN<Crypto::Cert::X509File>> keyASN1, UIntOS keyLength)
 {
 	Bool succ = false;
 	EVP_PKEY *pkey;

@@ -174,7 +174,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::SMBIOSFileAnalyse::GetFr
 		else
 		{
 			sptr = Text::StrConcatC(Text::StrUIntOS(sbuff, ((UIntOS)packBuff[9] + 1) * 64), UTF8STRC("KB"));
-			frame->AddField(9, 1, CSTR("BIOS ROM Size"), CSTRP(sbuff, sptr));
+			frame->AddField(9, 1, CSTR("BIOS ROM Size"), CSTRZP(sbuff, sptr));
 		}
 		const Char *names0_1[] = {"Reserved", "Reserved", "Unknown", "BIOS Characteristics are not supported", "ISA is supported", "MCA is supported", "EISA is supported", "PCI is supported"};
 		AddBits(frame, 10, packBuff, carr, names0_1);
@@ -207,7 +207,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::SMBIOSFileAnalyse::GetFr
 				sptr = Text::StrConcatC(sptr, UTF8STRC("GB"));
 				break;
 			}
-			frame->AddField(24, 2, CSTR("Extended BIOS ROM Size"), CSTRP(sbuff, sptr));
+			frame->AddField(24, 2, CSTR("Extended BIOS ROM Size"), CSTRZP(sbuff, sptr));
 		}
 		break;
 	}
@@ -725,12 +725,12 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::SMBIOSFileAnalyse::GetFr
 		else if (packBuff[13] & 0x80)
 		{
 			sptr = Text::StrConcatC(Text::StrUIntOS(sbuff, ReadLUInt16(&packBuff[12]) & 0x7FFF), UTF8STRC("KB"));
-			frame->AddField(12, 2, CSTR("Size"), CSTRP(sbuff, sptr));
+			frame->AddField(12, 2, CSTR("Size"), CSTRZP(sbuff, sptr));
 		}
 		else
 		{
 			sptr = Text::StrConcatC(Text::StrUIntOS(sbuff, ReadLUInt16(&packBuff[12]) & 0x7FFF), UTF8STRC("MB"));
-			frame->AddField(12, 2, CSTR("Size"), CSTRP(sbuff, sptr));
+			frame->AddField(12, 2, CSTR("Size"), CSTRZP(sbuff, sptr));
 		}
 		const Char *names17_1[] = {"Unspecified", "Other", "Unknown", "SIMM", "SIP", "Chip", "DIP", "ZIP",
 			"Proprietary Card", "DIMM", "TSOP", "Row of chips", "RIMM", "SODIMM", "SRIMM", "FB-DIMM",
@@ -1334,7 +1334,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::SMBIOSFileAnalyse::GetFr
 	while (carr[k].v.Ptr())
 	{
 		sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("String ")), k);
-		frame->AddField((UIntOS)(carr[k].v.Ptr() - packBuff.Arr().Ptr()), carr[k].leng + 1, CSTRP(sbuff, sptr), carr[k]);
+		frame->AddField((UIntOS)(carr[k].v.Ptr() - packBuff.Arr().Ptr()), carr[k].leng + 1, CSTRZP(sbuff, sptr), carr[k]);
 		k++;
 	}
 	if (k == 1)
@@ -1811,7 +1811,7 @@ void IO::FileAnalyse::SMBIOSFileAnalyse::AddUUID(NN<FrameDetail> frame, UIntOS o
 	UnsafeArray<UTF8Char> sptr;
 	Data::UUID uuid(&packBuff[ofst]);
 	sptr = uuid.ToString(sbuff);
-	frame->AddField(ofst, 16, name, CSTRP(sbuff, sptr));
+	frame->AddField(ofst, 16, name, CSTRZP(sbuff, sptr));
 }
 
 void IO::FileAnalyse::SMBIOSFileAnalyse::AddDate(NN<FrameDetail> frame, UIntOS ofst, Data::ByteArrayR packBuff, UnsafeArray<Text::CString> carr, Text::CStringNN name)
@@ -1832,7 +1832,7 @@ void IO::FileAnalyse::SMBIOSFileAnalyse::AddDate(NN<FrameDetail> frame, UIntOS o
 		sptr = Text::StrUInt16(sptr, (UInt16)((val >> 5) & 15));
 		*sptr++ = '-';
 		sptr = Text::StrUInt16(sptr, (UInt16)(val & 31));
-		frame->AddField(ofst, 2, name, CSTRP(sbuff, sptr));
+		frame->AddField(ofst, 2, name, CSTRZP(sbuff, sptr));
 	}
 }
 			

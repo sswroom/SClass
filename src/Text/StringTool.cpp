@@ -440,7 +440,7 @@ IntOS Text::StringTool::Compare(Optional<Text::String> s1, Optional<Text::String
 		return -1;
 	if (!s2.SetTo(str2))
 		return 1;
-	return str1->CompareTo(str2);
+	return str1->CompareToZ(str2);
 }
 
 IntOS Text::StringTool::CompareICase(Optional<Text::String> s1, Optional<Text::String> s2)
@@ -453,7 +453,7 @@ IntOS Text::StringTool::CompareICase(Optional<Text::String> s1, Optional<Text::S
 		return -1;
 	if (!s2.SetTo(str2))
 		return 1;
-	return str1->CompareToICase(str2);
+	return str1->CompareToICaseZ(str2);
 }
 
 Math::Size2D<UIntOS> Text::StringTool::GetMonospaceSize(UnsafeArray<const UTF8Char> s)

@@ -74,7 +74,7 @@ void SvcInstall(const WChar *svcName, const WChar *svcDesc)
 	NN<Text::String> s = Text::String::NewNotNull(svcName);
 	NN<Text::String> sDesc = Text::String::NewNotNull(svcDesc);
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
-	if (svcMgr.ServiceCreate(s->ToCString(), sDesc->ToCString(), CSTRP(sbuff, sptr), IO::ServiceInfo::ServiceState::Active))
+	if (svcMgr.ServiceCreate(s->ToCString(), sDesc->ToCString(), CSTRZP(sbuff, sptr), IO::ServiceInfo::ServiceState::Active))
 	{
 		printf("Service installed successfully\n");
 	}

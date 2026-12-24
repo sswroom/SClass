@@ -161,9 +161,9 @@ void __stdcall SSWR::AVIRead::AVIRProfiledResizerForm::OnClickedAddProfile(AnyTy
 		return;
 	}
 	me->txtWatermark->GetText(sb);
-	if (me->resizer->AddProfile(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2), targetSizeX, targetSizeY, outType, outParam, sb.ToCString(), sizeType))
+	if (me->resizer->AddProfile(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2), targetSizeX, targetSizeY, outType, outParam, sb.ToCString(), sizeType))
 	{
-		me->lbProfile->AddItem(CSTRP(sbuff, sptr), 0);
+		me->lbProfile->AddItem(CSTRZP(sbuff, sptr), 0);
 		me->txtProfileName->SetText(CSTR(""));
 		me->resizer->SaveProfile(CSTR(""));
 	}
@@ -195,7 +195,7 @@ void SSWR::AVIRead::AVIRProfiledResizerForm::UpdateProfileDisp()
 	else
 	{
 		sptr = profile->profileName->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Profile: ")));
-		this->lblProfile->SetText(CSTRP(sbuff, sptr));
+		this->lblProfile->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 

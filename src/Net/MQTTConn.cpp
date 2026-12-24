@@ -552,7 +552,7 @@ Bool Net::MQTTConn::PublishMessage(NN<Net::TCPClientFactory> clif, Optional<Net:
 	Data::DateTime dt;
 	dt.SetCurrTimeUTC();
 	sptr = Text::StrInt64(Text::StrConcatC(sbuff, UTF8STRC("sswrMQTT/")), dt.ToTicks());
-	if (cli->SendConnect(4, 30, CSTRP(sbuff, sptr), username, password))
+	if (cli->SendConnect(4, 30, CSTRZP(sbuff, sptr), username, password))
 	{
 		succ = (cli->WaitConnAck(timeout) == Net::MQTTConn::CS_ACCEPTED);
 	}

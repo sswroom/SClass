@@ -193,7 +193,7 @@ void __stdcall SSWR::AVIRead::AVIRDWQB30Form::OnSetCmdClicked(AnyType userObj)
 			else
 			{
 				sptr = Text::StrInt32(sbuff, val);
-				me->txtSetCmd->SetText(CSTRP(sbuff, sptr));
+				me->txtSetCmd->SetText(CSTRZP(sbuff, sptr));
 			}
 		}
 		else if (me->cmdType == IO::CodeScanner::CT_GET_COMMAND_NAME)

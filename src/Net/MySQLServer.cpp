@@ -287,7 +287,7 @@ void __stdcall Net::MySQLServer::OnClientEvent(NN<Net::TCPClient> cli, AnyType u
 			sptr = Text::StrConcatC(sbuff, UTF8STRC("Client "));
 			sptr = cli->GetRemoteName(sptr).Or(sptr);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(" disconnect"));
-			me->log->LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+			me->log->LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 		}
 		me->dbms->SessEnd(data->connId);
 		#if defined(VERBOSE)

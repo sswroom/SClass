@@ -541,7 +541,7 @@ Optional<IO::StreamData> Map::TileMapServiceSource::LoadTileImageData(UIntOS lev
 	sptru = Text::StrUIntOS(sptru, level);
 	*sptru++ = IO::Path::PATH_SEPERATOR;
 	sptru = Text::StrInt32(sptru, tileId.x);
-	IO::Path::CreateDirectory(CSTRP(filePathU, sptru));
+	IO::Path::CreateDirectory(CSTRZP(filePathU, sptru));
 	*sptru++ = IO::Path::PATH_SEPERATOR;
 	sptru = Text::StrInt32(sptru, tileId.y);
 	*sptru++ = '.';
@@ -586,7 +586,7 @@ Optional<IO::StreamData> Map::TileMapServiceSource::LoadTileImageData(UIntOS lev
 	if (hasTime)
 	{
 		sptr = Net::WebUtil::Date2Str(sbuff, dt);
-		cli->AddHeaderC(CSTR("If-Modified-Since"), CSTRP(sbuff, sptr));
+		cli->AddHeaderC(CSTR("If-Modified-Since"), CSTRZP(sbuff, sptr));
 	}
 	Net::WebStatus::StatusCode status = cli->GetRespStatus();
 	if (status == 304)

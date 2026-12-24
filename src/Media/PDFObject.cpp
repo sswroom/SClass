@@ -13,9 +13,9 @@
 
 Bool Media::PDFObject::IsSingleFilter(Text::CStringNN filter, Text::CStringNN target)
 {
-	Text::CStringNN value = filter.TrimNZ();
+	Text::CStringNZ value = filter.TrimNZ();
 	if (value.leng >= 2 && value.v[0] == '[' && value.v[value.leng - 1] == ']')
-		value = Text::CStringNN(value.v + 1, value.leng - 2).TrimNZ();
+		value = Text::CStringNZ(value.v + 1, value.leng - 2).TrimNZ();
 	return value.Equals(target);
 }
 
@@ -115,9 +115,9 @@ Bool Media::PDFObject::ReadPredictorParams(NN<PDFParameter> parameter, UIntOS &e
 	NN<Text::String> value;
 	if (!parameter->GetEntryValue(CSTR("DecodeParms")).SetTo(value))
 		return true;
-	Text::CStringNN ref = value->ToCString().TrimNZ();
+	Text::CStringNZ ref = value->ToCString().TrimNZ();
 	if (ref.leng >= 2 && ref.v[0] == '[' && ref.v[ref.leng - 1] == ']')
-		ref = Text::CStringNN(ref.v + 1, ref.leng - 2).TrimNZ();
+		ref = Text::CStringNZ(ref.v + 1, ref.leng - 2).TrimNZ();
 	Optional<PDFParameter> ownedParams = nullptr;
 	NN<PDFParameter> params;
 	if (ref.EndsWith(CSTR(" 0 R")))
@@ -125,7 +125,7 @@ Bool Media::PDFObject::ReadPredictorParams(NN<PDFParameter> parameter, UIntOS &e
 		UInt32 refId;
 		NN<PDFObject> refObj;
 		Text::StringBuilderUTF8 refIdStr;
-		Text::CStringNN refIdText = Text::CStringNN(ref.v, ref.leng - 4).TrimNZ();
+		Text::CStringNZ refIdText = Text::CStringNZ(ref.v, ref.leng - 4).TrimNZ();
 		refIdStr.AppendC(refIdText.v, refIdText.leng);
 		if (!refIdStr.ToUInt32(refId))
 		{

@@ -23,7 +23,7 @@ void IO::LogFileManager::QueryLogMonths(NN<Data::ArrayListNative<UInt32>> months
 	sptr = this->logPath->ConcatTo(sbuff);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("??????"));
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sbuff, sess, 0, pt, 0).SetTo(sptr))
@@ -55,7 +55,7 @@ void IO::LogFileManager::QueryLogByMonth(NN<Data::ArrayListNative<UInt32>> dates
 	sptr = this->logPath->ToCString().Substring(i).ConcatTo(sptr);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("????????.log"));
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sbuff, sess, 0, pt, 0).SetTo(sptr))
@@ -89,7 +89,7 @@ Optional<IO::Stream> IO::LogFileManager::OpenLogFile(UInt32 date)
 	sptr = Text::StrUInt32(sptr, date);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".log"));
 	NN<IO::FileStream> fs;
-	NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	if (fs->IsError())
 	{
 		fs.Delete();

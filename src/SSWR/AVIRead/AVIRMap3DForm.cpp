@@ -27,7 +27,7 @@ void SSWR::AVIRead::AVIRMap3DForm::UpdateCenterText(Math::Coord2DDbl center)
 	UnsafeArray<UTF8Char> sptr = Text::StrDouble(sbuff, center.x);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(", "));
 	sptr = Text::StrDouble(sptr, center.y);
-	this->txtCenter->SetText(CSTRP(sbuff, sptr));
+	this->txtCenter->SetText(CSTRZP(sbuff, sptr));
 }
 
 SSWR::AVIRead::AVIRMap3DForm::AVIRMap3DForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<Map::MapEnv> env, Bool releaseEnv) : UI::GUIForm(parent, 1024, 768, ui)

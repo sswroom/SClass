@@ -218,7 +218,7 @@ SSWR::AVIRead::AVIRInvestmentTAssetForm::AVIRInvestmentTAssetForm(Optional<UI::G
 	this->lblStartDate = ui->NewLabel(*this, CSTR("Start Date"));
 	this->lblStartDate->SetRect(4, 4, 100, 23, false);
 	sptr = Data::Date::Today().ToString(sbuff);
-	this->txtStartDate = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtStartDate = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtStartDate->SetRect(104, 4, 150, 23, false);
 	this->lblPriceDate = ui->NewLabel(*this, CSTR("Price Date"));
 	this->lblPriceDate->SetRect(4, 28, 100, 23, false);
@@ -289,7 +289,7 @@ void SSWR::AVIRead::AVIRInvestmentTAssetForm::SetEntry(NN<Data::Invest::TradeEnt
 		UnsafeArray<UTF8Char> sptr;
 		this->txtStartDate->SetReadOnly(true);
 		sptr = ent->fromDetail.tranBeginDate.ToString(sbuff, "yyyy-MM-dd");
-		this->txtStartDate->SetText(CSTRP(sbuff, sptr));
+		this->txtStartDate->SetText(CSTRZP(sbuff, sptr));
 		if (ent->toDetail.tranEndDate.IsNull())
 		{
 			this->txtEndDate->SetText(CSTR(""));
@@ -297,7 +297,7 @@ void SSWR::AVIRead::AVIRInvestmentTAssetForm::SetEntry(NN<Data::Invest::TradeEnt
 		else
 		{
 			sptr = ent->toDetail.tranEndDate.ToString(sbuff, "yyyy-MM-dd");
-			this->txtEndDate->SetText(CSTRP(sbuff, sptr));
+			this->txtEndDate->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (ent->toDetail.priceDate.IsNull())
 		{
@@ -306,7 +306,7 @@ void SSWR::AVIRead::AVIRInvestmentTAssetForm::SetEntry(NN<Data::Invest::TradeEnt
 		else
 		{
 			sptr = ent->toDetail.priceDate.ToString(sbuff, "yyyy-MM-dd");
-			this->txtPriceDate->SetText(CSTRP(sbuff, sptr));
+			this->txtPriceDate->SetText(CSTRZP(sbuff, sptr));
 		}
 		this->cboAsset->SetEnabled(false);
 		NN<Data::Invest::Asset> ass;
@@ -324,9 +324,9 @@ void SSWR::AVIRead::AVIRInvestmentTAssetForm::SetEntry(NN<Data::Invest::TradeEnt
 			i++;
 		}
 		sptr = Text::StrDouble(sbuff, ent->fromDetail.amount);
-		this->txtCurrencyValue->SetText(CSTRP(sbuff, sptr));
+		this->txtCurrencyValue->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, ent->toDetail.amount);
-		this->txtAssetAmount->SetText(CSTRP(sbuff, sptr));
+		this->txtAssetAmount->SetText(CSTRZP(sbuff, sptr));
 		this->btnOK->SetText(CSTR("Update"));
 		this->ent = ent;
 	}

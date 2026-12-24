@@ -933,7 +933,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookPDF(NN<Net::WebServ
 		}
 
 		sptr = me->env->BookGetPath(sbuff, book->id);
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		UInt64 fileLen = fs.GetLength();
 		if (fileLen <= 16)
 		{
@@ -1090,7 +1090,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 		NN<IO::Path::FindFileSession> findSess;
 		IO::Path::PathType pathType;
 		sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-		if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(findSess))
+		if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(findSess))
 		{
 			while (IO::Path::FindNextFile(sptr, findSess, 0, pathType, 0).SetTo(sptr2))
 			{
@@ -1101,10 +1101,10 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 			IO::Path::FindFileClose(findSess);
 		}
 		sptr2 = Text::StrConcatC(sptr, UTF8STRC("web.txt"));
-		if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::File)
+		if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::File)
 		{
 			Text::PString sarr[4];
-			IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
+			IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 			Text::UTF8Reader reader(fs);
 			sb.ClearStr();
 			while (reader.ReadLine(sb, 4096))
@@ -1122,7 +1122,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 						sptr[i] = 0;
 						sptr2 = &sptr[i];
 					}
-					json.ObjectAddStr(CSTR("fileName"), CSTRP(sptr, sptr2));
+					json.ObjectAddStr(CSTR("fileName"), CSTRZP(sptr, sptr2));
 					json.ObjectEnd();
 				}
 				sb.ClearStr();
@@ -1252,7 +1252,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDetail(NN<Net::Web
 					UInt64 fileSize = 0;
 					NN<Media::MediaFile> mediaFile;
 					{
-						IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+						IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 						fileSize = fd.GetDataSize();
 						if (Optional<Media::MediaFile>::ConvertFrom(me->env->ParseFileType(fd, IO::ParserType::MediaFile)).SetTo(mediaFile))
 						{
@@ -1281,7 +1281,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDetail(NN<Net::Web
 				else
 				{
 					sptr = me->env->UserfileGetPath(sbuff, userFile);
-					IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+					IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 					Media::PhotoInfo info(fd);
 					if (info.HasInfo())
 					{
@@ -1331,7 +1331,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDetail(NN<Net::Web
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".jpg"));
 				mutUsage.EndUse();;
 
-				IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+				IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 				Media::PhotoInfo info(fd);
 				if (info.HasInfo())
 				{
@@ -1389,14 +1389,14 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoUpload(NN<Net::Web
 		}
 		location = Text::String::OrEmpty(req->GetHTTPFormStr(CSTR("location")));
 		IO::StmData::MemoryDataRef md(fileCont, fileSize);
-		md.SetName(CSTRP(fileName, fileNameEnd));
+		md.SetName(CSTRZP(fileName, fileNameEnd));
 		NN<Map::MapDrawLayer> layer;
 		if (Optional<Map::MapDrawLayer>::ConvertFrom(me->env->ParseFileType(md, IO::ParserType::MapLayer)).SetTo(layer))
 		{
 			if (layer->GetObjectClass() == Map::MapDrawLayer::OC_GPS_TRACK)
 			{
 				NN<Map::GPSTrack> gps = NN<Map::GPSTrack>::ConvertFrom(layer);
-				succ = me->env->GPSFileAdd(mutUsage, user->id, CSTRP(fileName, fileNameEnd), gps->GetTrackStartTime(0), gps->GetTrackEndTime(0), fileCont, fileSize, gps, msg);
+				succ = me->env->GPSFileAdd(mutUsage, user->id, CSTRZP(fileName, fileNameEnd), gps->GetTrackStartTime(0), gps->GetTrackEndTime(0), fileCont, fileSize, gps, msg);
 				layer.Delete();
 			}
 			else
@@ -1406,7 +1406,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoUpload(NN<Net::Web
 				msg = CSTR("Not GPS Track");
 			}
 		}
-		else if (!me->env->UserfileAdd(mutUsage, user->id, user->unorganSpId, CSTRP(fileName, fileNameEnd), fileCont, fileSize, true, (location->leng == 0)?nullptr:Optional<Text::String>(location)))
+		else if (!me->env->UserfileAdd(mutUsage, user->id, user->unorganSpId, CSTRZP(fileName, fileNameEnd), fileCont, fileSize, true, (location->leng == 0)?nullptr:Optional<Text::String>(location)))
 		{
 			msg = CSTR("Userfile problem");
 			succ = false;

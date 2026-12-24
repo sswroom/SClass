@@ -171,37 +171,37 @@ void __stdcall SSWR::AVIRead::AVIRHTTPLoadBalancerForm::OnTimerTick(AnyType user
 		{
 			me->lastStatus.currConn = status.currConn;
 			sptr = Text::StrUInt32(sbuff, status.currConn);
-			me->txtConnCurr->SetText(CSTRP(sbuff, sptr));
+			me->txtConnCurr->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->lastStatus.connCnt != status.connCnt)
 		{
 			me->lastStatus.connCnt = status.connCnt;
 			sptr = Text::StrUInt32(sbuff, status.connCnt);
-			me->txtConnTotal->SetText(CSTRP(sbuff, sptr));
+			me->txtConnTotal->SetText(CSTRZP(sbuff, sptr));
 		}
 		sptr = Text::StrUInt64(sbuff, status.totalRead - me->lastStatus.totalRead);
-		me->txtDataRateR->SetText(CSTRP(sbuff, sptr));
+		me->txtDataRateR->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt64(sbuff, status.totalWrite - me->lastStatus.totalWrite);
-		me->txtDataRateW->SetText(CSTRP(sbuff, sptr));
+		me->txtDataRateW->SetText(CSTRZP(sbuff, sptr));
 		if (me->lastStatus.totalRead != status.totalRead)
 		{
 			me->lastStatus.totalRead = status.totalRead;
 			sptr =Text::StrUInt64(sbuff, status.totalRead);
-			me->txtDataTotalR->SetText(CSTRP(sbuff, sptr));
+			me->txtDataTotalR->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->lastStatus.totalWrite != status.totalWrite)
 		{
 			me->lastStatus.totalWrite = status.totalWrite;
 			sptr =Text::StrUInt64(sbuff, status.totalWrite);
-			me->txtDataTotalW->SetText(CSTRP(sbuff, sptr));
+			me->txtDataTotalW->SetText(CSTRZP(sbuff, sptr));
 		}
 		sptr = Text::StrUInt32(sbuff, status.reqCnt - me->lastStatus.reqCnt);
-		me->txtReqRate->SetText(CSTRP(sbuff, sptr));
+		me->txtReqRate->SetText(CSTRZP(sbuff, sptr));
 		if (me->lastStatus.reqCnt != status.reqCnt)
 		{
 			me->lastStatus.reqCnt = status.reqCnt;
 			sptr = Text::StrUInt32(sbuff, status.reqCnt);
-			me->txtReqTotal->SetText(CSTRP(sbuff, sptr));
+			me->txtReqTotal->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 
@@ -366,7 +366,7 @@ SSWR::AVIRead::AVIRHTTPLoadBalancerForm::AVIRHTTPLoadBalancerForm(Optional<UI::G
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
 	sptr = Text::StrConcatC(&sbuff[i + 1], UTF8STRC("log"));
-	this->txtLogDir = ui->NewTextBox(this->grpParam, CSTRP(sbuff, sptr));
+	this->txtLogDir = ui->NewTextBox(this->grpParam, CSTRZP(sbuff, sptr));
 	this->txtLogDir->SetRect(108, 32, 500, 23, false);
 	this->lblSSL = ui->NewLabel(this->grpParam, CSTR("SSL"));
 	this->lblSSL->SetRect(8, 56, 100, 23, false);

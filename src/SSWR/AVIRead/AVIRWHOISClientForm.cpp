@@ -28,7 +28,7 @@ void __stdcall SSWR::AVIRead::AVIRWHOISClientForm::OnRequestClicked(AnyType user
 	rec = cli.RequestIP(ip, 15000);
 	t = clk.GetTimeDiff();
 	sptr = Text::StrDoubleFmt(sbuff, t, "0.0000000000");
-	me->txtRespTime->SetText(CSTRP(sbuff, sptr));
+	me->txtRespTime->SetText(CSTRZP(sbuff, sptr));
 	me->lbResponse->ClearItems();
 	UIntOS i = 0;
 	UIntOS j = rec->GetCount();

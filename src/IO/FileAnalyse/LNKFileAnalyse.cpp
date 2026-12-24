@@ -207,7 +207,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(tag->ofst, tag->size));
 	sptr = TagTypeGetName(tag->tagType).ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Type=")));
-	frame->AddHeader(CSTRP(sbuff, sptr));
+	frame->AddHeader(CSTRZP(sbuff, sptr));
 
 	Data::ByteBuffer tagData(tag->size);
 	fd->GetRealData(tag->ofst, tag->size, tagData);
@@ -219,7 +219,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 		Data::UUID uuid;
 		uuid.SetValue(&tagData[4]);
 		sptr = uuid.ToString(sbuff);
-		frame->AddField(4, 16, CSTR("Number of Valid Rows"), CSTRP(sbuff, sptr));
+		frame->AddField(4, 16, CSTR("Number of Valid Rows"), CSTRZP(sbuff, sptr));
 		UInt32 linkFlags = ReadLUInt32(&tagData[20]);
 		frame->AddHex32(20, CSTR("LinkFlags"), linkFlags);
 		frame->AddUInt(20, 4, CSTR("HasLinkTargetIDList"), (linkFlags >> 0) & 1);
@@ -267,11 +267,11 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 		frame->AddUInt(24, 4, CSTR("FILE_ATTRIBUTE_NOT_CONTENT_INDEXED"), (fileAttributes >> 13) & 1);
 		frame->AddUInt(24, 4, CSTR("FILE_ATTRIBUTE_ENCRYPTED"), (fileAttributes >> 14) & 1);
 		sptr = Data::Timestamp::FromFILETIME(&tagData[28], Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff);
-		frame->AddField(28, 8, CSTR("CreationTime"), CSTRP(sbuff, sptr));
+		frame->AddField(28, 8, CSTR("CreationTime"), CSTRZP(sbuff, sptr));
 		sptr = Data::Timestamp::FromFILETIME(&tagData[36], Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff);
-		frame->AddField(36, 8, CSTR("AccessTime"), CSTRP(sbuff, sptr));
+		frame->AddField(36, 8, CSTR("AccessTime"), CSTRZP(sbuff, sptr));
 		sptr = Data::Timestamp::FromFILETIME(&tagData[44], Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff);
-		frame->AddField(44, 8, CSTR("WriteTime"), CSTRP(sbuff, sptr));
+		frame->AddField(44, 8, CSTR("WriteTime"), CSTRZP(sbuff, sptr));
 		frame->AddUInt(52, 4, CSTR("FileSize"), ReadLUInt32(&tagData[52]));
 		frame->AddInt(56, 4, CSTR("IconIndex"), ReadLInt32(&tagData[56]));
 		frame->AddUIntName(60, 4, CSTR("ShowCommand"), ReadLUInt32(&tagData[60]), ShowWindowGetName(ReadLUInt32(&tagData[60])));
@@ -338,7 +338,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 				frame->AddUInt(volumeIDOffset + 16, 4, CSTR("VolumeID.VolumeLabelOffsetUnicode"), volumeLabelOffset);
 				UIntOS strLen = Text::StrCharCnt((const UTF16Char*)&tagData[volumeIDOffset + volumeLabelOffset]);
 				sptr = Text::StrUTF16_UTF8(sbuff, (const UTF16Char*)&tagData[volumeIDOffset + volumeLabelOffset]);
-				frame->AddField(volumeIDOffset + volumeLabelOffset, strLen * 2 + 2, CSTR("VolumeID.VolumeLabel"), CSTRP(sbuff, sptr));
+				frame->AddField(volumeIDOffset + volumeLabelOffset, strLen * 2 + 2, CSTR("VolumeID.VolumeLabel"), CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -364,7 +364,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 		frame->AddUInt(0, 2, CSTR("NameString.CountCharacters"), ReadLUInt16(&tagData[0]));
 		sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[2], (tag->size - 2) >> 1);
 		*sptr = 0;
-		frame->AddField(2, tag->size - 2, CSTR("NameString.String"), CSTRP(sbuff, sptr));
+		frame->AddField(2, tag->size - 2, CSTR("NameString.String"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	case TagType::RelativePath:
@@ -372,7 +372,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 		frame->AddUInt(0, 2, CSTR("RelativePath.CountCharacters"), ReadLUInt16(&tagData[0]));
 		sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[2], (tag->size - 2) >> 1);
 		*sptr = 0;
-		frame->AddField(2, tag->size - 2, CSTR("RelativePath.String"), CSTRP(sbuff, sptr));
+		frame->AddField(2, tag->size - 2, CSTR("RelativePath.String"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	case TagType::WorkingDir:
@@ -380,7 +380,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 		frame->AddUInt(0, 2, CSTR("WorkingDir.CountCharacters"), ReadLUInt16(&tagData[0]));
 		sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[2], (tag->size - 2) >> 1);
 		*sptr = 0;
-		frame->AddField(2, tag->size - 2, CSTR("WorkingDir.String"), CSTRP(sbuff, sptr));
+		frame->AddField(2, tag->size - 2, CSTR("WorkingDir.String"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	case TagType::CommandLineArguments:
@@ -388,7 +388,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 		frame->AddUInt(0, 2, CSTR("CommandLineArguments.CountCharacters"), ReadLUInt16(&tagData[0]));
 		sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[2], (tag->size - 2) >> 1);
 		*sptr = 0;
-		frame->AddField(2, tag->size - 2, CSTR("CommandLineArguments.String"), CSTRP(sbuff, sptr));
+		frame->AddField(2, tag->size - 2, CSTR("CommandLineArguments.String"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	case TagType::IconLocation:
@@ -396,7 +396,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 		frame->AddUInt(0, 2, CSTR("IconLocation.CountCharacters"), ReadLUInt16(&tagData[0]));
 		sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[2], (tag->size - 2) >> 1);
 		*sptr = 0;
-		frame->AddField(2, tag->size - 2, CSTR("IconLocation.String"), CSTRP(sbuff, sptr));
+		frame->AddField(2, tag->size - 2, CSTR("IconLocation.String"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	case TagType::ExtraData:
@@ -453,7 +453,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 					sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[44], 32);
 					*sptr = 0;
 					sptr = sbuff + Text::StrCharCnt(sbuff);
-					frame->AddField(44, 64, CSTR("FaceName"), CSTRP(sbuff, sptr));
+					frame->AddField(44, 64, CSTR("FaceName"), CSTRZP(sbuff, sptr));
 					frame->AddUInt(108, 4, CSTR("CursorSize"), ReadLUInt32(&tagData[108]));
 					frame->AddUInt(112, 4, CSTR("FullScreen"), ReadLUInt32(&tagData[112]));
 					frame->AddUInt(116, 4, CSTR("QuickEdit"), ReadLUInt32(&tagData[116]));
@@ -470,7 +470,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 						sptr = Text::StrUIntOS(sptr, i);
 						*sptr++ = ']';
 						*sptr = 0;
-						frame->AddHex32(140 + i * 4, CSTRP(sbuff, sptr), ReadLUInt32(&tagData[140 + i * 4]));
+						frame->AddHex32(140 + i * 4, CSTRZP(sbuff, sptr), ReadLUInt32(&tagData[140 + i * 4]));
 						i++;
 					}
 				}
@@ -488,7 +488,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 				{
 					frame->AddField(8, 260, CSTR("DarwinDataAnsi"), Text::CString::FromPtr(&tagData[8]));
 					sptr = Text::StrUTF16_UTF8(sbuff, (const UTF16Char*)&tagData[268]);
-					frame->AddField(268, 520, CSTR("DarwinDataUnicode"), CSTRP(sbuff, sptr));
+					frame->AddField(268, 520, CSTR("DarwinDataUnicode"), CSTRZP(sbuff, sptr));
 				}
 				break;
 			case 0xA0000001:
@@ -497,7 +497,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 				{
 					frame->AddField(8, 260, CSTR("TargetAnsi"), Text::CString::FromPtr(&tagData[8]));
 					sptr = Text::StrUTF16_UTF8(sbuff, (const UTF16Char*)&tagData[268]);
-					frame->AddField(268, 520, CSTR("TargetUnicode"), CSTRP(sbuff, sptr));
+					frame->AddField(268, 520, CSTR("TargetUnicode"), CSTRZP(sbuff, sptr));
 				}
 				break;
 			case 0xA0000007:
@@ -506,7 +506,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 				{
 					frame->AddField(8, 260, CSTR("TargetAnsi"), Text::CString::FromPtr(&tagData[8]));
 					sptr = Text::StrUTF16_UTF8(sbuff, (const UTF16Char*)&tagData[268]);
-					frame->AddField(268, 520, CSTR("TargetUnicode"), CSTRP(sbuff, sptr));
+					frame->AddField(268, 520, CSTR("TargetUnicode"), CSTRZP(sbuff, sptr));
 				}
 				break;
 			case 0xA000000B:
@@ -516,7 +516,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 					Data::UUID uuid;
 					uuid.SetValue(&tagData[4]);
 					sptr = uuid.ToString(sbuff);
-					frame->AddField(8, 16, CSTR("KnownFolderID"), CSTRP(sbuff, sptr));
+					frame->AddField(8, 16, CSTR("KnownFolderID"), CSTRZP(sbuff, sptr));
 					frame->AddUInt(24, 4, CSTR("Offset"), ReadLUInt32(&tagData[24]));
 				}
 				break;
@@ -552,16 +552,16 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::LNKFileAnalyse::GetFrame
 					frame->AddField(16, 16, CSTR("MachineID"), Text::CString::FromPtr(&tagData[16]));
 					uuid.SetValue(&tagData[32]);
 					sptr = uuid.ToString(sbuff);
-					frame->AddField(32, 16, CSTR("Droid[0]"), CSTRP(sbuff, sptr));
+					frame->AddField(32, 16, CSTR("Droid[0]"), CSTRZP(sbuff, sptr));
 					uuid.SetValue(&tagData[48]);
 					sptr = uuid.ToString(sbuff);
-					frame->AddField(48, 16, CSTR("Droid[1]"), CSTRP(sbuff, sptr));
+					frame->AddField(48, 16, CSTR("Droid[1]"), CSTRZP(sbuff, sptr));
 					uuid.SetValue(&tagData[64]);
 					sptr = uuid.ToString(sbuff);
-					frame->AddField(64, 16, CSTR("DroidBirth[0]"), CSTRP(sbuff, sptr));
+					frame->AddField(64, 16, CSTR("DroidBirth[0]"), CSTRZP(sbuff, sptr));
 					uuid.SetValue(&tagData[80]);
 					sptr = uuid.ToString(sbuff);
-					frame->AddField(80, 16, CSTR("DroidBirth[1]"), CSTRP(sbuff, sptr));
+					frame->AddField(80, 16, CSTR("DroidBirth[1]"), CSTRZP(sbuff, sptr));
 				}
 				break;
 			default:

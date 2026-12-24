@@ -225,7 +225,7 @@ Bool Manage::Process::IsRunning() const
 	Int32 exitCode;
 	waitpid((__pid_t)this->procId, &exitCode, WNOHANG);
 	sptr = Text::StrUIntOS(Text::StrConcatC(UARR(sbuff), UTF8STRC("/proc/")), this->procId);
-	if (IO::Path::GetPathType(CSTRP(UARR(sbuff), sptr)) == IO::Path::PathType::Directory)
+	if (IO::Path::GetPathType(CSTRZP(UARR(sbuff), sptr)) == IO::Path::PathType::Directory)
 	{
 		return true;
 	}
@@ -248,7 +248,7 @@ UnsafeArray<WChar> Manage::Process::GetFilename(UnsafeArray<WChar> buff)
 	if (sz < 0)
 	{
 		sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(UARR(sbuff), UTF8STRC("/proc/")), this->procId), UTF8STRC("/cmdline"));
-		IO::FileStream fs(CSTRP(UARR(sbuff), sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(UARR(sbuff), sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		sz = (IntOS)fs.Read(Data::ByteArray(UARR(sbuff2), 511));
 		sbuff2[sz] = 0;
 		buff = Text::StrUTF8_WChar(buff, UARR(sbuff2), 0);
@@ -271,7 +271,7 @@ Bool Manage::Process::GetFilename(NN<Text::StringBuilderUTF8> sb)
 	if (sz < 0)
 	{
 		sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(UARR(sbuff), UTF8STRC("/proc/")), this->procId), UTF8STRC("/cmdline"));
-		IO::FileStream fs(CSTRP(UARR(sbuff), sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(UARR(sbuff), sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		if (fs.IsError())
 		{
 			sz = 0;
@@ -297,7 +297,7 @@ Bool Manage::Process::GetCommandLine(NN<Text::StringBuilderUTF8> sb)
 	UnsafeArray<UTF8Char> sptr;
 	UIntOS sz;
 	sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(UARR(sbuff), UTF8STRC("/proc/")), this->procId), UTF8STRC("/cmdline"));
-	IO::FileStream fs(CSTRP(UARR(sbuff), sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(UARR(sbuff), sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
 	{
 		return false;
@@ -389,7 +389,7 @@ Bool Manage::Process::GetTrueProgramPath(NN<Text::StringBuilderUTF8> sb)
 	UIntOS j;
 	UIntOS sz;
 	sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(UARR(sbuff), UTF8STRC("/proc/")), this->procId), UTF8STRC("/cmdline"));
-	IO::FileStream fs(CSTRP(UARR(sbuff), sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(UARR(sbuff), sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
 	{
 		return this->GetFilename(sb);
@@ -552,7 +552,7 @@ UIntOS Manage::Process::GetModules(NN<Data::ArrayListNN<Manage::ModuleInfo>> mod
 		Text::StringBuilderUTF8 sb;
 		{
 			sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("/proc/")), this->procId), UTF8STRC("/maps"));
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			Text::UTF8Reader reader(fs);
 			sb.ClearStr();
 			while (reader.ReadLine(sb, 512))
@@ -662,7 +662,7 @@ UIntOS Manage::Process::GetHandles(NN<Data::ArrayListNative<HandleInfo>> handleL
 	sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("/proc/")), this->procId), UTF8STRC("/fd/"));
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		Data::Timestamp ts;
 		IO::Path::PathType pt;
@@ -754,7 +754,7 @@ Bool Manage::Process::GetMemoryInfo(OptOut<UIntOS> pageFault, OptOut<UIntOS> wor
 	Bool succ = false;
 	sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("/proc/")), this->procId), UTF8STRC("/statm"));
 	Text::StringBuilderUTF8 sb;
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	Text::UTF8Reader reader(fs);
 	sb.ClearStr();
 	if (reader.ReadLine(sb, 512))
@@ -791,7 +791,7 @@ Bool Manage::Process::GetTimeInfo(OptOut<Data::Timestamp> createTime, OptOut<Dat
 	Bool succ = false;
 	sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("/proc/")), this->procId), UTF8STRC("/stat"));
 	Text::StringBuilderUTF8 sb;
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	Text::UTF8Reader reader(fs);
 	sb.ClearStr();
 	if (reader.ReadLine(sb, 512))
@@ -1003,7 +1003,7 @@ UnsafeArrayOpt<UTF8Char> Manage::Process::FindProcessNext(UnsafeArray<UTF8Char> 
 
 			{
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/status"));
-				IO::FileStream fs(CSTRP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				if (!fs.IsError())
 				{
 					Text::UTF8Reader reader(fs);
@@ -1025,7 +1025,7 @@ UnsafeArrayOpt<UTF8Char> Manage::Process::FindProcessNext(UnsafeArray<UTF8Char> 
 
 			{
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/comm"));
-				IO::FileStream fs(CSTRP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				if (!fs.IsError())
 				{
 					Text::UTF8Reader reader(fs);
@@ -1071,7 +1071,7 @@ UnsafeArrayOpt<WChar> Manage::Process::FindProcessNextW(UnsafeArray<WChar> proce
 
 			{
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/status"));
-				IO::FileStream fs(CSTRP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				if (!fs.IsError())
 				{
 					Text::UTF8Reader reader(fs);
@@ -1093,7 +1093,7 @@ UnsafeArrayOpt<WChar> Manage::Process::FindProcessNextW(UnsafeArray<WChar> proce
 
 			{
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/comm"));
-				IO::FileStream fs(CSTRP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				if (!fs.IsError())
 				{
 					Text::UTF8Reader reader(fs);

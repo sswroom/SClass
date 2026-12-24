@@ -57,7 +57,7 @@ void __stdcall SSWR::AVIRead::AVIRSIDERunnerLogForm::OnFiles(AnyType userObj, Da
 									step->maxTime = 0;
 									me->steps.Add(step);
 									sptr = Text::StrUIntOS(sbuff, k);
-									me->lvSteps->AddItem(CSTRP(sbuff, sptr), step);
+									me->lvSteps->AddItem(CSTRZP(sbuff, sptr), step);
 									if (command->GetCommand().SetTo(s)) me->lvSteps->SetSubItem(k, 1, s);
 									if (command->GetTarget().SetTo(s)) me->lvSteps->SetSubItem(k, 2, s);
 									if (command->GetValue().SetTo(s)) me->lvSteps->SetSubItem(k, 3, s);
@@ -87,10 +87,10 @@ void __stdcall SSWR::AVIRead::AVIRSIDERunnerLogForm::OnFiles(AnyType userObj, Da
 			if (csv.QueryTableData(nullptr, CSTR(""), nullptr, 0, 0, nullptr, nullptr).SetTo(r))
 			{
 				Bool succ = true;
-				if (!r->GetName(0, sbuff).SetTo(sptr) || !CSTRP(sbuff, sptr).Equals(CSTR("Time"))) succ = false;
-				if (!r->GetName(1, sbuff).SetTo(sptr) || !CSTRP(sbuff, sptr).Equals(CSTR("TestId"))) succ = false;
-				if (!r->GetName(2, sbuff).SetTo(sptr) || !CSTRP(sbuff, sptr).Equals(CSTR("Step"))) succ = false;
-				if (!r->GetName(3, sbuff).SetTo(sptr) || !CSTRP(sbuff, sptr).Equals(CSTR("Duration"))) succ = false;
+				if (!r->GetName(0, sbuff).SetTo(sptr) || !CSTRZP(sbuff, sptr).Equals(CSTR("Time"))) succ = false;
+				if (!r->GetName(1, sbuff).SetTo(sptr) || !CSTRZP(sbuff, sptr).Equals(CSTR("TestId"))) succ = false;
+				if (!r->GetName(2, sbuff).SetTo(sptr) || !CSTRZP(sbuff, sptr).Equals(CSTR("Step"))) succ = false;
+				if (!r->GetName(3, sbuff).SetTo(sptr) || !CSTRZP(sbuff, sptr).Equals(CSTR("Duration"))) succ = false;
 				if (succ)
 				{
 					Int32 index;
@@ -124,9 +124,9 @@ void __stdcall SSWR::AVIRead::AVIRSIDERunnerLogForm::OnFiles(AnyType userObj, Da
 					{
 						step = me->steps.GetItemNoCheck(k);
 						sptr = Text::StrUIntOS(sbuff, step->count);
-						me->lvSteps->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+						me->lvSteps->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 						sptr = Text::StrDoubleDP(sbuff, step->totalTime, 0, 6);
-						me->lvSteps->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+						me->lvSteps->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 						if (step->count == 0)
 						{
 							me->lvSteps->SetSubItem(k, 6, CSTR("0"));
@@ -134,12 +134,12 @@ void __stdcall SSWR::AVIRead::AVIRSIDERunnerLogForm::OnFiles(AnyType userObj, Da
 						else
 						{
 							sptr = Text::StrDoubleDP(sbuff, step->totalTime / (Double)step->count, 0, 6);
-							me->lvSteps->SetSubItem(k, 6, CSTRP(sbuff, sptr));
+							me->lvSteps->SetSubItem(k, 6, CSTRZP(sbuff, sptr));
 						}
 						sptr = Text::StrDoubleDP(sbuff, step->minTime, 0, 6);
-						me->lvSteps->SetSubItem(k, 7, CSTRP(sbuff, sptr));
+						me->lvSteps->SetSubItem(k, 7, CSTRZP(sbuff, sptr));
 						sptr = Text::StrDoubleDP(sbuff, step->maxTime, 0, 6);
-						me->lvSteps->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+						me->lvSteps->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 					}
 				}
 				csv.CloseReader(r);

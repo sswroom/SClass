@@ -25,10 +25,10 @@ namespace Text
 			this->leng = leng;
 		}
 
-		Text::CStringNN ToCString() const
+		Text::CStringZ ToCString() const
 		{
 			if (this->v.Ptr())
-				return Text::CStringNN(this->v, this->leng);
+				return Text::CStringZ(this->v, this->leng);
 			else
 				return CSTR("");
 		}

@@ -23,9 +23,9 @@ void __stdcall SSWR::AVIRead::AVIRPCIDeviceForm::OnDevicesSelChg(AnyType userObj
 		UTF8Char sbuff[32];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrHexVal16(sbuff, pci->GetVendorId());
-		me->txtVendorId->SetText(CSTRP(sbuff, sptr));
+		me->txtVendorId->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal16(sbuff, pci->GetProductId());
-		me->txtProductId->SetText(CSTRP(sbuff, sptr));
+		me->txtProductId->SetText(CSTRZP(sbuff, sptr));
 		me->txtDispName->SetText(pci->GetDispName());
 
 		NN<const IO::DeviceDB::DeviceInfo> dev;
@@ -124,7 +124,7 @@ SSWR::AVIRead::AVIRPCIDeviceForm::AVIRPCIDeviceForm(Optional<UI::GUIClientContro
 		sptr = Text::StrHexVal16(sbuff, pci->GetVendorId());
 		*sptr++ = ':';
 		sptr = Text::StrHexVal16(sptr, pci->GetProductId());
-		this->lbDevices->AddItem(CSTRP(sbuff, sptr), pci);
+		this->lbDevices->AddItem(CSTRZP(sbuff, sptr), pci);
 		i++;
 	}
 }

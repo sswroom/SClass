@@ -219,7 +219,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SPREDParser::ParseFileHdr(NN<IO::
 	{
 		devId = devRecs.GetKey(i);
 		sptr = Text::StrInt32(sbuff, devId);
-		track->SetTrackName(CSTRP(sbuff, sptr));
+		track->SetTrackName(CSTRZP(sbuff, sptr));
 
 		nncurrDev = devRecs.GetItemNoCheck(i);
 		Data::ArrayIterator<NN<Map::GPSTrack::GPSRecord3>> it = nncurrDev->Iterator();

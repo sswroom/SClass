@@ -21,7 +21,7 @@ namespace IO
 			virtual UIntOS GetRealData(UInt64 offset, UIntOS length, Data::ByteArray buffer);
 			virtual NN<Text::String> GetFullName() const;
 			virtual Text::CString GetShortName() const;
-			virtual void SetFullName(Text::CStringNN fullName);
+			virtual void SetFullName(Text::CStringNZ fullName);
 			virtual UInt64 GetDataSize() const;
 			virtual UnsafeArrayOpt<const UInt8> GetPointer() const;
 
@@ -30,7 +30,7 @@ namespace IO
 			virtual Bool IsLoading() const;
 			virtual UIntOS GetSeekCount() const;
 
-			void SetName(Text::CStringNN name);
+			void SetName(Text::CStringNZ name);
 			void SetName(NN<Text::String> name);
 		};
 	}

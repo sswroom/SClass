@@ -260,7 +260,7 @@ void __stdcall SSWR::AVIRead::AVIRLineChartForm::OnYAxisClicked(AnyType userObj)
 	col = me->cboYAxis->GetItem(i).GetUIntOS();
 	sbuff[0] = 0;
 	sptr = me->cboYAxis->GetItemText(sbuff, i).Or(sbuff);
-	me->lbYAxis->AddItem(CSTRP(sbuff, sptr), (void*)col);
+	me->lbYAxis->AddItem(CSTRZP(sbuff, sptr), (void*)col);
 	me->yCols.Add((UInt32)col);
 }
 

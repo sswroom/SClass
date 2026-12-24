@@ -41,7 +41,7 @@ Manage::CPUInfoDetail::CPUInfoDetail()
 	this->cpuModel = nullptr;
 	if (this->GetCPUName(sbuff).SetTo(sptr))
 	{
-		this->cpuModel = Manage::CPUDB::X86CPUNameToModel(CSTRP(sbuff, sptr));
+		this->cpuModel = Manage::CPUDB::X86CPUNameToModel(CSTRZP(sbuff, sptr));
 	}
 	if (this->cpuModel.v.IsNull())
 	{

@@ -19,9 +19,9 @@ public:
 	{
 	}
 
-	void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev)
+	void LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev)
 	{
-		console->WriteLine(logMsg);
+		console->WriteLine(Text::StringBuilderUTF8(logMsg).ToCString());
 	}
 
 	void LogClosed()

@@ -20,7 +20,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 	console->Write(CSTR("PI = "));
 	sptr = val->ToString(sbuff);
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 
 
 	val2.Delete();

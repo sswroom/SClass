@@ -338,7 +338,7 @@ UInt64 SSWR::DiscDB::DiscDBBurntDiscForm::SearchSubDir(UnsafeArray<const UTF8Cha
 	relPath = sptr - i;
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, size).SetTo(sptr2))
 		{
@@ -346,7 +346,7 @@ UInt64 SSWR::DiscDB::DiscDBBurntDiscForm::SearchSubDir(UnsafeArray<const UTF8Cha
 				break;
 			if (pt == IO::Path::PathType::File)
 			{
-				file = this->BurntFileNew(CSTRP(sptr, sptr2), CSTRP(&relPath[1], UnsafeArray<const UTF8Char>(sptr2)), size);
+				file = this->BurntFileNew(CSTRZP(sptr, sptr2), CSTRZP(&relPath[1], UnsafeArray<const UTF8Char>(sptr2)), size);
 				this->lbFileName->AddItem({&relPath[1], Text::StrCharCnt(&relPath[1])}, file);
 				this->fileList.Add(file);
 				currSize += size;
@@ -1074,7 +1074,7 @@ void __stdcall SSWR::DiscDB::DiscDBBurntDiscForm::OnBrandSelChg(AnyType userObj)
 		sptr = Text::StrConcat(sptr, discType->mid.Or(U8STR("")));
 		sptr = Text::StrConcatC(sptr, UTF8STRC(", "));
 		sptr = Text::StrConcat(sptr, discType->name);
-		me->lbDVDName->AddItem(CSTRP(sbuff, sptr), NN<SSWR::DiscDB::DiscDBEnv::DiscTypeInfo>::ConvertFrom(discType));
+		me->lbDVDName->AddItem(CSTRZP(sbuff, sptr), NN<SSWR::DiscDB::DiscDBEnv::DiscTypeInfo>::ConvertFrom(discType));
 
 		i++;
 	}
@@ -1425,7 +1425,7 @@ SSWR::DiscDB::DiscDBBurntDiscForm::DiscDBBurntDiscForm(Optional<UI::GUIClientCon
 	Data::DateTime dt;
 	dt.SetCurrTime();
 	sptr = dt.ToString(sbuff, "yyyy-MM-dd");
-    this->txtDate->SetText(CSTRP(sbuff, sptr));
+    this->txtDate->SetText(CSTRZP(sbuff, sptr));
 
 	Data::ArrayListNN<SSWR::DiscDB::DiscDBEnv::CategoryInfo> cateList;
 	NN<SSWR::DiscDB::DiscDBEnv::CategoryInfo> cate;
@@ -1452,9 +1452,9 @@ SSWR::DiscDB::DiscDBBurntDiscForm::DiscDBBurntDiscForm(Optional<UI::GUIClientCon
 		{
 			
 			sptr = Text::StrWChar_UTF8(sbuff, wbuff);
-			this->txtDiscType->SetText(CSTRP(sbuff, sptr));
+			this->txtDiscType->SetText(CSTRZP(sbuff, sptr));
 			NN<const SSWR::DiscDB::DiscDBEnv::DiscTypeInfo> discType;
-			if (this->env->GetDiscType(CSTRP(sbuff, sptr)).SetTo(discType))
+			if (this->env->GetDiscType(CSTRZP(sbuff, sptr)).SetTo(discType))
 			{
 				i = this->lbBrand->GetCount();
 				while (i-- > 0)

@@ -2,7 +2,7 @@
 #include "IO/IniFile.h"
 #include "IO/LangFile.h"
 
-IO::LangFile::LangFile(Text::CStringNN fileName, UInt32 codePage)
+IO::LangFile::LangFile(Text::CStringZ fileName, UInt32 codePage)
 {
 	this->cfg = IO::IniFile::Parse(fileName, codePage);
 }
@@ -12,7 +12,7 @@ IO::LangFile::~LangFile()
 	this->cfg.Delete();
 }
 
-Text::CStringNN IO::LangFile::GetValue(Text::CStringNN name)
+Text::CStringZ IO::LangFile::GetValue(Text::CStringZ name)
 {
 	NN<IO::ConfigFile> cfg;
 	if (this->cfg.SetTo(cfg))
@@ -24,7 +24,7 @@ Text::CStringNN IO::LangFile::GetValue(Text::CStringNN name)
 	return name;
 }
 
-Text::CStringNN IO::LangFile::GetValue(Text::CStringNN category, Text::CStringNN name)
+Text::CStringZ IO::LangFile::GetValue(Text::CStringNZ category, Text::CStringZ name)
 {
 	NN<IO::ConfigFile> cfg;
 	if (this->cfg.SetTo(cfg))

@@ -50,17 +50,17 @@ Map::SHPData::SHPData(UnsafeArray<const UInt8> shpHdr, NN<IO::StreamData> data, 
 	if (sptr[-4] == '.')
 	{
 		sptr[-4] = 0;
-		this->SetLayerName(CSTRP(&sbuff[i + 1], &sptr[-4]));
+		this->SetLayerName(CSTRZP(&sbuff[i + 1], &sptr[-4]));
 		sptr[-4] = '.';
 		Text::StrConcatC(&sptr[-3], UTF8STRC("prj"));
 	}
 	else
 	{
-		this->SetLayerName(CSTRP(&sbuff[i + 1], sptr));
+		this->SetLayerName(CSTRZP(&sbuff[i + 1], sptr));
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".prj"));
 	}
 	NN<Math::CSys::CoordinateSystem> csys;
-	if (prjParser->ParsePRJFile(CSTRP(sbuff, sptr)).SetTo(csys))
+	if (prjParser->ParsePRJFile(CSTRZP(sbuff, sptr)).SetTo(csys))
 	{
 		this->SetCoordinateSystem(csys);	
 	}

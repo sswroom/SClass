@@ -265,7 +265,7 @@ void Net::ASN1PDUBuilder::AppendOctetString(NN<Text::String> s)
 	this->AppendOther(4, s->v, s->leng);
 }
 
-void Net::ASN1PDUBuilder::AppendOctetStringC(Text::CStringNN s)
+void Net::ASN1PDUBuilder::AppendOctetStringC(Text::CStringNZ s)
 {
 	if (s.leng == 0)
 	{
@@ -304,7 +304,7 @@ void Net::ASN1PDUBuilder::AppendOID(Data::ByteArrayR oid)
 	this->currOffset += oid.GetSize() + 2;
 }
 
-void Net::ASN1PDUBuilder::AppendOIDString(Text::CStringNN oidStr)
+void Net::ASN1PDUBuilder::AppendOIDString(Text::CStringNZ oidStr)
 {
 	UInt8 buff[32];
 	UIntOS buffSize = Net::ASN1Util::OIDText2PDU(oidStr, buff);

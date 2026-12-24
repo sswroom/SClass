@@ -29,7 +29,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Double t1 = clk.GetTimeDiff();
 	IO::ConsoleWriter console;
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, t1), UTF8STRC(" s"));
-	console.WriteLine(CSTRP(sbuff, sptr));
+	console.WriteLine(CSTRZP(sbuff, sptr));
 
 	return 0;
 }

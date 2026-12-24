@@ -4,7 +4,6 @@
 
 extern "C" void GRFilter_ProcessLayer32H(UInt8 *srcPtr, UInt8 *destPtr, IntOS width, IntOS height, IntOS sbpl, IntOS dbpl, IntOS level, IntOS hOfst, IntOS vOfst)
 {
-	IntOS targetOfst = 0;
 	IntOS loopX = width - 1;
 	IntOS loopY = height - 1;
 	IntOS sAdd;
@@ -15,27 +14,23 @@ extern "C" void GRFilter_ProcessLayer32H(UInt8 *srcPtr, UInt8 *destPtr, IntOS wi
 	destPtr += 4 + dbpl;
 	if (hOfst < 0)
 	{
-		targetOfst += hOfst * 4;
 		loopX += hOfst + 1;
 		srcPtr += (-hOfst - 1) * 4;
 		destPtr -= 4;
 	}
 	else
 	{
-		targetOfst += hOfst * 4;
 		loopX -= hOfst;
 		destPtr += hOfst * 4;
 	}
 	if (vOfst < 0)
 	{
-		targetOfst += vOfst * dbpl;
 		loopY += vOfst + 1;
 		srcPtr += (-vOfst - 1) * sbpl;
 		destPtr -= dbpl;
 	}
 	else
 	{
-		targetOfst += vOfst * dbpl;
 		loopY -= vOfst;
 		destPtr += vOfst * dbpl;
 	}
@@ -95,7 +90,6 @@ extern "C" void GRFilter_ProcessLayer32H(UInt8 *srcPtr, UInt8 *destPtr, IntOS wi
 
 extern "C" void GRFilter_ProcessLayer32V(UInt8 *srcPtr, UInt8 *destPtr, IntOS width, IntOS height, IntOS sbpl, IntOS dbpl, IntOS level, IntOS hOfst, IntOS vOfst)
 {
-	IntOS targetOfst = 0;
 	IntOS loopX = width - 1;
 	IntOS loopY = height - 1;
 	IntOS sAdd;
@@ -106,27 +100,23 @@ extern "C" void GRFilter_ProcessLayer32V(UInt8 *srcPtr, UInt8 *destPtr, IntOS wi
 	destPtr += 4 + dbpl;
 	if (hOfst < 0)
 	{
-		targetOfst += hOfst * 4;
 		loopX += hOfst + 1;
 		srcPtr += (-hOfst - 1) * 4;
 		destPtr -= 4;
 	}
 	else
 	{
-		targetOfst += hOfst * 4;
 		loopX -= hOfst;
 		destPtr += hOfst * 4;
 	}
 	if (vOfst < 0)
 	{
-		targetOfst += vOfst * dbpl;
 		loopY += vOfst + 1;
 		srcPtr += (-vOfst - 1) * sbpl;
 		destPtr -= dbpl;
 	}
 	else
 	{
-		targetOfst += vOfst * dbpl;
 		loopY -= vOfst;
 		destPtr += vOfst * dbpl;
 	}
@@ -178,7 +168,6 @@ extern "C" void GRFilter_ProcessLayer32V(UInt8 *srcPtr, UInt8 *destPtr, IntOS wi
 
 extern "C" void GRFilter_ProcessLayer32HV(UInt8 *srcPtr, UInt8 *destPtr, IntOS width, IntOS height, IntOS sbpl, IntOS dbpl, IntOS level, IntOS hOfst, IntOS vOfst)
 {
-	IntOS targetOfst = 0;
 	IntOS loopX = width - 1;
 	IntOS loopY = height - 1;
 	IntOS sAdd;
@@ -189,27 +178,23 @@ extern "C" void GRFilter_ProcessLayer32HV(UInt8 *srcPtr, UInt8 *destPtr, IntOS w
 	destPtr += 4 + dbpl;
 	if (hOfst < 0)
 	{
-		targetOfst += hOfst * 4;
 		loopX += hOfst + 1;
 		srcPtr += (-hOfst - 1) * 4;
 		destPtr -= 4;
 	}
 	else
 	{
-		targetOfst += hOfst * 4;
 		loopX -= hOfst;
 		destPtr += hOfst * 4;
 	}
 	if (vOfst < 0)
 	{
-		targetOfst += vOfst * dbpl;
 		loopY += vOfst + 1;
 		srcPtr += (-vOfst - 1) * sbpl;
 		destPtr -= dbpl;
 	}
 	else
 	{
-		targetOfst += vOfst * dbpl;
 		loopY -= vOfst;
 		destPtr += vOfst * dbpl;
 	}
@@ -261,7 +246,6 @@ extern "C" void GRFilter_ProcessLayer32HV(UInt8 *srcPtr, UInt8 *destPtr, IntOS w
 
 extern "C" void GRFilter_ProcessLayer64H(UInt8 *srcPtr, UInt8 *destPtr, IntOS width, IntOS height, IntOS sbpl, IntOS dbpl, IntOS level, IntOS hOfst, IntOS vOfst)
 {
-	IntOS targetOfst = 0;
 	IntOS loopX = width - 1;
 	IntOS loopY = height - 1;
 	IntOS sAdd;
@@ -272,27 +256,23 @@ extern "C" void GRFilter_ProcessLayer64H(UInt8 *srcPtr, UInt8 *destPtr, IntOS wi
 	destPtr += 8 + dbpl;
 	if (hOfst < 0)
 	{
-		targetOfst += hOfst * 8;
 		loopX += hOfst + 1;
 		srcPtr += (-hOfst - 1) * 8;
 		destPtr -= 8;
 	}
 	else
 	{
-		targetOfst += hOfst * 8;
 		loopX -= hOfst;
 		destPtr += hOfst * 8;
 	}
 	if (vOfst < 0)
 	{
-		targetOfst += vOfst * dbpl;
 		loopY += vOfst + 1;
 		srcPtr += (-vOfst - 1) * sbpl;
 		destPtr -= dbpl;
 	}
 	else
 	{
-		targetOfst += vOfst * dbpl;
 		loopY -= vOfst;
 		destPtr += vOfst * dbpl;
 	}
@@ -344,7 +324,6 @@ extern "C" void GRFilter_ProcessLayer64H(UInt8 *srcPtr, UInt8 *destPtr, IntOS wi
 
 extern "C" void GRFilter_ProcessLayer64V(UInt8 *srcPtr, UInt8 *destPtr, IntOS width, IntOS height, IntOS sbpl, IntOS dbpl, IntOS level, IntOS hOfst, IntOS vOfst)
 {
-	IntOS targetOfst = 0;
 	IntOS loopX = width - 1;
 	IntOS loopY = height - 1;
 	IntOS sAdd;
@@ -355,27 +334,23 @@ extern "C" void GRFilter_ProcessLayer64V(UInt8 *srcPtr, UInt8 *destPtr, IntOS wi
 	destPtr += 8 + dbpl;
 	if (hOfst < 0)
 	{
-		targetOfst += hOfst * 8;
 		loopX += hOfst + 1;
 		srcPtr += (-hOfst - 1) * 8;
 		destPtr -= 8;
 	}
 	else
 	{
-		targetOfst += hOfst * 8;
 		loopX -= hOfst;
 		destPtr += hOfst * 8;
 	}
 	if (vOfst < 0)
 	{
-		targetOfst += vOfst * dbpl;
 		loopY += vOfst + 1;
 		srcPtr += (-vOfst - 1) * sbpl;
 		destPtr -= dbpl;
 	}
 	else
 	{
-		targetOfst += vOfst * dbpl;
 		loopY -= vOfst;
 		destPtr += vOfst * dbpl;
 	}
@@ -428,7 +403,6 @@ extern "C" void GRFilter_ProcessLayer64V(UInt8 *srcPtr, UInt8 *destPtr, IntOS wi
 
 extern "C" void GRFilter_ProcessLayer64HV(UInt8 *srcPtr, UInt8 *destPtr, IntOS width, IntOS height, IntOS sbpl, IntOS dbpl, IntOS level, IntOS hOfst, IntOS vOfst)
 {
-	IntOS targetOfst = 0;
 	IntOS loopX = width - 1;
 	IntOS loopY = height - 1;
 	IntOS sAdd;
@@ -439,27 +413,23 @@ extern "C" void GRFilter_ProcessLayer64HV(UInt8 *srcPtr, UInt8 *destPtr, IntOS w
 	destPtr += 8 + dbpl;
 	if (hOfst < 0)
 	{
-		targetOfst += hOfst * 8;
 		loopX += hOfst + 1;
 		srcPtr += (-hOfst - 1) * 8;
 		destPtr -= 8;
 	}
 	else
 	{
-		targetOfst += hOfst * 8;
 		loopX -= hOfst;
 		destPtr += hOfst * 8;
 	}
 	if (vOfst < 0)
 	{
-		targetOfst += vOfst * dbpl;
 		loopY += vOfst + 1;
 		srcPtr += (-vOfst - 1) * sbpl;
 		destPtr -= dbpl;
 	}
 	else
 	{
-		targetOfst += vOfst * dbpl;
 		loopY -= vOfst;
 		destPtr += vOfst * dbpl;
 	}

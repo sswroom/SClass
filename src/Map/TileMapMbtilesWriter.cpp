@@ -50,9 +50,9 @@ Map::TileMapMbtilesWriter::TileMapMbtilesWriter(Text::CStringNN fileName, Map::T
 
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr = Text::StrUIntOS(sbuff, minLev);
-		this->AddMetadata(CSTR("minzoom"), CSTRP(sbuff, sptr));
+		this->AddMetadata(CSTR("minzoom"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, maxLev);
-		this->AddMetadata(CSTR("maxzoom"), CSTRP(sbuff, sptr));
+		this->AddMetadata(CSTR("maxzoom"), CSTRZP(sbuff, sptr));
 
 		Text::StringBuilderUTF8 boundsStr;
 		boundsStr.AppendDouble(bounds.min.x);

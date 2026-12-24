@@ -238,10 +238,10 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				foundFiles = true;
 				sptr = Text::StrConcat(sbuff, cmdLines[j]);
 				i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
-				Text::CStringNN cstr = CSTRP(sbuff, sptr).Substring(i + 1);
+				Text::CStringNN cstr = CSTRZP(sbuff, sptr).Substring(i + 1);
 				if (cstr.IndexOf('*') != INVALID_INDEX || cstr.IndexOf('?') != INVALID_INDEX)
 				{
-					if (IO::Path::FindFile(CSTRP(sbuff, sptr)).SetTo(sess))
+					if (IO::Path::FindFile(CSTRZP(sbuff, sptr)).SetTo(sess))
 					{
 						while (IO::Path::FindNextFile(&sbuff[i + 1], sess, 0, pt, 0).SetTo(sptr))
 						{
@@ -255,7 +255,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 								sb.AppendC(UTF8STRC("Checking "));
 								sb.AppendP(&sbuff[i + 1], sptr);
 								console->WriteLine(sb.ToCString());
-								if (!IO::FileCheck::CreateCheck(CSTRP(sbuff, sptr), Crypto::Hash::HashType::MD5, progress, false).SetTo(thisChk))
+								if (!IO::FileCheck::CreateCheck(CSTRZP(sbuff, sptr), Crypto::Hash::HashType::MD5, progress, false).SetTo(thisChk))
 								{
 									SDEL_CLASS(fileChk);
 									showHelp = true;
@@ -284,7 +284,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				}
 				else
 				{
-					if (!IO::FileCheck::CreateCheck(CSTRP(sbuff, sptr), Crypto::Hash::HashType::MD5, progress, false).SetTo(thisChk))
+					if (!IO::FileCheck::CreateCheck(CSTRZP(sbuff, sptr), Crypto::Hash::HashType::MD5, progress, false).SetTo(thisChk))
 					{
 						SDEL_CLASS(fileChk);
 						showHelp = true;
@@ -345,7 +345,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		sptr = Text::StrUIntOS(sptr, cmdCnt);
 		*sptr++ = ')';
 		*sptr = 0;
-		console->WriteLine(CSTRP(sbuff, sptr));
+		console->WriteLine(CSTRZP(sbuff, sptr));
 	}
 	if (showHelp)
 	{

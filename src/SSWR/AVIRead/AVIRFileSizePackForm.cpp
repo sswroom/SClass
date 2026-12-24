@@ -70,7 +70,7 @@ void __stdcall SSWR::AVIRead::AVIRFileSizePackForm::OnMoveClicked(AnyType userOb
 		{
 			NN<SSWR::AVIRead::AVIRFileSizePackForm::MyFile> file;
 			UIntOS i;
-			IO::Path::CreateDirectory(CSTRP(sbuff, sptr2));
+			IO::Path::CreateDirectory(CSTRZP(sbuff, sptr2));
 			sptr = sptr2;
 			if (sptr[-1] != IO::Path::PATH_SEPERATOR)
 			{
@@ -84,7 +84,7 @@ void __stdcall SSWR::AVIRead::AVIRFileSizePackForm::OnMoveClicked(AnyType userOb
 				file = me->packList.GetItemNoCheck(i);
 				sptrEnd = file->GetName()->ConcatTo(sptr);
 				sptr2End = file->GetName()->ConcatTo(sptr2);
-				IO::FileUtil::MoveFile(CSTRP(sbuff2, sptr2End), CSTRP(sbuff, sptrEnd), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
+				IO::FileUtil::MoveFile(CSTRZP(sbuff2, sptr2End), CSTRZP(sbuff, sptrEnd), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
 			}
 
 			sptrEnd = sptr = me->txtDirName->GetText(sbuff).Or(sbuff);
@@ -99,7 +99,7 @@ void __stdcall SSWR::AVIRead::AVIRFileSizePackForm::OnMoveClicked(AnyType userOb
 					break;
 				}
 			}
-			me->txtDirName->SetText(CSTRP(sbuff, sptrEnd));
+			me->txtDirName->SetText(CSTRZP(sbuff, sptrEnd));
 		}
 	}
 	me->GenList();
@@ -163,13 +163,13 @@ void SSWR::AVIRead::AVIRFileSizePackForm::GenList()
 	UInt64 totalFileSize = 0;
 	this->filePath = Text::StrCopyNew(sbuff).Ptr();
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, fileSize).SetTo(sptr2))
 		{
 			if (pt == IO::Path::PathType::File)
 			{
-				NEW_CLASSNN(file, MyFile(CSTRP(sptr, sptr2), fileSize));
+				NEW_CLASSNN(file, MyFile(CSTRZP(sptr, sptr2), fileSize));
 				this->fileList.Add(file);
 				totalFileSize += fileSize;
 			}

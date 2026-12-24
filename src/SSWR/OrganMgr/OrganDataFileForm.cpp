@@ -65,7 +65,7 @@ void __stdcall SSWR::OrganMgr::OrganDataFileForm::OnStartTimeClicked(AnyType use
 		return;
 
 	sptr = dataFile->startTime.ToLocalTime().ToString(sbuff, "dd/MM/yyyy HH:mm:ss");
-	UI::Clipboard::SetString(me->GetHandle(), CSTRP(sbuff, sptr));
+	UI::Clipboard::SetString(me->GetHandle(), CSTRZP(sbuff, sptr));
 }
 
 void SSWR::OrganMgr::OrganDataFileForm::UpdateFileList()
@@ -86,9 +86,9 @@ void SSWR::OrganMgr::OrganDataFileForm::UpdateFileList()
 		dataFile = dataFiles->GetItemNoCheck(i);
 		k = this->lvFiles->AddItem(dataFile->oriFileName, dataFile);
 		sptr = dataFile->startTime.ToLocalTime().ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-		this->lvFiles->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		this->lvFiles->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		sptr = dataFile->endTime.ToLocalTime().ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-		this->lvFiles->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+		this->lvFiles->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		i++;
 	}
 }

@@ -295,7 +295,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::CFBFileAnalyse::GetFrame
 		{
 			UTF8Char nameBuff[48];
 			UnsafeArray<UTF8Char> nameEnd = Text::StrUIntOS(Text::StrConcatC(nameBuff, UTF8STRC("DIFAT Entry ")), i);
-			frame->AddUIntName(76 + i * 4, 4, CSTRP(nameBuff, nameEnd), ReadLUInt32(&buff[76 + i * 4]), SIDName(ReadLUInt32(&buff[76 + i * 4])));
+			frame->AddUIntName(76 + i * 4, 4, CSTRZP(nameBuff, nameEnd), ReadLUInt32(&buff[76 + i * 4]), SIDName(ReadLUInt32(&buff[76 + i * 4])));
 			i++;
 		}
 		if (frameInfo->size > 512)
@@ -319,7 +319,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::CFBFileAnalyse::GetFrame
 			if (entryType != 0 && nameSize >= 2 && nameSize <= 64 && (nameSize & 1) == 0)
 			{
 				nameEnd = Text::StrUTF16_UTF8C(nameBuff, (const UTF16Char*)&buff[entryOfst], (nameSize / 2) - 1);
-				frame->AddField(entryOfst, 64, CSTR("Directory Entry Name"), CSTRP(nameBuff, nameEnd));
+				frame->AddField(entryOfst, 64, CSTR("Directory Entry Name"), CSTRZP(nameBuff, nameEnd));
 			}
 			else
 			{
@@ -341,7 +341,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::CFBFileAnalyse::GetFrame
 			else
 			{
 				nameEnd = Data::Timestamp::FromFILETIME(&buff[entryOfst + 100], Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(nameBuff);
-				frame->AddHex64Name(entryOfst + 100, CSTR("Creation Time"), t, CSTRP(nameBuff, nameEnd));
+				frame->AddHex64Name(entryOfst + 100, CSTR("Creation Time"), t, CSTRZP(nameBuff, nameEnd));
 			}
 			t = ReadLUInt64(&buff[entryOfst + 108]);
 			if (t == 0)
@@ -351,7 +351,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::CFBFileAnalyse::GetFrame
 			else
 			{
 				nameEnd = Data::Timestamp::FromFILETIME(&buff[entryOfst + 108], Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(nameBuff);
-				frame->AddHex64Name(entryOfst + 108, CSTR("Modified Time"), t, CSTRP(nameBuff, nameEnd));
+				frame->AddHex64Name(entryOfst + 108, CSTR("Modified Time"), t, CSTRZP(nameBuff, nameEnd));
 			}
 			frame->AddUIntName(entryOfst + 116, 4, CSTR("Starting Sector Location"), ReadLUInt32(&buff[entryOfst + 116]), SIDName(ReadLUInt32(&buff[entryOfst + 116])));
 			frame->AddUInt64(entryOfst + 120, CSTR("Stream Size"), ReadLUInt64(&buff[entryOfst + 120]));
@@ -372,7 +372,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::CFBFileAnalyse::GetFrame
 			else
 				namePtr = Text::StrConcatC(nameBuff, UTF8STRC("Mini FAT Entry "));
 			UnsafeArray<UTF8Char> nameEnd = Text::StrUIntOS(namePtr, (UIntOS)frameInfo->sectorId * (frameInfo->size / 4) + i);
-			frame->AddUIntName(i * 4, 4, CSTRP(nameBuff, nameEnd), value, SIDName(value));
+			frame->AddUIntName(i * 4, 4, CSTRZP(nameBuff, nameEnd), value, SIDName(value));
 			i++;
 		}
 	}
@@ -384,7 +384,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::CFBFileAnalyse::GetFrame
 			UInt32 sid = ReadLUInt32(&buff[i * 4]);
 			UTF8Char nameBuff[48];
 			UnsafeArray<UTF8Char> nameEnd = Text::StrUIntOS(Text::StrConcatC(nameBuff, UTF8STRC("FAT Sector ID ")), i);
-			frame->AddUIntName(i * 4, 4, CSTRP(nameBuff, nameEnd), sid, SIDName(sid));
+			frame->AddUIntName(i * 4, 4, CSTRZP(nameBuff, nameEnd), sid, SIDName(sid));
 			i++;
 		}
 		frame->AddUIntName(frameInfo->size - 4, 4, CSTR("Next DIFAT Sector Location"), ReadLUInt32(&buff[frameInfo->size - 4]), SIDName(ReadLUInt32(&buff[frameInfo->size - 4])));

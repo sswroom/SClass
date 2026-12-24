@@ -175,7 +175,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedReverseGeocoderPL::SearchName(UnsafeArra
 			this->conn->ExecuteNonQuery(sql.ToCString());
 		}
 
-		addr = this->strMap.Get(CSTRP(buff, nnsptr));
+		addr = this->strMap.Get(CSTRZP(buff, nnsptr));
 		if (addr == 0)
 		{
 			NN<Text::String> s = Text::String::New(buff, (UIntOS)(nnsptr - buff));

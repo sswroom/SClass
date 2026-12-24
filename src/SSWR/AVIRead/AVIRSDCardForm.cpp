@@ -36,12 +36,12 @@ void __stdcall SSWR::AVIRead::AVIRSDCardForm::OnDevicesSelChg(AnyType userObj)
 		me->txtName->SetText(sdCard->GetName()->ToCString());
 		sdCard->GetCID(buff);
 		sptr = Text::StrHexBytes(sbuff, buff, 16, 0);
-		me->txtCID->SetText(CSTRP(sbuff, sptr));
+		me->txtCID->SetText(CSTRZP(sbuff, sptr));
 		sdCard->GetCSD(buff);
 		sptr = Text::StrHexBytes(sbuff, buff, 16, 0);
-		me->txtCSD->SetText(CSTRP(sbuff, sptr));
+		me->txtCSD->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, sdCard->GetManufacturerID());
-		me->txtMID->SetText(CSTRP(sbuff, sptr));
+		me->txtMID->SetText(CSTRZP(sbuff, sptr));
 		WriteMInt16(sbuff, sdCard->GetOEMID());
 		if (sbuff[0] >= 'A' && sbuff[0] <= 'z' && sbuff[1] >= 'A' && sbuff[1] <= 'z')
 		{
@@ -51,35 +51,35 @@ void __stdcall SSWR::AVIRead::AVIRSDCardForm::OnDevicesSelChg(AnyType userObj)
 		else
 		{
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), sdCard->GetOEMID());
-			me->txtOID->SetText(CSTRP(sbuff, sptr));
+			me->txtOID->SetText(CSTRZP(sbuff, sptr));
 		}
 		sptr = (UTF8Char*)sdCard->GetProductName((Char*)sbuff);
-		me->txtProductName->SetText(CSTRP(sbuff, sptr));
+		me->txtProductName->SetText(CSTRZP(sbuff, sptr));
 		buff[0] = sdCard->GetProductRevision();
 		sptr = Text::StrUInt16(sbuff, (UInt8)(buff[0] >> 4));
 		*sptr++ = '.';
 		sptr = Text::StrUInt16(sptr, buff[0] & 15);
-		me->txtProductRevision->SetText(CSTRP(sbuff, sptr));
+		me->txtProductRevision->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal32(sbuff, sdCard->GetSerialNo());
-		me->txtSerialNo->SetText(CSTRP(sbuff, sptr));
+		me->txtSerialNo->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, sdCard->GetManufacturingYear());
 		*sptr++ = '/';
 		sptr = Text::StrUInt16(sptr, sdCard->GetManufacturingMonth());
-		me->txtManuDate->SetText(CSTRP(sbuff, sptr));
+		me->txtManuDate->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, sdCard->GetCSDVersion());
-		me->txtCSDVersion->SetText(CSTRP(sbuff, sptr));
+		me->txtCSDVersion->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt64(sbuff, sdCard->GetMaxTranRate());
-		me->txtTranRate->SetText(CSTRP(sbuff, sptr));
+		me->txtTranRate->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, sdCard->GetCardCmdClass());
-		me->txtCardCmdClass->SetText(CSTRP(sbuff, sptr));
+		me->txtCardCmdClass->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt64(sbuff, sdCard->GetCardCapacity());
-		me->txtCapacity->SetText(CSTRP(sbuff, sptr));
+		me->txtCapacity->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
 IntOS __stdcall SSWR::AVIRead::AVIRSDCardForm::ItemCompare(NN<IO::SDCardInfo> item1, NN<IO::SDCardInfo> item2)
 {
-	return item1->GetName()->CompareTo(item1->GetName());
+	return item1->GetName()->CompareToZ(item2->GetName());
 }
 
 SSWR::AVIRead::AVIRSDCardForm::AVIRSDCardForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core) : UI::GUIForm(parent, 1024, 768, ui)
@@ -181,7 +181,7 @@ SSWR::AVIRead::AVIRSDCardForm::AVIRSDCardForm(Optional<UI::GUIClientControl> par
 		sptr = Text::StrUIntOS(sbuff, i);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(" - "));
 		sptr = sdCard->GetName()->ConcatTo(sptr);
-		this->lbDevices->AddItem(CSTRP(sbuff, sptr), sdCard);
+		this->lbDevices->AddItem(CSTRZP(sbuff, sptr), sdCard);
 		i++;
 	}
 }

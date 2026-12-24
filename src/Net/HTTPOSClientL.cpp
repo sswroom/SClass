@@ -316,7 +316,7 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 			this->svrAddr.addrType = Net::AddrType::IPv4;
 			WriteNUInt32(this->svrAddr.addr, Net::SocketUtil::GetIPAddr(CSTR("127.0.0.1")));
 		}
-		else if (!clif->GetSocketFactory()->DNSResolveIP(CSTRP(svrname, svrnameEnd), this->svrAddr))
+		else if (!clif->GetSocketFactory()->DNSResolveIP(CSTRZP(svrname, svrnameEnd), this->svrAddr))
 		{
 			this->writing = true;
 			this->canWrite = false;

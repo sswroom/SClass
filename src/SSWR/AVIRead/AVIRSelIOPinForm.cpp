@@ -142,7 +142,7 @@ SSWR::AVIRead::AVIRSelIOPinForm::AVIRSelIOPinForm(Optional<UI::GUIClientControl>
 		{
 			currPort = (Int32)i;
 			sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("GPIO")), currPort);
-			this->cboGPIO->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)currPort);
+			this->cboGPIO->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)currPort);
 			i++;
 		}
 		if (j > 0)
@@ -159,7 +159,7 @@ SSWR::AVIRead::AVIRSelIOPinForm::AVIRSelIOPinForm(Optional<UI::GUIClientControl>
 	{
 		currPort = ports->GetItem(i);
 		sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("VirtualIOPin")), currPort);
-		this->cboVirtualPin->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)currPort);
+		this->cboVirtualPin->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)currPort);
 		i++;
 	}
 	if (j > 0)

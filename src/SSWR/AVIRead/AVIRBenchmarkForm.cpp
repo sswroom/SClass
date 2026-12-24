@@ -79,9 +79,9 @@ void SSWR::AVIRead::AVIRBenchmarkForm::StartTest(UIntOS startSize, UIntOS buffSi
 				Double rate = (Double)(currSize * (UInt64)loopCnt) / t * 2.0;
 
 				sptr = ByteDisp(sbuff, currSize);
-				i = this->lvCopy->AddItem(CSTRP(sbuff, sptr), 0);
+				i = this->lvCopy->AddItem(CSTRZP(sbuff, sptr), 0);
 				sptr = Text::StrDoubleFmt(sbuff, rate, "0.0");
-				this->lvCopy->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				this->lvCopy->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 				result = MemAllocNN(SSWR::AVIRead::AVIRBenchmarkForm::TestResult);
 				result->tt = TT_COPY;
@@ -119,9 +119,9 @@ void SSWR::AVIRead::AVIRBenchmarkForm::StartTest(UIntOS startSize, UIntOS buffSi
 				Double rate = (Double)(currSize * (UInt64)loopCnt) / t;
 
 				sptr = ByteDisp(sbuff, currSize);
-				i = this->lvWrite->AddItem(CSTRP(sbuff, sptr), 0);
+				i = this->lvWrite->AddItem(CSTRZP(sbuff, sptr), 0);
 				sptr = Text::StrDoubleFmt(sbuff, rate, "0.0");
-				this->lvWrite->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				this->lvWrite->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 				result = MemAllocNN(SSWR::AVIRead::AVIRBenchmarkForm::TestResult);
 				result->tt = TT_WRITE;
@@ -159,9 +159,9 @@ void SSWR::AVIRead::AVIRBenchmarkForm::StartTest(UIntOS startSize, UIntOS buffSi
 				Double rate = (Double)(currSize * (UInt64)loopCnt) / t;
 
 				sptr = ByteDisp(sbuff, currSize);
-				i = this->lvRead->AddItem(CSTRP(sbuff, sptr), 0);
+				i = this->lvRead->AddItem(CSTRZP(sbuff, sptr), 0);
 				sptr = Text::StrDoubleFmt(sbuff, rate, "0.0");
-				this->lvRead->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				this->lvRead->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 				result = MemAllocNN(SSWR::AVIRead::AVIRBenchmarkForm::TestResult);
 				result->tt = TT_READ;
@@ -415,7 +415,7 @@ SSWR::AVIRead::AVIRBenchmarkForm::AVIRBenchmarkForm(Optional<UI::GUIClientContro
 	IO::SystemInfo sysInfo;
 	if (sysInfo.GetPlatformName(sbuff).SetTo(sptr))
 	{
-		this->txtPlatform->SetText(CSTRP(sbuff, sptr));
+		this->txtPlatform->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -424,7 +424,7 @@ SSWR::AVIRead::AVIRBenchmarkForm::AVIRBenchmarkForm(Optional<UI::GUIClientContro
 	Manage::CPUInfo cpu;
 	if (cpu.GetCPUName(sbuff).SetTo(sptr))
 	{
-		this->txtCPU->SetText(CSTRP(sbuff, sptr));
+		this->txtCPU->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -446,13 +446,13 @@ SSWR::AVIRead::AVIRBenchmarkForm::AVIRBenchmarkForm(Optional<UI::GUIClientContro
 		this->lvRAM->SetSubItem(k, 2, Text::String::OrEmpty(ram->partNo));
 		this->lvRAM->SetSubItem(k, 3, Text::String::OrEmpty(ram->sn));
 		sptr = Text::StrUIntOS(sbuff, ram->defSpdMHz);
-		this->lvRAM->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+		this->lvRAM->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, ram->confSpdMHz);
-		this->lvRAM->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+		this->lvRAM->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ram->dataWidth);
-		this->lvRAM->SetSubItem(k, 6, CSTRP(sbuff, sptr));
+		this->lvRAM->SetSubItem(k, 6, CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ram->totalWidth);
-		this->lvRAM->SetSubItem(k, 7, CSTRP(sbuff, sptr));
+		this->lvRAM->SetSubItem(k, 7, CSTRZP(sbuff, sptr));
 		if (ram->memorySize == 0)
 		{
 			sptr = Text::StrUInt64(sbuff, ram->memorySize);
@@ -469,7 +469,7 @@ SSWR::AVIRead::AVIRBenchmarkForm::AVIRBenchmarkForm(Optional<UI::GUIClientContro
 		{
 			sptr = Text::StrConcatC(Text::StrUInt64(sbuff, ram->memorySize / 1073741824), UTF8STRC("KB"));
 		}
-		this->lvRAM->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+		this->lvRAM->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 		i++;
 	}
 	sysInfo.FreeRAMInfo(ramList);

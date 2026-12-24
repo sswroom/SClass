@@ -82,7 +82,7 @@ void Media::Batch::BatchResizer::ImageOutput(NN<Media::ImageList> imgList, Text:
 
 		succ = true;
 		sptr = imgList->GetSourceName(sbuff);
-		Media::ImageList newImgList(CSTRP(sbuff, sptr));
+		Media::ImageList newImgList(CSTRZP(sbuff, sptr));
 		j = 0;
 		k = imgList->GetCount();
 		while (j < k)

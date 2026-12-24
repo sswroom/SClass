@@ -13,7 +13,7 @@ void __stdcall SSWR::AVIRead::AVIRGISLineForm::OnThickChanged(AnyType userObj, U
 	NN<SSWR::AVIRead::AVIRGISLineForm> me = userObj.GetNN<SSWR::AVIRead::AVIRGISLineForm>();
 	me->lineThick = UIntOS2Double(newPos) * 0.1;
 	sptr = Text::StrDouble(sbuff, me->lineThick);
-	me->lblThickV->SetText(CSTRP(sbuff, sptr));
+	me->lblThickV->SetText(CSTRZP(sbuff, sptr));
 	me->UpdatePreview();
 }
 
@@ -97,7 +97,7 @@ SSWR::AVIRead::AVIRGISLineForm::AVIRGISLineForm(Optional<UI::GUIClientControl> p
 	this->hsbThick->SetRect(104, 4, 150, 20, false);
 	this->hsbThick->HandlePosChanged(OnThickChanged, this);
 	sptr = Text::StrDouble(sbuff, this->lineThick);
-	this->lblThickV = ui->NewLabel(this->pnlMain, CSTRP(sbuff, sptr));
+	this->lblThickV = ui->NewLabel(this->pnlMain, CSTRZP(sbuff, sptr));
 	this->lblThickV->SetRect(254, 4, 100, 23, false);
 	this->lblColor = ui->NewLabel(this->pnlMain, CSTR("Color"));
 	this->lblColor->SetRect(4, 28, 100, 23, false);

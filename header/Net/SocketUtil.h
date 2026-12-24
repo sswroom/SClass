@@ -41,11 +41,11 @@ namespace Net
 		static UnsafeArray<UTF8Char> GetIPv4Name(UnsafeArray<UTF8Char> buff, UInt32 ip, UInt16 port);
 		static UnsafeArray<WChar> GetIPv4Name(UnsafeArray<WChar> buff, UInt32 ip, UInt16 port);
 		static UInt32 GetIPAddr(UnsafeArray<const WChar> ipName);
-		static UInt32 GetIPAddr(Text::CStringNN ipName);
+		static UInt32 GetIPAddr(Text::CStringNZ ipName);
 		static UInt32 GetDefNetMaskv4(UInt32 ip);
 		static void SetAddrInfoV4(NN<AddressInfo> addr, UInt32 ipv4);
 		static void SetAddrInfoV6(NN<AddressInfo> addr, UnsafeArray<const UInt8> ipv6, Int32 zid);
-		static Bool SetAddrInfo(NN<AddressInfo> addr, Text::CStringNN ipName);
+		static Bool SetAddrInfo(NN<AddressInfo> addr, Text::CStringNZ ipName);
 		static void SetAddrInfoAnyV6(NN<AddressInfo> addr);
 		static void SetAddrInfoMAC(NN<AddressInfo> addr, UnsafeArray<const UInt8> mac);
 		static UInt32 CalcCliId(NN<const AddressInfo> addr);

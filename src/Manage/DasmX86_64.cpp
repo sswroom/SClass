@@ -19435,7 +19435,7 @@ Manage::DasmX86_64::~DasmX86_64()
 	MemFreeArr(this->codes0f3a);
 }
 
-Text::CStringNN Manage::DasmX86_64::GetHeader(Bool fullRegs) const
+Text::CStringZ Manage::DasmX86_64::GetHeader(Bool fullRegs) const
 {
 	if (fullRegs)
 	{
@@ -19638,7 +19638,7 @@ Bool Manage::DasmX86_64::Disasm64In(NN<Text::StringBuilderUTF8> outStr, Optional
 		sess.sbuff = sbuff;
 		Bool ret = this->codes[sess.memReader->ReadMemUInt8(sess.regs.rip)](sess);
 		UIntOS sbuffLen = Text::StrCharCnt(sbuff);
-		console.Write(Text::CStringNN(sbuff, sbuffLen));
+		console.Write(Text::CStringZ(sbuff, sbuffLen));
 		outStr->AppendC(sbuff, sbuffLen);
 		if (!ret)
 		{

@@ -19,9 +19,9 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	{
 		val->Factorial(i);
 		sptr = Text::StrConcatC(Text::StrUIntOS(sbuff, i), UTF8STRC("! = "));
-		console->Write(CSTRP(sbuff, sptr));
+		console->Write(CSTRZP(sbuff, sptr));
 		sptr = val->ToString(sbuff);
-		console->WriteLine(CSTRP(sbuff, sptr));
+		console->WriteLine(CSTRZP(sbuff, sptr));
 		i++;
 	}
 	val.Delete();

@@ -99,7 +99,7 @@ Bool SSWR::AVIRead::AVIRBluetoothLogForm::LogFileStore()
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("BTDevLog.txt"));
-	return this->btLog.StoreFile(CSTRP(sbuff, sptr));
+	return this->btLog.StoreFile(CSTRZP(sbuff, sptr));
 }
 
 void SSWR::AVIRead::AVIRBluetoothLogForm::LogUIUpdate()
@@ -131,7 +131,7 @@ void SSWR::AVIRead::AVIRBluetoothLogForm::LogUIUpdate()
 		else
 		{
 			sptr = Text::StrHexBytes(sbuff, log->mac, 6, ':');
-			l = this->lvContent->AddItem(CSTRP(sbuff, sptr), log);
+			l = this->lvContent->AddItem(CSTRZP(sbuff, sptr), log);
 			this->lvContent->SetSubItem(l, 1, IO::BTScanLog::RadioTypeGetName(log->radioType));
 			this->lvContent->SetSubItem(l, 2, IO::BTScanLog::AddressTypeGetName(log->addrType));
 			if (log->addrType == IO::BTScanLog::AT_RANDOM)
@@ -166,7 +166,7 @@ void SSWR::AVIRead::AVIRBluetoothLogForm::LogUIUpdate()
 			if (log->name.SetTo(s))
 				this->lvContent->SetSubItem(l, 4, s);
 			sptr = Text::StrInt32(sbuff, log->txPower);
-			this->lvContent->SetSubItem(l, 5, CSTRP(sbuff, sptr));
+			this->lvContent->SetSubItem(l, 5, CSTRZP(sbuff, sptr));
 			if (log->company == 0)
 			{
 				this->lvContent->SetSubItem(l, 6, CSTR("-"));
@@ -184,7 +184,7 @@ void SSWR::AVIRead::AVIRBluetoothLogForm::LogUIUpdate()
 				}
 			}
 			sptr = Text::StrInt32(sbuff, log->measurePower);
-			this->lvContent->SetSubItem(l, 7, CSTRP(sbuff, sptr));
+			this->lvContent->SetSubItem(l, 7, CSTRZP(sbuff, sptr));
 		}
 
 		i++;
@@ -242,7 +242,7 @@ SSWR::AVIRead::AVIRBluetoothLogForm::AVIRBluetoothLogForm(Optional<UI::GUIClient
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("BTDevLog.txt"));
-	this->btLog.LoadFile(CSTRP(sbuff, sptr));
+	this->btLog.LoadFile(CSTRZP(sbuff, sptr));
 	this->LogUIUpdate();
 }
 

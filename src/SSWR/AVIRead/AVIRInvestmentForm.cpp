@@ -501,7 +501,7 @@ void __stdcall SSWR::AVIRead::AVIRInvestmentForm::OnPriceSelChg(AnyType userObj)
 				*sptr++ = '/';
 				sptr = CURRENCYSTR(curr->c).ConcatTo(sptr);
 			}
-			me->txtPriceItem->SetText(CSTRP(sbuff, sptr));
+			me->txtPriceItem->SetText(CSTRZP(sbuff, sptr));
 			me->txtPriceDiv->SetText(CSTR("0"));
 			Double val;
 			IntOS i = curr->tsList.SortedIndexOf(ts);
@@ -513,7 +513,7 @@ void __stdcall SSWR::AVIRead::AVIRInvestmentForm::OnPriceSelChg(AnyType userObj)
 					val = 1 / val;
 				}
 				sptr = Text::StrDouble(sbuff, val);
-				me->txtPriceValue->SetText(CSTRP(sbuff, sptr));
+				me->txtPriceValue->SetText(CSTRZP(sbuff, sptr));
 			}
 			else if (i < -1)
 			{
@@ -523,7 +523,7 @@ void __stdcall SSWR::AVIRead::AVIRInvestmentForm::OnPriceSelChg(AnyType userObj)
 					val = 1 / val;
 				}
 				sptr = Text::StrDouble(sbuff, val);
-				me->txtPriceValue->SetText(CSTRP(sbuff, sptr));
+				me->txtPriceValue->SetText(CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -538,14 +538,14 @@ void __stdcall SSWR::AVIRead::AVIRInvestmentForm::OnPriceSelChg(AnyType userObj)
 			if (i >= 0)
 			{
 				sptr = Text::StrDouble(sbuff, ass->valList.GetItem((UIntOS)i));
-				me->txtPriceValue->SetText(CSTRP(sbuff, sptr));
+				me->txtPriceValue->SetText(CSTRZP(sbuff, sptr));
 				sptr = Text::StrDouble(sbuff, ass->divList.GetItem((UIntOS)i));
-				me->txtPriceDiv->SetText(CSTRP(sbuff, sptr));
+				me->txtPriceDiv->SetText(CSTRZP(sbuff, sptr));
 			}
 			else if (i < -1)
 			{
 				sptr = Text::StrDouble(sbuff, ass->valList.GetItem((UIntOS)(-i - 2)));
-				me->txtPriceValue->SetText(CSTRP(sbuff, sptr));
+				me->txtPriceValue->SetText(CSTRZP(sbuff, sptr));
 				me->txtPriceDiv->SetText(CSTR("0"));
 			}
 			else
@@ -654,7 +654,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::UpdateMonthly(NN<Data::Invest::Investmen
 	while (startYear <= endYear)
 	{
 		sptr = Text::StrInt32(sbuff, startYear);
-		k = this->cboMonthlyYear->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)startYear);
+		k = this->cboMonthlyYear->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)startYear);
 		if (startYear == endYear)
 		{
 			this->cboMonthlyYear->SetSelectedIndex(k);
@@ -668,7 +668,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::UpdateMonthly(NN<Data::Invest::Investmen
 	while (i <= j)
 	{
 		sptr = Text::StrUIntOS(sbuff, i);
-		k = this->cboMonthlyMonth->AddItem(CSTRP(sbuff, sptr), (void*)i);
+		k = this->cboMonthlyMonth->AddItem(CSTRZP(sbuff, sptr), (void*)i);
 		if (i == tv.month)
 		{
 			this->cboMonthlyMonth->SetSelectedIndex(k);
@@ -692,7 +692,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::UpdateYearly(NN<Data::Invest::Investment
 	while (startYear <= endYear)
 	{
 		sptr = Text::StrInt32(sbuff, startYear);
-		k = this->cboYearlyYear->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)startYear);
+		k = this->cboYearlyYear->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)startYear);
 		if (startYear == endYear)
 		{
 			this->cboYearlyYear->SetSelectedIndex(k);
@@ -717,8 +717,8 @@ void SSWR::AVIRead::AVIRInvestmentForm::UpdatePriceDate(NN<Data::Invest::Investm
 		if (wd != Data::DateTimeUtil::Weekday::Saturday && wd != Data::DateTimeUtil::Weekday::Sunday)
 		{
 			sptr = date.ToString(sbuff, "yyyy-MM-dd");
-			this->lvPrice->AddColumn(CSTRP(sbuff, sptr), 80);
-			this->cboPriceDate->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)date.GetTotalDays());
+			this->lvPrice->AddColumn(CSTRZP(sbuff, sptr), 80);
+			this->cboPriceDate->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)date.GetTotalDays());
 		}
 		date = date.AddDay(1);
 	}
@@ -757,7 +757,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::UpdatePriceTable(NN<Data::Invest::Invest
 				*sptr++ = '/';
 				sptr = CURRENCYSTR(curr->c).ConcatTo(sptr);
 			}
-			UIntOS k = this->lvPrice->AddItem(CSTRP(sbuff, sptr), curr);
+			UIntOS k = this->lvPrice->AddItem(CSTRZP(sbuff, sptr), curr);
 			UIntOS l = 1;
 			
 			date = today.AddDay(-7);
@@ -776,7 +776,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::UpdatePriceTable(NN<Data::Invest::Invest
 							val = 1 / val;
 						}
 						sptr = Text::StrDouble(sbuff, val);
-						this->lvPrice->SetSubItem(k, l, CSTRP(sbuff, sptr));
+						this->lvPrice->SetSubItem(k, l, CSTRZP(sbuff, sptr));
 					}
 					l++;
 				}
@@ -808,7 +808,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::UpdatePriceTable(NN<Data::Invest::Invest
 					{
 						Double val = ass->valList.GetItem((UIntOS)si);
 						sptr = Text::StrDouble(sbuff, val);
-						this->lvPrice->SetSubItem(k, l, CSTRP(sbuff, sptr));
+						this->lvPrice->SetSubItem(k, l, CSTRZP(sbuff, sptr));
 					}
 					l++;
 				}
@@ -832,7 +832,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 	{
 		sptr = Text::StrDoubleGDP(sbuff, curr->current, 3, 0, dp);
 	}
-	this->txtCurrencyCurr->SetText(CSTRP(sbuff, sptr));
+	this->txtCurrencyCurr->SetText(CSTRZP(sbuff, sptr));
 	this->lvCurrencyTrade->ClearItems();
 	this->lvCurrencyTotal->ClearItems();
 	Double val = 0;
@@ -853,9 +853,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 		i++;
 	}
 	sptr = Text::StrDoubleGDP(sbuff, val, 3, 0, dp);
-	this->txtCurrencyTotal->SetText(CSTRP(sbuff, sptr));
+	this->txtCurrencyTotal->SetText(CSTRZP(sbuff, sptr));
 	k = this->lvCurrencyTotal->AddItem(CURRENCYSTR(curr->c), 0);
-	this->lvCurrencyTotal->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+	this->lvCurrencyTotal->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 	totalVal += val;
 	NN<Data::Invest::InvestmentManager> mgr;
 	if (this->mgr.SetTo(mgr))
@@ -863,12 +863,12 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 		UIntOS refDP = Data::Currency::GetDecimal(mgr->GetRefCurrency());
 		if (curr->c == mgr->GetRefCurrency())
 		{
-			this->txtCurrencyValue->SetText(CSTRP(sbuff, sptr));
+			this->txtCurrencyValue->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
 			sptr = Text::StrDoubleGDP(sbuff, val / curr->current, 3, 0, refDP);
-			this->txtCurrencyValue->SetText(CSTRP(sbuff, sptr));
+			this->txtCurrencyValue->SetText(CSTRZP(sbuff, sptr));
 
 			Double totalAmount = 0;
 			Double refAmount = 0;
@@ -895,9 +895,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 						if (curr->c == mgr->GetLocalCurrency())
 						{
 							sptr = t->tranBeginDate.ToString(sbuff, "yyyy-MM-dd");
-							k = this->lvCurrencyTrade->AddItem(CSTRP(sbuff, sptr), 0);
+							k = this->lvCurrencyTrade->AddItem(CSTRZP(sbuff, sptr), 0);
 							sptr = Text::StrDoubleGDP(sbuff, t->amount, 3, 0, dp);
-							this->lvCurrencyTrade->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+							this->lvCurrencyTrade->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 							if (t->amount >= 0)
 							{
 								Double a = refAmount * t->amount / totalAmount;
@@ -911,9 +911,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 								{
 									sptr = Text::StrDouble(sbuff, t->amount / a);
 								}
-								this->lvCurrencyTrade->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+								this->lvCurrencyTrade->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 								sptr = Text::StrDoubleGDP(sbuff, a, 3, 0, refDP);
-								this->lvCurrencyTrade->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+								this->lvCurrencyTrade->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 							}
 							else
 							{
@@ -927,17 +927,17 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 								{
 									sptr = Text::StrDouble(sbuff, t->cost);
 								}
-								this->lvCurrencyTrade->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+								this->lvCurrencyTrade->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 								sptr = Text::StrDoubleGDP(sbuff, t->amount / t->cost, 3, 0, refDP);
-								this->lvCurrencyTrade->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+								this->lvCurrencyTrade->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 							}
 						}
 						else
 						{
 							sptr = t->tranBeginDate.ToString(sbuff, "yyyy-MM-dd");
-							k = this->lvCurrencyTrade->AddItem(CSTRP(sbuff, sptr), 0);
+							k = this->lvCurrencyTrade->AddItem(CSTRZP(sbuff, sptr), 0);
 							sptr = Text::StrDoubleGDP(sbuff, t->amount, 3, 0, dp);
-							this->lvCurrencyTrade->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+							this->lvCurrencyTrade->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 							if (t->amount < 0)
 							{
 								Double a = refAmount * t->amount / totalAmount;
@@ -951,9 +951,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 								{
 									sptr = Text::StrDouble(sbuff, t->amount / a);
 								}
-								this->lvCurrencyTrade->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+								this->lvCurrencyTrade->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 								sptr = Text::StrDoubleGDP(sbuff, a, 3, 0, refDP);
-								this->lvCurrencyTrade->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+								this->lvCurrencyTrade->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 							}
 							else
 							{
@@ -967,9 +967,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 								{
 									sptr = Text::StrDouble(sbuff, t->cost);
 								}
-								this->lvCurrencyTrade->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+								this->lvCurrencyTrade->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 								sptr = Text::StrDoubleGDP(sbuff, t->amount / t->cost, 3, 0, refDP);
-								this->lvCurrencyTrade->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+								this->lvCurrencyTrade->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 							}
 						}
 					}
@@ -980,7 +980,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 			{
 				k = this->lvCurrencyTrade->AddItem(CSTR("Total"), 0);
 				sptr = Text::StrDoubleGDP(sbuff, totalAmount, 3, 0, dp);
-				this->lvCurrencyTrade->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				this->lvCurrencyTrade->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 				if (curr->invert)
 				{
 					sptr = Text::StrDouble(sbuff, refAmount / totalAmount);
@@ -989,15 +989,15 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 				{
 					sptr = Text::StrDouble(sbuff, totalAmount / refAmount);
 				}
-				this->lvCurrencyTrade->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+				this->lvCurrencyTrade->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrDoubleGDP(sbuff, refAmount, 3, 0, refDP);
-				this->lvCurrencyTrade->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+				this->lvCurrencyTrade->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 			}
 			else
 			{
 				k = this->lvCurrencyTrade->AddItem(CSTR("Total"), 0);
 				sptr = Text::StrDoubleGDP(sbuff, totalAmount, 3, 0, dp);
-				this->lvCurrencyTrade->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				this->lvCurrencyTrade->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 				if (curr->invert)
 				{
 					sptr = Text::StrDouble(sbuff, refAmount / totalAmount);
@@ -1006,9 +1006,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 				{
 					sptr = Text::StrDouble(sbuff, totalAmount / refAmount);
 				}
-				this->lvCurrencyTrade->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+				this->lvCurrencyTrade->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrDoubleGDP(sbuff, refAmount, 3, 0, refDP);
-				this->lvCurrencyTrade->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+				this->lvCurrencyTrade->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 			}
 		}
 		i = 0;
@@ -1029,7 +1029,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 				if (ass->valList.GetCount() > 0)
 				{
 					sptr = Text::StrDoubleGDP(sbuff, thisTotal * ass->valList.GetItem(ass->valList.GetCount() - 1), 3, 0, dp);
-					this->lvCurrencyTotal->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+					this->lvCurrencyTotal->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 					totalVal += thisTotal * ass->valList.GetItem(ass->valList.GetCount() - 1);
 				}
 			}
@@ -1037,7 +1037,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 		}
 	}
 	sptr = Text::StrDoubleGDP(sbuff, totalVal, 3, 0, dp);
-	this->txtCurrencyTotalValue->SetText(CSTRP(sbuff, sptr));
+	this->txtCurrencyTotalValue->SetText(CSTRZP(sbuff, sptr));
 	this->lvCurrencyHist->ClearItems();
 	i = 0;
 	j = curr->tsList.GetCount();
@@ -1048,7 +1048,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 	while (i < j)
 	{
 		sptr = curr->tsList.GetItem(i).ToString(sbuff, "yyyy-MM-dd");
-		k = this->lvCurrencyHist->AddItem(CSTRP(sbuff, sptr), 0);
+		k = this->lvCurrencyHist->AddItem(CSTRZP(sbuff, sptr), 0);
 		if (curr->invert)
 		{
 			sptr = Text::StrDouble(sbuff, 1 / curr->valList.GetItem(i));
@@ -1057,7 +1057,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayCurrency(NN<Data::Invest::Currenc
 		{
 			sptr = Text::StrDouble(sbuff, curr->valList.GetItem(i));
 		}
-		this->lvCurrencyHist->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		this->lvCurrencyHist->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		i++;
 	}
 	this->DisplayCurrencyImg(curr);
@@ -1143,7 +1143,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 	this->txtAssetsFullName->SetText(ass->fullName->ToCString());
 	this->txtAssetsCurrency->SetText(CURRENCYSTR(ass->currency));
 	sptr = Text::StrDouble(sbuff, ass->current);
-	this->txtAssetsCurrent->SetText(CSTRP(sbuff, sptr));
+	this->txtAssetsCurrent->SetText(CSTRZP(sbuff, sptr));
 	Double total = 0;
 	i = 0;
 	j = ass->trades.GetCount();
@@ -1154,9 +1154,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 		i++;
 	}
 	sptr = Text::StrDouble(sbuff, total);
-	this->txtAssetsAmount->SetText(CSTRP(sbuff, sptr));
+	this->txtAssetsAmount->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, ass->current * total);
-	this->txtAssetsValue->SetText(CSTRP(sbuff, sptr));
+	this->txtAssetsValue->SetText(CSTRZP(sbuff, sptr));
 	this->lvAssetsHist->ClearItems();
 	i = 0;
 	j = ass->tsList.GetCount();
@@ -1175,11 +1175,11 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 		{
 			sptr = ts.ToString(sbuff, "yyyy-MM-dd HH:mm");
 		}
-		k = this->lvAssetsHist->AddItem(CSTRP(sbuff, sptr), 0);
+		k = this->lvAssetsHist->AddItem(CSTRZP(sbuff, sptr), 0);
 		sptr = Text::StrDouble(sbuff, ass->valList.GetItem(i));
-		this->lvAssetsHist->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		this->lvAssetsHist->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, ass->divList.GetItem(i));
-		this->lvAssetsHist->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+		this->lvAssetsHist->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		i++;
 	}
 	
@@ -1230,7 +1230,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 			if (t->amount > 0)
 			{
 				sptr = t->tranBeginDate.ToString(sbuff, "yyyy-MM-dd");
-				this->lvAssetsTrade->AddColumn(CSTRP(sbuff, sptr), 70);
+				this->lvAssetsTrade->AddColumn(CSTRZP(sbuff, sptr), 70);
 				summ[k].trade = t;
 				summ[k].endDate = nullptr;
 				summ[k].amountLeft = t->amount;
@@ -1292,12 +1292,12 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 		if (totalAmount > 0)
 		{
 			sptr = Text::StrDoubleGDP(sbuff, totalCost / totalAmount, 0, 0, 4);
-			this->lvAssetsTrade->SetSubItem(2, 1, CSTRP(sbuff, sptr));
+			this->lvAssetsTrade->SetSubItem(2, 1, CSTRZP(sbuff, sptr));
 		}
 		this->lvAssetsTrade->AddItem(CSTR("Curr Units"), 0);
 		this->lvAssetsTrade->SetSubItem(3, 2, CSTR("Units"));
 		sptr = Text::StrDouble(sbuff, totalAmount);
-		this->lvAssetsTrade->SetSubItem(3, 1, CSTRP(sbuff, sptr));
+		this->lvAssetsTrade->SetSubItem(3, 1, CSTRZP(sbuff, sptr));
 		this->lvAssetsTrade->AddItem(CSTR("Current Price"), 0);
 		this->lvAssetsTrade->SetSubItem(4, 2, CSTR("Home Price"));
 		this->lvAssetsTrade->AddItem(CSTR(""), 0);
@@ -1306,16 +1306,16 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 		while (i < buyCnt)
 		{
 			sptr = summ[i].trade->tranBeginDate.ToString(sbuff, "yyyy-MM-dd");
-			this->lvAssetsTrade->SetSubItem(0, 3 + i, CSTRP(sbuff, sptr));
+			this->lvAssetsTrade->SetSubItem(0, 3 + i, CSTRZP(sbuff, sptr));
 			if (summ[i].endDate.NotNull())
 			{
 				sptr = summ[i].endDate.ToString(sbuff, "yyyy-MM-dd");
-				this->lvAssetsTrade->SetSubItem(1, 3 + i, CSTRP(sbuff, sptr));
+				this->lvAssetsTrade->SetSubItem(1, 3 + i, CSTRZP(sbuff, sptr));
 			}
 			sptr = Text::StrDoubleGDP(sbuff, summ[i].trade->cost, 0, 0, 4);
-			this->lvAssetsTrade->SetSubItem(2, 3 + i, CSTRP(sbuff, sptr));
+			this->lvAssetsTrade->SetSubItem(2, 3 + i, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, summ[i].amountLeft);
-			this->lvAssetsTrade->SetSubItem(3, 3 + i, CSTRP(sbuff, sptr));
+			this->lvAssetsTrade->SetSubItem(3, 3 + i, CSTRZP(sbuff, sptr));
 			i++;
 		}
 		Bool hasInterest = false;
@@ -1346,11 +1346,11 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 					{
 						lastDiv = ass->divList.GetItem(i);
 						sptr = ts.ToString(sbuff, "yyyy-MM-dd");
-						k = this->lvAssetsTrade->AddItem(CSTRP(sbuff, sptr), 0);
+						k = this->lvAssetsTrade->AddItem(CSTRZP(sbuff, sptr), 0);
 						sptr = Text::StrDouble(sbuff, ass->valList.GetItem(i));
-						this->lvAssetsTrade->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+						this->lvAssetsTrade->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 						sptr = Text::StrDouble(sbuff, ass->divList.GetItem(i));
-						this->lvAssetsTrade->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+						this->lvAssetsTrade->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 						l = 0;
 						while (l < buyCnt)
 						{
@@ -1358,7 +1358,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 							{
 								summ[l].currCost -= ass->divList.GetItem(i);
 								sptr = Text::StrConcatC(Text::StrDoubleDP(sbuff, (ass->valList.GetItem(i) - summ[l].currCost) * 100.0 / summ[l].trade->cost * 360 / ts.Diff(summ[l].trade->tranBeginDate).GetTotalDays(), 4, 4), UTF8STRC("%"));
-								this->lvAssetsTrade->SetSubItem(k, 3 + l, CSTRP(sbuff, sptr));
+								this->lvAssetsTrade->SetSubItem(k, 3 + l, CSTRZP(sbuff, sptr));
 							}
 							l++;
 						}
@@ -1375,19 +1375,19 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayAsset(NN<Data::Invest::Asset> ass
 		if (lastDiv > 0)
 		{
 			sptr = Text::StrDouble(sbuff, totalAmount * lastDiv);
-			this->lvAssetsTrade->SetSubItem(1, 1, CSTRP(sbuff, sptr));
+			this->lvAssetsTrade->SetSubItem(1, 1, CSTRZP(sbuff, sptr));
 		}
 		sptr = Text::StrDouble(sbuff, currPrice);
-		this->lvAssetsTrade->SetSubItem(4, 1, CSTRP(sbuff, sptr));
+		this->lvAssetsTrade->SetSubItem(4, 1, CSTRZP(sbuff, sptr));
 		i = 0;
 		while (i < buyCnt)
 		{
 			sptr = Text::StrDoubleGDP(sbuff, summ[i].currCost, 0, 0, 4);
-			this->lvAssetsTrade->SetSubItem(4, 3 + i, CSTRP(sbuff, sptr));
+			this->lvAssetsTrade->SetSubItem(4, 3 + i, CSTRZP(sbuff, sptr));
 			if (summ[i].amountLeft > 0)
 			{
 				sptr = Text::StrDoubleDP(sbuff, (currPrice - summ[i].currCost) * 100.0 / summ[i].trade->cost * 360 / ts.Diff(summ[i].trade->tranBeginDate).GetTotalDays(), 4, 4);
-				this->lvAssetsTrade->SetSubItem(5, 3 + i, CSTRP(sbuff, sptr));
+				this->lvAssetsTrade->SetSubItem(5, 3 + i, CSTRZP(sbuff, sptr));
 			}
 			i++;
 		}
@@ -1475,11 +1475,11 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayTransactions(NN<Data::Invest::Inv
 		if (mgr->GetTransactionEntry(i).SetTo(ent) && (showAll || ent->fromDetail.tranBeginDate >= lastYear))
 		{
 			sptr = ent->fromDetail.tranBeginDate.ToStringNoZone(sbuff);
-			k = this->lvTransaction->AddItem(CSTRP(sbuff, sptr), ent);
+			k = this->lvTransaction->AddItem(CSTRZP(sbuff, sptr), ent);
 			if (!ent->toDetail.tranEndDate.IsNull())
 			{
 				sptr = ent->toDetail.tranEndDate.ToStringNoZone(sbuff);
-				this->lvTransaction->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				this->lvTransaction->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			}
 			this->lvTransaction->SetSubItem(k, 2, Data::Invest::InvestmentManager::TradeTypeGetName(ent->type));
 			if (ent->type == Data::Invest::TradeType::ForeignExchange)
@@ -1539,7 +1539,7 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayTransactions(NN<Data::Invest::Inv
 				toC = 0;
 			}
 			sptr = Text::StrDouble(sbuff, ent->fromDetail.amount);
-			this->lvTransaction->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+			this->lvTransaction->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 			if (ent->fromDetail.cost <= 0.001 && ent->fromDetail.cost >= -0.001)
 			{
 				sptr = Text::StrDouble(Text::StrConcatC(sbuff, UTF8STRC("1 / ")), 1 / ent->fromDetail.cost);
@@ -1548,9 +1548,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayTransactions(NN<Data::Invest::Inv
 			{
 				sptr = Text::StrDouble(sbuff, ent->fromDetail.cost);
 			}
-			this->lvTransaction->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+			this->lvTransaction->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ent->toDetail.amount);
-			this->lvTransaction->SetSubItem(k, 7, CSTRP(sbuff, sptr));
+			this->lvTransaction->SetSubItem(k, 7, CSTRZP(sbuff, sptr));
 			if (ent->toDetail.cost <= 0.001 && ent->toDetail.cost >= -0.001)
 			{
 				sptr = Text::StrDouble(Text::StrConcatC(sbuff, UTF8STRC("1 / ")), 1 / ent->toDetail.cost);
@@ -1559,9 +1559,9 @@ void SSWR::AVIRead::AVIRInvestmentForm::DisplayTransactions(NN<Data::Invest::Inv
 			{
 				sptr = Text::StrDouble(sbuff, ent->toDetail.cost);
 			}
-			this->lvTransaction->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+			this->lvTransaction->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ent->refRate);
-			this->lvTransaction->SetSubItem(k, 9, CSTRP(sbuff, sptr));
+			this->lvTransaction->SetSubItem(k, 9, CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}
@@ -1798,7 +1798,7 @@ Optional<Data::ChartPlotter> SSWR::AVIRead::AVIRInvestmentForm::GenerateSummary(
 		while (i < j)
 		{
 			sptr = dateList.GetItem(i).ToString(sbuff, "yyyy-MM-dd");
-			listView->AddItem(CSTRP(sbuff, sptr), 0);
+			listView->AddItem(CSTRZP(sbuff, sptr), 0);
 			totalList.Add(0);
 			i++;
 		}
@@ -1832,7 +1832,7 @@ Optional<Data::ChartPlotter> SSWR::AVIRead::AVIRInvestmentForm::GenerateSummary(
 				while (i < j)
 				{
 					sptr = Text::StrDoubleGDP(sbuff, valList.GetItem(i), 3, 0, dp);
-					listView->SetSubItem(i, 3 + k, CSTRP(sbuff, sptr));
+					listView->SetSubItem(i, 3 + k, CSTRZP(sbuff, sptr));
 					if (localCurr->c == curr->c)
 					{
 						investTotal += valList.GetItem(i);
@@ -1853,7 +1853,7 @@ Optional<Data::ChartPlotter> SSWR::AVIRead::AVIRInvestmentForm::GenerateSummary(
 				if (localCurr->c == curr->c && txtAverage.SetTo(nntxtAverage) && valList.GetCount() > 0)
 				{
 					sptr = Text::StrDoubleGDP(sbuff, -investTotal / (Double)valList.GetCount(), 0, 0, dp);
-					nntxtAverage->SetText(CSTRP(sbuff, sptr));
+					nntxtAverage->SetText(CSTRZP(sbuff, sptr));
 				}
 			}
 			k++;
@@ -1888,7 +1888,7 @@ Optional<Data::ChartPlotter> SSWR::AVIRead::AVIRInvestmentForm::GenerateSummary(
 				{
 					dp = Data::Currency::GetDecimal(curr->c);
 					sptr = Text::StrDoubleGDP(sbuff, valList.GetItem(i), 3, 0, dp);
-					listView->SetSubItem(i, 3 + currencyCnt + k, CSTRP(sbuff, sptr));
+					listView->SetSubItem(i, 3 + currencyCnt + k, CSTRZP(sbuff, sptr));
 					if (localCurr->c == curr->c)
 					{
 						totalList.SetItem(i, totalList.GetItem(i) + valList.GetItem(i));
@@ -1914,9 +1914,9 @@ Optional<Data::ChartPlotter> SSWR::AVIRead::AVIRInvestmentForm::GenerateSummary(
 		while (i < j)
 		{
 			sptr = Text::StrDoubleGDP(sbuff, totalList.GetItem(i) - initTotal, 3, 0, dp);
-			listView->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			listView->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDoubleGDP(sbuff, totalList.GetItem(i), 3, dp, dp);
-			listView->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			listView->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			totalList.SetItem(i, totalList.GetItem(i) - initTotal);
 			i++;
 		}

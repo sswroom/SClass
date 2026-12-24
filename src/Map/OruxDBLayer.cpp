@@ -23,7 +23,7 @@ Map::OruxDBLayer::OruxDBLayer(Text::CStringNN sourceName, Text::CString layerNam
 	this->db = nullptr;
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OruxMapsImages.db"));
 	{
-		IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+		IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 		NN<DB::ReadingDB> db;
 		if (Optional<DB::ReadingDB>::ConvertFrom(parsers->ParseFileType(fd, IO::ParserType::ReadingDB)).SetTo(db))
 		{

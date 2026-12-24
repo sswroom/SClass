@@ -130,12 +130,12 @@ Bool Net::WebServiceClient::Request(RequestType rt)
 			sptr = Text::TextBinEnc::FormEncoding::FormEncode(&sbuff[1], s->v);
 			*sptr++ = '\"';
 			*sptr = 0;
-			cli->AddHeaderC(CSTR("SOAPAction"), CSTRP(sbuff, sptr));
+			cli->AddHeaderC(CSTR("SOAPAction"), CSTRZP(sbuff, sptr));
 		}
 		cli->AddHeaderC(CSTR("Content-Type"), CSTR("text/xml; charset=utf-8"));
 		buff = mstm->GetBuff(i);
 		sptr = Text::StrUIntOS(sbuff, i);
-		cli->AddHeaderC(CSTR("Content-Length"), CSTRP(sbuff, sptr));
+		cli->AddHeaderC(CSTR("Content-Length"), CSTRZP(sbuff, sptr));
 
 		cli->Write(Data::ByteArrayR(buff, i));
 

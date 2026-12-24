@@ -71,7 +71,7 @@ UInt32 __stdcall Media::Batch::BatchLoader::ThreadProc(AnyType userObj)
 							sbuff[i] = 0;
 							sptr = &sbuff[i];
 						}
-						state->me->hdlr->ImageOutput(imgList, CSTRP(sbuff, sptr), CSTR(""));
+						state->me->hdlr->ImageOutput(imgList, CSTRZP(sbuff, sptr), CSTR(""));
 					}
 					else
 					{

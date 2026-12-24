@@ -55,7 +55,7 @@ namespace IO
 	{
 	public:
 		Stream(NN<Text::String> sourceName);
-		Stream(const Text::CStringNN &sourceName);
+		Stream(const Text::CStringNZ &sourceName);
 		virtual ~Stream(){};
 		virtual Bool IsDown() const = 0;
 		virtual UIntOS Read(const Data::ByteArray &buff) = 0;
@@ -82,6 +82,6 @@ namespace IO
 		UIntOS WriteCont(UnsafeArray<const UInt8> buff, UIntOS size);
 	};
 
-	Text::CStringNN StreamTypeGetName(StreamType st);
+	Text::CStringZ StreamTypeGetName(StreamType st);
 }
 #endif

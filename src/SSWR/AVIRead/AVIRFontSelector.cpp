@@ -80,8 +80,8 @@ void SSWR::AVIRead::AVIRFontSelector::OnDraw(NN<Media::DrawImage> img)
 			NN<Media::DrawFont> fnt;
 			if (this->CreateDrawFont(img).SetTo(fnt))
 			{
-				sz = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-				img->DrawString(Math::Coord2DDbl((w - sz.x) * 0.5, currY + itemH + 2), CSTRP(sbuff, sptr), fnt, bBlack);
+				sz = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+				img->DrawString(Math::Coord2DDbl((w - sz.x) * 0.5, currY + itemH + 2), CSTRZP(sbuff, sptr), fnt, bBlack);
 				img->DelFont(fnt);
 			}
 		}

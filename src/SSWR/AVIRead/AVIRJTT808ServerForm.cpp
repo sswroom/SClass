@@ -75,7 +75,7 @@ void __stdcall SSWR::AVIRead::AVIRJTT808ServerForm::OnClientEvent(NN<Net::TCPCli
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("Client "));
 		sptr = cli->GetRemoteName(sptr).Or(sptr);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(" disconnect"));
-		me->log.LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+		me->log.LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 
 		me->protoHdlr->DeleteStreamData(cli, data->cliData);
 		MemFree(data.Ptr());
@@ -93,7 +93,7 @@ void __stdcall SSWR::AVIRead::AVIRJTT808ServerForm::OnClientData(NN<Net::TCPClie
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("Received "));
 	sptr = Text::StrUIntOS(sptr, buff.GetSize());
 	sptr = Text::StrConcatC(sptr, UTF8STRC(" bytes"));
-	me->log.LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+	me->log.LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 
 	MemCopyNO(&data->recvBuff[data->buffSize], buff.Arr().Ptr(), buff.GetSize());
 	data->buffSize += buff.GetSize();
@@ -209,7 +209,7 @@ void SSWR::AVIRead::AVIRJTT808ServerForm::DataParsed(NN<IO::Stream> stm, AnyType
 	sptr = Text::StrUIntOS(sptr, cmdSize);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(", devId = "));
 	sptr = Text::StrHexBytes(sptr, &cmd[5], 6, 0);
-	this->log.LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+	this->log.LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 
 	UIntOS contSize;
 	UIntOS i;
@@ -273,7 +273,7 @@ void SSWR::AVIRead::AVIRJTT808ServerForm::DataParsed(NN<IO::Stream> stm, AnyType
 			*sptr++ = c;
 		}
 		*sptr = 0;
-		this->log.LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+		this->log.LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 
 
 		WriteMInt16(&tmpPacket[0], seqId);
@@ -393,14 +393,14 @@ void SSWR::AVIRead::AVIRJTT808ServerForm::DataParsed(NN<IO::Stream> stm, AnyType
 			}
 			i += (UIntOS)packetContent[i + 1] + 2;
 		}
-		this->log.LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+		this->log.LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 		break;
 	case 0x704:
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("Cmd: Batch Upload, Count = "));
 		sptr = Text::StrUInt32(sptr, ReadMUInt16(&packetContent[0]));
 		sptr = Text::StrConcatC(sptr, UTF8STRC(", Buffer Data = "));
 		sptr = Text::StrUInt16(sptr, packetContent[2]);
-		this->log.LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+		this->log.LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 		j = 3;
 		//////////////////////////////////////
 		break;
@@ -410,7 +410,7 @@ void SSWR::AVIRead::AVIRJTT808ServerForm::DataParsed(NN<IO::Stream> stm, AnyType
 		sptr = Text::StrHexByte(sptr, packetContent[0]);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(", data = "));
 		sptr = Text::StrHexBytes(sptr, &packetContent[1], contSize - 1, ' ');
-		this->log.LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+		this->log.LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 		break;
 
 	default:
@@ -426,5 +426,5 @@ void SSWR::AVIRead::AVIRJTT808ServerForm::DataSkipped(NN<IO::Stream> stm, AnyTyp
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("Data skipped "));
 	sptr = Text::StrUIntOS(sptr, buffSize);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(" bytes"));
-	this->log.LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+	this->log.LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 }

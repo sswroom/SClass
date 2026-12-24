@@ -370,7 +370,7 @@ void __stdcall SSWR::AVIRead::AVIRHQMPForm::OnTimerTick(AnyType userObj)
 					*sptr++ = '.';
 				}
 
-				if (me->OpenFile(CSTRP(sbuff, sptrEnd), IO::ParserType::MediaFile))
+				if (me->OpenFile(CSTRZP(sbuff, sptrEnd), IO::ParserType::MediaFile))
 				{
 					if (me->player.SetTo(player) && me->currPBC.SetTo(currPBC) && !player->IsPlaying())
 					{
@@ -448,7 +448,7 @@ void SSWR::AVIRead::AVIRHQMPForm::OnMediaOpened()
 		sptr = openedFile->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("HQMP3 - ")));
 	}
 #endif
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 
 	this->uOfst = 0;
 	this->vOfst = 0;
@@ -472,7 +472,7 @@ void SSWR::AVIRead::AVIRHQMPForm::OnMediaOpened()
 				sptr = Text::StrInt32(sptr, (Int32)j + 1);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" "));
 				sptr = Text::String::OrEmpty(currChapInfo->GetChapterName(j))->ConcatTo(sptr);
-				this->mnuChapters->AddItem(CSTRP(sbuff, sptr), (UInt16)(MNU_PB_CHAPTERS + j), UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+				this->mnuChapters->AddItem(CSTRZP(sbuff, sptr), (UInt16)(MNU_PB_CHAPTERS + j), UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 				j++;
 			}
 		}
@@ -866,7 +866,7 @@ void SSWR::AVIRead::AVIRHQMPForm::EventMenuClicked(UInt16 cmdId)
 				NN<Media::MediaFile> mf;
 				sbuff[0] = 0;
 				sptr = capture->GetSourceName(sbuff).Or(sbuff);
-				NEW_CLASSNN(mf, Media::MediaFile(CSTRP(sbuff, sptr)));
+				NEW_CLASSNN(mf, Media::MediaFile(CSTRZP(sbuff, sptr)));
 				mf->AddSource(capture, 0);
 				this->OpenVideo(mf);
 			}

@@ -23,7 +23,7 @@ void IO::Device::GoProCameraControl::GetMediaList()
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("http://"));
 		sptr = Net::SocketUtil::GetAddrName(sptr, this->addr).Or(sptr);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(":8080/gp/gpMediaList"));
-		NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, nullptr, CSTRP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+		NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, nullptr, CSTRZP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 		{
 			Text::UTF8Reader reader(cli);
 			reader.ReadToEnd(sb);
@@ -128,7 +128,7 @@ Bool IO::Device::GoProCameraControl::GetInfo(NN<Data::ArrayListStringNN> nameLis
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("http://"));
 	sptr = Net::SocketUtil::GetAddrName(sptr, this->addr).Or(sptr);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("/gp/gpControl/info"));
-	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, nullptr, CSTRP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, nullptr, CSTRZP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	{
 		Text::UTF8Reader reader(cli);
 		reader.ReadToEnd(sb);
@@ -248,7 +248,7 @@ Bool IO::Device::GoProCameraControl::GetFile(NN<IO::CameraControl::FileInfo> fil
 	sptr = Text::StrConcatC(sptr, file->filePath2, file->filePathLen);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("/"));
 	sptr = Text::StrConcatC(sptr, file->fileName2, file->fileNameLen);
-	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, nullptr, CSTRP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, nullptr, CSTRZP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	while ((readSize = cli->Read(BYTEARR(sbuff))) > 0)
 	{
 		totalSize += readSize;
@@ -274,7 +274,7 @@ Bool IO::Device::GoProCameraControl::GetThumbnailFile(NN<IO::CameraControl::File
 	sptr = Text::StrConcatC(sptr, file->filePath2, file->filePathLen);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("/"));
 	sptr = Text::StrConcatC(sptr, file->fileName2, file->fileNameLen);
-	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, nullptr, CSTRP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, nullptr, CSTRZP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	while ((readSize = cli->Read(BYTEARR(sbuff))) > 0)
 	{
 		totalSize += readSize;

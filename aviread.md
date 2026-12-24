@@ -1,5 +1,43 @@
 # AVIRead and Component Details
 
+## UTF-8 string types
+
+The framework's UTF-8 string views store a pointer `v` and a byte length
+`leng`; the length excludes any trailing null. Views do not own their backing
+storage, which must remain valid while they are used.
+
+- `Text::CStringNZ` is a non-null, read-only view that need not be
+  null-terminated. It derives from `Text::StringBase<const UTF8Char>`.
+- `Text::CStringOptNZ` is a nullable, read-only view that need not be
+  null-terminated. `SetTo` outputs a `CStringNZ` view when non-null, while
+  `Or` and `OrEmpty` return `CStringNZ` views. Its `FromPtr` method scans a
+  non-null input for a terminator to determine its length.
+- `Text::CStringZ` derives from `CStringNZ` and represents a null-terminated
+  view. Its pointer-and-length constructor requires `v[leng]` to be null; it
+  does not check this condition. `CSTR("text")` creates a `CStringZ`.
+  `CStringZ::FromPtr` finds the length by scanning a null-terminated string.
+  `Text::CStringNN` is an alias for `CStringZ`.
+- `Text::CString` is a nullable read-only view. When non-null, it should be
+  null-terminated at `v[leng]`. Its pointer-and-length constructor does not
+  check termination. `SetTo` outputs a `CStringZ` view when non-null, while
+  `Or` and `OrEmpty` return `CStringZ` views.
+- `Text::PString` is a mutable view over UTF-8 storage. `Text::String` derives
+  from it and owns reference-counted storage; use `Clone` and `Release` to
+  manage shared references. `Text::StringBuilderUTF8` owns a growable buffer
+  for constructing strings; views into it can be invalidated by changes.
+
+`CSTRP(start, end)` creates a bounded `CStringNZ` view and does not establish
+null termination. `CSTRZP(start, end)` creates a `CStringZ` view using
+`end - start` as its length; the caller must ensure `end` points to the null
+terminator. The macro does not check this. On a `CStringZ`, `Substring` and
+`LTrim` retain the terminator and return `CStringZ`; `SubstringNoZ` and
+`TrimNZ` return `CStringNZ` because their result may end before the terminator.
+
+Some operations inherited from `StringBase`, including `CompareTo` and numeric
+conversion methods such as `ToInt32`, still expect null-terminated input and
+must not be used on an unterminated view. Check an operation's requirements
+before using it with `CStringNZ`, even when it accepts a length-bearing view.
+
 ## Java Spring controller export
 
 The Java Spring controller list can be saved as CSV (`.csv`, the default) or

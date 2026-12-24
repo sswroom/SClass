@@ -193,7 +193,7 @@ void Text::JSONBuilder::AppendTSStr(Data::Timestamp ts)
 	else
 	{
 		sptr = ts.ToString(sbuff);
-		this->AppendStr(CSTRP(sbuff, sptr));
+		this->AppendStr(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -208,7 +208,7 @@ void Text::JSONBuilder::AppendDateStr(Data::Date dat)
 	else
 	{
 		sptr = dat.ToString(sbuff);
-		this->AppendStr(CSTRP(sbuff, sptr));
+		this->AppendStr(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -682,7 +682,7 @@ Bool Text::JSONBuilder::ArrayAddFeature(NN<Map::MapDrawLayer> layer, Int64 id, O
 				found = true;
 			}
 			sptr = layer->GetColumnName(sbuff, i).Or(sbuff);
-			this->AppendStr(CSTRP(sbuff, sptr));
+			this->AppendStr(CSTRZP(sbuff, sptr));
 			this->sb.AppendUTF8Char(':');
 			sb.ClearStr();
 			if (layer->GetString(sb, nameArr, id, i))

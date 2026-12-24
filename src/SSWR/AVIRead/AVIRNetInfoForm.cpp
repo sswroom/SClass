@@ -17,14 +17,14 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorSelChg(AnyType userObj)
 	{
 		sbuff[0] = 0;
 		sptr = connInfo->GetName(sbuff).Or(sbuff);
-		me->txtAdaptorName->SetText(CSTRP(sbuff, sptr));
+		me->txtAdaptorName->SetText(CSTRZP(sbuff, sptr));
 		sptr = connInfo->GetDescription(sbuff).Or(sbuff);
-		me->txtAdaptorDesc->SetText(CSTRP(sbuff, sptr));
-		me->txtAdaptorDNSSuffix->SetText((connInfo->GetDNSSuffix(sbuff).SetTo(sptr))?CSTRP(sbuff, sptr):CSTR(""));
+		me->txtAdaptorDesc->SetText(CSTRZP(sbuff, sptr));
+		me->txtAdaptorDNSSuffix->SetText((connInfo->GetDNSSuffix(sbuff).SetTo(sptr))?CSTRZP(sbuff, sptr):CSTR(""));
 		connType = connInfo->GetConnectionType();
 		me->txtAdaptorConnType->SetText(Net::ConnectionInfo::ConnectionTypeGetName(connType));
 		sptr = Text::StrInt32(sbuff, (Int32)connInfo->GetMTU());
-		me->txtAdaptorMTU->SetText(CSTRP(sbuff, sptr));
+		me->txtAdaptorMTU->SetText(CSTRZP(sbuff, sptr));
 		i = connInfo->GetPhysicalAddress(buff, 16);
 		if (i > 0)
 		{
@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorSelChg(AnyType userObj)
 			sbuff[0] = 0;
 			sptr = sbuff;
 		}
-		me->txtAdaptorPhysicalAddr->SetText(CSTRP(sbuff, sptr));
+		me->txtAdaptorPhysicalAddr->SetText(CSTRZP(sbuff, sptr));
 		switch (connInfo->GetConnectionStatus())
 		{
 		case Net::ConnectionInfo::CS_DORMANT:
@@ -67,13 +67,13 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorSelChg(AnyType userObj)
 		while ((ipAddr = connInfo->GetIPAddress(i++)) != 0)
 		{
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ipAddr);
-			me->lbAdaptorIP->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lbAdaptorIP->AddItem(CSTRZP(sbuff, sptr), 0);
 		}
 		ipAddr = connInfo->GetDefaultGW();
 		if (ipAddr)
 		{
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ipAddr);
-			me->txtAdaptorGW->SetText(CSTRP(sbuff, sptr));
+			me->txtAdaptorGW->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -84,7 +84,7 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorSelChg(AnyType userObj)
 		while ((ipAddr = connInfo->GetDNSAddress(i++)) != 0)
 		{
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ipAddr);
-			me->lbAdaptorDNS->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lbAdaptorDNS->AddItem(CSTRZP(sbuff, sptr), 0);
 		}
 
 		if (connInfo->IsDhcpEnabled())
@@ -92,7 +92,7 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorSelChg(AnyType userObj)
 			Data::Timestamp ts;
 			me->txtAdaptorDHCPEnable->SetText(CSTR("Yes"));
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, connInfo->GetDhcpServer());
-			me->txtAdaptorDHCPServer->SetText(CSTRP(sbuff, sptr));
+			me->txtAdaptorDHCPServer->SetText(CSTRZP(sbuff, sptr));
 			ts = connInfo->GetDhcpLeaseTime();
 			if (ts.ToTicks() == 0)
 			{
@@ -101,7 +101,7 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorSelChg(AnyType userObj)
 			else 
 			{
 				sptr = ts.ToString(sbuff);
-				me->txtAdaptorDHCPLeaseTime->SetText(CSTRP(sbuff, sptr));
+				me->txtAdaptorDHCPLeaseTime->SetText(CSTRZP(sbuff, sptr));
 			}
 			ts = connInfo->GetDhcpLeaseExpire();
 			if (ts.ToTicks() == 0)
@@ -111,7 +111,7 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorSelChg(AnyType userObj)
 			else
 			{
 				sptr = ts.ToString(sbuff);
-				me->txtAdaptorDHCPLeaseExpire->SetText(CSTRP(sbuff, sptr));
+				me->txtAdaptorDHCPLeaseExpire->SetText(CSTRZP(sbuff, sptr));
 			}
 		}
 		else
@@ -168,7 +168,7 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorEnableClicked(AnyType us
 	if (connInfo)
 	{
 		sptr = connInfo->GetName(sbuff).Or(sbuff);
-		if (me->core->GetSocketFactory()->AdapterEnable(CSTRP(sbuff, sptr), true))
+		if (me->core->GetSocketFactory()->AdapterEnable(CSTRZP(sbuff, sptr), true))
 		{
 			UIntOS i = me->lbAdaptors->GetSelectedIndex();
 			me->UpdateConns();
@@ -191,7 +191,7 @@ void __stdcall SSWR::AVIRead::AVIRNetInfoForm::OnAdaptorDisableClicked(AnyType u
 	{
 		sbuff[0] = 0;
 		sptr = connInfo->GetName(sbuff).Or(sbuff);
-		if (me->core->GetSocketFactory()->AdapterEnable(CSTRP(sbuff, sptr), false))
+		if (me->core->GetSocketFactory()->AdapterEnable(CSTRZP(sbuff, sptr), false))
 		{
 			UIntOS i = me->lbAdaptors->GetSelectedIndex();
 			me->UpdateConns();
@@ -212,51 +212,51 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdateIPStats()
 	if (this->core->GetSocketFactory()->GetIPInfo(info))
 	{
 		sptr = Text::StrUInt32(sbuff, info.dwForwarding);
-		this->txtIPStatForwarding->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatForwarding->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwDefaultTTL);
-		this->txtIPStatDefTTL->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatDefTTL->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInReceives);
-		this->txtIPStatNRecv->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNRecv->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInHdrErrors);
-		this->txtIPStatNHdrError->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNHdrError->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInAddrErrors);
-		this->txtIPStatNAddrError->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNAddrError->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwForwDatagrams);
-		this->txtIPStatNForwDatag->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNForwDatag->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInUnknownProtos);
-		this->txtIPStatNUnkProtos->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNUnkProtos->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInDiscards);
-		this->txtIPStatNDiscard->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNDiscard->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInDelivers);
-		this->txtIPStatNDeliver->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNDeliver->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwOutRequests);
-		this->txtIPStatNOutRequest->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNOutRequest->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwRoutingDiscards);
-		this->txtIPStatNRoutingDiscard->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNRoutingDiscard->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwOutDiscards);
-		this->txtIPStatNOutDiscard->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNOutDiscard->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwOutNoRoutes);
-		this->txtIPStatNOutNoRoute->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNOutNoRoute->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwReasmTimeout);
-		this->txtIPStatReasmTimeout->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatReasmTimeout->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwReasmReqds);
-		this->txtIPStatNReasmReqds->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNReasmReqds->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwReasmOks);
-		this->txtIPStatNReasmOk->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNReasmOk->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwReasmFails);
-		this->txtIPStatNReasmFail->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNReasmFail->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwFragOks);
-		this->txtIPStatNFragOksl->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNFragOksl->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwFragFails);
-		this->txtIPStatNFragFail->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNFragFail->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwFragCreates);
-		this->txtIPStatNFragCreate->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNFragCreate->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwNumIf);
-		this->txtIPStatNIf->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNIf->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwNumAddr);
-		this->txtIPStatNAddr->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNAddr->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwNumRoutes);
-		this->txtIPStatNRoute->SetText(CSTRP(sbuff, sptr));
+		this->txtIPStatNRoute->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -310,33 +310,33 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdateTCPStats()
 			break;
 		}
 		sptr = Text::StrUInt32(sbuff, info.dwRtoMin);
-		this->txtTCPStatRtoMin->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatRtoMin->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwRtoMax);
-		this->txtTCPStatRtoMax->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatRtoMax->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, info.dwMaxConn);
-		this->txtTCPStatMaxConn->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatMaxConn->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwActiveOpens);
-		this->txtTCPStatActiveOpens->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatActiveOpens->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwPassiveOpens);
-		this->txtTCPStatPassiveOpens->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatPassiveOpens->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwAttemptFails);
-		this->txtTCPStatAttemptFails->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatAttemptFails->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwEstabResets);
-		this->txtTCPStatEstabResets->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatEstabResets->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwCurrEstab);
-		this->txtTCPStatCurrEstab->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatCurrEstab->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInSegs);
-		this->txtTCPStatInSegs->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatInSegs->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwOutSegs);
-		this->txtTCPStatOutSegs->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatOutSegs->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwRetransSegs);
-		this->txtTCPStatRetransSeg->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatRetransSeg->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInErrs);
-		this->txtTCPStatInErrs->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatInErrs->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwOutRsts);
-		this->txtTCPStatOutRsts->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatOutRsts->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwNumConns);
-		this->txtTCPStatNumConns->SetText(CSTRP(sbuff, sptr));
+		this->txtTCPStatNumConns->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -366,15 +366,15 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdateUDPStats()
 	if (this->core->GetSocketFactory()->GetUDPInfo(info))
 	{
 		sptr = Text::StrUInt32(sbuff, info.dwInDatagrams);
-		this->txtUDPStatInDatagrams->SetText(CSTRP(sbuff, sptr));
+		this->txtUDPStatInDatagrams->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwNoPorts);
-		this->txtUDPStatNoPorts->SetText(CSTRP(sbuff, sptr));
+		this->txtUDPStatNoPorts->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwInErrors);
-		this->txtUDPStatInErrors->SetText(CSTRP(sbuff, sptr));
+		this->txtUDPStatInErrors->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwOutDatagrams);
-		this->txtUDPStatOutDatagrams->SetText(CSTRP(sbuff, sptr));
+		this->txtUDPStatOutDatagrams->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, info.dwNumAddrs);
-		this->txtUDPStatNumAddrs->SetText(CSTRP(sbuff, sptr));
+		this->txtUDPStatNumAddrs->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -409,7 +409,7 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdateARPStats()
 		arp = arpList.GetItemNoCheck(i);
 		ipAddr = arp->GetIPAddress();
 		sptr = Net::SocketUtil::GetIPv4Name(sbuff, ipAddr);
-		k = this->lvARPInfo->AddItem(CSTRP(sbuff, sptr), 0);
+		k = this->lvARPInfo->AddItem(CSTRZP(sbuff, sptr), 0);
 		v = arp->GetPhysicalAddr(buff);
 		if (v > 0)
 		{
@@ -420,9 +420,9 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdateARPStats()
 			sbuff[0] = 0;
 			sptr = sbuff;
 		}
-		this->lvARPInfo->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		this->lvARPInfo->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, arp->GetAdaptorIndex());
-		this->lvARPInfo->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+		this->lvARPInfo->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		switch (arp->GetARPType())
 		{
 		case Net::ARPInfo::ARPT_STATIC:
@@ -473,7 +473,7 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdateConns()
 		connInfo = this->conns.GetItemNoCheck(i);
 		sbuff[0] = 0;
 		sptr = connInfo->GetName(sbuff).Or(sbuff);
-		this->lbAdaptors->AddItem(CSTRP(sbuff, sptr), connInfo);
+		this->lbAdaptors->AddItem(CSTRZP(sbuff, sptr), connInfo);
 		i++;
 	}
 }
@@ -529,7 +529,7 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdateWIFINetworks()
 			network = networks.GetItemNoCheck(i);
 			k = this->lvWIFINetwork->AddItem(network->GetSSID(), 0);
 			sptr = Text::StrDouble(sbuff, network->GetRSSI());
-			this->lvWIFINetwork->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvWIFINetwork->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			network.Delete();
 			i++;
 		}
@@ -546,17 +546,17 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdateWIFINetworks()
 			bss = bssList.GetItemNoCheck(i);
 			k = this->lvWIFIBSS->AddItem(bss->GetSSID(), 0);
 			sptr = Text::StrUInt32(sbuff, bss->GetPHYId());
-			this->lvWIFIBSS->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvWIFIBSS->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexBytes(sbuff, bss->GetMAC(), 6, 0);
-			this->lvWIFIBSS->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+			this->lvWIFIBSS->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, bss->GetBSSType());
-			this->lvWIFIBSS->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+			this->lvWIFIBSS->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, bss->GetPHYType());
-			this->lvWIFIBSS->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+			this->lvWIFIBSS->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, bss->GetRSSI());
-			this->lvWIFIBSS->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+			this->lvWIFIBSS->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, bss->GetLinkQuality());
-			this->lvWIFIBSS->SetSubItem(k, 6, CSTRP(sbuff, sptr));
+			this->lvWIFIBSS->SetSubItem(k, 6, CSTRZP(sbuff, sptr));
 			if (bss->GetManuf().SetTo(s))
 			{
 				this->lvWIFIBSS->SetSubItem(k, 7, s);
@@ -607,9 +607,9 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdatePortStats()
 				k = this->lvPortInfo->AddItem(CSTR("TCP6"), 0);
 			}			
 			sptr = Net::SocketUtil::GetAddrName(sbuff, portInfo->localAddr, (UInt16)portInfo->localPort).Or(sbuff);
-			this->lvPortInfo->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvPortInfo->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			sptr = Net::SocketUtil::GetAddrName(sbuff, portInfo->foreignAddr, (UInt16)portInfo->foreignPort).Or(sbuff);
-			this->lvPortInfo->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+			this->lvPortInfo->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 			switch (portInfo->portState)
 			{
 			case Net::SocketFactory::PS_CLOSED:
@@ -654,9 +654,9 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdatePortStats()
 				break;
 			}
 			sptr = Text::StrInt32(sbuff, portInfo->processId);
-			this->lvPortInfo->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+			this->lvPortInfo->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, portInfo->socketId);
-			this->lvPortInfo->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+			this->lvPortInfo->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -681,14 +681,14 @@ void SSWR::AVIRead::AVIRNetInfoForm::UpdatePortStats()
 				k = this->lvPortInfo->AddItem(CSTR("?"), 0);
 			}
 			sptr = Net::SocketUtil::GetAddrName(sbuff, portInfo->localAddr, (UInt16)portInfo->localPort).Or(sbuff);
-			this->lvPortInfo->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvPortInfo->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			sptr = Net::SocketUtil::GetAddrName(sbuff, portInfo->foreignAddr, (UInt16)portInfo->foreignPort).Or(sbuff);
-			this->lvPortInfo->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+			this->lvPortInfo->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 			this->lvPortInfo->SetSubItem(k, 3, CSTR(""));
 			sptr = Text::StrInt32(sbuff, portInfo->processId);
-			this->lvPortInfo->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+			this->lvPortInfo->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, portInfo->socketId);
-			this->lvPortInfo->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+			this->lvPortInfo->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}

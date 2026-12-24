@@ -44,29 +44,29 @@ Optional<IO::ParsedObject> Parser::FileParser::CIPParser::ParseFileHdr(NN<IO::St
 	{
 		return nullptr;
 	}
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		return nullptr;
 	}
 	sptr = Text::StrConcatC(&sbuff[i], UTF8STRC(".ciu"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		return nullptr;
 	}
 	sptr = Text::StrConcatC(&sbuff[i], UTF8STRC(".cix"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		return nullptr;
 	}
 	sptr = Text::StrConcatC(&sbuff[i], UTF8STRC(".blk"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		return nullptr;
 	}
 
 	NN<Map::CIPLayer2> layer;
 	sptr = Text::StrConcatC(&sbuff[i], UTF8STRC(".cip"));
-	NEW_CLASSNN(layer, Map::CIPLayer2(CSTRP(sbuff, sptr)));
+	NEW_CLASSNN(layer, Map::CIPLayer2(CSTRZP(sbuff, sptr)));
 	if (layer->IsError())
 	{
 		layer.Delete();

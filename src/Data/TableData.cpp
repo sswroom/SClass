@@ -273,7 +273,7 @@ Bool Data::TableData::GetFirstData(Text::CStringNN columnName, Optional<Data::Qu
 		{
 			if (r->GetName(i, sbuff).SetTo(sptr))
 			{
-				if (CSTRP(sbuff, sptr).Equals(columnName))
+				if (CSTRZP(sbuff, sptr).Equals(columnName))
 				{
 					succ = r->GetVariItem(i, outItem);
 					if (succ && outItem->GetItemType() == Data::VariItem::ItemType::CStr)

@@ -28,7 +28,7 @@ void __stdcall SSWR::AVIRead::AVIRNTPClientForm::OnGetTimeClicked(AnyType userOb
 		if (cli->GetServerTime(sb.ToCString(), destPort, ts))
 		{
 			sptr = ts.ToLocalTime().ToString(sbuff);
-			me->txtServerTime->SetText(CSTRP(sbuff, sptr));
+			me->txtServerTime->SetText(CSTRZP(sbuff, sptr));
 			me->txtStatus->SetText(CSTR("Time received from server"));
 		}
 		else
@@ -73,7 +73,7 @@ void __stdcall SSWR::AVIRead::AVIRNTPClientForm::OnSyncTimeClicked(AnyType userO
 				me->txtStatus->SetText(CSTR("Error in setting as computer time"));
 			}
 			sptr = ts.ToLocalTime().ToString(sbuff);
-			me->txtServerTime->SetText(CSTRP(sbuff, sptr));
+			me->txtServerTime->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{

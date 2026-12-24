@@ -29,15 +29,15 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRGPSSimulatorForm::OnMouseDown(AnyTyp
 	{
 		me->currPos = pos;
 		sptr = Text::StrDouble(sbuff, pos.GetLat());
-		me->txtCurrLat->SetText(CSTRP(sbuff, sptr));
+		me->txtCurrLat->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, pos.GetLon());
-		me->txtCurrLon->SetText(CSTRP(sbuff, sptr));
+		me->txtCurrLon->SetText(CSTRZP(sbuff, sptr));
 		me->navi->ShowMarker(pos);
 	}
 	else
 	{
 		sptr = Text::StrDouble(Text::StrConcatC(Text::StrDouble(sbuff, pos.GetLat()), UTF8STRC(", ")), pos.GetLon());
-		me->lbPoints->AddItem(CSTRP(sbuff, sptr), 0);
+		me->lbPoints->AddItem(CSTRZP(sbuff, sptr), 0);
 		me->points.Add(pos);
 	}
 	return UI::EventState::StopEvent;
@@ -103,9 +103,9 @@ void __stdcall SSWR::AVIRead::AVIRGPSSimulatorForm::OnTimerTick(AnyType userObj)
 			}
 			me->navi->ShowMarker(me->currPos);
 			sptr = Text::StrDouble(sbuff, me->currPos.GetLon());
-			me->txtCurrLon->SetText(CSTRP(sbuff, sptr));
+			me->txtCurrLon->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, me->currPos.GetLat());
-			me->txtCurrLat->SetText(CSTRP(sbuff, sptr));
+			me->txtCurrLat->SetText(CSTRZP(sbuff, sptr));
 		}
 		else if (me->currPos.IsZero())
 		{

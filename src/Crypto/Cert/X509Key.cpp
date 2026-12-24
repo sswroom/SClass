@@ -9,7 +9,7 @@ Crypto::Cert::X509Key::X509Key(NN<Text::String> sourceName, Data::ByteArrayR buf
 	this->keyType = keyType;
 }
 
-Crypto::Cert::X509Key::X509Key(Text::CStringNN sourceName, Data::ByteArrayR buff, KeyType keyType) : Crypto::Cert::X509File(sourceName, buff)
+Crypto::Cert::X509Key::X509Key(Text::CStringNZ sourceName, Data::ByteArrayR buff, KeyType keyType) : Crypto::Cert::X509File(sourceName, buff)
 {
 	this->keyType = keyType;
 }
@@ -483,7 +483,7 @@ NN<Crypto::Cert::X509Key> Crypto::Cert::X509Key::FromECPublicKey(Data::ByteArray
 	return key;
 }
 
-NN<Crypto::Cert::X509Key> Crypto::Cert::X509Key::CreateRSAPublicKey(Text::CStringNN name, Data::ByteArrayR modulus, Data::ByteArrayR publicExponent)
+NN<Crypto::Cert::X509Key> Crypto::Cert::X509Key::CreateRSAPublicKey(Text::CStringNZ name, Data::ByteArrayR modulus, Data::ByteArrayR publicExponent)
 {
 	Net::ASN1PDUBuilder builder;
 	builder.BeginSequence();

@@ -137,7 +137,7 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRGISShortestPathForm::OnMouseDown(Any
 	{
 		me->startPos = me->navi->ScnXY2MapXY(scnPos);
 		sptr = me->Coord2DDblToString(sbuff, me->startPos);
-		me->txtStartPos->SetText(CSTRP(sbuff, sptr));
+		me->txtStartPos->SetText(CSTRZP(sbuff, sptr));
 		me->mode = 0;
 		return UI::EventState::StopEvent;
 	}
@@ -145,7 +145,7 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRGISShortestPathForm::OnMouseDown(Any
 	{
 		me->endPos = me->navi->ScnXY2MapXY(scnPos);
 		sptr = me->Coord2DDblToString(sbuff, me->endPos);
-		me->txtEndPos->SetText(CSTRP(sbuff, sptr));
+		me->txtEndPos->SetText(CSTRZP(sbuff, sptr));
 		me->mode = 0;
 		return UI::EventState::StopEvent;
 	}
@@ -230,11 +230,11 @@ void SSWR::AVIRead::AVIRGISShortestPathForm::UpdatePaths(NN<Data::ArrayListNN<Ma
 		dist = line->Calc3DLength();
 		prop = propList->GetItem(i);
 		sptr = Text::StrDouble(sbuff, dist);
-		k = this->lvPaths->AddItem(CSTRP(sbuff, sptr), line);
+		k = this->lvPaths->AddItem(CSTRZP(sbuff, sptr), line);
 		if (i < dirList.GetCount())
 		{
 			sptr = Text::StrDouble(sbuff, dirList.GetItem(i));
-			this->lvPaths->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvPaths->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		}
 		if (eName != INVALID_INDEX && prop[eName].SetTo(s))
 		{
@@ -315,7 +315,7 @@ SSWR::AVIRead::AVIRGISShortestPathForm::AVIRGISShortestPathForm(Optional<UI::GUI
 	while (i <= networkCnt)
 	{
 		sptr = Text::StrUIntOS(sbuff, i);
-		this->cboNetwork->AddItem(CSTRP(sbuff, sptr), AnyType((void*)i));
+		this->cboNetwork->AddItem(CSTRZP(sbuff, sptr), AnyType((void*)i));
 		i++;
 	}
 	if (networkCnt > 0)

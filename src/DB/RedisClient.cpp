@@ -113,7 +113,7 @@ Optional<Text::String> DB::RedisClient::GetCateValue(NN<Text::String> category, 
 	return this->GetCateValue(category->ToCString(), name->ToCString());
 }
 
-Optional<Text::String> DB::RedisClient::GetCateValue(Text::CStringNN category, Text::CStringNN name)
+Optional<Text::String> DB::RedisClient::GetCateValue(Text::CStringNZ category, Text::CStringNZ name)
 {
 	if (category.leng == 0)
 	{
@@ -334,7 +334,7 @@ Bool DB::RedisClient::SetValue(NN<Text::String> category, NN<Text::String> name,
 	return this->SetValue(category->ToCString(), name->ToCString(), nullptr);
 }
 
-Bool DB::RedisClient::SetValue(Text::CStringNN category, Text::CStringNN name, Text::CString value)
+Bool DB::RedisClient::SetValue(Text::CStringNZ category, Text::CStringNZ name, Text::CString value)
 {
 	if (category.leng == 0)
 	{
@@ -385,7 +385,7 @@ Bool DB::RedisClient::SetValue(Text::CStringNN category, Text::CStringNN name, T
 	return success;
 }
 
-Bool DB::RedisClient::RemoveValue(Text::CString category, Text::CStringNN name)
+Bool DB::RedisClient::RemoveValue(Text::CString category, Text::CStringNZ name)
 {
 	return this->SetValue(category.OrEmpty(), name, nullptr);
 }
@@ -422,7 +422,7 @@ UIntOS DB::RedisClient::GetKeys(NN<Text::String> category, NN<Data::ArrayListStr
 	return this->GetKeys(category->ToCString(), keyList);
 }
 
-UIntOS DB::RedisClient::GetKeys(Text::CStringNN category, NN<Data::ArrayListStringNN> keyList)
+UIntOS DB::RedisClient::GetKeys(Text::CStringNZ category, NN<Data::ArrayListStringNN> keyList)
 {
 	if (category.leng == 0)
 	{

@@ -66,38 +66,38 @@ void SSWR::AVIRead::AVIRInvestmentImportForm::LoadFile(Text::CStringNN fileName)
 				{
 					if (r->GetName(i, sbuff).SetTo(sptr))
 					{
-						this->cboTimeCol->AddItem(CSTRP(sbuff, sptr), 0);
-						this->cboValueCol->AddItem(CSTRP(sbuff, sptr), 0);
-						this->lvMain->AddColumn(CSTRP(sbuff, sptr), 60);
-						if (CSTRP(sbuff, sptr).IndexOfICase(CSTR("DATE")) != INVALID_INDEX)
+						this->cboTimeCol->AddItem(CSTRZP(sbuff, sptr), 0);
+						this->cboValueCol->AddItem(CSTRZP(sbuff, sptr), 0);
+						this->lvMain->AddColumn(CSTRZP(sbuff, sptr), 60);
+						if (CSTRZP(sbuff, sptr).IndexOfICase(CSTR("DATE")) != INVALID_INDEX)
 						{
 							timeCol = i;
 							fmt = Data::Invest::DateFormat::MMDDYYYY;
 						}
-						else if (CSTRP(sbuff, sptr).IndexOfICase(CSTR("TIME")) != INVALID_INDEX)
+						else if (CSTRZP(sbuff, sptr).IndexOfICase(CSTR("TIME")) != INVALID_INDEX)
 						{
 							timeCol = i;
 							fmt = Data::Invest::DateFormat::MMDDYYYY;
 						}
-						else if (CSTRP(sbuff, sptr).Equals(CSTR("日期")))
+						else if (CSTRZP(sbuff, sptr).Equals(CSTR("日期")))
 						{
 							timeCol = i;
 							fmt = Data::Invest::DateFormat::DDMMYYYY;
 						}
-						else if (CSTRP(sbuff, sptr).Equals(CSTR("除息日")))
+						else if (CSTRZP(sbuff, sptr).Equals(CSTR("除息日")))
 						{
 							timeCol = i;
 							fmt = Data::Invest::DateFormat::DDMMYYYY;
 						}
-						else if (CSTRP(sbuff, sptr).IndexOfICase(CSTR("PRICE")) != INVALID_INDEX)
+						else if (CSTRZP(sbuff, sptr).IndexOfICase(CSTR("PRICE")) != INVALID_INDEX)
 						{
 							priceCol = i;
 						}
-						else if (CSTRP(sbuff, sptr).Equals(CSTR("資產淨值")))
+						else if (CSTRZP(sbuff, sptr).Equals(CSTR("資產淨值")))
 						{
 							priceCol = i;
 						}
-						else if (CSTRP(sbuff, sptr).Equals(CSTR("單位派息")))
+						else if (CSTRZP(sbuff, sptr).Equals(CSTR("單位派息")))
 						{
 							priceCol = i;
 						}

@@ -1572,7 +1572,7 @@ UInt32 __stdcall Net::MySQLTCPClient::RecvThread(AnyType userObj)
 										if (me->svrCap & Net::MySQLUtil::CLIENT_PLUGIN_AUTH)
 										{
 											sptr = Text::StrConcatS(sbuff, ptrCurr, (UIntOS)(ptrEnd - ptrCurr));
-											me->authenType = Net::MySQLUtil::AuthenTypeParse(CSTRP(sbuff, sptr));
+											me->authenType = Net::MySQLUtil::AuthenTypeParse(CSTRZP(sbuff, sptr));
 										}
 										else
 										{

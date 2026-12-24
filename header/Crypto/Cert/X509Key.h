@@ -14,7 +14,7 @@ namespace Crypto
 			KeyType keyType;
 		public:
 			X509Key(NN<Text::String> sourceName, Data::ByteArrayR buff, KeyType keyType);
-			X509Key(Text::CStringNN sourceName, Data::ByteArrayR buff, KeyType keyType);
+			X509Key(Text::CStringNZ sourceName, Data::ByteArrayR buff, KeyType keyType);
 			virtual ~X509Key();
 
 			virtual FileType GetFileType() const;
@@ -46,7 +46,7 @@ namespace Crypto
 			ECName GetECName() const;
 
 			static NN<X509Key> FromECPublicKey(Data::ByteArrayR buff, Data::ByteArrayR paramOID);
-			static NN<X509Key> CreateRSAPublicKey(Text::CStringNN name, Data::ByteArrayR modulus, Data::ByteArrayR publicExponent);
+			static NN<X509Key> CreateRSAPublicKey(Text::CStringNZ name, Data::ByteArrayR modulus, Data::ByteArrayR publicExponent);
 			static Optional<X509Key> FromRSAKey(NN<RSAKey> key);
 		};
 	}

@@ -59,21 +59,21 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 			sptr = Text::StrUInt64(sbuff, readSize);
 			console->Write(CSTR("File Size: "));
-			console->WriteLine(CSTRP(sbuff, sptr));
+			console->WriteLine(CSTRZP(sbuff, sptr));
 
 			console->Write(CSTR("CRC32R: "));
 			hash->GetValue(hashVal);
 			sptr = Text::StrHexVal32(sbuff, ReadMUInt32(hashVal));
-			console->WriteLine(CSTRP(sbuff, sptr));
+			console->WriteLine(CSTRZP(sbuff, sptr));
 
 			sptr = Text::StrDouble(sbuff, t2 - t1);
 			console->Write(CSTR("Time Used: "));
-			console->Write(CSTRP(sbuff, sptr));
+			console->Write(CSTRZP(sbuff, sptr));
 			console->WriteLine(CSTR(" seconds"));
 
 			sptr = Text::StrDouble(sbuff, (Double)readSize / 1048576.0 / (t2 - t1));
 			console->Write(CSTR("Data Rate: "));
-			console->Write(CSTRP(sbuff, sptr));
+			console->Write(CSTRZP(sbuff, sptr));
 			console->WriteLine(CSTR(" MiB/s"));
 		}
 		fs.Delete();

@@ -63,7 +63,7 @@ SSWR::SHPConv::SHPConvElevationFilterForm::SHPConvElevationFilterForm(Optional<U
 	{
 		sbuff[0] = 0;
 		sptr = this->dbf->GetColumnName(i, sbuff).Or(sbuff);
-		this->cboCol->AddItem(CSTRP(sbuff, sptr), 0);
+		this->cboCol->AddItem(CSTRZP(sbuff, sptr), 0);
 		i++;
 	}
 	this->cboCol->SetSelectedIndex(0);

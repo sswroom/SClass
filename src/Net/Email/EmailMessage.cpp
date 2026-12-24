@@ -127,13 +127,13 @@ void Net::Email::EmailMessage::GenMultipart(NN<IO::Stream> stm, Text::CStringNN 
 		if (k + 8 + (UIntOS)(sptr - sbuff) > LINECHARCNT)
 		{
 			stm->Write(CSTR(";\r\n\tsize=").ToByteArray());
-			stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+			stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 			k = 9 + (UIntOS)(sptr - sbuff);
 		}
 		else
 		{
 			stm->Write(CSTR("; size=").ToByteArray());
-			stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+			stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 			k += 7 + (UIntOS)(sptr - sbuff);
 		}
 		if (att->createTime.NotNull())
@@ -142,7 +142,7 @@ void Net::Email::EmailMessage::GenMultipart(NN<IO::Stream> stm, Text::CStringNN 
 			{
 				stm->Write(CSTR(";\r\n\tcreation-date=\"").ToByteArray());
 				sptr = Net::WebUtil::Date2Str(sbuff, att->createTime);
-				stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+				stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 				stm->Write(CSTR("\"").ToByteArray());
 				k = 20 + (UIntOS)(sptr - sbuff);
 			}
@@ -150,7 +150,7 @@ void Net::Email::EmailMessage::GenMultipart(NN<IO::Stream> stm, Text::CStringNN 
 			{
 				stm->Write(CSTR("; creation-date=\"").ToByteArray());
 				sptr = Net::WebUtil::Date2Str(sbuff, att->createTime);
-				stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+				stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 				stm->Write(CSTR("\"").ToByteArray());
 				k += 18 + (UIntOS)(sptr - sbuff);
 			}
@@ -161,14 +161,14 @@ void Net::Email::EmailMessage::GenMultipart(NN<IO::Stream> stm, Text::CStringNN 
 			{
 				stm->Write(CSTR(";\r\n\tmodification-date=\"").ToByteArray());
 				sptr = Net::WebUtil::Date2Str(sbuff, att->modifyTime);
-				stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+				stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 				stm->Write(CSTR("\"").ToByteArray());
 			}
 			else
 			{
 				stm->Write(CSTR("; modification-date=\"").ToByteArray());
 				sptr = Net::WebUtil::Date2Str(sbuff, att->modifyTime);
-				stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+				stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 				stm->Write(CSTR("\"").ToByteArray());
 				k = 21 + (UIntOS)(sptr - sbuff);
 			}
@@ -206,13 +206,13 @@ Bool Net::Email::EmailMessage::WriteContents(NN<IO::Stream> stm)
 	{
 		sptr = GenBoundary(sbuff, content, this->contentLen);
 		stm->Write(CSTR("Content-Type: multipart/mixed;\r\n\tboundary=\"").ToByteArray());
-		stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+		stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 		stm->Write(CSTR("\"\r\n").ToByteArray());
 		IO::MemoryStream mstm;
-		GenMultipart(mstm, CSTRP(sbuff, sptr));
+		GenMultipart(mstm, CSTRZP(sbuff, sptr));
 		stm->Write(CSTR("Content-Length: ").ToByteArray());
 		sptr = Text::StrUInt64(sbuff, mstm.GetLength());
-		stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+		stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 		stm->Write(CSTR("\r\n").ToByteArray());
 		stm->Write(CSTR("\r\n").ToByteArray());
 		stm->Write(mstm.GetArray());
@@ -228,7 +228,7 @@ Bool Net::Email::EmailMessage::WriteContents(NN<IO::Stream> stm)
 		}
 		stm->Write(CSTR("Content-Length: ").ToByteArray());
 		sptr = Text::StrUIntOS(sbuff, this->contentLen);
-		stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+		stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 		stm->Write(CSTR("\r\n").ToByteArray());
 		stm->Write(CSTR("\r\n").ToByteArray());
 		stm->Write(Data::ByteArrayR(content, this->contentLen));
@@ -259,7 +259,7 @@ void Net::Email::EmailMessage::WriteB64Data(NN<IO::Stream> stm, UnsafeArray<cons
 		sptr[0] = '\r';
 		sptr[1] = '\n';
 		sptr += 2;
-		stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+		stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 		data += 57;
 		dataSize -= 57;
 	}
@@ -267,7 +267,7 @@ void Net::Email::EmailMessage::WriteB64Data(NN<IO::Stream> stm, UnsafeArray<cons
 	sptr[0] = '\r';
 	sptr[1] = '\n';
 	sptr += 2;
-	stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+	stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 }
 
 void __stdcall Net::Email::EmailMessage::AttachmentFree(NN<Attachment> attachment)
@@ -356,7 +356,7 @@ Bool Net::Email::EmailMessage::SetSentDate(NN<Data::DateTime> dt)
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Net::WebUtil::Date2Str(sbuff, dt);
-	return this->SetHeader(CSTR("Date"), CSTRP(sbuff, sptr));
+	return this->SetHeader(CSTR("Date"), CSTRZP(sbuff, sptr));
 }
 
 Bool Net::Email::EmailMessage::SetSentDate(Data::Timestamp ts)
@@ -364,7 +364,7 @@ Bool Net::Email::EmailMessage::SetSentDate(Data::Timestamp ts)
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Net::WebUtil::Date2Str(sbuff, ts);
-	return this->SetHeader(CSTR("Date"), CSTRP(sbuff, sptr));
+	return this->SetHeader(CSTR("Date"), CSTRZP(sbuff, sptr));
 }
 
 Bool Net::Email::EmailMessage::SetMessageId(Text::CStringNN msgId)
@@ -708,15 +708,15 @@ Bool Net::Email::EmailMessage::WriteToStream(NN<IO::Stream> stm)
 		UnsafeArray<UTF8Char> sptr;
 		sptr = GenBoundary(sbuff, mstm.GetBuff(), (UIntOS)mstm.GetLength());
 		stm->Write(CSTR("Content-Type: multipart/signed; protocol=\"application/pkcs7-signature\";\r\n micalg=sha-256; boundary=\"").ToByteArray());
-		stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+		stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 		stm->Write(CSTR("\"\r\n\r\n").ToByteArray());
 		stm->Write(CSTR("This is a cryptographically signed message in MIME format.\r\n").ToByteArray());
 		stm->Write(CSTR("\r\n\r\n--").ToByteArray());
-		stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+		stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 		stm->Write(CSTR("\r\n").ToByteArray());
 		stm->Write(mstm.GetArray());
 		stm->Write(CSTR("\r\n\r\n--").ToByteArray());
-		stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+		stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 		stm->Write(CSTR("\r\n").ToByteArray());
 		stm->Write(CSTR("Content-Type: application/pkcs7-signature; name=\"smime.p7s\"\r\n").ToByteArray());
 		stm->Write(CSTR("Content-Transfer-Encoding: base64\r\n").ToByteArray());
@@ -850,7 +850,7 @@ Bool Net::Email::EmailMessage::WriteToStream(NN<IO::Stream> stm)
 		
 		WriteB64Data(stm, builder.GetBuff(), builder.GetBuffSize());
 		stm->Write(CSTR("\r\n--").ToByteArray());
-		stm->Write(CSTRP(sbuff, sptr).ToByteArray());
+		stm->Write(CSTRZP(sbuff, sptr).ToByteArray());
 		stm->Write(CSTR("--").ToByteArray());
 	}
 	else

@@ -27,14 +27,14 @@ void IO::FileAnalyse::EDIDFileAnalyse::ParseDescriptor(NN<FrameDetail> frame, Un
 			sptr = Text::StrConcatC(sbuff, &buff[ofst + 5], 13);
 			sptr = Text::StrTrimC(sbuff, (UIntOS)(sptr - sbuff));
 			RemoveNonASCII(sbuff, sptr);
-			frame->AddField(ofst + 5, 13, CSTR("Display serial number"), CSTRP(sbuff, sptr));
+			frame->AddField(ofst + 5, 13, CSTR("Display serial number"), CSTRZP(sbuff, sptr));
 		}
 		else if (type == 0xFE)
 		{
 			sptr = Text::StrConcatC(sbuff, &buff[ofst + 5], 13);
 			sptr = Text::StrTrimC(sbuff, (UIntOS)(sptr - sbuff));
 			RemoveNonASCII(sbuff, sptr);
-			frame->AddField(ofst + 5, 13, CSTR("Unspecified text"), CSTRP(sbuff, sptr));
+			frame->AddField(ofst + 5, 13, CSTR("Unspecified text"), CSTRZP(sbuff, sptr));
 		}
 		else if (type == 0xFD)
 		{
@@ -98,7 +98,7 @@ void IO::FileAnalyse::EDIDFileAnalyse::ParseDescriptor(NN<FrameDetail> frame, Un
 			sptr = Text::StrConcatC(sbuff, &buff[ofst + 5], 13);
 			sptr = Text::StrTrimC(sbuff, (UIntOS)(sptr - sbuff));
 			RemoveNonASCII(sbuff, sptr);
-			frame->AddField(ofst + 5, 13, CSTR("Display name"), CSTRP(sbuff, sptr));
+			frame->AddField(ofst + 5, 13, CSTR("Display name"), CSTRZP(sbuff, sptr));
 		}
 		else if (type == 16)
 		{
@@ -404,23 +404,23 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::EDIDFileAnalyse::GetFram
 			if (buff[38 + i * 2] == 1 && buff[38 + i * 2 + 1] == 1)
 			{
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Standard timing information ")), i);
-				frame->AddField(38 + i * 2, 2, CSTRP(sbuff, sptr), CSTR("Unused"));
+				frame->AddField(38 + i * 2, 2, CSTRZP(sbuff, sptr), CSTR("Unused"));
 			}
 			else
 			{
 				sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Standard timing information ")), i), UTF8STRC(" X resolution"));
 				if (buff[38 + i * 2] == 0)
 				{
-					frame->AddField(38 + i * 2, 1, CSTRP(sbuff, sptr), CSTR("reserved"));
+					frame->AddField(38 + i * 2, 1, CSTRZP(sbuff, sptr), CSTR("reserved"));
 				}
 				else
 				{
-					frame->AddUInt(38 + i * 2, 1, CSTRP(sbuff, sptr), (31 + (UIntOS)buff[38 + i * 2]) * 8);
+					frame->AddUInt(38 + i * 2, 1, CSTRZP(sbuff, sptr), (31 + (UIntOS)buff[38 + i * 2]) * 8);
 				}
 				sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Standard timing information ")), i), UTF8STRC(" Image aspect ratio"));
-				frame->AddUIntName(38 + i * 2 + 1, 1, CSTRP(sbuff, sptr), (UIntOS)buff[38 + i * 2 + 1] >> 6, ImageAspectRatioGetName((UIntOS)buff[38 + i * 2 + 1] >> 6));
+				frame->AddUIntName(38 + i * 2 + 1, 1, CSTRZP(sbuff, sptr), (UIntOS)buff[38 + i * 2 + 1] >> 6, ImageAspectRatioGetName((UIntOS)buff[38 + i * 2 + 1] >> 6));
 				sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Standard timing information ")), i), UTF8STRC(" Vertical frequency"));
-				frame->AddUInt(38 + i * 2 + 1, 1, CSTRP(sbuff, sptr), 60 + (UIntOS)(buff[38 + i * 2 + 1] & 0x3F));
+				frame->AddUInt(38 + i * 2 + 1, 1, CSTRZP(sbuff, sptr), 60 + (UIntOS)(buff[38 + i * 2 + 1] & 0x3F));
 			}
 			i++;
 		}

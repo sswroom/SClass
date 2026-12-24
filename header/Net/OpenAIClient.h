@@ -65,10 +65,10 @@ namespace Net
 
 		OpenAIMessage(NN<OpenAIMessage> msg);
 	public:
-		OpenAIMessage(OpenAIMessageRole role, Text::CStringNN content);
-		OpenAIMessage(Text::CStringNN rawMessage);
-		OpenAIMessage(Text::CStringNN toolCallId, Text::CStringNN content);
-		OpenAIMessage(Text::CStringNN content, Text::CStringNN fileName, Text::CStringNN fileData, Bool imageFile);
+		OpenAIMessage(OpenAIMessageRole role, Text::CStringNZ content);
+		OpenAIMessage(Text::CStringNZ rawMessage);
+		OpenAIMessage(Text::CStringNZ toolCallId, Text::CStringNZ content);
+		OpenAIMessage(Text::CStringNZ content, Text::CStringNZ fileName, Text::CStringNZ fileData, Bool imageFile);
 		~OpenAIMessage();
 
 		NN<OpenAIMessage> Clone() const;
@@ -151,7 +151,7 @@ namespace Net
 		Text::CStringNN GetModel() const;
 		Optional<OpenAIMessage> GetFirstMessage() const;
 		void AddMessage(NN<OpenAIMessage> msg);
-		void AddMessage(OpenAIMessageRole role, Text::CStringNN content);
+		void AddMessage(OpenAIMessageRole role, Text::CStringNZ content);
 		void AddAssistantToolCallMessage(Text::CStringNN rawMessage);
 		void AddToolResultMessage(Text::CStringNN toolCallId, Text::CStringNN content);
 		void AddTool(NN<OpenAITool> tool);

@@ -64,7 +64,7 @@ Bool AI::AISheetNoTool::LoadLayer(NN<Map::MapDrawLayer> layer)
 	UIntOS col = 0;
 	while (col < layer->GetColumnCnt())
 	{
-		if (layer->GetColumnName(buff, col).SetTo(end) && CSTRP(buff, end).EqualsICase(CSTR("SHEETNO")))
+		if (layer->GetColumnName(buff, col).SetTo(end) && CSTRZP(buff, end).EqualsICase(CSTR("SHEETNO")))
 			break;
 		col++;
 	}

@@ -41,7 +41,7 @@ void __stdcall SSWR::AVIRead::AVIRTraceRouteForm::OnStartClicked(AnyType userObj
 				{
 					ip = ipList.GetItem(i);
 					sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-					me->lbIP->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)ip);
+					me->lbIP->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)ip);
 					i++;
 				}
 			}
@@ -126,7 +126,7 @@ SSWR::AVIRead::AVIRTraceRouteForm::AVIRTraceRouteForm(Optional<UI::GUIClientCont
 			if (ip == 0)
 				break;
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-			this->cboSelfIP->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)ip);
+			this->cboSelfIP->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)ip);
 			k++;
 		}
 		connInfo.Delete();

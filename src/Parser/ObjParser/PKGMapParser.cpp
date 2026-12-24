@@ -80,7 +80,7 @@ void Parser::ObjParser::PKGMapParser::ParsePackage(NN<IO::PackageFile> pkg, NN<D
 		{
 			if (pkg->GetItemName(sbuff, i).SetTo(sptr))
 			{
-				if (CSTRP(sbuff, sptr).EndsWith(CSTR(".tif")) && pkg->GetItemStmDataNew(i).SetTo(fd))
+				if (CSTRZP(sbuff, sptr).EndsWith(CSTR(".tif")) && pkg->GetItemStmDataNew(i).SetTo(fd))
 				{
 					NN<IO::ParsedObject> pobj;
 					Parser::FileParser::TIFFParser tiffParser;
@@ -104,7 +104,7 @@ void Parser::ObjParser::PKGMapParser::ParsePackage(NN<IO::PackageFile> pkg, NN<D
 					}
 					fd.Delete();
 				}
-				else if (CSTRP(sbuff, sptr).EndsWith(CSTR(".gml")) && pkg->GetItemStmDataNew(i).SetTo(fd))
+				else if (CSTRZP(sbuff, sptr).EndsWith(CSTR(".gml")) && pkg->GetItemStmDataNew(i).SetTo(fd))
 				{
 					NN<IO::ParsedObject> pobj;
 					Parser::FileParser::XMLParser xmlParser;

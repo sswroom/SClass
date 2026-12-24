@@ -63,7 +63,7 @@ void __stdcall SSWR::AVIRead::AVIRTimedFileCopyForm::OnStartClicked(AnyType user
 		sptr = dt2.ToString(sptr, "yyyyMMdd");
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".zip"));
 	}
-	dlg->SetFileName(CSTRP(sbuff, sptr));
+	dlg->SetFileName(CSTRZP(sbuff, sptr));
 	if (dlg->ShowDialog(me->GetHandle()))
 	{
 		IO::FileStream fs(dlg->GetFileName(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -99,7 +99,7 @@ Bool SSWR::AVIRead::AVIRTimedFileCopyForm::CopyToZip(NN<IO::ZIPMTBuilder> zip, U
 	Data::Timestamp createTime;
 	UInt32 unixAttr;
 	sptr = Text::StrConcatC(pathEnd, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(buffStart, UnsafeArray<const UTF8Char>(sptr))).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(buffStart, UnsafeArray<const UTF8Char>(sptr))).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(pathEnd, sess, modTime, pt, 0).SetTo(sptr))
 		{
@@ -136,8 +136,8 @@ Bool SSWR::AVIRead::AVIRTimedFileCopyForm::CopyToZip(NN<IO::ZIPMTBuilder> zip, U
 								createTime = nullptr;
 								accTime = nullptr;
 								fs.GetFileTimes(createTime, accTime, modTime);
-								unixAttr = IO::Path::GetFileUnixAttr(CSTRP(buffStart, UnsafeArray<const UTF8Char>(sptr)));
-								succ = zip->AddFile(CSTRP(pathBase, UnsafeArray<const UTF8Char>(sptr)), fs, modTime, accTime, createTime, Data::Compress::Deflater::CompLevel::BestCompression, unixAttr);
+								unixAttr = IO::Path::GetFileUnixAttr(CSTRZP(buffStart, UnsafeArray<const UTF8Char>(sptr)));
+								succ = zip->AddFile(CSTRZP(pathBase, UnsafeArray<const UTF8Char>(sptr)), fs, modTime, accTime, createTime, Data::Compress::Deflater::CompLevel::BestCompression, unixAttr);
 
 /*								UInt8 *fileBuff;
 								UInt64 fileLeng = fs.GetLength();
@@ -157,7 +157,7 @@ Bool SSWR::AVIRead::AVIRTimedFileCopyForm::CopyToZip(NN<IO::ZIPMTBuilder> zip, U
 									}
 									if (totalRead == fileLeng)
 									{
-										succ = zip->AddFile(CSTRP(pathBase, sptr), fileBuff, totalRead, modTime.ToTicks(), Data::Compress::Inflate::CompressionLevel::BestCompression);
+										succ = zip->AddFile(CSTRZP(pathBase, sptr), fileBuff, totalRead, modTime.ToTicks(), Data::Compress::Inflate::CompressionLevel::BestCompression);
 									}
 									else
 									{
@@ -201,11 +201,11 @@ Bool SSWR::AVIRead::AVIRTimedFileCopyForm::CopyToZip(NN<IO::ZIPMTBuilder> zip, U
 					{
 						createTime = nullptr;
 						accTime = nullptr;
-						IO::Path::GetFileTime(CSTRP(buffStart, UnsafeArray<const UTF8Char>(sptr)), modTime, createTime, accTime);
-						unixAttr = IO::Path::GetFileUnixAttr(CSTRP(buffStart, UnsafeArray<const UTF8Char>(sptr)));
+						IO::Path::GetFileTime(CSTRZP(buffStart, UnsafeArray<const UTF8Char>(sptr)), modTime, createTime, accTime);
+						unixAttr = IO::Path::GetFileUnixAttr(CSTRZP(buffStart, UnsafeArray<const UTF8Char>(sptr)));
 						*sptr++ = IO::Path::PATH_SEPERATOR;
 						*sptr = 0;
-						zip->AddDir(CSTRP(pathBase, UnsafeArray<const UTF8Char>(sptr)), modTime, createTime, accTime, unixAttr);
+						zip->AddDir(CSTRZP(pathBase, UnsafeArray<const UTF8Char>(sptr)), modTime, createTime, accTime, unixAttr);
 						if (!this->CopyToZip(zip, buffStart, pathBase, sptr, startTime, endTime, false))
 						{
 							return false;

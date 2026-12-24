@@ -50,8 +50,8 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	section->Add(validator);
 
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
-		exporter.ExportFile(fs, CSTRP(sbuff, sptr), doc, nullptr);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+		exporter.ExportFile(fs, CSTRZP(sbuff, sptr), doc, nullptr);
 	}
 	return 0;
 }

@@ -41,7 +41,7 @@ namespace DB
 		{
 			this->reader->GetName(i, sbuff);
 			sptr = DB::DBUtil::DB2FieldName(sbuff2, sbuff);
-			colMap2.Put(CSTRP(sbuff2, sptr), i);
+			colMap2.Put(CSTRZP(sbuff2, sptr), i);
 
 			i++;
 		}

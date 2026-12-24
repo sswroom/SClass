@@ -40,8 +40,8 @@ namespace SSWR
 			NN<UI::GUIButton> btnMismatch;;
 
 			static void __stdcall FreeMD5Entry(NN<MD5Entry> entry);
-			static void LoadMD5(Text::CStringNN fileName, NN<Data::ArrayListNN<MD5Entry>> md5List);
-			static Optional<MD5Entry> MD5FindEntry(NN<Data::ArrayListNN<MD5Entry>> md5List, Text::CStringNN fileName);
+			static void LoadMD5(Text::CStringZ fileName, NN<Data::ArrayListNN<MD5Entry>> md5List);
+			static Optional<MD5Entry> MD5FindEntry(NN<Data::ArrayListNN<MD5Entry>> md5List, Text::CStringZ fileName);
 			static void __stdcall OnFile1Clicked(AnyType userObj);
 			static void __stdcall OnFile2Clicked(AnyType userObj);
 			static void __stdcall OnMoreClicked(AnyType userObj);

@@ -60,11 +60,11 @@ NN<Net::SNS::SNSManager::ChannelData> Net::SNS::SNSManager::ChannelInit(NN<Net::
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr = ctrl->GetDirName(sptr);
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("curritem.txt"));
 	Text::StringBuilderUTF8 sb;
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	Text::UTF8Reader reader(fs);
 	while (reader.ReadLine(sb, 1024))
 	{
@@ -90,7 +90,7 @@ void Net::SNS::SNSManager::ChannelAddMessage(NN<Net::SNS::SNSManager::ChannelDat
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr = channel->ctrl->GetDirName(sptr);
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = dt.ToString(sptr, "yyyyMM");
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".csv"));
@@ -99,7 +99,7 @@ void Net::SNS::SNSManager::ChannelAddMessage(NN<Net::SNS::SNSManager::ChannelDat
 	Text::StringBuilderUTF8 sb2;
 	NN<Text::String> s;
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		Text::UTF8Writer writer(fs);
 		s = Text::String::NewCSVRec(item->id->v);
 		sb.Append(s);
@@ -165,10 +165,10 @@ void Net::SNS::SNSManager::ChannelAddMessage(NN<Net::SNS::SNSManager::ChannelDat
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 		}
 		sptr = channel->ctrl->GetDirName(sptr);
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = dt.ToString(sptr, "yyyyMM");
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = channel->ctrl->GetItemShortId(sptr, item);
 		*sptr++ = '_';
@@ -199,7 +199,7 @@ void Net::SNS::SNSManager::ChannelAddMessage(NN<Net::SNS::SNSManager::ChannelDat
 					}
 					leng = 0;
 					{
-						IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+						IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 						while (true)
 						{
 							k = cli->Read(tmpBuff);
@@ -256,7 +256,7 @@ void Net::SNS::SNSManager::ChannelAddMessage(NN<Net::SNS::SNSManager::ChannelDat
 					sptr2 = Text::StrConcatC(Text::StrUIntOS(sptr, i), UTF8STRC(".mp4"));
 					leng = 0;
 					{
-						IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+						IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 						while (true)
 						{
 							k = cli->Read(tmpBuff);
@@ -303,11 +303,11 @@ void Net::SNS::SNSManager::ChannelStoreCurr(NN<Net::SNS::SNSManager::ChannelData
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr = channel->ctrl->GetDirName(sptr);
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("curritem.txt"));
 	Text::StringBuilderUTF8 sb;
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	Text::UTF8Writer writer(fs);
 	Data::ArrayIterator<NN<Text::String>> it = channel->currItems.Iterator();
 	while (it.HasNext())
@@ -442,7 +442,7 @@ Net::SNS::SNSManager::SNSManager(NN<Net::TCPClientFactory> clif, Optional<Net::S
 	}
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		Text::StringBuilderUTF8 sb;
 		IO::Path::PathType pt;
@@ -453,7 +453,7 @@ Net::SNS::SNSManager::SNSManager(NN<Net::TCPClientFactory> clif, Optional<Net::S
 			{
 				*sptr2++ = IO::Path::PATH_SEPERATOR;
 				sptr2 = Text::StrConcatC(sptr2, UTF8STRC("channel.txt"));
-				IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				Text::UTF8Reader reader(fs);
 				sb.ClearStr();
 				if (reader.ReadLine(sb, 1024))
@@ -539,11 +539,11 @@ Optional<Net::SNS::SNSControl> Net::SNS::SNSManager::AddChannel(Net::SNS::SNSCon
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 		}
 		sptr = ctrl->GetDirName(sptr);
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrConcatC(sptr, UTF8STRC("channel.txt"));
 		{
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			Text::UTF8Writer writer(fs);
 			writer.WriteLine(Net::SNS::SNSControl::SNSTypeGetName(ctrl->GetSNSType()));
 			NN<Text::String> s = ctrl->GetChannelId();

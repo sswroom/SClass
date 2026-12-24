@@ -51,7 +51,7 @@ Text::CString IO::StmData::MemoryDataRef::GetShortName() const
 	return CSTR("Memory");
 }
 
-void IO::StmData::MemoryDataRef::SetFullName(Text::CStringNN fullName)
+void IO::StmData::MemoryDataRef::SetFullName(Text::CStringNZ fullName)
 {
 	OPTSTR_DEL(this->name);
 	this->name = Text::String::New(fullName);
@@ -103,7 +103,7 @@ UIntOS IO::StmData::MemoryDataRef::GetSeekCount() const
 	return 0;
 }
 
-void IO::StmData::MemoryDataRef::SetName(Text::CStringNN name)
+void IO::StmData::MemoryDataRef::SetName(Text::CStringNZ name)
 {
 	OPTSTR_DEL(this->name);
 	this->name = Text::String::New(name);

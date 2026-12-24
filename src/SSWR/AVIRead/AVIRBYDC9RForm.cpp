@@ -40,7 +40,7 @@ void __stdcall SSWR::AVIRead::AVIRBYDC9RForm::OnTimerTick(AnyType userObj)
 	{
 		me->dispStatus.speedkmHr = currStatus.speedkmHr;
 		sptr = Text::StrDouble(sbuff, currStatus.speedkmHr);
-		me->txtSpeedKmHr->SetText(CSTRP(sbuff, sptr));
+		me->txtSpeedKmHr->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (currStatus.door1 != me->dispStatus.door1)
 	{
@@ -56,19 +56,19 @@ void __stdcall SSWR::AVIRead::AVIRBYDC9RForm::OnTimerTick(AnyType userObj)
 	{
 		me->dispStatus.batteryLevelPercent = currStatus.batteryLevelPercent;
 		sptr = Text::StrDouble(sbuff, currStatus.batteryLevelPercent);
-		me->txtBatteryLevel->SetText(CSTRP(sbuff, sptr));
+		me->txtBatteryLevel->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (currStatus.motorRPM != me->dispStatus.motorRPM)
 	{
 		me->dispStatus.motorRPM = currStatus.motorRPM;
 		sptr = Text::StrInt32(sbuff, currStatus.motorRPM);
-		me->txtMotorRPM->SetText(CSTRP(sbuff, sptr));
+		me->txtMotorRPM->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (currStatus.batteryChargedStart != me->dispStatus.batteryChargedStart)
 	{
 		me->dispStatus.batteryChargedStart = currStatus.batteryChargedStart;
 		sptr = currStatus.batteryChargedStart.ToStringNoZone(sbuff);
-		me->txtBatteryStartCharging->SetText(CSTRP(sbuff, sptr));
+		me->txtBatteryStartCharging->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (currStatus.leftMotorMode != me->dispStatus.leftMotorMode)
 	{
@@ -164,7 +164,7 @@ SSWR::AVIRead::AVIRBYDC9RForm::AVIRBYDC9RForm(Optional<UI::GUIClientControl> par
 	this->lblBatteryStartCharging = ui->NewLabel(*this, CSTR("Battery Start Charging"));
 	this->lblBatteryStartCharging->SetRect(4, 184, 100, 23, false);
 	sptr = this->dispStatus.batteryChargedStart.ToStringNoZone(sbuff);
-	this->txtBatteryStartCharging = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtBatteryStartCharging = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtBatteryStartCharging->SetRect(104, 184, 200, 23, false);
 	this->txtBatteryStartCharging->SetReadOnly(true);
 	this->lblLeftMotorMode = ui->NewLabel(*this, CSTR("Left Motor Mode"));

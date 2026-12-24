@@ -15,7 +15,7 @@ Optional<IO::ConfigFile> IO::IniFile::Parse(NN<IO::Stream> stm, UInt32 codePage)
 	return ParseReader(stm->GetSourceNameObj()->ToCString(), reader);
 }
 
-Optional<IO::ConfigFile> IO::IniFile::Parse(Text::CStringNN fileName, UInt32 codePage)
+Optional<IO::ConfigFile> IO::IniFile::Parse(Text::CStringZ fileName, UInt32 codePage)
 {
 	IO::FileStream fstm(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 	IO::StreamReader reader(fstm, codePage);
@@ -28,10 +28,10 @@ Optional<IO::ConfigFile> IO::IniFile::ParseProgConfig(UInt32 codePage)
 	UnsafeArray<UTF8Char> sptr;
 	IO::Path::GetProcessFileName(sbuff);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("cfg"));
-	return Parse(CSTRP(sbuff, sptr), codePage);
+	return Parse(CSTRZP(sbuff, sptr), codePage);
 }
 
-Optional<IO::ConfigFile> IO::IniFile::ParseReader(Text::CStringNN fileName, NN<IO::StreamReader> reader)
+Optional<IO::ConfigFile> IO::IniFile::ParseReader(Text::CStringNZ fileName, NN<IO::StreamReader> reader)
 {
 	UTF8Char cate[128];
 	UnsafeArray<UTF8Char> cateEnd;
@@ -82,12 +82,12 @@ Optional<IO::ConfigFile> IO::IniFile::ParseReader(Text::CStringNN fileName, NN<I
 							break;
 					}
 					sb.Trim();
-					cfg->SetValue(CSTRP(cate, cateEnd), CSTRP(name, nameEnd), sb.ToCString());
+					cfg->SetValue(CSTRZP(cate, cateEnd), CSTRZP(name, nameEnd), sb.ToCString());
 				}
 				else
 				{
 					valueEnd = Text::StrTrim(value);
-					cfg->SetValue(CSTRP(cate, cateEnd), CSTRP(name, nameEnd), CSTRP(value, valueEnd));
+					cfg->SetValue(CSTRZP(cate, cateEnd), CSTRZP(name, nameEnd), CSTRZP(value, valueEnd));
 				}
 			}
 		}

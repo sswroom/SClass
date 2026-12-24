@@ -120,7 +120,7 @@ void __stdcall SSWR::AVIRead::AVIREDIDViewerForm::OnSaveClicked(AnyType userObj)
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".dat"));
 
 		NN<UI::GUIFileDialog> dlg = me->ui->NewFileDialog(L"SSWR", L"AVIRead", L"EDIDSave", true);
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		if (dlg->ShowDialog(me->GetHandle()))
 		{
 			IO::FileStream fs(dlg->GetFileName(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);

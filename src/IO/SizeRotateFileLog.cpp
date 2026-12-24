@@ -16,7 +16,7 @@ void IO::SizeRotateFileLog::SwapFiles()
 	i = this->nFiles - 1;
 	
 	sptr1 = Text::StrConcatC(Text::StrUIntOS(this->fileName->ConcatTo(buff1), i), UTF8STRC(".log"));
-	IO::FileUtil::DeleteFile(CSTRP(buff1, sptr1), true);
+	IO::FileUtil::DeleteFile(CSTRZP(buff1, sptr1), true);
 	while (i-- > 0)
 	{
 		Text::StrConcatC(Text::StrUIntOS(this->fileName->ConcatTo(buff1), i), UTF8STRC(".log"));
@@ -38,7 +38,7 @@ IO::SizeRotateFileLog::SizeRotateFileLog(Text::CStringNN fileName, UIntOS nFiles
 	this->extName = nullptr;
 
 	sptr = Text::StrConcatC(fileName.ConcatTo(buff), UTF8STRC("0.log"));
-	NEW_CLASSNN(this->fileStm, IO::FileStream(CSTRP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(this->fileStm, IO::FileStream(CSTRZP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	NEW_CLASSNN(this->log, Text::UTF8Writer(fileStm));
 	log->WriteSignature();
 
@@ -110,12 +110,12 @@ void IO::SizeRotateFileLog::LogAdded(const Data::Timestamp &logTime, Text::CStri
 		SwapFiles();
 		sptr = Text::StrConcatC(fileName->ConcatTo(buff), UTF8STRC("0.log"));
 
-		NEW_CLASSNN(this->fileStm, IO::FileStream(CSTRP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(this->fileStm, IO::FileStream(CSTRZP(buff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		NEW_CLASSNN(this->log, Text::UTF8Writer(this->fileStm));
 		log->WriteSignature();
 
 		sptr = Text::StrConcatC(logTime.ToString(buff, "yyyy-MM-dd HH:mm:ss.fff\t"), UTF8STRC("Program running"));
-		log->WriteLine(CSTRP(buff, sptr));
+		log->WriteLine(CSTRZP(buff, sptr));
 		fileStm->Flush();
 	}
 

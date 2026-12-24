@@ -34,7 +34,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	while (val < DATACNT)
 	{
 		sptr = Text::StrUInt32(Text::StrConcatC(sbuff, UTF8STRC("Text")), val);
-		val2 = map.GetC(CSTRP(sbuff, sptr));
+		val2 = map.GetC(CSTRZP(sbuff, sptr));
 		if (val != val2)
 		{
 			return 1;

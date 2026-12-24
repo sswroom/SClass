@@ -75,7 +75,7 @@ Bool SSWR::OrganMgr::OrganLocationForm::ToSave()
 		return !ret;
 	}
 
-	if (this->env->LocationUpdate(currLoc->id, CSTRP(sbuff, sbuffEnd), {sbuff2, (UIntOS)(sbuff2End - sbuff2)}))
+	if (this->env->LocationUpdate(currLoc->id, CSTRZP(sbuff, sbuffEnd), {sbuff2, (UIntOS)(sbuff2End - sbuff2)}))
 	{
 		this->currLoc->ename->Release();
 		this->currLoc->cname->Release();
@@ -145,7 +145,7 @@ void __stdcall SSWR::OrganMgr::OrganLocationForm::OnSubLocSelChg(AnyType userObj
 		sptr = Text::StrInt32(sbuff, me->currLoc->id);
 		me->txtCName->SetText(me->currLoc->cname->ToCString());
 		me->txtEName->SetText(me->currLoc->ename->ToCString());
-		me->txtID->SetText(CSTRP(sbuff, sptr));
+		me->txtID->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -191,7 +191,7 @@ void __stdcall SSWR::OrganMgr::OrganLocationForm::OnAddClicked(AnyType userObj)
 		parId = parLoc->id;
 	}
 	
-	if (me->env->LocationAdd(parId, CSTRP(sbuff, sbuffEnd), {sbuff2, (UIntOS)(sbuff2End - sbuff2)}))
+	if (me->env->LocationAdd(parId, CSTRZP(sbuff, sbuffEnd), {sbuff2, (UIntOS)(sbuff2End - sbuff2)}))
 	{
 		me->currLoc = 0;
 		me->txtCName->SetText(CSTR(""));

@@ -47,9 +47,9 @@ Map::TileMapZipWriter::~TileMapZipWriter()
 		break;
 	}
 	sptr = Text::StrUIntOS(sbuff, this->minLev);
-	json.ObjectAddStr(CSTR("minzoom"), CSTRP(sbuff, sptr));
+	json.ObjectAddStr(CSTR("minzoom"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, this->maxLev);
-	json.ObjectAddStr(CSTR("maxzoom"), CSTRP(sbuff, sptr));
+	json.ObjectAddStr(CSTR("maxzoom"), CSTRZP(sbuff, sptr));
 	json.ObjectAddStr(CSTR("scale"), CSTR("1.000000"));
 	json.ObjectBeginArray(CSTR("bounds"));
 	json.ArrayAddFloat64(this->bounds.min.x);
@@ -74,7 +74,7 @@ void Map::TileMapZipWriter::BeginLevel(UIntOS level)
 	*sptr++ = '/';
 	*sptr = 0;
 	Data::Timestamp t = Data::Timestamp::UtcNow();
-	this->zip.AddDir(CSTRP(sbuff, sptr), t, t, t, 0);
+	this->zip.AddDir(CSTRZP(sbuff, sptr), t, t, t, 0);
 	this->xList.Clear();
 }
 
@@ -92,7 +92,7 @@ void Map::TileMapZipWriter::AddX(Int32 x)
 		*sptr++ = '/';
 		*sptr = 0;
 		Data::Timestamp t = Data::Timestamp::UtcNow();
-		this->zip.AddDir(CSTRP(sbuff, sptr), t, t, t, 0);
+		this->zip.AddDir(CSTRZP(sbuff, sptr), t, t, t, 0);
 	}
 }
 
@@ -119,5 +119,5 @@ void Map::TileMapZipWriter::AddImage(UIntOS level, Int32 x, Int32 y, Data::ByteA
 		break;
 	}
 	Data::Timestamp t = Data::Timestamp::UtcNow();
-	this->zip.AddFile(CSTRP(sbuff, sptr), imgData.Arr(), imgData.GetSize(), t, t, t, Data::Compress::Deflater::CompLevel::BestCompression, 0);
+	this->zip.AddFile(CSTRZP(sbuff, sptr), imgData.Arr(), imgData.GetSize(), t, t, t, Data::Compress::Deflater::CompLevel::BestCompression, 0);
 }

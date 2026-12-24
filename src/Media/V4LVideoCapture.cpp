@@ -531,7 +531,7 @@ UIntOS Media::V4LVideoCaptureMgr::GetDeviceList(NN<Data::ArrayListNative<UInt32>
 	IO::Path::PathType pt;
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("video*"));
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).NotNull())
 		{

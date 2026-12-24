@@ -13,9 +13,9 @@ void __stdcall SSWR::AVIRead::AVIRPowerForm::OnTimerTick(AnyType userObj)
 		if (power.hasBattery)
 		{
 			sptr = Text::StrConcatC(Text::StrUInt32(sbuff, power.batteryPercent), UTF8STRC("%"));
-			me->txtBattery->SetText(CSTRP(sbuff, sptr));
+			me->txtBattery->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, power.timeLeftSec);
-			me->txtTimeLeft->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeLeft->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{

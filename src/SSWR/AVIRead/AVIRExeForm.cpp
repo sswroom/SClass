@@ -198,7 +198,7 @@ void SSWR::AVIRead::AVIRExeForm::InitSess16()
 		else
 		{
 			sptr = Text::StrHexVal16(Text::StrConcatC(Text::StrHexVal16(sbuff, eaddr->segm), UTF8STRC(":")), eaddr->addr);
-			this->lb16BitFuncs->AddItem(CSTRP(sbuff, sptr), eaddr);
+			this->lb16BitFuncs->AddItem(CSTRZP(sbuff, sptr), eaddr);
 			lastAddr = eaddr;
 		}
 		i++;
@@ -325,7 +325,7 @@ SSWR::AVIRead::AVIRExeForm::AVIRExeForm(Optional<UI::GUIClientControl> parent, N
 	this->core = core;
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 	sptr = exeFile->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("EXE Form - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 
 	UIntOS i;
 	UIntOS j;

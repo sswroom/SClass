@@ -63,8 +63,8 @@ void Crypto::Cert::X509File::AppendSigned(UnsafeArray<const UInt8> pdu, UnsafeAr
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN name;
-	Text::CStringNN nnvarName;
+	Text::CStringZ name;
+	Text::CStringZ nnvarName;
 	Char cbuff[256];
 	UnsafeArray<Char> cptr = Text::StrConcat(cbuff, path);
 	UnsafeArray<const UInt8> itemPDU;
@@ -81,7 +81,7 @@ void Crypto::Cert::X509File::AppendSigned(UnsafeArray<const UInt8> pdu, UnsafeAr
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, name, false, 0);
 		}
@@ -155,8 +155,8 @@ void Crypto::Cert::X509File::AppendTBSCertificate(UnsafeArray<const UInt8> pdu, 
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN name;
-	Text::CStringNN nnvarName;
+	Text::CStringZ name;
+	Text::CStringZ nnvarName;
 	Char cbuff[256];
 	UnsafeArray<Char> cptr = Text::StrConcat(cbuff, path);
 	*cptr++ = '.';
@@ -205,7 +205,7 @@ void Crypto::Cert::X509File::AppendTBSCertificate(UnsafeArray<const UInt8> pdu, 
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, name, false, 0);
 		}
@@ -221,7 +221,7 @@ void Crypto::Cert::X509File::AppendTBSCertificate(UnsafeArray<const UInt8> pdu, 
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendName(itemPDU, itemPDU + itemLen, sb, name);
 		}
@@ -237,7 +237,7 @@ void Crypto::Cert::X509File::AppendTBSCertificate(UnsafeArray<const UInt8> pdu, 
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendValidity(itemPDU, itemPDU + itemLen, sb, name);
 		}
@@ -253,7 +253,7 @@ void Crypto::Cert::X509File::AppendTBSCertificate(UnsafeArray<const UInt8> pdu, 
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendName(itemPDU, itemPDU + itemLen, sb, name);
 		}
@@ -270,7 +270,7 @@ void Crypto::Cert::X509File::AppendTBSCertificate(UnsafeArray<const UInt8> pdu, 
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendSubjectPublicKeyInfo(itemPDU + itemOfst, itemPDU + itemOfst + itemLen, sb, name);
 			NN<Crypto::Cert::X509Key> key;
@@ -294,7 +294,7 @@ void Crypto::Cert::X509File::AppendTBSCertificate(UnsafeArray<const UInt8> pdu, 
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendCRLExtensions(itemPDU, itemPDU + itemLen, sb, name);
 		}
@@ -409,7 +409,7 @@ void Crypto::Cert::X509File::AppendTBSCertList(UnsafeArray<const UInt8> pdu, Uns
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, name, false, 0);
 		}
@@ -425,7 +425,7 @@ void Crypto::Cert::X509File::AppendTBSCertList(UnsafeArray<const UInt8> pdu, Uns
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendName(itemPDU, itemPDU + itemLen, sb, name);
 		}
@@ -510,7 +510,7 @@ void Crypto::Cert::X509File::AppendTBSCertList(UnsafeArray<const UInt8> pdu, Uns
 				sptr = Text::StrConcatC(sptr, UTF8STRC("revokedCertificates["));
 				sptr = Text::StrUIntOS(sptr, j);
 				sptr = Text::StrConcatC(sptr, UTF8STRC("].crlEntryExtensions"));
-				AppendCRLExtensions(subsubitemPDU, subsubitemPDU + itemOfst + subsubitemLen, sb, CSTRP(sbuff, sptr));
+				AppendCRLExtensions(subsubitemPDU, subsubitemPDU + itemOfst + subsubitemLen, sb, CSTRZP(sbuff, sptr));
 			}
 		}
 	}
@@ -525,7 +525,7 @@ void Crypto::Cert::X509File::AppendTBSCertList(UnsafeArray<const UInt8> pdu, Uns
 				sptr = nnvarName.ConcatTo(sbuff);
 				*sptr++ = '.';
 				sptr = name.ConcatTo(sptr);
-				name = CSTRP(sbuff, sptr);
+				name = CSTRZP(sbuff, sptr);
 			}
 			AppendCRLExtensions(itemPDU, itemPDU + itemLen, sb, name);
 		}
@@ -875,7 +875,7 @@ void Crypto::Cert::X509File::AppendContentInfo(UnsafeArray<const UInt8> pdu, Uns
 					{
 						sptr = Text::StrConcatC(sbuff, UTF8STRC("pkcs7-content"));
 					}
-					AppendData(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr), dataType);
+					AppendData(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr), dataType);
 				}
 			}
 			else if (Net::ASN1Util::OIDEqualsText(Data::ByteArrayR(contentType, contentTypeLen), CSTR("1.2.840.113549.1.7.2"))) //signedData
@@ -889,7 +889,7 @@ void Crypto::Cert::X509File::AppendContentInfo(UnsafeArray<const UInt8> pdu, Uns
 				{
 					sptr = Text::StrConcatC(sbuff, UTF8STRC("pkcs7-content"));
 				}
-				AppendPKCS7SignedData(content, content + contentLen, sb, CSTRP(sbuff, sptr));
+				AppendPKCS7SignedData(content, content + contentLen, sb, CSTRZP(sbuff, sptr));
 			}
 			else if (Net::ASN1Util::OIDEqualsText(Data::ByteArrayR(contentType, contentTypeLen), CSTR("1.2.840.113549.1.7.3"))) //envelopedData
 			{
@@ -914,7 +914,7 @@ void Crypto::Cert::X509File::AppendContentInfo(UnsafeArray<const UInt8> pdu, Uns
 				{
 					sptr = Text::StrConcatC(sbuff, UTF8STRC("pkcs7-content"));
 				}
-				AppendEncryptedData(content, content + contentLen, sb, CSTRP(sbuff, sptr), dataType);
+				AppendEncryptedData(content, content + contentLen, sb, CSTRZP(sbuff, sptr), dataType);
 			}
 		}
 	}
@@ -985,7 +985,7 @@ void Crypto::Cert::X509File::AppendPFX(UnsafeArray<const UInt8> pdu, UnsafeArray
 			*sptr++ = '.';
 		}
 		sptr = Text::StrConcatC(sptr, UTF8STRC("authSafe"));
-		AppendContentInfo(buff, buff + buffSize, "2", sb, CSTRP(sbuff, sptr), ContentDataType::AuthenticatedSafe);
+		AppendContentInfo(buff, buff + buffSize, "2", sb, CSTRZP(sbuff, sptr), ContentDataType::AuthenticatedSafe);
 		if (cnt == 3)
 		{
 			sptr = sbuff;
@@ -995,7 +995,7 @@ void Crypto::Cert::X509File::AppendPFX(UnsafeArray<const UInt8> pdu, UnsafeArray
 				*sptr++ = '.';
 			}
 			sptr = Text::StrConcatC(sptr, UTF8STRC("macData"));
-			AppendMacData(buff, buff + buffSize, "3", sb, CSTRP(sbuff, sptr));
+			AppendMacData(buff, buff + buffSize, "3", sb, CSTRZP(sbuff, sptr));
 		}
 	}
 }
@@ -1025,7 +1025,7 @@ void Crypto::Cert::X509File::AppendVersion(UnsafeArray<const UInt8> pdu, UnsafeA
 	}
 }
 
-void Crypto::Cert::X509File::AppendAlgorithmIdentifier(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName, Bool pubKey, OptOut<KeyType> keyTypeOut)
+void Crypto::Cert::X509File::AppendAlgorithmIdentifier(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName, Bool pubKey, OptOut<KeyType> keyTypeOut)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -1064,7 +1064,7 @@ void Crypto::Cert::X509File::AppendAlgorithmIdentifier(UnsafeArray<const UInt8> 
 					if (itemType == Net::ASN1Util::IT_SEQUENCE)
 					{
 						sptr = Text::StrConcatC(varName.ConcatTo(sbuff), UTF8STRC(".pbes2.kdf"));
-						AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr), true, innerKeyType);
+						AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr), true, innerKeyType);
 					}
 				}
 				if (Net::ASN1Util::PDUGetItem(parameters, parameters + parametersLen, "2", itemLen, itemType).SetTo(itemPDU))
@@ -1072,7 +1072,7 @@ void Crypto::Cert::X509File::AppendAlgorithmIdentifier(UnsafeArray<const UInt8> 
 					if (itemType == Net::ASN1Util::IT_SEQUENCE)
 					{
 						sptr = Text::StrConcatC(varName.ConcatTo(sbuff), UTF8STRC(".pbes2.encryptScheme"));
-						AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr), true, innerKeyType);
+						AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr), true, innerKeyType);
 					}
 				}
 			}
@@ -1103,7 +1103,7 @@ void Crypto::Cert::X509File::AppendAlgorithmIdentifier(UnsafeArray<const UInt8> 
 					if (itemType == Net::ASN1Util::IT_SEQUENCE)
 					{
 						sptr = Text::StrConcatC(varName.ConcatTo(sbuff), UTF8STRC(".pbkdf2.prf"));
-						AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr), true, innerKeyType);
+						AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr), true, innerKeyType);
 					}
 				}
 			}
@@ -1144,7 +1144,7 @@ void Crypto::Cert::X509File::AppendAlgorithmIdentifier(UnsafeArray<const UInt8> 
 	keyTypeOut.Set(keyType);
 }
 
-void Crypto::Cert::X509File::AppendValidity(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendValidity(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	Data::DateTime dt;
 	UnsafeArray<const UInt8> itemPDU;
@@ -1174,7 +1174,7 @@ void Crypto::Cert::X509File::AppendValidity(UnsafeArray<const UInt8> pdu, Unsafe
 	}
 }
 
-void Crypto::Cert::X509File::AppendSubjectPublicKeyInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendSubjectPublicKeyInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -1187,7 +1187,7 @@ void Crypto::Cert::X509File::AppendSubjectPublicKeyInfo(UnsafeArray<const UInt8>
 		if (itemType == Net::ASN1Util::IT_SEQUENCE)
 		{
 			sptr = Text::StrConcatC(varName.ConcatTo(sbuff), UTF8STRC(".algorithm"));
-			AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr), true, keyType);
+			AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr), true, keyType);
 		}
 	}
 	if (Net::ASN1Util::PDUGetItem(pdu, pduEnd, "2", itemLen, itemType).SetTo(itemPDU))
@@ -1201,7 +1201,7 @@ void Crypto::Cert::X509File::AppendSubjectPublicKeyInfo(UnsafeArray<const UInt8>
 			if (keyType != KeyType::Unknown)
 			{
 				sptr = Text::StrConcatC(varName.ConcatTo(sbuff), UTF8STRC(".subjectPublicKey"));
-				Crypto::Cert::X509Key pkey(CSTRP(sbuff, sptr), Data::ByteArrayR(itemPDU + 1, itemLen - 1), keyType);
+				Crypto::Cert::X509Key pkey(CSTRZP(sbuff, sptr), Data::ByteArrayR(itemPDU + 1, itemLen - 1), keyType);
 				pkey.ToString(sb);
 				sb->AppendC(UTF8STRC("\r\n"));
 			}
@@ -1209,7 +1209,7 @@ void Crypto::Cert::X509File::AppendSubjectPublicKeyInfo(UnsafeArray<const UInt8>
 	}
 }
 
-void Crypto::Cert::X509File::AppendName(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendName(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	Char sbuff[12];
 	UnsafeArray<const UInt8> itemPDU;
@@ -1232,7 +1232,7 @@ void Crypto::Cert::X509File::AppendName(UnsafeArray<const UInt8> pdu, UnsafeArra
 	}
 }
 
-void Crypto::Cert::X509File::AppendRelativeDistinguishedName(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendRelativeDistinguishedName(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	Char sbuff[12];
 	UnsafeArray<const UInt8> itemPDU;
@@ -1255,7 +1255,7 @@ void Crypto::Cert::X509File::AppendRelativeDistinguishedName(UnsafeArray<const U
 	}
 }
 
-void Crypto::Cert::X509File::AppendAttributeTypeAndDistinguishedValue(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendAttributeTypeAndDistinguishedValue(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UnsafeArray<const UInt8> typePDU;
 	UIntOS typeLen;
@@ -1336,7 +1336,7 @@ void Crypto::Cert::X509File::AppendAttributeTypeAndDistinguishedValue(UnsafeArra
 	}
 }
 
-void Crypto::Cert::X509File::AppendCRLExtensions(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendCRLExtensions(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[12];
 	UnsafeArray<const UInt8> itemPDU;
@@ -1359,7 +1359,7 @@ void Crypto::Cert::X509File::AppendCRLExtensions(UnsafeArray<const UInt8> pdu, U
 	}
 }
 
-void Crypto::Cert::X509File::AppendCRLExtension(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendCRLExtension(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -1433,7 +1433,7 @@ void Crypto::Cert::X509File::AppendCRLExtension(UnsafeArray<const UInt8> pdu, Un
 						sptr = Text::StrConcatC(sptr, UTF8STRC(".authorityInfoAccess["));
 						sptr = Text::StrUIntOS(sptr, i);
 						sptr = Text::StrConcatC(sptr, UTF8STRC("].accessLocation"));
-						AppendGeneralName(subItemPDU, subItemPDU + subItemLen, "2", sb, CSTRP(sbuff, sptr));
+						AppendGeneralName(subItemPDU, subItemPDU + subItemLen, "2", sb, CSTRZP(sbuff, sptr));
 						
 						Text::StrUIntOS(sbuff, ++i);
 					}
@@ -1483,7 +1483,7 @@ void Crypto::Cert::X509File::AppendCRLExtension(UnsafeArray<const UInt8> pdu, Un
 			{
 				sptr = varName.ConcatTo(sbuff);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".subjectAltName"));
-				AppendGeneralNames(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr));
+				AppendGeneralNames(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr));
 			}
 			else if (Net::ASN1Util::OIDEqualsText(Data::ByteArrayR(extension, extensionLen), CSTR("2.5.29.19"))) //id-ce-basicConstraints
 			{
@@ -1608,7 +1608,7 @@ void Crypto::Cert::X509File::AppendCRLExtension(UnsafeArray<const UInt8> pdu, Un
 						{
 							sptr = varName.ConcatTo(sbuff);
 							sptr = Text::StrConcatC(sptr, UTF8STRC(".authorityKey.authorityCertIssuer"));
-							AppendGeneralName(subItemPDU, subItemPDU + subItemLen, "1", sb, CSTRP(sbuff, sptr));
+							AppendGeneralName(subItemPDU, subItemPDU + subItemLen, "1", sb, CSTRZP(sbuff, sptr));
 						}
 						else if (itemType == 0x82)
 						{
@@ -1673,7 +1673,7 @@ void Crypto::Cert::X509File::AppendCRLExtension(UnsafeArray<const UInt8> pdu, Un
 	}
 }
 
-void Crypto::Cert::X509File::AppendMSOSVersion(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendMSOSVersion(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	Net::ASN1Util::ItemType itemType;
 	UIntOS itemLen;
@@ -1687,7 +1687,7 @@ void Crypto::Cert::X509File::AppendMSOSVersion(UnsafeArray<const UInt8> pdu, Uns
 	}
 }
 
-void Crypto::Cert::X509File::AppendMSRequestClientInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendMSRequestClientInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	Net::ASN1Util::ItemType itemType;
 	UIntOS itemLen;
@@ -1727,7 +1727,7 @@ void Crypto::Cert::X509File::AppendMSRequestClientInfo(UnsafeArray<const UInt8> 
 	}
 }
 
-void Crypto::Cert::X509File::AppendMSEnrollmentCSPProvider(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendMSEnrollmentCSPProvider(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	Net::ASN1Util::ItemType itemType;
 	UIntOS itemLen;
@@ -1753,7 +1753,7 @@ void Crypto::Cert::X509File::AppendMSEnrollmentCSPProvider(UnsafeArray<const UIn
 	}
 }
 
-void Crypto::Cert::X509File::AppendGeneralNames(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendGeneralNames(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[11];
 	UnsafeArray<const UInt8> itemPDU;
@@ -1773,7 +1773,7 @@ void Crypto::Cert::X509File::AppendGeneralNames(UnsafeArray<const UInt8> pdu, Un
 	}
 }
 
-Bool Crypto::Cert::X509File::AppendGeneralName(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArrayOpt<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+Bool Crypto::Cert::X509File::AppendGeneralName(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArrayOpt<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -1813,7 +1813,7 @@ Bool Crypto::Cert::X509File::AppendGeneralName(UnsafeArray<const UInt8> pdu, Uns
 			{
 				sptr = varName.ConcatTo(sbuff);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".directoryName"));
-				AppendName(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr));
+				AppendName(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr));
 			}
 			return true;
 		case 0x85:
@@ -1865,7 +1865,7 @@ Bool Crypto::Cert::X509File::AppendGeneralName(UnsafeArray<const UInt8> pdu, Uns
 	return false;
 }
 
-Bool Crypto::Cert::X509File::AppendDistributionPoint(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArrayOpt<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+Bool Crypto::Cert::X509File::AppendDistributionPoint(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArrayOpt<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -1888,7 +1888,7 @@ Bool Crypto::Cert::X509File::AppendDistributionPoint(UnsafeArray<const UInt8> pd
 					sptr = varName.ConcatTo(sbuff);
 					*sptr++ = '.';
 					sptr = Text::StrConcatC(sptr, UTF8STRC("distributionPoint"));
-					AppendDistributionPointName(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr));
+					AppendDistributionPointName(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr));
 					break;
 				case Net::ASN1Util::IT_CONTEXT_SPECIFIC_1:
 					if (Net::ASN1Util::PDUGetItem(subItemPDU, subItemPDU + subItemLen, "1", subItemLen, itemType).SetTo(subItemPDU) && itemType == Net::ASN1Util::IT_BIT_STRING)
@@ -1917,7 +1917,7 @@ Bool Crypto::Cert::X509File::AppendDistributionPoint(UnsafeArray<const UInt8> pd
 					sptr = varName.ConcatTo(sbuff);
 					*sptr++ = '.';
 					sptr = Text::StrConcatC(sptr, UTF8STRC("cRLIssuer"));
-					AppendGeneralNames(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr));
+					AppendGeneralNames(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr));
 					break;
 				}
 				Text::StrUIntOS(sbuff, ++i);
@@ -1928,7 +1928,7 @@ Bool Crypto::Cert::X509File::AppendDistributionPoint(UnsafeArray<const UInt8> pd
 	return false;
 }
 
-void Crypto::Cert::X509File::AppendDistributionPointName(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendDistributionPointName(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -1946,7 +1946,7 @@ void Crypto::Cert::X509File::AppendDistributionPointName(UnsafeArray<const UInt8
 			sptr = Text::StrConcatC(sptr, UTF8STRC("fullName"));
 			i = 0;
 			Text::StrUIntOS(pathBuff, ++i);
-			while (AppendGeneralName(itemPDU, itemPDU + itemLen, pathBuff, sb, CSTRP(sbuff, sptr)))
+			while (AppendGeneralName(itemPDU, itemPDU + itemLen, pathBuff, sb, CSTRZP(sbuff, sptr)))
 			{
 				Text::StrUIntOS(pathBuff, ++i);
 			}
@@ -1956,12 +1956,12 @@ void Crypto::Cert::X509File::AppendDistributionPointName(UnsafeArray<const UInt8
 			sptr = varName.ConcatTo(sbuff);
 			*sptr++ = '.';
 			sptr = Text::StrConcatC(sptr, UTF8STRC("nameRelativeToCRLIssuer"));
-			AppendRelativeDistinguishedName(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr));
+			AppendRelativeDistinguishedName(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr));
 		}
 	}
 }
 
-Bool Crypto::Cert::X509File::AppendPolicyInformation(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArrayOpt<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+Bool Crypto::Cert::X509File::AppendPolicyInformation(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArrayOpt<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<const UInt8> itemPDU;
@@ -2028,7 +2028,7 @@ Bool Crypto::Cert::X509File::AppendPolicyInformation(UnsafeArray<const UInt8> pd
 	return false;
 }
 
-void Crypto::Cert::X509File::AppendPKCS7SignedData(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendPKCS7SignedData(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[16];
 	Net::ASN1Util::ItemType itemType;
@@ -2076,7 +2076,7 @@ void Crypto::Cert::X509File::AppendPKCS7SignedData(UnsafeArray<const UInt8> pdu,
 	}
 }
 
-void Crypto::Cert::X509File::AppendPKCS7DigestAlgorithmIdentifiers(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendPKCS7DigestAlgorithmIdentifiers(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[16];
 	UIntOS i;
@@ -2098,7 +2098,7 @@ void Crypto::Cert::X509File::AppendPKCS7DigestAlgorithmIdentifiers(UnsafeArray<c
 	}
 }
 
-void Crypto::Cert::X509File::AppendPKCS7SignerInfos(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendPKCS7SignerInfos(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	Char cbuff[32];
 	UIntOS i;
@@ -2120,7 +2120,7 @@ void Crypto::Cert::X509File::AppendPKCS7SignerInfos(UnsafeArray<const UInt8> pdu
 	}
 }
 
-void Crypto::Cert::X509File::AppendPKCS7SignerInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendPKCS7SignerInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -2149,14 +2149,14 @@ void Crypto::Cert::X509File::AppendPKCS7SignerInfo(UnsafeArray<const UInt8> pdu,
 		sptr = varName.ConcatTo(sbuff);
 		*sptr++ = '.';
 		sptr = Text::StrConcatC(sptr, UTF8STRC("issuerAndSerialNumber"));
-		AppendIssuerAndSerialNumber(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr));
+		AppendIssuerAndSerialNumber(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr));
 	}
 	if (Net::ASN1Util::PDUGetItem(itemPDU, itemPDU + itemLen, "3", subItemLen, itemType).SetTo(subItemPDU) && itemType == Net::ASN1Util::IT_SEQUENCE)
 	{
 		sptr = varName.ConcatTo(sbuff);
 		*sptr++ = '.';
 		sptr = Text::StrConcatC(sptr, UTF8STRC("digestAlgorithm"));
-		AppendAlgorithmIdentifier(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr), false, 0);
+		AppendAlgorithmIdentifier(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr), false, 0);
 	}
 	i = 4;
 	optsubItemPDU = Net::ASN1Util::PDUGetItem(itemPDU, itemPDU + itemLen, "4", subItemLen, itemType);
@@ -2165,7 +2165,7 @@ void Crypto::Cert::X509File::AppendPKCS7SignerInfo(UnsafeArray<const UInt8> pdu,
 		sptr = varName.ConcatTo(sbuff);
 		*sptr++ = '.';
 		sptr = Text::StrConcatC(sptr, UTF8STRC("authenticatedAttributes"));
-		AppendPKCS7Attributes(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr));
+		AppendPKCS7Attributes(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr));
 		Text::StrUIntOS(cbuff, ++i);
 		optsubItemPDU = Net::ASN1Util::PDUGetItem(itemPDU, itemPDU + itemLen, cbuff, subItemLen, itemType);
 	}
@@ -2174,7 +2174,7 @@ void Crypto::Cert::X509File::AppendPKCS7SignerInfo(UnsafeArray<const UInt8> pdu,
 		sptr = varName.ConcatTo(sbuff);
 		*sptr++ = '.';
 		sptr = Text::StrConcatC(sptr, UTF8STRC("digestEncryptionAlgorithm"));
-		AppendAlgorithmIdentifier(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr), false, 0);
+		AppendAlgorithmIdentifier(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr), false, 0);
 	}
 	Text::StrUIntOS(cbuff, ++i);
 	if (Net::ASN1Util::PDUGetItem(itemPDU, itemPDU + itemLen, cbuff, subItemLen, itemType).SetTo(subItemPDU) && itemType == Net::ASN1Util::IT_OCTET_STRING)
@@ -2191,11 +2191,11 @@ void Crypto::Cert::X509File::AppendPKCS7SignerInfo(UnsafeArray<const UInt8> pdu,
 		sptr = varName.ConcatTo(sbuff);
 		*sptr++ = '.';
 		sptr = Text::StrConcatC(sptr, UTF8STRC("unauthenticatedAttributes"));
-		AppendPKCS7Attributes(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr));
+		AppendPKCS7Attributes(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr));
 	}
 }
 
-void Crypto::Cert::X509File::AppendIssuerAndSerialNumber(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendIssuerAndSerialNumber(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -2207,7 +2207,7 @@ void Crypto::Cert::X509File::AppendIssuerAndSerialNumber(UnsafeArray<const UInt8
 		sptr = varName.ConcatTo(sbuff);
 		*sptr++ = '.';
 		sptr = Text::StrConcatC(sptr, UTF8STRC("issuer"));
-		AppendName(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr));
+		AppendName(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr));
 	}
 	if (Net::ASN1Util::PDUGetItem(pdu, pduEnd, "2", itemLen, itemType).SetTo(itemPDU) && itemType == Net::ASN1Util::IT_INTEGER)
 	{
@@ -2219,7 +2219,7 @@ void Crypto::Cert::X509File::AppendIssuerAndSerialNumber(UnsafeArray<const UInt8
 	}
 }
 
-void Crypto::Cert::X509File::AppendPKCS7Attributes(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendPKCS7Attributes(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -2309,7 +2309,7 @@ void Crypto::Cert::X509File::AppendPKCS7Attributes(UnsafeArray<const UInt8> pdu,
 							sptr = varName.ConcatTo(sbuff);
 							*sptr++ = '.';
 							sptr = Text::StrConcatC(sptr, UTF8STRC("encrypKeyPref"));
-							AppendIssuerAndSerialNumber(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr));
+							AppendIssuerAndSerialNumber(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr));
 						}
 					}
 					else if (Net::ASN1Util::OIDEqualsText(Data::ByteArrayR(oidPDU, oidLen), CSTR("1.3.6.1.4.1.311.16.4"))) //outlookExpress
@@ -2319,7 +2319,7 @@ void Crypto::Cert::X509File::AppendPKCS7Attributes(UnsafeArray<const UInt8> pdu,
 							sptr = varName.ConcatTo(sbuff);
 							*sptr++ = '.';
 							sptr = Text::StrConcatC(sptr, UTF8STRC("outlookExpress"));
-							AppendIssuerAndSerialNumber(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr));
+							AppendIssuerAndSerialNumber(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr));
 						}
 					}
 				}
@@ -2328,7 +2328,7 @@ void Crypto::Cert::X509File::AppendPKCS7Attributes(UnsafeArray<const UInt8> pdu,
 	}
 }
 
-Bool Crypto::Cert::X509File::AppendMacData(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArrayOpt<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+Bool Crypto::Cert::X509File::AppendMacData(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArrayOpt<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -2343,7 +2343,7 @@ Bool Crypto::Cert::X509File::AppendMacData(UnsafeArray<const UInt8> pdu, UnsafeA
 		{
 			sptr = varName.ConcatTo(sbuff);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(".mac"));
-			AppendDigestInfo(subItemPDU, subItemPDU + subItemLen, sb, CSTRP(sbuff, sptr));
+			AppendDigestInfo(subItemPDU, subItemPDU + subItemLen, sb, CSTRZP(sbuff, sptr));
 		}
 		if (Net::ASN1Util::PDUGetItem(itemPDU, itemPDU + itemLen, "2", subItemLen, itemType).SetTo(subItemPDU) && itemType == Net::ASN1Util::IT_OCTET_STRING)
 		{
@@ -2366,7 +2366,7 @@ Bool Crypto::Cert::X509File::AppendMacData(UnsafeArray<const UInt8> pdu, UnsafeA
 	return false;
 }
 
-void Crypto::Cert::X509File::AppendDigestInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendDigestInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -2377,7 +2377,7 @@ void Crypto::Cert::X509File::AppendDigestInfo(UnsafeArray<const UInt8> pdu, Unsa
 	{
 		sptr = varName.ConcatTo(sbuff);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".digestAlgorithm"));
-		AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr), false, 0);
+		AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr), false, 0);
 	}
 	if (Net::ASN1Util::PDUGetItem(pdu, pduEnd, "2", itemLen, itemType).SetTo(itemPDU) && itemType == Net::ASN1Util::IT_OCTET_STRING)
 	{
@@ -2388,7 +2388,7 @@ void Crypto::Cert::X509File::AppendDigestInfo(UnsafeArray<const UInt8> pdu, Unsa
 	}
 }
 
-void Crypto::Cert::X509File::AppendData(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName, ContentDataType dataType)
+void Crypto::Cert::X509File::AppendData(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName, ContentDataType dataType)
 {
 	switch (dataType)
 	{
@@ -2406,7 +2406,7 @@ void Crypto::Cert::X509File::AppendEncryptedData(UnsafeArray<const UInt8> pdu, U
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
 	UnsafeArray<const UInt8> itemPDU;
-	Text::CStringNN nnvarName;
+	Text::CStringZ nnvarName;
 	UIntOS itemLen;
 	UnsafeArray<const UInt8> subitemPDU;
 	UIntOS subitemLen;
@@ -2431,7 +2431,7 @@ void Crypto::Cert::X509File::AppendEncryptedData(UnsafeArray<const UInt8> pdu, U
 				*sptr++ = '.';
 			}
 			sptr = Text::StrConcatC(sptr, UTF8STRC("encryptedContentInfo"));
-			AppendEncryptedContentInfo(subitemPDU, subitemPDU + subitemLen, sb, CSTRP(sbuff, sptr), dataType);
+			AppendEncryptedContentInfo(subitemPDU, subitemPDU + subitemLen, sb, CSTRZP(sbuff, sptr), dataType);
 		}
 		if (Net::ASN1Util::PDUGetItem(itemPDU, itemPDU + itemLen, "3", subitemLen, itemType).SetTo(subitemPDU) && itemType == Net::ASN1Util::IT_CONTEXT_SPECIFIC_0)
 		{
@@ -2442,12 +2442,12 @@ void Crypto::Cert::X509File::AppendEncryptedData(UnsafeArray<const UInt8> pdu, U
 				*sptr++ = '.';
 			}
 			sptr = Text::StrConcatC(sptr, UTF8STRC("unprotectedAttributes"));
-			AppendPKCS7Attributes(subitemPDU, subitemPDU + subitemLen, sb, CSTRP(sbuff, sptr));
+			AppendPKCS7Attributes(subitemPDU, subitemPDU + subitemLen, sb, CSTRZP(sbuff, sptr));
 		}
 	}
 }
 
-void Crypto::Cert::X509File::AppendAuthenticatedSafe(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName)
+void Crypto::Cert::X509File::AppendAuthenticatedSafe(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName)
 {
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
@@ -2469,12 +2469,12 @@ void Crypto::Cert::X509File::AppendAuthenticatedSafe(UnsafeArray<const UInt8> pd
 			*sptr++ = ']';
 			*sptr = 0;
 			Text::StrUIntOS(cbuff, ++i);
-			AppendContentInfo(itemPDU, itemPDU + itemLen, cbuff, sb, CSTRP(sbuff, sptr), ContentDataType::Unknown);
+			AppendContentInfo(itemPDU, itemPDU + itemLen, cbuff, sb, CSTRZP(sbuff, sptr), ContentDataType::Unknown);
 		}
 	}
 }
 
-void Crypto::Cert::X509File::AppendEncryptedContentInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNN varName, ContentDataType dataType)
+void Crypto::Cert::X509File::AppendEncryptedContentInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, NN<Text::StringBuilderUTF8> sb, Text::CStringNZ varName, ContentDataType dataType)
 {
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
@@ -2501,7 +2501,7 @@ void Crypto::Cert::X509File::AppendEncryptedContentInfo(UnsafeArray<const UInt8>
 		sptr = varName.ConcatTo(sptr);
 		*sptr++ = '.';
 		sptr = Text::StrConcatC(sptr, UTF8STRC("contentEncryptionAlgorithm"));
-		AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRP(sbuff, sptr), false, 0);
+		AppendAlgorithmIdentifier(itemPDU, itemPDU + itemLen, sb, CSTRZP(sbuff, sptr), false, 0);
 	}
 	if (Net::ASN1Util::PDUGetItem(pdu, pduEnd, "3", itemLen, itemType).SetTo(itemPDU) && (itemType & 0x8F) == 0x80)
 	{
@@ -2512,7 +2512,7 @@ void Crypto::Cert::X509File::AppendEncryptedContentInfo(UnsafeArray<const UInt8>
 	}
 }
 
-Bool Crypto::Cert::X509File::NameGetByOID(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, Text::CStringNN oidText, NN<Text::StringBuilderUTF8> sb)
+Bool Crypto::Cert::X509File::NameGetByOID(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, Text::CStringNZ oidText, NN<Text::StringBuilderUTF8> sb)
 {
 	Char sbuff[12];
 	UnsafeArray<const UInt8> itemPDU;
@@ -2553,7 +2553,7 @@ Bool Crypto::Cert::X509File::NameGetByOID(UnsafeArray<const UInt8> pdu, UnsafeAr
 	return false;
 }
 
-UnsafeArrayOpt<UTF8Char> Crypto::Cert::X509File::NameGetByOID(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, Text::CStringNN oidText, UnsafeArray<UTF8Char> sbuff)
+UnsafeArrayOpt<UTF8Char> Crypto::Cert::X509File::NameGetByOID(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, Text::CStringNZ oidText, UnsafeArray<UTF8Char> sbuff)
 {
 	Char cbuff[12];
 	UnsafeArray<const UInt8> itemPDU;
@@ -3042,7 +3042,7 @@ Crypto::Cert::X509File::X509File(NN<Text::String> sourceName, Data::ByteArrayR b
 {
 }
 
-Crypto::Cert::X509File::X509File(Text::CStringNN sourceName, Data::ByteArrayR buff) : Net::ASN1Data(sourceName, buff)
+Crypto::Cert::X509File::X509File(Text::CStringNZ sourceName, Data::ByteArrayR buff) : Net::ASN1Data(sourceName, buff)
 {
 }
 

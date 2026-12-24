@@ -104,11 +104,11 @@ SSWR::AVIRead::AVIRImageResizeForm::AVIRImageResizeForm(Optional<UI::GUIClientCo
 	this->txtOutW->Focus();
 
 	sptr = Text::StrUIntOS(sbuff, this->srcImg->info.dispSize.x);
-	this->txtOriW->SetText(CSTRP(sbuff, sptr));
-	this->txtOutW->SetText(CSTRP(sbuff, sptr));
+	this->txtOriW->SetText(CSTRZP(sbuff, sptr));
+	this->txtOutW->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, this->srcImg->info.dispSize.y);
-	this->txtOriH->SetText(CSTRP(sbuff, sptr));
-	this->txtOutH->SetText(CSTRP(sbuff, sptr));
+	this->txtOriH->SetText(CSTRZP(sbuff, sptr));
+	this->txtOutH->SetText(CSTRZP(sbuff, sptr));
 }
 
 SSWR::AVIRead::AVIRImageResizeForm::~AVIRImageResizeForm()

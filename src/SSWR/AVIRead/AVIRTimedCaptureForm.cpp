@@ -220,9 +220,9 @@ void __stdcall SSWR::AVIRead::AVIRTimedCaptureForm::OnTimerTick(AnyType userObj)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUInt32(sbuff, me->frameCnt);
-	me->txtFrameCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtFrameCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, me->saveCnt);
-	me->txtSaveCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtSaveCnt->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRTimedCaptureForm::OnVideoFrame(Data::Duration frameTime, UInt32 frameNum, UnsafeArray<UnsafeArray<UInt8>> imgData, UIntOS dataSize, Media::VideoSource::FrameStruct frameStruct, AnyType userData, Media::FrameType frameType, Media::VideoSource::FrameFlag flags, Media::YCOffset ycOfst)

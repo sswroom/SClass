@@ -17,7 +17,7 @@ namespace Text
 		static Optional<String> NewOrNullSlow(UnsafeArrayOpt<const UTF8Char> str);
 		static NN<String> NewNotNullSlow(UnsafeArray<const UTF8Char> str);
 		static Optional<String> NewOrNull(Text::CString str);
-		static NN<String> New(const Text::CStringNN &str)
+		static NN<String> New(const Text::CStringNZ &str)
 		{
 			if (str.leng == 0) return NewEmpty();
 			NN<Text::String> s = NN<Text::String>::FromPtr((Text::String*)MemAllocA(UInt8, str.leng + sizeof(String)));
@@ -61,11 +61,11 @@ namespace Text
 		static NN<String> NewNotNull(UnsafeArray<const UTF32Char> str);
 		static NN<String> NewW(UnsafeArray<const UTF32Char> str, UIntOS len);
 		static NN<String> NewCSVRec(UnsafeArray<const UTF8Char> str);
-		static NN<String> NewSubstr(Text::CStringNN s, UIntOS index, UIntOS maxLen);
+		static NN<String> NewSubstr(Text::CStringNZ s, UIntOS index, UIntOS maxLen);
 		static NN<String> NewEmpty() { return emptyStr.Clone(); }
 		static NN<String> OrEmpty(Optional<Text::String> s) { NN<Text::String> ret; if (s.SetTo(ret)) return ret; return emptyStr.Clone(); }
 		static Optional<String> CopyOrNull(Optional<Text::String> s) { NN<Text::String> ret; if (s.SetTo(ret)) return ret->Clone(); return nullptr; }
-		static Text::CStringNN ToCStringOr(Optional<Text::String> s, Text::CStringNN cstr) { NN<Text::String> nns; if (s.SetTo(nns)) return nns->ToCString(); else return cstr; }
+		static Text::CStringZ ToCStringOr(Optional<Text::String> s, Text::CStringZ cstr) { NN<Text::String> nns; if (s.SetTo(nns)) return nns->ToCString(); else return cstr; }
 		static NN<String> FromI64(Int64 val);
 		static NN<String> FromU64(UInt64 val);
 		static NN<String> FromI32(Int32 val);

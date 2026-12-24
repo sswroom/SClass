@@ -317,7 +317,7 @@ void __stdcall SSWR::AVIRead::AVIRGISForm::OnMapMouseMove(AnyType userObj, Math:
 	Math::Coord2DDbl mapPos = me->mapCtrl->ScnXY2MapXY(scnPos);
 
 	sptr = Text::StrDouble(Text::StrConcatC(Text::StrDouble(sbuff, mapPos.x), UTF8STRC(", ")), mapPos.y);
-	me->txtMapPos->SetText(CSTRP(sbuff, sptr));
+	me->txtMapPos->SetText(CSTRZP(sbuff, sptr));
 	
 	NN<Math::CSys::CoordinateSystem> csys = me->env->GetCoordinateSystem();
 	latLon = Math::CSys::CoordinateSystem::Convert(csys, me->wgs84CSys, mapPos);
@@ -326,14 +326,14 @@ void __stdcall SSWR::AVIRead::AVIRGISForm::OnMapMouseMove(AnyType userObj, Math:
 	{
 		Math::CSys::HKGCode hkgCode;
 		sptr = hkgCode.WGS84_Grid(sbuff, latLon.GetLat(), latLon.GetLon());
-		me->txtGridCode->SetText(CSTRP(sbuff, sptr));
+		me->txtGridCode->SetText(CSTRZP(sbuff, sptr));
 		return;
 	}
 	else
 	{
 		Math::CSys::UTMGridConvertDbl conv;
 		sptr = conv.WGS84_Grid(sbuff, 5, 0, 0, 0, 0, latLon.GetLat(), latLon.GetLon());
-		me->txtGridCode->SetText(CSTRP(sbuff, sptr));
+		me->txtGridCode->SetText(CSTRZP(sbuff, sptr));
 	}
 
 	UIntOS i;
@@ -413,14 +413,14 @@ void __stdcall SSWR::AVIRead::AVIRGISForm::OnMapScaleChanged(AnyType userObj, Do
 	if (me->scaleChanging)
 	{
 		sptr = Text::StrDoubleFmt(Text::StrConcatC(sbuff, UTF8STRC("1:")), me->mapCtrl->GetViewScale(), "0.#");
-		me->txtScale->SetText(CSTRP(sbuff, sptr));
+		me->txtScale->SetText(CSTRZP(sbuff, sptr));
 		return;
 	}
 	me->scaleChanging = true;
 	me->tbScale->SetPos((UIntOS)Double2IntOS(Math_Log10(newScale / me->env->GetMinScale()) * 65536.0 / Math_Log10(me->env->GetMaxScale() / me->env->GetMinScale())));
 	me->scaleChanging = false;
 	sptr = Text::StrDoubleFmt(Text::StrConcatC(sbuff, UTF8STRC("1:")), me->mapCtrl->GetViewScale(), "0.#");
-	me->txtScale->SetText(CSTRP(sbuff, sptr));
+	me->txtScale->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRGISForm::OnMapUpdated(AnyType userObj, Math::Coord2DDbl center, Double timeUsed)
@@ -585,7 +585,7 @@ void __stdcall SSWR::AVIRead::AVIRGISForm::OnTimerTick(AnyType userObj)
 		UTF8Char sbuff[64];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrDouble(sbuff, me->mapUpdT);
-		me->txtTimeUsed->SetText(CSTRP(sbuff, sptr));
+		me->txtTimeUsed->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (me->mapLyrUpdated)
 	{
@@ -606,7 +606,7 @@ void SSWR::AVIRead::AVIRGISForm::UpdateTitle()
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = this->env->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("GISForm - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 }
 
 void SSWR::AVIRead::AVIRGISForm::CloseCtrlForm(Bool closing)
@@ -986,12 +986,12 @@ void SSWR::AVIRead::AVIRGISForm::EventMenuClicked(UInt16 cmdId)
 	case MNU_COPY_MAPPOS:
 		sbuff[0] = 0;
 		sptr = this->txtMapPos->GetText(sbuff).Or(sbuff);
-		UI::Clipboard::SetString(this->hwnd, CSTRP(sbuff, sptr));
+		UI::Clipboard::SetString(this->hwnd, CSTRZP(sbuff, sptr));
 		break;
 	case MNU_COPY_GRIDCODE:
 		sbuff[0] = 0;
 		sptr = this->txtGridCode->GetText(sbuff).Or(sbuff);
-		UI::Clipboard::SetString(this->hwnd, CSTRP(sbuff, sptr));
+		UI::Clipboard::SetString(this->hwnd, CSTRZP(sbuff, sptr));
 		break;
 	case MNU_PRINT:
 		{
@@ -1566,7 +1566,7 @@ void SSWR::AVIRead::AVIRGISForm::EventMenuClicked(UInt16 cmdId)
 							sptr = Text::StrConcatC(sbuff, UTF8STRC("MTK_"));
 						}
 						sptr = dt.ToString(sptr, "yyyyMMdd");
-						trk->SetSourceName(CSTRP(sbuff, sptr));
+						trk->SetSourceName(CSTRZP(sbuff, sptr));
 						this->env->AddLayer(nullptr, trk, true);
 						this->mapTree->UpdateTree();
 						this->mapCtrl->UpdateMap();
@@ -1909,10 +1909,10 @@ void SSWR::AVIRead::AVIRGISForm::EventMenuClicked(UInt16 cmdId)
 					crc.GetValue(crcVal);
 					sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 					sptr2 = Text::StrInt32(sbuff2, ReadMInt32(crcVal));
-					sptr = IO::Path::AppendPath(sbuff, sptr, CSTRP(sbuff2, sptr2));
+					sptr = IO::Path::AppendPath(sbuff, sptr, CSTRZP(sbuff2, sptr2));
 					*sptr++ = (UTF8Char)IO::Path::PATH_SEPERATOR;
 					*sptr = 0;
-					NEW_CLASSNN(map, Map::ESRI::ESRITileMap(esriMap, true, CSTRP(sbuff, sptr)));
+					NEW_CLASSNN(map, Map::ESRI::ESRITileMap(esriMap, true, CSTRZP(sbuff, sptr)));
 					NEW_CLASSNN(mapLyr, Map::TileMapLayer(map, this->core->GetParserList()));
 					this->AddLayer(mapLyr);
 				}
@@ -2430,7 +2430,7 @@ void SSWR::AVIRead::AVIRGISForm::UpdateTimeRange()
 		dt.SetUnixTimestamp(timeStart);
 		dt.ToLocalTime();
 		sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-		this->chkTime->SetText(CSTRP(sbuff, sptr));
+		this->chkTime->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 

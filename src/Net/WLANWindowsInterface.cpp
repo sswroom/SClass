@@ -35,7 +35,7 @@ UIntOS Net::WLANWindowsInterface::GetNetworks(NN<Data::ArrayListNN<Net::Wireless
 			NN<Net::WirelessLAN::Network> net;
 			UTF8Char buff[33];
 			UnsafeArray<UTF8Char> sptr = Text::StrConcatC(buff, list->Network[i].dot11Ssid.ucSSID, list->Network[i].dot11Ssid.uSSIDLength);
-			NEW_CLASSNN(net, Net::WirelessLAN::Network(CSTRP(buff, sptr), -100 + 0.5 * list->Network[i].wlanSignalQuality));
+			NEW_CLASSNN(net, Net::WirelessLAN::Network(CSTRZP(buff, sptr), -100 + 0.5 * list->Network[i].wlanSignalQuality));
 			networkList->Add(net);
 			retVal++;
 			i++;
@@ -59,7 +59,7 @@ UIntOS Net::WLANWindowsInterface::GetBSSList(NN<Data::ArrayListNN<Net::WirelessL
 			UTF8Char buff[33];
 			UnsafeArray<UTF8Char> sptr;
 			sptr = Text::StrConcatC(buff, list->wlanBssEntries[i].dot11Ssid.ucSSID, list->wlanBssEntries[i].dot11Ssid.uSSIDLength);
-			NEW_CLASSNN(bss, Net::WirelessLAN::BSSInfo(CSTRP(buff, sptr), &list->wlanBssEntries[i]));
+			NEW_CLASSNN(bss, Net::WirelessLAN::BSSInfo(CSTRZP(buff, sptr), &list->wlanBssEntries[i]));
 			bssList->Add(bss);
 			retVal++;
 			i++;

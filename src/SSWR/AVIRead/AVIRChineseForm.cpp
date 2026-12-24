@@ -123,7 +123,7 @@ void __stdcall SSWR::AVIRead::AVIRChineseForm::OnRadicalChg(AnyType userObj)
 		me->currRadical = (UInt32)v;
 		sptr = Text::StrWriteChar(sbuff, v);
 		sptr[0] = 0;
-		me->lblRadicalV->SetText(CSTRP(sbuff, sptr));
+		me->lblRadicalV->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -299,14 +299,14 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 	if (this->SaveChar())
 	{
 		sptr = Text::StrHexVal32(sbuff, charCode);
-		this->txtCharCode->SetText(CSTRP(sbuff, sptr));
+		this->txtCharCode->SetText(CSTRZP(sbuff, sptr));
 		this->currChar = charCode;
 		this->UpdateImg();
 
-		this->txtUTF32Code->SetText(CSTRP(sbuff, sptr));
+		this->txtUTF32Code->SetText(CSTRZP(sbuff, sptr));
 		charCnt = (UIntOS)(Text::StrWriteChar(u8buff, (UTF32Char)charCode) - u8buff);
 		sptr = Text::StrHexBytes(sbuff, u8buff, charCnt, ' ');
-		this->txtUTF8Code->SetText(CSTRP(sbuff, sptr));
+		this->txtUTF8Code->SetText(CSTRZP(sbuff, sptr));
 		u8buff[charCnt] = 0;
 		this->txtCurrChar->SetText(Text::CStringNN(u8buff, charCnt));
 		charCnt = (UIntOS)(Text::StrWriteChar(u16buff, (UTF32Char)charCode) - u16buff);
@@ -318,7 +318,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 			sptr = Text::StrHexVal16(sptr, u16buff[i]);
 			i++;
 		}
-		this->txtUTF16Code->SetText(CSTRP(sbuff, sptr));
+		this->txtUTF16Code->SetText(CSTRZP(sbuff, sptr));
 		NN<Text::Unicode::Block> blk;
 		if (Text::Unicode::GetBlock(charCode).SetTo(blk))
 		{
@@ -327,7 +327,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 			sptr = Text::StrHexVal32V(sptr, blk->beginCode);
 			*sptr++ = '-';
 			sptr = Text::StrHexVal32V(sptr, blk->endCode);
-			this->txtBlockRange->SetText(CSTRP(sbuff, sptr));
+			this->txtBlockRange->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -342,7 +342,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 			if (unicodeData->uppercaseMapping)
 			{
 				sptr = Text::StrHexVal32V(sbuff, unicodeData->uppercaseMapping);
-				this->txtUppercaseCode->SetText(CSTRP(sbuff, sptr));
+				this->txtUppercaseCode->SetText(CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -351,7 +351,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 			if (unicodeData->lowercaseMapping)
 			{
 				sptr = Text::StrHexVal32V(sbuff, unicodeData->lowercaseMapping);
-				this->txtLowercaseCode->SetText(CSTRP(sbuff, sptr));
+				this->txtLowercaseCode->SetText(CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -360,7 +360,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 			if (unicodeData->titlecaseMapping)
 			{
 				sptr = Text::StrHexVal32V(sbuff, unicodeData->titlecaseMapping);
-				this->txtTitlecaseCode->SetText(CSTRP(sbuff, sptr));
+				this->txtTitlecaseCode->SetText(CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -380,7 +380,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 		Text::ChineseInfo::CharacterInfo chInfo;
 		this->chinese->GetCharInfo(charCode, chInfo);
 		sptr = Text::StrUInt32(sbuff, chInfo.strokeCount);
-		this->txtStrokeCount->SetText(CSTRP(sbuff, sptr));
+		this->txtStrokeCount->SetText(CSTRZP(sbuff, sptr));
 		if (chInfo.radical == 0)
 		{
 			this->currRadical = 0;
@@ -391,12 +391,12 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 			sptr = Text::StrWriteChar(sbuff, (UTF32Char)chInfo.radical);
 			sptr[0] = 0;
 			this->currRadical = chInfo.radical;
-			this->lblRadicalV->SetText(CSTRP(sbuff, sptr));
+			this->lblRadicalV->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (chInfo.cantonPronun[0])
 		{
 			sptr = this->chinese->Int2Cantonese(sbuff, chInfo.cantonPronun[0]);
-			this->txtPronun1->SetText(CSTRP(sbuff, sptr));
+			this->txtPronun1->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -405,7 +405,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 		if (chInfo.cantonPronun[1])
 		{
 			sptr = this->chinese->Int2Cantonese(sbuff, chInfo.cantonPronun[1]);
-			this->txtPronun2->SetText(CSTRP(sbuff, sptr));
+			this->txtPronun2->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -414,7 +414,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 		if (chInfo.cantonPronun[2])
 		{
 			sptr = this->chinese->Int2Cantonese(sbuff, chInfo.cantonPronun[2]);
-			this->txtPronun3->SetText(CSTRP(sbuff, sptr));
+			this->txtPronun3->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -423,7 +423,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 		if (chInfo.cantonPronun[3])
 		{
 			sptr = this->chinese->Int2Cantonese(sbuff, chInfo.cantonPronun[3]);
-			this->txtPronun4->SetText(CSTRP(sbuff, sptr));
+			this->txtPronun4->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -502,7 +502,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateRelation()
 			i++;
 		}
 		*sptr = 0;
-		this->txtRelatedCurr->SetText(CSTRP(sbuff, sptr));
+		this->txtRelatedCurr->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -524,7 +524,7 @@ SSWR::AVIRead::AVIRChineseForm::AVIRChineseForm(Optional<UI::GUIClientControl> p
 
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("UCD.zip"));
-	this->ucd.LoadUCDZip(CSTRP(sbuff, sptr));
+	this->ucd.LoadUCDZip(CSTRZP(sbuff, sptr));
 
 	NN<UI::GUIMenu> mnu;
 	NEW_CLASSNN(this->mnuMain, UI::GUIMainMenu());

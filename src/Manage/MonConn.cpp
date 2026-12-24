@@ -317,7 +317,7 @@ Manage::MonConn::MonConn(EventHandler hdlr, AnyType userObj, NN<Net::TCPClientFa
 
 	sptr = IO::Path::GetTempFile(buff, UTF8STRC("SvrMonitor.dat"));
 	{
-		IO::FileStream file(CSTRP(buff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream file(CSTRZP(buff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		if (!file.IsError())
 		{
 			file.Read(Data::ByteArray((UInt8*)&this->port, 2));

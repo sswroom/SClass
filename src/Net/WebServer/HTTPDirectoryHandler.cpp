@@ -234,7 +234,7 @@ void Net::WebServer::HTTPDirectoryHandler::ResponsePackageFile(NN<Net::WebServer
 			else
 			{
 				sptr2 = IO::Path::GetFileExt(sbuff2, sbuff, (UIntOS)(sptr - sbuff));
-				Text::CStringNN mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff2, sptr2));
+				Text::CStringNN mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr2));
 				sbOut.AppendNE(mime.v, mime.leng);
 				sbOut.AppendNE(UTF8STRC("</td><td>"));
 				sbOut.AppendU64(packageFile->GetItemSize(i));
@@ -258,7 +258,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::ResponsePackageFileItem(NN<Net::WebSe
 	UnsafeArray<UTF8Char> sptr;
 	UInt8 compBuff[10];
 	sptr = IO::Path::GetFileExt(sbuff, pitem->name->v, pitem->name->leng);
-	Text::CStringNN mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff, sptr));
+	Text::CStringNN mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr));
 
 	if (pitem->itemType == IO::PackFileItem::PackItemType::Compressed && pitem->compInfo->compMethod == Data::Compress::Decompressor::CM_DEFLATE)
 	{
@@ -773,7 +773,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 			this->AddResponseHeaders(req, resp);
 			AddCacheHeader(resp);
 			resp->AddLastModified(t);
-			mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff, sptr3));
+			mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr3));
 			resp->AddContentType(mime);
 			sizeLeft = fs.GetLength();
 			if (sizeLeft < this->fileCacheSize)
@@ -1028,7 +1028,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 				sptr2 = Text::StrConcatC(sbuff, sb.ToString(), sb.GetLength());
 				sptr3 = Text::StrConcatC(sptr2, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 				NN<IO::Path::FindFileSession> sess;
-				if (IO::Path::FindFile(CSTRP(sbuff, sptr3)).SetTo(sess))
+				if (IO::Path::FindFile(CSTRZP(sbuff, sptr3)).SetTo(sess))
 				{
 					Sync::MutexUsage mutUsage;
 					if (this->statMap.SetTo(statMap) && this->statMut.SetTo(statMut))
@@ -1101,7 +1101,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 								else
 								{
 									sptr4 = IO::Path::GetFileExt(sbuff2, sptr2, (UIntOS)(sptr3 - sptr2));
-									mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff2, sptr4));
+									mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr4));
 									sbOut.AppendNE2(mime.v, mime.leng, UTF8STRC("</td><td>"));
 									sbOut.AppendU64(fileSize);
 								}
@@ -1201,7 +1201,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 							else
 							{
 								sptr3 = IO::Path::GetFileExt(sbuff2, ent->fileName->v, ent->fileName->leng);
-								mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff2, sptr3));
+								mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr3));
 								sbOut.AppendNE2(mime.v, mime.leng, UTF8STRC("</td><td>"));
 								sbOut.AppendU64(ent->fileSize);
 							}
@@ -1402,14 +1402,14 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 			sptr = Text::StrUInt64(sptr, (UInt64)start + sizeLeft - 1);
 			*sptr++ = '/';
 			sptr = Text::StrUInt64(sptr, fileSize);
-			resp->AddHeader(CSTR("Content-Range"), CSTRP(sbuff, sptr));
+			resp->AddHeader(CSTR("Content-Range"), CSTRZP(sbuff, sptr));
 			partial = true;
 		}
 		resp->EnableWriteBuffer();
 		this->AddResponseHeaders(req, resp);
 		AddCacheHeader(resp);
 		resp->AddLastModified(ts);
-		mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff, sptr3));
+		mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr3));
 		resp->AddContentType(mime);
 		resp->AddHeader(CSTR("Accept-Ranges"), CSTR("bytes"));
 		if (sizeLeft <= 0)
@@ -1853,7 +1853,7 @@ void Net::WebServer::HTTPDirectoryHandler::ExpandPackageFiles(NN<Parser::ParserL
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr2 = searchPattern.ConcatTo(sptr);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		Data::Timestamp ts;
 		IO::Path::PathType pt;
@@ -1867,7 +1867,7 @@ void Net::WebServer::HTTPDirectoryHandler::ExpandPackageFiles(NN<Parser::ParserL
 			if (pt == IO::Path::PathType::File)
 			{
 				{
-					IO::StmData::FileData fd(CSTRP(sbuff, sptr2), false);
+					IO::StmData::FileData fd(CSTRZP(sbuff, sptr2), false);
 					pf = Optional<IO::PackageFile>::ConvertFrom(parsers->ParseFileType(fd, IO::ParserType::PackageFile));
 				}
 				if (pf.SetTo(nnpf))

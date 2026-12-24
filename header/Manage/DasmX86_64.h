@@ -117,7 +117,7 @@ namespace Manage
 		DasmX86_64();
 		virtual ~DasmX86_64();
 
-		virtual Text::CStringNN GetHeader(Bool fullRegs) const;
+		virtual Text::CStringZ GetHeader(Bool fullRegs) const;
 		virtual Bool Disasm64(NN<IO::Writer> writer, Optional<Manage::AddressResolver> addrResol, InOutParam<UInt64> currRip, InOutParam<UInt64> currRsp, InOutParam<UInt64> currRbp, NN<Data::ArrayListUInt64> callAddrs, NN<Data::ArrayListUInt64> jmpAddrs, OutParam<UInt64> blockStart, OutParam<UInt64> blockEnd, NN<Manage::Dasm::Dasm_Regs> regs, NN<Manage::MemoryReader> memReader, Bool fullRegs); // true = succ
 		Bool Disasm64In(NN<Text::StringBuilderUTF8> outStr, Optional<Manage::AddressResolver> addrResol, InOutParam<UInt64> currRip, NN<Data::ArrayListUInt64> callAddrs, NN<Data::ArrayListUInt64> jmpAddrs, OutParam<UInt64> blockStart, OutParam<UInt64> blockEnd, NN<Manage::MemoryReader> memReader); // true = succ
 		virtual NN<Dasm_Regs> CreateRegs() const;

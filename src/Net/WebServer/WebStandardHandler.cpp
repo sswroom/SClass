@@ -8,7 +8,7 @@
 #include "Net/WebServer/HTTPServerUtil.h"
 #include "Net/WebServer/WebStandardHandler.h"
 
-Bool Net::WebServer::WebStandardHandler::DoRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::WebStandardHandler::DoRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	if (subReq.v[0] != '/')
 		return false;
@@ -178,7 +178,7 @@ void Net::WebServer::WebStandardHandler::DoWebRequest(NN<Net::WebServer::WebRequ
 		return;
 	}
 	sptr = Text::URLString::GetURLPathSvr(sbuff, reqURL->v, reqURL->leng);
-	if (!this->ProcessRequest(req, resp, CSTRP(sbuff, sptr)))
+	if (!this->ProcessRequest(req, resp, CSTRZP(sbuff, sptr)))
 	{
 		resp->SetStatusCode(Net::WebStatus::SC_NOT_FOUND);
 		if (req->GetProtocol() == Net::WebServer::WebRequest::RequestProtocol::HTTP1_0 || req->GetProtocol() == Net::WebServer::WebRequest::RequestProtocol::HTTP1_1)

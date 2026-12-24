@@ -97,7 +97,7 @@ SSWR::AVIRead::AVIRACMEClientForm::AVIRACMEClientForm(Optional<UI::GUIClientCont
 	this->txtHost->SetRect(104, 4, 200, 23, false);
 	this->lblKeyFile = ui->NewLabel(*this, CSTR("KeyFile"));
 	this->lblKeyFile->SetRect(4, 28, 100, 23, false);
-	this->txtKeyFile = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtKeyFile = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtKeyFile->SetRect(104, 28, 200, 23, false);
 	this->btnStart = ui->NewButton(*this, CSTR("Start"));
 	this->btnStart->SetRect(104, 52, 75, 23, false);

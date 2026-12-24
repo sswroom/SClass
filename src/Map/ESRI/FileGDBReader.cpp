@@ -1837,7 +1837,7 @@ Bool Map::ESRI::FileGDBReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 			if (field->defSize == 2)
 			{
 				sptr = Text::StrInt16(sbuff, ReadLInt16(&valArr[0]));
-				colDef->SetDefVal(CSTRP(sbuff, sptr));
+				colDef->SetDefVal(CSTRZP(sbuff, sptr));
 			}
 		}
 		else if (field->fieldType == 1)
@@ -1845,7 +1845,7 @@ Bool Map::ESRI::FileGDBReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 			if (field->defSize == 4)
 			{
 				sptr = Text::StrInt32(sbuff, ReadLInt32(&valArr[0]));
-				colDef->SetDefVal(CSTRP(sbuff, sptr));
+				colDef->SetDefVal(CSTRZP(sbuff, sptr));
 			}
 		}
 		else if (field->fieldType == 2)
@@ -1853,7 +1853,7 @@ Bool Map::ESRI::FileGDBReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 			if (field->defSize == 4)
 			{
 				sptr = Text::StrDouble(sbuff, ReadLFloat(&valArr[0]));
-				colDef->SetDefVal(CSTRP(sbuff, sptr));
+				colDef->SetDefVal(CSTRZP(sbuff, sptr));
 			}
 		}
 		else if (field->fieldType == 3)
@@ -1861,7 +1861,7 @@ Bool Map::ESRI::FileGDBReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 			if (field->defSize == 8)
 			{
 				sptr = Text::StrDouble(sbuff, ReadLDouble(&valArr[0]));
-				colDef->SetDefVal(CSTRP(sbuff, sptr));
+				colDef->SetDefVal(CSTRZP(sbuff, sptr));
 			}
 		}
 		else if (field->fieldType == 4)
@@ -1877,7 +1877,7 @@ Bool Map::ESRI::FileGDBReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 				Data::DateTime dt;
 				Text::XLSUtil::Number2Date(dt, ReadLDouble(&valArr[0]));
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				colDef->SetDefVal(CSTRP(sbuff, sptr));
+				colDef->SetDefVal(CSTRZP(sbuff, sptr));
 			}
 		}
 	}

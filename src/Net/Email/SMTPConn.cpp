@@ -36,7 +36,7 @@ UInt32 __stdcall Net::Email::SMTPConn::SMTPThread(AnyType userObj)
 				break;
 			}
 
-			if (me->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRP(sbuff, sptr));
+			if (me->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRZP(sbuff, sptr));
 	#ifdef VERBOSE
 			printf("SMTP Read: %s\r\n", sbuff);
 	#endif
@@ -236,8 +236,8 @@ Bool Net::Email::SMTPConn::SendHelo(Text::CStringNN cliName)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = cliName.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("HELO ")));
 	this->statusChg = false;
-	if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRP(sbuff, sptr));
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRZP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	UInt32 code = WaitForResult(0);
 	return code == 250;
 }
@@ -253,8 +253,8 @@ Bool Net::Email::SMTPConn::SendEHlo(Text::CStringNN cliName)
 	this->statusChg = false;
 	returnMsg[0] = 0;
 	this->msgRet = returnMsg;
-	if (this->logWriter.SetTo(lwriter)) lwriter->Write(CSTRP(sbuff, sptr));
-	writer->Write(CSTRP(sbuff, sptr));
+	if (this->logWriter.SetTo(lwriter)) lwriter->Write(CSTRZP(sbuff, sptr));
+	writer->Write(CSTRZP(sbuff, sptr));
 	UInt32 code = WaitForResult(returnMsgEnd);
 	if (code == 0)
 	{
@@ -263,7 +263,7 @@ Bool Net::Email::SMTPConn::SendEHlo(Text::CStringNN cliName)
 #endif
 		this->statusChg = false;
 		this->msgRet = returnMsg;
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		code = WaitForResult(returnMsgEnd);
 	}
 #ifdef VERBOSE
@@ -390,8 +390,8 @@ Bool Net::Email::SMTPConn::SendMailFrom(Text::CStringNN fromEmail)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcatC(fromEmail.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("MAIL FROM: <"))), UTF8STRC(">"));
 	this->statusChg = false;
-	if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRP(sbuff, sptr));
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRZP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	UInt32 code = WaitForResult(0);
 	return code == 250;
 }
@@ -403,8 +403,8 @@ Bool Net::Email::SMTPConn::SendRcptTo(Text::CStringNN toEmail)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcatC(toEmail.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("RCPT TO: <"))), UTF8STRC(">"));
 	this->statusChg = false;
-	if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRP(sbuff, sptr));
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRZP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	UInt32 code = WaitForResult(0);
 	return code == 250;
 }
@@ -452,7 +452,7 @@ Bool Net::Email::SMTPConn::SendData(UnsafeArray<const UTF8Char> buff, UIntOS buf
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("Write "));
 		sptr = Text::StrUIntOS(sptr, totalSize);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(" bytes"));
-		if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRP(sbuff, sptr));
+		if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTRZP(sbuff, sptr));
 	}
 	this->cli->Write(Data::ByteArrayR((const UInt8*)"\r\n.\r\n", 5));
 	code = WaitForResult(0);

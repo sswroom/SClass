@@ -41,10 +41,10 @@ namespace IO
 		void Init(LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat);
 	public:
 		MTFileLog(NN<Text::String> fileName, LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat);
-		MTFileLog(Text::CStringNN fileName, LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat);
+		MTFileLog(Text::CStringNZ fileName, LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat);
 		virtual ~MTFileLog();
 		virtual void LogClosed();
-		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev);
+		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev);
 
 		Bool HasNewFile();
 		UnsafeArray<UTF8Char> GetLastFileName(UnsafeArray<UTF8Char> sbuff);

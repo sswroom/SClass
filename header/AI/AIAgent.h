@@ -19,14 +19,14 @@ namespace AI
 		virtual ~AIAgent();
 
 		// When withTools is false, the session must not invoke agent tools.
-		virtual NN<AISession> CreateSession(Text::CStringNN systemPrompt, Bool withTools = true) const = 0;
-		virtual Optional<Text::String> Ask(NN<AISession> session, Text::CStringNN question) = 0;
+		virtual NN<AISession> CreateSession(Text::CStringNZ systemPrompt, Bool withTools = true) const = 0;
+		virtual Optional<Text::String> Ask(NN<AISession> session, Text::CStringNZ question) = 0;
 		
 		Bool AddTool(NN<AITool> tool);
-		Optional<AITool> RemoveTool(Text::CStringNN name);
+		Optional<AITool> RemoveTool(Text::CStringNZ name);
 		UIntOS GetToolCount() const;
 		Optional<AITool> GetTool(UIntOS index) const;
-		Bool InvokeTool(Text::CStringNN name, NN<Data::VariObject> input, NN<AISession> session) const;
+		Bool InvokeTool(Text::CStringNZ name, NN<Data::VariObject> input, NN<AISession> session) const;
 		void SetMaxToolSize(UIntOS maxToolSize);
 		// Applied to existing tools and to tools added later.
 		void SetAttachmentPath(Text::CString path);

@@ -421,7 +421,7 @@ NN<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::AddWorksheet()
 	UnsafeArray<UTF8Char> sptr;
 	NN<Text::SpreadSheet::Worksheet> ws;
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Sheet")), this->sheets.GetCount());
-	NEW_CLASSNN(ws, Text::SpreadSheet::Worksheet(CSTRP(sbuff, sptr)));
+	NEW_CLASSNN(ws, Text::SpreadSheet::Worksheet(CSTRZP(sbuff, sptr)));
 	this->sheets.Add(ws);
 	return ws;
 }

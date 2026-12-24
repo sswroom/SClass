@@ -255,7 +255,7 @@ Optional<IO::Java::JavaMethod> IO::Java::JavaMethod::ParseMethod(NN<JavaClass> c
 				}
 				else
 				{
-					NEW_CLASSNN(method, JavaMethod(accessFlags, CSTRP(sbuff, sptr), returnType));
+					NEW_CLASSNN(method, JavaMethod(accessFlags, CSTRZP(sbuff, sptr), returnType));
 					if (paramTypes.GetCount() == paramNames.GetCount())
 					{
 						j = 0;

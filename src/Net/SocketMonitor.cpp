@@ -48,7 +48,7 @@ Net::SocketMonitor::SocketMonitor(NN<Net::SocketFactory> sockf, NN<Socket> soc, 
 	while (i-- > 0)
 	{
 		sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("SocketMonitor")), i);
-		NEW_CLASSNN(this->threads[i], Sync::Thread(DataThread, this, CSTRP(sbuff, sptr)));
+		NEW_CLASSNN(this->threads[i], Sync::Thread(DataThread, this, CSTRZP(sbuff, sptr)));
 		this->threads[i]->Start();
 	}
 }

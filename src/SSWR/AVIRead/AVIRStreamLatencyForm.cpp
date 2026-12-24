@@ -74,14 +74,14 @@ void __stdcall SSWR::AVIRead::AVIRStreamLatencyForm::OnTimerTick(AnyType userObj
 	{
 		me->dispRecv = cnt;
 		sptr = Text::StrIntOS(sbuff, cnt);
-		me->txtRecvCnt->SetText(CSTRP(sbuff, sptr));
+		me->txtRecvCnt->SetText(CSTRZP(sbuff, sptr));
 	}
 	cnt = me->sentCnt;
 	if (me->dispSent != cnt)
 	{
 		me->dispSent = cnt;
 		sptr = Text::StrIntOS(sbuff, cnt);
-		me->txtSentCnt->SetText(CSTRP(sbuff, sptr));
+		me->txtSentCnt->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 

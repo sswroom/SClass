@@ -30,7 +30,7 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRGISEditVectorForm::OnMouseUp(AnyType
 			}
 			me->points.Add(mapXY);
 			sptr = Text::StrUIntOS(sbuff, me->points.GetCount());
-			me->txtNPoints->SetText(CSTRP(sbuff, sptr));
+			me->txtNPoints->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 	return UI::EventState::ContinueEvent;
@@ -124,7 +124,7 @@ void __stdcall SSWR::AVIRead::AVIRGISEditVectorForm::OnObjectsSelChg(AnyType use
 		if (me->lyr->GetNewVectorById(sess, objId).SetTo(vec))
 		{
 			sptr = Text::StrUIntOS(sbuff, vec->GetPointCount());
-			me->lblNPoints->SetText(CSTRP(sbuff, sptr));
+			me->lblNPoints->SetText(CSTRZP(sbuff, sptr));
 			me->navi->SetSelectedVector(vec);
 		}
 		else
@@ -242,7 +242,7 @@ void SSWR::AVIRead::AVIRGISEditVectorForm::UpdateList()
 	{
 		id = idList.GetItem(i);
 		sptr = Text::StrInt64(sbuff, id);
-		this->lbObjects->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)id);
+		this->lbObjects->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)id);
 		i++;
 	}
 }
@@ -448,7 +448,7 @@ SSWR::AVIRead::AVIRGISEditVectorForm::AVIRGISEditVectorForm(Optional<UI::GUIClie
 		{
 			objId = objIds.GetItem(i);
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Object ")), i);
-			this->lbObjects->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)objId);
+			this->lbObjects->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)objId);
 			i++;
 		}
 	}

@@ -17,18 +17,18 @@ void SSWR::AVIRead::AVIRHKOForecastForm::Reload(Net::HKOWeather::Language lang)
 	NN<Net::HKOWeather::DayForecast> forecast;
 	Data::Timestamp reqTime = Data::Timestamp::Now();
 	sptr = reqTime.ToStringNoZone(sbuff);
-	this->txtReqTime->SetText(CSTRP(sbuff, sptr));
+	this->txtReqTime->SetText(CSTRZP(sbuff, sptr));
 	this->lvForecast->ClearItems();
 	if (Net::HKOWeather::GetWeatherForecast(this->core->GetTCPClientFactory(), this->ssl, lang, weather))
 	{
 		sptr = weather.updateTime.ToStringNoZone(sbuff);
-		this->txtUpdateTime->SetText(CSTRP(sbuff, sptr));
+		this->txtUpdateTime->SetText(CSTRZP(sbuff, sptr));
 		this->txtGeneralSituation->SetText(Text::String::OrEmpty(weather.generalSituation)->ToCString());
 		sptr = Text::StrInt32(sbuff, weather.seaTemp);
-		this->txtSeaTemp->SetText(CSTRP(sbuff, sptr));
+		this->txtSeaTemp->SetText(CSTRZP(sbuff, sptr));
 		this->txtSeaTempPlace->SetText(Text::String::OrEmpty(weather.seaTempPlace)->ToCString());
 		sptr = weather.seaTempTime.ToStringNoZone(sbuff);
-		this->txtSeaTempTime->SetText(CSTRP(sbuff, sptr));
+		this->txtSeaTempTime->SetText(CSTRZP(sbuff, sptr));
 
 		UIntOS i = 0;
 		UIntOS j = weather.forecast.GetCount();
@@ -40,16 +40,16 @@ void SSWR::AVIRead::AVIRHKOForecastForm::Reload(Net::HKOWeather::Language lang)
 			sptr = Text::StrUInt16(sptr, forecast->date.month);
 			*sptr++ = '-';
 			sptr = Text::StrUInt16(sptr, forecast->date.day);
-			this->lvForecast->AddItem(CSTRP(sbuff, sptr), 0);
+			this->lvForecast->AddItem(CSTRZP(sbuff, sptr), 0);
 			this->lvForecast->SetSubItem(i, 1, Data::DateTimeUtil::WeekdayGetName(forecast->weekday));
 			sptr = Text::StrInt32(sbuff, forecast->minTemp);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(" - "));
 			sptr = Text::StrInt32(sptr, forecast->maxTemp);
-			this->lvForecast->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			this->lvForecast->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, forecast->minRH);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(" - "));
 			sptr = Text::StrInt32(sptr, forecast->maxRH);
-			this->lvForecast->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			this->lvForecast->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			this->lvForecast->SetSubItem(i, 4, Net::HKOWeather::ForecastIconGetName(forecast->weatherIcon));
 			this->lvForecast->SetSubItem(i, 5, Net::HKOWeather::PSRGetName(forecast->psr));
 			this->lvForecast->SetSubItem(i, 6, forecast->wind);

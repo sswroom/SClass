@@ -27,7 +27,7 @@ namespace Data
 			virtual Bool Decompress(NN<IO::Stream> destStm, NN<IO::StreamData> srcData) = 0;
 
 			static Optional<Data::Compress::Decompressor> CreateDecompressor(CompressMethod compMeth);
-			static Text::CStringNN GetCompMethName(CompressMethod compMethod);
+			static Text::CStringZ GetCompMethName(CompressMethod compMethod);
 		};
 	}
 }

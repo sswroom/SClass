@@ -25,42 +25,42 @@ Bool Text::Cpp::CppEnv::InitVSEnv(Text::VSProject::VisualStudioVersion vsv)
 	{
 	case Text::VSProject::VSV_VS71:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\7.1\\VCComponents.dat"));
-		cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+		cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		break;
 	case Text::VSProject::VSV_VS8:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\8.0\\VCComponents.dat"));
-		cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+		cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		break;
 	case Text::VSProject::VSV_VS9:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\9.0\\VCComponents.dat"));
-		if ((cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0)).IsNull())
+		if ((cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0)).IsNull())
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VCExpress\\9.0\\VCComponents.dat"));
-			cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+			cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		}
 		break;
 	case Text::VSProject::VSV_VS10:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\10.0\\VCComponents.dat"));
-		if ((cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0)).IsNull())
+		if ((cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0)).IsNull())
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VCExpress\\10.0\\VCComponents.dat"));
-			cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+			cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		}
 		break;
 	case Text::VSProject::VSV_VS11:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\11.0\\VCComponents.dat"));
-		if ((cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0)).IsNull())
+		if ((cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0)).IsNull())
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VCExpress\\11.0\\VCComponents.dat"));
-			cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+			cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		}
 		break;
 	case Text::VSProject::VSV_VS12:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\12.0\\VCComponents.dat"));
-		if ((cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0)).IsNull())
+		if ((cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0)).IsNull())
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VCExpress\\12.0\\VCComponents.dat"));
-			cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+			cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		}
 		break;
 	case Text::VSProject::VSV_VS6:
@@ -208,7 +208,7 @@ UnsafeArrayOpt<UTF8Char> Text::Cpp::CppEnv::GetIncludeFilePath(UnsafeArray<UTF8C
 		sptr = sourceFile->ConcatTo(buff);
 		i = Text::StrLastIndexOfCharC(buff, (UIntOS)(sptr - buff), IO::Path::PATH_SEPERATOR);
 		sptr2 = includeFile.ConcatTo(&buff[i + 1]);
-		if (IO::Path::GetPathType(CSTRP(buff, sptr2)) == IO::Path::PathType::File)
+		if (IO::Path::GetPathType(CSTRZP(buff, sptr2)) == IO::Path::PathType::File)
 			return sptr2;
 	}
 	Data::ArrayIterator<NN<Text::String>> it = this->includePaths.Iterator();
@@ -230,7 +230,7 @@ UnsafeArrayOpt<UTF8Char> Text::Cpp::CppEnv::GetIncludeFilePath(UnsafeArray<UTF8C
 		sptr2 = includeFile.ConcatTo(sptr);
 		if (IO::Path::PATH_SEPERATOR != '/')
 			Text::StrReplace(sptr, '/', IO::Path::PATH_SEPERATOR);
-		if (IO::Path::GetPathType(CSTRP(buff, sptr2)) == IO::Path::PathType::File)
+		if (IO::Path::GetPathType(CSTRZP(buff, sptr2)) == IO::Path::PathType::File)
 			return sptr2;
 	}
 	return nullptr;
@@ -309,42 +309,42 @@ Optional<Text::Cpp::CppEnv> Text::Cpp::CppEnv::LoadVSEnv(Text::VSProject::Visual
 	{
 	case Text::VSProject::VSV_VS71:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\7.1\\VCComponents.dat"));
-		cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+		cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		break;
 	case Text::VSProject::VSV_VS8:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\8.0\\VCComponents.dat"));
-		cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+		cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		break;
 	case Text::VSProject::VSV_VS9:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\9.0\\VCComponents.dat"));
-		if ((cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0)).IsNull())
+		if ((cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0)).IsNull())
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VCExpress\\9.0\\VCComponents.dat"));
-			cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+			cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		}
 		break;
 	case Text::VSProject::VSV_VS10:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\10.0\\VCComponents.dat"));
-		if ((cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0)).IsNull())
+		if ((cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0)).IsNull())
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VCExpress\\10.0\\VCComponents.dat"));
-			cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+			cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		}
 		break;
 	case Text::VSProject::VSV_VS11:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\11.0\\VCComponents.dat"));
-		if ((cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0)).IsNull())
+		if ((cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0)).IsNull())
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VCExpress\\11.0\\VCComponents.dat"));
-			cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+			cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		}
 		break;
 	case Text::VSProject::VSV_VS12:
 		sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VisualStudio\\12.0\\VCComponents.dat"));
-		if ((cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0)).IsNull())
+		if ((cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0)).IsNull())
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("\\Microsoft\\VCExpress\\12.0\\VCComponents.dat"));
-			cfg = IO::IniFile::Parse(CSTRP(sbuff, sptr), 0);
+			cfg = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 0);
 		}
 		break;
 	case Text::VSProject::VSV_VS6:
@@ -548,7 +548,7 @@ Bool Text::Cpp::CppEnv::IsCompilerExist(Text::VSProject::VisualStudioVersion vsv
 	if (!GetVCInstallDir(sbuff, vsv).SetTo(sptr))
 		return false;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("bin\\ml.exe"));
-	return IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::File;
+	return IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::File;
 }
 
 /*

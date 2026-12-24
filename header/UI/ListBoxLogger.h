@@ -32,7 +32,7 @@ namespace UI
 		ListBoxLogger(NN<UI::GUIForm> frm, NN<UI::GUIListBox> lb, UIntOS maxLog, Bool reverse, UIntOS maxMessageBytes = 0);
 		virtual ~ListBoxLogger();
 		virtual void LogClosed();
-		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, IO::LogHandler::LogLevel logLev);
+		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, IO::LogHandler::LogLevel logLev);
 
 		void SetTimeFormat(UnsafeArray<const Char> timeFormat);
 

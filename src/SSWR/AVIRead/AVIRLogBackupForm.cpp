@@ -33,7 +33,7 @@ void __stdcall SSWR::AVIRead::AVIRLogBackupForm::OnStartClicked(AnyType userObj)
 		me->ui->ShowMsgOK(CSTR("Please enter Log Dir"), CSTR("Log Backup"), me);
 		return;
 	}
-	if (IO::Path::GetPathType(CSTRP(sbuff, filePath)) != IO::Path::PathType::Directory)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, filePath)) != IO::Path::PathType::Directory)
 	{
 		me->ui->ShowMsgOK(CSTR("Invalid Log Dir"), CSTR("Log Backup"), me);
 		return;
@@ -46,7 +46,7 @@ void __stdcall SSWR::AVIRead::AVIRLogBackupForm::OnStartClicked(AnyType userObj)
 	sptr = me->txtLogName->GetText(filePath).Or(filePath);
 	logNameSize = (UIntOS)(sptr - filePath);
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(filePath, sess, 0, 0, 0).SetTo(filePathEnd))
 		{
@@ -85,7 +85,7 @@ void __stdcall SSWR::AVIRead::AVIRLogBackupForm::OnStartClicked(AnyType userObj)
 		filePathEnd = Text::StrConcatC(logGrp->logName->ConcatTo(filePath), UTF8STRC(".zip"));
 
 		{
-			IO::FileStream fs(CSTRP(sbuff, filePathEnd), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, filePathEnd), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			IO::ZIPMTBuilder zip(fs, IO::ZIPOS::UNIX);
 			Data::ArrayIterator<NN<Text::String>> it = logGrp->fileNames.Iterator();
 			while (succ && it.HasNext())

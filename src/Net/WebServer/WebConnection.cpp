@@ -603,7 +603,7 @@ void Net::WebServer::WebConnection::ProcessResponse()
 								}
 								else
 								{
-									this->AddHeader(Text::CStringNN(sbuffHdr, k), CSTRP(&sbuffHdr[k + 2], hdrPtr));
+									this->AddHeader(Text::CStringNN(sbuffHdr, k), CSTRZP(&sbuffHdr[k + 2], hdrPtr));
 								}
 							}
 						}

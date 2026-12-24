@@ -125,7 +125,7 @@ Bool Exporter::OruxMapExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CSt
 
 		sptr = fileName.ConcatTo(u8fileName);
 		sptr = IO::Path::AppendPath(u8fileName, sptr, CSTR("OruxMapsImages.db"));
-		NEW_CLASSNN(db, DB::SQLiteFile(CSTRP(u8fileName, sptr)));
+		NEW_CLASSNN(db, DB::SQLiteFile(CSTRZP(u8fileName, sptr)));
 		if (!db->IsError())
 		{
 			Data::ArrayListT<Math::Coord2D<Int32>> imgIds;
@@ -168,7 +168,7 @@ Bool Exporter::OruxMapExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CSt
 
 					writer->Write(CSTR("<MapCalibration layers=\"false\" layerLevel=\""));
 					sptr = Text::StrUIntOS(sbuff, level);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\">\n"));
 
 					writer->Write(CSTR("<MapName><![CDATA["));
@@ -177,68 +177,68 @@ Bool Exporter::OruxMapExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CSt
 
 					writer->Write(CSTR("<MapChunks xMax=\""));
 					sptr = Text::StrInt32(sbuff, maxX - minX + 1);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" yMax=\""));
 					sptr = Text::StrInt32(sbuff, maxY - minY + 1);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" datum=\"WGS84\" projection=\"Mercator\" img_height=\"256\" img_width=\"256\" file_name=\""));
 					writer->Write(s->ToCString());
 					writer->Write(CSTR("\" />\n"));
 
 					writer->Write(CSTR("<MapDimensions height=\""));
 					sptr = Text::StrInt32(sbuff, (maxY - minY + 1) * 256);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" width=\""));
 					sptr = Text::StrInt32(sbuff, (maxX - minX + 1) * 256);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" />\n"));
 
 					writer->Write(CSTR("<MapBounds minLat=\""));
 					sptr = Text::StrDouble(sbuff, minLat);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" maxLat=\""));
 					sptr = Text::StrDouble(sbuff, maxLat);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" minLon=\""));
 					sptr = Text::StrDouble(sbuff, minLon);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" maxLon=\""));
 					sptr = Text::StrDouble(sbuff, maxLon);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" />\n"));
 
 					writer->Write(CSTR("<CalibrationPoints>\n"));
 
 					writer->Write(CSTR("<CalibrationPoint corner=\"TL\" lon=\""));
 					sptr = Text::StrDouble(sbuff, minLon);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" lat=\""));
 					sptr = Text::StrDouble(sbuff, maxLat);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" />\n"));
 
 					writer->Write(CSTR("<CalibrationPoint corner=\"BR\" lon=\""));
 					sptr = Text::StrDouble(sbuff, maxLon);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" lat=\""));
 					sptr = Text::StrDouble(sbuff, minLat);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" />\n"));
 
 					writer->Write(CSTR("<CalibrationPoint corner=\"TR\" lon=\""));
 					sptr = Text::StrDouble(sbuff, maxLon);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" lat=\""));
 					sptr = Text::StrDouble(sbuff, maxLat);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" />\n"));
 
 					writer->Write(CSTR("<CalibrationPoint corner=\"BL\" lon=\""));
 					sptr = Text::StrDouble(sbuff, minLon);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" lat=\""));
 					sptr = Text::StrDouble(sbuff, minLat);
-					writer->Write(CSTRP(sbuff, sptr));
+					writer->Write(CSTRZP(sbuff, sptr));
 					writer->Write(CSTR("\" />\n"));
 
 					writer->Write(CSTR("</CalibrationPoints>\n"));

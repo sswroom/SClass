@@ -108,9 +108,9 @@ void __stdcall SSWR::AVIRead::AVIRProtoDecForm::OnProtocolEntry(AnyType userObj,
 	item->fileOfst = fileOfst;
 	item->size = size;
 	sptr = Text::StrUInt64(sbuff, fileOfst);
-	i = me->lvLogs->AddItem(CSTRP(sbuff, sptr), item);
+	i = me->lvLogs->AddItem(CSTRZP(sbuff, sptr), item);
 	sptr = Text::StrInt32(sbuff, (Int32)size);
-	me->lvLogs->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvLogs->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 	me->lvLogs->SetSubItem(i, 2, typeName);
 	me->itemList.Add(item);
 }

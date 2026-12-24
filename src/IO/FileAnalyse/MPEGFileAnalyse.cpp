@@ -960,7 +960,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MPEGFileAnalyse::GetFram
 			}
 
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Content Size=")), pack->packSize - i);
-			frame->AddText(i, CSTRP(sbuff, sptr));
+			frame->AddText(i, CSTRZP(sbuff, sptr));
 			frame->AddHexBuff(i, pack->packSize - i, CSTR("Content"), &packBuff[i], true);
 		}
 		else
@@ -1007,7 +1007,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MPEGFileAnalyse::GetFram
 			}
 
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Content Size=")), pack->packSize - i);
-			frame->AddText(i, CSTRP(sbuff, sptr));
+			frame->AddText(i, CSTRZP(sbuff, sptr));
 			frame->AddHexBuff(i, pack->packSize - i, CSTR("Content"), &packBuff[i], true);
 		}
 		break;
@@ -1018,7 +1018,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MPEGFileAnalyse::GetFram
 	case 0xbf:
 		frame->AddField(0, 4, CSTR("Sequence"), CSTR("Private Stream 2"));
 		sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Content Size=")), pack->packSize - 6);
-		frame->AddText(6, CSTRP(sbuff, sptr));
+		frame->AddText(6, CSTRZP(sbuff, sptr));
 		frame->AddHexBuff(6, pack->packSize - 6, CSTR("Content"), &packBuff[6], true);
 		break;
 	case 0xc0:
@@ -1066,7 +1066,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MPEGFileAnalyse::GetFram
 			}
 
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Content Size=")), pack->packSize - i);
-			frame->AddText(i, CSTRP(sbuff, sptr));
+			frame->AddText(i, CSTRZP(sbuff, sptr));
 			frame->AddHexBuff(i, pack->packSize - i, CSTR("Content"), &packBuff[i], true);
 		}
 		break;
@@ -1147,7 +1147,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MPEGFileAnalyse::GetFram
 			}
 		
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Content Size=")), pack->packSize - 9 - packBuff[8]);
-			frame->AddText(i, CSTRP(sbuff, sptr));
+			frame->AddText(i, CSTRZP(sbuff, sptr));
 			frame->AddHexBuff(9 + (UIntOS)packBuff[8], pack->packSize - 9 - packBuff[8], CSTR("Content"), &packBuff[9 + packBuff[8]], true);
 		}
 		else
@@ -1194,7 +1194,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MPEGFileAnalyse::GetFram
 			}
 
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Content Size=")), pack->packSize - i);
-			frame->AddText(i, CSTRP(sbuff, sptr));
+			frame->AddText(i, CSTRZP(sbuff, sptr));
 			frame->AddHexBuff(i, pack->packSize - i, CSTR("Content"), &packBuff[i], true);
 		}
 		break;

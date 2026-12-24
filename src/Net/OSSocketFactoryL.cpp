@@ -793,7 +793,7 @@ Bool Net::OSSocketFactory::IcmpSendEcho2(NN<const Net::SocketUtil::AddressInfo> 
 		sptr = Net::SocketUtil::GetAddrName(sptr, addr).Or(sptr);
 		Text::StringBuilderUTF8 sb;
 		Int32 ret;
-		ret = Manage::Process::ExecuteProcess(CSTRP(sbuff, sptr), sb);
+		ret = Manage::Process::ExecuteProcess(CSTRZP(sbuff, sptr), sb);
 		if (ret == 0)
 		{
 			Text::PString sarr[4];

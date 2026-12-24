@@ -236,13 +236,13 @@ SSWR::AVIRead::AVIRCameraControlForm::AVIRCameraControlForm(Optional<UI::GUIClie
 		this->lvFiles->AddItem(Text::CStringNN(file->fileName2, file->fileNameLen), file);
 		this->lvFiles->SetSubItem(i, 1, Text::CStringNN(file->filePath2, file->filePathLen));
 		sptr = Text::StrUInt64(sbuff, file->fileSize);
-		this->lvFiles->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+		this->lvFiles->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 		if (file->fileTimeTicks)
 		{
 			dt.SetTicks(file->fileTimeTicks);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			this->lvFiles->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			this->lvFiles->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 		}
 		else
 		{

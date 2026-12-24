@@ -46,7 +46,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 
 		while (i-- > 0 && tmpr.IsNull())
 		{
-			tmpr = this->ExecuteReader(CSTRP(buff, ptr));
+			tmpr = this->ExecuteReader(CSTRZP(buff, ptr));
 		}
 		if (!tmpr.SetTo(r))
 			return nullptr;
@@ -56,10 +56,10 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		if (r->ReadNext())
 		{
 			ptr = r->GetStr(0, buff, sizeof(buff)).Or(buff);
-			NEW_CLASSNN(tab, DB::TableDef(nullptr, CSTRP(buff, ptr)));
+			NEW_CLASSNN(tab, DB::TableDef(nullptr, CSTRZP(buff, ptr)));
 			if (r->GetStr(1, buff, sizeof(buff)).SetTo(ptr))
 			{
-				tab->SetEngine(CSTRP(buff, ptr));
+				tab->SetEngine(CSTRZP(buff, ptr));
 			}
 			if (r->GetStr(17, buff, sizeof(buff)).NotNull())
 			{
@@ -89,19 +89,19 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		NN<DB::ColDef> col;
 		ptr = Text::StrConcatC(buff, UTF8STRC("desc "));
 		ptr = DB::DBUtil::SDBColUTF8(ptr, tableName.v, DB::SQLType::MySQL);
-		if (this->ExecuteReader(CSTRP(buff, ptr)).SetTo(r))
+		if (this->ExecuteReader(CSTRZP(buff, ptr)).SetTo(r))
 		{
 			while (r->ReadNext())
 			{
 				ptr = r->GetStr(0, buff, sizeof(buff)).Or(buff);
-				NEW_CLASSNN(col, DB::ColDef(CSTRP(buff, ptr)));
+				NEW_CLASSNN(col, DB::ColDef(CSTRZP(buff, ptr)));
 				ptr = r->GetStr(2, buff, sizeof(buff)).Or(buff);
 				col->SetNotNull(Text::StrEqualsICaseC(buff, (UIntOS)(ptr - buff), UTF8STRC("NO")));
 				ptr = r->GetStr(3, buff, sizeof(buff)).Or(buff);
 				col->SetPK(Text::StrEqualsICaseC(buff, (UIntOS)(ptr - buff), UTF8STRC("PRI")));
 				if (r->GetStr(4, buff, sizeof(buff)).SetTo(ptr))
 				{
-					col->SetDefVal(CSTRP(buff, ptr));
+					col->SetDefVal(CSTRZP(buff, ptr));
 				}
 				else
 				{
@@ -116,7 +116,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 					}
 					else
 					{
-						col->SetAttr(CSTRP(buff, ptr));
+						col->SetAttr(CSTRZP(buff, ptr));
 					}
 				}
 				else
@@ -126,7 +126,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 				ptr = r->GetStr(1, buff, sizeof(buff)).Or(buff);
 				UIntOS colSize = 0;
 				UIntOS colDP = 0;
-				col->SetNativeType(CSTRP(buff, ptr));
+				col->SetNativeType(CSTRZP(buff, ptr));
 				col->SetColType(DB::DBUtil::ParseColType(DB::SQLType::MySQL, buff, colSize, colDP));
 				col->SetColSize(colSize);
 				col->SetColDP(colDP);
@@ -166,7 +166,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		}
 		while (i-- > 0 && tmpr.IsNull())
 		{
-			tmpr = this->ExecuteReader(CSTRP(buff, ptr));
+			tmpr = this->ExecuteReader(CSTRZP(buff, ptr));
 		}
 		if (!tmpr.SetTo(r))
 			return nullptr;
@@ -183,7 +183,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		while (r->ReadNext())
 		{
 			ptr = r->GetStr(3, buff, sizeof(buff)).Or(buff);
-			NEW_CLASSNN(col, DB::ColDef(CSTRP(buff, ptr)));
+			NEW_CLASSNN(col, DB::ColDef(CSTRZP(buff, ptr)));
 			col->SetNotNull(!r->GetBool(10));
 			col->SetPK(false);
 			if (r->GetStr(12, buff, sizeof(buff)).SetTo(ptr))
@@ -191,11 +191,11 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 				if (*buff == '{')
 				{
 					ptr[-1] = 0;
-					col->SetDefVal(CSTRP(&buff[1], ptr - 1));
+					col->SetDefVal(CSTRZP(&buff[1], ptr - 1));
 				}
 				else
 				{
-					col->SetDefVal(CSTRP(buff, ptr));
+					col->SetDefVal(CSTRZP(buff, ptr));
 				}
 			}
 			UIntOS colSize = (UIntOS)r->GetInt32(6);
@@ -207,7 +207,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 				ptr -= 9;
 				*ptr = 0;
 			}
-			col->SetNativeType(CSTRP(buff, ptr));
+			col->SetNativeType(CSTRZP(buff, ptr));
 			col->SetColType(DB::DBUtil::ParseColType(DB::SQLType::MSSQL, buff, colSize, colDP));
 			col->SetColSize(colSize);
 			col->SetColDP(colDP);

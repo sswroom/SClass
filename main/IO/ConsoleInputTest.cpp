@@ -17,7 +17,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		{
 			break;
 		}
-		console.WriteLine(CSTRP(sbuff, sptr));
+		console.WriteLine(CSTRZP(sbuff, sptr));
 	}
 	return 0;
 }

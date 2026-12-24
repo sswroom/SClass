@@ -18,7 +18,7 @@ UIntOS IO::ProgramLinkManager::GetLinkNamesDir(NN<Data::ArrayListStringNN> nameL
 	NN<IO::Path::FindFileSession> sess;
 	*linkPathEnd++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(linkPathEnd, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(linkPath, sptr)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(linkPath, sptr)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(linkPathEnd, sess, 0, pt, 0).SetTo(sptr))
@@ -115,7 +115,7 @@ Bool IO::ProgramLinkManager::GetLinkDetail(Text::CStringNN linkName, NN<IO::Prog
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = linkName.ConcatTo(sptr);
 	}
-	IO::LNKFile lnk(CSTRP(sbuff, sptr));
+	IO::LNKFile lnk(CSTRZP(sbuff, sptr));
 	if (lnk.IsError())
 		return false;
 	UIntOS i = linkName.LastIndexOf(IO::Path::PATH_SEPERATOR);
@@ -137,25 +137,25 @@ Bool IO::ProgramLinkManager::GetLinkDetail(Text::CStringNN linkName, NN<IO::Prog
 		sbuff[i] = 0;
 		sptr = &sbuff[i];
 	}
-	link->SetName(CSTRP(sbuff, sptr));
+	link->SetName(CSTRZP(sbuff, sptr));
 	if (lnk.GetNameString(sbuff).SetTo(sptr))
-		link->SetComment(CSTRP(sbuff, sptr));
+		link->SetComment(CSTRZP(sbuff, sptr));
 	if (lnk.GetTarget(sbuff).SetTo(sptr) || lnk.GetLocalBasePath(sbuff).SetTo(sptr) || lnk.GetRelativePath(sbuff).SetTo(sptr))
 	{
 		sptr2 = sptr;
 		*sptr2++ = ' ';
 		if (lnk.GetCommandLineArguments(sptr2).SetTo(sptr2))
 		{
-			link->SetCmdLine(CSTRP(sbuff, sptr2));
+			link->SetCmdLine(CSTRZP(sbuff, sptr2));
 		}
 		else
 		{
 			*sptr = 0;
-			link->SetCmdLine(CSTRP(sbuff, sptr));
+			link->SetCmdLine(CSTRZP(sbuff, sptr));
 		}
 	}
 	if (lnk.GetIconLocation(sbuff).SetTo(sptr))
-		link->SetIcon(CSTRP(sbuff, sptr));
+		link->SetIcon(CSTRZP(sbuff, sptr));
 	return true;
 }
 

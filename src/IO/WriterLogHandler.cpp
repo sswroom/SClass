@@ -21,7 +21,7 @@ void IO::WriterLogHandler::LogClosed()
 {
 	DEL_CLASS(this);
 }
-void IO::WriterLogHandler::LogAdded(const Data::Timestamp &time, Text::CStringNN logMsg, LogLevel logLev)
+void IO::WriterLogHandler::LogAdded(const Data::Timestamp &time, Text::CStringNZ logMsg, LogLevel logLev)
 {
-	this->writer->WriteLine(logMsg);
+	this->writer->WriteLine(Text::StringBuilderUTF8(logMsg).ToCString());
 }

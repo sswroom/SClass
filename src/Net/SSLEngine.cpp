@@ -20,7 +20,7 @@ UInt32 __stdcall Net::SSLEngine::ServerThread(AnyType userObj)
 	NN<ThreadState> state = userObj.GetNN<ThreadState>();
 	NN<Socket> s;
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("SSLEngine")), state->index);
-	Sync::ThreadUtil::SetName(CSTRP(sbuff, sptr));
+	Sync::ThreadUtil::SetName(CSTRZP(sbuff, sptr));
 	state->status = ThreadStatus::NewClient;
 	while (!state->me->threadToStop)
 	{

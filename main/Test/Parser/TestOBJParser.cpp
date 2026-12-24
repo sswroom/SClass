@@ -141,7 +141,7 @@ static Bool TestTextures()
 	model.Delete();
 	if (!ok) return false;
 	parser->SetParserList(nullptr);
-	if (!Parse(parser, CSTRP(objText, objText + sizeof(objText) - 1), pkg).SetTo(model)) return false;
+	if (!Parse(parser, CSTRZP(objText, objText + sizeof(objText) - 1), pkg).SetTo(model)) return false;
 	ok = model->GetTexture(0).SetTo(texture) && texture->status == Math::Model3D::TextureStatus::NoParser;
 	model.Delete();
 	return ok;

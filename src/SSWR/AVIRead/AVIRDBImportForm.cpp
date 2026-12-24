@@ -134,7 +134,7 @@ Bool SSWR::AVIRead::AVIRDBImportForm::ExtractSchemaNameFromPath(Text::CStringNN 
 	{
 		return false;
 	}
-	Text::CStringNN name(path.v + start, dot - start);
+	Text::CStringNZ name(path.v + start, dot - start);
 	name = name.TrimNZ();
 	if (name.EndsWith(CSTR("_FGDB")))
 	{
@@ -152,7 +152,7 @@ Bool SSWR::AVIRead::AVIRDBImportForm::ExtractSchemaNameFromPath(Text::CStringNN 
 	{
 		name.leng -= CSTR("_Fullset_Seamless").leng;
 	}
-	sb->AppendC(name.v, name.leng);
+	sb->Append(name);
 	sb->Trim();
 	return sb->GetLength() > 0;
 }
@@ -655,9 +655,9 @@ void SSWR::AVIRead::AVIRDBImportForm::AddResultRow(Text::CStringNN source, Text:
 	this->lvResult->SetSubItem(row, 2, table);
 	this->lvResult->SetSubItem(row, 3, action);
 	sptr = Text::StrUIntOS(sbuff, inserted);
-	this->lvResult->SetSubItem(row, 4, CSTRP(sbuff, sptr));
+	this->lvResult->SetSubItem(row, 4, CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, failed);
-	this->lvResult->SetSubItem(row, 5, CSTRP(sbuff, sptr));
+	this->lvResult->SetSubItem(row, 5, CSTRZP(sbuff, sptr));
 	this->lvResult->SetSubItem(row, 6, message);
 }
 

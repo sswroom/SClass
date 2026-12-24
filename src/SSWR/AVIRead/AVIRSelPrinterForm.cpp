@@ -20,7 +20,7 @@ void __stdcall SSWR::AVIRead::AVIRSelPrinterForm::OnPrinterChg(AnyType userObj)
 	if (me->cboPrinter->GetSelectedItemText(sbuff).SetTo(sptr))
 	{
 		me->currPrinter.Delete();
-		NEW_CLASSNN(currPrinter, Media::Printer(CSTRP(sbuff, sptr)));
+		NEW_CLASSNN(currPrinter, Media::Printer(CSTRZP(sbuff, sptr)));
 		if (currPrinter->IsError())
 		{
 			currPrinter.Delete();
@@ -80,7 +80,7 @@ SSWR::AVIRead::AVIRSelPrinterForm::AVIRSelPrinterForm(Optional<UI::GUIClientCont
 	{
 		sbuff[0] = 0;
 		sptr = Media::Printer::GetPrinterName(sbuff, i).Or(sbuff);
-		this->cboPrinter->AddItem(CSTRP(sbuff, sptr), 0);
+		this->cboPrinter->AddItem(CSTRZP(sbuff, sptr), 0);
 		i++;
 	}
 	if (j > 0)
@@ -89,7 +89,7 @@ SSWR::AVIRead::AVIRSelPrinterForm::AVIRSelPrinterForm(Optional<UI::GUIClientCont
 		sptr = Media::Printer::GetPrinterName(sbuff, i).Or(sbuff);
 		this->cboPrinter->SetSelectedIndex(0);
 		NN<Media::Printer> currPrinter;
-		NEW_CLASSNN(currPrinter, Media::Printer(CSTRP(sbuff, sptr)));
+		NEW_CLASSNN(currPrinter, Media::Printer(CSTRZP(sbuff, sptr)));
 		if (currPrinter->IsError())
 		{
 			currPrinter.Delete();

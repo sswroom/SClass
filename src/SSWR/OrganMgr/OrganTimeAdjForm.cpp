@@ -102,7 +102,7 @@ void __stdcall SSWR::OrganMgr::OrganTimeAdjForm::OnCameraChg(AnyType userObj)
 	me->cboCamera->GetText(sb);
 	timeAdj = me->cameraMap.Get(sb.ToCString());
 	sptr = Text::StrInt32(sbuff, timeAdj);
-	me->txtTimeAdj->SetText(CSTRP(sbuff, sptr));
+	me->txtTimeAdj->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::OrganMgr::OrganTimeAdjForm::OnPasteClicked(AnyType userObj)
@@ -119,7 +119,7 @@ void __stdcall SSWR::OrganMgr::OrganTimeAdjForm::OnPasteClicked(AnyType userObj)
 		if (sb.ToInt32(timeAdj))
 		{
 			sptr = Text::StrInt32(sbuff, timeAdj);
-			me->txtTimeAdj->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeAdj->SetText(CSTRZP(sbuff, sptr));
 			sb.ClearStr();
 			me->cboCamera->GetText(sb);
 			me->cameraMap.Put(sb.ToCString(), timeAdj);
@@ -145,7 +145,7 @@ void __stdcall SSWR::OrganMgr::OrganTimeAdjForm::OnTimeAddClicked(AnyType userOb
 	me->UpdateSelTime(sb.ToString(), sb.GetLength(), timeAdj);
 	me->cameraMap.Put(sb.ToCString(), timeAdj);
 	sptr = Text::StrInt32(sbuff, timeAdj);
-	me->txtTimeAdj->SetText(CSTRP(sbuff, sptr));
+	me->txtTimeAdj->SetText(CSTRZP(sbuff, sptr));
 	me->mapMain->UpdateMap();
 	me->mapMain->Redraw();
 }
@@ -164,7 +164,7 @@ void __stdcall SSWR::OrganMgr::OrganTimeAdjForm::OnTimeSubClicked(AnyType userOb
 	me->UpdateSelTime(sb.ToString(), sb.GetLength(), timeAdj);
 	me->cameraMap.Put(sb.ToCString(), timeAdj);
 	sptr = Text::StrInt32(sbuff, timeAdj);
-	me->txtTimeAdj->SetText(CSTRP(sbuff, sptr));
+	me->txtTimeAdj->SetText(CSTRZP(sbuff, sptr));
 	me->mapMain->UpdateMap();
 	me->mapMain->Redraw();
 }
@@ -341,7 +341,7 @@ SSWR::OrganMgr::OrganTimeAdjForm::OrganTimeAdjForm(Optional<UI::GUIClientControl
 			dt.SetInstant(records[i].recTime);
 			dt.ToLocalTime();
 			sptr = dt.ToStringNoZone(sbuff);
-			this->lbTrack->AddItem(CSTRP(sbuff, sptr), &records[i]);
+			this->lbTrack->AddItem(CSTRZP(sbuff, sptr), &records[i]);
 			i++;
 		}
 	}
@@ -381,7 +381,7 @@ SSWR::OrganMgr::OrganTimeAdjForm::OrganTimeAdjForm(Optional<UI::GUIClientControl
 		UnsafeArray<UTF8Char> sptr;
 		this->cboCamera->SetSelectedIndex(0);
 		sptr = Text::StrInt32(sbuff, this->cameraMap.Get(cameraList->GetItem(0)));
-		this->txtTimeAdj->SetText(CSTRP(sbuff, sptr));
+		this->txtTimeAdj->SetText(CSTRZP(sbuff, sptr));
 	}
 
 	this->cboSpecies->AddItem(this->env->GetLang(CSTR("TimeAdjAllSp")), 0);

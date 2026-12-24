@@ -486,17 +486,17 @@ Optional<Math::CSys::ProjectedCoordinateSystem> Math::CSys::CoordinateSystemMana
 	sptr = Text::StrUInt32(Text::StrConcatC(sbuff, UTF8STRC("EPSG:")), epsgId);
 	if (projcs->csysType == CoordinateSystem::CoordinateSystemType::MercatorProjected || projcs->csysType == CoordinateSystem::CoordinateSystemType::GausskrugerProjected)
 	{
-		NEW_CLASSNN(csys, MercatorProjectedCoordinateSystem(CSTRP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
+		NEW_CLASSNN(csys, MercatorProjectedCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
 		return csys;
 	}
 	else if (projcs->csysType == CoordinateSystem::CoordinateSystemType::Mercator1SPProjected)
 	{
-		NEW_CLASSNN(csys, Mercator1SPProjectedCoordinateSystem(CSTRP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
+		NEW_CLASSNN(csys, Mercator1SPProjectedCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
 		return csys;
 	}
 	else if (projcs->csysType == CoordinateSystem::CoordinateSystemType::CassiniSoldner)
 	{
-		NEW_CLASSNN(csys, CassiniSoldnerCoordinateSystem(CSTRP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
+		NEW_CLASSNN(csys, CassiniSoldnerCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
 		return csys;
 	}
 	gcsys.Delete();
@@ -527,7 +527,7 @@ Optional<Math::CSys::GeographicCoordinateSystem> Math::CSys::CoordinateSystemMan
 	Math::EarthEllipsoid ellipsoid(spheroid->eet);
 	GeographicCoordinateSystem::DatumData1 data;
 	FillDatumData(data, datum, Text::CStringNN(datum->datumName, datum->datumNameLen), ellipsoid, spheroid);
-	NEW_CLASSNN(csys, GeographicCoordinateSystem(CSTRP(sbuff, sptr), epsgId, Text::CStringNN(geogcs->name, geogcs->nameLen), data, geogcs->primem, geogcs->unit));
+	NEW_CLASSNN(csys, GeographicCoordinateSystem(CSTRZP(sbuff, sptr), epsgId, Text::CStringNN(geogcs->name, geogcs->nameLen), data, geogcs->primem, geogcs->unit));
 	return csys;
 }
 

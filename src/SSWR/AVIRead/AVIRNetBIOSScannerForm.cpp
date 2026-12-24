@@ -53,10 +53,10 @@ void __stdcall SSWR::AVIRead::AVIRNetBIOSScannerForm::OnAnswerSelChg(AnyType use
 		{
 			me->lvEntries->AddItem({ans->names[i].nameBuff, Text::StrCharCnt(ans->names[i].nameBuff)}, 0);
 			sptr = Text::StrHexByte(Text::StrConcatC(sbuff, UTF8STRC("0x")), ans->names[i].nameType);
-			me->lvEntries->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvEntries->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			me->lvEntries->SetSubItem(i, 2, Net::NetBIOSUtil::NameTypeGetName(ans->names[i].nameType));
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), ans->names[i].flags);
-			me->lvEntries->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvEntries->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			i++;
 		}
 	}
@@ -81,13 +81,13 @@ void __stdcall SSWR::AVIRead::AVIRNetBIOSScannerForm::OnTimerTick(AnyType userOb
 		{
 			ans = ansList->GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ReadMUInt32((UInt8*)&ans->sortableIP));
-			me->lvAnswers->AddItem(CSTRP(sbuff, sptr), ans);
+			me->lvAnswers->AddItem(CSTRZP(sbuff, sptr), ans);
 			sptr = Text::StrHexBytes(sbuff, ans->unitId, 6, ':');
-			me->lvAnswers->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvAnswers->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			NN<const Net::MACInfo::MACEntry> mac = Net::MACInfo::GetMACInfoBuff(ans->unitId);
 			me->lvAnswers->SetSubItem(i, 2, {mac->name, mac->nameLen});
 			sptr = Text::StrUInt32(sbuff, ans->ttl);
-			me->lvAnswers->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			me->lvAnswers->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			if (ans->names)
 			{
 				k = 0;
@@ -183,7 +183,7 @@ SSWR::AVIRead::AVIRNetBIOSScannerForm::AVIRNetBIOSScannerForm(Optional<UI::GUICl
 			netmask = Net::SocketUtil::GetDefNetMaskv4(ip);
 			ip |= ~netmask;
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-			this->txtTargetAddr->SetText(CSTRP(sbuff, sptr));
+			this->txtTargetAddr->SetText(CSTRZP(sbuff, sptr));
 		}
 		connInfo.Delete();
 		i++;

@@ -23,7 +23,7 @@ UInt32 __stdcall Map::TileMapLayer::TaskThread(AnyType userObj)
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("TileMapLayer")), stat->index);
-	Sync::ThreadUtil::SetName(CSTRP(sbuff, sptr));
+	Sync::ThreadUtil::SetName(CSTRZP(sbuff, sptr));
 	{
 		Sync::Event evt;
 		stat->evt = evt;
@@ -475,7 +475,7 @@ Bool Map::TileMapLayer::GetColumnDef(UIntOS colIndex, NN<DB::ColDef> colDef) con
 	case 1:
 	case 2:
 		sptr = this->GetColumnName(sbuff, colIndex).Or(sbuff);
-		colDef->SetColName(CSTRP(sbuff, sptr));
+		colDef->SetColName(CSTRZP(sbuff, sptr));
 		colDef->SetColType(this->GetColumnType(colIndex, colSize));
 		colDef->SetColSize(colSize);
 		colDef->SetColDP(0);

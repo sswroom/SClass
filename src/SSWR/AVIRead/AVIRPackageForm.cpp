@@ -103,7 +103,7 @@ UInt32 __stdcall SSWR::AVIRead::AVIRPackageForm::ProcessThread(AnyType userObj)
 			{
 				sbuff[0] = 0;
 				sptr = Text::URLString::GetURLFilePath(sbuff, fname->v, fname->leng).Or(sbuff);
-				fileName = CSTRP(sbuff, sptr);
+				fileName = CSTRZP(sbuff, sptr);
 			}
 			else
 			{
@@ -329,7 +329,7 @@ void __stdcall SSWR::AVIRead::AVIRPackageForm::OnTimerTick(AnyType userObj)
 			hasFile = true;
 			me->txtStatusFile->SetText(statusFile->ToCString());
 			sptr = Text::StrUInt64(sbuff, me->statusFileSize);
-			me->txtStatusFileSize->SetText(CSTRP(sbuff, sptr));
+			me->txtStatusFileSize->SetText(CSTRZP(sbuff, sptr));
 			fileSize = me->statusFileSize;
 		}
 		else
@@ -350,20 +350,20 @@ void __stdcall SSWR::AVIRead::AVIRPackageForm::OnTimerTick(AnyType userObj)
 	if (readPos != me->statusDispSize)
 	{
 		sptr = Text::StrUInt64(sbuff, readPos);
-		me->txtStatusCurrSize->SetText(CSTRP(sbuff, sptr));
+		me->txtStatusCurrSize->SetText(CSTRZP(sbuff, sptr));
 		me->statusDispSize = readPos;
 	}
 	if (spd != me->statusDispSpd)
 	{
 		sptr = Text::StrDoubleFmt(sbuff, spd, "0.0");
-		me->txtStatusCurrSpeed->SetText(CSTRP(sbuff, sptr));
+		me->txtStatusCurrSpeed->SetText(CSTRZP(sbuff, sptr));
 		me->statusDispSpd = spd;
 	}
 	if (hasFile && fileSize != 0 && spd != 0)
 	{
 		Double t = (Double)(fileSize - readPos) / spd;
 		sptr = Text::StrDoubleFmt(sbuff, t, "0.0");
-		me->txtStatusTimeLeft->SetText(CSTRP(sbuff, sptr));
+		me->txtStatusTimeLeft->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -691,9 +691,9 @@ void SSWR::AVIRead::AVIRPackageForm::DisplayPackFile(NN<IO::PackageFile> packFil
 	{
 		sptr = packFile->GetItemName(sbuff, i).Or(sbuff);
 		pot = packFile->GetItemType(i);
-		k = this->lvFiles->AddItem(CSTRP(sbuff, sptr), (void*)i);
+		k = this->lvFiles->AddItem(CSTRZP(sbuff, sptr), (void*)i);
 
-		if (this->initSel.SetTo(initSel) && initSel->Equals(CSTRP(sbuff, sptr)))
+		if (this->initSel.SetTo(initSel) && initSel->Equals(CSTRZP(sbuff, sptr)))
 		{
 			selIndex = k;
 		}
@@ -703,14 +703,14 @@ void SSWR::AVIRead::AVIRPackageForm::DisplayPackFile(NN<IO::PackageFile> packFil
 
 		ts = packFile->GetItemModTime(i).ToLocalTime();
 		sptr = ts.ToStringNoZone(sbuff);
-		this->lvFiles->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+		this->lvFiles->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 		if (pot == IO::PackageFile::PackObjectType::StreamData)
 		{
 			this->lvFiles->SetSubItem(k, 1, CSTR("File"));
 			sptr = Text::StrUInt64(sbuff, packFile->GetItemStoreSize(i));
-			this->lvFiles->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+			this->lvFiles->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, packFile->GetItemSize(i));
-			this->lvFiles->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+			this->lvFiles->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 			if (packFile->IsCompressed(i))
 			{
 				this->lvFiles->SetSubItem(k, 5, Data::Compress::Decompressor::GetCompMethName(packFile->GetItemComp(i)));
@@ -778,7 +778,7 @@ void SSWR::AVIRead::AVIRPackageForm::UpdatePackFile(NN<IO::PackageFile> packFile
 		*sptr++ = '/';
 	}
 	sptr = packFile->GetSourceNameObj()->ConcatTo(sptr);
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	OPTSTR_DEL(this->initSel);
 	Text::CStringNN nninitSel;
 	if (initSel.SetTo(nninitSel))
@@ -885,7 +885,7 @@ void SSWR::AVIRead::AVIRPackageForm::WriteFileListInner(NN<IO::TableWriter> writ
 		{
 			sptr2 = Text::StrConcatC(sptr, UTF8STRC("?"));
 		}
-		writer->NextColStr(CSTRP(sbuff, sptr2));
+		writer->NextColStr(CSTRZP(sbuff, sptr2));
 		pot = packFile->GetItemType(i);
 		if (pot == IO::PackageFile::PackObjectType::PackageFileType)
 		{
@@ -926,7 +926,7 @@ SSWR::AVIRead::AVIRPackageForm::AVIRPackageForm(Optional<UI::GUIClientControl> p
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = packFile->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Package Form - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 
 	this->core = core;
 	this->packFile = packFile;

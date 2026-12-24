@@ -117,7 +117,7 @@ void SSWR::AVIRead::AVIRGISDistanceForm::UpdateDistDisp()
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrDouble(sbuff, Math::Unit::Distance::Convert(Math::Unit::Distance::DU_METER, (Math::Unit::Distance::DistanceUnit)this->cboDistanceUnit->GetSelectedItem().GetIntOS(), this->dispDist));
-	this->txtDistance->SetText(CSTRP(sbuff, sptr));
+	this->txtDistance->SetText(CSTRZP(sbuff, sptr));
 }
 
 SSWR::AVIRead::AVIRGISDistanceForm::AVIRGISDistanceForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<AVIRMapNavigator> navi) : UI::GUIForm(parent, 320, 360, ui)

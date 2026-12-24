@@ -102,7 +102,7 @@ void __stdcall SSWR::AVIRead::AVIRSNMPManagerForm::OnAgentAddClicked(AnyType use
 		{
 			agent = agentList.GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetAddrName(sbuff, agent->addr).Or(sbuff);
-			k = me->lbAgent->AddItem(CSTRP(sbuff, sptr), agent);
+			k = me->lbAgent->AddItem(CSTRZP(sbuff, sptr), agent);
 			if (i == 0)
 			{
 				me->lbAgent->SetSelectedIndex(k);
@@ -122,7 +122,7 @@ void __stdcall SSWR::AVIRead::AVIRSNMPManagerForm::OnAgentSelChg(AnyType userObj
 	if (agent)
 	{
 		sptr = Net::SocketUtil::GetAddrName(sbuff, agent->addr).Or(sbuff);
-		me->txtAgentDAddr->SetText(CSTRP(sbuff, sptr));
+		me->txtAgentDAddr->SetText(CSTRZP(sbuff, sptr));
 		me->txtAgentDescr->SetText(agent->descr->ToCString());
 		if (agent->objIdLen > 0)
 		{
@@ -163,7 +163,7 @@ void __stdcall SSWR::AVIRead::AVIRSNMPManagerForm::OnAgentSelChg(AnyType userObj
 			me->txtAgentLocation->SetText(CSTR(""));
 		}
 		sptr = Text::StrHexBytes(sbuff, agent->mac, 6, ':');
-		me->txtAgentPhyAddr->SetText(CSTRP(sbuff, sptr));
+		me->txtAgentPhyAddr->SetText(CSTRZP(sbuff, sptr));
 		NN<const Net::MACInfo::MACEntry> ent = Net::MACInfo::GetMACInfoBuff(agent->mac);
 		me->txtAgentVendor->SetText({ent->name, ent->nameLen});
 		if (agent->model.SetTo(s))
@@ -183,12 +183,12 @@ void __stdcall SSWR::AVIRead::AVIRSNMPManagerForm::OnAgentSelChg(AnyType userObj
 			reading = agent->readingList.GetItemNoCheck(i);
 			me->lvAgentReading->AddItem(reading->name, reading);
 			sptr = Text::StrUIntOS(sbuff, reading->index);
-			me->lvAgentReading->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvAgentReading->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			me->lvAgentReading->SetSubItem(i, 2, SSWR::SMonitor::SAnalogSensor::GetReadingTypeName(reading->readingType));
 			if (reading->valValid)
 			{
 				sptr = Text::StrDouble(sbuff, reading->currVal);
-				me->lvAgentReading->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvAgentReading->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -232,7 +232,7 @@ void __stdcall SSWR::AVIRead::AVIRSNMPManagerForm::OnTimerTick(AnyType userObj)
 			if (reading->valValid)
 			{
 				sptr = Text::StrDouble(sbuff, reading->currVal);
-				me->lvAgentReading->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvAgentReading->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -407,7 +407,7 @@ SSWR::AVIRead::AVIRSNMPManagerForm::AVIRSNMPManagerForm(Optional<UI::GUIClientCo
 			netmask = Net::SocketUtil::GetDefNetMaskv4(ip);
 			ip |= ~netmask;
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-			this->txtAgentAddr->SetText(CSTRP(sbuff, sptr));
+			this->txtAgentAddr->SetText(CSTRZP(sbuff, sptr));
 		}
 		connInfo.Delete();
 		i++;

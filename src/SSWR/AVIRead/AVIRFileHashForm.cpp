@@ -62,10 +62,10 @@ void __stdcall SSWR::AVIRead::AVIRFileHashForm::OnTimerTick(AnyType userObj)
 		sptr = Text::StrUInt64(sbuff, currRead);
 		spd = (Double)currRead;
 	}
-	me->txtSpeed->SetText(CSTRP(sbuff, sptr));
+	me->txtSpeed->SetText(CSTRZP(sbuff, sptr));
 	me->rlcSpeed->AddSample(&spd);
 	sptr = Text::StrUInt64(sbuff, currTotal);
-	me->txtTotalSize->SetText(CSTRP(sbuff, sptr));
+	me->txtTotalSize->SetText(CSTRZP(sbuff, sptr));
 	me->lastTimerTime.SetValue(currTime);
 }
 
@@ -130,7 +130,7 @@ UInt32 __stdcall SSWR::AVIRead::AVIRFileHashForm::HashThread(AnyType userObj)
 				*sbuff = 0;
 				sptr = sbuff;
 			}
-			if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::Unknown)
+			if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::Unknown)
 			{
 				NN<IO::FileCheck> fchk;
 				if (IO::FileCheck::CreateCheck(nnstatus->fileName->ToCString(), chkType, me, false).SetTo(fchk))
@@ -159,8 +159,8 @@ UInt32 __stdcall SSWR::AVIRead::AVIRFileHashForm::HashThread(AnyType userObj)
 					{
 						nnexporter->SetCodePage(me->core->GetCurrCodePage());
 						{
-							IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
-							nnexporter->ExportFile(fs, CSTRP(sbuff, sptr), fchk, nullptr);
+							IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+							nnexporter->ExportFile(fs, CSTRZP(sbuff, sptr), fchk, nullptr);
 						}
 						nnexporter.Delete();
 					}
@@ -245,7 +245,7 @@ void SSWR::AVIRead::AVIRFileHashForm::UpdateUI()
 						m = this->lvFiles->AddItem(Text::String::OrEmpty(fchk->GetEntryName(k)), 0);
 						fchk->GetEntryHash(k, hashBuff);
 						sptr = Text::StrHexBytes(sbuff, hashBuff, fchk->GetHashSize(), 0);
-						this->lvFiles->SetSubItem(m, 1, CSTRP(sbuff, sptr));
+						this->lvFiles->SetSubItem(m, 1, CSTRZP(sbuff, sptr));
 						k++;
 					}
 				}

@@ -11,7 +11,7 @@ namespace Crypto
 		{
 		public:
 			X509Cert(NN<Text::String> sourceName, Data::ByteArrayR buff);
-			X509Cert(Text::CStringNN sourceName, Data::ByteArrayR buff);
+			X509Cert(Text::CStringNZ sourceName, Data::ByteArrayR buff);
 			virtual ~X509Cert();
 
 			Bool GetSubjectCN(NN<Text::StringBuilderUTF8> sb) const;
@@ -39,7 +39,7 @@ namespace Crypto
 			Bool GetKeyId(const Data::ByteArray &keyId) const; //20 bytes
 			Bool GetNotBefore(NN<Data::DateTime> dt) const;
 			Bool GetNotAfter(NN<Data::DateTime> dt) const;
-			Bool DomainValid(Text::CStringNN domain) const;
+			Bool DomainValid(Text::CStringNZ domain) const;
 			Bool IsSelfSigned() const;
 			UIntOS GetCRLDistributionPoints(NN<Data::ArrayListObj<Text::CString>> crlDistributionPoints) const;
 

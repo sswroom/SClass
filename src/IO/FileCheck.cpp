@@ -154,7 +154,7 @@ Bool IO::FileCheck::CheckDir(NN<IO::ActiveStreamReader> reader, UnsafeArray<UTF8
 
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(fullPath, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(fullPath, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 		{
@@ -193,7 +193,7 @@ Bool IO::FileCheck::CheckDir(NN<IO::ActiveStreamReader> reader, UnsafeArray<UTF8
 					readSess.fileSize = fileSize;
 					if (progress.SetTo(nnprogress))
 					{
-						nnprogress->ProgressStart(CSTRP(hashPath, sptr2), fileSize);
+						nnprogress->ProgressStart(CSTRZP(hashPath, sptr2), fileSize);
 					}
 					hash->Clear();
 					reader->SetUserData(&readSess);
@@ -201,7 +201,7 @@ Bool IO::FileCheck::CheckDir(NN<IO::ActiveStreamReader> reader, UnsafeArray<UTF8
 					if (fileSize == readSess.readSize)
 					{
 						hash->GetValue(hashBuff);
-						fchk->AddEntry(CSTRP(hashPath, sptr2), hashBuff);
+						fchk->AddEntry(CSTRZP(hashPath, sptr2), hashBuff);
 					}
 					else if (!skipError)
 					{
@@ -367,13 +367,13 @@ Bool IO::FileCheck::CheckEntryHash(UIntOS index, UnsafeArray<UInt8> hashVal, Opt
 		return false;
 	}
 
-	IO::FileStream fs(CSTRP(sbuff, sptrEnd), IO::FileMode::ReadOnly, IO::FileShare::DenyWrite, IO::FileStream::BufferType::NoBuffer);
+	IO::FileStream fs(CSTRZP(sbuff, sptrEnd), IO::FileMode::ReadOnly, IO::FileShare::DenyWrite, IO::FileStream::BufferType::NoBuffer);
 	if (fs.IsError())
 	{
 		if (verboseWriter.SetTo(writer))
 		{
 			writer->Write(CSTR("Error in opening file: "));
-			writer->WriteLine(CSTRP(sbuff, sptrEnd));
+			writer->WriteLine(CSTRZP(sbuff, sptrEnd));
 		}
 		hash.Delete();
 		return false;
@@ -391,7 +391,7 @@ Bool IO::FileCheck::CheckEntryHash(UIntOS index, UnsafeArray<UInt8> hashVal, Opt
 		readSess.fileSize = fileSize;
 		if (progress.SetTo(nnprogress))
 		{
-			nnprogress->ProgressStart(CSTRP(sbuff, sptrEnd), fileSize);
+			nnprogress->ProgressStart(CSTRZP(sbuff, sptrEnd), fileSize);
 		}
 		hash->Clear();
 		IO::ActiveStreamReader reader(CheckData, &readSess, 1048576);
@@ -406,7 +406,7 @@ Bool IO::FileCheck::CheckEntryHash(UIntOS index, UnsafeArray<UInt8> hashVal, Opt
 			if (verboseWriter.SetTo(writer))
 			{
 				writer->Write(CSTR("Error in reading file: "));
-				writer->WriteLine(CSTRP(sbuff, sptrEnd));
+				writer->WriteLine(CSTRZP(sbuff, sptrEnd));
 			}
 		}
 		hash.Delete();

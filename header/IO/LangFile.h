@@ -10,11 +10,11 @@ namespace IO
 		Optional<IO::ConfigFile> cfg;
 
 	public:
-		LangFile(Text::CStringNN fileName, UInt32 codePage);
+		LangFile(Text::CStringZ fileName, UInt32 codePage);
 		virtual ~LangFile();
 
-		Text::CStringNN GetValue(Text::CStringNN name);
-		Text::CStringNN GetValue(Text::CStringNN category, Text::CStringNN name);
+		Text::CStringZ GetValue(Text::CStringZ name);
+		Text::CStringZ GetValue(Text::CStringNZ category, Text::CStringZ name);
 	};
 }
 #endif

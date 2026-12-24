@@ -81,11 +81,11 @@ void __stdcall SSWR::AVIRead::AVIROCRForm::OnOCRResult(AnyType userObj, NN<Text:
 		me->results.Add(res);
 		UIntOS i = me->lvText->AddItem(res->result, res.Ptr());
 		sptr = Text::StrIntOS(sbuff, boundary.GetArea());
-		me->lvText->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+		me->lvText->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, res->resImg->CalcColorRate());
-		me->lvText->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+		me->lvText->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, confidence);
-		me->lvText->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+		me->lvText->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 	}
 }
 

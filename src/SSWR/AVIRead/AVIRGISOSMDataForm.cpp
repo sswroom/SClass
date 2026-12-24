@@ -43,7 +43,7 @@ void __stdcall SSWR::AVIRead::AVIRGISOSMDataForm::OnRelationSelChg(AnyType userO
 		NN<Map::OSM::RelationMember> member = rel->members.GetItemNoCheck(i);
 		k = me->lvRelationMember->AddItem(Map::OSM::ElementTypeGetName(member->type), member);
 		sptr = Text::StrInt64(sbuff, member->refId);
-		me->lvRelationMember->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		me->lvRelationMember->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		if (member->role.SetTo(s))
 		{
 			me->lvRelationMember->SetSubItem(k, 2, s);
@@ -118,9 +118,9 @@ void __stdcall SSWR::AVIRead::AVIRGISOSMDataForm::OnQueryResultSelChg(AnyType us
 	{
 		NN<Map::OSM::NodeInfo> node = NN<Map::OSM::NodeInfo>::ConvertFrom(elem);
 		sptr = Text::StrDouble(sbuff, node->lat);
-		me->lbQueryItems->AddItem(CSTRP(sbuff, sptr), nullptr);
+		me->lbQueryItems->AddItem(CSTRZP(sbuff, sptr), nullptr);
 		sptr = Text::StrDouble(sbuff, node->lon);
-		me->lbQueryItems->AddItem(CSTRP(sbuff, sptr), nullptr);
+		me->lbQueryItems->AddItem(CSTRZP(sbuff, sptr), nullptr);
 	}
 	else if (elem->type == Map::OSM::ElementType::Way)
 	{
@@ -131,7 +131,7 @@ void __stdcall SSWR::AVIRead::AVIRGISOSMDataForm::OnQueryResultSelChg(AnyType us
 		{
 			NN<Map::OSM::NodeInfo> node = way->nodes.GetItemNoCheck(i);
 			sptr = Text::StrInt64(sbuff, node->id);
-			me->lbQueryItems->AddItem(CSTRP(sbuff, sptr), nullptr);
+			me->lbQueryItems->AddItem(CSTRZP(sbuff, sptr), nullptr);
 			i++;
 		}
 	}
@@ -146,7 +146,7 @@ void __stdcall SSWR::AVIRead::AVIRGISOSMDataForm::OnQueryResultSelChg(AnyType us
 			sptr = Text::StrInt64(sbuff, member->refId);
 			*sptr++ = ' ';
 			sptr = Text::String::OrEmpty(member->role)->ConcatTo(sptr);
-			me->lbQueryItems->AddItem(CSTRP(sbuff, sptr), nullptr);
+			me->lbQueryItems->AddItem(CSTRZP(sbuff, sptr), nullptr);
 			i++;
 		}
 	}
@@ -252,12 +252,12 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRGISOSMDataForm::OnMouseLUp(AnyType u
 							if (member->role.SetTo(s) && s->Equals(CSTR("from")))
 							{
 								sptr = Text::StrInt64(sbuff, member->refId);
-								me->lvRestriction->SetSubItem(i, 0, CSTRP(sbuff, sptr));
+								me->lvRestriction->SetSubItem(i, 0, CSTRZP(sbuff, sptr));
 							}
 							else if (member->role.SetTo(s) && s->Equals(CSTR("to")))
 							{
 								sptr = Text::StrInt64(sbuff, member->refId);
-								me->lvRestriction->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+								me->lvRestriction->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 							}
 							k++;
 						}

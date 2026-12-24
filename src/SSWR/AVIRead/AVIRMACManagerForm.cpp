@@ -415,7 +415,7 @@ void SSWR::AVIRead::AVIRMACManagerForm::LogFileLoad(Text::CStringNN fileName)
 		{
 			log = this->logList.GetItemNoCheck(i);
 			sptr = Text::StrHexBytes(sbuff, log->mac, 6, ':');
-			this->lvContent->AddItem(CSTRP(sbuff, sptr), log);
+			this->lvContent->AddItem(CSTRZP(sbuff, sptr), log);
 			if (this->macList.GetEntry(log->macInt).SetTo(entry))
 			{
 				this->lvContent->SetSubItem(i, 1, {entry->name, entry->nameLen});
@@ -426,9 +426,9 @@ void SSWR::AVIRead::AVIRMACManagerForm::LogFileLoad(Text::CStringNN fileName)
 			}
 			this->lvContent->SetSubItem(i, 2, log->ssid);
 			sptr = Text::StrInt32(sbuff, log->phyType);
-			this->lvContent->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			this->lvContent->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, log->freq);
-			this->lvContent->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			this->lvContent->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			if (log->manuf.SetTo(s))
 				this->lvContent->SetSubItem(i, 5, s);
 			if (log->model.SetTo(s))

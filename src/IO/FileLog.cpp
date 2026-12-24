@@ -20,9 +20,9 @@ UnsafeArray<UTF8Char> IO::FileLog::GetNewName(UnsafeArray<UTF8Char> buff, NN<Dat
 	else if (this->groupStyle == IO::LogHandler::LogGroup::PerYear)
 	{
 		currName = Data::DateTimeUtil::ToString(this->fileName->ConcatTo(buff), time, 0, nanosec, (const UTF8Char*)"yyyy");
-		if (!IO::Path::IsDirectoryExist(CSTRP(buff, currName)))
+		if (!IO::Path::IsDirectoryExist(CSTRZP(buff, currName)))
 		{
-			IO::Path::CreateDirectory(CSTRP(buff, currName));
+			IO::Path::CreateDirectory(CSTRZP(buff, currName));
 		}
 		*currName++ = IO::Path::PATH_SEPERATOR;
 		if (this->extName.SetTo(extName))
@@ -31,9 +31,9 @@ UnsafeArray<UTF8Char> IO::FileLog::GetNewName(UnsafeArray<UTF8Char> buff, NN<Dat
 	else if (this->groupStyle == IO::LogHandler::LogGroup::PerMonth)
 	{
 		currName = Data::DateTimeUtil::ToString(this->fileName->ConcatTo(buff), time, 0, nanosec, (const UTF8Char*)"yyyyMM");
-		if (!IO::Path::IsDirectoryExist(CSTRP(buff, currName)))
+		if (!IO::Path::IsDirectoryExist(CSTRZP(buff, currName)))
 		{
-			IO::Path::CreateDirectory(CSTRP(buff, currName));
+			IO::Path::CreateDirectory(CSTRZP(buff, currName));
 		}
 		*currName++ = IO::Path::PATH_SEPERATOR;
 		if (this->extName.SetTo(extName))
@@ -42,9 +42,9 @@ UnsafeArray<UTF8Char> IO::FileLog::GetNewName(UnsafeArray<UTF8Char> buff, NN<Dat
 	else if (this->groupStyle == IO::LogHandler::LogGroup::PerDay)
 	{
 		currName = Data::DateTimeUtil::ToString(this->fileName->ConcatTo(buff), time, 0, nanosec, (const UTF8Char*)"yyyyMMdd");
-		if (!IO::Path::IsDirectoryExist(CSTRP(buff, currName)))
+		if (!IO::Path::IsDirectoryExist(CSTRZP(buff, currName)))
 		{
-			IO::Path::CreateDirectory(CSTRP(buff, currName));
+			IO::Path::CreateDirectory(CSTRZP(buff, currName));
 		}
 		*currName++ = IO::Path::PATH_SEPERATOR;
 		if (this->extName.SetTo(extName))
@@ -138,7 +138,7 @@ IO::FileLog::FileLog(NN<Text::String> fileName, LogType style, LogGroup groupSty
 	this->Init(style, groupStyle, dateFormat);
 }
 
-IO::FileLog::FileLog(Text::CStringNN fileName, LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat)
+IO::FileLog::FileLog(Text::CStringNZ fileName, LogType style, LogGroup groupStyle, UnsafeArrayOpt<const Char> dateFormat)
 {
 	this->fileName = Text::String::New(fileName);
 	this->Init(style, groupStyle, dateFormat);
@@ -169,7 +169,7 @@ void IO::FileLog::LogClosed()
 		closed = true;
 	}
 }
-void IO::FileLog::LogAdded(const Data::Timestamp &time, Text::CStringNN logMsg, LogLevel logLev)
+void IO::FileLog::LogAdded(const Data::Timestamp &time, Text::CStringNZ logMsg, LogLevel logLev)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	Bool newFile = false;
@@ -222,7 +222,7 @@ void IO::FileLog::LogAdded(const Data::Timestamp &time, Text::CStringNN logMsg, 
 		log->WriteSignature();
 
 		sptr = IO::BuildTime::GetBuildTime().ToLocalTime().ToStringNoZone(Text::StrConcatC(time.ToString(buff, this->dateFormat.Ptr()), UTF8STRC("Program running: ")));
-		log->WriteLine(CSTRP(buff, sptr));
+		log->WriteLine(CSTRZP(buff, sptr));
 		fileStm->Flush();
 	}
 

@@ -219,11 +219,11 @@ void __stdcall SSWR::AVIRead::AVIRMQTTSubscribeForm::OnTimerTick(AnyType userObj
 			me->lvTopic->AddItem(topicSt->topic, topicSt);
 			me->lvTopic->SetSubItem(i, 1, {topicSt->currValue, topicSt->currValueLen});
 			sptr = Text::StrUIntOS(sbuff, topicSt->recvCnt);
-			me->lvTopic->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			me->lvTopic->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			dt.SetTicks(topicSt->lastRecvTime);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-			me->lvTopic->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvTopic->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			i++;
 		}
 	}
@@ -237,11 +237,11 @@ void __stdcall SSWR::AVIRead::AVIRMQTTSubscribeForm::OnTimerTick(AnyType userObj
 				topicSt->updated = false;
 				me->lvTopic->SetSubItem(i, 1, {topicSt->currValue, topicSt->currValueLen});
 				sptr = Text::StrUIntOS(sbuff, topicSt->recvCnt);
-				me->lvTopic->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvTopic->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				dt.SetTicks(topicSt->lastRecvTime);
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				me->lvTopic->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvTopic->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 
 				if (topicSt.Ptr() == me->currTopic.OrNull())
 				{

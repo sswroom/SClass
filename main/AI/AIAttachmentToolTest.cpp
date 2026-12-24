@@ -15,14 +15,14 @@
 class TestAgent : public AI::AIAgent
 {
 public:
-	virtual NN<AI::AISession> CreateSession(Text::CStringNN systemPrompt, Bool withTools = true) const
+	virtual NN<AI::AISession> CreateSession(Text::CStringNZ systemPrompt, Bool withTools = true) const
 	{
 		NN<AI::AISession> session;
 		NEW_CLASSNN(session, AI::AISession(CSTR("test"), systemPrompt));
 		return session;
 	}
 
-	virtual Optional<Text::String> Ask(NN<AI::AISession> session, Text::CStringNN question)
+	virtual Optional<Text::String> Ask(NN<AI::AISession> session, Text::CStringNZ question)
 	{
 		return nullptr;
 	}
@@ -284,7 +284,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Text::CStringNN id = unique.GetSessionId();
 	UTF8Char tempPath[512];
 	UnsafeArray<UTF8Char> tempEnd = IO::Path::GetTempFile(tempPath, id.v, id.leng);
-	Text::CStringNN dir = CSTRP(tempPath, tempEnd);
+	Text::CStringNN dir = CSTRZP(tempPath, tempEnd);
 	if (!IO::Path::CreateDirectory(dir))
 		return 1;
 	Text::StringBuilderUTF8 imagePath;

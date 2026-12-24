@@ -29,7 +29,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrConcatC(sptr, UTF8STRC("log"));
 
-		log.AddFileLog(CSTRP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, "yyyy-MM-dd HH:mm:ss.fff", false);
+		log.AddFileLog(CSTRZP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, "yyyy-MM-dd HH:mm:ss.fff", false);
 		Net::LoRaGWMonitor lora(sockf, 1700, OnMessage, &log);
 		if (!lora.IsError())
 		{

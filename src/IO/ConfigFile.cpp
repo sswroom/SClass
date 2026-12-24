@@ -23,7 +23,7 @@ IO::ConfigFile::ConfigFile(NN<Text::String> sourceName) : IO::ParsedObject(sourc
 	this->defCate = Text::String::NewEmpty();
 }
 
-IO::ConfigFile::ConfigFile(Text::CStringNN sourceName) : IO::ParsedObject(sourceName)
+IO::ConfigFile::ConfigFile(Text::CStringNZ sourceName) : IO::ParsedObject(sourceName)
 {
 	this->defCate = Text::String::NewEmpty();
 }
@@ -59,7 +59,7 @@ Optional<Text::String> IO::ConfigFile::GetValue(NN<Text::String> name)
 	return GetCateValue(this->defCate, name);
 }
 
-Optional<Text::String> IO::ConfigFile::GetValue(Text::CStringNN name)
+Optional<Text::String> IO::ConfigFile::GetValue(Text::CStringNZ name)
 {
 	return GetCateValue(this->defCate->ToCString(), name);
 }
@@ -74,7 +74,7 @@ Optional<Text::String> IO::ConfigFile::GetCateValue(NN<Text::String> category, N
 	return cate->GetNN(name);
 }
 
-Optional<Text::String> IO::ConfigFile::GetCateValue(Text::CStringNN category, Text::CStringNN name)
+Optional<Text::String> IO::ConfigFile::GetCateValue(Text::CStringNZ category, Text::CStringNZ name)
 {
 	NN<Data::FastStringMapNN<Text::String>> cate;
 	if (!this->cfgVals.GetC(category).SetTo(cate))
@@ -106,7 +106,7 @@ Bool IO::ConfigFile::SetValue(NN<Text::String> category, NN<Text::String> name, 
 	return true;
 }
 
-Bool IO::ConfigFile::SetValue(Text::CStringNN category, Text::CStringNN name, Text::CString value)
+Bool IO::ConfigFile::SetValue(Text::CStringNZ category, Text::CStringNZ name, Text::CString value)
 {
 	NN<Data::FastStringMapNN<Text::String>> cate;
 	NN<Text::String> s;
@@ -115,7 +115,7 @@ Bool IO::ConfigFile::SetValue(Text::CStringNN category, Text::CStringNN name, Te
 		NEW_CLASSNN(cate, Data::FastStringMapNN<Text::String>());
 		this->cfgVals.PutC(category, cate);
 	}
-	Text::CStringNN nnvalue;
+	Text::CStringZ nnvalue;
 	if (value.SetTo(nnvalue))
 	{
 		if (cate->PutC(name, Text::String::New(nnvalue)).SetTo(s))
@@ -130,7 +130,7 @@ Bool IO::ConfigFile::SetValue(Text::CStringNN category, Text::CStringNN name, Te
 }
 
 
-Bool IO::ConfigFile::RemoveValue(Text::CString category, Text::CStringNN name)
+Bool IO::ConfigFile::RemoveValue(Text::CString category, Text::CStringNZ name)
 {
 	NN<Data::FastStringMapNN<Text::String>> cate;
 	NN<Text::String> s;
@@ -182,7 +182,7 @@ UIntOS IO::ConfigFile::GetKeys(NN<Text::String> category, NN<Data::ArrayListStri
 	return cnt;
 }
 
-UIntOS IO::ConfigFile::GetKeys(Text::CStringNN category, NN<Data::ArrayListStringNN> keyList)
+UIntOS IO::ConfigFile::GetKeys(Text::CStringNZ category, NN<Data::ArrayListStringNN> keyList)
 {
 	NN<Data::FastStringMapNN<Text::String>> cate;
 	if (!this->cfgVals.GetC(category).SetTo(cate))

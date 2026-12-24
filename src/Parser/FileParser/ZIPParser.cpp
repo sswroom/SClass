@@ -239,7 +239,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ZIPParser::ParseFileHdr(NN<IO::St
 						{
 							sptr = enc.UTF8FromBytes(sbuff, &buff[46], zipInfo->fnameSize, 0);
 						}
-						zipInfo2 = zipInfos.Put(CSTRP(sbuff, sptr), zipInfo);
+						zipInfo2 = zipInfos.Put(CSTRZP(sbuff, sptr), zipInfo);
 						if (zipInfo2)
 						{
 							MemFree(zipInfo2);
@@ -318,7 +318,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ZIPParser::ParseFileHdr(NN<IO::St
 				if (buff[30 + fnameSize - 1] == '/')
 				{
 					sptrEnd = enc.UTF8FromBytes(sbuff, &buff[30], fnameSize - 1, 0);
-					zipInfo = zipInfos.Get(CSTRP(sbuff, sptrEnd));
+					zipInfo = zipInfos.Get(CSTRZP(sbuff, sptrEnd));
 					if (zipInfo && (zipInfo->compSize != 0xffffffff))
 					{
 						dataSize = zipInfo->compSize;
@@ -350,7 +350,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ZIPParser::ParseFileHdr(NN<IO::St
 							if (!pf2->GetPackFile({sptr, (UIntOS)(sptrEnd - sptr)}).SetTo(pf3))
 							{
 								NEW_CLASSNN(pf3, IO::VirtualPackageFileFast(sb.ToCString()));
-								pf2->AddPack(pf3, CSTRP(sptr, sptrEnd), Data::Timestamp(dt.ToInstant(), dt.GetTimeZoneQHR()), accTime, createTime, unixAttr);
+								pf2->AddPack(pf3, CSTRZP(sptr, sptrEnd), Data::Timestamp(dt.ToInstant(), dt.GetTimeZoneQHR()), accTime, createTime, unixAttr);
 							}
 							break;
 						}
@@ -361,8 +361,8 @@ Optional<IO::ParsedObject> Parser::FileParser::ZIPParser::ParseFileHdr(NN<IO::St
 				{
 					IO::PackFileItem::CompressInfo compInfo;
 					sptrEnd = enc.UTF8FromBytes(sbuff, &buff[30], fnameSize, 0);
-					ofsts.Put(CSTRP(sbuff, sptrEnd), currOfst + 30 + fnameSize + extraSize);
-					zipInfo = zipInfos.Get(CSTRP(sbuff, sptrEnd));
+					ofsts.Put(CSTRZP(sbuff, sptrEnd), currOfst + 30 + fnameSize + extraSize);
+					zipInfo = zipInfos.Get(CSTRZP(sbuff, sptrEnd));
 					if (zipInfo && (zipInfo->compSize != 0xffffffff))
 					{
 						dataSize = zipInfo->compSize;
@@ -395,7 +395,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ZIPParser::ParseFileHdr(NN<IO::St
 
 					if (compMeth == 0)
 					{
-						pf2->AddData(fd, currOfst, dataSize, IO::PackFileItem::HeaderType::Zip, CSTRP(sptr, sptrEnd), Data::Timestamp(dt.ToInstant(), dt.GetTimeZoneQHR()), accTime, createTime, unixAttr);
+						pf2->AddData(fd, currOfst, dataSize, IO::PackFileItem::HeaderType::Zip, CSTRZP(sptr, sptrEnd), Data::Timestamp(dt.ToInstant(), dt.GetTimeZoneQHR()), accTime, createTime, unixAttr);
 					}
 					else
 					{
@@ -432,7 +432,7 @@ Optional<IO::ParsedObject> Parser::FileParser::ZIPParser::ParseFileHdr(NN<IO::St
 							}
 							compInfo.decSize = ReadLUInt32(&buff[22]);
 						}
-						pf2->AddCompData(fd, currOfst, dataSize, IO::PackFileItem::HeaderType::Zip, &compInfo, CSTRP(sptr, sptrEnd), Data::Timestamp(dt.ToInstant(), dt.GetTimeZoneQHR()), accTime, createTime, unixAttr);
+						pf2->AddCompData(fd, currOfst, dataSize, IO::PackFileItem::HeaderType::Zip, &compInfo, CSTRZP(sptr, sptrEnd), Data::Timestamp(dt.ToInstant(), dt.GetTimeZoneQHR()), accTime, createTime, unixAttr);
 					}
 					currOfst += 30 + fnameSize + extraSize + dataSize;
 				}
@@ -610,7 +610,7 @@ UIntOS Parser::FileParser::ZIPParser::ParseCentDir(NN<IO::VirtualPackageFile> pf
 					sptr[j] = 0;
 					if (!pf2->GetPackFile({sptr, j}).SetTo(pf3))
 					{
-						NEW_CLASSNN(pf3, IO::VirtualPackageFileFast(CSTRP(sbuff, &sptr[j])));
+						NEW_CLASSNN(pf3, IO::VirtualPackageFileFast(CSTRZP(sbuff, &sptr[j])));
 						pf2->AddPack(pf3, {sptr, j}, modTime, accTime, createTime, unixAttr);
 					}
 					pf2 = (IO::VirtualPackageFile*)pf3.Ptr();
@@ -621,8 +621,8 @@ UIntOS Parser::FileParser::ZIPParser::ParseCentDir(NN<IO::VirtualPackageFile> pf
 				{
 					if (!pf2->GetPackFile({sptr, (UIntOS)(sptrEnd - sptr)}).SetTo(pf3))
 					{
-						NEW_CLASSNN(pf3, IO::VirtualPackageFileFast(CSTRP(sbuff, sptrEnd)));
-						pf2->AddPack(pf3, CSTRP(sptr, sptrEnd), modTime, accTime, createTime, unixAttr);
+						NEW_CLASSNN(pf3, IO::VirtualPackageFileFast(CSTRZP(sbuff, sptrEnd)));
+						pf2->AddPack(pf3, CSTRZP(sptr, sptrEnd), modTime, accTime, createTime, unixAttr);
 					}
 					break;
 				}
@@ -641,7 +641,7 @@ UIntOS Parser::FileParser::ZIPParser::ParseCentDir(NN<IO::VirtualPackageFile> pf
 					sptr[j] = 0;
 					if (!pf2->GetPackFile({sptr, j}).SetTo(pf3))
 					{
-						NEW_CLASSNN(pf3, IO::VirtualPackageFileFast(CSTRP(sbuff, &sptr[j])));
+						NEW_CLASSNN(pf3, IO::VirtualPackageFileFast(CSTRZP(sbuff, &sptr[j])));
 						pf2->AddPack(pf3, {sptr, j}, modTime, accTime, createTime, unixAttr);
 					}
 					pf2 = (IO::VirtualPackageFile*)pf3.Ptr();
@@ -664,7 +664,7 @@ UIntOS Parser::FileParser::ZIPParser::ParseCentDir(NN<IO::VirtualPackageFile> pf
 			}*/
 			if (compMeth == 0)
 			{
-				pf2->AddData(fd, ofst, compSize, IO::PackFileItem::HeaderType::Zip, CSTRP(sptr, sptrEnd), modTime, accTime, createTime, unixAttr);
+				pf2->AddData(fd, ofst, compSize, IO::PackFileItem::HeaderType::Zip, CSTRZP(sptr, sptrEnd), modTime, accTime, createTime, unixAttr);
 			}
 			else
 			{
@@ -682,7 +682,7 @@ UIntOS Parser::FileParser::ZIPParser::ParseCentDir(NN<IO::VirtualPackageFile> pf
 					compInfo.compMethod = Data::Compress::Decompressor::CM_UNKNOWN;
 				}
 				compInfo.decSize = uncompSize;
-				pf2->AddCompData(fd, ofst, compSize, IO::PackFileItem::HeaderType::Zip, &compInfo, CSTRP(sptr, sptrEnd), modTime, accTime, createTime, unixAttr);
+				pf2->AddCompData(fd, ofst, compSize, IO::PackFileItem::HeaderType::Zip, &compInfo, CSTRZP(sptr, sptrEnd), modTime, accTime, createTime, unixAttr);
 			}
 		}
 

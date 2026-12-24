@@ -73,13 +73,13 @@ void __stdcall SSWR::AVIRead::AVIRRSSReaderForm::OnRequestClicked(AnyType userOb
 			if (!(dt = rss->GetPubDate()).IsNull())
 			{
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss zzzz");
-				me->lvInfo->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvInfo->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			}
 			i = me->lvInfo->AddItem(CSTR("LastBuildDate"), 0);
 			if (!(dt = rss->GetLastBuildDate()).IsNull())
 			{
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss zzzz");
-				me->lvInfo->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvInfo->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			}
 			i = me->lvInfo->AddItem(CSTR("Generator"), 0);
 			if (rss->GetGenerator().SetTo(s))
@@ -111,7 +111,7 @@ void __stdcall SSWR::AVIRead::AVIRRSSReaderForm::OnRequestClicked(AnyType userOb
 				if (!item->pubDate.IsNull())
 				{
 					sptr = item->pubDate.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-					me->lvItems->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+					me->lvItems->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 				}
 				if (item->description.SetTo(s))
 				{
@@ -158,7 +158,7 @@ void SSWR::AVIRead::AVIRRSSReaderForm::RSSListLoad()
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("RSSList.txt"));
 	UIntOS i;
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (!fs.IsError())
 	{
 		Text::StringBuilderUTF8 sb;
@@ -178,7 +178,7 @@ void SSWR::AVIRead::AVIRRSSReaderForm::RSSListStore()
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("RSSList.txt"));
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (!fs.IsError())
 	{
 		Text::UTF8Writer writer(fs);

@@ -79,7 +79,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MajiroArcParser::ParseFileHdr(NN<
 		fileNamePtr2 = fileNamePtr;
 		while (*fileNamePtr2++);
 		sptr = enc.UTF8FromBytes(sbuff, fileNamePtr.Arr(), (UIntOS)(fileNamePtr2 - fileNamePtr - 1), 0);
-		pf->AddData(fd, ReadLUInt32(&recBuff[i * 16 + 8]), ReadLUInt32(&recBuff[i * 16 + 12]), IO::PackFileItem::HeaderType::No, CSTRP(sbuff, sptr), nullptr, nullptr, nullptr, 0);
+		pf->AddData(fd, ReadLUInt32(&recBuff[i * 16 + 8]), ReadLUInt32(&recBuff[i * 16 + 12]), IO::PackFileItem::HeaderType::No, CSTRZP(sbuff, sptr), nullptr, nullptr, nullptr, 0);
 
 		fileNamePtr = fileNamePtr2;
 		i++;

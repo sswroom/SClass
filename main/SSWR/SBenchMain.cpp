@@ -161,7 +161,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 	IO::Path::GetProcessFileName(sbuff);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("txt"));
-	NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	NEW_CLASSNN(writer, Text::UTF8Writer(fs));
 
 	console->WriteLine(CSTR("SBench Result:"));
@@ -1585,7 +1585,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 #if defined(EXPORT_IMAGE)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("RingsImage64.tif"));
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			imgList->AddImage(nnsrcImg, 0);
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			imgList->RemoveImage(0, false);
@@ -1653,7 +1653,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 #if defined(EXPORT_IMAGE)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("NNResize64_64.tif"));
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif
@@ -1724,7 +1724,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 #if defined(EXPORT_IMAGE)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("LResize16_C8NA.tif"));
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif
@@ -1764,7 +1764,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 #if defined(EXPORT_IMAGE)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("LResize16_C8A.tif"));
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif
@@ -1892,7 +1892,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("LResizeLR_C32A.tif"));
 			newImg->info.atype = Media::AT_ALPHA;
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif
@@ -1933,7 +1933,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("LResizeLR_C32NA.tif"));
 			newImg->info.atype = Media::AT_NO_ALPHA;
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif
@@ -1954,7 +1954,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 #if defined(EXPORT_IMAGE)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("OriImage_32.tif"));
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			imgList->RemoveImage(0, false);
 			imgList->AddImage(nnsrcImg, 0);
 			exporter.ExportFile(efs, cstr, imgList, 0);
@@ -1999,7 +1999,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("LResize8_C8NA.tif"));
 			newImg->info.atype = Media::AT_NO_ALPHA;
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif
@@ -2040,7 +2040,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("LResize8_C8A.tif"));
 			newImg->info.atype = Media::AT_ALPHA;
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif
@@ -2081,7 +2081,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("LResizeH8_8.tif"));
 			newImg->info.atype = Media::AT_NO_ALPHA;
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif
@@ -2122,7 +2122,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			sptr = IO::Path::GetProcessFileName(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, cstr = CSTR("NNResize32_32.tif"));
 			newImg->info.atype = Media::AT_NO_ALPHA;
-			NEW_CLASSNN(efs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
+			NEW_CLASSNN(efs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer));
 			exporter.ExportFile(efs, cstr, imgList, 0);
 			efs.Delete();
 #endif

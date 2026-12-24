@@ -95,16 +95,16 @@ void __stdcall SSWR::AVIRead::AVIRSNBDongleForm::OnTimerTick(AnyType userObj)
 			dev->readingChg = false;
 			
 			sptr = Text::StrUInt64(sbuff, dev->devId);
-			k = me->lvDevice->AddItem(CSTRP(sbuff, sptr), dev);
+			k = me->lvDevice->AddItem(CSTRZP(sbuff, sptr), dev);
 			sptr = Text::StrUInt16(sbuff, (UInt16)dev->shortAddr);
-			me->lvDevice->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvDevice->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			me->lvDevice->SetSubItem(k, 2, IO::SNBDongle::GetHandleName(dev->handType));
 			if (dev->readingTime)
 			{
 				dt.SetTicks(dev->readingTime);
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-				me->lvDevice->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+				me->lvDevice->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 
 				sb.ClearStr();
 				sb.AppendC(UTF8STRC("Sensor Type = "));
@@ -148,7 +148,7 @@ void __stdcall SSWR::AVIRead::AVIRSNBDongleForm::OnTimerTick(AnyType userObj)
 			{
 				dev->shortAddrChg = false;
 				sptr = Text::StrInt32(sbuff, (UInt16)dev->shortAddr);
-				me->lvDevice->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvDevice->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			}
 			if (dev->readingChg)
 			{
@@ -157,7 +157,7 @@ void __stdcall SSWR::AVIRead::AVIRSNBDongleForm::OnTimerTick(AnyType userObj)
 				dt.SetTicks(dev->readingTime);
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-				me->lvDevice->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvDevice->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 
 				sb.ClearStr();
 				sb.AppendC(UTF8STRC("Sensor Type = "));
@@ -193,7 +193,7 @@ void __stdcall SSWR::AVIRead::AVIRSNBDongleForm::OnTimerTick(AnyType userObj)
 		else
 		{
 			sptr = Text::StrUInt64(sbuff, id);
-			me->txtDongleId->SetText(CSTRP(sbuff, sptr));
+			me->txtDongleId->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 }
@@ -416,7 +416,7 @@ void SSWR::AVIRead::AVIRSNBDongleForm::LoadFile()
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("snb.dat"));
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (!fs.IsError())
 	{
 		UInt64 flen = fs.GetLength();
@@ -464,7 +464,7 @@ void SSWR::AVIRead::AVIRSNBDongleForm::SaveFile()
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("snb.dat"));
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		fs.Write(Data::ByteArrayR(dataBuff, k));
 	}
 	MemFreeArr(dataBuff);

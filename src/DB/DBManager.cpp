@@ -347,7 +347,7 @@ Optional<DB::ReadingDB> DB::DBManager::OpenConn(Text::CStringNN connStr, NN<IO::
 		}
 		if (server.SetTo(nnserver) && uid.SetTo(nnuid) && pwd.SetTo(nnpwd))
 		{
-			db = DB::MySQLConn::CreateDBTool(clif, nnserver, schema, nnuid, nnpwd, log, DBPREFIX);
+			db = DB::MySQLConn::CreateDBTool(clif, nnserver, schema, nnuid, nnpwd, log, DBPREFIX, false);
 		}
 		else
 		{

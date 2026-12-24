@@ -47,7 +47,7 @@ Net::WebServer::WellKnownHandler::WellKnownHandler()
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR(".well-known"));
-	this->SetRootDir(CSTRP(sbuff, sptr));
+	this->SetRootDir(CSTRZP(sbuff, sptr));
 	this->AddService(CSTR("/add"), Net::WebUtil::RequestMethod::HTTP_GET, AddFunc);
 }
 

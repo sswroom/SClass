@@ -40,11 +40,11 @@ void __stdcall SSWR::AVIRead::AVIRWSDListenerForm::OnTimerTick(AnyType userData)
 		{
 			packet = me->packetList.GetItemNoCheck(i);
 			sptr = packet->ts.ToString(sbuff, "HH:mm:ss.ffffff");
-			me->lvPackets->AddItem(CSTRP(sbuff, sptr), packet);
+			me->lvPackets->AddItem(CSTRZP(sbuff, sptr), packet);
 			sptr = Net::SocketUtil::GetAddrName(sbuff, packet->addr).Or(sbuff);
 			*sptr++ = ':';
 			sptr = Text::StrUInt16(sptr, packet->port);
-			me->lvPackets->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvPackets->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			i++;
 		}
 		me->packetUpdated = false;

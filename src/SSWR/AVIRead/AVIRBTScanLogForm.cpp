@@ -130,7 +130,7 @@ void SSWR::AVIRead::AVIRBTScanLogForm::LogUIUpdate()
 		log = logList.GetItemNoCheck(i);
 		WriteMUInt64(mac, log->mac64Int);
 		sptr = Text::StrHexBytes(sbuff, &mac[0], 6, ':');
-		l = this->lvContent->AddItem(CSTRP(sbuff, sptr), log);
+		l = this->lvContent->AddItem(CSTRZP(sbuff, sptr), log);
 		this->lvContent->SetSubItem(l, 1, IO::BTScanLog::RadioTypeGetName(log->radioType));
 		this->lvContent->SetSubItem(l, 2, IO::BTScanLog::AddressTypeGetName(log->addrType));
 		if (log->company == 0)
@@ -146,7 +146,7 @@ void SSWR::AVIRead::AVIRBTScanLogForm::LogUIUpdate()
 			else
 			{
 				sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), log->company);
-				this->lvContent->SetSubItem(l, 3, CSTRP(sbuff, sptr));
+				this->lvContent->SetSubItem(l, 3, CSTRZP(sbuff, sptr));
 			}
 		}
 		if (log->addrType == IO::BTScanLog::AT_RANDOM)
@@ -181,9 +181,9 @@ void SSWR::AVIRead::AVIRBTScanLogForm::LogUIUpdate()
 		if (log->name.SetTo(s))
 			this->lvContent->SetSubItem(l, 5, s);
 		sptr = Text::StrUIntOS(sbuff, log->logs->GetCount());
-		this->lvContent->SetSubItem(l, 6, CSTRP(sbuff, sptr));
+		this->lvContent->SetSubItem(l, 6, CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt16(sbuff, log->measurePower);
-		this->lvContent->SetSubItem(l, 7, CSTRP(sbuff, sptr));
+		this->lvContent->SetSubItem(l, 7, CSTRZP(sbuff, sptr));
 		this->lvContent->SetSubItem(l, 8, IO::BTScanLog::AdvTypeGetName(log->lastAdvType));
 
 		i++;

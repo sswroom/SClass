@@ -1524,7 +1524,7 @@ Int32 Manage::Process::ExecuteProcessW(UnsafeArray<const WChar> cmd, NN<Text::St
 		UIntOS retryCnt = 20;
 		while (true)
 		{
-			NEW_CLASSNN(fs, IO::FileStream(CSTRP(tmpFile, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential));
+			NEW_CLASSNN(fs, IO::FileStream(CSTRZP(tmpFile, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential));
 			if (!fs->IsError() || retryCnt-- <= 0)
 			{
 				break;
@@ -1541,14 +1541,14 @@ Int32 Manage::Process::ExecuteProcessW(UnsafeArray<const WChar> cmd, NN<Text::St
 			}
 		}
 		fs.Delete();
-		IO::FileUtil::DeleteFile(CSTRP(tmpFile, sptr), false);
+		IO::FileUtil::DeleteFile(CSTRZP(tmpFile, sptr), false);
 		MemFreeArr(cmdLine);
 		return (Int32)exitCode;
 	}
 	else
 	{
 		CloseHandle(startInfo.hStdOutput);
-		IO::FileUtil::DeleteFile(CSTRP(tmpFile, sptr), false);
+		IO::FileUtil::DeleteFile(CSTRZP(tmpFile, sptr), false);
 		//UInt32 ret = GetLastError();
 		MemFreeArr(cmdLine);
 		return -1;

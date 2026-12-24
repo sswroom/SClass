@@ -985,7 +985,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 			sptr = IO::Path::GetRealPath(sbuff, UTF8STRC("~/Progs/Temp/Lamppost.csv"));
 			{
-				IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				clk.Start();
 				DB::DBUtil::SaveCSV<Lamppost>(fs, lamppostList, cls);
 				t2 = clk.GetTimeDiff();
@@ -994,7 +994,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 			Data::ArrayListNN<Lamppost> lamppostListCSV;
 			NN<DB::CSVFile> csv;
-			NEW_CLASSNN(csv, DB::CSVFile(CSTRP(sbuff, sptr), 65001));
+			NEW_CLASSNN(csv, DB::CSVFile(CSTRZP(sbuff, sptr), 65001));
 			csv->SetNullIfEmpty(true);
 			if (csv->QueryTableData(nullptr, CSTR("Lamppost"), nullptr, 0, 0, nullptr, nullptr).SetTo(r))
 			{

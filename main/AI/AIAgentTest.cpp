@@ -78,7 +78,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			{
 				log.LogMessage(CSTR("Ask another question (empty line or q to finish):"), IO::LogHandler::LogLevel::Command);
 				inputEnd = IO::Console::GetLine(inputBuff);
-				Text::CStringNN nextQuestion = CSTRP(inputBuff, inputEnd);
+				Text::CStringNN nextQuestion = CSTRZP(inputBuff, inputEnd);
 				if (nextQuestion.leng == 0 || nextQuestion.Equals(UTF8STRC("q")))
 					break;
 				if (agent.Ask(session, nextQuestion).SetTo(answer))

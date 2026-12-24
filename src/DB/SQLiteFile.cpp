@@ -266,13 +266,13 @@ Optional<DB::DBReader> DB::SQLiteFile::QueryTableData(Text::CString schemaName, 
 		{
 			if (found) sb.AppendC(UTF8STRC(","));
 			sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, DB::SQLType::SQLite);
-			sb.Append(CSTRP(sbuff, sptr));
+			sb.Append(CSTRZP(sbuff, sptr));
 			found = true;
 		}
 	}
 	sb.AppendC(UTF8STRC(" from "));
 	sptr = DB::DBUtil::SDBColUTF8(sbuff, tableName.v.Ptr(), DB::SQLType::SQLite);
-	sb.Append(CSTRP(sbuff, sptr));
+	sb.Append(CSTRZP(sbuff, sptr));
 	if (maxCnt > 0)
 	{
 		sb.AppendC(UTF8STRC(" LIMIT "));

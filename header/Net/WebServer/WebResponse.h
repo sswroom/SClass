@@ -76,7 +76,7 @@ namespace Net
 					UTF8Char sbuff[256];
 					UnsafeArray<UTF8Char> sptr;
 					sptr = Text::StrIntOS(Text::StrConcatC(sbuff, UTF8STRC("private; max-age=")), cacheAge);
-					return this->AddHeader(CSTR("Cache-Control"), CSTRP(sbuff, sptr));
+					return this->AddHeader(CSTR("Cache-Control"), CSTRZP(sbuff, sptr));
 				}
 				return true;
 			}
@@ -85,14 +85,14 @@ namespace Net
 			{
 				UTF8Char sbuff[256];
 				UnsafeArray<UTF8Char> sptr = Net::WebUtil::Date2Str(sbuff, dt);
-				return this->AddHeader(name, CSTRP(sbuff, sptr));
+				return this->AddHeader(name, CSTRZP(sbuff, sptr));
 			}
 
 			Bool AddTimeHeader(Text::CStringNN name, const Data::Timestamp &ts)
 			{
 				UTF8Char sbuff[256];
 				UnsafeArray<UTF8Char> sptr = Net::WebUtil::Date2Str(sbuff, ts);
-				return this->AddHeader(name, CSTRP(sbuff, sptr));
+				return this->AddHeader(name, CSTRZP(sbuff, sptr));
 			}
 
 			Bool AddContentDisposition(Bool isAttachment, UnsafeArrayOpt<const UTF8Char> attFileName, Net::BrowserInfo::BrowserType browser)
@@ -121,14 +121,14 @@ namespace Net
 					}
 					sptr = Text::StrConcatC(sptr, UTF8STRC("\""));
 				}
-				return this->AddHeader(CSTR("Content-Disposition"), CSTRP(sbuff, sptr));
+				return this->AddHeader(CSTR("Content-Disposition"), CSTRZP(sbuff, sptr));
 			}
 
 			Bool AddContentLength(UInt64 contentLeng)
 			{
 				UTF8Char sbuff[22];
 				UnsafeArray<UTF8Char> sptr = Text::StrUInt64(sbuff, contentLeng);
-				return this->AddHeader(CSTR("Content-Length"), CSTRP(sbuff, sptr));
+				return this->AddHeader(CSTR("Content-Length"), CSTRZP(sbuff, sptr));
 			}
 
 			Bool AddContentType(Text::CStringNN contentType)
@@ -141,10 +141,10 @@ namespace Net
 				return this->AddTimeHeader(CSTR("Date"), dt);
 			}
 
-			Bool AddExpireTime(Data::DateTime *dt)
+			Bool AddExpireTime(Optional<Data::DateTime> dt)
 			{
 				NN<Data::DateTime> nnDt;
-				if (!nnDt.Set(dt))
+				if (!dt.SetTo(nnDt))
 				{
 					return this->AddHeader(CSTR("Expires"), CSTR("0"));
 				}

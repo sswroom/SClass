@@ -983,7 +983,7 @@ Bool Net::ASN1MIB::ParseModule(NN<Net::MIBReader> reader, NN<ModuleInfo> module,
 								sptr = module->moduleFileName->ConcatTo(sbuff);
 								j = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
 								sptr = Text::StrConcatC(&sbuff[j + 1], sb.ToString(), sb.GetLength());
-								succ = LoadFileInner(CSTRP(sbuff, sptr), errMessage, false);
+								succ = LoadFileInner(CSTRZP(sbuff, sptr), errMessage, false);
 								if (!succ)
 								{
 									return false;

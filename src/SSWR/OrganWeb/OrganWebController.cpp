@@ -189,10 +189,10 @@ void SSWR::OrganWeb::OrganWebController::WriteLocator(NN<Sync::RWMutexUsage> mut
 			}
 			writer->Write(CSTR("<td><a href=\"group.html?id="));
 			sptr = Text::StrInt32(sbuff, group->id);
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 			writer->Write(CSTR("&amp;cateId="));
 			sptr = Text::StrInt32(sbuff, group->cateId);
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 			writer->Write(CSTR("\">"));
 			sb.ClearStr();
 			sb.Append(group->engName);
@@ -769,7 +769,7 @@ void SSWR::OrganWeb::OrganWebController::WritePickObjs(NN<Sync::RWMutexUsage> mu
 				writer->Write(sb.ToCString());
 
 				sptr2 = dt.ToString(sbuff2, "yyyy-MM-dd HH:mm:ss zzzz");
-				writer->Write(CSTRP(sbuff2, sptr2));
+				writer->Write(CSTRZP(sbuff2, sptr2));
 				if (userFile->webuserId == user->id)
 				{
 					if (userFile->location.SetTo(s))

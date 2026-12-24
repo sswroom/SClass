@@ -611,7 +611,7 @@ Optional<IO::FileStream> IO::FileStream::OpenNamedPipe(UnsafeArrayOpt<const UTF8
 	sptr = Text::StrConcatC(sptr, UTF8STRC("\\pipe\\"));
 	sptr = Text::StrConcat(sptr, pipeName);
 	NN<IO::FileStream> outStm;
-	NEW_CLASSNN(outStm, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Device, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(outStm, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Device, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal));
 	if (outStm->IsError())
 	{
 		outStm.Delete();

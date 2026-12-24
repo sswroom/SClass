@@ -958,7 +958,7 @@ Bool Media::ICCProfile::ParseFrame(NN<IO::FileAnalyse::FrameDetailHandler> frame
 	frame->AddHex32Name(ofst + 20, CSTR("PCS (profile connection space)"), ReadMUInt32(&buff[20]), GetNameDataColorspace(ReadMInt32(&buff[20])));
 	ReadDateTimeNumber(&buff[24], dt);
 	sptr = dt.ToString(sbuff);
-	frame->AddField(ofst + 24, 12, CSTR("Create Time"), CSTRP(sbuff, sptr));
+	frame->AddField(ofst + 24, 12, CSTR("Create Time"), CSTRZP(sbuff, sptr));
 	frame->AddStrC(ofst + 36, 4, CSTR("Profile file signature"), &buff[36]);
 	frame->AddHex32Name(ofst + 40, CSTR("Primary Platform"), ReadMUInt32(&buff[40]), GetNamePrimaryPlatform(ReadMInt32(&buff[40])));
 	UInt32 flags = ReadMUInt32(&buff[44]);
@@ -1981,7 +1981,7 @@ void Media::ICCProfile::FrameDispTagType(NN<IO::FileAnalyse::FrameDetailHandler>
 				sb.AppendUTF8Char(']');
 
 				sptr = Text::StrDouble(sbuff, ReadS15Fixed16Number(&buff[i]));
-				frame->AddField(ofst + i, 4, sb.ToCString(), CSTRP(sbuff, sptr));
+				frame->AddField(ofst + i, 4, sb.ToCString(), CSTRZP(sbuff, sptr));
 				i += 4;
 				j++;
 			}
@@ -2013,7 +2013,7 @@ void Media::ICCProfile::FrameDispTagType(NN<IO::FileAnalyse::FrameDetailHandler>
 				sb.AppendUTF8Char('[');
 				sb.AppendUIntOS(i);
 				sb.AppendUTF8Char(']');
-				frame->AddField(ofst + strOfst, strLen, sb.ToCString(), CSTRP(sbuff, sptr));
+				frame->AddField(ofst + strOfst, strLen, sb.ToCString(), CSTRZP(sbuff, sptr));
 				j += 12;
 				i++;
 			}

@@ -89,7 +89,7 @@ void __stdcall SSWR::AVIRead::AVIROSMURLForm::OnOpenClicked(AnyType userObj)
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("OSMTile_"));
 	Crypto::Hash::CRC32R crc;
 	sptr = Text::StrHexVal32(sptr, crc.CalcDirect(sb.v, sb.leng));
-	NEW_CLASSOPT(me->tileMap, Map::OSM::OSMTemplateTileMap(sb.ToCString(), CSTRP(sbuff, sptr), minZoom, maxZoom, me->clif, me->ssl));
+	NEW_CLASSOPT(me->tileMap, Map::OSM::OSMTemplateTileMap(sb.ToCString(), CSTRZP(sbuff, sptr), minZoom, maxZoom, me->clif, me->ssl));
 	me->SetDialogResult(UI::GUIForm::DR_OK);
 }
 

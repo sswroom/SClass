@@ -69,7 +69,7 @@ SSWR::AVIRead::AVIRSetAudioForm::AVIRSetAudioForm(Optional<UI::GUIClientControl>
 	{
 		if (Media::AudioDevice::GetDeviceName(sbuff, i).SetTo(sptr))
 		{
-			k = this->lbDevice->AddItem(CSTRP(sbuff, sptr), 0);
+			k = this->lbDevice->AddItem(CSTRZP(sbuff, sptr), 0);
 			if (devName.SetTo(s) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), s->v, s->leng))
 			{
 				this->lbDevice->SetSelectedIndex(k);

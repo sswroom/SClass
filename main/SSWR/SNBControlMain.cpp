@@ -23,7 +23,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 #else
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("SNBControl.log"));
 #endif
-	Manage::ExceptionRecorder exHdlr(CSTRP(sbuff, sptr), Manage::ExceptionRecorder::EA_CLOSE);
+	Manage::ExceptionRecorder exHdlr(CSTRZP(sbuff, sptr), Manage::ExceptionRecorder::EA_CLOSE);
 	if (progCtrl->CreateGUICore(progCtrl).SetTo(ui))
 	{
 		NN<Net::OSSocketFactory> sockf;

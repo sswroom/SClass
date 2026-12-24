@@ -70,12 +70,12 @@ Optional<IO::ParsedObject> Parser::FileParser::ANIParser::ParseFileHdr(NN<IO::St
 				if (tmp == *(UInt32*)"INAM")
 				{
 					sptr = Text::StrConcatC(sbuff, &buff[buffOfst + 8], *(UInt32*)&buff[buffOfst + 4]);
-					imgList->SetValueStr(Media::ImageList::ValueType::DocumentName, CSTRP(sbuff, sptr));
+					imgList->SetValueStr(Media::ImageList::ValueType::DocumentName, CSTRZP(sbuff, sptr));
 				}
 				else if (tmp == *(UInt32*)"IART")
 				{
 					sptr = Text::StrConcatC(sbuff, &buff[buffOfst + 8], *(UInt32*)&buff[buffOfst + 4]);
-					imgList->SetValueStr(Media::ImageList::ValueType::Author, CSTRP(sbuff, sptr));
+					imgList->SetValueStr(Media::ImageList::ValueType::Author, CSTRZP(sbuff, sptr));
 				}
 				buffOfst += *(UInt32*)&buff[buffOfst + 4] + 8;
 				if (buffOfst & 1)

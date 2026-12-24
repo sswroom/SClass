@@ -53,7 +53,7 @@ Optional<IO::ParsedObject> Net::URL::OpenObject(Text::CStringNN url, Text::CStri
 	{
 		sbuff[0] = 0;
 		sptr = Text::URLString::GetURLFilePath(sbuff, url.v, url.leng).Or(sbuff);
-		NEW_CLASSNN(nnpobj, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(nnpobj, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		return nnpobj;
 	}
 	else if (url.StartsWithICase(UTF8STRC("ftp://")))
@@ -142,7 +142,7 @@ Optional<IO::Stream> Net::URL::OpenStream(Text::CStringNN url, Text::CString use
 	{
 		sbuff[0] = 0;
 		sptr = Text::URLString::GetURLFilePath(sbuff, url.v, url.leng).Or(sbuff);
-		NEW_CLASSOPT(stm, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSOPT(stm, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		return stm;
 	}
 	return nullptr;

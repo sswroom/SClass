@@ -762,7 +762,7 @@ void Map::MapConfig2::DrawCharsLA(NN<Media::DrawImage> img, Text::CStringNN str1
 				nextChar = *nextPos;
 				*nextPos = 0;
 
-				szThis = img->GetTextSize(font->font, CSTRP(lbl, nextPos));
+				szThis = img->GetTextSize(font->font, CSTRZP(lbl, nextPos));
 				while (true)
 				{
 					if (angleDegree <= 90)
@@ -947,22 +947,22 @@ void Map::MapConfig2::DrawCharsLA(NN<Media::DrawImage> img, Text::CStringNN str1
 				{
 					if (font->fontType == 0)
 					{
-						img->DrawString(currPt, CSTRP(lbl, nextPos), font->font, nnb);
+						img->DrawString(currPt, CSTRZP(lbl, nextPos), font->font, nnb);
 					}
 					else
 					{
-						img->DrawStringB(currPt, CSTRP(lbl, nextPos), font->font, nnb, (UInt32)Double2Int32(font->thick));
+						img->DrawStringB(currPt, CSTRZP(lbl, nextPos), font->font, nnb, (UInt32)Double2Int32(font->thick));
 					}
 				}
 				else
 				{
 					if (font->fontType == 0)
 					{
-						img->DrawString(currPt, CSTRP(lbl, nextPos), font->font, nnb);
+						img->DrawString(currPt, CSTRZP(lbl, nextPos), font->font, nnb);
 					}
 					else
 					{
-						img->DrawStringB(currPt, CSTRP(lbl, nextPos), font->font, nnb, (UInt32)Double2Int32(font->thick));
+						img->DrawStringB(currPt, CSTRZP(lbl, nextPos), font->font, nnb, (UInt32)Double2Int32(font->thick));
 					}
 				}
 				szLast = szThis;
@@ -1832,7 +1832,7 @@ void Map::MapConfig2::DrawCharsL(NN<Media::DrawImage> img, Text::CStringNN str1,
 					}
 				}
 
-				szThis = img->GetTextSize(font->font, CSTRP(lbl, nextPos));
+				szThis = img->GetTextSize(font->font, CSTRZP(lbl, nextPos));
 				dist = (szLast.x + szThis.x) * 0.5;
 				nextPt.x = currPt.x + (dist * cosAngle);
 				nextPt.y = currPt.y - (dist * sinAngle);
@@ -2058,22 +2058,22 @@ void Map::MapConfig2::DrawCharsL(NN<Media::DrawImage> img, Text::CStringNN str1,
 					{
 						if (font->fontType == 0)
 						{
-							img->DrawStringRot(currPt, CSTRP(lbl, nextPos), font->font, b, lastAngle);
+							img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), font->font, b, lastAngle);
 						}
 						else
 						{
-							img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), font->font, b, lastAngle, (UInt32)Double2Int32(font->thick));
+							img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), font->font, b, lastAngle, (UInt32)Double2Int32(font->thick));
 						}
 					}
 					else
 					{
 						if (font->fontType == 0)
 						{
-							img->DrawStringRot(currPt, CSTRP(lbl, nextPos), font->font, b, lastAngle);
+							img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), font->font, b, lastAngle);
 						}
 						else
 						{
-							img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), font->font, b, lastAngle, (UInt32)Double2Int32(font->thick));
+							img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), font->font, b, lastAngle, (UInt32)Double2Int32(font->thick));
 						}
 					}
 				}
@@ -2107,22 +2107,22 @@ void Map::MapConfig2::DrawCharsL(NN<Media::DrawImage> img, Text::CStringNN str1,
 					{
 						if (font->fontType == 0)
 						{
-							img->DrawStringRot(currPt, CSTRP(lbl, nextPos), font->font, b, angleDegree);
+							img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), font->font, b, angleDegree);
 						}
 						else
 						{
-							img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), font->font, b, angleDegree, (UInt32)Double2Int32(font->thick));
+							img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), font->font, b, angleDegree, (UInt32)Double2Int32(font->thick));
 						}
 					}
 					else
 					{
 						if (font->fontType == 0)
 						{
-							img->DrawStringRot(currPt, CSTRP(lbl, nextPos), font->font, b, angleDegree);
+							img->DrawStringRot(currPt, CSTRZP(lbl, nextPos), font->font, b, angleDegree);
 						}
 						else
 						{
-							img->DrawStringRotB(currPt, CSTRP(lbl, nextPos), font->font, b, angleDegree, (UInt32)Double2Int32(font->thick));
+							img->DrawStringRotB(currPt, CSTRZP(lbl, nextPos), font->font, b, angleDegree, (UInt32)Double2Int32(font->thick));
 						}
 					}
 
@@ -4052,7 +4052,7 @@ Map::MapConfig2::MapConfig2(Text::CStringNN fileName, NN<Media::DrawEngine> eng,
 				{
 					NN<Map::MapDrawLayer> lyr;
 					layerNameEnd = strs[1].ConcatTo(baseDir);
-					if (GetDrawLayer(CSTRP(layerName, layerNameEnd), layerList, errWriter).SetTo(lyr))
+					if (GetDrawLayer(CSTRZP(layerName, layerNameEnd), layerList, errWriter).SetTo(lyr))
 					{
 						currLayer = MemAllocNN(MapLayerStyle);
 						currLayer->drawType = 6;
@@ -4079,7 +4079,7 @@ Map::MapConfig2::MapConfig2(Text::CStringNN fileName, NN<Media::DrawEngine> eng,
 				{
 					NN<Map::MapDrawLayer> lyr;
 					layerNameEnd = strs[1].ConcatTo(baseDir);
-					if (GetDrawLayer(CSTRP(layerName, layerNameEnd), layerList, errWriter).SetTo(lyr))
+					if (GetDrawLayer(CSTRZP(layerName, layerNameEnd), layerList, errWriter).SetTo(lyr))
 					{
 						currLayer = MemAllocNN(MapLayerStyle);
 						currLayer->drawType = 7;
@@ -4110,7 +4110,7 @@ Map::MapConfig2::MapConfig2(Text::CStringNN fileName, NN<Media::DrawEngine> eng,
 				{
 					NN<Map::MapDrawLayer> lyr;
 					layerNameEnd = strs[1].ConcatTo(baseDir);
-					if (GetDrawLayer(CSTRP(layerName, layerNameEnd), layerList, errWriter).SetTo(lyr))
+					if (GetDrawLayer(CSTRZP(layerName, layerNameEnd), layerList, errWriter).SetTo(lyr))
 					{
 						currLayer = MemAllocNN(MapLayerStyle);
 						currLayer->drawType = 9;
@@ -4194,7 +4194,7 @@ Map::MapConfig2::MapConfig2(Text::CStringNN fileName, NN<Media::DrawEngine> eng,
 				else
 				{
 					layerNameEnd = strs[1].ConcatTo(baseDir);
-					if (!GetDrawLayer(CSTRP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
+					if (!GetDrawLayer(CSTRZP(layerName, layerNameEnd), layerList, errWriter).SetTo(currLayer->lyr))
 					{
 						this->drawEng->DeleteImage(img);
 						MemFreeNN(currLayer);
@@ -4225,7 +4225,7 @@ Map::MapConfig2::MapConfig2(Text::CStringNN fileName, NN<Media::DrawEngine> eng,
 					if (strCnt > 2)
 					{
 						layerNameEnd = strs[2].ConcatTo(baseDir);
-						NEW_CLASSOPT(area->data, Map::MapLayerData(CSTRP(layerName, layerNameEnd)));
+						NEW_CLASSOPT(area->data, Map::MapLayerData(CSTRZP(layerName, layerNameEnd)));
 					}
 					else
 					{

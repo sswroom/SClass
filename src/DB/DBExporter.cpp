@@ -99,7 +99,7 @@ Bool DB::DBExporter::GenerateCSV(NN<DB::ReadingDB> db, Text::CString schema, Tex
 		}
 		i++;
 	}
-	if (!writer.WriteLine(CSTRP(lineBuff2, sptr)))
+	if (!writer.WriteLine(CSTRZP(lineBuff2, sptr)))
 	{
 		MemFreeArr(lineBuff2);
 		MemFreeArr(lineBuff1);
@@ -135,7 +135,7 @@ Bool DB::DBExporter::GenerateCSV(NN<DB::ReadingDB> db, Text::CString schema, Tex
 			}
 			i++;
 		}
-		if (!writer.WriteLine(CSTRP(lineBuff2, sptr)))
+		if (!writer.WriteLine(CSTRZP(lineBuff2, sptr)))
 		{
 			MemFreeArr(lineBuff2);
 			MemFreeArr(lineBuff1);
@@ -243,17 +243,17 @@ Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Te
 	if ((i = Text::StrLastIndexOfCharC(sptr, (UIntOS)(sptr2 - sptr), '\\')) != INVALID_INDEX)
 		sptr = &sptr[i + 1];
 	sptr2 = Text::XML::ToXMLText(lineBuff2, sptr);
-	writer.WriteLine(CSTRP(lineBuff2, sptr2));
+	writer.WriteLine(CSTRZP(lineBuff2, sptr2));
 	writer.WriteLine(CSTR("</title>"));
 	sptr = Text::StrConcatC(Text::EncodingFactory::GetInternetName(Text::StrConcatC(lineBuff1, UTF8STRC("<meta http-equiv=\"Content-Type\" content=\"text/html; charset=")), codePage), UTF8STRC("\">"));
-	writer.WriteLine(CSTRP(lineBuff1, sptr));
+	writer.WriteLine(CSTRZP(lineBuff1, sptr));
 	writer.WriteLine(CSTR("</head>"));
 	sptr2 = db->GetSourceName(lineBuff2);
 	sptr = lineBuff2;
 	if ((i = Text::StrLastIndexOfCharC(sptr, (UIntOS)(sptr2 - sptr), '\\')) != INVALID_INDEX)
 		sptr = &sptr[i + 1];
 	sptr = Text::XML::ToXMLText(Text::StrConcatC(lineBuff1, UTF8STRC("<body><h1>")), sptr);
-	writer.WriteLine(CSTRP(lineBuff1, sptr));
+	writer.WriteLine(CSTRZP(lineBuff1, sptr));
 	writer.WriteLine(CSTR("</h1>"));
 	writer.WriteLine(CSTR("<table border=1 cellspacing=1 cellpadding=0><tr>"));
 
@@ -271,7 +271,7 @@ Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Te
 		i++;
 	}
 	sptr = Text::StrConcatC(sptr, UTF8STRC("</tr>"));
-	writer.WriteLine(CSTRP(lineBuff2, sptr));
+	writer.WriteLine(CSTRZP(lineBuff2, sptr));
 
 	while (r->ReadNext())
 	{
@@ -289,7 +289,7 @@ Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Te
 			sptr = Text::StrConcatC(sptr, UTF8STRC("</td>"));
 			i++;
 		}
-		writer.WriteLine(CSTRP(lineBuff2, sptr));
+		writer.WriteLine(CSTRZP(lineBuff2, sptr));
 	}
 	
 	MemFreeArr(lineBuff2);
@@ -323,7 +323,7 @@ Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, T
 	lineBuff2 = MemAllocArr(UTF8Char, 65536);
 
 	sptr = Text::StrConcatC(Text::EncodingFactory::GetInternetName(Text::StrConcatC(lineBuff1, UTF8STRC("<?xml version=\"1.0\" encoding=\"")), codePage), UTF8STRC("\"?>"));
-	writer.WriteLine(CSTRP(lineBuff1, sptr));
+	writer.WriteLine(CSTRZP(lineBuff1, sptr));
 	writer.WriteLine(CSTR("<!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">"));
 	writer.WriteLine(CSTR("<plist version=\"1.0\">"));
 	writer.WriteLine(CSTR("<array>"));
@@ -340,7 +340,7 @@ Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, T
 		{
 			r->GetName(i, lineBuff1);
 			sptr2 = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff2, UTF8STRC("        <key>")), lineBuff1), UTF8STRC("</key>"));
-			writer.WriteLine(CSTRP(lineBuff2, sptr2));
+			writer.WriteLine(CSTRZP(lineBuff2, sptr2));
 
 			DB::DBUtil::ColType ct = r->GetColType(i, colSize);
 			switch (ct)
@@ -348,29 +348,29 @@ Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, T
 			case DB::DBUtil::CT_DateTimeTZ:
 			case DB::DBUtil::CT_DateTime:
 				sptr = Text::StrConcatC(r->GetTimestamp(i).ToString(Text::StrConcatC(lineBuff1, UTF8STRC("        <string>")), "yyyy-MM-dd HH:mm:ss"), UTF8STRC("</string>"));
-				writer.WriteLine(CSTRP(lineBuff1, sptr));
+				writer.WriteLine(CSTRZP(lineBuff1, sptr));
 				break;
 			case DB::DBUtil::CT_Date:
 				sptr = Text::StrConcatC(r->GetDate(i).ToString(Text::StrConcatC(lineBuff1, UTF8STRC("        <string>")), "yyyy-MM-dd"), UTF8STRC("</string>"));
-				writer.WriteLine(CSTRP(lineBuff1, sptr));
+				writer.WriteLine(CSTRZP(lineBuff1, sptr));
 				break;
 			case DB::DBUtil::CT_Double:
 			case DB::DBUtil::CT_Float:
 			case DB::DBUtil::CT_Decimal:
 				sptr = Text::StrConcatC(Text::StrDouble(Text::StrConcatC(lineBuff1, UTF8STRC("        <string>")), r->GetDblOr(i, 0)), UTF8STRC("</string>"));
-				writer.WriteLine(CSTRP(lineBuff1, sptr));
+				writer.WriteLine(CSTRZP(lineBuff1, sptr));
 				break;
 			case DB::DBUtil::CT_Int16:
 			case DB::DBUtil::CT_Int32:
 			case DB::DBUtil::CT_UInt16:
 				sptr = Text::StrConcatC(Text::StrInt32(Text::StrConcatC(lineBuff1, UTF8STRC("        <integer>")), r->GetInt32(i)), UTF8STRC("</integer>"));
-				writer.WriteLine(CSTRP(lineBuff1, sptr));
+				writer.WriteLine(CSTRZP(lineBuff1, sptr));
 				break;
 			case DB::DBUtil::CT_Int64:
 			case DB::DBUtil::CT_UInt32:
 			case DB::DBUtil::CT_UInt64:
 				sptr = Text::StrConcatC(Text::StrInt64(Text::StrConcatC(lineBuff1, UTF8STRC("        <integer>")), r->GetInt64(i)), UTF8STRC("</integer>"));
-				writer.WriteLine(CSTRP(lineBuff1, sptr));
+				writer.WriteLine(CSTRZP(lineBuff1, sptr));
 				break;
 			case DB::DBUtil::CT_Bool:
 			case DB::DBUtil::CT_Byte:
@@ -394,7 +394,7 @@ Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, T
 				{
 					sptr = Text::StrConcatC(lineBuff1, UTF8STRC("        <string>(null)</string>"));
 				}
-				writer.WriteLine(CSTRP(lineBuff1, sptr));
+				writer.WriteLine(CSTRZP(lineBuff1, sptr));
 				break;
 			}
 
@@ -439,7 +439,7 @@ Bool DB::DBExporter::AppendWorksheet(NN<Text::SpreadSheet::Workbook> wb, NN<DB::
 	while (i < j)
 	{
 		if (r->GetName(i, sbuff).SetTo(sptr))
-			ws->SetCellString(0, i, CSTRP(sbuff, sptr));
+			ws->SetCellString(0, i, CSTRZP(sbuff, sptr));
 		i++;
 	}
 	row = 1;
@@ -500,7 +500,7 @@ Bool DB::DBExporter::AppendWorksheet(NN<Text::SpreadSheet::Workbook> wb, NN<DB::
 				default:
 					if (r->GetStr(i, sbuff, sizeof(sbuff)).SetTo(sptr))
 					{
-						ws->SetCellString(row, i, CSTRP(sbuff, sptr));
+						ws->SetCellString(row, i, CSTRZP(sbuff, sptr));
 					}
 					break;
 				}
@@ -553,7 +553,7 @@ Bool DB::DBExporter::GenerateExcelXMLAllTables(NN<DB::ReadingDB> db, Text::CStri
 	NN<DB::DBReader> r;
 
 	sptr = Text::StrConcatC(Text::EncodingFactory::GetInternetName(Text::StrConcatC(lineBuff1, UTF8STRC("<?xml version=\"1.0\" encoding=\"")), codePage), UTF8STRC("\"?>"));
-	writer.WriteLine(CSTRP(lineBuff1, sptr));
+	writer.WriteLine(CSTRZP(lineBuff1, sptr));
 	writer.WriteLine(CSTR("<?mso-application progid=\"Excel.Sheet\"?>"));
 	writer.WriteLine(CSTR("<Workbook xmlns=\"urn:schemas-microsoft-com:office:spreadsheet\""));
 	writer.WriteLine(CSTR(" xmlns:x=\"urn:schemas-microsoft-com:office:excel\""));
@@ -572,7 +572,7 @@ Bool DB::DBExporter::GenerateExcelXMLAllTables(NN<DB::ReadingDB> db, Text::CStri
 			sptr = Text::StrConcatC(Text::XML::ToAttrText(Text::StrConcatC(lineBuff1, UTF8STRC(" <Worksheet ss:Name=")), &tableName->v[ind + 1]), UTF8STRC(">"));
 			Text::StrReplace(lineBuff1, '?', '_');
 			Text::StrReplace(lineBuff1, '\\', '_');
-			writer.WriteLine(CSTRP(lineBuff1, sptr));
+			writer.WriteLine(CSTRZP(lineBuff1, sptr));
 			writer.WriteLine(CSTR("  <Table>"));
 
 			writer.WriteLine(CSTR("   <Row>"));
@@ -583,7 +583,7 @@ Bool DB::DBExporter::GenerateExcelXMLAllTables(NN<DB::ReadingDB> db, Text::CStri
 				if (r->GetName(i, lineBuff1).NotNull())
 				{
 					sptr = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff2, UTF8STRC("    <Cell><Data ss:Type=\"String\">")), lineBuff1), UTF8STRC("</Data></Cell>"));
-					writer.WriteLine(CSTRP(lineBuff2, sptr));
+					writer.WriteLine(CSTRZP(lineBuff2, sptr));
 				}
 				else
 				{
@@ -608,29 +608,29 @@ Bool DB::DBExporter::GenerateExcelXMLAllTables(NN<DB::ReadingDB> db, Text::CStri
 					case DB::DBUtil::CT_DateTime:
 					case DB::DBUtil::CT_DateTimeTZ:
 						sptr = Text::StrConcatC(r->GetTimestamp(i).ToString(Text::StrConcatC(lineBuff1, UTF8STRC("    <Cell><Data ss:Type=\"DateTime\">")), "yyyy-MM-ddTHH:mm:ss.fff"), UTF8STRC("</Data></Cell>"));
-						writer.WriteLine(CSTRP(lineBuff1, sptr));
+						writer.WriteLine(CSTRZP(lineBuff1, sptr));
 						break;
 					case DB::DBUtil::CT_Double:
 					case DB::DBUtil::CT_Float:
 					case DB::DBUtil::CT_Decimal:
 						sptr = Text::StrConcatC(Text::StrDouble(Text::StrConcatC(lineBuff1, UTF8STRC("    <Cell><Data ss:Type=\"Number\">")), r->GetDblOr(i, 0)), UTF8STRC("</Data></Cell>"));
-						writer.WriteLine(CSTRP(lineBuff1, sptr));
+						writer.WriteLine(CSTRZP(lineBuff1, sptr));
 						break;
 					case DB::DBUtil::CT_Byte:
 					case DB::DBUtil::CT_Int16:
 					case DB::DBUtil::CT_Int32:
 					case DB::DBUtil::CT_UInt16:
 						sptr = Text::StrConcatC(Text::StrInt32(Text::StrConcatC(lineBuff1, UTF8STRC("    <Cell><Data ss:Type=\"Number\">")), r->GetInt32(i)), UTF8STRC("</Data></Cell>"));
-						writer.WriteLine(CSTRP(lineBuff1, sptr));
+						writer.WriteLine(CSTRZP(lineBuff1, sptr));
 						break;
 					case DB::DBUtil::CT_Int64:
 					case DB::DBUtil::CT_UInt32:
 						sptr = Text::StrConcatC(Text::StrInt64(Text::StrConcatC(lineBuff1, UTF8STRC("    <Cell><Data ss:Type=\"Number\">")), r->GetInt64(i)), UTF8STRC("</Data></Cell>"));
-						writer.WriteLine(CSTRP(lineBuff1, sptr));
+						writer.WriteLine(CSTRZP(lineBuff1, sptr));
 						break;
 					case DB::DBUtil::CT_UInt64:
 						sptr = Text::StrConcatC(Text::StrUInt64(Text::StrConcatC(lineBuff1, UTF8STRC("    <Cell><Data ss:Type=\"Number\">")), (UInt64)r->GetInt64(i)), UTF8STRC("</Data></Cell>"));
-						writer.WriteLine(CSTRP(lineBuff1, sptr));
+						writer.WriteLine(CSTRZP(lineBuff1, sptr));
 						break;
 					case DB::DBUtil::CT_UTF8Char:
 					case DB::DBUtil::CT_UTF16Char:
@@ -647,7 +647,7 @@ Bool DB::DBExporter::GenerateExcelXMLAllTables(NN<DB::ReadingDB> db, Text::CStri
 						lineBuff2[0] = 0;
 						r->GetStr(i, lineBuff2, 65536);
 						sptr = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff1, UTF8STRC("    <Cell><Data ss:Type=\"String\">")), lineBuff2), UTF8STRC("</Data></Cell>"));
-						writer.WriteLine(CSTRP(lineBuff1, sptr));
+						writer.WriteLine(CSTRZP(lineBuff1, sptr));
 						break;
 					}
 

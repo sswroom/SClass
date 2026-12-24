@@ -39,9 +39,9 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	t1 = clk->GetTimeDiff();
 	NEW_CLASSNN(console, IO::ConsoleWriter());
 	sptr = Text::StrDouble(Text::StrConcatC(sbuff, UTF8STRC("Time = ")), t1);
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("Count = ")), cnt);
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 	console.Delete();
 
 	clk.Delete();

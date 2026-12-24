@@ -90,11 +90,11 @@ Bool Exporter::CIPExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	}
 	fileName.ConcatTo(sbuff);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("cix"));
-	IO::FileStream cix(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream cix(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("ciu"));
-	IO::FileStream cib(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream cib(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("blk"));
-	IO::FileStream blk(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream blk(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 
 
 	Data::ArrayListInt64 objIds;

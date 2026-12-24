@@ -55,7 +55,7 @@ void __stdcall SSWR::AVIRead::AVIRBluetoothLEForm::OnDevicesDblClick(AnyType use
 	{
 		WriteMUInt64(mac, dev->mac);
 		sptr = Text::StrHexBytes(sbuff, &mac[2], 6, ':');
-		UI::Clipboard::SetString(me->GetHandle(), CSTRP(sbuff, sptr));
+		UI::Clipboard::SetString(me->GetHandle(), CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -82,7 +82,7 @@ void __stdcall SSWR::AVIRead::AVIRBluetoothLEForm::OnTimerTick(AnyType userObj)
 			dev->updated = false;
 			WriteMUInt64(buff, dev->mac);
 			sptr = Text::StrHexBytes(sbuff, &buff[2], 6, ':');
-			me->lvDevices->InsertItem(i, CSTRP(sbuff, sptr), dev);
+			me->lvDevices->InsertItem(i, CSTRZP(sbuff, sptr), dev);
 			if (dev->name.SetTo(s))
 			{
 				me->lvDevices->SetSubItem(i, 1, s);
@@ -90,7 +90,7 @@ void __stdcall SSWR::AVIRead::AVIRBluetoothLEForm::OnTimerTick(AnyType userObj)
 			NN<const Net::MACInfo::MACEntry> mac = Net::MACInfo::GetMAC64Info(dev->mac);
 			me->lvDevices->SetSubItem(i, 2, {mac->name, mac->nameLen});
 			sptr = Text::StrInt32(sbuff, dev->rssi);
-			me->lvDevices->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvDevices->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 		}
 		else if (dev->updated)
 		{
@@ -100,7 +100,7 @@ void __stdcall SSWR::AVIRead::AVIRBluetoothLEForm::OnTimerTick(AnyType userObj)
 				me->lvDevices->SetSubItem(i, 1, s);
 			}
 			sptr = Text::StrInt32(sbuff, dev->rssi);
-			me->lvDevices->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvDevices->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}

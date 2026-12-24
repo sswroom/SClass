@@ -14,7 +14,7 @@ namespace IO
 		ConsoleLogHandler(NN<IO::ConsoleWriter> console);
 		virtual ~ConsoleLogHandler();
 
-		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev);
+		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev);
 		virtual void LogClosed();
 	};
 }

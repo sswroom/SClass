@@ -26,7 +26,7 @@ Bool AI::AIAgent::AddTool(NN<AITool> tool)
 	return true;
 }
 
-Optional<AI::AITool> AI::AIAgent::RemoveTool(Text::CStringNN name)
+Optional<AI::AITool> AI::AIAgent::RemoveTool(Text::CStringNZ name)
 {
 	UIntOS i = this->tools.GetCount();
 	while (i-- > 0)
@@ -47,7 +47,7 @@ Optional<AI::AITool> AI::AIAgent::GetTool(UIntOS index) const
 	return this->tools.GetItem(index);
 }
 
-Bool AI::AIAgent::InvokeTool(Text::CStringNN name, NN<Data::VariObject> input, NN<AISession> session) const
+Bool AI::AIAgent::InvokeTool(Text::CStringNZ name, NN<Data::VariObject> input, NN<AISession> session) const
 {
 	session->ClearDataText();
 	UIntOS i = this->tools.GetCount();
@@ -58,7 +58,7 @@ Bool AI::AIAgent::InvokeTool(Text::CStringNN name, NN<Data::VariObject> input, N
 			return tool->Invoke(input, session);
 	}
 
-	printf("AIAgent: tool not found: %s\n", name.v.Ptr());
+	printf("AIAgent: tool not found: %s\n", Text::StringBuilderUTF8().Append(name)->ToCString().v.Ptr());
 	return false;
 }
 

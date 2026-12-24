@@ -130,9 +130,9 @@ void __stdcall SSWR::AVIRead::AVIRUDPLoadBalancerForm::OnTargetAddClicked(AnyTyp
 	me->targetList.Add(target);
 	sbuff[0] = 0;
 	sptr = Net::SocketUtil::GetAddrName(sbuff, target->targetAddr).Or(sbuff);
-	UIntOS i = me->lvTarget->AddItem(CSTRP(sbuff, sptr), target);
+	UIntOS i = me->lvTarget->AddItem(CSTRZP(sbuff, sptr), target);
 	sptr = Text::StrUInt16(sbuff, target->targetPort);
-	me->lvTarget->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvTarget->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 	if (me->nextTarget == i)
 	{
 		me->lvTarget->SetSubItem(i, 2, CSTR("*"));
@@ -194,12 +194,12 @@ void __stdcall SSWR::AVIRead::AVIRUDPLoadBalancerForm::OnTimerTick(AnyType userO
 				sess->displayed = true;
 				sbuff[0] = 0;
 				sptr = Net::SocketUtil::GetAddrName(sbuff, sess->sourceAddr, sess->sourcePort).Or(sbuff);
-				k = me->lvSession->AddItem(CSTRP(sbuff, sptr), sess);
+				k = me->lvSession->AddItem(CSTRZP(sbuff, sptr), sess);
 				sbuff[0] = 0;
 				sptr = Net::SocketUtil::GetAddrName(sbuff, sess->targetAddr, sess->targetPort).Or(sbuff);
-				me->lvSession->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				me->lvSession->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 				sptr = sess->sessCreatedTime.ToStringNoZone(sbuff);
-				me->lvSession->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+				me->lvSession->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 			}
 			i++;
 		}

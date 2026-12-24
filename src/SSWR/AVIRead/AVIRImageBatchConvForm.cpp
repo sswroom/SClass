@@ -48,7 +48,7 @@ void __stdcall SSWR::AVIRead::AVIRImageBatchConvForm::OnConvertClicked(AnyType u
 		me->ui->ShowMsgOK(CSTR("Invalid Quality"), CSTR("Error"), me);
 		return;
 	}
-	if (!me->txtDir->GetText(sbuff).SetTo(sptr) || IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::Directory)
+	if (!me->txtDir->GetText(sbuff).SetTo(sptr) || IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::Directory)
 	{
 		me->ui->ShowMsgOK(CSTR("Not a directory"), CSTR("Error"), me);
 		return;
@@ -74,7 +74,7 @@ void __stdcall SSWR::AVIRead::AVIRImageBatchConvForm::OnConvertClicked(AnyType u
 		ext = CSTR("jpg");
 	}
 	IO::Path::PathType pt;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		*sptr = 0;
 		sptr2 = Text::StrConcat(sbuff2, sbuff);
@@ -85,7 +85,7 @@ void __stdcall SSWR::AVIRead::AVIRImageBatchConvForm::OnConvertClicked(AnyType u
 			if (sb.GetLength() > 0)
 			{
 				sptr2 = Text::StrConcatC(sptr2, sb.ToString(), sb.GetLength());
-				IO::Path::CreateDirectory(CSTRP(sbuff2, sptr2));
+				IO::Path::CreateDirectory(CSTRZP(sbuff2, sptr2));
 				*sptr2++ = IO::Path::PATH_SEPERATOR;
 			}
 		}
@@ -95,7 +95,7 @@ void __stdcall SSWR::AVIRead::AVIRImageBatchConvForm::OnConvertClicked(AnyType u
 			{
 				Text::StrConcatC(sptr2, sptr, (UIntOS)(sptrEnd - sptr));
 				sptr2End = IO::Path::ReplaceExt(sptr2, ext.v, ext.leng);
-				me->MTConvertFile(csess, CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2End));
+				me->MTConvertFile(csess, CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2End));
 			}
 			if (!csess.succ)
 			{

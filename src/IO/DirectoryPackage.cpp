@@ -52,7 +52,7 @@ void IO::DirectoryPackage::Init()
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 		}
 		sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-		if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+		if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 		{
 			while (IO::Path::FindNextFile(sptr, sess, ts, pt, fileSize).SetTo(sptr2))
 			{
@@ -69,8 +69,8 @@ void IO::DirectoryPackage::Init()
 					item.modTime = ts;
 					item.accTime = nullptr;
 					item.createTime = nullptr;
-					IO::Path::GetFileTime(CSTRP(sbuff, sptr2), item.modTime, item.accTime, item.createTime);
-					item.unixAttr = IO::Path::GetFileUnixAttr(CSTRP(sbuff, sptr2));
+					IO::Path::GetFileTime(CSTRZP(sbuff, sptr2), item.modTime, item.accTime, item.createTime);
+					item.unixAttr = IO::Path::GetFileUnixAttr(CSTRZP(sbuff, sptr2));
 					this->files.Add(item);
 				}
 			}
@@ -284,10 +284,10 @@ Bool IO::DirectoryPackage::CopyFrom(Text::CStringNN fileName, Optional<IO::Progr
 		}
 		i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		sptr = Text::StrConcatC(sptr, &fileName.v[i + 1], fileName.leng - i - 1);
-		ret = IO::FileUtil::CopyFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, progHdlr, bnt);
+		ret = IO::FileUtil::CopyFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, progHdlr, bnt);
 		if (ret)
 		{
-			this->AddFile(CSTRP(sbuff, sptr));
+			this->AddFile(CSTRZP(sbuff, sptr));
 		}
 		return ret;
 	}
@@ -302,10 +302,10 @@ Bool IO::DirectoryPackage::CopyFrom(Text::CStringNN fileName, Optional<IO::Progr
 		}
 		i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		sptr = Text::StrConcatC(sptr, &fileName.v[i + 1], fileName.leng - i - 1);
-		ret = IO::FileUtil::CopyDir(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, progHdlr, bnt);
+		ret = IO::FileUtil::CopyDir(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, progHdlr, bnt);
 		if (ret)
 		{
-			this->AddFile(CSTRP(sbuff, sptr));
+			this->AddFile(CSTRZP(sbuff, sptr));
 		}
 		return ret;
 	}
@@ -328,10 +328,10 @@ Bool IO::DirectoryPackage::MoveFrom(Text::CStringNN fileName, Optional<IO::Progr
 		}
 		i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		sptr = Text::StrConcatC(sptr, &fileName.v[i + 1], fileName.leng - i - 1);
-		ret = IO::FileUtil::MoveFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, progHdlr, bnt);
+		ret = IO::FileUtil::MoveFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, progHdlr, bnt);
 		if (ret)
 		{
-			this->AddFile(CSTRP(sbuff, sptr));
+			this->AddFile(CSTRZP(sbuff, sptr));
 		}
 		return ret;
 	}
@@ -346,10 +346,10 @@ Bool IO::DirectoryPackage::MoveFrom(Text::CStringNN fileName, Optional<IO::Progr
 		}
 		i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		sptr = Text::StrConcatC(sptr, &fileName.v[i + 1], fileName.leng - i - 1);
-		ret = IO::FileUtil::MoveDir(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, progHdlr, bnt);
+		ret = IO::FileUtil::MoveDir(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Fail, progHdlr, bnt);
 		if (ret)
 		{
-			this->AddFile(CSTRP(sbuff, sptr));
+			this->AddFile(CSTRZP(sbuff, sptr));
 		}
 		return ret;
 	}
@@ -372,10 +372,10 @@ Bool IO::DirectoryPackage::RetryCopyFrom(Text::CStringNN fileName, Optional<IO::
 		}
 		i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		sptr = Text::StrConcatC(sptr, &fileName.v[i + 1], fileName.leng - i - 1);
-		ret = IO::FileUtil::CopyFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Continue, progHdlr, bnt);
+		ret = IO::FileUtil::CopyFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Continue, progHdlr, bnt);
 		if (ret)
 		{
-			this->AddFile(CSTRP(sbuff, sptr));
+			this->AddFile(CSTRZP(sbuff, sptr));
 		}
 		return ret;
 	}
@@ -390,10 +390,10 @@ Bool IO::DirectoryPackage::RetryCopyFrom(Text::CStringNN fileName, Optional<IO::
 		}
 		i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		sptr = Text::StrConcatC(sptr, &fileName.v[i + 1], fileName.leng - i - 1);
-		ret = IO::FileUtil::CopyDir(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Continue, progHdlr, bnt);
+		ret = IO::FileUtil::CopyDir(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Continue, progHdlr, bnt);
 		if (ret)
 		{
-			this->AddFile(CSTRP(sbuff, sptr));
+			this->AddFile(CSTRZP(sbuff, sptr));
 		}
 		return ret;
 	}
@@ -416,10 +416,10 @@ Bool IO::DirectoryPackage::RetryMoveFrom(Text::CStringNN fileName, Optional<IO::
 		}
 		i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		sptr = Text::StrConcatC(sptr, &fileName.v[i + 1], fileName.leng - i - 1);
-		ret = IO::FileUtil::MoveFile(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Continue, progHdlr, bnt);
+		ret = IO::FileUtil::MoveFile(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Continue, progHdlr, bnt);
 		if (ret)
 		{
-			this->AddFile(CSTRP(sbuff, sptr));
+			this->AddFile(CSTRZP(sbuff, sptr));
 		}
 		return ret;
 	}
@@ -434,10 +434,10 @@ Bool IO::DirectoryPackage::RetryMoveFrom(Text::CStringNN fileName, Optional<IO::
 		}
 		i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		sptr = Text::StrConcatC(sptr, &fileName.v[i + 1], fileName.leng - i - 1);
-		ret = IO::FileUtil::MoveDir(fileName, CSTRP(sbuff, sptr), IO::FileUtil::FileExistAction::Continue, progHdlr, bnt);
+		ret = IO::FileUtil::MoveDir(fileName, CSTRZP(sbuff, sptr), IO::FileUtil::FileExistAction::Continue, progHdlr, bnt);
 		if (ret)
 		{
-			this->AddFile(CSTRP(sbuff, sptr));
+			this->AddFile(CSTRZP(sbuff, sptr));
 		}
 		return ret;
 	}
@@ -483,7 +483,7 @@ Optional<IO::PackageFile> IO::DirectoryPackage::GetParent(OutParam<Bool> needRel
 
 IntOS __stdcall DirectoryPackage_Compare(IO::DirectoryPackage::FileItem obj1, IO::DirectoryPackage::FileItem obj2)
 {
-	return obj1.fileName->CompareTo(obj2.fileName);
+	return obj1.fileName->CompareToZ(obj2.fileName);
 }
 
 Bool IO::DirectoryPackage::DeleteItem(UIntOS index)

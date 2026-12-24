@@ -86,7 +86,7 @@ Text::CString IO::StmData::MemoryDataCopy::GetShortName() const
 	return CSTR("MemoryCopy");
 }
 
-void IO::StmData::MemoryDataCopy::SetFullName(Text::CStringNN fullName)
+void IO::StmData::MemoryDataCopy::SetFullName(Text::CStringNZ fullName)
 {
 	OPTSTR_DEL(this->stat->fullName);
 	this->stat->fullName = Text::String::New(fullName);

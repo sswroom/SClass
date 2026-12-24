@@ -35,7 +35,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	{
 		console->WriteLine(CSTR("Error in loading Cert/Key"));
 		sptr = nnssl->GetErrorDetail(sbuff);
-		console->WriteLine(CSTRP(sbuff, sptr));
+		console->WriteLine(CSTRZP(sbuff, sptr));
 		succ = false;
 	}
 

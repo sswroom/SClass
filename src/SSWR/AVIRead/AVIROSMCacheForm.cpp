@@ -9,15 +9,15 @@ void __stdcall SSWR::AVIRead::AVIROSMCacheForm::OnTimerTick(AnyType userObj)
 	Map::OSM::OSMCacheHandler::CacheStatus status;
 	me->hdlr->GetStatus(status);
 	sptr = Text::StrInt32(sbuff, status.reqCnt);
-	me->txtReqCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtReqCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, status.remoteSuccCnt);
-	me->txtRemoteSuccCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtRemoteSuccCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, status.remoteErrCnt);
-	me->txtRemoteErrCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtRemoteErrCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, status.localCnt);
-	me->txtLocalCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtLocalCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrInt32(sbuff, status.cacheCnt);
-	me->txtCacheCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtCacheCnt->SetText(CSTRZP(sbuff, sptr));
 }
 
 SSWR::AVIRead::AVIROSMCacheForm::AVIROSMCacheForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<Net::WebServer::WebListener> listener, NN<Map::OSM::OSMCacheHandler> hdlr) : UI::GUIForm(parent, 1024, 768, ui)

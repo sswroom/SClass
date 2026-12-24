@@ -91,7 +91,7 @@ void SSWR::ProcMonForm::LoadProgList()
 
 	IO::Path::GetProcessFileName(sbuff);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("prg"));
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal);
 	if (!fs.IsError())
 	{
 		Text::UTF8Reader reader(fs);
@@ -128,7 +128,7 @@ void SSWR::ProcMonForm::SaveProgList()
 
 	IO::Path::GetProcessFileName(sbuff);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("prg"));
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyAll, IO::FileStream::BufferType::NoWriteBuffer);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyAll, IO::FileStream::BufferType::NoWriteBuffer);
 	Text::UTF8Writer writer(fs);
 	i = 0;
 	j = this->progList.GetCount();
@@ -165,7 +165,7 @@ void __stdcall SSWR::ProcMonForm::OnProgSelChange(AnyType userObj)
 	if (prog)
 	{
 		sptr = Text::StrUIntOS(sbuff, prog->procId);
-		me->txtProcId->SetText(CSTRP(sbuff, sptr));
+		me->txtProcId->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{

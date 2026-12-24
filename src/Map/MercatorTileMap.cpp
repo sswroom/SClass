@@ -242,11 +242,11 @@ Optional<Media::ImageList> Map::MercatorTileMap::LoadTileImage(UIntOS level, Mat
 		sptru = Text::StrUIntOS(sptru, level);
 		*sptru++ = IO::Path::PATH_SEPERATOR;
 		sptru = Text::StrInt32(sptru, loadTileIdX);
-		IO::Path::CreateDirectory(CSTRP(filePathU, sptru));
+		IO::Path::CreateDirectory(CSTRZP(filePathU, sptru));
 		*sptru++ = IO::Path::PATH_SEPERATOR;
 		sptru = Text::StrInt32(sptru, tileId.y);
 		sptru = Text::StrConcatC(sptru, UTF8STRC(".png"));
-		if (IO::Path::GetPathType(CSTRP(filePathU, sptru)) == IO::Path::PathType::File)
+		if (IO::Path::GetPathType(CSTRZP(filePathU, sptru)) == IO::Path::PathType::File)
 		{
 			NN<IO::StmData::FileData> fd;
 			NN<IO::FileStream> fs;
@@ -318,7 +318,7 @@ Optional<Media::ImageList> Map::MercatorTileMap::LoadTileImage(UIntOS level, Mat
 	while (redirCnt-- > 0)
 	{
 		cli = Net::HTTPClient::CreateClient(this->clif, this->ssl, CSTR("MercatorTileMap/1.0 SSWR/1.0"), true, Text::StrStartsWithC(url, (UIntOS)(urlPtr - url), UTF8STRC("https://")));
-		cli->Connect(CSTRP(url, urlPtr), Net::WebUtil::RequestMethod::HTTP_GET, 0, 0, true);
+		cli->Connect(CSTRZP(url, urlPtr), Net::WebUtil::RequestMethod::HTTP_GET, 0, 0, true);
 		cli->SetTimeout(5000);
 		if (hasTime)
 		{
@@ -460,7 +460,7 @@ Optional<IO::StreamData> Map::MercatorTileMap::LoadTileImageData(UIntOS level, M
 		sptru = Text::StrUIntOS(sptru, level);
 		*sptru++ = IO::Path::PATH_SEPERATOR;
 		sptru = Text::StrInt32(sptru, loadTileIdX);
-		IO::Path::CreateDirectory(CSTRP(filePathU, sptru));
+		IO::Path::CreateDirectory(CSTRZP(filePathU, sptru));
 		*sptru++ = IO::Path::PATH_SEPERATOR;
 		sptru = Text::StrInt32(sptru, tileId.y);
 		TileFormat tileFormat = this->GetTileFormat();
@@ -533,11 +533,11 @@ Optional<IO::StreamData> Map::MercatorTileMap::LoadTileImageData(UIntOS level, M
 	urlPtr = this->GetTileImageURL(url, level, Math::Coord2D<Int32>(loadTileIdX, tileId.y)).Or(url);
 
 	cli = Net::HTTPClient::CreateClient(this->clif, this->ssl, CSTR("MercatorTileMap/1.0 SSWR/1.0"), true, Text::StrStartsWithC(url, (UIntOS)(urlPtr - url), UTF8STRC("https://")));
-	cli->Connect(CSTRP(url, urlPtr), Net::WebUtil::RequestMethod::HTTP_GET, 0, 0, true);
+	cli->Connect(CSTRZP(url, urlPtr), Net::WebUtil::RequestMethod::HTTP_GET, 0, 0, true);
 	if (hasTime)
 	{
 		sptr = Net::WebUtil::Date2Str(sbuff, dt);
-		cli->AddHeaderC(CSTR("If-Modified-Since"), CSTRP(sbuff, sptr));
+		cli->AddHeaderC(CSTR("If-Modified-Since"), CSTRZP(sbuff, sptr));
 	}
 	Net::WebStatus::StatusCode status = cli->GetRespStatus();
 	printf("MercatorTileMap: URL = %s, Status = %d\r\n", url, (Int32)status);

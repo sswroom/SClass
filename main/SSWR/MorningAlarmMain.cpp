@@ -79,7 +79,7 @@ void __stdcall PlayThread(NN<Sync::Thread> thread)
 		sptr = Text::StrUIntOS(sptr, i);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".wav"));
 
-		IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+		IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 		if (Optional<Media::MediaFile>::ConvertFrom(parser.ParseFile(fd, nullptr, IO::ParserType::MediaFile)).SetTo(file))
 		{
 			stmList.Add(file);
@@ -154,7 +154,7 @@ void __stdcall PlayThread(NN<Sync::Thread> thread)
 					sptr = Text::StrConcatC(sptr, UTF8STRC(" none"));
 					typhoonStop = false;
 				}
-				console->WriteLine(CSTRP(sbuff, sptr));
+				console->WriteLine(CSTRZP(sbuff, sptr));
 			}
 			currSignal = nextSignal;
 		}
@@ -289,7 +289,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				startDt->SetCurrTime();
 				sptr = Text::StrConcatC(buff, UTF8STRC("Curr Date: "));
 				sptr = startDt->ToString(sptr, "yyyy-MM-dd HH:mm:ss");
-				console->WriteLine(CSTRP(buff, sptr));
+				console->WriteLine(CSTRZP(buff, sptr));
 
 				startDt->AddHour(8);
 				console->Write(CSTR("Input Alarm Time: "));
@@ -298,7 +298,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				{
 					sptr = Text::StrConcatC(buff, UTF8STRC("Alarm Time: "));
 					sptr = startDt->ToString(sptr, "yyyy-MM-dd HH:mm:ss");
-					console->WriteLine(CSTRP(buff, sptr));
+					console->WriteLine(CSTRZP(buff, sptr));
 
 					console->SetBGColor(Text::StandardColor::ConsoleDarkGreen);
 					console->SetTextColor(Text::StandardColor::Gray);

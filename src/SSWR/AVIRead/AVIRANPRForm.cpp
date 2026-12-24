@@ -102,7 +102,7 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRANPRForm::OnImgDown(AnyType userObj,
 		else
 		{
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Select point ")), me->points.GetCount() + 1);
-			me->lblSelStatus->SetText(CSTRP(sbuff, sptr));
+			me->lblSelStatus->SetText(CSTRZP(sbuff, sptr));
 		}
 		return UI::EventState::StopEvent;
 	}
@@ -133,11 +133,11 @@ void __stdcall SSWR::AVIRead::AVIRANPRForm::OnANPRResult(AnyType userObj, NN<Med
 	me->results.Add(res);
 	i = me->lvPlate->AddItem(res->result, res);
 	sptr = Text::StrDouble(sbuff, maxTileAngle);
-	me->lvPlate->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+	me->lvPlate->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, pxArea);
-	me->lvPlate->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+	me->lvPlate->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, confidence);
-	me->lvPlate->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+	me->lvPlate->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 }
 
 void SSWR::AVIRead::AVIRANPRForm::ClearResults()

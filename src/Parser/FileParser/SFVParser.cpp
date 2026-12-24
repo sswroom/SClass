@@ -66,7 +66,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SFVParser::ParseFileHdr(NN<IO::St
 				sptr[-(IntOS)(chkSize << 1) - 1] = 0;
 				if (Text::StrHex2Bytes(&sptr[-(IntOS)(chkSize << 1)], chk) == chkSize)
 				{
-					fchk->AddEntry(CSTRP(sbuff, &sptr[-(IntOS)(chkSize << 1) - 1]), chk);
+					fchk->AddEntry(CSTRZP(sbuff, &sptr[-(IntOS)(chkSize << 1) - 1]), chk);
 				}
 			}
 		}

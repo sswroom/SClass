@@ -2921,7 +2921,7 @@ Bool Media::EXIFData::ToString(NN<Text::StringBuilderUTF8> sb, Text::CString lin
 								{
 									sptr = Text::StrConcatC(sbuff, UTF8STRC("  "));
 								}
-								innerExif->ToString(sb, CSTRP(sbuff, sptr));
+								innerExif->ToString(sb, CSTRZP(sbuff, sptr));
 								innerExif.Delete();
 							}
 							else

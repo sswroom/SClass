@@ -270,7 +270,7 @@ void SSWR::OrganMgr::OrganBookForm::UpdateBookList()
 	{
 		book = this->bookList.GetItemNoCheck(i);;
 		sptr = book->GetPublishDate().ToString(sbuff, "yyyy-MM");
-		k = this->lvBook->AddItem(CSTRP(sbuff, sptr), book);
+		k = this->lvBook->AddItem(CSTRZP(sbuff, sptr), book);
 		this->lvBook->SetSubItem(k, 1, Text::String::OrEmpty(book->GetDispAuthor()));
 		this->lvBook->SetSubItem(k, 2, Text::String::OrEmpty(book->GetTitle()));
 		this->lvBook->SetSubItem(k, 3, Text::String::OrEmpty(book->GetPress()));

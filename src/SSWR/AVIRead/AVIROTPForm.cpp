@@ -90,7 +90,7 @@ void __stdcall SSWR::AVIRead::AVIROTPForm::OnEntryDblClicked(AnyType userObj, UI
 	{
 		sptr = entry->otp->CodeString(sbuff, entry->otp->NextCode());
 		entry->lastCounter = entry->otp->GetCounter();
-		me->lvEntry->SetSubItem(index, 1, CSTRP(sbuff, sptr));
+		me->lvEntry->SetSubItem(index, 1, CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -108,7 +108,7 @@ void __stdcall SSWR::AVIRead::AVIROTPForm::OnTimerTick(AnyType userObj)
 		{
 			sptr = entry->otp->CodeString(sbuff, entry->otp->NextCode());
 			entry->lastCounter = entry->otp->GetCounter();
-			me->lvEntry->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvEntry->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 		}
 	}
 }

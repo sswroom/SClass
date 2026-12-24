@@ -41,7 +41,7 @@ Optional<DB::CSVReader> DB::CSVMonthGroupedReader::NextReader()
 					sptr = &sbuff[i + 1];
 					NN<IO::Path::FindFileSession> sess;
 					IO::Path::PathType pt;
-					if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+					if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 					{
 						while (IO::Path::FindNextFile(sptr, sess, nullptr, pt, nullptr).SetTo(sptr2))
 						{
@@ -81,7 +81,7 @@ Optional<DB::CSVReader> DB::CSVMonthGroupedReader::NextReader()
 			sptr2 = fileName->ConcatTo(sptr);
 			printf("CSVMonthGroupedReader: NextReader %s\n", fileName->v.Ptr());
 			
-			NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+			NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 			NEW_CLASSNN(fsReader, Text::UTF8Reader(fs));
 			NEW_CLASSNN(reader, DB::CSVReader(fs, fsReader, this->noHeader, false, this->condition, this->tzQhr));
 			return reader;
@@ -138,7 +138,7 @@ DB::CSVMonthGroupedReader::CSVMonthGroupedReader(Text::CStringNN filePart1, Text
 	sptr = filePart1.ConcatTo(sbuff);
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		UInt32 month;
 		IO::Path::PathType pt;

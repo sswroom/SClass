@@ -90,15 +90,15 @@ SSWR::AVIRead::AVIRProgramLinksCreateForm::AVIRProgramLinksCreateForm(Optional<U
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	UIntOS i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
-	this->txtCmdLine->SetText(CSTRP(sbuff, sptr));
+	this->txtCmdLine->SetText(CSTRZP(sbuff, sptr));
 	UIntOS j = Text::StrLastIndexOfCharC(&sbuff[i + 1], (UIntOS)(sptr - &sbuff[i + 1]), '.');
 	if (j != INVALID_INDEX)
 	{
 		sbuff[i + 1 + j] = 0;
 		sptr = &sbuff[i + 1 + j];
 	}
-	this->txtShortName->SetText(CSTRP(&sbuff[i + 1], sptr));
-	this->txtName->SetText(CSTRP(&sbuff[i + 1], sptr));
+	this->txtShortName->SetText(CSTRZP(&sbuff[i + 1], sptr));
+	this->txtName->SetText(CSTRZP(&sbuff[i + 1], sptr));
 }
 
 SSWR::AVIRead::AVIRProgramLinksCreateForm::~AVIRProgramLinksCreateForm()

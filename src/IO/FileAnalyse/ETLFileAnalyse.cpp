@@ -244,7 +244,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::ETLFileAnalyse::GetFrame
 	frame->AddUInt(8, 1, CSTR("Level"), buffer[8]);
 	frame->AddUInt(12, 4, CSTR("ProcessorID"), ReadLUInt32(&buffer[12]));
 	sptr = Data::Timestamp::FromSYSTEMTIME(&buffer[16], Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-	frame->AddUInt64Name(16, 8, CSTR("Timestamp"), ReadLUInt64(&buffer[16]), CSTRP(sbuff, sptr));
+	frame->AddUInt64Name(16, 8, CSTR("Timestamp"), ReadLUInt64(&buffer[16]), CSTRZP(sbuff, sptr));
 
 	return frame;
 }

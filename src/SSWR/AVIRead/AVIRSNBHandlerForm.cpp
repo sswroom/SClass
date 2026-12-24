@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRSNBHandlerForm::OnTypeSelChg(AnyType userObj)
 
 	NN<Parser::ParserList> parsers = me->core->GetParserList();
 	NN<Media::ImageList> imgList;
-	IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+	IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 	if (Optional<Media::ImageList>::ConvertFrom(parsers->ParseFileType(fd, IO::ParserType::ImageList)).SetTo(imgList))
 	{
 		imgList->ToStaticImage(0);

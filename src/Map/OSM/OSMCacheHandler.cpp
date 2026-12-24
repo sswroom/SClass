@@ -26,7 +26,7 @@ Optional<IO::SeekableStream> Map::OSM::OSMCacheHandler::GetTileData(Int32 lev, I
 	sptr = Text::StrInt32(sptr, lev);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, xTile);
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, yTile);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".png"));
@@ -42,7 +42,7 @@ Optional<IO::SeekableStream> Map::OSM::OSMCacheHandler::GetTileData(Int32 lev, I
 
 	NN<IO::FileStream> fs;
 	Optional<IO::FileStream> optfs = nullptr;
-	NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	if (!fs->IsError())
 	{
 		Sync::Interlocked::IncrementI32(this->status.localCnt);
@@ -86,7 +86,7 @@ Optional<IO::SeekableStream> Map::OSM::OSMCacheHandler::GetTileData(Int32 lev, I
 
 	if (cli->GetRespStatus() == 304)
 	{
-		IO::FileStream imgFS(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream imgFS(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		dt.SetCurrTimeUTC();
 		imgFS.SetFileTimes(dt, nullptr, nullptr);
 #ifdef VERBOSE
@@ -116,7 +116,7 @@ Optional<IO::SeekableStream> Map::OSM::OSMCacheHandler::GetTileData(Int32 lev, I
 				{
 					mutUsage->ReplaceMutex(ioMut);
 				}
-				NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyRead, IO::FileStream::BufferType::NoWriteBuffer));
+				NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyRead, IO::FileStream::BufferType::NoWriteBuffer));
 				optfs = fs;
 				fs->Write(imgBuff);
 				if (cli->GetLastModified(dt))

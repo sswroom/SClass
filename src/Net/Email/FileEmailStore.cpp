@@ -120,20 +120,20 @@ Net::Email::FileEmailStore::FileEmailStore()
 	UnsafeArray<UTF8Char> sptr2;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("SMTP"));
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	this->currId = Data::DateTimeUtil::GetCurrTimeMillis();
 	this->recvIndex = 0;
 
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("*.eml"));
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		UInt64 fileSize;
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, fileSize).SetTo(sptr2))
 		{
-			IO::StmData::FileData fd(CSTRP(sbuff, sptr2), false);
+			IO::StmData::FileData fd(CSTRZP(sbuff, sptr2), false);
 			NN<Text::MIMEObj::MailMessage> mail;
 			if (Text::MIMEObj::MailMessage::ParseFile(fd).SetTo(mail))
 			{

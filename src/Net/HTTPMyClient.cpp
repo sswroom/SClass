@@ -440,7 +440,7 @@ Net::HTTPMyClient::HTTPMyClient(NN<Net::TCPClientFactory> clif, Optional<Net::SS
 	dt.SetCurrTimeUTC();
 	sptr = Text::StrInt64(sptr, dt.ToTicks());
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".dat"));
-	NEW_CLASSNN(this->clsData->fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(this->clsData->fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 #endif
 	this->ssl = ssl;
 	this->cli = nullptr;
@@ -681,7 +681,7 @@ Bool Net::HTTPMyClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 			addr.addrType = Net::AddrType::IPv4;
 			WriteNUInt32(addr.addr, Net::SocketUtil::GetIPAddr(CSTR("127.0.0.1")));
 		}
-		else if (!this->clif->GetSocketFactory()->DNSResolveIP(CSTRP(svrname, svrnameEnd), addr))
+		else if (!this->clif->GetSocketFactory()->DNSResolveIP(CSTRZP(svrname, svrnameEnd), addr))
 		{
 			this->cli = nullptr;
 

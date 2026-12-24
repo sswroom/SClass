@@ -29,7 +29,7 @@ void SSWR::AVIRead::AVIRLogFileForm::UpdateLogMessages()
 			sb.ClearStr();
 			this->logFile->GetLogMessage(this->logLevel, i, ts, sb, Text::LineBreakType::CRLF);
 			sptr = ts.ToLocalTime().ToString(sbuff);
-			k = this->lvLogs->AddItem(CSTRP(sbuff, sptr), 0);
+			k = this->lvLogs->AddItem(CSTRZP(sbuff, sptr), 0);
 			this->lvLogs->SetSubItem(k, 1, sb.ToCString());
 
 			i++;
@@ -54,7 +54,7 @@ SSWR::AVIRead::AVIRLogFileForm::AVIRLogFileForm(Optional<UI::GUIClientControl> p
 	this->core = core;
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 	sptr = logFile->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("LogFile Viewer - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	this->SetFont(nullptr, 8.25, false);
 
 	this->lvLogs = ui->NewListView(*this, UI::ListViewStyle::Table, 2);
@@ -105,7 +105,7 @@ void SSWR::AVIRead::AVIRLogFileForm::EventMenuClicked(UInt16 cmdId)
 					sb.AppendC(UTF8STRC("\t"));
 					this->logFile->GetLogMessage(this->logLevel, i, ts, sb, Text::LineBreakType::CRLF);
 					sptr = ts.ToLocalTime().ToString(sbuff);
-					writer.Write(CSTRP(sbuff, sptr));
+					writer.Write(CSTRZP(sbuff, sptr));
 					writer.WriteLine(sb.ToCString());
 					i++;
 				}

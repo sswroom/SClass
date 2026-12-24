@@ -35,7 +35,7 @@ namespace Sync
 		static UIntOS GetThreadCnt();
 		static void SetPriority(ThreadPriority priority);
 		//Max length = 15
-		static Bool SetName(Text::CStringNN name);
+		static Bool SetName(Text::CStringZ name);
 		static AnyType GetCurrAddr();
 	};
 }

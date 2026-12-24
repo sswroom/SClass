@@ -228,9 +228,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::DWGFileAnalyse::GetFrame
 	UIntOS i;
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(pack->fileOfst, pack->packSize));
 	sptr = PackTypeGetName(pack->packType).ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Type=")));
-	frame->AddText(0, CSTRP(sbuff, sptr));
+	frame->AddText(0, CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt64(Text::StrConcatC(sbuff, UTF8STRC("Size=")), pack->packSize);
-	frame->AddText(0, CSTRP(sbuff, sptr));
+	frame->AddText(0, CSTRZP(sbuff, sptr));
 
 	switch (pack->packType)
 	{
@@ -253,18 +253,18 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::DWGFileAnalyse::GetFrame
 		while (i < nSection)
 		{
 			sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Section ")), i), UTF8STRC(" type"));
-			frame->AddUInt(ofst, 1, CSTRP(sbuff, sptr), packBuff[ofst]);
+			frame->AddUInt(ofst, 1, CSTRZP(sbuff, sptr), packBuff[ofst]);
 			sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Section ")), i), UTF8STRC(" offset"));
-			frame->AddUInt(ofst + 1, 4, CSTRP(sbuff, sptr), ReadLUInt32(&packBuff[ofst + 1]));
+			frame->AddUInt(ofst + 1, 4, CSTRZP(sbuff, sptr), ReadLUInt32(&packBuff[ofst + 1]));
 			sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Section ")), i), UTF8STRC(" size"));
-			frame->AddUInt(ofst + 5, 4, CSTRP(sbuff, sptr), ReadLUInt32(&packBuff[ofst + 5]));
+			frame->AddUInt(ofst + 5, 4, CSTRZP(sbuff, sptr), ReadLUInt32(&packBuff[ofst + 5]));
 			i++;
 			ofst += 9;
 		}
 		frame->AddHex16(ofst, CSTR("CRC"), ReadLUInt16(&packBuff[ofst]));
 		uuid.SetValue(&packBuff[ofst + 2]);
 		sptr = uuid.ToString(sbuff);
-		frame->AddField(ofst + 2, 16, CSTR("Section Type"), CSTRP(sbuff, sptr));
+		frame->AddField(ofst + 2, 16, CSTR("Section Type"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	case PackType::R2004FileHeader:
@@ -302,7 +302,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::DWGFileAnalyse::GetFrame
 
 		uuid.SetValue(packBuff.Arr());
 		sptr = uuid.ToString(sbuff);
-		frame->AddField(0, 16, CSTR("Image Type"), CSTRP(sbuff, sptr));
+		frame->AddField(0, 16, CSTR("Image Type"), CSTRZP(sbuff, sptr));
 		frame->AddUInt(16, 4, CSTR("Overall Size"), ReadLUInt32(&packBuff[16]));
 		frame->AddUInt(20, 1, CSTR("Image Present"), packBuff[20]);
 		frame->AddUInt(21, 1, CSTR("Code"), packBuff[21]);
@@ -327,7 +327,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::DWGFileAnalyse::GetFrame
 
 		uuid.SetValue(&packBuff[(UIntOS)pack->packSize - 16]);
 		sptr = uuid.ToString(sbuff);
-		frame->AddField((UIntOS)pack->packSize - 16, 16, CSTR("Section Type"), CSTRP(sbuff, sptr));
+		frame->AddField((UIntOS)pack->packSize - 16, 16, CSTR("Section Type"), CSTRZP(sbuff, sptr));
 		break;
 	}
 	case PackType::HeaderVariables:

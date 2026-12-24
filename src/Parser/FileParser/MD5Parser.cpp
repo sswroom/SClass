@@ -85,7 +85,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MD5Parser::ParseFileHdr(NN<IO::St
 				sbuff[chkSize << 1] = 0;
 				if (Text::StrHex2Bytes(sbuff, chk) == chkSize)
 				{
-					fchk->AddEntry(CSTRP(&sbuff[(chkSize << 1) + 2], sptr), chk);
+					fchk->AddEntry(CSTRZP(&sbuff[(chkSize << 1) + 2], sptr), chk);
 				}
 			}
 			else if (sbuff[(chkSize << 1)] == ' ' && sbuff[(chkSize << 1) + 1] == ' ') //text mode
@@ -93,7 +93,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MD5Parser::ParseFileHdr(NN<IO::St
 				sbuff[chkSize << 1] = 0;
 				if (Text::StrHex2Bytes(sbuff, chk) == chkSize)
 				{
-					fchk->AddEntry(CSTRP(&sbuff[(chkSize << 1) + 2], sptr), chk);
+					fchk->AddEntry(CSTRZP(&sbuff[(chkSize << 1) + 2], sptr), chk);
 				}
 			}
 		}

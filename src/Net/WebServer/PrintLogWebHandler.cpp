@@ -42,7 +42,7 @@ void Net::WebServer::PrintLogWebHandler::DoWebRequest(NN<WebRequest> req, NN<Web
 		req->GetHeaderC(sb, header->ToCString());
 		this->writer->WriteLine(sb.ToCString());
 	}
-	this->writer->WriteLine(CSTRP(sbuff, sptr));
-	Net::WebServer::PrintLogWebResponse plResp(resp, this->writer, CSTRP(sbuff, sptr));
+	this->writer->WriteLine(CSTRZP(sbuff, sptr));
+	Net::WebServer::PrintLogWebResponse plResp(resp, this->writer, CSTRZP(sbuff, sptr));
 	this->hdlr->DoWebRequest(req, plResp);
 }

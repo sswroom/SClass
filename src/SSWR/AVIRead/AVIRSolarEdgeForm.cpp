@@ -70,29 +70,29 @@ void __stdcall SSWR::AVIRead::AVIRSolarEdgeForm::OnAPIKeyClicked(AnyType userObj
 				{
 					site = me->siteList.GetItemNoCheck(i);
 					sptr = Text::StrInt32(sbuff, site->id);
-					me->lvSiteList->AddItem(CSTRP(sbuff, sptr), site);
+					me->lvSiteList->AddItem(CSTRZP(sbuff, sptr), site);
 					if (site->name.SetTo(s))
 					{
 						me->lvSiteList->SetSubItem(i, 1, s);
 						*sptr++ = ' ';
 						sptr = s->ConcatTo(sptr);
-						me->cboSiteEnergySite->AddItem(CSTRP(sbuff, sptr), site);
-						me->cboSitePowerSite->AddItem(CSTRP(sbuff, sptr), site);
+						me->cboSiteEnergySite->AddItem(CSTRZP(sbuff, sptr), site);
+						me->cboSitePowerSite->AddItem(CSTRZP(sbuff, sptr), site);
 					}
 					sptr = Text::StrInt32(sbuff, site->accountId);
-					me->lvSiteList->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+					me->lvSiteList->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 					if (site->status.SetTo(s))
 						me->lvSiteList->SetSubItem(i, 3, s);
 					sptr = Text::StrConcatC(Text::StrDouble(sbuff, site->peakPower_kWp), UTF8STRC(" kWp"));
-					me->lvSiteList->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+					me->lvSiteList->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 					sptr = site->lastUpdateTime.ToStringNoZone(sbuff);
-					me->lvSiteList->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+					me->lvSiteList->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 					if (site->currency.SetTo(s))
 						me->lvSiteList->SetSubItem(i, 6, s);
 					sptr = site->installationDate.ToStringNoZone(sbuff);
-					me->lvSiteList->SetSubItem(i, 7, CSTRP(sbuff, sptr));
+					me->lvSiteList->SetSubItem(i, 7, CSTRZP(sbuff, sptr));
 					sptr = site->ptoDate.ToStringNoZone(sbuff);
-					me->lvSiteList->SetSubItem(i, 8, CSTRP(sbuff, sptr));
+					me->lvSiteList->SetSubItem(i, 8, CSTRZP(sbuff, sptr));
 					if (site->notes.SetTo(s))
 						me->lvSiteList->SetSubItem(i, 9, s);
 					if (site->type.SetTo(s))
@@ -140,17 +140,17 @@ void __stdcall SSWR::AVIRead::AVIRSolarEdgeForm::OnSiteListSelChg(AnyType userOb
 		if (me->seAPI.SetTo(seAPI) && seAPI->GetSiteOverview(site->id, overview))
 		{
 			sptr = Text::StrConcatC(Math::Unit::Count::WellFormat(sbuff, overview.lifeTimeEnergy_Wh), UTF8STRC("Wh"));
-			me->txtSiteLifetimeEnergy->SetText(CSTRP(sbuff, sptr));
+			me->txtSiteLifetimeEnergy->SetText(CSTRZP(sbuff, sptr));
 			sptr = Math::Unit::Count::WellFormat(sbuff, overview.lifeTimeRevenue);
-			me->txtSiteLifetimeRevenue->SetText(CSTRP(sbuff, sptr));
+			me->txtSiteLifetimeRevenue->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrConcatC(Math::Unit::Count::WellFormat(sbuff, overview.yearlyEnergy_Wh), UTF8STRC("Wh"));
-			me->txtSiteYearlyEnergy->SetText(CSTRP(sbuff, sptr));
+			me->txtSiteYearlyEnergy->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrConcatC(Math::Unit::Count::WellFormat(sbuff, overview.monthlyEnergy_Wh), UTF8STRC("Wh"));
-			me->txtSiteMonthlyEnergy->SetText(CSTRP(sbuff, sptr));
+			me->txtSiteMonthlyEnergy->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrConcatC(Math::Unit::Count::WellFormat(sbuff, overview.dailyEnergy_Wh), UTF8STRC("Wh"));
-			me->txtSiteDailyEnergy->SetText(CSTRP(sbuff, sptr));
+			me->txtSiteDailyEnergy->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrConcatC(Math::Unit::Count::WellFormat(sbuff, overview.currentPower_W), UTF8STRC("W"));
-			me->txtSiteCurrentPower->SetText(CSTRP(sbuff, sptr));
+			me->txtSiteCurrentPower->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{

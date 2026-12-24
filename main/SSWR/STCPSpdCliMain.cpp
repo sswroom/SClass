@@ -54,7 +54,7 @@ UInt32 __stdcall DispThread(AnyType userObj)
 			sptr = Text::StrConcatC(sptr, UTF8STRC("Bps\tRecv: "));
 			sptr = Text::StrDouble(sptr, (Double)(currRecvSize - lastRecvSize) / (currTime - lastTime));
 			sptr = Text::StrConcatC(sptr, UTF8STRC("Bps       "));
-			console->WriteLine(CSTRP(sbuff, sptr));
+			console->WriteLine(CSTRZP(sbuff, sptr));
 		}
 		lastTime = currTime;
 		lastRecvSize = currRecvSize;

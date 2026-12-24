@@ -189,7 +189,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 	
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(tag->ofst, tag->size));
 	sptr = TagTypeGetName(tag->tagType).ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Type=")));
-	frame->AddHeader(CSTRP(sbuff, sptr));
+	frame->AddHeader(CSTRZP(sbuff, sptr));
 
 	Data::ByteBuffer tagData(tag->size);
 	fd->GetRealData(tag->ofst, tag->size, tagData);
@@ -226,7 +226,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 			{
 				sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[ofst + 1], tagData[ofst]);
 				sptr[0] = 0;
-				frame->AddField(ofst + 1, (UIntOS)tagData[ofst] * 2, CSTR("Field Name"), CSTRP(sbuff, sptr));
+				frame->AddField(ofst + 1, (UIntOS)tagData[ofst] * 2, CSTR("Field Name"), CSTRZP(sbuff, sptr));
 				ofst += 1 + (UIntOS)tagData[ofst] * 2;
 			}
 			else
@@ -242,7 +242,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 			{
 				sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[ofst + 1], tagData[ofst]);
 				sptr[0] = 0;
-				frame->AddField(ofst + 1, (UIntOS)tagData[ofst] * 2, CSTR("Alias Name"), CSTRP(sbuff, sptr));
+				frame->AddField(ofst + 1, (UIntOS)tagData[ofst] * 2, CSTR("Alias Name"), CSTRZP(sbuff, sptr));
 				ofst += 1 + (UIntOS)tagData[ofst] * 2;
 			}
 			else
@@ -278,7 +278,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 					frame->AddUInt(ofst, 2, CSTR("SRS Length"), srsLen);
 					sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&tagData[ofst + 2], srsLen >> 1);
 					*sptr = 0;
-					frame->AddField(ofst + 2, srsLen, CSTR("SRS"), CSTRP(sbuff, sptr));
+					frame->AddField(ofst + 2, srsLen, CSTR("SRS"), CSTRZP(sbuff, sptr));
 					UIntOS csysLen = (UIntOS)(sptr - sbuff);
 					NN<Math::CSys::CoordinateSystem> csys;
 					if (this->prjParser.ParsePRJBuff(fd->GetFullName()->ToCString(), sbuff, csysLen, csysLen).SetTo(csys))
@@ -404,7 +404,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 				{
 					isNull = ((tagData[4 + (nullIndex >> 3)] & (1 << (nullIndex & 7))) != 0);
 					sptr = Text::StrConcatC(field->name->ConcatTo(sbuff), UTF8STRC(" isNull"));
-					frame->AddUInt(4 + (nullIndex >> 3), 1, CSTRP(sbuff, sptr), isNull?1:0);
+					frame->AddUInt(4 + (nullIndex >> 3), 1, CSTRZP(sbuff, sptr), isNull?1:0);
 					nullIndex++;
 				}
 				if (!isNull && ofst < tag->size)
@@ -445,11 +445,11 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 					{
 						Double t = ReadLDouble(&tagData[ofst]);
 						sptr = field->name->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("RAW ")));
-						frame->AddFloat(ofst, 8, CSTRP(sbuff, sptr), t);
+						frame->AddFloat(ofst, 8, CSTRZP(sbuff, sptr), t);
 						Data::DateTime dt;
 						Text::XLSUtil::Number2Date(dt, t);
 						sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-						frame->AddField(ofst, 8, field->name->ToCString(), CSTRP(sbuff, sptr));
+						frame->AddField(ofst, 8, field->name->ToCString(), CSTRZP(sbuff, sptr));
 						ofst += 8;
 					}
 					else if (field->fieldType == 6) //ObjectId
@@ -905,7 +905,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FGDBFileAnalyse::GetFram
 					{
 						Data::UUID uuid(&tagData[ofst]);
 						sptr = uuid.ToString(sbuff);
-						frame->AddField(ofst, 16, field->name->ToCString(), CSTRP(sbuff, sptr));
+						frame->AddField(ofst, 16, field->name->ToCString(), CSTRZP(sbuff, sptr));
 						ofst += 16;
 					}
 					else if (field->fieldType == 12) //XML

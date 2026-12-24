@@ -48,17 +48,17 @@ SSWR::AVIRead::AVIRAboutForm::AVIRAboutForm(Optional<UI::GUIClientControl> paren
 #else
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("AVIRead v4 by sswroom"));
 #endif
-	lbl = ui->NewLabel(*this, CSTRP(sbuff, sptr));
+	lbl = ui->NewLabel(*this, CSTRZP(sbuff, sptr));
 	lbl->SetRect(8, 8, 400, 23, false);
 
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("Path: "));
 	sptr = IO::Path::GetProcessFileName(sptr).Or(sptr);
-	lbl = ui->NewLabel(*this, CSTRP(sbuff, sptr));
+	lbl = ui->NewLabel(*this, CSTRZP(sbuff, sptr));
 	lbl->SetRect(8, 32, 400, 23, false);
 
 	IO::BuildTime::GetBuildTime(t);
 	sptr = t.ToString(Text::StrConcatC(sbuff, UTF8STRC("Build date: ")), "yyyy-MM-dd HH:mm:ss");
-	lbl = ui->NewLabel(*this, CSTRP(sbuff, sptr));
+	lbl = ui->NewLabel(*this, CSTRZP(sbuff, sptr));
 	lbl->SetRect(8, 56, 400, 23, false);
 
 	btn = ui->NewButton(*this, CSTR("OK"));

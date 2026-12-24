@@ -14,7 +14,7 @@ void __stdcall SSWR::AVIRead::AVIRRSSItemForm::OnImageSelChg(AnyType userObj)
 	sptr = me->cboImage->GetItemText(sbuff, i).Or(sbuff);
 	NN<Net::WebBrowser> browser = me->core->GetWebBrowser();
 	NN<IO::StreamData> fd;
-	if (browser->GetData(CSTRP(sbuff, sptr), false, sbuff).SetTo(fd))
+	if (browser->GetData(CSTRZP(sbuff, sptr), false, sbuff).SetTo(fd))
 	{
 		NN<Media::ImageList> imgList;
 		if (Optional<Media::ImageList>::ConvertFrom(me->core->GetParserList()->ParseFile(fd, nullptr, IO::ParserType::ImageList)).SetTo(imgList))
@@ -105,7 +105,7 @@ SSWR::AVIRead::AVIRRSSItemForm::AVIRRSSItemForm(Optional<UI::GUIClientControl> p
 	if (!rssItem->pubDate.IsNull())
 	{
 		sptr = rssItem->pubDate.ToString(sbuff, "yyyy-MM-dd HH:mm:ss zzzz");
-		this->lvInfo->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+		this->lvInfo->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 	}
 	i = this->lvInfo->AddItem(CSTR("Source"), 0);
 	if (rssItem->source.SetTo(s))

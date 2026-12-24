@@ -179,7 +179,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPDownloaderForm::OnTimerTick(AnyType userOb
 	if (me->respChanged)
 	{
 		sptr = Net::SocketUtil::GetAddrName(sbuff, me->respSvrAddr).Or(sbuff);
-		me->txtSvrIP->SetText(CSTRP(sbuff, sptr));
+		me->txtSvrIP->SetText(CSTRZP(sbuff, sptr));
 		if (me->respTimeDNS == -1)
 		{
 			me->txtTimeDNS->SetText(CSTR("-1"));
@@ -187,7 +187,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPDownloaderForm::OnTimerTick(AnyType userOb
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeDNS, "0.0000000000");
-			me->txtTimeDNS->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeDNS->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeConn == -1)
 		{
@@ -196,7 +196,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPDownloaderForm::OnTimerTick(AnyType userOb
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeConn - me->respTimeDNS, "0.0000000000");
-			me->txtTimeConn->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeConn->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeReq == -1)
 		{
@@ -205,7 +205,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPDownloaderForm::OnTimerTick(AnyType userOb
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeReq - me->respTimeConn, "0.0000000000");
-			me->txtTimeSendHdr->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeSendHdr->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeResp == -1)
 		{
@@ -214,7 +214,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPDownloaderForm::OnTimerTick(AnyType userOb
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeResp - me->respTimeReq, "0.0000000000");
-			me->txtTimeResp->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeResp->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeTotal == -1)
 		{
@@ -223,7 +223,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPDownloaderForm::OnTimerTick(AnyType userOb
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeTotal - me->respTimeResp, "0.0000000000");
-			me->txtTimeTotal->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeTotal->SetText(CSTRZP(sbuff, sptr));
 		}
 
 		me->respChanged = false;
@@ -233,9 +233,9 @@ void __stdcall SSWR::AVIRead::AVIRHTTPDownloaderForm::OnTimerTick(AnyType userOb
 	UInt64 currSize = me->currSize;
 	t.SetCurrTimeUTC();
 	sptr = Text::StrUInt64(sbuff, currSize);
-	me->txtTotalSize->SetText(CSTRP(sbuff, sptr));
+	me->txtTotalSize->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, (Double)(currSize - me->lastSize) / ((Double)(t.ToTicks() - me->lastT) * 0.001));
-	me->txtCurrSpeed->SetText(CSTRP(sbuff, sptr));
+	me->txtCurrSpeed->SetText(CSTRZP(sbuff, sptr));
 	me->lastT = t.ToTicks();
 	me->lastSize = currSize;
 }
@@ -356,7 +356,7 @@ SSWR::AVIRead::AVIRHTTPDownloaderForm::AVIRHTTPDownloaderForm(Optional<UI::GUICl
 		sbuff[i] = 0;
 		sptr = &sbuff[i];
 	}
-	this->txtDownloadDir->SetText(CSTRP(sbuff, sptr));
+	this->txtDownloadDir->SetText(CSTRZP(sbuff, sptr));
 
 	this->SetDefaultButton(this->btnRequest);
 	this->txtURL->Focus();

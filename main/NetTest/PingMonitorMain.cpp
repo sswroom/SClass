@@ -139,7 +139,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("PingLog"));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrConcatC(sptr, UTF8STRC("Log"));
-		logTool->AddFileLog(CSTRP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, "yyyy-MM-dd HH:mm:ss.fff", false);
+		logTool->AddFileLog(CSTRZP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, "yyyy-MM-dd HH:mm:ss.fff", false);
 		i = 3;
 		while (i-- > 0)
 		{

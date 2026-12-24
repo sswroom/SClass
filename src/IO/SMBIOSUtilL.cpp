@@ -83,14 +83,14 @@ Optional<IO::SMBIOS> IO::SMBIOSUtil::GetSMBIOS()
 		IO::MemoryStream mstm;
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("/sys/firmware/dmi/entries/"));
 		sptr2 = Text::StrConcatC(sptr, UTF8STRC("*"));
-		if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+		if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 		{
 			while (IO::Path::FindNextFile(sptr, sess, 0, 0, 0).SetTo(sptr2))
 			{
 				if (sptr[0] != '.')
 				{
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC("/raw"));
-					IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+					IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 					if (!fs.IsError())
 					{
 						readSize = fs.Read(Data::ByteArray(buffTmp, 1024));

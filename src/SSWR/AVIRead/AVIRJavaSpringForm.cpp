@@ -121,7 +121,7 @@ void __stdcall SSWR::AVIRead::AVIRJavaSpringForm::OnClassPackagesSelChg(AnyType 
 				if (Text::StrEndsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC(".class")))
 				{
 					sptr[-6] = 0;
-					me->lbClasses->AddItem(CSTRP(sbuff, sptr - 6), 0);
+					me->lbClasses->AddItem(CSTRZP(sbuff, sptr - 6), 0);
 				}
 			}
 			i++;
@@ -311,7 +311,7 @@ Bool SSWR::AVIRead::AVIRJavaSpringForm::LoadClasses(NN<IO::PackageFile> pkg)
 									NN<IO::StreamData> fd;
 									if (libPkg->GetItemStmDataNew(i).SetTo(fd))
 									{
-										this->LoadJar(CSTRP(sbuff, sptr), fd);
+										this->LoadJar(CSTRZP(sbuff, sptr), fd);
 										fd.Delete();
 									}
 								}
@@ -633,11 +633,11 @@ void SSWR::AVIRead::AVIRJavaSpringForm::DisplayClassesInner(UnsafeArray<UTF8Char
 					sbuffEnd[0] = 0;
 					if (sbuffEnd == sbuff)
 					{
-						this->lbClassPackages->AddItem(CSTRP(sbuff, sbuffEnd), 0);
+						this->lbClassPackages->AddItem(CSTRZP(sbuff, sbuffEnd), 0);
 					}
 					else
 					{
-						this->lbClassPackages->AddItem(CSTRP(sbuff + 1, sbuffEnd), 0);
+						this->lbClassPackages->AddItem(CSTRZP(sbuff + 1, sbuffEnd), 0);
 					}
 				}
 			}

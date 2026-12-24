@@ -47,7 +47,7 @@ UnsafeArrayOpt<UTF8Char> Map::GoogleMap::GoogleWSSearcherXML::SearchName(UnsafeA
 	sptr = Text::StrDouble(sptr, lon);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("&sensor=false"));
 
-	cli = Net::HTTPClient::CreateConnect(this->sockf, this->ssl, CSTRP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	cli = Net::HTTPClient::CreateConnect(this->sockf, this->ssl, CSTRZP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	if (!cli->IsError())
 	{
 		if (lang.leng > 0)
@@ -115,7 +115,7 @@ UnsafeArrayOpt<UTF8Char> Map::GoogleMap::GoogleWSSearcherXML::SearchName(UnsafeA
 			sptr = Text::StrConcatC(url, UTF8STRC("Google "));
 			sptr = Text::StrInt32(sptr, status);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(" Error"));
-			errWriter->WriteLine(CSTRP(url, sptr));
+			errWriter->WriteLine(CSTRZP(url, sptr));
 			*buff = 0;
 		}
 	}

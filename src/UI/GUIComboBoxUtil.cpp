@@ -15,7 +15,7 @@ void UI::GUIComboBoxUtil::AddYearItems(NN<UI::GUIComboBox> cbo, UIntOS nYears)
 	{
 		i++;
 		sptr = Text::StrIntOS(sbuff, i);
-		k = cbo->AddItem(CSTRP(sbuff, sptr), (void*)i);
+		k = cbo->AddItem(CSTRZP(sbuff, sptr), (void*)i);
 		if (i == j)
 			cbo->SetSelectedIndex(k);
 	}
@@ -52,7 +52,7 @@ void UI::GUIComboBoxUtil::AddDayItems(NN<UI::GUIComboBox> cbo)
 	{
 		i++;
 		sptr = Text::StrUIntOS(sbuff, i);
-		k = cbo->AddItem(CSTRP(sbuff, sptr), (void*)i);
+		k = cbo->AddItem(CSTRZP(sbuff, sptr), (void*)i);
 		if (i == j)
 		{
 			cbo->SetSelectedIndex(k);

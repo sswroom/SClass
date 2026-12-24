@@ -56,7 +56,7 @@ AnyType IO::Registry::OpenUserType(RegistryUser usr)
 			return 0;
 		}
 		sptr = Text::StrConcatC(sptr, UTF8STRC("/.sswr"));
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		sptr = Text::StrConcatC(sptr, UTF8STRC("/alluser.reg"));
 		NEW_CLASSNN(reg, Registry_File());
 		allRegistryFile = reg;
@@ -77,7 +77,7 @@ AnyType IO::Registry::OpenUserType(RegistryUser usr)
 			return 0;
 		}
 		sptr = Text::StrConcatC(sptr, UTF8STRC("/.sswr"));
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		sptr = Text::StrConcatC(sptr, UTF8STRC("/thisuser.reg"));
 
 		NEW_CLASSNN(reg, Registry_File());

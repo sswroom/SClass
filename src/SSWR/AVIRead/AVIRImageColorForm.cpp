@@ -22,11 +22,11 @@ void __stdcall SSWR::AVIRead::AVIRImageColorForm::OnColorChg(AnyType userObj, UI
 	Double cvalue = UIntOS2Double(me->hsbContr->GetPos());
 	Double gvalue = UIntOS2Double(me->hsbGamma->GetPos());
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, bvalue), UTF8STRC("%"));
-	me->lblBrightV->SetText(CSTRP(sbuff, sptr));
+	me->lblBrightV->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, cvalue), UTF8STRC("%"));
-	me->lblContrV->SetText(CSTRP(sbuff, sptr));
+	me->lblContrV->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, gvalue), UTF8STRC("%"));
-	me->lblGammaV->SetText(CSTRP(sbuff, sptr));
+	me->lblGammaV->SetText(CSTRZP(sbuff, sptr));
 
 	NN<const Media::ColorProfile> color;
 	color = me->srcImg->info.color;

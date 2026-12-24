@@ -79,10 +79,10 @@ Bool Exporter::DocHTMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CSt
 	writer->Write(CSTR("<title>"));
 	doc->GetDocumentName(lineBuff1);
 	sptr = Text::XML::ToXMLText(lineBuff2, lineBuff1);
-	writer->Write(CSTRP(lineBuff2, sptr));
+	writer->Write(CSTRZP(lineBuff2, sptr));
 	writer->WriteLine(CSTR("</title>"));
 	sptr = Text::StrConcatC(Text::EncodingFactory::GetInternetName(Text::StrConcatC(lineBuff1, UTF8STRC("<meta http-equiv=\"Content-Type\" content=\"text/html; charset=")), this->codePage), UTF8STRC("\" />"));
-	writer->WriteLine(CSTRP(lineBuff1, sptr));
+	writer->WriteLine(CSTRZP(lineBuff1, sptr));
 	writer->WriteLine(CSTR("<style type=\"text/css\">"));
 /*
 a:hover {color:#FF00FF;}
@@ -146,7 +146,7 @@ void Exporter::DocHTMLExporter::WriteColor(NN<IO::Writer> writer, UInt32 color)
 	UnsafeArray<UTF8Char> sptr;
 	sbuff[0] = '#';
 	sptr = Text::StrHexByte(Text::StrHexByte(Text::StrHexByte(&sbuff[1], (color >> 16) & 0xff), (color >> 8) & 0xff), color & 0xff);
-	writer->Write(CSTRP(sbuff, sptr)); 
+	writer->Write(CSTRZP(sbuff, sptr)); 
 }
 
 void Exporter::DocHTMLExporter::WriteItems(NN<IO::Writer> writer, NN<Data::ReadingListNN<Text::Doc::DocItem>> items, Text::CStringNN parentNodeName)

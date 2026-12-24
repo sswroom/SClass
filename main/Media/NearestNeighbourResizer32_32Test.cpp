@@ -64,8 +64,8 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 			sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("NearestNeighbourTest.tif"));
 			{
-				IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
-				exporter.ExportFile(fs, CSTRP(sbuff, sptr), imgList, nullptr);
+				IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+				exporter.ExportFile(fs, CSTRZP(sbuff, sptr), imgList, nullptr);
 			}
 			imgList.Delete();
 		}

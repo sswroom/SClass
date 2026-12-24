@@ -2,7 +2,7 @@
 #include "Text/MyString.h"
 #include "IO/ParsedObject.h"
 
-Text::CStringNN IO::ParserTypeGetName(ParserType pt)
+Text::CStringZ IO::ParserTypeGetName(ParserType pt)
 {
 	switch (pt)
 	{
@@ -87,7 +87,7 @@ IO::ParsedObject::ParsedObject(NN<Text::String> sourceName)
 	this->sourceName = sourceName->Clone();
 }
 
-IO::ParsedObject::ParsedObject(const Text::CStringNN &sourceName)
+IO::ParsedObject::ParsedObject(const Text::CStringNZ &sourceName)
 {
 	this->sourceName = Text::String::New(sourceName);
 }
@@ -108,7 +108,7 @@ void IO::ParsedObject::SetSourceName(NN<Text::String> sourceName)
 	this->sourceName = sourceName->Clone();
 }
 
-void IO::ParsedObject::SetSourceName(Text::CStringNN sourceName)
+void IO::ParsedObject::SetSourceName(Text::CStringNZ sourceName)
 {
 	this->sourceName->Release();
 	this->sourceName = Text::String::New(sourceName);

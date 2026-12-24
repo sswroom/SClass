@@ -57,7 +57,7 @@ void __stdcall SSWR::AVIRead::AVIRImageViewerForm::OnMoveToNext(AnyType userObj)
 		{
 			if (pkgFile->GetItemType(i) == IO::PackageFile::PackObjectType::StreamData)
 			{
-				if (pkgFile->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRP(sbuff, sptr)))
+				if (pkgFile->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRZP(sbuff, sptr)))
 				{
 					if (pkgFile->GetItemStmDataNew(i).SetTo(fd))
 					{
@@ -87,7 +87,7 @@ void __stdcall SSWR::AVIRead::AVIRImageViewerForm::OnMoveToNext(AnyType userObj)
 		{
 			if (pkgFile->GetItemType(i) == IO::PackageFile::PackObjectType::StreamData)
 			{
-				if (pkgFile->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRP(sbuff, sptr)))
+				if (pkgFile->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRZP(sbuff, sptr)))
 				{
 					if (pkgFile->GetItemStmDataNew(i).SetTo(fd))
 					{
@@ -128,7 +128,7 @@ void __stdcall SSWR::AVIRead::AVIRImageViewerForm::OnMoveToPrev(AnyType userObj)
 		{
 			if (pkgFile->GetItemType(i) == IO::PackageFile::PackObjectType::StreamData)
 			{
-				if (pkgFile->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRP(sbuff, sptr)))
+				if (pkgFile->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRZP(sbuff, sptr)))
 				{
 					if (pkgFile->GetItemStmDataNew(i).SetTo(fd))
 					{
@@ -157,7 +157,7 @@ void __stdcall SSWR::AVIRead::AVIRImageViewerForm::OnMoveToPrev(AnyType userObj)
 		{
 			if (pkgFile->GetItemType(i) == IO::PackageFile::PackObjectType::StreamData)
 			{
-				if (pkgFile->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRP(sbuff, sptr)))
+				if (pkgFile->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRZP(sbuff, sptr)))
 				{
 					if (pkgFile->GetItemStmDataNew(i).SetTo(fd))
 					{
@@ -324,7 +324,7 @@ void SSWR::AVIRead::AVIRImageViewerForm::EventMenuClicked(UInt16 cmdId)
 				UTF8Char sbuff[512];
 				UnsafeArray<UTF8Char> sptr;
 				sptr = imgList->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Image Viewer - ")));
-				this->SetText(CSTRP(sbuff, sptr));
+				this->SetText(CSTRZP(sbuff, sptr));
 			}
 		}
 		break;
@@ -404,7 +404,7 @@ void SSWR::AVIRead::AVIRImageViewerForm::SetImage(Optional<Media::ImageList> img
 		UInt32 imgDurMS;
 		this->imgIndex = 0;
 		sptr = nnimgList->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Image Viewer - ")));
-		this->SetText(CSTRP(sbuff, sptr));
+		this->SetText(CSTRZP(sbuff, sptr));
 		this->pbImage->SetImage(nnimgList->GetImage2(0, imgDurMS), false);
 		if (imgDurMS != 0 && nnimgList->GetCount() > 1)
 		{
@@ -474,7 +474,7 @@ Bool SSWR::AVIRead::AVIRImageViewerForm::ParseFile(NN<IO::StreamData> fd)
 		{
 			if (pf->GetItemType(i) == IO::PackageFile::PackObjectType::StreamData)
 			{
-				if (pf->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRP(sbuff, sptr)))
+				if (pf->GetItemName(sbuff, i).SetTo(sptr) && IsImageFileName(CSTRZP(sbuff, sptr)))
 				{
 					if (pf->GetItemStmDataNew(i).SetTo(fd2))
 					{

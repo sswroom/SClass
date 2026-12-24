@@ -14,8 +14,8 @@ namespace Data
 
 		virtual NN<Data::ArrayListNN<Text::String>> Clone() const;
 		virtual IntOS Compare(NN<Text::String> obj1, NN<Text::String> obj2) const;
-		virtual IntOS SortedIndexOfC(Text::CStringNN val) const;
-		UIntOS IndexOfC(Text::CStringNN val) const;
+		virtual IntOS SortedIndexOfC(Text::CStringZ val) const;
+		UIntOS IndexOfC(Text::CStringNZ val) const;
 
 		NN<Text::String> JoinString() const;
 		NN<Text::String> JoinString(Text::CStringNN s) const;

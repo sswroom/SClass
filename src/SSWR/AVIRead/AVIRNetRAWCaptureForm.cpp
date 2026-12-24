@@ -19,7 +19,7 @@ void __stdcall SSWR::AVIRead::AVIRNetRAWCaptureForm::OnAutoGenClicked(AnyType us
 	sptr = Text::StrInt64(sptr, dt.ToTicks());
 	*sptr++ = '.';
 	sptr = Net::RAWCapture::FileFormatGetExt(format).ConcatTo(sptr);
-	me->txtFileName->SetText(CSTRP(sbuff, sptr));
+	me->txtFileName->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRNetRAWCaptureForm::OnBrowseClicked(AnyType userObj)
@@ -90,7 +90,7 @@ void __stdcall SSWR::AVIRead::AVIRNetRAWCaptureForm::OnTimerTick(AnyType userObj
 		{
 			me->currCnt = val;
 			sptr = Text::StrUInt64(sbuff, val);
-			me->txtPacketCnt->SetText(CSTRP(sbuff, sptr));
+			me->txtPacketCnt->SetText(CSTRZP(sbuff, sptr));
 		}
 
 		val = capture->GetDataSize();
@@ -98,7 +98,7 @@ void __stdcall SSWR::AVIRead::AVIRNetRAWCaptureForm::OnTimerTick(AnyType userObj
 		{
 			me->currDataSize = val;
 			sptr = Text::StrUInt64(sbuff, val);
-			me->txtDataSize->SetText(CSTRP(sbuff, sptr));
+			me->txtDataSize->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 }
@@ -172,7 +172,7 @@ SSWR::AVIRead::AVIRNetRAWCaptureForm::AVIRNetRAWCaptureForm(Optional<UI::GUIClie
 			if (ip == 0)
 				break;
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-			this->cboIP->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)ip);
+			this->cboIP->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)ip);
 			k++;
 		}
 		connInfo.Delete();

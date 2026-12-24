@@ -80,7 +80,7 @@ Map::OSM::OSMLocalTileMap::OSMLocalTileMap(NN<IO::PackageFile> pkgFile)
 		Bool xNeedDelete;
 		NN<IO::PackageFile> xPkg;
 		sptr = Text::StrUIntOS(sbuff, this->maxLevel);
-		if (pkgFile->GetItemPack((UIntOS)pkgFile->GetItemIndex(CSTRP(sbuff, sptr)), xNeedDelete).SetTo(xPkg))
+		if (pkgFile->GetItemPack((UIntOS)pkgFile->GetItemIndex(CSTRZP(sbuff, sptr)), xNeedDelete).SetTo(xPkg))
 		{
 			i = 0;
 			j = xPkg->GetCount();
@@ -114,7 +114,7 @@ Map::OSM::OSMLocalTileMap::OSMLocalTileMap(NN<IO::PackageFile> pkgFile)
 				Bool yNeedDelete;
 				NN<IO::PackageFile> yPkg;
 				sptr = Text::StrUInt32(sbuff, minXBlk);
-				if (xPkg->GetItemPack((UIntOS)xPkg->GetItemIndex(CSTRP(sbuff, sptr)), yNeedDelete).SetTo(yPkg))
+				if (xPkg->GetItemPack((UIntOS)xPkg->GetItemIndex(CSTRZP(sbuff, sptr)), yNeedDelete).SetTo(yPkg))
 				{
 					i = yPkg->GetCount();
 					while (i-- > 0)
@@ -420,15 +420,15 @@ Optional<IO::StreamData> Map::OSM::OSMLocalTileMap::LoadTileImageData(UIntOS lev
 	NN<IO::PackageFile> yPkg;
 	fd = nullptr;
 	sptr = Text::StrUIntOS(sbuff, level);
-	if (this->pkgFile->GetItemPack((UIntOS)this->pkgFile->GetItemIndex(CSTRP(sbuff, sptr)), xNeedDelete).SetTo(xPkg))
+	if (this->pkgFile->GetItemPack((UIntOS)this->pkgFile->GetItemIndex(CSTRZP(sbuff, sptr)), xNeedDelete).SetTo(xPkg))
 	{
 		sptr = Text::StrInt32(sbuff, tileId.x);
-		if (xPkg->GetItemPack((UIntOS)xPkg->GetItemIndex(CSTRP(sbuff, sptr)), yNeedDelete).SetTo(yPkg))
+		if (xPkg->GetItemPack((UIntOS)xPkg->GetItemIndex(CSTRZP(sbuff, sptr)), yNeedDelete).SetTo(yPkg))
 		{
 			sptr = Text::StrInt32(sbuff, tileId.y);
 			*sptr++ = '.';
 			sptr = this->fmt->ConcatTo(sptr);
-			fd = yPkg->GetItemStmDataNew((UIntOS)yPkg->GetItemIndex(CSTRP(sbuff, sptr)));
+			fd = yPkg->GetItemStmDataNew((UIntOS)yPkg->GetItemIndex(CSTRZP(sbuff, sptr)));
 			if (!fd.IsNull())
 			{
 				if (format.IsNotNull())

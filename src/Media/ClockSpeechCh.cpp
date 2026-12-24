@@ -65,7 +65,7 @@ Media::AudioSource *Media::ClockSpeechCh::GetSpeech(NN<Data::DateTime> time)
 			sptr = Text::StrConcatC(sbuff, UTF8STRC("Num"));
 			sptr = Text::StrInt32(sptr, hour);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(".wav"));
-			AppendWAV(source, parser, CSTRP(sbuff, sptr));
+			AppendWAV(source, parser, CSTRZP(sbuff, sptr));
 		}
 	}
 	else if (hour == 2)
@@ -77,7 +77,7 @@ Media::AudioSource *Media::ClockSpeechCh::GetSpeech(NN<Data::DateTime> time)
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("Num"));
 		sptr = Text::StrInt32(sptr, hour);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".wav"));
-		AppendWAV(source, parser, CSTRP(sbuff, sptr));
+		AppendWAV(source, parser, CSTRZP(sbuff, sptr));
 	}
 	AppendWAV(source, parser, CSTR("Hour.wav"));
 	if (minute)
@@ -89,7 +89,7 @@ Media::AudioSource *Media::ClockSpeechCh::GetSpeech(NN<Data::DateTime> time)
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Num"));
 				sptr = Text::StrInt32(sptr, minute / 10);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".wav"));
-				AppendWAV(source, parser, CSTRP(sbuff, sptr));
+				AppendWAV(source, parser, CSTRZP(sbuff, sptr));
 			}
 			AppendWAV(source, parser, CSTR("Num10.wav"));
 			minute = minute % 10;
@@ -98,7 +98,7 @@ Media::AudioSource *Media::ClockSpeechCh::GetSpeech(NN<Data::DateTime> time)
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("Num"));
 				sptr = Text::StrInt32(sptr, minute);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".wav"));
-				AppendWAV(source, parser, CSTRP(sbuff, sptr));
+				AppendWAV(source, parser, CSTRZP(sbuff, sptr));
 			}
 		}
 		else
@@ -107,7 +107,7 @@ Media::AudioSource *Media::ClockSpeechCh::GetSpeech(NN<Data::DateTime> time)
 			sptr = Text::StrConcatC(sbuff, UTF8STRC("Num"));
 			sptr = Text::StrInt32(sptr, minute);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(".wav"));
-			AppendWAV(source, parser, CSTRP(sbuff, sptr));
+			AppendWAV(source, parser, CSTRZP(sbuff, sptr));
 		}
 		AppendWAV(source, parser, CSTR("Minute.wav"));
 	}

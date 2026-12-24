@@ -15,7 +15,7 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnTimerTick(AnyType userObj)
 	{
 		me->currServer = ip;
 		sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-		me->txtDNSServer->SetText(CSTRP(sbuff, sptr));
+		me->txtDNSServer->SetText(CSTRZP(sbuff, sptr));
 	}
 
 	if (me->proxy->IsReqListv4Chg())
@@ -81,7 +81,7 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnTimerTick(AnyType userObj)
 		{
 			target = targetList.GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, target->ip);
-			me->lbTarget->AddItem(CSTRP(sbuff, sptr), target);
+			me->lbTarget->AddItem(CSTRZP(sbuff, sptr), target);
 			if (me->currTarget == target.Ptr())
 			{
 				me->lbTarget->SetSelectedIndex(i);
@@ -108,7 +108,7 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnTimerTick(AnyType userObj)
 		{
 			cli = me->cliInfos.GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetAddrName(sbuff, cli->addr).Or(sbuff);
-			me->lbClientIP->AddItem(CSTRP(sbuff, sptr), cli);
+			me->lbClientIP->AddItem(CSTRZP(sbuff, sptr), cli);
 			i++;
 		}
 		mutUsage.EndUse();
@@ -152,9 +152,9 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnV4ReqSelChg(AnyType userObj)
 			}
 			reqTime.ToLocalTime();
 			sptr = reqTime.ToString(sbuff);
-			me->txtV4RequestTime->SetText(CSTRP(sbuff, sptr));
+			me->txtV4RequestTime->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ttl);
-			me->txtV4RequestTTL->SetText(CSTRP(sbuff, sptr));
+			me->txtV4RequestTTL->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -175,11 +175,11 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnV4AnsSelChg(AnyType userObj)
 		Data::DateTime t;
 		me->txtV4AnsName->SetText(ans->name->ToCString());
 		sptr = Text::StrInt32(sbuff, ans->recType);
-		me->txtV4AnsType->SetText(CSTRP(sbuff, sptr));
+		me->txtV4AnsType->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, ans->recClass);
-		me->txtV4AnsClass->SetText(CSTRP(sbuff, sptr));
+		me->txtV4AnsClass->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ans->ttl);
-		me->txtV4AnsTTL->SetText(CSTRP(sbuff, sptr));
+		me->txtV4AnsTTL->SetText(CSTRZP(sbuff, sptr));
 		if (ans->rd.SetTo(s))
 		{
 			me->txtV4AnsRD->SetText(s->ToCString());
@@ -236,9 +236,9 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnV6ReqSelChg(AnyType userObj)
 			}
 			reqTime.ToLocalTime();
 			sptr = reqTime.ToString(sbuff);
-			me->txtV6RequestTime->SetText(CSTRP(sbuff, sptr));
+			me->txtV6RequestTime->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ttl);
-			me->txtV6RequestTTL->SetText(CSTRP(sbuff, sptr));
+			me->txtV6RequestTTL->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -259,11 +259,11 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnV6AnsSelChg(AnyType userObj)
 		Data::DateTime t;
 		me->txtV6AnsName->SetText(ans->name->ToCString());
 		sptr = Text::StrInt32(sbuff, ans->recType);
-		me->txtV6AnsType->SetText(CSTRP(sbuff, sptr));
+		me->txtV6AnsType->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, ans->recClass);
-		me->txtV6AnsClass->SetText(CSTRP(sbuff, sptr));
+		me->txtV6AnsClass->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ans->ttl);
-		me->txtV6AnsTTL->SetText(CSTRP(sbuff, sptr));
+		me->txtV6AnsTTL->SetText(CSTRZP(sbuff, sptr));
 		if (ans->rd.SetTo(s))
 		{
 			me->txtV6AnsRD->SetText(s->ToCString());
@@ -320,9 +320,9 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnOthReqSelChg(AnyType userObj)
 			}
 			reqTime.ToLocalTime();
 			sptr = reqTime.ToString(sbuff);
-			me->txtOthRequestTime->SetText(CSTRP(sbuff, sptr));
+			me->txtOthRequestTime->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ttl);
-			me->txtOthRequestTTL->SetText(CSTRP(sbuff, sptr));
+			me->txtOthRequestTTL->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -343,11 +343,11 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnOthAnsSelChg(AnyType userObj)
 		Data::DateTime t;
 		me->txtOthAnsName->SetText(ans->name->ToCString());
 		sptr = Text::StrInt32(sbuff, ans->recType);
-		me->txtOthAnsType->SetText(CSTRP(sbuff, sptr));
+		me->txtOthAnsType->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, ans->recClass);
-		me->txtOthAnsClass->SetText(CSTRP(sbuff, sptr));
+		me->txtOthAnsClass->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ans->ttl);
-		me->txtOthAnsTTL->SetText(CSTRP(sbuff, sptr));
+		me->txtOthAnsTTL->SetText(CSTRZP(sbuff, sptr));
 		if (ans->rd.SetTo(s))
 		{
 			me->txtOthAnsRD->SetText(s->ToCString());
@@ -381,7 +381,7 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnTargetSelChg(AnyType userObj)
 		UIntOS j;
 		if (rec->GetNetworkName(sbuff).SetTo(sptr))
 		{
-			me->txtTargetName->SetText(CSTRP(sbuff, sptr));
+			me->txtTargetName->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -389,7 +389,7 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnTargetSelChg(AnyType userObj)
 		}
 		if (rec->GetCountryCode(sbuff).SetTo(sptr))
 		{
-			me->txtTargetCountry->SetText(CSTRP(sbuff, sptr));
+			me->txtTargetCountry->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -547,9 +547,9 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnSReqSelChg(AnyType userObj)
 			}
 			reqTime.ToLocalTime();
 			sptr = reqTime.ToString(sbuff);
-			me->txtSRequestTime->SetText(CSTRP(sbuff, sptr));
+			me->txtSRequestTime->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ttl);
-			me->txtSRequestTTL->SetText(CSTRP(sbuff, sptr));
+			me->txtSRequestTTL->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -570,11 +570,11 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnSAnsSelChg(AnyType userObj)
 		Data::DateTime t;
 		me->txtSAnsName->SetText(ans->name->ToCString());
 		sptr = Text::StrInt32(sbuff, ans->recType);
-		me->txtSAnsType->SetText(CSTRP(sbuff, sptr));
+		me->txtSAnsType->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, ans->recClass);
-		me->txtSAnsClass->SetText(CSTRP(sbuff, sptr));
+		me->txtSAnsClass->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ans->ttl);
-		me->txtSAnsTTL->SetText(CSTRP(sbuff, sptr));
+		me->txtSAnsTTL->SetText(CSTRZP(sbuff, sptr));
 		if (ans->rd.SetTo(s))
 		{
 			me->txtSAnsRD->SetText(s->ToCString());
@@ -619,9 +619,9 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnClientSelChg(AnyType userObj)
 			sptr = Text::StrConcatC(sptr, UTF8STRC("-"));
 			sptr = Text::StrInt32(sptr, hInfo->hour);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(":00"));
-			j = me->lvClient->AddItem(CSTRP(sbuff, sptr), 0);
+			j = me->lvClient->AddItem(CSTRZP(sbuff, sptr), 0);
 			sptr = Text::StrInt64(sbuff, hInfo->reqCount);
-			me->lvClient->SetSubItem(j, 1, CSTRP(sbuff, sptr));
+			me->lvClient->SetSubItem(j, 1, CSTRZP(sbuff, sptr));
 		}
 	}
 }
@@ -738,7 +738,7 @@ void SSWR::AVIRead::AVIRDNSProxyForm::UpdateDNSList()
 	{
 		ip = ipList.GetItem(i);
 		sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-		this->lbDNSList->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)ip);
+		this->lbDNSList->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)ip);
 		i++;
 	}
 }
@@ -1101,7 +1101,7 @@ SSWR::AVIRead::AVIRDNSProxyForm::AVIRDNSProxyForm(Optional<UI::GUIClientControl>
 	this->AddTimer(1000, OnTimerTick, this);
 	UInt32 svrIP = this->proxy->GetServerIP();
 	sptr = Net::SocketUtil::GetIPv4Name(sbuff, svrIP);
-	this->txtDNSServer2->SetText(CSTRP(sbuff, sptr));
+	this->txtDNSServer2->SetText(CSTRZP(sbuff, sptr));
 
 	this->UpdateDNSList();
 }

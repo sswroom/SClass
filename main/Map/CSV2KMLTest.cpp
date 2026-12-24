@@ -31,18 +31,18 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("GPS/"));
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("temp*.csv"));
 	clk->Start();
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, nullptr, pt, nullptr).SetTo(sptr2))
 		{
-			NEW_CLASSNN(fd, IO::StmData::FileData(CSTRP(sbuff, sptr2), false));
+			NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(sbuff, sptr2), false));
 			NN<IO::ParsedObject> pobj;
 			if (parser->ParseFile(fd, nullptr, IO::ParserType::Unknown).SetTo(pobj))
 			{
 				NN<IO::FileStream> fs;
 				sptr2 = IO::Path::ReplaceExt(sptr, UTF8STRC("kml"));
-				NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
-				exporter->ExportFile(fs, CSTRP(sbuff, sptr2), pobj, nullptr);
+				NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+				exporter->ExportFile(fs, CSTRZP(sbuff, sptr2), pobj, nullptr);
 				fs.Delete();
 				pobj.Delete();
 			}
@@ -53,7 +53,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Double t1 = clk->GetTimeDiff();
 
 	sptr = Text::StrConcatC(Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("Time used: ")), Double2Int32(t1 * 1000)), UTF8STRC(" ms"));
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 
 	console.Delete();
 	exporter.Delete();

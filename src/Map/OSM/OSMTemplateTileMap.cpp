@@ -81,11 +81,11 @@ Bool Map::OSM::OSMTemplateTileMap::GetTileImageURL(NN<Text::StringBuilderUTF8> s
 	{
 		sb->Append(s);
 		tmpPtr = Text::StrUIntOS(tmpBuff, level);
-		sb->ReplaceStr(CSTR("{z}"), CSTRP(tmpBuff, tmpPtr));
+		sb->ReplaceStr(CSTR("{z}"), CSTRZP(tmpBuff, tmpPtr));
 		tmpPtr = Text::StrIntOS(tmpBuff, tileId.x);
-		sb->ReplaceStr(CSTR("{x}"), CSTRP(tmpBuff, tmpPtr));
+		sb->ReplaceStr(CSTR("{x}"), CSTRZP(tmpBuff, tmpPtr));
 		tmpPtr = Text::StrIntOS(tmpBuff, tileId.y);
-		sb->ReplaceStr(CSTR("{y}"), CSTRP(tmpBuff, tmpPtr));
+		sb->ReplaceStr(CSTR("{y}"), CSTRZP(tmpBuff, tmpPtr));
 		return true;
 	}
 	else

@@ -20,7 +20,7 @@ void SSWR::OrganMgr::OrganTripForm::UpdateList()
 	{
 		trip = tripList->GetItemNoCheck(i);
 		sptr = trip->ToString(sbuff);
-		this->lbTrips->AddItem(CSTRP(sbuff, sptr), trip);
+		this->lbTrips->AddItem(CSTRZP(sbuff, sptr), trip);
 		i++;
 	}
 	this->updating = false;
@@ -94,7 +94,7 @@ void __stdcall SSWR::OrganMgr::OrganTripForm::OnAddClicked(AnyType userObj)
 			NN<Location> loc;
 			if (me->env->LocationGet(t->locId).SetTo(loc))
 				sptr = loc->cname->ConcatTo(sptr);
-			me->ui->ShowMsgOK(CSTRP(sbuff, sptr), me->env->GetLang(CSTR("TripFormTitle")), me);
+			me->ui->ShowMsgOK(CSTRZP(sbuff, sptr), me->env->GetLang(CSTR("TripFormTitle")), me);
 			return;
 		}
 		if (t->fromDate > ifrDate)

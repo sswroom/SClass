@@ -123,7 +123,7 @@ Bool Net::FTPConn::SendUser(UnsafeArray<const UTF8Char> userName)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("USER ")), userName);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	return code == 331;
 }
@@ -134,7 +134,7 @@ Bool Net::FTPConn::SendPassword(UnsafeArray<const UTF8Char> password)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("PASS ")), password);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	return code == 230;
 }
@@ -145,7 +145,7 @@ Bool Net::FTPConn::ChangeDirectory(UnsafeArray<const UTF8Char> dir)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("CWD ")), dir);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	return code == 250;
 }
@@ -156,7 +156,7 @@ Bool Net::FTPConn::MakeDirectory(UnsafeArray<const UTF8Char> dir)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("MKD ")), dir);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	return code == 257;
 }
@@ -167,7 +167,7 @@ Bool Net::FTPConn::RemoveDirectory(UnsafeArray<const UTF8Char> dir)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("RMD ")), dir);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	return code == 250;
 }
@@ -179,7 +179,7 @@ Bool Net::FTPConn::GetFileSize(UnsafeArray<const UTF8Char> fileName, OutParam<UI
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("SIZE ")), fileName);
 	this->msgRet = sbuff;
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	if (code == 213)
 	{
@@ -199,7 +199,7 @@ Bool Net::FTPConn::GetFileModTime(UnsafeArray<const UTF8Char> fileName, NN<Data:
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("MDTM ")), fileName);
 	this->msgRet = sbuff;
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	if (code == 213)
 	{
@@ -316,7 +316,7 @@ Bool Net::FTPConn::ChangeActiveMode(UInt32 ip, UInt16 port)
 	sptr = Text::StrConcatC(sptr, UTF8STRC(","));
 	sptr = Text::StrUInt16(sptr, buff[4]);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	return code == 200;
 }
@@ -327,7 +327,7 @@ Bool Net::FTPConn::ResumeTransferPos(UInt64 pos)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUInt64(Text::StrConcatC(sbuff, UTF8STRC("REST ")), pos);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	return code == 200;
 }
@@ -338,7 +338,7 @@ Bool Net::FTPConn::GetFile(UnsafeArray<const UTF8Char> fileName)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("RETR ")), fileName);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	return code == 150;
 }
@@ -349,13 +349,13 @@ Bool Net::FTPConn::RenameFile(UnsafeArray<const UTF8Char> fromFile, UnsafeArray<
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("RNFR ")), fromFile);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	Int32 code = WaitForResult();
 	if (code != 350)
 		return false;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("RNTO ")), toFile);
 	this->statusChg = false;
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	code = WaitForResult();
 	return code == 250;
 }

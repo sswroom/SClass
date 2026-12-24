@@ -395,7 +395,7 @@ Optional<DB::DBReader> DB::ReadingDBTool::ExecuteReader(Text::CStringNN sqlCmd)
 			ptr = Text::StrInt32(ptr, (Int32)t2.DiffMS(t1));
 			ptr = Text::StrConcatC(ptr, UTF8STRC(", t2 = "));
 			ptr = Text::StrInt32(ptr, (Int32)t3.DiffMS(t2));
-			AddLogMsgC(CSTRP(buff, ptr), IO::LogHandler::LogLevel::Command);
+			AddLogMsgC(CSTRZP(buff, ptr), IO::LogHandler::LogLevel::Command);
 		}
 		readerCnt += 1;
 		readerFail = 0;
@@ -605,7 +605,7 @@ Optional<DB::DBReader> DB::ReadingDBTool::QueryTableData(Text::CString schemaNam
 			ptr = Text::StrInt32(ptr, (Int32)t2.DiffMS(t1));
 			ptr = Text::StrConcatC(ptr, UTF8STRC(", t2 = "));
 			ptr = Text::StrInt32(ptr, (Int32)t3.DiffMS(t2));
-			AddLogMsgC(CSTRP(buff, ptr), IO::LogHandler::LogLevel::Command);
+			AddLogMsgC(CSTRZP(buff, ptr), IO::LogHandler::LogLevel::Command);
 		}
 		readerCnt += 1;
 		readerFail = 0;
@@ -938,7 +938,7 @@ Bool DB::ReadingDBTool::ChangeDatabase(Text::CStringNN databaseName)
 	{
 		UnsafeArray<UTF8Char> sptr = this->DBColUTF8(Text::StrConcatC(sbuff, UTF8STRC("use ")), databaseName.v);
 		NN<DB::DBReader> r;
-		if (this->ExecuteReader(CSTRP(sbuff, sptr)).SetTo(r))
+		if (this->ExecuteReader(CSTRZP(sbuff, sptr)).SetTo(r))
 		{
 			IntOS rowChg = r->GetRowChanged();
 			this->CloseReader(r);
@@ -959,7 +959,7 @@ Bool DB::ReadingDBTool::ChangeDatabase(Text::CStringNN databaseName)
 	{
 		UnsafeArray<UTF8Char> sptr = this->DBColUTF8(Text::StrConcatC(sbuff, UTF8STRC("use ")), databaseName.v);
 		NN<DB::DBReader> r;
-		if (this->ExecuteReader(CSTRP(sbuff, sptr)).SetTo(r))
+		if (this->ExecuteReader(CSTRZP(sbuff, sptr)).SetTo(r))
 		{
 			IntOS rowChg = r->GetRowChanged();
 			this->CloseReader(r);
@@ -1004,7 +1004,7 @@ Bool DB::ReadingDBTool::ChangeDatabase(Text::CStringNN databaseName)
 		}
 		UnsafeArray<UTF8Char> sptr = this->DBStrUTF8(Text::StrConcatC(sbuff, UTF8STRC("SET search_path = ")), databaseName.v);
 		NN<DB::DBReader> r;
-		if (this->ExecuteReader(CSTRP(sbuff, sptr)).SetTo(r))
+		if (this->ExecuteReader(CSTRZP(sbuff, sptr)).SetTo(r))
 		{
 			IntOS rowChg = r->GetRowChanged();
 			this->CloseReader(r);

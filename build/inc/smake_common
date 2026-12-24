@@ -64,8 +64,10 @@ test:
 @TestGLTFParser
 @TestOSGBParser
 @TestOBJParser
+@TestIFCParser
 @TestSQLParser
 @TestOrganWebPhoto
+@TestPathW
 @TestJSONBuilder
 @TestMDTableBuilder
 @TestMyString
@@ -1289,6 +1291,9 @@ TestGLTFParser:
 TestOBJParser:
 @TestOBJParser.o
 @ConsoleStartup.o
+TestIFCParser:
+@TestIFCParser.o
+@ConsoleStartup.o
 TestOSGBParser:
 @TestOSGBParser.o
 @ConsoleStartup.o
@@ -1297,6 +1302,9 @@ TestSQLParser:
 @ConsoleStartup.o
 TestOrganWebPhoto:
 @TestOrganWebPhoto.o
+@ConsoleStartup.o
+TestPathW:
+@TestPathW.o
 @ConsoleStartup.o
 TestJSONBuilder:
 @TestJSONBuilder.o
@@ -1755,9 +1763,11 @@ TestDAEParser.o: ../../main/Test/Parser/TestDAEParser.cpp
 TestFBXParser.o: ../../main/Test/Parser/TestFBXParser.cpp
 TestGLTFParser.o: ../../main/Test/Parser/TestGLTFParser.cpp
 TestOBJParser.o: ../../main/Test/Parser/TestOBJParser.cpp
+TestIFCParser.o: ../../main/Test/Parser/TestIFCParser.cpp
 TestOSGBParser.o: ../../main/Test/Parser/TestOSGBParser.cpp
 TestSQLParser.o: ../../main/Test/Parser/TestSQLParser.cpp
 TestOrganWebPhoto.o: ../../main/Test/SSWR/TestOrganWebPhoto.cpp
+TestPathW.o: ../../main/Test/IO/TestPathW.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
 TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
 TestMDTableBuilder.o: ../../main/Test/Text/TestMDTableBuilder.cpp

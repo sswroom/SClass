@@ -130,7 +130,7 @@ void __stdcall SSWR::DownloadMonitor::DownMonMainForm::OnPasteTableClicked(AnyTy
 					if (me->core->FileGet(id, webType, mutUsage).SetTo(file))
 					{
 						sptr = Text::StrInt32(sbuff, file->id);
-						j = me->lvFiles->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)((file->webType << 24) | file->id));
+						j = me->lvFiles->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)((file->webType << 24) | file->id));
 						me->lvFiles->SetSubItem(j, 1, file->fileName);
 						changed = true;
 					}
@@ -257,7 +257,7 @@ void __stdcall SSWR::DownloadMonitor::DownMonMainForm::OnPasteHTMLClicked(AnyTyp
 							if (me->core->FileGet(id, 3, mutUsage).SetTo(file))
 							{
 								sptr = Text::StrInt32(sbuff, file->id);
-								j = me->lvFiles->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)((file->webType << 24) | file->id));
+								j = me->lvFiles->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)((file->webType << 24) | file->id));
 								me->lvFiles->SetSubItem(j, 1, file->fileName);
 								changed = true;
 							}
@@ -403,7 +403,7 @@ void __stdcall SSWR::DownloadMonitor::DownMonMainForm::OnWebUpdateClicked(AnyTyp
 				if (me->core->FileGet(item->id, webType, mutUsage).SetTo(file))
 				{
 					sptr = Text::StrInt32(UARR(sbuff), file->id);
-					j = me->lvFiles->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)((file->webType << 24) | file->id));
+					j = me->lvFiles->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)((file->webType << 24) | file->id));
 					me->lvFiles->SetSubItem(j, 1, file->fileName);
 					changed = true;
 				}
@@ -431,7 +431,7 @@ void __stdcall SSWR::DownloadMonitor::DownMonMainForm::On30MinutesClicked(AnyTyp
 	me->alarmTime = dt.ToTicks();
 	me->alarmSet = true;
 	sptr = dt.ToString(sbuff, "HH:mm:ss.fff");
-	me->lblAlarm->SetText(CSTRP(sbuff, sptr));
+	me->lblAlarm->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::DownloadMonitor::DownMonMainForm::OnFileEnd(AnyType userObj, Int32 fileId, Int32 webType)
@@ -529,7 +529,7 @@ void SSWR::DownloadMonitor::DownMonMainForm::LoadList()
 					if (this->core->FileGet(id, webType, mutUsage).SetTo(file))
 					{
 						sptr = Text::StrInt32(UARR(sbuff), file->id);
-						i = this->lvFiles->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)((file->webType << 24) | file->id));
+						i = this->lvFiles->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)((file->webType << 24) | file->id));
 						this->lvFiles->SetSubItem(i, 1, file->fileName);
 					}
 				}

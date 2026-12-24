@@ -424,7 +424,7 @@ void TestBinaryRead(NN<DB::DBTool> db)
 		{
 			rowCnt++;
 			sptr = Text::StrConcatC(Text::StrUIntOS(sbuff, rowCnt), UTF8STRC(" rows read"));
-			console->WriteLine(CSTRP(sbuff, sptr));
+			console->WriteLine(CSTRZP(sbuff, sptr));
 		}
 		conn->CloseReader(r);*/
 	}
@@ -456,9 +456,9 @@ void TempTest(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<I
 			while (r->ReadNext())
 			{
 				sptr = r->GetTimestamp(1).ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				console->WriteLine(CSTRP(sbuff, sptr));
+				console->WriteLine(CSTRZP(sbuff, sptr));
 				sptr = r->GetTimestamp(2).ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				console->WriteLine(CSTRP(sbuff, sptr));
+				console->WriteLine(CSTRZP(sbuff, sptr));
 			}
 			db->CloseReader(r);
 		}

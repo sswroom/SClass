@@ -197,7 +197,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 		while (true)
 		{
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.2.1.2.2.1.6.")), i);
-			err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //sysLocation
+			err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //sysLocation
 			if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 			{
 				item = itemList.GetItemNoCheck(0);
@@ -344,7 +344,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 					while (i < (UInt32)slotCnt)
 					{
 						sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.24681.1.4.1.1.1.1.5.2.1.6.")), i);
-						err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //diskTemperature
+						err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //diskTemperature
 						if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 						{
 							item = itemList.GetItemNoCheck(0);
@@ -353,7 +353,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 								reading = MemAllocNN(ReadingInfo);
 								reading->name = Text::String::NewEmpty();
 								reading->index = 4 + i;
-								reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRP(sbuff, sptr), reading->objId);
+								reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRZP(sbuff, sptr), reading->objId);
 								reading->mulVal = 1.0;
 								reading->invVal = -1;
 								reading->readingType = SSWR::SMonitor::SAnalogSensor::RT_TEMPERATURE;
@@ -366,7 +366,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 								sb.AppendC(UTF8STRC("Disk "));
 								sb.AppendUIntOS(i);
 								sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.24681.1.4.1.1.1.1.5.2.1.8.")), i);
-								err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //diskModel
+								err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //diskModel
 								if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 								{
 									item = itemList.GetItemNoCheck(0);
@@ -380,7 +380,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 								reading->name = Text::String::New(sb.ToString(), sb.GetLength());
 
 								sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.24681.1.4.1.1.1.1.5.2.1.2.")), i);
-								err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //diskID
+								err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //diskID
 								if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 								{
 									item = itemList.GetItemNoCheck(0);
@@ -445,7 +445,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 						while (true)
 						{
 							sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.6574.2.1.1.6.")), i);
-							err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //diskTemperature
+							err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //diskTemperature
 							if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 							{
 								item = itemList.GetItemNoCheck(0);
@@ -454,7 +454,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									reading = MemAllocNN(ReadingInfo);
 									reading->name = Text::String::NewEmpty();
 									reading->index = 4 + i;
-									reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRP(sbuff, sptr), reading->objId);
+									reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRZP(sbuff, sptr), reading->objId);
 									reading->mulVal = 1.0;
 									reading->invVal = 0;
 									reading->readingType = SSWR::SMonitor::SAnalogSensor::RT_TEMPERATURE;
@@ -465,7 +465,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 
 									sb.ClearStr();
 									sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.6574.2.1.1.2.")), i);
-									err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //diskID
+									err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //diskID
 									if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 									{
 										item = itemList.GetItemNoCheck(0);
@@ -489,7 +489,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									FreeAllItems(itemList);
 
 									sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.6574.2.1.1.3.")), i);
-									err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //diskModel
+									err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //diskModel
 									if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 									{
 										item = itemList.GetItemNoCheck(0);
@@ -541,7 +541,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 					while (true)
 					{
 						sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.1602.1.11.2.1.1.3.")), i);
-						err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //
+						err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //
 						if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 						{
 							item = itemList.GetItemNoCheck(0);
@@ -550,7 +550,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 								reading = MemAllocNN(ReadingInfo);
 								reading->name = Text::String::NewEmpty();
 								reading->index = i - 1;
-								reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRP(sbuff, sptr), reading->objId);
+								reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRZP(sbuff, sptr), reading->objId);
 								reading->mulVal = 1.0;
 								reading->invVal = -1;
 								reading->readingType = SSWR::SMonitor::SAnalogSensor::RT_COUNT;
@@ -560,7 +560,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 								FreeAllItems(itemList);
 
 								sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.1602.1.11.2.1.1.2.")), i);
-								err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList);
+								err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList);
 								if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 								{
 									item = itemList.GetItemNoCheck(0);
@@ -633,7 +633,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 					while (true)
 					{
 						sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.3854.1.2.2.1.16.1.5.")), i);
-						err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //
+						err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //
 						if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 						{
 							item = itemList.GetItemNoCheck(0);
@@ -645,7 +645,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									reading = MemAllocNN(ReadingInfo);
 									reading->name = Text::String::NewEmpty();
 									reading->index = i;
-									reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRP(sbuff, sptr), reading->objId);
+									reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRZP(sbuff, sptr), reading->objId);
 									reading->mulVal = 0.1;
 									reading->invVal = -512;
 									reading->readingType = SSWR::SMonitor::SAnalogSensor::RT_TEMPERATURE;
@@ -654,7 +654,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									agent->readingList.Add(reading);
 									FreeAllItems(itemList);
 
-									err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList);
+									err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList);
 									if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 									{
 										item = itemList.GetItemNoCheck(0);
@@ -667,7 +667,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									FreeAllItems(itemList);
 
 									sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.3854.1.2.2.1.16.1.1.")), i);
-									err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList);
+									err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList);
 									if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 									{
 										item = itemList.GetItemNoCheck(0);
@@ -699,7 +699,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 					while (true)
 					{
 						sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.3854.1.2.2.1.17.1.5.")), i);
-						err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //
+						err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //
 						if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 						{
 							item = itemList.GetItemNoCheck(0);
@@ -711,7 +711,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									reading = MemAllocNN(ReadingInfo);
 									reading->name = Text::String::NewEmpty();
 									reading->index = i;
-									reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRP(sbuff, sptr), reading->objId);
+									reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRZP(sbuff, sptr), reading->objId);
 									reading->mulVal = 1.0;
 									reading->invVal = -1;
 									reading->readingType = SSWR::SMonitor::SAnalogSensor::RT_RHUMIDITY;
@@ -720,7 +720,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									agent->readingList.Add(reading);
 									FreeAllItems(itemList);
 
-									err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList);
+									err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList);
 									if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 									{
 										item = itemList.GetItemNoCheck(0);
@@ -733,7 +733,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									FreeAllItems(itemList);
 
 									sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.3854.1.2.2.1.17.1.1.")), i);
-									err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList);
+									err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList);
 									if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 									{
 										item = itemList.GetItemNoCheck(0);
@@ -765,7 +765,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 					while (true)
 					{
 						sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.3854.1.2.2.1.18.1.4.")), i);
-						err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList); //
+						err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList); //
 						if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 						{
 							item = itemList.GetItemNoCheck(0);
@@ -777,7 +777,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									reading = MemAllocNN(ReadingInfo);
 									reading->name = Text::String::NewEmpty();
 									reading->index = i;
-									reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRP(sbuff, sptr), reading->objId);
+									reading->objIdLen = Net::ASN1Util::OIDText2PDU(CSTRZP(sbuff, sptr), reading->objId);
 									reading->mulVal = 1.0;
 									reading->invVal = -1;
 									reading->readingType = SSWR::SMonitor::SAnalogSensor::RT_ONOFF;
@@ -786,7 +786,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									agent->readingList.Add(reading);
 									FreeAllItems(itemList);
 
-									err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList);
+									err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList);
 									if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 									{
 										item = itemList.GetItemNoCheck(0);
@@ -799,7 +799,7 @@ Optional<Net::SNMPManager::AgentInfo> Net::SNMPManager::AddAgent(NN<const Net::S
 									FreeAllItems(itemList);
 
 									sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("1.3.6.1.4.1.3854.1.2.2.1.18.1.1.")), i);
-									err = this->cli->V1GetRequest(addr, community, CSTRP(sbuff, sptr), itemList);
+									err = this->cli->V1GetRequest(addr, community, CSTRZP(sbuff, sptr), itemList);
 									if (err == Net::SNMPUtil::ES_NOERROR && itemList.GetCount() == 1)
 									{
 										item = itemList.GetItemNoCheck(0);

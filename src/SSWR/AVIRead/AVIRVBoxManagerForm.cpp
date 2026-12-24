@@ -21,7 +21,7 @@ void SSWR::AVIRead::AVIRVBoxManagerForm::UpdateVMInfo()
 		{
 			this->txtState->SetText(IO::VBoxVMInfo::StateGetName(info->GetState()));
 			sptr = info->GetStateSince().ToLocalTime().ToStringNoZone(sbuff);
-			this->txtStateSince->SetText(CSTRP(sbuff, sptr));
+			this->txtStateSince->SetText(CSTRZP(sbuff, sptr));
 			info.Delete();
 			if (needUpdate)
 			{

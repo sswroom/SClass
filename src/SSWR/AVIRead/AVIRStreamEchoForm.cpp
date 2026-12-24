@@ -49,7 +49,7 @@ void __stdcall SSWR::AVIRead::AVIRStreamEchoForm::OnTimerTick(AnyType userObj)
 		UnsafeArray<UTF8Char> sptr;
 		me->recvUpdated = false;
 		sptr = Text::StrUInt64(sbuff, me->recvCount);
-		me->txtDataSize->SetText(CSTRP(sbuff, sptr));
+		me->txtDataSize->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 

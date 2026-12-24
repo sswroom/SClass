@@ -165,7 +165,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::SHPFileAnalyse::GetFrame
 	
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(pack->fileOfst, pack->packSize));
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Packet ")), index);
-	frame->AddHeader(CSTRP(sbuff, sptr));
+	frame->AddHeader(CSTRZP(sbuff, sptr));
 
 	Data::ByteBuffer tagData(pack->packSize);
 	fd->GetRealData(pack->fileOfst, pack->packSize, tagData);

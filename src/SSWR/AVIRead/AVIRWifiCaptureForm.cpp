@@ -37,7 +37,7 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnTimerTick(AnyType userObj)
 		if (power.hasBattery)
 		{
 			sptr = Text::StrConcatC(Text::StrUInt32(sbuff, power.batteryPercent), UTF8STRC("%"));
-			me->txtBattery->SetText(CSTRP(sbuff, sptr));
+			me->txtBattery->SetText(CSTRZP(sbuff, sptr));
 			if (power.batteryPercent <= 15 && me->captureWriter.NotNull())
 			{
 				Sync::MutexUsage mutUsage(me->captureMut);
@@ -92,13 +92,13 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnTimerTick(AnyType userObj)
 	{
 		me->gpsChg = false;
 		sptr = Text::StrDouble(sbuff, me->currPos.GetLat());
-		me->txtGPSLat->SetText(CSTRP(sbuff, sptr));
+		me->txtGPSLat->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->currPos.GetLon());
-		me->txtGPSLon->SetText(CSTRP(sbuff, sptr));
+		me->txtGPSLon->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->currAlt);
-		me->txtGPSAlt->SetText(CSTRP(sbuff, sptr));
+		me->txtGPSAlt->SetText(CSTRZP(sbuff, sptr));
 		sptr = Data::Timestamp(me->currGPSTime, 0).ToStringNoZone(sbuff);
-		me->txtGPSTime->SetText(CSTRP(sbuff, sptr));
+		me->txtGPSTime->SetText(CSTRZP(sbuff, sptr));
 		if (me->currActive)
 		{
 			me->txtGPSActive->SetText(CSTR("Active"));
@@ -166,21 +166,21 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnTimerTick(AnyType userObj)
 
 					k = me->lvCurrWifi->AddItem(ssid, 0);
 					sptr = Text::StrUInt32(sbuff, bss->GetPHYId());
-					me->lvCurrWifi->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+					me->lvCurrWifi->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 					sptr = Text::StrHexBytes(sbuff, &id[0], 6, ':');
-					me->lvCurrWifi->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+					me->lvCurrWifi->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 					sptr = Text::StrInt32(sbuff, bss->GetBSSType());
 					NN<const Net::MACInfo::MACEntry> entry = Net::MACInfo::GetMAC64Info(imac);
 					me->lvCurrWifi->SetSubItem(k, 3, {entry->name, entry->nameLen});
-					me->lvCurrWifi->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+					me->lvCurrWifi->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 					sptr = Text::StrInt32(sbuff, bss->GetPHYType());
-					me->lvCurrWifi->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+					me->lvCurrWifi->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 					sptr = Text::StrDouble(sbuff, bss->GetRSSI());
-					me->lvCurrWifi->SetSubItem(k, 6, CSTRP(sbuff, sptr));
+					me->lvCurrWifi->SetSubItem(k, 6, CSTRZP(sbuff, sptr));
 					sptr = Text::StrUInt32(sbuff, bss->GetLinkQuality());
-					me->lvCurrWifi->SetSubItem(k, 7, CSTRP(sbuff, sptr));
+					me->lvCurrWifi->SetSubItem(k, 7, CSTRZP(sbuff, sptr));
 					sptr = Text::StrDouble(sbuff, bss->GetFreq());
-					me->lvCurrWifi->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+					me->lvCurrWifi->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 					if (bss->GetManuf().SetTo(s))
 						me->lvCurrWifi->SetSubItem(k, 9, s);
 					if (bss->GetModel().SetTo(s))
@@ -221,14 +221,14 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnTimerTick(AnyType userObj)
 						me->wifiLogMap.Put(imac, wifiLog);
 
 						sptr = Text::StrHexBytes(sbuff, &id[0], 6, ':');
-						k = me->lvLogWifi->InsertItem((UIntOS)me->wifiLogMap.GetIndex(imac), CSTRP(sbuff, sptr), wifiLog);
+						k = me->lvLogWifi->InsertItem((UIntOS)me->wifiLogMap.GetIndex(imac), CSTRZP(sbuff, sptr), wifiLog);
 						NN<const Net::MACInfo::MACEntry> entry = Net::MACInfo::GetMAC64Info(imac);
 						me->lvLogWifi->SetSubItem(k, 1, {entry->name, entry->nameLen});
 						me->lvLogWifi->SetSubItem(k, 2, wifiLog->ssid);
 						sptr = Text::StrInt32(sbuff, wifiLog->phyType);
-						me->lvLogWifi->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+						me->lvLogWifi->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 						sptr = Text::StrDouble(sbuff, wifiLog->freq);
-						me->lvLogWifi->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+						me->lvLogWifi->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 						if (wifiLog->manuf.SetTo(s))
 							me->lvLogWifi->SetSubItem(k, 5, s);
 						if (wifiLog->model.SetTo(s))
@@ -428,7 +428,7 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnTimerTick(AnyType userObj)
 				}
 
 				sptr = Text::StrUIntOS(sbuff, j);
-				me->txtCurrWifiCnt->SetText(CSTRP(sbuff, sptr));
+				me->txtCurrWifiCnt->SetText(CSTRZP(sbuff, sptr));
 				wlanInterf->Scan();
 
 				me->wlanScan = 10;
@@ -436,7 +436,7 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnTimerTick(AnyType userObj)
 				if (bssListUpd)
 				{
 					sptr = Text::StrUIntOS(sbuff, me->bssMap.GetCount());
-					me->txtBSSCount->SetText(CSTRP(sbuff, sptr));
+					me->txtBSSCount->SetText(CSTRZP(sbuff, sptr));
 				}
 			}
 			me->lastTimeTick = Data::DateTimeUtil::GetCurrTimeMillis();
@@ -513,14 +513,14 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnCaptureClicked(AnyType user
 		Data::DateTime dt;
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Wifi"));
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		dt.SetCurrTimeUTC();
 		sptr = dt.ToString(sptr, "yyyyMMddHHmmss");
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
 		Sync::MutexUsage mutUsage(me->captureMut);
 		NN<IO::FileStream> fs;
-		NEW_CLASSNN(fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+		NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		me->captureFS = fs;
 		if (fs->IsError())
 		{
@@ -572,7 +572,7 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnLogWifiSaveClicked(AnyType 
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
 	Bool succ = false;
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		if (!fs.IsError())
 		{
 			succ = true;
@@ -662,7 +662,7 @@ void __stdcall SSWR::AVIRead::AVIRWifiCaptureForm::OnLogWifiSaveFClicked(AnyType
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
 	Bool succ = false;
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		if (!fs.IsError())
 		{
 			succ = true;

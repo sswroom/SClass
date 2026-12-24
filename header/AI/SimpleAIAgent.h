@@ -15,14 +15,14 @@ namespace AI
 
 		static UIntOS GetUTF8PrefixLength(UnsafeArray<const UTF8Char> text, UIntOS maxLen);
 		static Bool SetArgs(NN<Data::VariObject> input, NN<Text::JSONObject> args);
-		Optional<Text::String> SendQuestion(NN<AISession> session, Text::CStringNN question);
+		Optional<Text::String> SendQuestion(NN<AISession> session, Text::CStringNZ question);
 
 	public:
-		SimpleAIAgent(NN<Net::OpenAIClient> openAI, Text::CStringNN modelName);
+		SimpleAIAgent(NN<Net::OpenAIClient> openAI, Text::CStringNZ modelName);
 		virtual ~SimpleAIAgent();
 
-		virtual NN<AISession> CreateSession(Text::CStringNN systemPrompt, Bool withTools = true) const;
-		virtual Optional<Text::String> Ask(NN<AISession> session, Text::CStringNN question);
+		virtual NN<AISession> CreateSession(Text::CStringNZ systemPrompt, Bool withTools = true) const;
+		virtual Optional<Text::String> Ask(NN<AISession> session, Text::CStringNZ question);
 		void SetMaxToolCalls(UIntOS maxToolCalls);
 	};
 }

@@ -76,7 +76,7 @@ void SSWR::AVIRead::AVIRCoordInfoForm::ShowInfo(Optional<const Math::CSys::Coord
 			Text::StringBuilderUTF8 sb;
 			Math::SROGCWKTWriter wkt;
 			sptr = wkt.WriteCSys(csys, sbuff, 0, Text::LineBreakType::CRLF);
-			this->txtWKT->SetText(CSTRP(sbuff, sptr));
+			this->txtWKT->SetText(CSTRZP(sbuff, sptr));
 			csys->ToString(sb);
 			this->txtDisp->SetText(sb.ToCString());
 			csys.Delete();
@@ -97,7 +97,7 @@ void SSWR::AVIRead::AVIRCoordInfoForm::ShowInfo(Optional<const Math::CSys::Coord
 				Math::CSys::CoordinateSystemManager::FillDatumData(datum, datumInfo, Text::CStringNN::FromPtr((const UTF8Char*)nnsrinfo->name), ee, spheroid);
 				Math::SROGCWKTWriter wkt;
 				sptr = wkt.WriteDatum(datum, sbuff, 0, Text::LineBreakType::CRLF);
-				this->txtWKT->SetText(CSTRP(sbuff, sptr));
+				this->txtWKT->SetText(CSTRZP(sbuff, sptr));
 				Math::CSys::CoordinateSystem::DatumData1ToString(datum, sb);
 				this->txtDisp->SetText(sb.ToCString());
 				return;
@@ -118,7 +118,7 @@ void SSWR::AVIRead::AVIRCoordInfoForm::ShowInfo(Optional<const Math::CSys::Coord
 			data.ellipsoid = ee;
 			Math::SROGCWKTWriter wkt;
 			sptr = wkt.WriteSpheroid(&data, sbuff, 0, Text::LineBreakType::CRLF);
-			this->txtWKT->SetText(CSTRP(sbuff, sptr));
+			this->txtWKT->SetText(CSTRZP(sbuff, sptr));
 			ee.ToString(sb);
 			this->txtDisp->SetText(sb.ToCString());
 			return;

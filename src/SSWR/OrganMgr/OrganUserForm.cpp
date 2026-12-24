@@ -42,7 +42,7 @@ void SSWR::OrganMgr::OrganUserForm::UpdateUserList()
 	{
 		user = this->userList.GetItemNoCheck(i);
 		sptr = Text::StrInt32(sbuff, user->id);
-		k = this->lvUser->AddItem(CSTRP(sbuff, sptr), user);
+		k = this->lvUser->AddItem(CSTRZP(sbuff, sptr), user);
 		this->lvUser->SetSubItem(k, 1, user->userName);
 		this->lvUser->SetSubItem(k, 2, user->watermark);
 		i++;

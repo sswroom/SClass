@@ -31,7 +31,7 @@ Optional<Text::String> DB::MySQLConn::GetConnPWD()
 	return 0;
 }*/
 
-Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif, NN<Text::String> serverName, Optional<Text::String> dbName, NN<Text::String> uid, NN<Text::String> pwd, NN<IO::LogTool> log, Text::CString logPrefix)
+Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif, NN<Text::String> serverName, Optional<Text::String> dbName, NN<Text::String> uid, NN<Text::String> pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4)
 {
 	NN<Net::MySQLTCPClient> conn;
 	NN<DB::DBTool> db;
@@ -47,7 +47,7 @@ Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif,
 		}
 		return nullptr;
 	}
-	NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, nullptr, addr, 3306, uid, pwd, dbName));
+	NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, nullptr, addr, 3306, uid, pwd, dbName, utf8mb4));
 	if (!conn->IsError())
 	{
 		NEW_CLASSNN(db, DB::DBTool(conn, true, log, logPrefix));
@@ -68,7 +68,7 @@ Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif,
 	}
 }
 
-Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNN serverName, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Text::CString logPrefix)
+Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNN serverName, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4)
 {
 	NN<Net::MySQLTCPClient> conn;
 	NN<DB::DBTool> db;
@@ -84,7 +84,7 @@ Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif,
 		}
 		return nullptr;
 	}
-	NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, nullptr, addr, 3306, uid, pwd, dbName));
+	NEW_CLASSNN(conn, Net::MySQLTCPClient(clif, nullptr, addr, 3306, uid, pwd, dbName, utf8mb4));
 	if (!conn->IsError())
 	{
 		NEW_CLASSNN(db, DB::DBTool(conn, true, log, logPrefix));

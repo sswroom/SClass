@@ -79,16 +79,16 @@ UIntOS IO::PCIInfo::GetPCIList(NN<Data::ArrayListNN<PCIInfo>> pciList)
 	clsData.dispName = CSTR("PCI Device");
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("/sys/bus/pci/devices/"));
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 		{
 			if (sptr[0] != '.')
 			{
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/vendor"));
-				clsData.vendorId = PCIInfo_ReadI16(CSTRP(sbuff, sptr3));
+				clsData.vendorId = PCIInfo_ReadI16(CSTRZP(sbuff, sptr3));
 				sptr3 = Text::StrConcatC(sptr2, UTF8STRC("/device"));
-				clsData.productId = PCIInfo_ReadI16(CSTRP(sbuff, sptr3));
+				clsData.productId = PCIInfo_ReadI16(CSTRZP(sbuff, sptr3));
 				if (clsData.vendorId != 0)
 				{
 					NEW_CLASSNN(pci, IO::PCIInfo(clsData));

@@ -110,7 +110,7 @@ void SSWR::AVIRead::AVIRImageControl::InitDir()
 	if (sptr2[-1] != IO::Path::PATH_SEPERATOR)
 		*sptr2++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr2, UTF8STRC("Cache"));
-	IO::Path::CreateDirectory(CSTRP(sbuff2, sptr2));
+	IO::Path::CreateDirectory(CSTRZP(sbuff2, sptr2));
 	*sptr2++ = IO::Path::PATH_SEPERATOR;
 
 	UIntOS i;
@@ -122,7 +122,7 @@ void SSWR::AVIRead::AVIRImageControl::InitDir()
 	Data::ICaseStringUTF8Map<ImageSetting*> imgSettMap;
 	sptr3 = Text::StrConcatC(sptr, UTF8STRC("Setting.txt"));
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
+		IO::FileStream fs(CSTRZP(sbuff, sptr3), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 		if (!fs.IsError())
 		{
 			Text::UTF8Reader reader(fs);
@@ -168,7 +168,7 @@ void SSWR::AVIRead::AVIRImageControl::InitDir()
 	}
 
 	sptr3 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr3)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr3)).SetTo(sess))
 	{
 		Media::ColorProfile srcProfile(Media::ColorProfile::CPT_SRGB);
 		Media::ColorProfile destProfile(Media::ColorProfile::CPT_SRGB);
@@ -186,7 +186,7 @@ void SSWR::AVIRead::AVIRImageControl::InitDir()
 				NN<Media::ImageList> nnimgList;
 				Sync::MutexUsage mutUsage(this->ioMut);
 				{
-					IO::StmData::FileData fd(CSTRP(sbuff, sptr3), false);
+					IO::StmData::FileData fd(CSTRZP(sbuff, sptr3), false);
 					imgList = Optional<Media::ImageList>::ConvertFrom(parsers->ParseFileType(fd, IO::ParserType::ImageList));
 				}
 				mutUsage.EndUse();
@@ -205,12 +205,12 @@ void SSWR::AVIRead::AVIRImageControl::InitDir()
 						resizer.SetSrcPixelFormat(simg->info.pf, simg->pal);
 						if (resizer.ProcessToNew(simg).SetTo(simg2))
 						{
-							Media::ImageList imgList(CSTRP(sptr2, sptr2End));
+							Media::ImageList imgList(CSTRZP(sptr2, sptr2End));
 							imgList.AddImage(simg2, 0);
 							mutUsage.BeginUse();
 							{
-								IO::FileStream fs(CSTRP(sbuff2, sptr2End), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
-								exporter.ExportFile(fs, CSTRP(sbuff2, sptr2End), imgList, nullptr);
+								IO::FileStream fs(CSTRZP(sbuff2, sptr2End), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+								exporter.ExportFile(fs, CSTRZP(sbuff2, sptr2End), imgList, nullptr);
 							}
 							mutUsage.EndUse();
 						}
@@ -281,7 +281,7 @@ void SSWR::AVIRead::AVIRImageControl::ExportQueued()
 	if (sptr[-1] != IO::Path::PATH_SEPERATOR)
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("Output"));
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 
 	NN<ImageStatus> status;
@@ -300,20 +300,20 @@ void SSWR::AVIRead::AVIRImageControl::ExportQueued()
 		{
 			this->ApplySetting(img, img, status->setting);
 			sptr2 = status->fileName.ConcatTo(sptr);
-			Media::ImageList imgList(CSTRP(sbuff, sptr2));
+			Media::ImageList imgList(CSTRZP(sbuff, sptr2));
 			imgList.AddImage(img, 0);
 			Sync::MutexUsage ioMutUsage(this->ioMut);
 			if (this->exportFmt == EF_JPG)
 			{
 				img->ToB8G8R8A8();
 				sptr2 = IO::Path::ReplaceExt(sptr, UTF8STRC("jpg"));
-				IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+				IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 				Optional<IO::FileExporter::ParamData> param = jpgExporter.CreateParam(imgList);
 				if (!param.IsNull())
 				{
 					jpgExporter.SetParamInt32(param, 0, this->quality);
 				}
-				jpgExporter.ExportFile(fs, CSTRP(sbuff, sptr2), imgList, param);
+				jpgExporter.ExportFile(fs, CSTRZP(sbuff, sptr2), imgList, param);
 				if (!param.IsNull())
 				{
 					jpgExporter.DeleteParam(param);
@@ -322,19 +322,19 @@ void SSWR::AVIRead::AVIRImageControl::ExportQueued()
 			else if (this->exportFmt == EF_TIF)
 			{
 				sptr2 = IO::Path::ReplaceExt(sptr, UTF8STRC("tif"));
-				IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
-				tifExporter.ExportFile(fs, CSTRP(sbuff, sptr2), imgList, nullptr);
+				IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+				tifExporter.ExportFile(fs, CSTRZP(sbuff, sptr2), imgList, nullptr);
 			}
 			else if (this->exportFmt == EF_JXL)
 			{
 				sptr2 = IO::Path::ReplaceExt(sptr, UTF8STRC("jxl"));
-				IO::FileStream fs(CSTRP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+				IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 				Optional<IO::FileExporter::ParamData> param = jxlExporter.CreateParam(imgList);
 				if (!param.IsNull())
 				{
 					jxlExporter.SetParamInt32(param, 0, this->quality);
 				}
-				jxlExporter.ExportFile(fs, CSTRP(sbuff, sptr2), imgList, param);
+				jxlExporter.ExportFile(fs, CSTRZP(sbuff, sptr2), imgList, param);
 				if (!param.IsNull())
 				{
 					jxlExporter.DeleteParam(param);
@@ -385,7 +385,7 @@ void SSWR::AVIRead::AVIRImageControl::EndFolder()
 	sptr = Text::StrConcatC(sptr, UTF8STRC("Cache"));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("*.png"));
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).NotNull())
 		{
@@ -486,7 +486,7 @@ UnsafeArrayOpt<Double> SSWR::AVIRead::AVIRImageControl::GetCameraGamma(Text::CSt
 	Text::StringBuilderUTF8 sb;
 	Data::ArrayListNative<Double> gammaVals;
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		Text::UTF8Reader reader(fs);
 		while (true)
 		{
@@ -928,7 +928,7 @@ Bool SSWR::AVIRead::AVIRImageControl::SaveSetting()
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("Setting.txt"));
 
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
 	{
 		return false;

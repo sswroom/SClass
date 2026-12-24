@@ -49,9 +49,9 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 	if (readSize >= 1)
 	{
 		sptr = Text::StrInt16(sbuff, (Int8)buff[0]);
-		me->txtInt8->SetText(CSTRP(sbuff, sptr));
+		me->txtInt8->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, buff[0]);
-		me->txtUInt8->SetText(CSTRP(sbuff, sptr));
+		me->txtUInt8->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -63,16 +63,16 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 		if (bigEndian)
 		{
 			sptr = Text::StrInt16(sbuff, ReadMInt16(buff));
-			me->txtInt16->SetText(CSTRP(sbuff, sptr));
+			me->txtInt16->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, ReadMUInt16(buff));
-			me->txtUInt16->SetText(CSTRP(sbuff, sptr));
+			me->txtUInt16->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
 			sptr = Text::StrInt16(sbuff, ReadLInt16(buff));
-			me->txtInt16->SetText(CSTRP(sbuff, sptr));
+			me->txtInt16->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, ReadLUInt16(buff));
-			me->txtUInt16->SetText(CSTRP(sbuff, sptr));
+			me->txtUInt16->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 	else
@@ -85,20 +85,20 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 		if (bigEndian)
 		{
 			sptr = Text::StrInt32(sbuff, ReadMInt32(buff));
-			me->txtInt32->SetText(CSTRP(sbuff, sptr));
+			me->txtInt32->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ReadMUInt32(buff));
-			me->txtUInt32->SetText(CSTRP(sbuff, sptr));
+			me->txtUInt32->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ReadMFloat(buff));
-			me->txtFloat32->SetText(CSTRP(sbuff, sptr));
+			me->txtFloat32->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
 			sptr = Text::StrInt32(sbuff, ReadLInt32(buff));
-			me->txtInt32->SetText(CSTRP(sbuff, sptr));
+			me->txtInt32->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, ReadLUInt32(buff));
-			me->txtUInt32->SetText(CSTRP(sbuff, sptr));
+			me->txtUInt32->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ReadLFloat(buff));
-			me->txtFloat32->SetText(CSTRP(sbuff, sptr));
+			me->txtFloat32->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 	else
@@ -112,20 +112,20 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 		if (bigEndian)
 		{
 			sptr = Text::StrInt64(sbuff, ReadMInt64(buff));
-			me->txtInt64->SetText(CSTRP(sbuff, sptr));
+			me->txtInt64->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, ReadMUInt64(buff));
-			me->txtUInt64->SetText(CSTRP(sbuff, sptr));
+			me->txtUInt64->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ReadMDouble(buff));
-			me->txtFloat64->SetText(CSTRP(sbuff, sptr));
+			me->txtFloat64->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
 			sptr = Text::StrInt64(sbuff, ReadLInt64(buff));
-			me->txtInt64->SetText(CSTRP(sbuff, sptr));
+			me->txtInt64->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, ReadLUInt64(buff));
-			me->txtUInt64->SetText(CSTRP(sbuff, sptr));
+			me->txtUInt64->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ReadLDouble(buff));
-			me->txtFloat64->SetText(CSTRP(sbuff, sptr));
+			me->txtFloat64->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 	else
@@ -139,14 +139,14 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 		UTF32Char c;
 		Text::StrReadChar(buff, c);
 		sptr = Text::StrHexVal32V(Text::StrConcatC(sbuff, UTF8STRC("0x")), (UInt32)c);
-		me->txtUTF8Code->SetText(CSTRP(sbuff, sptr));
+		me->txtUTF8Code->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
 		me->txtUTF8Code->SetText(CSTR("-"));
 	}
 	sptr = Text::StrHexVal64V(Text::StrConcatC(sbuff, UTF8STRC("0x")), ofst);
-	me->txtOffset->SetText(CSTRP(sbuff, sptr));
+	me->txtOffset->SetText(CSTRZP(sbuff, sptr));
 
 	Data::Timestamp maxTime = Data::Timestamp::Now();
 	Data::Timestamp minTime = maxTime.AddYear(-10);
@@ -162,7 +162,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 			if (ts >= minTime && ts <= maxTime)
 			{
 				sptr = ts.ToString(sbuff);
-				me->txtDateTime->SetText(CSTRP(sbuff, sptr));
+				me->txtDateTime->SetText(CSTRZP(sbuff, sptr));
 				me->txtDateTimeFormat->SetText(CSTR("Epoch ms"));
 				timeFound = true;
 			}
@@ -173,7 +173,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 			if (ts >= minTime && ts <= maxTime)
 			{
 				sptr = ts.ToString(sbuff);
-				me->txtDateTime->SetText(CSTRP(sbuff, sptr));
+				me->txtDateTime->SetText(CSTRZP(sbuff, sptr));
 				me->txtDateTimeFormat->SetText(CSTR("Epoch sec"));
 				timeFound = true;
 			}
@@ -184,7 +184,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 			if (ts >= minTime && ts <= maxTime)
 			{
 				sptr = ts.ToString(sbuff);
-				me->txtDateTime->SetText(CSTRP(sbuff, sptr));
+				me->txtDateTime->SetText(CSTRZP(sbuff, sptr));
 				me->txtDateTimeFormat->SetText(CSTR("Epoch us"));
 				timeFound = true;
 			}
@@ -195,7 +195,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 			if (ts >= minTime && ts <= maxTime)
 			{
 				sptr = ts.ToString(sbuff);
-				me->txtDateTime->SetText(CSTRP(sbuff, sptr));
+				me->txtDateTime->SetText(CSTRZP(sbuff, sptr));
 				me->txtDateTimeFormat->SetText(CSTR("Epoch ns"));
 				timeFound = true;
 			}
@@ -206,7 +206,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 			if (ts >= minTime && ts <= maxTime)
 			{
 				sptr = ts.ToString(sbuff);
-				me->txtDateTime->SetText(CSTRP(sbuff, sptr));
+				me->txtDateTime->SetText(CSTRZP(sbuff, sptr));
 				me->txtDateTimeFormat->SetText(CSTR("FILETIME"));
 				timeFound = true;
 			}
@@ -217,7 +217,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 			if (ts >= minTime && ts <= maxTime)
 			{
 				sptr = ts.ToString(sbuff);
-				me->txtDateTime->SetText(CSTRP(sbuff, sptr));
+				me->txtDateTime->SetText(CSTRZP(sbuff, sptr));
 				me->txtDateTimeFormat->SetText(CSTR("DotNetTicks"));
 				timeFound = true;
 			}
@@ -230,7 +230,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnOffsetChg(AnyType userObj, UI
 		if (ts >= minTime && ts <= maxTime)
 		{
 			sptr = ts.ToString(sbuff);
-			me->txtDateTime->SetText(CSTRP(sbuff, sptr));
+			me->txtDateTime->SetText(CSTRZP(sbuff, sptr));
 			me->txtDateTimeFormat->SetText(CSTR("Epoch sec32"));
 			timeFound = true;
 		}
@@ -343,7 +343,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnExtractBeginClicked(AnyType u
 	UTF8Char sbuff[17];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrHexVal64V(sbuff, me->hexView->GetCurrOfst());
-	me->txtExtractBegin->SetText(CSTRP(sbuff, sptr));
+	me->txtExtractBegin->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnExtractEndClicked(AnyType userObj)
@@ -352,7 +352,7 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnExtractEndClicked(AnyType use
 	UTF8Char sbuff[17];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrHexVal64V(sbuff, me->hexView->GetCurrOfst());
-	me->txtExtractEnd->SetText(CSTRP(sbuff, sptr));
+	me->txtExtractEnd->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnExtractClicked(AnyType userObj)

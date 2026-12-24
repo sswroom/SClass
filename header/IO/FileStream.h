@@ -29,7 +29,7 @@ namespace IO
 		void InitStream(UnsafeArrayOpt<const WChar> fileName, FileMode mode, FileShare share, BufferType buffType);
 	public:
 		FileStream(NN<Text::String> fileName, FileMode mode, FileShare share, BufferType buffType);
-		FileStream(Text::CStringNN fileName, FileMode mode, FileShare share, BufferType buffType);
+		FileStream(Text::CStringZ fileName, FileMode mode, FileShare share, BufferType buffType);
 		virtual ~FileStream();
 
 		virtual Bool IsDown() const;
@@ -58,7 +58,7 @@ namespace IO
 
 		static Optional<IO::FileStream> CreateNamedPipe(UnsafeArray<const UTF8Char> pipeName, UInt32 buffSize);
 		static Optional<IO::FileStream> OpenNamedPipe(UnsafeArrayOpt<const UTF8Char> server, UnsafeArray<const UTF8Char> pipeName);
-		static UIntOS LoadFile(Text::CStringNN fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize);
+		static UIntOS LoadFile(Text::CStringZ fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize);
 	};
 }
 #endif

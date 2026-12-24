@@ -215,7 +215,7 @@ Bool Net::SolarEdgeAPI::GetSiteOverview(Int32 siteId, NN<SiteOverview> overview)
 	sptr = Text::StrInt32(sptr, siteId);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("/overview"));
 	Text::StringBuilderUTF8 sbURL;
-	this->BuildURL(sbURL, CSTRP(sbuff, sptr));
+	this->BuildURL(sbURL, CSTRZP(sbuff, sptr));
 	NN<Text::JSONBase> json;
 	if (!this->GetJSON(sbURL.ToCString()).SetTo(json))
 		return false;
@@ -242,7 +242,7 @@ Bool Net::SolarEdgeAPI::GetSiteEnergy(Int32 siteId, Data::Timestamp startTime, D
 	sptr = Text::StrInt32(sptr, siteId);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("/energy"));
 	Text::StringBuilderUTF8 sbURL;
-	this->BuildURL(sbURL, CSTRP(sbuff, sptr));
+	this->BuildURL(sbURL, CSTRZP(sbuff, sptr));
 	sbURL.AppendC(UTF8STRC("&timeUnit="));
 	sbURL.Append(TimeUnitGetName(timeUnit));
 	sbURL.AppendC(UTF8STRC("&startDate="));
@@ -289,7 +289,7 @@ Bool Net::SolarEdgeAPI::GetSitePower(Int32 siteId, Data::Timestamp startTime, Da
 	sptr = Text::StrInt32(sptr, siteId);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("/power"));
 	Text::StringBuilderUTF8 sbURL;
-	this->BuildURL(sbURL, CSTRP(sbuff, sptr));
+	this->BuildURL(sbURL, CSTRZP(sbuff, sptr));
 	sbURL.AppendC(UTF8STRC("&startTime="));
 	AppendFormDate(sbURL, startTime, true);
 	sbURL.AppendC(UTF8STRC("&endTime="));

@@ -14,7 +14,7 @@ NN<Text::String> AI::AISession::NewAISessionId()
 	return Text::String::NewP(sessionIdBuff, uuid.ToString(sessionIdBuff));
 }
 
-void AI::AISession::AddTurn(Text::CStringNN question, Text::CStringNN answer)
+void AI::AISession::AddTurn(Text::CStringNZ question, Text::CStringNZ answer)
 {
 	Text::StringBuilderUTF8 userLine;
 	userLine.Append(CSTR("User: "));
@@ -33,7 +33,7 @@ void AI::AISession::AddAttachment(NN<Text::String> attachment)
 	this->attachments.Add(attachment->Clone());
 }
 
-AI::AISession::AISession(Text::CStringNN modelName, Text::CStringNN systemPrompt) : sessionId(NewAISessionId()), modelName(Text::String::New(modelName))
+AI::AISession::AISession(Text::CStringNZ modelName, Text::CStringNZ systemPrompt) : sessionId(NewAISessionId()), modelName(Text::String::New(modelName))
 {
 	this->dataText = nullptr;
 	this->inputTokens = 0;
@@ -267,7 +267,7 @@ Optional<Text::String> AI::AISession::GetDataText() const
 	return this->dataText;
 }
 
-void AI::AISession::SetDataText(Text::CStringNN text)
+void AI::AISession::SetDataText(Text::CStringNZ text)
 {
 	NN<Text::String> newText = Text::String::New(text);
 	OPTSTR_DEL(this->dataText);
@@ -376,7 +376,7 @@ Bool AI::SimpleAIAgent::SetArgs(NN<Data::VariObject> input, NN<Text::JSONObject>
 	return true;
 }
 
-Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Text::CStringNN question)
+Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Text::CStringNZ question)
 {
 	session->pendingFiles.DeleteAll();
 	NN<Net::OpenAIChatCompletion> chat = session->chat;
@@ -534,7 +534,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 	return nullptr;
 }
 
-AI::SimpleAIAgent::SimpleAIAgent(NN<Net::OpenAIClient> openAI, Text::CStringNN modelName) : openAI(openAI), modelName(Text::String::New(modelName))
+AI::SimpleAIAgent::SimpleAIAgent(NN<Net::OpenAIClient> openAI, Text::CStringNZ modelName) : openAI(openAI), modelName(Text::String::New(modelName))
 {
 	this->maxToolCalls = 8;
 	this->maxToolSize = 8192;
@@ -545,7 +545,7 @@ AI::SimpleAIAgent::~SimpleAIAgent()
 	this->modelName->Release();
 }
 
-NN<AI::AISession> AI::SimpleAIAgent::CreateSession(Text::CStringNN systemPrompt, Bool withTools) const
+NN<AI::AISession> AI::SimpleAIAgent::CreateSession(Text::CStringNZ systemPrompt, Bool withTools) const
 {
 	NN<AISession> session;
 	NEW_CLASSNN(session, AISession(this->modelName->ToCString(), systemPrompt));
@@ -574,7 +574,7 @@ NN<AI::AISession> AI::SimpleAIAgent::CreateSession(Text::CStringNN systemPrompt,
 	return session;
 }
 
-Optional<Text::String> AI::SimpleAIAgent::Ask(NN<AISession> session, Text::CStringNN question)
+Optional<Text::String> AI::SimpleAIAgent::Ask(NN<AISession> session, Text::CStringNZ question)
 {
 	return this->SendQuestion(session, question);
 }

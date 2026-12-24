@@ -264,7 +264,7 @@ Optional<IO::ParsedObject> Parser::FileParser::CSVParser::ParseFileHdr(NN<IO::St
 				else
 				{
 					sptr2 = Text::StrConcatC(Text::StrConcatC(Text::StrConcatC(sbuff2, tmpArr2[dateCol].v, tmpArr2[dateCol].leng), UTF8STRC(" ")), tmpArr2[timeCol].v, tmpArr2[timeCol].leng);
-					dt.SetValue(CSTRP(sbuff2, sptr2));
+					dt.SetValue(CSTRZP(sbuff2, sptr2));
 				}
 				rec.recTime = dt.ToInstant();
 				rec.pos = Math::Coord2DDbl(Text::StrToDoubleOrNAN(tmpArr2[lonCol].v), Text::StrToDoubleOrNAN(tmpArr2[latCol].v));

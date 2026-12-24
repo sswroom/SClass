@@ -61,17 +61,17 @@ namespace Data
 		virtual Optional<Text::String> GetKey(UIntOS index) const;
 		virtual IntOS IndexOf(UInt32 hash, UnsafeArray<const UTF8Char> s, UIntOS len) const;
 		IntOS IndexOf(NN<Text::String> s) const;
-		IntOS IndexOfC(Text::CStringNN s) const;
+		IntOS IndexOfC(Text::CStringNZ s) const;
 
 		virtual Optional<T> Put(Optional<Text::String> key, NN<T> val);
 		Optional<T> PutNN(NN<Text::String> key, NN<T> val);
-		Optional<T> PutC(Text::CStringNN key, NN<T> val);
+		Optional<T> PutC(Text::CStringNZ key, NN<T> val);
 		virtual Optional<T> Get(Optional<Text::String> key) const;
 		Optional<T> GetNN(NN<Text::String> key) const;
-		Optional<T> GetC(Text::CStringNN key) const;
+		Optional<T> GetC(Text::CStringNZ key) const;
 		virtual Optional<T> Remove(Optional<Text::String> key);
 		Optional<T> RemoveNN(NN<Text::String> key);
-		Optional<T> RemoveC(Text::CStringNN key);
+		Optional<T> RemoveC(Text::CStringNZ key);
 		Optional<T> RemoveAt(UIntOS index);
 		virtual Bool IsEmpty() const;
 		virtual void Clear();
@@ -260,7 +260,7 @@ namespace Data
 		return IndexOf(hash, s->v, s->leng);
 	}
 
-	template <class T, Bool IgnoreCase> IntOS FastStringMapNN<T, IgnoreCase>::IndexOfC(Text::CStringNN s) const
+	template <class T, Bool IgnoreCase> IntOS FastStringMapNN<T, IgnoreCase>::IndexOfC(Text::CStringNZ s) const
 	{
 		UInt32 hash = this->CalcHash(s.v, s.leng);
 		return IndexOf(hash, s.v, s.leng);
@@ -288,7 +288,7 @@ namespace Data
 		}
 	}
 
-	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::PutC(Text::CStringNN key, NN<T> val)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::PutC(Text::CStringNZ key, NN<T> val)
 	{
 		UInt32 hash = this->CalcHash(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);
@@ -321,7 +321,7 @@ namespace Data
 		return nullptr;
 	}
 
-	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::GetC(Text::CStringNN key) const
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::GetC(Text::CStringNZ key) const
 	{
 		UInt32 hash = this->CalcHash(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);
@@ -355,7 +355,7 @@ namespace Data
 		return nullptr;
 	}
 
-	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::RemoveC(Text::CStringNN key)
+	template <class T, Bool IgnoreCase> Optional<T> FastStringMapNN<T, IgnoreCase>::RemoveC(Text::CStringNZ key)
 	{
 		UInt32 hash = this->CalcHash(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);

@@ -11,7 +11,7 @@ Text::ChineseInfo::ChineseInfo()
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Chinese.dat"));
-	NEW_CLASSNN(this->fs, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+	NEW_CLASSNN(this->fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	this->currCharBuff = MemAllocArr(UInt8, 256);
 	this->currCharCode = 0;
 	this->fileSize = this->fs->GetLength();

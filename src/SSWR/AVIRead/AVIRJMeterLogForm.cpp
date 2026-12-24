@@ -171,9 +171,9 @@ void SSWR::AVIRead::AVIRJMeterLogForm::OpenFile(Text::CStringNN fileName)
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Data::Timestamp(log->GetMinTime(), Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-	this->txtStartTime->SetText(CSTRP(sbuff, sptr));
+	this->txtStartTime->SetText(CSTRZP(sbuff, sptr));
 	sptr = Data::Timestamp(log->GetMaxTime(), Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-	this->txtEndTime->SetText(CSTRP(sbuff, sptr));
+	this->txtEndTime->SetText(CSTRZP(sbuff, sptr));
 	this->txtLogFile->SetText(fileName);
 	this->lvGroup->ClearItems();
 	this->lvThread->ClearItems();
@@ -199,7 +199,7 @@ void SSWR::AVIRead::AVIRJMeterLogForm::OpenFile(Text::CStringNN fileName)
 		group = groups.GetItemNoCheck(i);
 		this->lvGroup->AddItem(group->label, group);
 		sptr = Text::StrUIntOS(sbuff, group->logs.GetCount());
-		this->lvGroup->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+		this->lvGroup->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 		totalDur = 0;
 		minDur = 1000000000;
 		maxDur = 0;
@@ -215,15 +215,15 @@ void SSWR::AVIRead::AVIRJMeterLogForm::OpenFile(Text::CStringNN fileName)
 			if (!item->success) l++;
 		}
 		sptr = Text::StrUIntOS(sbuff, l);
-		this->lvGroup->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+		this->lvGroup->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, ((Double)l * 100.0)/(Double)group->logs.GetCount());
-		this->lvGroup->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+		this->lvGroup->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt64(sbuff, totalDur /(Int64)group->logs.GetCount());
-		this->lvGroup->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+		this->lvGroup->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt64(sbuff, minDur);
-		this->lvGroup->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+		this->lvGroup->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt64(sbuff, maxDur);
-		this->lvGroup->SetSubItem(i, 6, CSTRP(sbuff, sptr));
+		this->lvGroup->SetSubItem(i, 6, CSTRZP(sbuff, sptr));
 		this->lvGroup->SetSubItem(i, 7, group->url);
 		i++;
 	}
@@ -235,7 +235,7 @@ void SSWR::AVIRead::AVIRJMeterLogForm::OpenFile(Text::CStringNN fileName)
 		thread = threads.GetItemNoCheck(i);
 		this->lvThread->AddItem(thread->name, thread);
 		sptr = Text::StrUIntOS(sbuff, thread->logs.GetCount());
-		this->lvThread->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+		this->lvThread->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 		i++;
 	}
 
@@ -252,9 +252,9 @@ void SSWR::AVIRead::AVIRJMeterLogForm::OpenFile(Text::CStringNN fileName)
 	{
 		l = log->GetConcurrCnt(currTime);
 		sptr = Data::Timestamp(currTime, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-		k = this->lvConcurr->AddItem(CSTRP(sbuff, sptr), 0);
+		k = this->lvConcurr->AddItem(CSTRZP(sbuff, sptr), 0);
 		sptr = Text::StrUIntOS(sbuff, l);
-		this->lvConcurr->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		this->lvConcurr->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		currTime += 1000;
 	}
 }

@@ -72,7 +72,7 @@ IntOS DB::DBTool::ExecuteNonQuery(Text::CStringNN sqlCmd)
 			ptr = Text::StrInt32(ptr, (Int32)t2.DiffMS(t1));
 			ptr = Text::StrConcatC(ptr, UTF8STRC(", t2 = "));
 			ptr = Text::StrInt32(ptr, (Int32)t3.DiffMS(t2));
-			AddLogMsgC(CSTRP(buff, ptr), IO::LogHandler::LogLevel::Command);
+			AddLogMsgC(CSTRZP(buff, ptr), IO::LogHandler::LogLevel::Command);
 		}
 		nqFail = 0;
 		openFail = 0;

@@ -257,7 +257,7 @@ UIntOS IO::SDCardMgr::GetCardList(NN<Data::ArrayListNN<IO::SDCardInfo>> cardList
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("Z:\\sys\\class\\mmc_host\\"));
 		sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 		NN<IO::Path::FindFileSession> sess;
-		if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+		if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 		{
 			while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 			{
@@ -266,7 +266,7 @@ UIntOS IO::SDCardMgr::GetCardList(NN<Data::ArrayListNN<IO::SDCardInfo>> cardList
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC("\\"));
 					sptr3 = Text::StrConcatC(sptr2, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 					NN<IO::Path::FindFileSession> sess2;
-					if (IO::Path::FindFile(CSTRP(sbuff, sptr3)).SetTo(sess2))
+					if (IO::Path::FindFile(CSTRZP(sbuff, sptr3)).SetTo(sess2))
 					{
 						while (IO::Path::FindNextFile(sptr2, sess2, 0, pt, 0).SetTo(sptr3))
 						{
@@ -276,14 +276,14 @@ UIntOS IO::SDCardMgr::GetCardList(NN<Data::ArrayListNN<IO::SDCardInfo>> cardList
 								namePtr = Text::StrConcat(nameBuff, sptr2);
 
 								sptr3End = Text::StrConcatC(sptr3, UTF8STRC("\\cid"));
-								if (!SDCardMgr_ReadId(CSTRP(sbuff, sptr3End), cid))
+								if (!SDCardMgr_ReadId(CSTRZP(sbuff, sptr3End), cid))
 									valid = false;
 								sptr3End = Text::StrConcatC(sptr3, UTF8STRC("\\csd"));
-								if (!SDCardMgr_ReadId(CSTRP(sbuff, sptr3End), csd))
+								if (!SDCardMgr_ReadId(CSTRZP(sbuff, sptr3End), csd))
 									valid = false;
 								if (valid)
 								{
-									NEW_CLASSNN(sdcard, IO::SDCardInfo(CSTRP(nameBuff, namePtr), cid, csd));
+									NEW_CLASSNN(sdcard, IO::SDCardInfo(CSTRZP(nameBuff, namePtr), cid, csd));
 									cardList->Add(sdcard);
 									ret++;
 								}

@@ -192,7 +192,7 @@ SSWR::AVIRead::AVIRIBuddyForm::AVIRIBuddyForm(Optional<UI::GUIClientControl> par
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Device ")), k);
 			k++;
 			this->buddyList.Add(buddy);
-			this->lbDevice->AddItem(CSTRP(sbuff, sptr), buddy);
+			this->lbDevice->AddItem(CSTRZP(sbuff, sptr), buddy);
 		}
 		i++;
 	}

@@ -47,9 +47,9 @@ Map::TileMapFolderWriter::~TileMapFolderWriter()
 		break;
 	}
 	sptr = Text::StrUIntOS(sbuff, this->minLev);
-	json.ObjectAddStr(CSTR("minzoom"), CSTRP(sbuff, sptr));
+	json.ObjectAddStr(CSTR("minzoom"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, this->maxLev);
-	json.ObjectAddStr(CSTR("maxzoom"), CSTRP(sbuff, sptr));
+	json.ObjectAddStr(CSTR("maxzoom"), CSTRZP(sbuff, sptr));
 	json.ObjectAddStr(CSTR("scale"), CSTR("1.000000"));
 	json.ObjectBeginArray(CSTR("bounds"));
 	json.ArrayAddFloat64(this->bounds.min.x);
@@ -66,7 +66,7 @@ Map::TileMapFolderWriter::~TileMapFolderWriter()
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr = Text::StrConcatC(sptr, UTF8STRC("metadata.json"));
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	fs.WriteCont(metadata.v, metadata.leng);
 
 	this->name->Release();
@@ -92,7 +92,7 @@ void Map::TileMapFolderWriter::AddImage(UIntOS level, Int32 x, Int32 y, Data::By
 	sptr = Text::StrUIntOS(sptr, level);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, x);
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, y);
 	switch (format)
@@ -108,6 +108,6 @@ void Map::TileMapFolderWriter::AddImage(UIntOS level, Int32 x, Int32 y, Data::By
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".jpg"));
 		break;
 	}
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 	fs.Write(imgData);
 }

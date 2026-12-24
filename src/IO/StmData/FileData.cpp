@@ -87,7 +87,7 @@ IO::StmData::FileData::FileData(NN<Text::String> fname, Bool deleteOnClose)
 	}
 }
 
-IO::StmData::FileData::FileData(Text::CStringNN fname, Bool deleteOnClose)
+IO::StmData::FileData::FileData(Text::CStringZ fname, Bool deleteOnClose)
 {
 	this->fdh = nullptr;
 	NN<IO::FileStream> fs;
@@ -187,7 +187,7 @@ NN<Text::String> IO::StmData::FileData::GetFullName() const
 	return Text::String::NewEmpty();
 }
 
-void IO::StmData::FileData::SetFullName(Text::CStringNN fullName)
+void IO::StmData::FileData::SetFullName(Text::CStringNZ fullName)
 {
 	NN<FILEDATANAME> fdn;
 	if (this->fdn.SetTo(fdn))

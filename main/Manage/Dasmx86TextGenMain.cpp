@@ -21,7 +21,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrHexByte(buff, (UInt8)i);
 		writer->Write(CSTR("Bool __stdcall X86Dasm32_0f3a"));
-		writer->Write(CSTRP(buff, sptr));
+		writer->Write(CSTRZP(buff, sptr));
 		writer->WriteLine(CSTR("(Manage::X86Dasm32_Sess* sess)"));
 		writer->WriteLine(CSTR("{"));
 		writer->WriteLine(CSTR("\treturn false;"));

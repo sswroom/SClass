@@ -23,11 +23,11 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NEW_CLASSNN(layers, Data::ArrayListNN<Map::MapDrawLayer>());
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("Hiking/HK Island East/"));
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("*.csv"));
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, nullptr, nullptr, nullptr).SetTo(sptr2))
 		{
-			NEW_CLASSNN(fd, IO::StmData::FileData(CSTRP(sbuff, sptr2), false));
+			NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(sbuff, sptr2), false));
 			if (parsers->ParseFile(fd).SetTo(pobj))
 			{
 				pt = pobj->GetParserType();

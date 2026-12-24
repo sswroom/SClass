@@ -25,6 +25,16 @@ namespace Text
 			this->v[0] = 0;
 		}
 
+		StringBuilderUTF8(Text::CStringNZ s)
+		{
+			this->buffSize = s.leng;
+			if (this->buffSize == 0)
+				this->buffSize = 1;
+			this->v = MemAllocArr(UTF8Char, this->buffSize + 1);
+			this->leng = s.leng;
+			s.ConcatTo(this->v);
+		}
+
 		~StringBuilderUTF8()
 		{
 			MemFreeArr(this->v);
@@ -50,7 +60,8 @@ namespace Text
 		NN<StringBuilderUTF8> Append(NN<Text::StringBase<const UTF8Char>> s);
 		NN<StringBuilderUTF8> Append(NN<Text::String> s);
 		NN<StringBuilderUTF8> Append(const Text::StringBase<UTF8Char> &s);
-		NN<StringBuilderUTF8> Append(const Text::StringBase<const UTF8Char> &s);
+		NN<StringBuilderUTF8> Append(const Text::CStringZ &s);
+		NN<StringBuilderUTF8> Append(const Text::CStringNZ &s);
 		NN<StringBuilderUTF8> AppendOpt(Optional<Text::String> s);
 		NN<StringBuilderUTF8> AppendOpt(Text::CString s);
 		NN<StringBuilderUTF8> AppendW(UnsafeArray<const WChar> s);
@@ -691,7 +702,7 @@ namespace Text
 			}
 		}
 
-		NN<StringBuilderUTF8> AppendJoin(Data::ArrayIterator<NN<Text::String>> it, Text::CStringNN seperator)
+		NN<StringBuilderUTF8> AppendJoin(Data::ArrayIterator<NN<Text::String>> it, Text::CStringNZ seperator)
 		{
 			if (!it.HasNext())
 				return NNTHIS;
@@ -843,11 +854,11 @@ namespace Text
 			this->leng = (UIntOS)(endPtr - this->v);
 		}
 
-		NN<StringBuilderUTF8> Str(Text::CStringNN s) { return this->Append(s); }
+		NN<StringBuilderUTF8> Str(Text::CStringZ s) { return this->Append(s); }
 		NN<StringBuilderUTF8> U32(UInt32 v) { return this->AppendU32(v); }
 		NN<StringBuilderUTF8> UOS(UIntOS v) { return this->AppendUIntOS(v); }
 		NN<StringBuilderUTF8> F64(Double v) { return this->AppendDouble(v); }
-		StringBuilderUTF8 &operator+(Text::CStringNN s) { this->Append(s); return NNTHIS; }
+		StringBuilderUTF8 &operator+(Text::CStringZ s) { this->Append(s); return NNTHIS; }
 		StringBuilderUTF8 &operator+(NN<Text::String> s) { this->Append(s); return NNTHIS; }
 		StringBuilderUTF8 &operator+(Char c) { this->AppendUTF8Char((UTF8Char)c); return NNTHIS; }
  	};

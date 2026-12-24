@@ -16,7 +16,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	MemSetLogFile(sbuff, (UIntOS)(sptr - sbuff));
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("SMonitorSvr.err"));
-	Manage::ExceptionRecorder exHdlr(CSTRP(sbuff, sptr), Manage::ExceptionRecorder::EA_RESTART);
+	Manage::ExceptionRecorder exHdlr(CSTRZP(sbuff, sptr), Manage::ExceptionRecorder::EA_RESTART);
 	IO::ConsoleWriter console;
 	{
 		SSWR::SMonitor::SMonitorSvrCore core(console, Media::DrawEngineFactory::CreateDrawEngine());

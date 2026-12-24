@@ -193,7 +193,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Text::CStringNN id = session.GetSessionId();
 	UTF8Char tempPath[512];
 	UnsafeArray<UTF8Char> end = IO::Path::GetTempFile(tempPath, id.v, id.leng);
-	Text::CStringNN dir = CSTRP(tempPath, end);
+	Text::CStringNN dir = CSTRZP(tempPath, end);
 	if (!IO::Path::CreateDirectory(dir))
 		return 1;
 	NN<Media::DrawEngine> engine = Media::DrawEngineFactory::CreateDrawEngine();

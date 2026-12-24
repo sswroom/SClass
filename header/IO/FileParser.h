@@ -14,7 +14,7 @@ namespace IO
 		virtual Optional<IO::ParsedObject> ParseFileHdr(NN<IO::StreamData> fd, Optional<IO::PackageFile> pkgFile, IO::ParserType targetType, Data::ByteArrayR hdr) = 0;
 		Optional<IO::ParsedObject> ParseFile(NN<IO::StreamData> fd, Optional<IO::PackageFile> pkgFile, IO::ParserType targetType);
 
-		Optional<IO::ParsedObject> ParseFilePath(Text::CStringNN filePath);
+		Optional<IO::ParsedObject> ParseFilePath(Text::CStringZ filePath);
 
 		static const UIntOS hdrSize;
 	};

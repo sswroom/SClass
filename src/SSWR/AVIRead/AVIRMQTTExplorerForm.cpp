@@ -335,9 +335,9 @@ void __stdcall SSWR::AVIRead::AVIRMQTTExplorerForm::OnTimerTick(AnyType userObj)
 			me->lvRecvTopic->AddItem(topicSt->topic, topicSt);
 			me->lvRecvTopic->SetSubItem(i, 1, {topicSt->currValue, topicSt->currValueLen});
 			sptr = Text::StrUIntOS(sbuff, topicSt->recvCnt);
-			me->lvRecvTopic->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			me->lvRecvTopic->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			sptr = Data::Timestamp(topicSt->lastRecvTime, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-			me->lvRecvTopic->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvRecvTopic->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			i++;
 		}
 	}
@@ -351,9 +351,9 @@ void __stdcall SSWR::AVIRead::AVIRMQTTExplorerForm::OnTimerTick(AnyType userObj)
 				topicSt->updated = false;
 				me->lvRecvTopic->SetSubItem(i, 1, {topicSt->currValue, topicSt->currValueLen});
 				sptr = Text::StrUIntOS(sbuff, topicSt->recvCnt);
-				me->lvRecvTopic->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvRecvTopic->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Data::Timestamp(topicSt->lastRecvTime, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-				me->lvRecvTopic->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvRecvTopic->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 
 				if (topicSt.Ptr() == me->currTopic.OrNull())
 				{
@@ -383,7 +383,7 @@ void __stdcall SSWR::AVIRead::AVIRMQTTExplorerForm::OnTimerTick(AnyType userObj)
 		else
 		{
 			sptr = Text::StrUInt64(Text::StrConcatC(Text::StrUInt64(Text::StrConcatC(sbuff, UTF8STRC("Up: ")), client->GetTotalUpload()), UTF8STRC(", Dn: ")), client->GetTotalDownload());
-			me->lblStatus->SetText(CSTRP(sbuff, sptr));
+			me->lblStatus->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 }

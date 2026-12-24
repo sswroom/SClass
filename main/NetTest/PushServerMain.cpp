@@ -37,7 +37,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("serviceaccount.json"));
-	if (!Net::Google::GoogleServiceAccount::FromFile(CSTRP(sbuff, sptr)).SetTo(serviceAccount))
+	if (!Net::Google::GoogleServiceAccount::FromFile(CSTRZP(sbuff, sptr)).SetTo(serviceAccount))
 	{
 		console.WriteLine(CSTR("Error loading serviceaccount.json"));
 		cfg.Delete();
@@ -51,7 +51,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("log"));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("PushSvr"));
-	log.AddFileLog(CSTRP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, "yyyy-MM-dd HH:mm:ss.fff", false);
+	log.AddFileLog(CSTRZP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, "yyyy-MM-dd HH:mm:ss.fff", false);
 	{
 		Net::PushServer svr(clif, ssl, port, serviceAccount, log);
 		if (svr.IsError())

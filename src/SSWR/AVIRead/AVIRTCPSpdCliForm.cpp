@@ -94,9 +94,9 @@ void __stdcall SSWR::AVIRead::AVIRTCPSpdCliForm::OnTimerTick(AnyType userObj)
 		if (currTime > me->lastTime)
 		{
 			sptr = Text::StrDouble(sbuff, (Double)(currSendSize - me->lastSendSize) / (currTime - me->lastTime));
-			me->txtSendSpeed->SetText(CSTRP(sbuff, sptr));
+			me->txtSendSpeed->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, (Double)(currRecvSize - me->lastRecvSize) / (currTime - me->lastTime));
-			me->txtRecvSpeed->SetText(CSTRP(sbuff, sptr));
+			me->txtRecvSpeed->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{

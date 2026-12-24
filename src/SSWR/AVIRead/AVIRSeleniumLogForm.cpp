@@ -154,9 +154,9 @@ void SSWR::AVIRead::AVIRSeleniumLogForm::OpenPackage(NN<IO::PackageFile> pkg)
 								item->title = title->Clone();
 								this->logItems.Add(item);
 								sptr = Data::Timestamp(startTime, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-								k = this->lvContent->AddItem(CSTRP(sbuff, sptr), item);
+								k = this->lvContent->AddItem(CSTRZP(sbuff, sptr), item);
 								sptr = Data::Timestamp(endTime, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-								this->lvContent->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+								this->lvContent->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 								this->lvContent->SetSubItem(k, 2, status->ToCString());
 								this->lvContent->SetSubItem(k, 3, title->ToCString());
 							}

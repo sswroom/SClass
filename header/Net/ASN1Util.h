@@ -70,17 +70,17 @@ namespace Net
 
 		static IntOS OIDCompare(Data::ByteArrayR oid1, Data::ByteArrayR oid2);
 		static Bool OIDStartsWith(UnsafeArray<const UInt8> oid1, UIntOS oid1Len, UnsafeArray<const UInt8> oid2, UIntOS oid2Len);
-		static Bool OIDEqualsText(Data::ByteArrayR oidPDU, Text::CStringNN oidText);
+		static Bool OIDEqualsText(Data::ByteArrayR oidPDU, Text::CStringNZ oidText);
 		static void OIDToString(Data::ByteArrayR pdu, NN<Text::StringBuilderUTF8> sb);
-		static UIntOS OIDCalcPDUSize(Text::CStringNN oidText);
-		static UIntOS OIDText2PDU(Text::CStringNN oidText, UnsafeArray<UInt8> pduBuff);
+		static UIntOS OIDCalcPDUSize(Text::CStringNZ oidText);
+		static UIntOS OIDText2PDU(Text::CStringNZ oidText, UnsafeArray<UInt8> pduBuff);
 
-		static void OIDToCPPCode(Data::ByteArrayR oid, Text::CStringNN objectName, NN<Text::StringBuilderUTF8> sb);
+		static void OIDToCPPCode(Data::ByteArrayR oid, Text::CStringNZ objectName, NN<Text::StringBuilderUTF8> sb);
 
 		static void BooleanToString(Data::ByteArrayR data, NN<Text::StringBuilderUTF8> sb);
 		static void IntegerToString(Data::ByteArrayR data, NN<Text::StringBuilderUTF8> sb);
 		static void UTCTimeToString(Data::ByteArrayR data, NN<Text::StringBuilderUTF8> sb);
-		static Text::CStringNN ItemTypeGetName(UInt8 itemType);
+		static Text::CStringZ ItemTypeGetName(UInt8 itemType);
 	private:
 		static UInt32 Str2Digit(UnsafeArray<const UTF8Char> s);
 	};

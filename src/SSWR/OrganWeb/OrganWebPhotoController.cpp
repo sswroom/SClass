@@ -103,7 +103,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebPhotoController::SvcPhotoDown(NN<Net::Web
 		if (me->env->UserfileGetCheck(mutUsage, fileId, spId, cateId, env.user, sptr).SetTo(userFile))
 		{
 			UIntOS buffSize;
-			IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+			IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 			
 			buffSize = (UIntOS)fd.GetDataSize();
 			Data::ByteBuffer buff(buffSize);
@@ -170,15 +170,15 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhoto(NN<Net::WebServer::W
 			{
 				sptr = cacheDir->ConcatTo(sbuff);
 				sptr2 = Text::StrInt32(sbuff2, cate->cateId);
-				sptr = IO::Path::AppendPath(sbuff, sptr, CSTRP(sbuff2, sptr2));
+				sptr = IO::Path::AppendPath(sbuff, sptr, CSTRZP(sbuff2, sptr2));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				sptr = sp->dirName->ConcatTo(sptr);
-				IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+				IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 				*sptr++ = IO::Path::PATH_SEPERATOR;
 				if (Text::StrStartsWith(fileName, (const UTF8Char*)"web") && (fileName[3] == IO::Path::PATH_SEPERATOR || fileName[3] == '\\'))
 				{
 					sptr = Text::StrConcatC(sptr, UTF8STRC("web"));
-					IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+					IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 					*sptr++ = IO::Path::PATH_SEPERATOR;
 					sptrEnd = Text::StrConcatC(Text::StrConcat(sptr, &fileName[4]), UTF8STRC(".jpg"));
 				}
@@ -501,7 +501,7 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoId(NN<Net::WebServer:
 		sptr = Text::StrInt32(sptr, userFile->webuserId);
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = dt.ToString(sptr, "yyyyMM");
-		IO::Path::CreateDirectory(CSTRP(sbuff2, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff2, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr2 = userFile->dataFileName->ConcatTo(sptr);
 
@@ -509,7 +509,7 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoId(NN<Net::WebServer:
 		{
 			Data::DateTime dt2;
 			Data::Timestamp dt3;
-			if (req->GetIfModifiedSince(dt2) && IO::Path::GetFileTime(CSTRP(sbuff2, sptr2), dt3, 0, 0))
+			if (req->GetIfModifiedSince(dt2) && IO::Path::GetFileTime(CSTRZP(sbuff2, sptr2), dt3, 0, 0))
 			{
 				Int64 tdiff = dt2.ToTicks() - dt3.ToTicks();
 				if (tdiff >= -1000 && tdiff <= 1000)
@@ -838,7 +838,7 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoWId(NN<Net::WebServer
 			sptr = IO::Path::AppendPath(sbuff2, sptr, CSTR("WebFile"));
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 			sptr = Text::StrInt32(sptr, wfile->id >> 10);
-			IO::Path::CreateDirectory(CSTRP(sbuff2, sptr));
+			IO::Path::CreateDirectory(CSTRZP(sbuff2, sptr));
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 			sptr = Text::StrInt32(sptr, wfile->id);
 			sptr2 = Text::StrConcatC(sptr, UTF8STRC(".jpg"));
@@ -884,7 +884,7 @@ void SSWR::OrganWeb::OrganWebPhotoController::ResponsePhotoWId(NN<Net::WebServer
 			NN<Media::StaticImage> lrimgnn;
 			Optional<Media::StaticImage> dimg;
 			{
-				IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+				IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 				optimgList = Optional<Media::ImageList>::ConvertFrom(this->env->ParseFileType(fd, IO::ParserType::ImageList));
 			}
 			if (optimgList.SetTo(imgList))

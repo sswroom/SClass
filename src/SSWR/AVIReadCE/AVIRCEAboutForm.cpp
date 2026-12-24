@@ -25,9 +25,9 @@ SSWR::AVIReadCE::AVIRCEAboutForm::AVIRCEAboutForm(Optional<UI::GUIClientControl>
 	lbl = ui->NewLabel(*this, CSTR("AVIReadCE by sswroom"));
 	lbl->SetRect(8, 8, 220, 23, false);
 	IO::Path::GetProcessFileName(sbuff);
-	IO::EXEFile::GetFileTime(CSTRP(sbuff, sptr), t);
+	IO::EXEFile::GetFileTime(CSTRZP(sbuff, sptr), t);
 	sptr = t.ToString(Text::StrConcatC(sbuff, UTF8STRC("Build date: ")), "yyyy-MM-dd HH:mm:ss");
-	lbl = ui->NewLabel(*this, CSTRP(sbuff, sptr));
+	lbl = ui->NewLabel(*this, CSTRZP(sbuff, sptr));
 	lbl->SetRect(8, 32, 220, 23, false);
 	btn = ui->NewButton(*this, CSTR("OK"));
 	btn->SetRect(160, 60, 75, 23, false);

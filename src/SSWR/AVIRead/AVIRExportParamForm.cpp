@@ -25,7 +25,7 @@ void __stdcall SSWR::AVIRead::AVIRExportParamForm::OnOKClicked(AnyType userObj)
 			if (!me->ctrls[i].SetTo(ctrl))
 			{
 				sptr = Text::StrConcatC(pi.name.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Parameter \""))), UTF8STRC("\" not found"));
-				me->ui->ShowMsgOK(CSTRP(sbuff, sptr), CSTR("Export Parameter"), me);
+				me->ui->ShowMsgOK(CSTRZP(sbuff, sptr), CSTR("Export Parameter"), me);
 				return;
 			}
 			ctrl->GetText(sbuff);
@@ -33,7 +33,7 @@ void __stdcall SSWR::AVIRead::AVIRExportParamForm::OnOKClicked(AnyType userObj)
 			if (!me->exporter->SetParamInt32(me->param, i, val))
 			{
 				sptr = Text::StrConcatC(pi.name.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Parameter \""))), UTF8STRC("\" out of range"));
-				me->ui->ShowMsgOK(CSTRP(sbuff, sptr), CSTR("Export Parameter"), me);
+				me->ui->ShowMsgOK(CSTRZP(sbuff, sptr), CSTR("Export Parameter"), me);
 				return;
 			}
 		}
@@ -45,14 +45,14 @@ void __stdcall SSWR::AVIRead::AVIRExportParamForm::OnOKClicked(AnyType userObj)
 			if (!me->ctrls[i].SetTo(ctrl))
 			{
 				sptr = Text::StrConcatC(pi.name.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Parameter \""))), UTF8STRC("\" not found"));
-				me->ui->ShowMsgOK(CSTRP(sbuff, sptr), CSTR("Export Parameter"), me);
+				me->ui->ShowMsgOK(CSTRZP(sbuff, sptr), CSTR("Export Parameter"), me);
 				return;
 			}
 			j = NN<UI::GUIComboBox>::ConvertFrom(ctrl)->GetSelectedIndex();
 			if (!me->exporter->SetParamSel(me->param, i, j))
 			{
 				sptr = Text::StrConcatC(pi.name.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Parameter \""))), UTF8STRC("\" out of range"));
-				me->ui->ShowMsgOK(CSTRP(sbuff, sptr), CSTR("Export Parameter"), me);
+				me->ui->ShowMsgOK(CSTRZP(sbuff, sptr), CSTR("Export Parameter"), me);
 				return;
 			}
 		}
@@ -98,7 +98,7 @@ SSWR::AVIRead::AVIRExportParamForm::AVIRExportParamForm(Optional<UI::GUIClientCo
 		{
 			NN<UI::GUITextBox> txt;
 			sptr = Text::StrInt32(sbuff, this->exporter->GetParamInt32(this->param, i));
-			txt = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+			txt = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 			txt->SetRect(140, (Int32)i * 24, 120, 23, false);
 			this->ctrls[i] = txt;
 		}
@@ -115,7 +115,7 @@ SSWR::AVIRead::AVIRExportParamForm::AVIRExportParamForm(Optional<UI::GUIClientCo
 			j = 0;
 			while (this->exporter->GetParamSelItems(this->param, i, j, sbuff).SetTo(sptr))
 			{
-				cbo->AddItem(CSTRP(sbuff, sptr), 0);
+				cbo->AddItem(CSTRZP(sbuff, sptr), 0);
 				j++;
 			}
 			cbo->SetRect(140, (Int32)(i * 24), 120, 23, false);

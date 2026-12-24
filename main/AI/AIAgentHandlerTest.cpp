@@ -19,14 +19,14 @@ public:
 
 	HandlerTestAgent() : titleContinue(false), answerContinue(false) {}
 
-	virtual NN<AI::AISession> CreateSession(Text::CStringNN systemPrompt, Bool withTools = true) const
+	virtual NN<AI::AISession> CreateSession(Text::CStringNZ systemPrompt, Bool withTools = true) const
 	{
 		NN<AI::AISession> session;
 		NEW_CLASSNN(session, AI::AISession(CSTR("test"), withTools ? CSTR("conversation") : CSTR("title")));
 		return session;
 	}
 
-	virtual Optional<Text::String> Ask(NN<AI::AISession> session, Text::CStringNN question)
+	virtual Optional<Text::String> Ask(NN<AI::AISession> session, Text::CStringNZ question)
 	{
 		NN<Net::OpenAIMessage> message;
 		if (session->GetMessage(0).SetTo(message) && message->GetContent().Equals(UTF8STRC("title")))

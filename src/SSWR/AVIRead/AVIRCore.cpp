@@ -54,7 +54,7 @@ SSWR::AVIRead::AVIRCore::AVIRCore(NN<UI::GUICore> ui, NN<Net::SocketFactory> soc
 	NEW_CLASSNN(this->parsers, Parser::FullParserList());
 	NEW_CLASSNN(this->clif, Net::TCPClientFactory(this->sockf));
 	this->ssl = Net::SSLEngineFactory::Create(this->clif, true);
-	NEW_CLASSNN(this->browser, Net::WebBrowser(clif, this->ssl, CSTRP(sbuff, sptr)));
+	NEW_CLASSNN(this->browser, Net::WebBrowser(clif, this->ssl, CSTRZP(sbuff, sptr)));
 	NN<IO::GPIOControl> gpioCtrl;
 	NEW_CLASSNN(gpioCtrl, IO::GPIOControl());
 	if (gpioCtrl->IsError())
@@ -524,16 +524,16 @@ Bool SSWR::AVIRead::AVIRCore::GenFontStylePreview(NN<Media::DrawImage> img, NN<M
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Style ")), fontStyle);
 		}
 		f = img->NewFontPt(fontName->ToCString(), fontSizePt, bold?((Media::DrawEngine::DrawFontStyle)(Media::DrawEngine::DFS_BOLD | Media::DrawEngine::DFS_ANTIALIAS)):Media::DrawEngine::DFS_ANTIALIAS, this->currCodePage);
-		sz = img->GetTextSize(f, CSTRP(sbuff, sptr));
+		sz = img->GetTextSize(f, CSTRZP(sbuff, sptr));
 		refPos = (size - sz) * 0.5;
 		if (buffSize > 0)
 		{
 			b = img->NewBrushARGB(colorConv->ConvRGB8(buffColor));
-			img->DrawStringB(refPos, CSTRP(sbuff, sptr), f, b, buffSize);
+			img->DrawStringB(refPos, CSTRZP(sbuff, sptr), f, b, buffSize);
 			img->DelBrush(b);
 		}
 		b = img->NewBrushARGB(colorConv->ConvRGB8(fontColor));
-		img->DrawString(refPos, CSTRP(sbuff, sptr), f, b);
+		img->DrawString(refPos, CSTRZP(sbuff, sptr), f, b);
 		img->DelBrush(b);
 
 		img->DelFont(f);

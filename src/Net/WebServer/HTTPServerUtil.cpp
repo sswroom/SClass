@@ -306,7 +306,7 @@ Bool Net::WebServer::HTTPServerUtil::ResponseFile(NN<Net::WebServer::WebRequest>
 	}
 
 	sptr2 = IO::Path::GetFileExt(sbuff, fileName.v, fileName.leng);
-	mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff, sptr2));
+	mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr2));
 
 	sizeLeft = fs.GetLength();
 	sb2.ClearStr();
@@ -390,7 +390,7 @@ Bool Net::WebServer::HTTPServerUtil::ResponseFile(NN<Net::WebServer::WebRequest>
 		sptr = Text::StrUInt64(sptr, start + sizeLeft - 1);
 		*sptr++ = '/';
 		sptr = Text::StrUInt64(sptr, fileSize);
-		resp->AddHeader(CSTR("Content-Range"), CSTRP(sbuff, sptr));
+		resp->AddHeader(CSTR("Content-Range"), CSTRZP(sbuff, sptr));
 	}
 	resp->AddDefHeaders(req);
 	resp->AddCacheControl(cacheAge);

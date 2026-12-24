@@ -76,7 +76,7 @@ SSWR::AVIRead::AVIRServiceCreateForm::AVIRServiceCreateForm(Optional<UI::GUIClie
 	this->lblCmdLine = ui->NewLabel(*this, CSTR("Command Line"));
 	this->lblCmdLine->SetRect(4, 76, 100, 23, false);
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
-	this->txtCmdLine = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtCmdLine = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtCmdLine->SetRect(104, 76, 500, 23, false);
 	this->btnCreate = ui->NewButton(*this, CSTR("Create"));
 	this->btnCreate->SetRect(104, 100, 75, 23, false);

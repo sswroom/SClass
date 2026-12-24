@@ -136,7 +136,7 @@ UInt32 __stdcall Media::ABlend::AlphaBlend8_C8::ProcessThread(AnyType userObj)
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("ABlend8_C8_")), stat->index);
-	Sync::ThreadUtil::SetName(CSTRP(sbuff, sptr));
+	Sync::ThreadUtil::SetName(CSTRZP(sbuff, sptr));
 	{
 		Sync::Event evt;
 		stat->status = 1;

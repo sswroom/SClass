@@ -271,7 +271,7 @@ Net::OpenAIMessage::OpenAIMessage(NN<OpenAIMessage> msg)
 	this->imageFile = msg->imageFile;
 }
 
-Net::OpenAIMessage::OpenAIMessage(OpenAIMessageRole role, Text::CStringNN content)
+Net::OpenAIMessage::OpenAIMessage(OpenAIMessageRole role, Text::CStringNZ content)
 {
 	this->role = role;
 	this->content = Text::String::New(content);
@@ -283,7 +283,7 @@ Net::OpenAIMessage::OpenAIMessage(OpenAIMessageRole role, Text::CStringNN conten
 	this->imageFile = false;
 }
 
-Net::OpenAIMessage::OpenAIMessage(Text::CStringNN rawMessage)
+Net::OpenAIMessage::OpenAIMessage(Text::CStringNZ rawMessage)
 {
 	this->role = OpenAIMessageRole::Assistant;
 	this->content = Text::String::NewEmpty();
@@ -295,7 +295,7 @@ Net::OpenAIMessage::OpenAIMessage(Text::CStringNN rawMessage)
 	this->imageFile = false;
 }
 
-Net::OpenAIMessage::OpenAIMessage(Text::CStringNN toolCallId, Text::CStringNN content)
+Net::OpenAIMessage::OpenAIMessage(Text::CStringNZ toolCallId, Text::CStringNZ content)
 {
 	this->role = OpenAIMessageRole::Tool;
 	this->content = Text::String::New(content);
@@ -307,7 +307,7 @@ Net::OpenAIMessage::OpenAIMessage(Text::CStringNN toolCallId, Text::CStringNN co
 	this->imageFile = false;
 }
 
-Net::OpenAIMessage::OpenAIMessage(Text::CStringNN content, Text::CStringNN fileName, Text::CStringNN fileData, Bool imageFile)
+Net::OpenAIMessage::OpenAIMessage(Text::CStringNZ content, Text::CStringNZ fileName, Text::CStringNZ fileData, Bool imageFile)
 {
 	this->role = OpenAIMessageRole::User;
 	this->content = Text::String::New(content);
@@ -613,7 +613,7 @@ Optional<Net::OpenAIMessage> Net::OpenAIChatCompletion::GetFirstMessage() const
 	return this->firstMessage;
 }
 
-void Net::OpenAIChatCompletion::AddMessage(OpenAIMessageRole role, Text::CStringNN content)
+void Net::OpenAIChatCompletion::AddMessage(OpenAIMessageRole role, Text::CStringNZ content)
 {
 	NN<OpenAIMessage> msg;
 	NEW_CLASSNN(msg, OpenAIMessage(role, content));

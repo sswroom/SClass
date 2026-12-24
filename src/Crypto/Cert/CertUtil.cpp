@@ -536,13 +536,13 @@ Optional<Crypto::Cert::X509Cert> Crypto::Cert::CertUtil::FindIssuer(NN<Crypto::C
 	IO::Path::PathType pt;
 	UInt64 fileSize;
 	NN<Crypto::Cert::X509File> x509;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, fileSize).SetTo(sptr2))
 		{
 			if (fileSize > 0 && fileSize <= sizeof(dataBuff))
 			{
-				if (IO::FileStream::LoadFile(CSTRP(sbuff, sptr2), dataBuff, sizeof(dataBuff)) == fileSize)
+				if (IO::FileStream::LoadFile(CSTRZP(sbuff, sptr2), dataBuff, sizeof(dataBuff)) == fileSize)
 				{
 					NN<Text::String> s = Text::String::New(sbuff, (UIntOS)(sptr2 - sbuff));
 					if (Parser::FileParser::X509Parser::ParseBuff(Data::ByteArrayR(dataBuff, (UIntOS)fileSize), s).SetTo(x509))

@@ -14,11 +14,11 @@ void __stdcall SSWR::AVIRead::AVIRAccelerometerForm::OnTimerTick(AnyType userObj
 		acc = me->motion.GetValues();
 
 		sptr = Text::StrDouble(sbuff, acc.xy.x);
-		me->txtX->SetText(CSTRP(sbuff, sptr));
+		me->txtX->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, acc.xy.y);
-		me->txtY->SetText(CSTRP(sbuff, sptr));
+		me->txtY->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, acc.zn.x);
-		me->txtZ->SetText(CSTRP(sbuff, sptr));
+		me->txtZ->SetText(CSTRZP(sbuff, sptr));
 
 		if (me->currMoving != me->motion.IsMoving())
 		{

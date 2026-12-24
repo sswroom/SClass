@@ -19,6 +19,6 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	UTF8Char sbuff[512];
 	sbuff[0] = 0;
 	UnsafeArray<UTF8Char> sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
-	console.WriteLine(CSTRP(sbuff, sptr));
+	console.WriteLine(CSTRZP(sbuff, sptr));
 	return 0;
 }

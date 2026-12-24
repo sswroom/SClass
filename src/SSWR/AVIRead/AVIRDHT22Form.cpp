@@ -30,11 +30,11 @@ void SSWR::AVIRead::AVIRDHT22Form::ReadData()
 	{
 		humidity = Math::Unit::Pressure::WaterVapourPressure(Math::Unit::Pressure::PU_KPASCAL, Math::Unit::Temperature::TU_CELSIUS, temp, rh);
 		sptr = Text::StrDouble(sbuff, temp);
-		this->txtTemp->SetText(CSTRP(sbuff, sptr));
+		this->txtTemp->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, rh);
-		this->txtRH->SetText(CSTRP(sbuff, sptr));
+		this->txtRH->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, humidity);
-		this->txtHumidity->SetText(CSTRP(sbuff, sptr));
+		this->txtHumidity->SetText(CSTRZP(sbuff, sptr));
 		this->txtStatus->SetText(CSTR("Success"));
 	}
 	else
@@ -52,7 +52,7 @@ SSWR::AVIRead::AVIRDHT22Form::AVIRDHT22Form(Optional<UI::GUIClientControl> paren
 	this->core = core;
 	NEW_CLASSNN(this->dht22, IO::Device::DHT22(this->pin));
 	sptr = this->pin->GetName(Text::StrConcatC(sbuff, UTF8STRC("DHT22 - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	this->SetNoResize(true);
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 

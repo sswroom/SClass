@@ -374,7 +374,7 @@ Text::CString Net::HTTPData::GetShortName() const
 	return fdh->fileName;
 }
 
-void Net::HTTPData::SetFullName(Text::CStringNN fullName)
+void Net::HTTPData::SetFullName(Text::CStringNZ fullName)
 {
 	NN<HTTPDATAHANDLE> fdh;
 	if (!this->fdh.SetTo(fdh) || fullName.leng == 0)

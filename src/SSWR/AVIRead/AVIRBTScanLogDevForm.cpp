@@ -73,7 +73,7 @@ SSWR::AVIRead::AVIRBTScanLogDevForm::AVIRBTScanLogDevForm(Optional<UI::GUIClient
 	this->lblMAC->SetRect(4, 4, 100, 23, false);
 	WriteMUInt64(mac, entry->mac64Int);
 	sptr = Text::StrHexBytes(sbuff, &mac[0], 6, ':');
-	this->txtMAC = ui->NewTextBox(this->pnlDevInfo, CSTRP(sbuff, sptr));
+	this->txtMAC = ui->NewTextBox(this->pnlDevInfo, CSTRZP(sbuff, sptr));
 	this->txtMAC->SetRect(104, 4, 200, 23, false);
 	this->txtMAC->SetReadOnly(true);
 	this->lblName = ui->NewLabel(this->pnlDevInfo, CSTR("Name"));
@@ -118,14 +118,14 @@ SSWR::AVIRead::AVIRBTScanLogDevForm::AVIRBTScanLogDevForm(Optional<UI::GUIClient
 		dt.SetTicks(log->timeTicks);
 		dt.ToLocalTime();
 		sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-		k = this->lvContent->AddItem(CSTRP(sbuff, sptr), log);
+		k = this->lvContent->AddItem(CSTRZP(sbuff, sptr), log);
 		sptr = Text::StrDouble(sbuff, (Double)(log->timeTicks - lastTick) / 1000.0);
-		this->lvContent->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		this->lvContent->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		lastTick = log->timeTicks;
 		sptr = Text::StrInt16(sbuff, log->rssi);
-		this->lvContent->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+		this->lvContent->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt16(sbuff, log->txPower);
-		this->lvContent->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+		this->lvContent->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 		i++;
 	}
 }

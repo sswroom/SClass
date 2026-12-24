@@ -291,7 +291,7 @@ Bool SSWR::AVIRead::AVIRHQMPDSForm::OpenVideo(NN<Media::MediaFile> mf)
 	this->playlist.Delete();
 	this->currFile = mf;
 	sptr = mf->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("HQMP3DS - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 	this->player->LoadMedia(mf);
 	this->currPBC = this->player;
 
@@ -318,7 +318,7 @@ Bool SSWR::AVIRead::AVIRHQMPDSForm::OpenVideo(NN<Media::MediaFile> mf)
 				sptr = Text::StrInt32(sptr, (Int32)j + 1);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" "));
 				sptr = Text::String::OrEmpty(currChapInfo->GetChapterName(j))->ConcatTo(sptr);
-				this->mnuChapters->AddItem(CSTRP(sbuff, sptr), (UInt16)(MNU_PB_CHAPTERS + j), UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+				this->mnuChapters->AddItem(CSTRZP(sbuff, sptr), (UInt16)(MNU_PB_CHAPTERS + j), UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 				j++;
 			}
 		}
@@ -622,7 +622,7 @@ void SSWR::AVIRead::AVIRHQMPDSForm::EventMenuClicked(UInt16 cmdId)
 				UnsafeArray<UTF8Char> sptr;
 				NN<Media::MediaFile> mf;
 				sptr = capture->GetSourceName(sbuff).Or(sbuff);
-				NEW_CLASSNN(mf, Media::MediaFile(CSTRP(sbuff, sptr)));
+				NEW_CLASSNN(mf, Media::MediaFile(CSTRZP(sbuff, sptr)));
 				mf->AddSource(capture, 0);
 				this->OpenVideo(mf);
 			}

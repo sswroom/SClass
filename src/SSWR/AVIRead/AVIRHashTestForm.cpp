@@ -39,9 +39,9 @@ void __stdcall SSWR::AVIRead::AVIRHashTestForm::OnCompareClicked(AnyType userObj
 			sbuff[0] = 0;
 			speed = HashTestSpeed(hash);
 			sptr = hash->GetName(sbuff);
-			j = me->lvCompare->AddItem(CSTRP(sbuff, sptr), 0);
+			j = me->lvCompare->AddItem(CSTRZP(sbuff, sptr), 0);
 			sptr = Text::StrDouble(sbuff, speed);
-			me->lvCompare->SetSubItem(j, 1, CSTRP(sbuff, sptr));
+			me->lvCompare->SetSubItem(j, 1, CSTRZP(sbuff, sptr));
 			hash.Delete();
 		}
 		i = (Crypto::Hash::HashType)((IntOS)i + 1);
@@ -60,7 +60,7 @@ void __stdcall SSWR::AVIRead::AVIRHashTestForm::OnSpeedClicked(AnyType userObj)
 		if (Crypto::Hash::HashCreator::CreateHash((Crypto::Hash::HashType)me->cboAlgorithm->GetItem(i).GetIntOS()).SetTo(hash))
 		{
 			sptr = Text::StrDouble(sbuff, HashTestSpeed(hash));
-			me->txtSpeed->SetText(CSTRP(sbuff, sptr));
+			me->txtSpeed->SetText(CSTRZP(sbuff, sptr));
 			hash.Delete();
 		}
 		else
@@ -122,7 +122,7 @@ SSWR::AVIRead::AVIRHashTestForm::AVIRHashTestForm(Optional<UI::GUIClientControl>
 		if (Crypto::Hash::HashCreator::CreateHash((Crypto::Hash::HashType)i).SetTo(hash))
 		{
 			sptr = hash->GetName(sbuff);
-			this->cboAlgorithm->AddItem(CSTRP(sbuff, sptr), (void*)i);
+			this->cboAlgorithm->AddItem(CSTRZP(sbuff, sptr), (void*)i);
 			hash.Delete();
 		}
 		i = (Crypto::Hash::HashType)((IntOS)i + 1);

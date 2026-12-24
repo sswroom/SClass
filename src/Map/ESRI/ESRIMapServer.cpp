@@ -64,7 +64,7 @@ Map::ESRI::ESRIMapServer::ESRIMapServer(Text::CStringNN url, NN<Net::TCPClientFa
 	else
 	{
 		sptr = Text::StrConcatC(url.ConcatTo(sbuff), UTF8STRC("?f=json"));
-		NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(clif, ssl, CSTRP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+		NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(clif, ssl, CSTRZP(sbuff, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 		IO::MemoryStream mstm;
 		while ((readSize = cli->Read(BYTEARR(buff))) > 0)
 		{
@@ -343,7 +343,7 @@ Bool Map::ESRI::ESRIMapServer::TileLoadToStream(NN<IO::Stream> stm, UIntOS level
 	UIntOS readSize;
 	sptr = this->TileGetURL(url, level, tileX, tileY);
 
-	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRZP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	Bool succ = cli->GetRespStatus() == Net::WebStatus::SC_OK;
 	while ((readSize = cli->Read(BYTEARR(dataBuff))) > 0)
 	{
@@ -364,7 +364,7 @@ Bool Map::ESRI::ESRIMapServer::TileLoadToFile(Text::CStringNN fileName, UIntOS l
 	UnsafeArray<UTF8Char> sptr;
 	sptr = this->TileGetURL(url, level, tileX, tileY);
 
-	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRZP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	Bool succ = cli->GetRespStatus() == Net::WebStatus::SC_OK;
 	if (succ)
 	{
@@ -439,7 +439,7 @@ Bool Map::ESRI::ESRIMapServer::QueryInfos(Math::Coord2DDbl coord, Math::RectArea
 	sptr = Text::StrConcatC(sptr, UTF8STRC("&f=json"));
 
 	Bool succ = false;
-	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRZP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	if (cli->GetRespStatus() == Net::WebStatus::SC_OK)
 	{
 		IO::MemoryStream mstm;
@@ -552,7 +552,7 @@ Optional<Media::ImageList> Map::ESRI::ESRIMapServer::DrawMap(Math::RectAreaDbl b
 #ifdef VERBOSE
 	printf("ESRIMapServer: DrawMap URL: %s\r\n", url);
 #endif
-	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRZP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	Bool succ = cli->GetRespStatus() == Net::WebStatus::SC_OK;
 	if (succ)
 	{

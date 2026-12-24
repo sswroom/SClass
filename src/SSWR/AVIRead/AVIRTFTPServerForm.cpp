@@ -87,7 +87,7 @@ SSWR::AVIRead::AVIRTFTPServerForm::AVIRTFTPServerForm(Optional<UI::GUIClientCont
 		sbuff[i] = 0;
 		sptr = &sbuff[i];
 	}
-	this->txtFilePath = ui->NewTextBox(this->tpControl, CSTRP(sbuff, sptr));
+	this->txtFilePath = ui->NewTextBox(this->tpControl, CSTRZP(sbuff, sptr));
 	this->txtFilePath->SetRect(108, 32, 500, 23, false);
 	this->btnStart = ui->NewButton(this->tpControl, CSTR("Start"));
 	this->btnStart->SetRect(100, 56, 75, 23, false);

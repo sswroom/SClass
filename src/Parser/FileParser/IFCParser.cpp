@@ -5,6 +5,7 @@
 #include "Data/ByteBuffer.h"
 #include "Data/Sort/ArtificialQuickSort.h"
 #include "Parser/FileParser/IFCParser.h"
+#include "Text/StringBuilderUTF8.h"
 
 class IFCEntityComparator : public Data::Comparator<NN<Parser::FileParser::IFCParser::IFCEntity>>
 {
@@ -15,7 +16,7 @@ public:
 	}
 };
 
-void Parser::FileParser::IFCParser::SplitArgs(NN<Data::ArrayListObj<Text::CString>> args, Text::CStringNN s)
+void Parser::FileParser::IFCParser::SplitArgs(NN<Data::ArrayListObj<Text::CStringOptNZ>> args, Text::CStringNZ s)
 {
 	UIntOS start = 0;
 	Int32 depth = 0;
@@ -48,6 +49,18 @@ void Parser::FileParser::IFCParser::SplitArgs(NN<Data::ArrayListObj<Text::CStrin
 	args->Add(s.Substring(start));
 }
 
+UInt32 Parser::FileParser::IFCParser::ParseUInt(Text::CStringNZ s)
+{
+	UInt32 value = 0;
+	UIntOS i = 0;
+	while (i < s.leng && s.v[i] >= '0' && s.v[i] <= '9')
+	{
+		value = value * 10 + (UInt32)(s.v[i] - '0');
+		i++;
+	}
+	return value;
+}
+
 void Parser::FileParser::IFCParser::ParseEntities(NN<Data::ArrayListNN<Parser::FileParser::IFCParser::IFCEntity>> entities, Data::ByteArrayR data)
 {
 	UIntOS i = 0;
@@ -74,7 +87,7 @@ void Parser::FileParser::IFCParser::ParseEntities(NN<Data::ArrayListNN<Parser::F
 		UIntOS numStart = ++i;
 		while (i < data.GetSize() && data[i] >= '0' && data[i] <= '9') i++;
 		if (i == numStart) continue;
-		UInt32 id = Text::StrToUInt32B(&data[numStart], nullptr);
+		UInt32 id = ParseUInt(Text::CStringNZ(&data[numStart], i - numStart));
 		while (i < data.GetSize() && (data[i] == ' ' || data[i] == '\r' || data[i] == '\n' || data[i] == '\t')) i++;
 		if (i >= data.GetSize() || data[i] != '=') continue;
 		i++;
@@ -82,6 +95,7 @@ void Parser::FileParser::IFCParser::ParseEntities(NN<Data::ArrayListNN<Parser::F
 		UIntOS typeStart = i;
 		while (i < data.GetSize() && ((data[i] >= 'A' && data[i] <= 'Z') || (data[i] >= '0' && data[i] <= '9') || data[i] == '_')) i++;
 		if (i == typeStart) continue;
+		UIntOS typeEnd = i;
 		while (i < data.GetSize() && data[i] != '(') i++;
 		if (i >= data.GetSize()) break;
 		i++;
@@ -111,9 +125,8 @@ void Parser::FileParser::IFCParser::ParseEntities(NN<Data::ArrayListNN<Parser::F
 		NN<Parser::FileParser::IFCParser::IFCEntity> ent;
 		NEW_CLASSNN(ent, Parser::FileParser::IFCParser::IFCEntity());
 		ent->id = id;
-		UIntOS j = Text::StrIndexOfCharC(&data[typeStart], data.GetSize() - typeStart, '(');
-		ent->type = Text::CStringNN(&data[typeStart], j);
-		SplitArgs(ent->args, Text::CStringNN(&data[argStart], i - argStart - 1));
+		ent->type = Text::CStringNZ(&data[typeStart], typeEnd - typeStart);
+		SplitArgs(ent->args, Text::CStringNZ(&data[argStart], i - argStart - 1));
 		entities->Add(ent);
 	}
 	Data::Sort::ArtificialQuickSort sort;
@@ -145,18 +158,18 @@ Optional<Parser::FileParser::IFCParser::IFCEntity> Parser::FileParser::IFCParser
 	return nullptr;
 }
 
-UInt32 Parser::FileParser::IFCParser::Ref(Text::CString s)
+UInt32 Parser::FileParser::IFCParser::Ref(Text::CStringOptNZ s)
 {
-	Text::CStringNN nns;
+	Text::CStringNZ nns;
 	UIntOS i;
 	if (!s.SetTo(nns) || (i = nns.IndexOf('#')) == INVALID_INDEX) return 0;
-	return Text::StrToUInt32B(nns.v + i + 1, nullptr);
+	return ParseUInt(nns.Substring(i + 1));
 }
 
-Data::ArrayListNative<UInt32> Parser::FileParser::IFCParser::Refs(Text::CString s)
+Data::ArrayListNative<UInt32> Parser::FileParser::IFCParser::Refs(Text::CStringOptNZ s)
 {
 	Data::ArrayListNative<UInt32> refs;
-	Text::CStringNN nns;
+	Text::CStringNZ nns;
 	if (!s.SetTo(nns)) return refs;
 	UIntOS i = 0;
 	UIntOS j = nns.leng;
@@ -166,34 +179,74 @@ Data::ArrayListNative<UInt32> Parser::FileParser::IFCParser::Refs(Text::CString 
 		{
 			UIntOS start = ++i;
 			while (i < j && nns.v[i] >= '0' && nns.v[i] <= '9') i++;
-			if (i > start) refs.Add(Text::StrToUInt32B(nns.v + start, nullptr));
+			if (i > start) refs.Add(ParseUInt(nns.SubstringNoZ(start, i - start)));
 		}
 		else i++;
 	}
 	return refs;
 }
 
-Data::ArrayListNative<Double> Parser::FileParser::IFCParser::Numbers(Text::CString s)
+Double Parser::FileParser::IFCParser::Number(Text::CStringOptNZ s)
+{
+	Data::ArrayListNative<Double> values = Numbers(s);
+	return values.IsEmpty() ? 0 : values.GetItem(0);
+}
+
+Data::ArrayListNative<Double> Parser::FileParser::IFCParser::Numbers(Text::CStringOptNZ s)
 {
 	Data::ArrayListNative<Double> values;
-	Text::CStringNN nns;
+	Text::CStringNZ nns;
 	if (!s.SetTo(nns)) return values;
-	UnsafeArray<const UTF8Char> p = nns.v;
-	UnsafeArray<const UTF8Char> pEnd = p + nns.leng;
-	while (p < pEnd)
+	Text::StringBuilderUTF8 number;
+	UIntOS i = 0;
+	while (i < nns.leng)
 	{
-		if ((*p >= '0' && *p <= '9') || *p == '-' || *p == '+')
+		UIntOS start = i;
+		if (nns.v[i] == '-' || nns.v[i] == '+') i++;
+		UIntOS digits = 0;
+		while (i < nns.leng && nns.v[i] >= '0' && nns.v[i] <= '9')
 		{
-			UnsafeArray<const UTF8Char> end;
-			Double v = Text::StrToDoubleB(p, end);
-			if (end != p)
+			digits++;
+			i++;
+		}
+		Bool hasDot = i < nns.leng && nns.v[i] == '.';
+		if (hasDot)
+		{
+			i++;
+			while (i < nns.leng && nns.v[i] >= '0' && nns.v[i] <= '9')
 			{
-				values.Add(v);
-				p = end < pEnd ? end : pEnd;
-				continue;
+				digits++;
+				i++;
 			}
 		}
-		p++;
+		if (digits == 0)
+		{
+			i = start + 1;
+			continue;
+		}
+		UIntOS exponent = i;
+		if (i < nns.leng && (nns.v[i] == 'e' || nns.v[i] == 'E'))
+		{
+			i++;
+			if (i < nns.leng && (nns.v[i] == '+' || nns.v[i] == '-')) i++;
+			UIntOS expDigits = i;
+			while (i < nns.leng && nns.v[i] >= '0' && nns.v[i] <= '9') i++;
+			if (i == expDigits) i = exponent;
+		}
+		if (nns.v[start] == '+') start++;
+		number.ClearStr();
+		if (!hasDot && exponent < i)
+		{
+			number.AppendC(nns.v + start, exponent - start);
+			number.AppendC(UTF8STRC(".0"));
+			number.AppendC(nns.v + exponent, i - exponent);
+		}
+		else
+		{
+			number.AppendC(nns.v + start, i - start);
+		}
+		Double value;
+		if (Text::StrToDouble(number.v, value)) values.Add(value);
 	}
 	return values;
 }
@@ -293,8 +346,8 @@ Data::ArrayListA<Math::Vector3D> Parser::FileParser::IFCParser::GetProfilePoints
 	}
 	else if (profile->type.Equals(CSTR("IFCRECTANGLEPROFILEDEF")) && profile->args.GetCount() >= 5)
 	{
-		Double x = Text::StrToDoubleB(profile->args.GetItem(3).OrEmpty().v, nullptr) * 0.5;
-		Double y = Text::StrToDoubleB(profile->args.GetItem(4).OrEmpty().v, nullptr) * 0.5;
+		Double x = Number(profile->args.GetItem(3)) * 0.5;
+		Double y = Number(profile->args.GetItem(4)) * 0.5;
 		points.Add({-x, -y, 0});
 		points.Add({x, -y, 0});
 		points.Add({x, y, 0});
@@ -307,7 +360,7 @@ Data::ArrayListA<Math::Vector3D> Parser::FileParser::IFCParser::GetProfilePoints
 	}
 	else if (profile->type.Equals(CSTR("IFCCIRCLEPROFILEDEF")) && profile->args.GetCount() >= 4)
 	{
-		Double r = Text::StrToDoubleB(profile->args.GetItem(3).OrEmpty().v, nullptr);
+		Double r = Number(profile->args.GetItem(3));
 		UIntOS i = 0;
 		while (i < 32)
 		{
@@ -332,7 +385,7 @@ void Parser::FileParser::IFCParser::ParseExtrusion(NN<Math::Model3D> model, NN<D
 	if (profile.GetCount() < 3) return;
 	Math::Transform t = productT.Compose(GetAxisPlacement(entities, Ref(solid->args.GetItem(1))));
 	Math::Vector3D direction = GetDirection(entities, Ref(solid->args.GetItem(2)), {0, 0, 1});
-	Double depth = Text::StrToDoubleB(solid->args.GetItem(3).OrEmpty().v, nullptr);
+	Double depth = Number(solid->args.GetItem(3));
 	Data::ArrayListA<Math::Vector3D> top(profile.GetCount());
 	UIntOS i = 0;
 	while (i < profile.GetCount())
@@ -458,9 +511,9 @@ Math::Transform Parser::FileParser::IFCParser::GetMappingTarget(NN<Data::ArrayLi
 	t.origin = GetPoint(entities, Ref(op->args.GetItem(2)));
 	if (op->args.GetCount() > 4 && Ref(op->args.GetItem(4)) != 0) t.axis.vec[2] = GetDirection(entities, Ref(op->args.GetItem(4)), {0, 0, 1});
 	else t.axis.vec[2] = (t.axis.vec[0].CrossProduct(t.axis.vec[1])).Normalized();
-	Double scale = op->args.GetCount() > 3 && op->args.GetItem(3).OrEmpty().IndexOf('$') == INVALID_INDEX ? Text::StrToDoubleB(op->args.GetItem(3).OrEmpty().v, nullptr) : 1.0;
-	Double scaleY = op->type.Equals(CSTR("IFCCARTESIANTRANSFORMATIONOPERATOR3DNONUNIFORM")) && op->args.GetCount() > 5 && op->args.GetItem(5).OrEmpty().IndexOf('$') == INVALID_INDEX ? Text::StrToDoubleB(op->args.GetItem(5).OrEmpty().v, nullptr) : scale;
-	Double scaleZ = op->type.Equals(CSTR("IFCCARTESIANTRANSFORMATIONOPERATOR3DNONUNIFORM")) && op->args.GetCount() > 6 && op->args.GetItem(6).OrEmpty().IndexOf('$') == INVALID_INDEX ? Text::StrToDoubleB(op->args.GetItem(6).OrEmpty().v, nullptr) : scale;
+	Double scale = op->args.GetCount() > 3 && op->args.GetItem(3).OrEmpty().IndexOf('$') == INVALID_INDEX ? Number(op->args.GetItem(3)) : 1.0;
+	Double scaleY = op->type.Equals(CSTR("IFCCARTESIANTRANSFORMATIONOPERATOR3DNONUNIFORM")) && op->args.GetCount() > 5 && op->args.GetItem(5).OrEmpty().IndexOf('$') == INVALID_INDEX ? Number(op->args.GetItem(5)) : scale;
+	Double scaleZ = op->type.Equals(CSTR("IFCCARTESIANTRANSFORMATIONOPERATOR3DNONUNIFORM")) && op->args.GetCount() > 6 && op->args.GetItem(6).OrEmpty().IndexOf('$') == INVALID_INDEX ? Number(op->args.GetItem(6)) : scale;
 	t.axis.vec[0] = t.axis.vec[0] * scale;
 	t.axis.vec[1] = t.axis.vec[1] * scaleY;
 	t.axis.vec[2] = t.axis.vec[2] * scaleZ;

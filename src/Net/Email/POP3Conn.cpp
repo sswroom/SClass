@@ -40,7 +40,7 @@ UInt32 __stdcall Net::Email::POP3Conn::RecvThread(AnyType userObj)
 
 			if (me->logWriter.SetTo(logWriter))
 			{
-				logWriter->WriteLine(CSTRP(sbuff, sptr));
+				logWriter->WriteLine(CSTRZP(sbuff, sptr));
 			}
 	#ifdef VERBOSE
 			printf("POP3 Read: %s\r\n", sbuff);
@@ -275,9 +275,9 @@ Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendUser(Text::CStringN
 	this->statusChg = false;
 	if (this->logWriter.SetTo(logWriter))
 	{
-		logWriter->WriteLine(CSTRP(sbuff, sptr));
+		logWriter->WriteLine(CSTRZP(sbuff, sptr));
 	}
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	return WaitForResult(0);
 }
 
@@ -290,9 +290,9 @@ Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendPass(Text::CStringN
 	this->statusChg = false;
 	if (this->logWriter.SetTo(logWriter))
 	{
-		logWriter->WriteLine(CSTRP(sbuff, sptr));
+		logWriter->WriteLine(CSTRZP(sbuff, sptr));
 	}
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	return WaitForResult(0);
 }
 
@@ -352,9 +352,9 @@ Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendRetr(UIntOS msgInde
 	this->msgData = msgBuff;
 	if (this->logWriter.SetTo(logWriter))
 	{
-		logWriter->WriteLine(CSTRP(sbuff, sptr));
+		logWriter->WriteLine(CSTRZP(sbuff, sptr));
 	}
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	return WaitForResult(0);
 }
 
@@ -367,9 +367,9 @@ Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendDele(UIntOS msgInde
 	this->statusChg = false;
 	if (this->logWriter.SetTo(logWriter))
 	{
-		logWriter->WriteLine(CSTRP(sbuff, sptr));
+		logWriter->WriteLine(CSTRZP(sbuff, sptr));
 	}
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	return WaitForResult(0);
 }
 

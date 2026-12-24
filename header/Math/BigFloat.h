@@ -33,14 +33,14 @@ namespace Math
 		Bool DoSubtract();
 	public:
 		BigFloat(NN<const BigFloat> val);
-		BigFloat(UIntOS valSize, Text::CStringNN val);
+		BigFloat(UIntOS valSize, Text::CStringNZ val);
 		BigFloat(UIntOS valSize, IntOS val);
 		BigFloat(UIntOS valSize);
 		~BigFloat();
 
 		IntOS operator =(IntOS val);
 		//Double operator =(Double val);
-		NN<BigFloat> operator =(Text::CStringNN val);
+		NN<BigFloat> operator =(Text::CStringNZ val);
 		NN<BigFloat> operator =(NN<const BigFloat> val);
 		NN<BigFloat> operator +=(NN<const BigFloat> val);
 		NN<BigFloat> operator -=(NN<const BigFloat> val);

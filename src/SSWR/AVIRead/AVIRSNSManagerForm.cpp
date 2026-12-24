@@ -42,7 +42,7 @@ void __stdcall SSWR::AVIRead::AVIRSNSManagerForm::OnChannelsSelChg(AnyType userO
 			dt.SetTicks(item->msgTime);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			me->lvCurrItems->SetSubItem(j, 1, CSTRP(sbuff, sptr));
+			me->lvCurrItems->SetSubItem(j, 1, CSTRZP(sbuff, sptr));
 			if (item->title.SetTo(s))
 			{
 				me->lvCurrItems->SetSubItem(j, 2, s);

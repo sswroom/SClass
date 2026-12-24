@@ -101,7 +101,7 @@ void IO::LogTool::AddFileLog(NN<Text::String> fileName, LogHandler::LogType styl
 	}
 }
 
-void IO::LogTool::AddFileLog(Text::CStringNN fileName, LogHandler::LogType style, LogHandler::LogGroup groupStyle, LogHandler::LogLevel logLev, UnsafeArrayOpt<const Char> dateFormat, Bool directWrite)
+void IO::LogTool::AddFileLog(Text::CStringZ fileName, LogHandler::LogType style, LogHandler::LogGroup groupStyle, LogHandler::LogLevel logLev, UnsafeArrayOpt<const Char> dateFormat, Bool directWrite)
 {
 	if (closed)
 		return;
@@ -182,7 +182,7 @@ void IO::LogTool::ClearHandlers()
 	this->fileLogArr.Clear();
 }
 
-void IO::LogTool::LogMessage(Text::CStringNN logMsg, LogHandler::LogLevel level)
+void IO::LogTool::LogMessage(Text::CStringNZ logMsg, LogHandler::LogLevel level)
 {
 	Data::Timestamp ts = Data::Timestamp::Now();
 	Sync::MutexUsage mutUsage(this->hdlrMut);

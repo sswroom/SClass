@@ -46,7 +46,7 @@ void Text::TextWriteUtil::WriteArrayUOSRange(NN<Text::StyledTextWriter> writer, 
 	{
 		sptr = Text::StrUIntOS(sbuff, arr->GetItem(startIndex));
 		writer->SetTextColor(Text::StandardColor::Magenta);
-		writer->Write(CSTRP(sbuff, sptr));
+		writer->Write(CSTRZP(sbuff, sptr));
 		writer->ResetTextColor();
 		startIndex++;
 		while (startIndex < endIndex)
@@ -54,7 +54,7 @@ void Text::TextWriteUtil::WriteArrayUOSRange(NN<Text::StyledTextWriter> writer, 
 			writer->Write(CSTR(", "));
 			sptr = Text::StrUIntOS(sbuff, arr->GetItem(startIndex));
 			writer->SetTextColor(Text::StandardColor::Magenta);
-			writer->Write(CSTRP(sbuff, sptr));
+			writer->Write(CSTRZP(sbuff, sptr));
 			writer->ResetTextColor();
 			startIndex++;
 		}

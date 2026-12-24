@@ -27,7 +27,7 @@ void __stdcall UtilUI::TextViewerForm::OnTextPosUpd(AnyType userObj, UInt32 text
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUInt32(Text::StrConcatC(Text::StrUIntOS(sbuff, (textPosY + 1)), UTF8STRC(" : ")), textPosX + 1);
-	me->txtStatus->SetText(CSTRP(sbuff, sptr));
+	me->txtStatus->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall UtilUI::TextViewerForm::OnSearchClosed(AnyType userObj, NN<UI::GUIForm> frm)
@@ -102,7 +102,7 @@ void UtilUI::TextViewerForm::EventMenuClicked(UInt16 cmdId)
 				if (this->txtView->LoadFile(dlg->GetFileName()))
 				{
 					sptr = dlg->GetFileName()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Text Viewer - ")));
-					this->SetText(CSTRP(sbuff, sptr));
+					this->SetText(CSTRZP(sbuff, sptr));
 				}
 			}
 			dlg.Delete();
@@ -158,7 +158,7 @@ Bool UtilUI::TextViewerForm::LoadFile(NN<Text::String> filePath)
 	if (this->txtView->LoadFile(filePath))
 	{
 		sptr = filePath->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Text Viewer - ")));
-		this->SetText(CSTRP(sbuff, sptr));
+		this->SetText(CSTRZP(sbuff, sptr));
 		return true;
 	}
 	return false;
@@ -171,7 +171,7 @@ Bool UtilUI::TextViewerForm::LoadStreamData(NN<IO::StreamData> data)
 	if (this->txtView->LoadStreamData(data))
 	{
 		sptr = data->GetShortName().OrEmpty().ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Text Viewer - ")));
-		this->SetText(CSTRP(sbuff, sptr));
+		this->SetText(CSTRZP(sbuff, sptr));
 		return true;
 	}
 	return false;

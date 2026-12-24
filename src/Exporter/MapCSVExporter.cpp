@@ -139,7 +139,7 @@ Bool Exporter::MapCSVExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStr
 					sptr = Text::StrInt32(sptr, rec[k].nSateUsedGPS);
 					sptr = Text::StrConcatC(sptr, UTF8STRC("/"));
 					sptr = Text::StrInt32(sptr, rec[k].nSateViewGPS);
-					writer.WriteLine(CSTRP(sbuff, sptr));
+					writer.WriteLine(CSTRZP(sbuff, sptr));
 
 					currInd++;
 					k++;
@@ -201,7 +201,7 @@ Bool Exporter::MapCSVExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStr
 						sptr = Text::StrDouble(sptr, v);
 						sptr = Text::StrConcatC(sptr, UTF8STRC(",E"));
 					}
-					writer.WriteLine(CSTRP(sbuff, sptr));
+					writer.WriteLine(CSTRZP(sbuff, sptr));
 					currInd++;
 					k++;
 				}

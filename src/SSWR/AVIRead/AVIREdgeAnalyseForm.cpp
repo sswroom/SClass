@@ -169,7 +169,7 @@ void __stdcall SSWR::AVIRead::AVIREdgeAnalyseForm::OnTimerTick(AnyType userObj)
 		{
 			record = records.GetItemNoCheck(i);
 			sptr = record->ts.ToStringNoZone(sbuff);
-			k = me->lvWebHookData->AddItem(CSTRP(sbuff, sptr), record);
+			k = me->lvWebHookData->AddItem(CSTRZP(sbuff, sptr), record);
 			if (record->json->GetValueString(CSTR("deviceSn")).SetTo(s))
 			{
 				me->lvWebHookData->SetSubItem(k, 1, s);

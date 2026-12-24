@@ -264,7 +264,7 @@ Int32 RenameFileTest()
 	sptrEnd = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
 	NN<IO::Path::FindFileSession> sess2;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptrEnd)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptrEnd)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptrEnd))
@@ -274,17 +274,17 @@ Int32 RenameFileTest()
 				sptr2 = sptrEnd;
 				*sptr2++ = IO::Path::PATH_SEPERATOR;
 				sptr2 = Text::StrConcatC(sptr2, UTF8STRC("Scene"));
-				if (IO::Path::GetPathType(CSTRP(sbuff, sptr2)) == IO::Path::PathType::Directory)
+				if (IO::Path::GetPathType(CSTRZP(sbuff, sptr2)) == IO::Path::PathType::Directory)
 				{
 					sptr2 = sptrEnd;
 					*sptr2++ = IO::Path::PATH_SEPERATOR;
 					sptr2 = Text::StrConcatC(sptr2, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-					if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess2))
+					if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess2))
 					{
 						sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff));
 						*sptr2++ = IO::Path::PATH_SEPERATOR;
 						sptr2 = Text::StrConcatC(sptr2, sptr, (UIntOS)(sptrEnd - sptr));
-						IO::Path::CreateDirectory(CSTRP(sbuff2, sptr2));
+						IO::Path::CreateDirectory(CSTRZP(sbuff2, sptr2));
 						*sptrEnd++ = IO::Path::PATH_SEPERATOR;
 						*sptr2++ = IO::Path::PATH_SEPERATOR;
 						while (IO::Path::FindNextFile(sptrEnd, sess2, 0, pt, 0).SetTo(sptrEnd2))
@@ -292,7 +292,7 @@ Int32 RenameFileTest()
 							if (sptrEnd[0] != '.' && pt == IO::Path::PathType::Directory)
 							{
 								sptr2End = Text::StrConcatC(sptr2, sptrEnd, (UIntOS)(sptrEnd2 - sptrEnd));
-								IO::FileUtil::MoveDir(CSTRP(sbuff, sptrEnd2), CSTRP(sbuff2, sptr2End), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
+								IO::FileUtil::MoveDir(CSTRZP(sbuff, sptrEnd2), CSTRZP(sbuff2, sptr2End), IO::FileUtil::FileExistAction::Fail, nullptr, 0);
 							}
 						}
 						IO::Path::FindFileClose(sess2);
@@ -1123,7 +1123,7 @@ Int32 RoadNetworkSPTest()
 	Text::CStringNN fileName = CSTR("~/Map/HK/RdNet_IRNP.gdb.zip");
 	sptr = IO::Path::GetRealPath(sbuff, fileName.v, fileName.leng);
 	Math::ArcGISPRJParser prjParser;
-	Map::HKRoadNetwork2 rdNet(CSTRP(sbuff, sptr), prjParser);
+	Map::HKRoadNetwork2 rdNet(CSTRZP(sbuff, sptr), prjParser);
 	if (rdNet.IsError())
 	{
 		printf("Error in opening fgdb file\r\n");
@@ -1427,11 +1427,11 @@ public:
 
 	virtual IntOS Compare(NN<MD5Entry> a, NN<MD5Entry> b) const
 	{
-		return a->fileName->CompareTo(b->fileName);
+		return a->fileName->CompareToZ(b->fileName);
 	}
 };
 
-Optional<MD5Entry> MD5FindEntry(NN<Data::ArrayListNN<MD5Entry>> md5List, Text::CStringNN fileName)
+Optional<MD5Entry> MD5FindEntry(NN<Data::ArrayListNN<MD5Entry>> md5List, Text::CStringZ fileName)
 {
 	IntOS i = 0;
 	IntOS j = (IntOS)md5List->GetCount() - 1;
@@ -1442,7 +1442,7 @@ Optional<MD5Entry> MD5FindEntry(NN<Data::ArrayListNN<MD5Entry>> md5List, Text::C
 	{
 		k = (i + j) >> 1;
 		entry = md5List->GetItemNoCheck((UIntOS)k);
-		l = entry->fileName->CompareTo(fileName);
+		l = entry->fileName->CompareToZ(fileName);
 		if (l == 0)
 		{
 			return entry;

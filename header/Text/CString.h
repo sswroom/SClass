@@ -10,17 +10,20 @@ namespace
 }
 #endif
 
-#define CSTR(str) Text::CStringNN(UTF8STRC(str))
+#define CSTR(str) Text::CStringZ(UTF8STRC(str))
 #if defined(DEBUGNULL)
-#define CSTRP(str, strEnd) Text::CStringNN::FromPtrD(str, strEnd, __FILE__, __LINE__)
+#define CSTRP(str, strEnd) Text::CStringNZ::FromPtrD(str, strEnd, __FILE__, __LINE__)
 #else
-#define CSTRP(str, strEnd) Text::CStringNN((str), (UIntOS)((strEnd) - (str)))
+#define CSTRP(str, strEnd) Text::CStringNZ((str), (UIntOS)((strEnd) - (str)))
 #endif
-#define CSTRPZ(str, strEnd) ((strEnd == 0)?CSTR(""):Text::CStringNN(str, (UIntOS)((strEnd) - (str))))
+#define CSTRZP(str, strEnd) Text::CStringZ((str), (UIntOS)((strEnd) - (str)))
+#define CSTRPZ(str, strEnd) ((strEnd == 0)?CSTR(""):Text::CStringNZ(str, (UIntOS)((strEnd) - (str))))
 
 namespace Text
 {
-	struct CStringNN;
+	struct CStringZ;
+	struct CStringNZ;
+	typedef CStringZ CStringNN;
 	struct CString
 	{
 		UnsafeArrayOpt<const UTF8Char> v;
@@ -35,7 +38,7 @@ namespace Text
 		}
 		CString(IntOS) = delete;
 
-		CString(CStringNN);
+		CString(CStringZ);
 		CString(UnsafeArrayOpt<const UTF8Char> v, UIntOS leng)
 		{
 			this->v = v.Ptr();
@@ -52,30 +55,6 @@ namespace Text
 			return CString(nnv, Text::StrCharCnt(nnv));
 		}
 
-/*		CString Substring(UIntOS index) const
-		{
-			if (index >= this->leng)
-			{
-				return CString(this->v, 0);
-			}
-			else
-			{
-				return CString(this->v + index, this->leng - index);
-			}
-		}
-
-		CString LTrim() const
-		{
-			UIntOS i = 0;
-			while (i < this->leng)
-			{
-				if (this->v[i] != ' ' && this->v[i] != '\t')
-					break;
-				i++;
-			}
-			return CString(this->v + i, this->leng - i);
-		}*/
-
 		Bool IsNull() const
 		{
 			return this->v.IsNull();
@@ -91,54 +70,106 @@ namespace Text
 			return this->v == cstr.v && this->leng == cstr.leng;
 		}
 
-		FORCEINLINE Bool SetTo(CStringNN &cstr) const;
-		FORCEINLINE CStringNN OrEmpty() const;
-		FORCEINLINE CStringNN Or(CStringNN cstr) const;
+		FORCEINLINE Bool SetTo(CStringZ &cstr) const;
+		FORCEINLINE CStringZ OrEmpty() const;
+		FORCEINLINE CStringZ Or(CStringZ cstr) const;
 	};
 
-	struct CStringNN : public StringBase<const UTF8Char>
+	struct CStringOptNZ
 	{
-		CStringNN() = default;
-		CStringNN(UnsafeArray<const UTF8Char> v, UIntOS leng)
+		UnsafeArrayOpt<const UTF8Char> v;
+		UIntOS leng;
+
+		CStringOptNZ() = default;
+
+		CStringOptNZ(std::nullptr_t)
+		{
+			this->v = UnsafeArray<const UTF8Char>::FromPtrNoCheck(0);
+			this->leng = 0;
+		}
+		CStringOptNZ(IntOS) = delete;
+
+		CStringOptNZ(CStringNZ);
+		CStringOptNZ(UnsafeArrayOpt<const UTF8Char> v, UIntOS leng)
+		{
+			this->v = v.Ptr();
+			this->leng = leng;
+		}
+
+		static CStringOptNZ FromPtr(UnsafeArrayOpt<const UTF8Char> v)
+		{
+			UnsafeArray<const UTF8Char> nnv;
+			if (!v.SetTo(nnv))
+			{
+				return CStringOptNZ(nullptr, 0);
+			}
+			return CStringOptNZ(nnv, Text::StrCharCnt(nnv));
+		}
+
+		Bool IsNull() const
+		{
+			return this->v.IsNull();
+		}
+
+		Bool NotNull() const
+		{
+			return this->v.NotNull();
+		}
+
+		Bool operator==(Text::CStringOptNZ cstr) const
+		{
+			return this->v == cstr.v && this->leng == cstr.leng;
+		}
+
+		FORCEINLINE Bool SetTo(CStringNZ &cstr) const;
+		FORCEINLINE CStringNZ OrEmpty() const;
+		FORCEINLINE CStringNZ Or(CStringNZ cstr) const;
+	};
+
+	// Some inherited StringBase operations still require a null-terminated input.
+	struct CStringNZ : public StringBase<const UTF8Char>
+	{
+		CStringNZ() = default;
+		CStringNZ(UnsafeArray<const UTF8Char> v, UIntOS leng)
 		{
 			this->v = v;
 			this->leng = leng;
 		}
 
-		static CStringNN FromPtr(UnsafeArray<const UTF8Char> v)
+		static CStringNZ FromPtr(UnsafeArray<const UTF8Char> v)
 		{
-			return CStringNN(v, Text::StrCharCnt(v));
+			return CStringNZ(v, Text::StrCharCnt(v));
 		}
 
-		CStringNN Substring(UIntOS index) const
-		{
-			if (index >= this->leng)
-			{
-				return CStringNN(this->v, 0);
-			}
-			else
-			{
-				return CStringNN(this->v + index, this->leng - index);
-			}
-		}
-
-		CStringNN SubstringNoZ(UIntOS index, UIntOS length) const
+		CStringNZ Substring(UIntOS index) const
 		{
 			if (index >= this->leng)
 			{
-				return CStringNN(this->v, 0);
-			}
-			else if (index + length > this->leng)
-			{
-				return CStringNN(this->v + index, this->leng - index);
+				return CStringNZ(this->v, 0);
 			}
 			else
 			{
-				return CStringNN(this->v + index, length);
+				return CStringNZ(this->v + index, this->leng - index);
 			}
 		}
 
-		CStringNN LTrim() const
+		CStringNZ SubstringNoZ(UIntOS index, UIntOS length) const
+		{
+			if (index >= this->leng)
+			{
+				return CStringNZ(this->v, 0);
+			}
+			else if (length > this->leng - index)
+			{
+				return CStringNZ(this->v + index, this->leng - index);
+			}
+			else
+			{
+				return CStringNZ(this->v + index, length);
+			}
+		}
+
+		CStringNZ LTrim() const
 		{
 			UIntOS i = 0;
 			while (i < this->leng)
@@ -147,10 +178,10 @@ namespace Text
 					break;
 				i++;
 			}
-			return CStringNN(this->v + i, this->leng - i);
+			return CStringNZ(this->v + i, this->leng - i);
 		}
 
-		CStringNN TrimNZ() const
+		CStringNZ TrimNZ() const
 		{
 			UIntOS i = 0;
 			UIntOS j = this->leng;
@@ -158,17 +189,47 @@ namespace Text
 				i++;
 			while (j > i && (this->v[j - 1] == ' ' || this->v[j - 1] == '\t' || this->v[j - 1] == '\n' || this->v[j - 1] == '\r' || this->v[j - 1] == '\f'))
 				j--;
-			return CStringNN(this->v + i, j - i);
+			return CStringNZ(this->v + i, j - i);
 		}
 	};
 
-	FORCEINLINE CString::CString(Text::CStringNN cstr)
+	struct CStringZ : public CStringNZ
+	{
+		CStringZ() = default;
+
+		// v[leng] must be a null terminator.
+		CStringZ(UnsafeArray<const UTF8Char> v, UIntOS leng) : CStringNZ(v, leng)
+		{
+		}
+
+		static CStringZ FromPtr(UnsafeArray<const UTF8Char> v)
+		{
+			return CStringZ(v, Text::StrCharCnt(v));
+		}
+
+		CStringZ Substring(UIntOS index) const
+		{
+			if (index >= this->leng)
+				return CStringZ(this->v + this->leng, 0);
+			return CStringZ(this->v + index, this->leng - index);
+		}
+
+		CStringZ LTrim() const
+		{
+			UIntOS i = 0;
+			while (i < this->leng && (this->v[i] == ' ' || this->v[i] == '\t'))
+				i++;
+			return CStringZ(this->v + i, this->leng - i);
+		}
+	};
+
+	FORCEINLINE CString::CString(Text::CStringZ cstr)
 	{
 		this->v = cstr.v;
 		this->leng = cstr.leng;
 	}
 
-	FORCEINLINE Bool CString::SetTo(CStringNN &cstr) const
+	FORCEINLINE Bool CString::SetTo(CStringZ &cstr) const
 	{
 		UnsafeArray<const UTF8Char> nnv;
 		if (this->v.SetTo(nnv))
@@ -180,20 +241,57 @@ namespace Text
 		return false;
 	}
 
-	FORCEINLINE CStringNN CString::OrEmpty() const
+	FORCEINLINE CStringZ CString::OrEmpty() const
 	{
 		UnsafeArray<const UTF8Char> nnv;
 		if (this->v.SetTo(nnv))
-			return CStringNN(nnv, this->leng);
+			return CStringZ(nnv, this->leng);
 		else
 			return CSTR("");
 	}
 
-	FORCEINLINE CStringNN CString::Or(CStringNN cstr) const
+	FORCEINLINE CStringZ CString::Or(CStringZ cstr) const
 	{
 		UnsafeArray<const UTF8Char> nnv;
 		if (this->v.SetTo(nnv))
-			return CStringNN(nnv, this->leng);
+			return CStringZ(nnv, this->leng);
+		else
+			return cstr;
+	}
+
+
+	FORCEINLINE CStringOptNZ::CStringOptNZ(Text::CStringNZ cstr)
+	{
+		this->v = cstr.v;
+		this->leng = cstr.leng;
+	}
+
+	FORCEINLINE Bool CStringOptNZ::SetTo(CStringNZ &cstr) const
+	{
+		UnsafeArray<const UTF8Char> nnv;
+		if (this->v.SetTo(nnv))
+		{
+			cstr.v = nnv;
+			cstr.leng = this->leng;
+			return true;			
+		}
+		return false;
+	}
+
+	FORCEINLINE CStringNZ CStringOptNZ::OrEmpty() const
+	{
+		UnsafeArray<const UTF8Char> nnv;
+		if (this->v.SetTo(nnv))
+			return CStringNZ(nnv, this->leng);
+		else
+			return CSTR("");
+	}
+
+	FORCEINLINE CStringNZ CStringOptNZ::Or(CStringNZ cstr) const
+	{
+		UnsafeArray<const UTF8Char> nnv;
+		if (this->v.SetTo(nnv))
+			return CStringNZ(nnv, this->leng);
 		else
 			return cstr;
 	}
@@ -201,7 +299,7 @@ namespace Text
 	FORCEINLINE UnsafeArray<UTF8Char> StrCSVJoinC(UnsafeArray<UTF8Char> oriStr, UnsafeArray<Text::CString> strs, UIntOS nStrs)
 	{
 		UIntOS i = 0;
-		Text::CStringNN cstr;
+		Text::CStringZ cstr;
 		UnsafeArray<const UTF8Char> sptr;
 		UTF8Char c;
 		while (i < nStrs)
@@ -228,7 +326,7 @@ namespace Text
 		return oriStr;
 	}
 #if defined(DEBUGNULL)
-	static CStringNN FromPtrD(UnsafeArray<const UTF8Char> str, UnsafeArrayOpt<const UTF8Char> strEnd, const Char *fileName, UInt32 lineNum)
+	static CStringNZ FromPtrD(UnsafeArray<const UTF8Char> str, UnsafeArrayOpt<const UTF8Char> strEnd, const Char *fileName, UInt32 lineNum)
 	{
 		UnsafeArray<const UTF8Char> nnstrEnd;
 		if (!strEnd.SetTo(nnstrEnd))
@@ -236,7 +334,7 @@ namespace Text
 			printf("CSTRP found null at %s (%d)\r\n", fileName, lineNum);
 			return CSTR("");
 		}
-		return CStringNN(str, (UIntOS)(nnstrEnd - str));
+		return CStringNZ(str, (UIntOS)(nnstrEnd - str));
 	}
 #endif
 }

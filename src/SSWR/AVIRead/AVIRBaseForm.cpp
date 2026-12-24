@@ -1133,7 +1133,7 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 			{
 				NN<Media::MediaFile> mf;
 				sptr = capture->GetSourceName(sbuff).Or(sbuff);
-				NEW_CLASSNN(mf, Media::MediaFile(CSTRP(sbuff, sptr)));
+				NEW_CLASSNN(mf, Media::MediaFile(CSTRZP(sbuff, sptr)));
 				mf->AddSource(capture, 0);
 				this->core->OpenObject(mf);
 			}
@@ -1250,10 +1250,10 @@ void SSWR::AVIRead::AVIRBaseForm::EventMenuClicked(UInt16 cmdId)
 					crc.GetValue(crcVal);
 					sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 					sptr2 = Text::StrInt32(sbuff2, ReadMInt32(crcVal));
-					sptr = IO::Path::AppendPath(sbuff, sptr, CSTRP(sbuff2, sptr2));
+					sptr = IO::Path::AppendPath(sbuff, sptr, CSTRZP(sbuff2, sptr2));
 					*sptr++ = (UTF8Char)IO::Path::PATH_SEPERATOR;
 					*sptr = 0;
-					NEW_CLASSNN(map, Map::ESRI::ESRITileMap(esriMap, true, CSTRP(sbuff, sptr)));
+					NEW_CLASSNN(map, Map::ESRI::ESRITileMap(esriMap, true, CSTRZP(sbuff, sptr)));
 					NEW_CLASSNN(mapLyr, Map::TileMapLayer(map, this->core->GetParserList()));
 					this->core->OpenObject(mapLyr);
 				}

@@ -71,7 +71,7 @@ SSWR::SHPConv::SHPConvValueFilterForm::SHPConvValueFilterForm(Optional<UI::GUICl
 	{
 		if (this->dbf->GetColumnName(i, sbuff).SetTo(sptr))
 		{
-			this->cboCol->AddItem(CSTRP(sbuff, sptr), 0);
+			this->cboCol->AddItem(CSTRZP(sbuff, sptr), 0);
 		}
 		i++;
 	}

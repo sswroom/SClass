@@ -2328,7 +2328,7 @@ UIntOS Data::VariItem::GetItemSize(ItemType itemType)
 	}
 }
 
-Text::CStringNN Data::VariItem::ItemTypeGetName(ItemType itemType)
+Text::CStringZ Data::VariItem::ItemTypeGetName(ItemType itemType)
 {
 	switch (itemType)
 	{

@@ -170,7 +170,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	}
 	sptr = Text::StrConcatC(sptr, UTF8STRC("</name>"));
 	sptr = Text::StrConcatC(sptr, UTF8STRC("<open>1</open>"));
-	writer.Write(CSTRP(sbuff2, sptr));
+	writer.Write(CSTRZP(sbuff2, sptr));
 
 	writer.Write(CSTR("<Style id=\"lineLabel\"><LineStyle><gx:labelVisibility>1</gx:labelVisibility></LineStyle></Style>"));
 
@@ -231,7 +231,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 					sptr = Text::StrDouble(sptr, z);
 					sptr = Text::StrConcatC(sptr, UTF8STRC("</coordinates></Point>"));
 					sptr = Text::StrConcatC(sptr, UTF8STRC("</Placemark>"));
-					writer.WriteLine(CSTRP(sbuff2, sptr));
+					writer.WriteLine(CSTRZP(sbuff2, sptr));
 				}
 				else if (vecType == Math::Geometry::Vector2D::VectorType::LineString)
 				{
@@ -712,7 +712,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	sptr = Text::StrConcatC(sbuff2, UTF8STRC("</Folder>"));
 	sptr = Text::StrConcatC(sptr, UTF8STRC("</Document>"));
 	sptr = Text::StrConcatC(sptr, UTF8STRC("</kml>"));
-	writer.Write(CSTRP(sbuff2, sptr));
+	writer.Write(CSTRZP(sbuff2, sptr));
 	return true;
 }
 

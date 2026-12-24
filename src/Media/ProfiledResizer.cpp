@@ -222,7 +222,7 @@ Bool Media::ProfiledResizer::SaveProfile(Text::CStringNN fileName)
 	{
 		IO::Path::GetProcessFileName(sbuff);
 		sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("prof"));
-		fileName = CSTRP(sbuff, sptr);
+		fileName = CSTRZP(sbuff, sptr);
 	}
 	IO::FileStream fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
@@ -259,7 +259,7 @@ Bool Media::ProfiledResizer::SaveProfile(Text::CStringNN fileName)
 		sptr = Text::StrInt32(sptr, (Int32)profile->sizeType) + 1;
 
 		sptr = Text::StrCSVJoin(sbuff, cols, 8);
-		writer.WriteLine(CSTRP(sbuff, sptr));
+		writer.WriteLine(CSTRZP(sbuff, sptr));
 
 		i++;
 	}
@@ -283,7 +283,7 @@ Bool Media::ProfiledResizer::LoadProfile(Text::CStringNN fileName)
 	{
 		IO::Path::GetProcessFileName(sbuff);
 		sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("prof"));
-		NEW_CLASSNN(csv, DB::CSVFile(CSTRP(sbuff, sptr), 65001));
+		NEW_CLASSNN(csv, DB::CSVFile(CSTRZP(sbuff, sptr), 65001));
 	}
 	else
 	{
@@ -312,7 +312,7 @@ Bool Media::ProfiledResizer::LoadProfile(Text::CStringNN fileName)
 				outParam = (UInt32)r->GetInt32(5);
 				sptr = r->GetStr(0, sbuff, sizeof(sbuff)).Or(sbuff);
 				sptr2 = r->GetStr(1, sbuff2, sizeof(sbuff2)).Or(sbuff2);
-				this->AddProfile(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2), targetSizeX, targetSizeY, (OutputType)outType, outParam, nullptr, ST_MAXSIZE);
+				this->AddProfile(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2), targetSizeX, targetSizeY, (OutputType)outType, outParam, nullptr, ST_MAXSIZE);
 			}
 			else if (r->ColCount() == 7)
 			{
@@ -324,7 +324,7 @@ Bool Media::ProfiledResizer::LoadProfile(Text::CStringNN fileName)
 				sptr2 = r->GetStr(1, sbuff2, sizeof(sbuff2)).Or(sbuff2);
 				sb.ClearStr();
 				r->GetStr(6, sb);
-				this->AddProfile(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2), targetSizeX, targetSizeY, (OutputType)outType, outParam, sb.ToCString(), ST_MAXSIZE);
+				this->AddProfile(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2), targetSizeX, targetSizeY, (OutputType)outType, outParam, sb.ToCString(), ST_MAXSIZE);
 			}
 			else if (r->ColCount() == 8)
 			{
@@ -337,7 +337,7 @@ Bool Media::ProfiledResizer::LoadProfile(Text::CStringNN fileName)
 				sb.ClearStr();
 				r->GetStr(6, sb);
 				sizeType = r->GetInt32(7);
-				this->AddProfile(CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2), targetSizeX, targetSizeY, (OutputType)outType, outParam, sb.ToCString(), (SizeType)sizeType);
+				this->AddProfile(CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2), targetSizeX, targetSizeY, (OutputType)outType, outParam, sb.ToCString(), (SizeType)sizeType);
 			}
 		}
 		csv->CloseReader(r);

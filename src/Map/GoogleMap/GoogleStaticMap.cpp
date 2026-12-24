@@ -217,7 +217,7 @@ UIntOS Map::GoogleMap::GoogleStaticMap::GetMap(UnsafeArray<UInt8> buff, Double l
 	}
 
 //	wprintf(L"%s\r\n", url);
-	cli = Net::HTTPClient::CreateConnect(clif, ssl, CSTRP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	cli = Net::HTTPClient::CreateConnect(clif, ssl, CSTRZP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	if (!cli->IsError())
 	{
 		if (lang.leng > 0)

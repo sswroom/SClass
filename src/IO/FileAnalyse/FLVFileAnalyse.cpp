@@ -343,21 +343,21 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FLVFileAnalyse::GetFrame
 		NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(0, this->hdrSize));
 		fd->GetRealData(0, this->hdrSize, BYTEARR(buff));
 		sptr = Text::StrConcatC(sbuff, buff, 3);
-		frame->AddField(0, 3, CSTR("Magic"), CSTRP(sbuff, sptr));
+		frame->AddField(0, 3, CSTR("Magic"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, buff[3]);
-		frame->AddField(3, 1, CSTR("Version"), CSTRP(sbuff, sptr));
+		frame->AddField(3, 1, CSTR("Version"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexByte(Text::StrConcatC(sbuff, UTF8STRC("0x")), buff[4]);
-		frame->AddField(4, 1, CSTR("TypeFlags"), CSTRP(sbuff, sptr));
+		frame->AddField(4, 1, CSTR("TypeFlags"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, (UInt16)(buff[4] >> 3));
-		frame->AddSubfield(4, 1, CSTR("Reserved"), CSTRP(sbuff, sptr));
+		frame->AddSubfield(4, 1, CSTR("Reserved"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, (UInt16)((buff[4] >> 2) & 1));
-		frame->AddSubfield(4, 1, CSTR("Audio"), CSTRP(sbuff, sptr));
+		frame->AddSubfield(4, 1, CSTR("Audio"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, (UInt16)((buff[4] >> 1) & 1));
-		frame->AddSubfield(4, 1, CSTR("Reserved"), CSTRP(sbuff, sptr));
+		frame->AddSubfield(4, 1, CSTR("Reserved"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, (UInt16)(buff[4] & 1));
-		frame->AddSubfield(4, 1, CSTR("Video"), CSTRP(sbuff, sptr));
+		frame->AddSubfield(4, 1, CSTR("Video"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt32(sbuff, ReadMUInt32(&buff[5]));
-		frame->AddField(5, 4, CSTR("DataOffset"), CSTRP(sbuff, sptr));
+		frame->AddField(5, 4, CSTR("DataOffset"), CSTRZP(sbuff, sptr));
 		return frame;
 	}
 	NN<IO::FileAnalyse::FLVFileAnalyse::FLVTag> tag;
@@ -366,7 +366,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::FLVFileAnalyse::GetFrame
 	
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(tag->ofst, tag->size));
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Tag")), index);
-	frame->AddHeader(CSTRP(sbuff, sptr));
+	frame->AddHeader(CSTRZP(sbuff, sptr));
 
 	fd->GetRealData(tag->ofst, 11, BYTEARR(buff));
 	frame->AddUInt(0, 1, CSTR("Reserved"), (UInt16)(buff[0] >> 6));

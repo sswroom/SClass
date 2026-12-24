@@ -14,7 +14,7 @@ UIntOS IO::ProgramLinkManager::GetLinkNamesDir(NN<Data::ArrayListStringNN> nameL
 	NN<IO::Path::FindFileSession> sess;
 	*linkPathEnd++ = '/';
 	sptr = Text::StrConcatC(linkPathEnd, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(linkPath, sptr)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(linkPath, sptr)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(linkPathEnd, sess, 0, pt, 0).SetTo(sptr))
@@ -102,7 +102,7 @@ Bool IO::ProgramLinkManager::GetLinkDetail(Text::CStringNN linkName, NN<IO::Prog
 		sptr = linkName.ConcatTo(sptr);
 	}
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		if (fs.IsError())
 		{
 			return false;
@@ -238,9 +238,9 @@ Bool IO::ProgramLinkManager::CreateLink(Bool thisUser, Text::CStringNN shortName
 	*sptr++ = '/';
 	sptr = shortName.ConcatTo(sptr);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".desktop"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::Unknown)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::Unknown)
 		return false;
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
 		return false;
 	Text::StringBuilderUTF8 sb;
@@ -281,7 +281,7 @@ Bool IO::ProgramLinkManager::DeleteLink(Text::CStringNN linkName)
 		*sptr++ = '/';
 		sptr = linkName.ConcatTo(sptr);
 	}
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::File)
 	{
 		return IO::Path::DeleteFile(sbuff);
 	}

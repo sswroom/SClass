@@ -526,7 +526,7 @@ void __stdcall SSWR::AVIRead::AVIRModel3DViewerForm::OnTimerTick(AnyType userObj
 	sptr = Text::StrConcatC(sptr, UTF8STRC(" triangles, "));
 	sptr = Text::StrDouble(sptr, fps, 3, Text::DoubleStyleC);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(" FPS"));
-	me->lblInfo->SetText(CSTRP(sbuff, sptr));
+	me->lblInfo->SetText(CSTRZP(sbuff, sptr));
 
 	me->lastFPSFrameCount = frameCount;
 	me->lastFPSUpdate = currTime;
@@ -549,7 +549,7 @@ SSWR::AVIRead::AVIRModel3DViewerForm::AVIRModel3DViewerForm(Optional<UI::GUIClie
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr = Text::StrUIntOS(sbuff, model->GetCount());
 	sptr = Text::StrConcatC(sptr, UTF8STRC(" triangles, -- FPS"));
-	this->lblInfo->SetText(CSTRP(sbuff, sptr));
+	this->lblInfo->SetText(CSTRZP(sbuff, sptr));
 	NN<UI::GUILabel> lblPosition = ui->NewLabel(*this, CSTR(""));
 	lblPosition->SetDockType(UI::GUIControl::DockType::Top);
 	lblPosition->SetRect(0, 0, 100, 26, false);

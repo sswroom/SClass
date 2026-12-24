@@ -39,7 +39,7 @@ namespace IO
 		};
 		virtual ~LogHandler(){};
 
-		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev) = 0;
+		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev) = 0;
 		virtual void LogClosed() = 0;
 	};
 
@@ -47,7 +47,7 @@ namespace IO
 	{
 	public:
 		virtual ~ILogger() {};
-		virtual void LogMessage(Text::CStringNN logMsg, LogHandler::LogLevel level) = 0;
+		virtual void LogMessage(Text::CStringNZ logMsg, LogHandler::LogLevel level) = 0;
 	};
 
 	class LogTool : public ILogger
@@ -65,12 +65,12 @@ namespace IO
 		virtual ~LogTool();
 		void Close();
 		void AddFileLog(NN<Text::String> fileName, LogHandler::LogType style, LogHandler::LogGroup groupStyle, LogHandler::LogLevel logLev, UnsafeArrayOpt<const Char> dateFormat, Bool directWrite);
-		void AddFileLog(Text::CStringNN fileName, LogHandler::LogType style, LogHandler::LogGroup groupStyle, LogHandler::LogLevel logLev, UnsafeArrayOpt<const Char> dateFormat, Bool directWrite);
+		void AddFileLog(Text::CStringZ fileName, LogHandler::LogType style, LogHandler::LogGroup groupStyle, LogHandler::LogLevel logLev, UnsafeArrayOpt<const Char> dateFormat, Bool directWrite);
 		void AddLogHandler(NN<LogHandler> hdlr, LogHandler::LogLevel logLev);
 		void RemoveLogHandler(NN<LogHandler> hdlr);
 		Bool HasHandler() const;
 		void ClearHandlers();
-		virtual void LogMessage(Text::CStringNN logMsg, LogHandler::LogLevel level);
+		virtual void LogMessage(Text::CStringNZ logMsg, LogHandler::LogLevel level);
 		void LogStackTrace(LogHandler::LogLevel level);
 		Optional<LogHandler> GetLastFileLog();
 	};

@@ -61,7 +61,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLiteParser::ParseFileHdr(NN<IO:
 		UnsafeArray<UTF8Char> sptr;
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("temp"));
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrHexVal64(sptr, (UInt64)Data::DateTimeUtil::GetCurrTimeMillis());
 		*sptr++ = '_';
@@ -72,7 +72,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLiteParser::ParseFileHdr(NN<IO:
 		UIntOS readSize;
 		{
 			Data::ByteBuffer buff(1048576);
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			while (true)
 			{
 				readSize = fd->GetRealData(currOfst, 1048576, buff);
@@ -91,7 +91,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLiteParser::ParseFileHdr(NN<IO:
 		if (valid)
 		{
 			NN<DB::SQLiteFile> pf;
-			NEW_CLASSNN(pf, DB::SQLiteFile(CSTRP(sbuff, sptr)));
+			NEW_CLASSNN(pf, DB::SQLiteFile(CSTRZP(sbuff, sptr)));
 			pf->SetDeleteOnClose(true);
 			pf->SetSourceName(fd->GetFullName());
 			if (targetType == IO::ParserType::MapLayer || targetType == IO::ParserType::Unknown)

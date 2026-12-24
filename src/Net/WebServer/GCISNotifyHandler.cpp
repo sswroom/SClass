@@ -214,7 +214,7 @@ Bool __stdcall Net::WebServer::GCISNotifyHandler::BatchUplFunc(NN<Net::WebServer
 	UnsafeArray<UTF8Char> sptr;
 	Text::JSONBuilder builder(Text::JSONBuilder::OT_OBJECT);
 	sptr = Text::StrInt64(sbuff, Data::DateTimeUtil::GetCurrTimeMillis());
-	builder.ObjectAddStr(CSTR("UploadRefNum"), CSTRP(sbuff, sptr));
+	builder.ObjectAddStr(CSTR("UploadRefNum"), CSTRZP(sbuff, sptr));
 	builder.ObjectAddStr(CSTR("ResultCd"), CSTR("0000"));
 	return me->ResponseJSONStr(req, resp, 0, builder.Build());
 }

@@ -94,7 +94,7 @@ namespace SSWR
 						UTF8Char buff[32];
 						UnsafeArray<UTF8Char> end = Text::StrWriteChar(buff, (UTF32Char)charCode);
 						*end = 0;
-						UI::Clipboard::SetString(this->form->GetHandle(), CSTRP(buff, end));
+						UI::Clipboard::SetString(this->form->GetHandle(), CSTRZP(buff, end));
 					}
 				}
 			}
@@ -157,15 +157,15 @@ namespace SSWR
 					{
 						end = Text::StrWriteChar(buff, (UTF32Char)codepoint);
 						*end = 0;
-						Math::Size2DDbl textSize = img->GetTextSize(charFont, CSTRP(buff, end));
-						img->DrawString(Math::Coord2DDbl(x + (w - textSize.x) * 0.5, y + (h * 0.75 - textSize.y) * 0.5), CSTRP(buff, end), charFont, black);
+						Math::Size2DDbl textSize = img->GetTextSize(charFont, CSTRZP(buff, end));
+						img->DrawString(Math::Coord2DDbl(x + (w - textSize.x) * 0.5, y + (h * 0.75 - textSize.y) * 0.5), CSTRZP(buff, end), charFont, black);
 					}
 					UInt8 code[5] = {0, 0, 0, 0, 0};
 					if (this->data->GetChar(codepoint, code) && code[0])
 					{
 						end = Text::CangjieData::DisplayCangjie(buff, code);
-						Math::Size2DDbl textSize = img->GetTextSize(codeFont, CSTRP(buff, end));
-						img->DrawString(Math::Coord2DDbl(x + (w - textSize.x) * 0.5, y + h - textSize.y - 1), CSTRP(buff, end), codeFont, black);
+						Math::Size2DDbl textSize = img->GetTextSize(codeFont, CSTRZP(buff, end));
+						img->DrawString(Math::Coord2DDbl(x + (w - textSize.x) * 0.5, y + h - textSize.y - 1), CSTRZP(buff, end), codeFont, black);
 					}
 					i++;
 				}

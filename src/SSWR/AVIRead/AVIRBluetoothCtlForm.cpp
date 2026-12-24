@@ -46,7 +46,7 @@ void __stdcall SSWR::AVIRead::AVIRBluetoothCtlForm::OnStoreListClicked(AnyType u
 		mutUsage.EndUse();
 		btLog.AppendList(bt->GetRandomMap(mutUsage));
 		mutUsage.EndUse();
-		if (btLog.StoreFile(CSTRP(sbuff, sptr)))
+		if (btLog.StoreFile(CSTRZP(sbuff, sptr)))
 		{
 			Text::StringBuilderUTF8 sb;
 			sb.AppendC(UTF8STRC("Stored as "));
@@ -69,7 +69,7 @@ void __stdcall SSWR::AVIRead::AVIRBluetoothCtlForm::OnDevicesDblClick(AnyType us
 	if (me->lvDevices->GetItem(index).GetOpt<IO::BTScanLog::ScanRecord5>().SetTo(dev))
 	{
 		sptr = Text::StrHexBytes(sbuff, dev->mac, 6, ':');
-		UI::Clipboard::SetString(me->GetHandle(), CSTRP(sbuff, sptr));
+		UI::Clipboard::SetString(me->GetHandle(), CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -127,7 +127,7 @@ UIntOS SSWR::AVIRead::AVIRBluetoothCtlForm::UpdateList(NN<Data::FastMapNN<UInt64
 		if (statusMap->GetIndex(dev->mac64Int) < 0)
 		{
 			sptr = Text::StrHexBytes(sbuff, dev->mac, 6, ':');
-			this->lvDevices->InsertItem(i, CSTRP(sbuff, sptr), dev);
+			this->lvDevices->InsertItem(i, CSTRZP(sbuff, sptr), dev);
 			this->lvDevices->SetSubItem(i, 1, IO::BTScanLog::RadioTypeGetName(dev->radioType));
 			this->lvDevices->SetSubItem(i, 2, IO::BTScanLog::AddressTypeGetName(dev->addrType));
 			if (dev->addrType == IO::BTScanLog::AT_RANDOM)
@@ -162,15 +162,15 @@ UIntOS SSWR::AVIRead::AVIRBluetoothCtlForm::UpdateList(NN<Data::FastMapNN<UInt64
 				this->lvDevices->SetSubItem(i, 3, s);
 			}
 			sptr = Text::StrHexByte(Text::StrConcatC(sbuff, UTF8STRC("0x")), dev->flags);
-			this->lvDevices->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+			this->lvDevices->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, dev->rssi);
-			this->lvDevices->SetSubItem(i, 6, CSTRP(sbuff, sptr));
+			this->lvDevices->SetSubItem(i, 6, CSTRZP(sbuff, sptr));
 			dt.SetTicks(dev->lastSeenTime);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-			this->lvDevices->SetSubItem(i, 7, CSTRP(sbuff, sptr));
+			this->lvDevices->SetSubItem(i, 7, CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, dev->txPower);
-			this->lvDevices->SetSubItem(i, 8, CSTRP(sbuff, sptr));
+			this->lvDevices->SetSubItem(i, 8, CSTRZP(sbuff, sptr));
 			this->lvDevices->SetSubItem(i, 9, (dev->inRange?CSTR("Y"):CSTR("N")));
 			this->lvDevices->SetSubItem(i, 10, (dev->connected?CSTR("Y"):CSTR("N")));
 			if (dev->company == 0)

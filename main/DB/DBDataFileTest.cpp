@@ -794,11 +794,11 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				console.WriteLine(sb.ToCString());
 
 				sptr = IO::Path::GetRealPath(sbuff, UTF8STRC("~/Progs/Temp/LamppostData.ddf"));
-				if (DB::DBDataFile<LamppostData>::SaveFile(CSTRP(sbuff, sptr), dataList, cls))
+				if (DB::DBDataFile<LamppostData>::SaveFile(CSTRZP(sbuff, sptr), dataList, cls))
 				{
 					console.WriteLine(CSTR("File saved"));
 				}
-				if (DB::DBDataFile<LamppostData>::LoadFile(CSTRP(sbuff, sptr), cls, dataList2))
+				if (DB::DBDataFile<LamppostData>::LoadFile(CSTRZP(sbuff, sptr), cls, dataList2))
 				{
 					sb.ClearStr();
 					sb.AppendUIntOS(dataList2.GetCount());

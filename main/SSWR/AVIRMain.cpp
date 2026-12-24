@@ -57,7 +57,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 	IO::Path::GetProcessFileName(sbuff);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("log"));
-	Manage::ExceptionRecorder exHdlr(CSTRP(sbuff, sptr), Manage::ExceptionRecorder::EA_CLOSE);
+	Manage::ExceptionRecorder exHdlr(CSTRZP(sbuff, sptr), Manage::ExceptionRecorder::EA_CLOSE);
 	if (Core::ProgControl::CreateGUICore(progCtrl).SetTo(ui))
 	{
 		NN<Net::OSSocketFactory> sockf;

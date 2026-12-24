@@ -479,7 +479,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	this->lvResultValues->SetSubItem(0, 1, qa->question->ToCString());
 	this->lvResultValues->AddItem(CSTR("duration"), nullptr);
 	sptr = Text::StrDouble(sbuff, qa->duration);
-	this->lvResultValues->SetSubItem(1, 1, CSTRP(sbuff, sptr));
+	this->lvResultValues->SetSubItem(1, 1, CSTRZP(sbuff, sptr));
 	this->lvResultValues->AddItem(CSTR("id"), nullptr);
 	this->lvResultValues->SetSubItem(2, 1, qa->result->GetID().SetTo(s)?s->ToCString():CSTR("null"));
 	this->lvResultValues->AddItem(CSTR("object"), nullptr);
@@ -492,7 +492,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	if (qa->result->GetCreatedAt(i64))
 	{
 		sptr = Data::Timestamp::FromEpochSec(i64, Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-		this->lvResultValues->SetSubItem(6, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(6, 1, CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -502,7 +502,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	if (qa->result->GetCompletedAt(i64))
 	{
 		sptr = Data::Timestamp::FromEpochSec(i64, Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-		this->lvResultValues->SetSubItem(7, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(7, 1, CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -524,7 +524,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	else
 	{
 		sptr = Text::StrDouble(sbuff, f64);
-		this->lvResultValues->SetSubItem(12, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(12, 1, CSTRZP(sbuff, sptr));
 	}
 	this->lvResultValues->AddItem(CSTR("presencePenalty"), nullptr);
 	if (Math::IsNAN(f64 = qa->result->GetPresencePenalty()))
@@ -534,7 +534,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	else
 	{
 		sptr = Text::StrDouble(sbuff, f64);
-		this->lvResultValues->SetSubItem(13, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(13, 1, CSTRZP(sbuff, sptr));
 	}
 	this->lvResultValues->AddItem(CSTR("frequencyPenalty"), nullptr);
 	if (Math::IsNAN(f64 = qa->result->GetFrequencyPenalty()))
@@ -544,7 +544,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	else
 	{
 		sptr = Text::StrDouble(sbuff, f64);
-		this->lvResultValues->SetSubItem(14, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(14, 1, CSTRZP(sbuff, sptr));
 	}
 	this->lvResultValues->AddItem(CSTR("topLogprobs"), nullptr);
 	if (Math::IsNAN(f64 = qa->result->GetTopLogprobs()))
@@ -554,7 +554,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	else
 	{
 		sptr = Text::StrDouble(sbuff, f64);
-		this->lvResultValues->SetSubItem(15, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(15, 1, CSTRZP(sbuff, sptr));
 	}
 	this->lvResultValues->AddItem(CSTR("temperature"), nullptr);
 	if (Math::IsNAN(f64 = qa->result->GetTemperature()))
@@ -564,13 +564,13 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	else
 	{
 		sptr = Text::StrDouble(sbuff, f64);
-		this->lvResultValues->SetSubItem(16, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(16, 1, CSTRZP(sbuff, sptr));
 	}
 	this->lvResultValues->AddItem(CSTR("inputTokens"), nullptr);
 	if (qa->result->GetInputTokens(i64))
 	{
 		sptr = Text::StrInt64(sbuff, i64);
-		this->lvResultValues->SetSubItem(17, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(17, 1, CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -580,7 +580,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	if (qa->result->GetOutputTokens(i64))
 	{
 		sptr = Text::StrInt64(sbuff, i64);
-		this->lvResultValues->SetSubItem(18, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(18, 1, CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -590,7 +590,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	if (qa->result->GetTotalTokens(i64))
 	{
 		sptr = Text::StrInt64(sbuff, i64);
-		this->lvResultValues->SetSubItem(19, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(19, 1, CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -600,7 +600,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	if (qa->result->GetInputCachedTokens(i64))
 	{
 		sptr = Text::StrInt64(sbuff, i64);
-		this->lvResultValues->SetSubItem(20, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(20, 1, CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -610,7 +610,7 @@ void SSWR::AVIRead::AVIROpenAIForm::DisplayQAPair(NN<QAPair> qa)
 	if (qa->result->GetOutputReasoningTokens(i64))
 	{
 		sptr = Text::StrInt64(sbuff, i64);
-		this->lvResultValues->SetSubItem(21, 1, CSTRP(sbuff, sptr));
+		this->lvResultValues->SetSubItem(21, 1, CSTRZP(sbuff, sptr));
 	}
 	else
 	{

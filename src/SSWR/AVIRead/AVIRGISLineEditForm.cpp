@@ -17,7 +17,7 @@ void SSWR::AVIRead::AVIRGISLineEditForm::LineStyleUpdated()
 	while (i < j)
 	{
 		sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("Layer")), (Int32)i);
-		this->lbLayer->AddItem(CSTRP(sbuff, sptr), this->lineLayers.GetItemNoCheck(i));
+		this->lbLayer->AddItem(CSTRZP(sbuff, sptr), this->lineLayers.GetItemNoCheck(i));
 		i++;
 	}
 }
@@ -78,7 +78,7 @@ void __stdcall SSWR::AVIRead::AVIRGISLineEditForm::NewLayerClicked(AnyType userO
 	UnsafeArray<UTF8Char> sptr;
 	UIntOS i = me->lineLayers.Add(lyr);
 	sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("Layer")), (Int32)i);
-	me->lbLayer->SetSelectedIndex(me->lbLayer->AddItem(CSTRP(sbuff, sptr), lyr));
+	me->lbLayer->SetSelectedIndex(me->lbLayer->AddItem(CSTRZP(sbuff, sptr), lyr));
 	me->UpdatePreview();
 }
 
@@ -112,7 +112,7 @@ void __stdcall SSWR::AVIRead::AVIRGISLineEditForm::LayerSelChanged(AnyType userO
 		me->pbColor->Redraw();
 		me->hsbAlpha->SetPos((currLayer->color >> 24) & 255);
 		sptr = Text::StrDouble(sbuff, currLayer->thick);
-		me->txtThick->SetText(CSTRP(sbuff, sptr));
+		me->txtThick->SetText(CSTRZP(sbuff, sptr));
 		UnsafeArray<UInt8> pattern;
 		if (currLayer->nPattern == 0 || !currLayer->pattern.SetTo(pattern))
 		{
@@ -127,7 +127,7 @@ void __stdcall SSWR::AVIRead::AVIRGISLineEditForm::LayerSelChanged(AnyType userO
 				sptr = Text::StrUInt16(Text::StrConcatC(sptr, UTF8STRC(",")), pattern[i]);
 				i++;
 			}
-			me->txtPattern->SetText(CSTRP(sbuff, sptr));
+			me->txtPattern->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 }
@@ -164,7 +164,7 @@ void __stdcall SSWR::AVIRead::AVIRGISLineEditForm::OnThickScrolled(AnyType userO
 		me->thickChging = true;
 		currLayer->thick = UIntOS2Double(newPos) * 0.1;
 		sptr = Text::StrDouble(sbuff, currLayer->thick);
-		me->txtThick->SetText(CSTRP(sbuff, sptr));
+		me->txtThick->SetText(CSTRZP(sbuff, sptr));
 		me->thickChging = false;
 		me->UpdatePreview();
 	}
@@ -411,7 +411,7 @@ SSWR::AVIRead::AVIRGISLineEditForm::AVIRGISLineEditForm(Optional<UI::GUIClientCo
 	UnsafeArray<UTF8Char> sptr;
 	if (this->env->GetLineStyleName(this->lineStyle, sbuff).SetTo(sptr))
 	{
-		this->txtName->SetText(CSTRP(sbuff, sptr));
+		this->txtName->SetText(CSTRZP(sbuff, sptr));
 	}
 	this->LineStyleUpdated();
 	if (this->lineLayers.GetCount() > 0)

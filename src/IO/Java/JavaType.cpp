@@ -71,7 +71,7 @@ Optional<IO::Java::JavaType> IO::Java::JavaType::ParseType(InOutParam<UnsafeArra
 					if (typeName.GetCount() == 0)
 					{
 						typeStr.Set(typePtr + 1);
-						NEW_CLASSNN(jType, IO::Java::JavaType(CSTRP(typeStart, typePtr + 1)));
+						NEW_CLASSNN(jType, IO::Java::JavaType(CSTRZP(typeStart, typePtr + 1)));
 						return jType;
 					}
 					currType = typeName.GetItem(typeName.GetCount() - 1);
@@ -123,7 +123,7 @@ Optional<IO::Java::JavaType> IO::Java::JavaType::ParseType(InOutParam<UnsafeArra
 	case 'V': //void
 	case 'I': //Integer
 	case 'Z': //Boolean
-		NEW_CLASSNN(jType, IO::Java::JavaType(CSTRP(typeStart, typePtr + 1)));
+		NEW_CLASSNN(jType, IO::Java::JavaType(CSTRZP(typeStart, typePtr + 1)));
 		typeStr.Set(typePtr + 1);
 		return jType;
 	default:

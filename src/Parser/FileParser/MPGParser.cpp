@@ -80,7 +80,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MPGParser::ParseFileHdr(NN<IO::St
 				while (true)
 				{
 					sptr2 = Text::StrConcatC(Text::StrInt32(sptr, stmId), UTF8STRC(".vob"));
-					NEW_CLASSNN(fd, IO::StmData::FileData(CSTRP(sbuff, sptr2), false));
+					NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(sbuff, sptr2), false));
 					if (fd->GetDataSize() <= 0)
 					{
 						fd.Delete();
@@ -105,7 +105,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MPGParser::ParseFileHdr(NN<IO::St
 				while (true)
 				{
 					sptr2 = Text::StrConcatC(Text::StrInt32(sptr, stmId), UTF8STRC(".vob"));
-					ind = nnpkgFile->GetItemIndex(CSTRP(sbuff, sptr2));
+					ind = nnpkgFile->GetItemIndex(CSTRZP(sbuff, sptr2));
 					if (ind == INVALID_INDEX)
 					{
 						break;

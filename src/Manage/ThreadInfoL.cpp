@@ -192,7 +192,7 @@ UnsafeArrayOpt<UTF8Char> Manage::ThreadInfo::GetName(UnsafeArray<UTF8Char> buff)
 	sptr = Text::StrConcatC(sptr, UTF8STRC("/task/"));
 	sptr = Text::StrUIntOS(sptr, this->threadId);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("/stat"));
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	UIntOS readSize;
 	if ((readSize = fs.Read(BYTEARR(sbuff))) > 0)
 	{

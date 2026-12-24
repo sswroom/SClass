@@ -747,7 +747,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 			dirXlWs = true;
 		}
 		sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("xl/worksheets/sheet")), i + 1), UTF8STRC(".xml"));
-		zip->AddFile(CSTRP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
+		zip->AddFile(CSTRZP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
 		sbContTypes.AppendC(UTF8STRC("<Override PartName=\"/"));
 		sbContTypes.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		sbContTypes.AppendC(UTF8STRC("\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/>"));
@@ -791,7 +791,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 				zip->AddDir(CSTR("xl/worksheets/_rels/"), ts, ts, ts, 0);
 			}
 			sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("xl/worksheets/_rels/sheet")), i + 1), UTF8STRC(".xml.rels"));
-			zip->AddFile(CSTRP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
+			zip->AddFile(CSTRZP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
 			sbContTypes.AppendC(UTF8STRC("<Override PartName=\"/"));
 			sbContTypes.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 			sbContTypes.AppendC(UTF8STRC("\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>"));
@@ -931,7 +931,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 					zip->AddDir(CSTR("xl/drawings/"), ts, ts, ts, 0);
 				}
 				sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("xl/drawings/drawing")), drawingCnt), UTF8STRC(".xml"));
-				zip->AddFile(CSTRP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
+				zip->AddFile(CSTRZP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
 				sbContTypes.AppendC(UTF8STRC("<Override PartName=\"/"));
 				sbContTypes.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 				sbContTypes.AppendC(UTF8STRC("\" ContentType=\"application/vnd.openxmlformats-officedocument.drawing+xml\"/>"));
@@ -952,7 +952,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 						zip->AddDir(CSTR("xl/drawings/_rels/"), ts, ts, ts, 0);
 					}
 					sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("xl/drawings/_rels/drawing")), drawingCnt), UTF8STRC(".xml.rels"));
-					zip->AddFile(CSTRP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
+					zip->AddFile(CSTRZP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
 					sbContTypes.AppendC(UTF8STRC("<Override PartName=\"/"));
 					sbContTypes.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 					sbContTypes.AppendC(UTF8STRC("\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/>"));
@@ -1062,7 +1062,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 						zip->AddDir(CSTR("xl/charts/"), ts, ts, ts, 0);
 					}
 					sptr = Text::StrConcatC(Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("xl/charts/chart")), chartCnt), UTF8STRC(".xml"));
-					zip->AddFile(CSTRP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
+					zip->AddFile(CSTRZP(sbuff, sptr), sb.ToString(), sb.GetLength(), ts, ts, ts, Data::Compress::Deflater::CompLevel::BestCompression, 0);
 					sbContTypes.AppendC(UTF8STRC("<Override PartName=\"/"));
 					sbContTypes.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 					sbContTypes.AppendC(UTF8STRC("\" ContentType=\"application/vnd.openxmlformats-officedocument.drawingml.chart+xml\"/>"));

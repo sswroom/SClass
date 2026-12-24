@@ -34,11 +34,11 @@ namespace Net
 		void AppendOctetString(UnsafeArray<const UInt8> buff, UIntOS len);
 		void AppendOctetString(Optional<Text::String> s);
 		void AppendOctetString(NN<Text::String> s);
-		void AppendOctetStringC(Text::CStringNN s);
+		void AppendOctetStringC(Text::CStringNZ s);
 		void AppendNull();
 		void AppendOID(UnsafeArray<const UInt8> oid, UIntOS len);
 		void AppendOID(Data::ByteArrayR oid);
-		void AppendOIDString(Text::CStringNN oidStr);
+		void AppendOIDString(Text::CStringNZ oidStr);
 		void AppendChoice(UInt32 v);
 		void AppendPrintableString(NN<Text::String> s);
 		void AppendUTF8String(NN<Text::String> s);

@@ -148,14 +148,14 @@ void __stdcall SSWR::AVIRead::AVIRMySQLClientForm::OnTimerTick(AnyType userObj)
 			s = Text::String::OrEmpty(cli->GetServerVer());
 			me->txtServerVer->SetText(s->ToCString());
 			sptr = Text::StrUInt32(sbuff, cli->GetConnId());
-			me->txtConnId->SetText(CSTRP(sbuff, sptr));
+			me->txtConnId->SetText(CSTRZP(sbuff, sptr));
 			i = cli->GetAuthPluginData(buff);
 			sptr = Text::StrHexBytes(sbuff, buff, i, ' ');
-			me->txtAuthPluginData->SetText(CSTRP(sbuff, sptr));
+			me->txtAuthPluginData->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("0x")), cli->GetServerCap());
-			me->txtServerCap->SetText(CSTRP(sbuff, sptr));
+			me->txtServerCap->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, cli->GetServerCS());
-			me->txtServerCS->SetText(CSTRP(sbuff, sptr));
+			me->txtServerCS->SetText(CSTRZP(sbuff, sptr));
 			me->txtStatus->SetText(CSTR("Connected"));
 		}
 		if (cli->IsError())

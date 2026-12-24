@@ -559,25 +559,25 @@ SSWR::AVIRead::AVIRSelStreamForm::AVIRSelStreamForm(Optional<UI::GUIClientContro
 		{
 			UInt32 v;
 			sptr = Text::StrUIntOS(sbuff, i);
-			k = this->lvSLPort->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)i);
+			k = this->lvSLPort->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)i);
 			v = 0;
 			if (siLabDriver->GetDeviceVID((UInt32)i, v))
 			{
 				sptr = Text::StrHexVal16(sbuff, (UInt16)v);
-				this->lvSLPort->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+				this->lvSLPort->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			}
 			if (siLabDriver->GetDevicePID((UInt32)i,   v))
 			{
 				sptr = Text::StrHexVal16(sbuff, (UInt16)v);
-				this->lvSLPort->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+				this->lvSLPort->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 			}
 			if (siLabDriver->GetDeviceSN((UInt32)i, sbuff).SetTo(sptr))
 			{
-				this->lvSLPort->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+				this->lvSLPort->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 			}
 			if (siLabDriver->GetDeviceDesc((UInt32)i, sbuff).SetTo(sptr))
 			{
-				this->lvSLPort->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+				this->lvSLPort->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 			}
 			i++;
 		}
@@ -720,7 +720,7 @@ void SSWR::AVIRead::AVIRSelStreamForm::SetInitBaudRate(Int32 baudRate)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt32(sbuff, baudRate);
-	this->txtBaudRate->SetText(CSTRP(sbuff, sptr));
+	this->txtBaudRate->SetText(CSTRZP(sbuff, sptr));
 }
 
 NN<IO::Stream> SSWR::AVIRead::AVIRSelStreamForm::GetStream() const

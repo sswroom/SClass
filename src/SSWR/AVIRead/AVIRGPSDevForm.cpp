@@ -178,7 +178,7 @@ void __stdcall SSWR::AVIRead::AVIRGPSDevForm::OnTimerTick(AnyType userObj)
 		while (i < j)
 		{
 			sptr = Text::StrInt32(sbuff, me->alertList.GetItem(i));
-			me->lbAlert->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lbAlert->AddItem(CSTRZP(sbuff, sptr), 0);
 			i++;
 		}
 	}
@@ -192,7 +192,7 @@ void __stdcall SSWR::AVIRead::AVIRGPSDevForm::OnTimerTick(AnyType userObj)
 		while (i < j)
 		{
 			sptr = Text::StrInt64(sbuff, me->deviceList.GetItem(i));
-			me->lbDevice->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lbDevice->AddItem(CSTRZP(sbuff, sptr), 0);
 			i++;
 		}
 	}
@@ -206,7 +206,7 @@ void __stdcall SSWR::AVIRead::AVIRGPSDevForm::OnTimerTick(AnyType userObj)
 		while (i < j)
 		{
 			sptr = Text::StrInt32(sbuff, me->userList.GetItem(i));
-			me->lbUser->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lbUser->AddItem(CSTRZP(sbuff, sptr), 0);
 			i++;
 		}
 		mutUsage.EndUse();
@@ -236,16 +236,16 @@ void __stdcall SSWR::AVIRead::AVIRGPSDevForm::OnTimerTick(AnyType userObj)
 			while (i < j)
 			{
 				sptr = Text::StrInt32(sbuff, devContAlerts[i].alertId);
-				k = me->lvDevAlert->AddItem(CSTRP(sbuff, sptr), 0);
+				k = me->lvDevAlert->AddItem(CSTRZP(sbuff, sptr), 0);
 				me->lvDevAlert->SetSubItem(k, 1, devContAlerts[i].isAlerting?CSTR("1"):CSTR("0"));
 				me->lvDevAlert->SetSubItem(k, 2, devContAlerts[i].isAlerted?CSTR("1"):CSTR("0"));
 				me->lvDevAlert->SetSubItem(k, 3, devContAlerts[i].isFirst?CSTR("1"):CSTR("0"));
 				dt.SetTicks(devContAlerts[i].beginTimeTick);
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				me->lvDevAlert->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+				me->lvDevAlert->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 				dt.SetTicks(devContAlerts[i].lastTimeTick);
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				me->lvDevAlert->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+				me->lvDevAlert->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 				i++;
 			}
 		}
@@ -257,27 +257,27 @@ void __stdcall SSWR::AVIRead::AVIRGPSDevForm::OnTimerTick(AnyType userObj)
 			while (i < j)
 			{
 				sptr = Text::StrInt32(sbuff, devContGuards[i].userId);
-				k = me->lvDevGuard->AddItem(CSTRP(sbuff, sptr), 0);
+				k = me->lvDevGuard->AddItem(CSTRZP(sbuff, sptr), 0);
 				me->lvDevGuard->SetSubItem(k, 1, devContGuards[i].found?CSTR("1"):CSTR("0"));
 				sptr = Text::StrDouble(sbuff, devContGuards[i].alarmLat);
-				me->lvDevGuard->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrDouble(sbuff, devContGuards[i].alarmLon);
-				me->lvDevGuard->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, devContGuards[i].alarmType);
-				me->lvDevGuard->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 				dt.SetTicks(devContGuards[i].alarmStartTicks);
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				me->lvDevGuard->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, devContGuards[i].alarmStatus);
-				me->lvDevGuard->SetSubItem(k, 6, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 6, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, devContGuards[i].alarmStatus2);
-				me->lvDevGuard->SetSubItem(k, 7, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 7, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, devContGuards[i].alarmStatus3);
-				me->lvDevGuard->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, devContGuards[i].alarmStatus4);
-				me->lvDevGuard->SetSubItem(k, 9, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 9, CSTRZP(sbuff, sptr));
 				sptr = Text::StrInt32(sbuff, devContGuards[i].alarmStatus5);
-				me->lvDevGuard->SetSubItem(k, 10, CSTRP(sbuff, sptr));
+				me->lvDevGuard->SetSubItem(k, 10, CSTRZP(sbuff, sptr));
 				i++;
 			}
 		}
@@ -301,7 +301,7 @@ void __stdcall SSWR::AVIRead::AVIRGPSDevForm::OnTimerTick(AnyType userObj)
 		while (i < j)
 		{
 			sptr = Text::StrInt64(sbuff, me->alertContDevs.GetItem(i));
-			me->lbAlertDev->AddItem(CSTRP(sbuff, sptr), 0);;
+			me->lbAlertDev->AddItem(CSTRZP(sbuff, sptr), 0);;
 			i++;
 		}
 	}
@@ -324,7 +324,7 @@ void __stdcall SSWR::AVIRead::AVIRGPSDevForm::OnTimerTick(AnyType userObj)
 		while (i < j)
 		{
 			sptr = Text::StrInt64(sbuff, me->userContDevs.GetItem(i));
-			me->lbUserDev->AddItem(CSTRP(sbuff, sptr), 0);;
+			me->lbUserDev->AddItem(CSTRZP(sbuff, sptr), 0);;
 			i++;
 		}
 	}

@@ -23,7 +23,7 @@ void __stdcall SSWR::AVIRead::AVIRConsoleMediaPlayerForm::OnCaptureDevClicked(An
 		NN<Media::MediaFile> mf;
 		sbuff[0] = 0;
 		sptr = capture->GetSourceName(sbuff).Or(sbuff);
-		NEW_CLASSNN(mf, Media::MediaFile(CSTRP(sbuff, sptr)));
+		NEW_CLASSNN(mf, Media::MediaFile(CSTRZP(sbuff, sptr)));
 		mf->AddSource(capture, 0);
 		if (me->player->OpenVideo(mf))
 		{
@@ -326,7 +326,7 @@ SSWR::AVIRead::AVIRConsoleMediaPlayerForm::AVIRConsoleMediaPlayerForm(Optional<U
 		{
 			this->listener = listener;
 			sptr = Text::StrUInt16(sbuff, port);
-			this->txtPort->SetText(CSTRP(sbuff, sptr));
+			this->txtPort->SetText(CSTRZP(sbuff, sptr));
 			break;
 		}
 	}

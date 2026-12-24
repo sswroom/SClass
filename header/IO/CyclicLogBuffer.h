@@ -20,10 +20,10 @@ namespace IO
 		CyclicLogBuffer(UIntOS buffSize);
 		virtual ~CyclicLogBuffer();
 
-		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev);
+		virtual void LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev);
 		virtual void LogClosed();
 
-		void GetLogs(NN<Text::StringBuilderUTF8> sb, Text::CStringNN seperator);
+		void GetLogs(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ seperator);
 	};
 }
 #endif

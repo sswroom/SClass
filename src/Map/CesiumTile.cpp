@@ -27,7 +27,7 @@ Map::CesiumTile::CesiumTile(NN<IO::PackageFile> pkg, Optional<Text::String> name
 		if (pot == IO::PackageFile::PackObjectType::StreamData)
 		{
 			sptr = pkg->GetItemName(sbuff, i).Or(sbuff);
-			fileName = CSTRP(sbuff, sptr);
+			fileName = CSTRZP(sbuff, sptr);
 			if (fileName.Equals(CSTR("metadata.xml")))
 			{
 				if (pkg->GetItemStmDataNew(i).SetTo(fd))

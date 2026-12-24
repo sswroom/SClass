@@ -100,7 +100,7 @@ SSWR::AVIRead::AVIRTextHashForm::AVIRTextHashForm(Optional<UI::GUIClientControl>
 		if (Crypto::Hash::HashCreator::CreateHash(currHash).SetTo(hash))
 		{
 			sptr = hash->GetName(sbuff);
-			this->cboHashType->AddItem(CSTRP(sbuff, sptr), (void*)currHash);
+			this->cboHashType->AddItem(CSTRZP(sbuff, sptr), (void*)currHash);
 			hash.Delete();
 		}
 		currHash = (Crypto::Hash::HashType)((IntOS)currHash + 1);

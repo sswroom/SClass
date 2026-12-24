@@ -227,7 +227,7 @@ SSWR::AVIRead::AVIRVoiceModemForm::AVIRVoiceModemForm(Optional<UI::GUIClientCont
 	UnsafeArray<UTF8Char> sptr;
 	if (this->modem->VoiceGetManufacturer(sbuff).SetTo(sptr))
 	{
-		this->txtModemManu->SetText(CSTRP(sbuff, sptr));
+		this->txtModemManu->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -235,7 +235,7 @@ SSWR::AVIRead::AVIRVoiceModemForm::AVIRVoiceModemForm(Optional<UI::GUIClientCont
 	}
 	if (this->modem->VoiceGetModel(sbuff).SetTo(sptr))
 	{
-		this->txtModemModel->SetText(CSTRP(sbuff, sptr));
+		this->txtModemModel->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -243,7 +243,7 @@ SSWR::AVIRead::AVIRVoiceModemForm::AVIRVoiceModemForm(Optional<UI::GUIClientCont
 	}
 	if (this->modem->VoiceGetRevision(sbuff).SetTo(sptr))
 	{
-		this->txtModemRev->SetText(CSTRP(sbuff, sptr));
+		this->txtModemRev->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{

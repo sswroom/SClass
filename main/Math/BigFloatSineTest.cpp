@@ -21,22 +21,22 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	val->SetE(val2);
 	console->Write(CSTR("e = "));
 	sptr = val->ToString(sbuff);
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 
 	val->SetSin(val2);
 	console->Write(CSTR("sin = "));
 	sptr = val->ToString(sbuff);
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 
 	val->SetCos(val2);
 	console->Write(CSTR("cos = "));
 	sptr = val->ToString(sbuff);
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 
 	val->SetTan(val2);
 	console->Write(CSTR("tan = "));
 	sptr = val->ToString(sbuff);
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 
 	val2.Delete();
 	val.Delete();

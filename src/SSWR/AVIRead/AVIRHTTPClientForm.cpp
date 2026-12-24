@@ -130,7 +130,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 		sptr = IO::Path::GetFileExt(sbuff, fileName->v, fileName->leng);
 		if (sptr != sbuff)
 		{
-			mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff, sptr));
+			mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr));
 			me->reqBodyType = Text::String::New(mime.v, mime.leng).Ptr();
 		}
 		else
@@ -162,7 +162,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 			mstm.Write(sbBoundary.ToByteArray());
 			mstm.Write(CSTR("\r\nContent-Disposition: form-data; name=\"").ToByteArray());
 			sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->name->v);
-			mstm.Write(CSTRP(sbuff, sptr).ToByteArray());
+			mstm.Write(CSTRZP(sbuff, sptr).ToByteArray());
 			mstm.Write(CSTR("\"\r\n\r\n").ToByteArray());
 			mstm.Write(param->value->ToByteArray());
 			mstm.Write(CSTR("\r\n").ToByteArray());
@@ -190,17 +190,17 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 				{
 					mstm.Write(CSTR("name=\"").ToByteArray());
 					sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, sb2.ToString());
-					mstm.Write(CSTRP(sbuff, sptr).ToByteArray());
+					mstm.Write(CSTRZP(sbuff, sptr).ToByteArray());
 					mstm.Write(CSTR("\"; ").ToByteArray());
 				}
 				k = s->LastIndexOf(IO::Path::PATH_SEPERATOR);
 				mstm.Write(CSTR("filename=\"").ToByteArray());
 				sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, &s->v[k + 1]);
-				mstm.Write(CSTRP(sbuff, sptr).ToByteArray());
+				mstm.Write(CSTRZP(sbuff, sptr).ToByteArray());
 				mstm.Write(CSTR("\"\r\n").ToByteArray());
 
 				sptr = IO::Path::GetFileExt(sbuff, &s->v[k], s->leng - k);
-				mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff, sptr));
+				mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr));
 				mstm.Write(CSTR("Content-Type: ").ToByteArray());
 				mstm.Write(mime.ToByteArray());
 				mstm.Write(CSTR("\r\n\r\n").ToByteArray());
@@ -618,7 +618,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::ProcessThread(NN<Sync::Thread>
 				
 				if (me->AppendCookie(sbuff, currURL->ToCString()).SetTo(sptr))
 				{
-					cli->AddHeaderC(CSTR("Cookie"), CSTRP(sbuff, sptr));
+					cli->AddHeaderC(CSTR("Cookie"), CSTRZP(sbuff, sptr));
 				}
 				
 				if (currHeaders.SetTo(s))
@@ -647,7 +647,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::ProcessThread(NN<Sync::Thread>
 				if (currMeth != Net::WebUtil::RequestMethod::HTTP_GET && currBody.SetTo(nncurrBody) && currBodyType.SetTo(nncurrBodyType))
 				{
 					sptr = Text::StrUIntOS(sbuff, currBodyLen);
-					cli->AddHeaderC(CSTR("Content-Length"), CSTRP(sbuff, sptr));
+					cli->AddHeaderC(CSTR("Content-Length"), CSTRZP(sbuff, sptr));
 					cli->AddHeaderC(CSTR("Content-Type"), nncurrBodyType->ToCString());
 					cli->Write(Data::ByteArrayR(nncurrBody, currBodyLen));
 				}
@@ -684,13 +684,13 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::ProcessThread(NN<Sync::Thread>
 						
 						if (me->AppendCookie(sbuff, currURL->ToCString()).SetTo(sptr))
 						{
-							cli->AddHeaderC(CSTR("Cookie"), CSTRP(sbuff, sptr));
+							cli->AddHeaderC(CSTR("Cookie"), CSTRZP(sbuff, sptr));
 						}
 
 						if (currMeth != Net::WebUtil::RequestMethod::HTTP_GET && currBody.SetTo(nncurrBody) && currBodyType.SetTo(nncurrBodyType))
 						{
 							sptr = Text::StrUIntOS(sbuff, currBodyLen);
-							cli->AddHeaderC(CSTR("Content-Length"), CSTRP(sbuff, sptr));
+							cli->AddHeaderC(CSTR("Content-Length"), CSTRZP(sbuff, sptr));
 							cli->AddHeaderC(CSTR("Content-Type"), nncurrBodyType->ToCString());
 							cli->Write(Data::ByteArrayR(nncurrBody, currBodyLen));
 						}
@@ -870,10 +870,10 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnTimerTick(AnyType userObj)
 		}
 		else
 		{
-			me->txtSvrIP->SetText(CSTRP(sbuff, sptr));
+			me->txtSvrIP->SetText(CSTRZP(sbuff, sptr));
 		}
 		sptr = me->respTimeStart.ToStringNoZone(sbuff);
-		me->txtStartTime->SetText(CSTRP(sbuff, sptr));
+		me->txtStartTime->SetText(CSTRZP(sbuff, sptr));
 		if (me->respTimeDNS == -1)
 		{
 			me->txtTimeDNS->SetText(CSTR("-1"));
@@ -881,7 +881,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnTimerTick(AnyType userObj)
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeDNS, "0.0000000000");
-			me->txtTimeDNS->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeDNS->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeConn == -1)
 		{
@@ -890,7 +890,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnTimerTick(AnyType userObj)
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeConn - me->respTimeDNS, "0.0000000000");
-			me->txtTimeConn->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeConn->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeReq == -1)
 		{
@@ -899,7 +899,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnTimerTick(AnyType userObj)
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeReq - me->respTimeConn, "0.0000000000");
-			me->txtTimeSendHdr->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeSendHdr->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeResp == -1)
 		{
@@ -908,7 +908,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnTimerTick(AnyType userObj)
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeResp - me->respTimeReq, "0.0000000000");
-			me->txtTimeResp->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeResp->SetText(CSTRZP(sbuff, sptr));
 		}
 		if (me->respTimeTotal == -1)
 		{
@@ -917,25 +917,25 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnTimerTick(AnyType userObj)
 		else
 		{
 			sptr = Text::StrDoubleFmt(sbuff, me->respTimeTotal - me->respTimeResp, "0.0000000000");
-			me->txtTimeTotal->SetText(CSTRP(sbuff, sptr));
+			me->txtTimeTotal->SetText(CSTRZP(sbuff, sptr));
 		}
 		sptr = Text::StrUInt64(sbuff, me->respDLSize);
-		me->txtRespDLSize->SetText(CSTRP(sbuff, sptr));
+		me->txtRespDLSize->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt64(sbuff, me->respULSize);
-		me->txtRespULSize->SetText(CSTRP(sbuff, sptr));
+		me->txtRespULSize->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt64(sbuff, me->respTransfSize);
-		me->txtRespTransfSize->SetText(CSTRP(sbuff, sptr));
+		me->txtRespTransfSize->SetText(CSTRZP(sbuff, sptr));
 		if (me->respData.SetTo(respData))
 		{
 			sptr = Text::StrUInt64(sbuff, respData->GetLength());
-			me->txtRespContSize->SetText(CSTRP(sbuff, sptr));
+			me->txtRespContSize->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
 			me->txtRespContSize->SetText(CSTR("-"));
 		}
 		sptr = Text::StrInt32(sbuff, me->respStatus);
-		me->txtRespStatus->SetText(CSTRP(sbuff, sptr));
+		me->txtRespStatus->SetText(CSTRZP(sbuff, sptr));
 
 		me->lvHeaders->ClearItems();
 		i = 0;

@@ -1040,8 +1040,8 @@ NN<Media::ImageList> Text::ReportBuilder::CreateVDoc(Int32 id, NN<Media::DrawEng
 
 	lastRowType = RT_UNKNOWN;
 	sptr = Text::StrInt32(sbuff, id);
-	NEW_CLASSNN(doc, Media::ImageList(CSTRP(sbuff, sptr)));
-	doc->SetValueStr(Media::ImageList::ValueType::DocumentName, CSTRP(sbuff, sptr));
+	NEW_CLASSNN(doc, Media::ImageList(CSTRZP(sbuff, sptr)));
+	doc->SetValueStr(Media::ImageList::ValueType::DocumentName, CSTRZP(sbuff, sptr));
 	if (this->paperHori)
 	{
 		g = doc->AddGraph(0, deng, paperSize.GetHeightMM(), paperSize.GetWidthMM(), Math::Unit::Distance::DU_MILLIMETER);
@@ -1483,8 +1483,8 @@ NN<Media::ImageList> Text::ReportBuilder::CreateVDoc(Int32 id, NN<Media::DrawEng
 			}
 			pageId++;
 			sptr = Text::StrInt32(sbuff, pageId);
-			sz = g->GetTextSize(f, CSTRP(sbuff, sptr));
-			g->DrawString(Math::Coord2DDbl(borderPx + (drawWidth - sz.x) * 0.5, Math::Unit::Distance::Convert(Math::Unit::Distance::DU_MILLIMETER, Math::Unit::Distance::DU_PIXEL, paperSize.GetHeightMM()) - borderPx), CSTRP(sbuff, sptr), f, b);
+			sz = g->GetTextSize(f, CSTRZP(sbuff, sptr));
+			g->DrawString(Math::Coord2DDbl(borderPx + (drawWidth - sz.x) * 0.5, Math::Unit::Distance::Convert(Math::Unit::Distance::DU_MILLIMETER, Math::Unit::Distance::DU_PIXEL, paperSize.GetHeightMM()) - borderPx), CSTRZP(sbuff, sptr), f, b);
 		}
 
 		g->DelFont(f);

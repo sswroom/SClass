@@ -447,7 +447,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputDateTime(NN<IO::Console
 		WChar wbuff2[256];
 		console->ReadLine(wbuff2, 256);
 		sptr = Text::StrWChar_UTF8(sbuff, wbuff2);
-		output->SetValue(CSTRP(sbuff, sptr));
+		output->SetValue(CSTRZP(sbuff, sptr));
 		return IRT_ENTER;
 	}
 	Int32 values[6];
@@ -484,7 +484,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputDateTime(NN<IO::Console
 			*sptr++ = ' ';
 		}
 		*sptr = 0;
-		console->Write(CSTRP(sbuff, sptr));
+		console->Write(CSTRZP(sbuff, sptr));
 		console->ResetTextColor();
 //		console->SetTextColor(state.fgColor, state.bgColor);
 		console->Write(CSTR("-"));
@@ -493,7 +493,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputDateTime(NN<IO::Console
 		sptr = Text::StrInt32(sbuff, values[1]);
 		if ((sptr - sbuff) == 1)
 			console->Write(CSTR(" "));
-		console->Write(CSTRP(sbuff, sptr));
+		console->Write(CSTRZP(sbuff, sptr));
 		console->ResetTextColor();
 //		console->SetTextColor(state.fgColor, state.bgColor);
 		console->Write(CSTR("-"));
@@ -502,7 +502,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputDateTime(NN<IO::Console
 		sptr = Text::StrInt32(sbuff, values[2]);
 		if ((sptr - sbuff) == 1)
 			console->Write(CSTR(" "));
-		console->Write(CSTRP(sbuff, sptr));
+		console->Write(CSTRZP(sbuff, sptr));
 		console->ResetTextColor();
 //		console->SetTextColor(state.fgColor, state.bgColor);
 		console->Write(CSTR(" "));
@@ -511,7 +511,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputDateTime(NN<IO::Console
 		sptr = Text::StrInt32(sbuff, values[3]);
 		if ((sptr - sbuff) == 1)
 			console->Write(CSTR(" "));
-		console->Write(CSTRP(sbuff, sptr));
+		console->Write(CSTRZP(sbuff, sptr));
 		console->ResetTextColor();
 //		console->SetTextColor(state.fgColor, state.bgColor);
 		console->Write(CSTR(":"));
@@ -520,7 +520,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputDateTime(NN<IO::Console
 		sptr = Text::StrInt32(sbuff, values[4]);
 		if ((sptr - sbuff) == 1)
 			console->Write(CSTR(" "));
-		console->Write(CSTRP(sbuff, sptr));
+		console->Write(CSTRZP(sbuff, sptr));
 		console->ResetTextColor();
 //		console->SetTextColor(state.fgColor, state.bgColor);
 		console->Write(CSTR(":"));
@@ -529,7 +529,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputDateTime(NN<IO::Console
 		sptr = Text::StrInt32(sbuff, values[5]);
 		if ((sptr - sbuff) == 1)
 			console->Write(CSTR(" "));
-		console->Write(CSTRP(sbuff, sptr));
+		console->Write(CSTRZP(sbuff, sptr));
 
 		if (currPos == 0)
 		{

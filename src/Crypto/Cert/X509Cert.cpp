@@ -10,7 +10,7 @@ Crypto::Cert::X509Cert::X509Cert(NN<Text::String> sourceName, Data::ByteArrayR b
 
 }
 
-Crypto::Cert::X509Cert::X509Cert(Text::CStringNN sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
+Crypto::Cert::X509Cert::X509Cert(Text::CStringNZ sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
 {
 
 }
@@ -407,7 +407,7 @@ Bool Crypto::Cert::X509Cert::GetNotAfter(NN<Data::DateTime> dt) const
 	return false;
 }
 
-Bool Crypto::Cert::X509Cert::DomainValid(Text::CStringNN domain) const
+Bool Crypto::Cert::X509Cert::DomainValid(Text::CStringNZ domain) const
 {
 	Crypto::Cert::CertExtensions exts;
 	NN<Text::String> s;

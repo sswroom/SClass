@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRADAMForm::OnStreamClicked(AnyType userObj)
 
 			if (channel->GetModuleName(sbuff, me->channelAddr).SetTo(sptr))
 			{
-				me->txtModuleName->SetText(CSTRP(sbuff, sptr));
+				me->txtModuleName->SetText(CSTRZP(sbuff, sptr));
 				if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("4050")))
 				{
 					me->channelModule = 4050;
@@ -52,7 +52,7 @@ void __stdcall SSWR::AVIRead::AVIRADAMForm::OnStreamClicked(AnyType userObj)
 
 			if (channel->GetFirmwareVer(sbuff, me->channelAddr).SetTo(sptr))
 			{
-				me->txtFirmware->SetText(CSTRP(sbuff, sptr));
+				me->txtFirmware->SetText(CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -63,9 +63,9 @@ void __stdcall SSWR::AVIRead::AVIRADAMForm::OnStreamClicked(AnyType userObj)
 			if (channel->GetConfigStatus(me->channelAddr, cfg))
 			{
 				sptr = Text::StrUInt16(sbuff, cfg.addr);
-				me->txtDevAddress->SetText(CSTRP(sbuff, sptr));
+				me->txtDevAddress->SetText(CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt32(sbuff, IO::AdvantechASCIIChannel::BaudRateGetBps(cfg.baudRateCode));
-				me->txtDevBaudRate->SetText(CSTRP(sbuff, sptr));
+				me->txtDevBaudRate->SetText(CSTRZP(sbuff, sptr));
 				me->txtInputType->SetText(IO::AdvantechASCIIChannel::TypeCodeGetName(cfg.typeCode));
 				me->txtChecksum->SetText(cfg.checksumEnabled?CSTR("enabled"):CSTR("disabled"));
 				me->txtModbusProtocol->SetText(cfg.modbusProtocol?CSTR("MODBUS"):CSTR("Advantech"));
@@ -106,10 +106,10 @@ void __stdcall SSWR::AVIRead::AVIRADAMForm::OnTimerTick(AnyType userObj)
 			{
 				i = me->lvData->AddItem(CSTR("Inputs"), 0);
 				sptr = Text::StrHexVal16(sbuff, inputs);
-				me->lvData->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvData->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 				i = me->lvData->AddItem(CSTR("Outputs"), 0);
 				sptr = Text::StrHexVal16(sbuff, outputs);
-				me->lvData->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvData->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -127,10 +127,10 @@ void __stdcall SSWR::AVIRead::AVIRADAMForm::OnTimerTick(AnyType userObj)
 			{
 				i = me->lvData->AddItem(CSTR("Inputs"), 0);
 				sptr = Text::StrHexVal16(sbuff, inputs);
-				me->lvData->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvData->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 				i = me->lvData->AddItem(CSTR("Outputs"), 0);
 				sptr = Text::StrHexVal16(sbuff, outputs);
-				me->lvData->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+				me->lvData->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			}
 			else
 			{

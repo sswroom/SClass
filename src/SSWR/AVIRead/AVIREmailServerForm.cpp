@@ -338,10 +338,10 @@ void __stdcall SSWR::AVIRead::AVIREmailServerForm::OnTimerTick(AnyType userObj)
 			k = me->lvEmail->AddItem(sb.ToCString(), email);
 			dt.SetTicks(email->recvTime);
 			sptr = dt.ToString(sbuff);
-			me->lvEmail->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvEmail->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			me->lvEmail->SetSubItem(k, 2, email->fromAddr);
 			sptr = Net::SocketUtil::GetAddrName(sbuff, email->remoteAddr).Or(sbuff);
-			me->lvEmail->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+			me->lvEmail->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 			rcptList.Clear();
 			me->store->GetRcptList(email->id, rcptList);
 			sb.ClearStr();

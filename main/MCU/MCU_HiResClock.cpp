@@ -18,7 +18,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		Sync::ThreadUtil::SleepDur(1000);
 		sptr = Text::StrInt64(sbuff, clk.GetTimeDiffus());
 		console.Write(CSTR("Time used(us): "));
-		console.WriteLine(CSTRP(sbuff, sptr));
+		console.WriteLine(CSTRZP(sbuff, sptr));
 	}
 	return 0;
 }

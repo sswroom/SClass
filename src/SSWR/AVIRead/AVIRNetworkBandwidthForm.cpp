@@ -16,9 +16,9 @@ void __stdcall SSWR::AVIRead::AVIRNetworkBandwidthForm::OnLogClicked(AnyType use
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt64(sbuff, Data::DateTimeUtil::GetCurrTimeMillis());
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".csv"));
-	if (me->logger.BeginLogFile(CSTRP(sbuff, sptr)))
+	if (me->logger.BeginLogFile(CSTRZP(sbuff, sptr)))
 	{
-		me->txtLog->SetText(CSTRP(sbuff, sptr));
+		me->txtLog->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -59,25 +59,25 @@ void __stdcall SSWR::AVIRead::AVIRNetworkBandwidthForm::OnTimerTick(AnyType user
 			{
 				stat->displayTime = dispTime;
 				sptr = Text::StrUInt64(sbuff, stat->lastStat.recvBytes);
-				me->lvDetail->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvDetail->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUIntOS(sbuff, stat->lastStat.recvCnt);
-				me->lvDetail->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvDetail->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, stat->lastStat.sendBytes);
-				me->lvDetail->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+				me->lvDetail->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUIntOS(sbuff, stat->lastStat.sendCnt);
-				me->lvDetail->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+				me->lvDetail->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 			}
 			else if (dispTime == stat->currStat.time)
 			{
 				stat->displayTime = dispTime;
 				sptr = Text::StrUInt64(sbuff, stat->currStat.recvBytes);
-				me->lvDetail->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvDetail->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUIntOS(sbuff, stat->currStat.recvCnt);
-				me->lvDetail->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvDetail->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUInt64(sbuff, stat->currStat.sendBytes);
-				me->lvDetail->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+				me->lvDetail->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 				sptr = Text::StrUIntOS(sbuff, stat->currStat.sendCnt);
-				me->lvDetail->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+				me->lvDetail->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 			}
 			else if (stat->displayTime == stat->lastStat.time)
 			{
@@ -100,7 +100,7 @@ void __stdcall SSWR::AVIRead::AVIRNetworkBandwidthForm::OnTimerTick(AnyType user
 			ip = stat->ip;
 #endif
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-			me->lvDetail->InsertItem(i, CSTRP(sbuff, sptr), stat);
+			me->lvDetail->InsertItem(i, CSTRZP(sbuff, sptr), stat);
 			j++;
 			stat->displayTime = stat->lastStat.time;
 			if (me->logger.GetIPName(stat->ip, mutUsage).SetTo(res))
@@ -109,13 +109,13 @@ void __stdcall SSWR::AVIRead::AVIRNetworkBandwidthForm::OnTimerTick(AnyType user
 				me->lvDetail->SetSubItem(i, 1, res);
 			}
 			sptr = Text::StrUInt64(sbuff, stat->lastStat.recvBytes);
-			me->lvDetail->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			me->lvDetail->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUIntOS(sbuff, stat->lastStat.recvCnt);
-			me->lvDetail->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvDetail->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, stat->lastStat.sendBytes);
-			me->lvDetail->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			me->lvDetail->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUIntOS(sbuff, stat->lastStat.sendCnt);
-			me->lvDetail->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+			me->lvDetail->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}
@@ -130,7 +130,7 @@ void __stdcall SSWR::AVIRead::AVIRNetworkBandwidthForm::OnTimerTick(AnyType user
 		ip = stat->ip;
 #endif
 		sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-		me->lvDetail->InsertItem(i, CSTRP(sbuff, sptr), stat);
+		me->lvDetail->InsertItem(i, CSTRZP(sbuff, sptr), stat);
 		stat->displayTime = stat->lastStat.time;
 		if (me->logger.GetIPName(stat->ip, mutUsage).SetTo(res))
 		{
@@ -138,13 +138,13 @@ void __stdcall SSWR::AVIRead::AVIRNetworkBandwidthForm::OnTimerTick(AnyType user
 			me->lvDetail->SetSubItem(i, 1, res);
 		}
 		sptr = Text::StrUInt64(sbuff, stat->lastStat.recvBytes);
-		me->lvDetail->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+		me->lvDetail->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, stat->lastStat.recvCnt);
-		me->lvDetail->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+		me->lvDetail->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt64(sbuff, stat->lastStat.sendBytes);
-		me->lvDetail->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+		me->lvDetail->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, stat->lastStat.sendCnt);
-		me->lvDetail->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+		me->lvDetail->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 		i++;
 	}
 }

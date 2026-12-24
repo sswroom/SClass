@@ -337,7 +337,7 @@ Bool IO::SerialPort::ResetPort(UIntOS portNum)
 			return false;
 		sptr = &sbuff[i + 1];
 		sptr = Text::StrConcatC(sptr, UTF8STRC("authorized"));
-		if (SerialPort_WriteLInt32(CSTRP(sbuff, sptr), 0) && SerialPort_WriteLInt32(CSTRP(sbuff, sptr), 1))
+		if (SerialPort_WriteLInt32(CSTRZP(sbuff, sptr), 0) && SerialPort_WriteLInt32(CSTRZP(sbuff, sptr), 1))
 		{
 			return true;
 		}

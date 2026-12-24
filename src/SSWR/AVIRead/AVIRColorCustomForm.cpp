@@ -16,7 +16,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnRXDownClicked(AnyType userO
 	color.GetPrimaries()->r.x -= 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->r.x);
-	me->txtRX->SetText(CSTRP(sbuff, sptr));
+	me->txtRX->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnRXUpClicked(AnyType userObj)
@@ -29,7 +29,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnRXUpClicked(AnyType userObj
 	color.GetPrimaries()->r.x += 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->r.x);
-	me->txtRX->SetText(CSTRP(sbuff, sptr));
+	me->txtRX->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnRYDownClicked(AnyType userObj)
@@ -42,7 +42,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnRYDownClicked(AnyType userO
 	color.GetPrimaries()->r.y -= 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->r.y);
-	me->txtRY->SetText(CSTRP(sbuff, sptr));
+	me->txtRY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnRYUpClicked(AnyType userObj)
@@ -55,7 +55,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnRYUpClicked(AnyType userObj
 	color.GetPrimaries()->r.y += 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->r.y);
-	me->txtRY->SetText(CSTRP(sbuff, sptr));
+	me->txtRY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnGXDownClicked(AnyType userObj)
@@ -68,7 +68,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnGXDownClicked(AnyType userO
 	color.GetPrimaries()->g.x -= 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->g.x);
-	me->txtGX->SetText(CSTRP(sbuff, sptr));
+	me->txtGX->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnGXUpClicked(AnyType userObj)
@@ -81,7 +81,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnGXUpClicked(AnyType userObj
 	color.GetPrimaries()->g.x += 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->g.x);
-	me->txtGX->SetText(CSTRP(sbuff, sptr));
+	me->txtGX->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnGYDownClicked(AnyType userObj)
@@ -94,7 +94,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnGYDownClicked(AnyType userO
 	color.GetPrimaries()->g.y -= 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->g.y);
-	me->txtGY->SetText(CSTRP(sbuff, sptr));
+	me->txtGY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnGYUpClicked(AnyType userObj)
@@ -107,7 +107,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnGYUpClicked(AnyType userObj
 	color.GetPrimaries()->g.y += 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->g.y);
-	me->txtGY->SetText(CSTRP(sbuff, sptr));
+	me->txtGY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnBXDownClicked(AnyType userObj)
@@ -120,7 +120,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnBXDownClicked(AnyType userO
 	color.GetPrimaries()->b.x -= 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->b.x);
-	me->txtBX->SetText(CSTRP(sbuff, sptr));
+	me->txtBX->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnBXUpClicked(AnyType userObj)
@@ -133,7 +133,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnBXUpClicked(AnyType userObj
 	color.GetPrimaries()->b.x += 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->b.x);
-	me->txtBX->SetText(CSTRP(sbuff, sptr));
+	me->txtBX->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnBYDownClicked(AnyType userObj)
@@ -146,7 +146,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnBYDownClicked(AnyType userO
 	color.GetPrimaries()->b.y -= 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->b.y);
-	me->txtBY->SetText(CSTRP(sbuff, sptr));
+	me->txtBY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnBYUpClicked(AnyType userObj)
@@ -159,7 +159,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnBYUpClicked(AnyType userObj
 	color.GetPrimaries()->b.y += 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->b.y);
-	me->txtBY->SetText(CSTRP(sbuff, sptr));
+	me->txtBY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnWXDownClicked(AnyType userObj)
@@ -172,7 +172,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnWXDownClicked(AnyType userO
 	color.GetPrimaries()->w.x -= 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->w.x);
-	me->txtWX->SetText(CSTRP(sbuff, sptr));
+	me->txtWX->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnWXUpClicked(AnyType userObj)
@@ -185,7 +185,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnWXUpClicked(AnyType userObj
 	color.GetPrimaries()->w.x += 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->w.x);
-	me->txtWX->SetText(CSTRP(sbuff, sptr));
+	me->txtWX->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnWYDownClicked(AnyType userObj)
@@ -198,7 +198,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnWYDownClicked(AnyType userO
 	color.GetPrimaries()->w.y -= 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->w.y);
-	me->txtWY->SetText(CSTRP(sbuff, sptr));
+	me->txtWY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnWYUpClicked(AnyType userObj)
@@ -211,7 +211,7 @@ void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnWYUpClicked(AnyType userObj
 	color.GetPrimaries()->w.y += 0.001;
 	me->monColor->SetMonProfile(color);
 	sptr = Text::StrDouble(sbuff, color.GetPrimaries()->w.y);
-	me->txtWY->SetText(CSTRP(sbuff, sptr));
+	me->txtWY->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRColorCustomForm::OnCloseClicked(AnyType userObj)
@@ -325,21 +325,21 @@ SSWR::AVIRead::AVIRColorCustomForm::AVIRColorCustomForm(Optional<UI::GUIClientCo
 
 	NN<const Media::ColorHandler::RGBPARAM2> rgbParam = this->monColor->GetRGBParam();
 	sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetPrimariesRead()->r.x);
-	this->txtRX->SetText(CSTRP(sbuff, sptr));
+	this->txtRX->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetPrimariesRead()->r.y);
-	this->txtRY->SetText(CSTRP(sbuff, sptr));
+	this->txtRY->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetPrimariesRead()->g.x);
-	this->txtGX->SetText(CSTRP(sbuff, sptr));
+	this->txtGX->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetPrimariesRead()->g.y);
-	this->txtGY->SetText(CSTRP(sbuff, sptr));
+	this->txtGY->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetPrimariesRead()->b.x);
-	this->txtBX->SetText(CSTRP(sbuff, sptr));
+	this->txtBX->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetPrimariesRead()->b.y);
-	this->txtBY->SetText(CSTRP(sbuff, sptr));
+	this->txtBY->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetPrimariesRead()->w.x);
-	this->txtWX->SetText(CSTRP(sbuff, sptr));
+	this->txtWX->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetPrimariesRead()->w.y);
-	this->txtWY->SetText(CSTRP(sbuff, sptr));
+	this->txtWY->SetText(CSTRZP(sbuff, sptr));
 	Media::ColorProfile color(rgbParam->monProfile);
 	color.GetPrimaries()->colorType = Media::ColorProfile::CT_CUSTOM;
 	this->monColor->SetMonProfile(color);

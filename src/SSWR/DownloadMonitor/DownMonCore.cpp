@@ -139,7 +139,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 	}
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 //		printf("checking: %s\r\n", sbuff);
 		this->chkStatus = CS_CHECKING;
@@ -157,14 +157,14 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 				sptrEnd = sptr2;
 				sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff));
 				sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".part"));
-				if (IO::Path::GetPathType(CSTRP(sbuff2, sptr2)) == IO::Path::PathType::File)
+				if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 				{
 				}
 				else
 				{
 					sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff)) - 4;
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".aac"));
-					if (IO::Path::GetPathType(CSTRP(sbuff2, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 					{
 						fileSize = IO::Path::GetFileSize(sbuff);
 						fileSize2 = IO::Path::GetFileSize(sbuff2);
@@ -201,7 +201,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 								}
 								sptr2 = Text::StrConcatC(sptr2, sptr, (UIntOS)(sptrEnd - sptr));
 								this->chkStatus = CS_MOVING;
-								IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
+								IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
 								this->chkStatus = CS_CHECKING;
 							}
 						}
@@ -213,14 +213,14 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 				sptrEnd = sptr2;
 				sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff));
 				sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".part"));
-				if (IO::Path::GetPathType(CSTRP(sbuff2, sptr2)) == IO::Path::PathType::File)
+				if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 				{
 				}
 				else
 				{
 					sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff)) - 5;
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".opus"));
-					if (IO::Path::GetPathType(CSTRP(sbuff2, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 					{
 						fileSize = IO::Path::GetFileSize(sbuff);
 						fileSize2 = IO::Path::GetFileSize(sbuff2);
@@ -253,7 +253,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 									}
 									sptr2 = Text::StrConcatC(sptr2, sptr, (UIntOS)(sptrEnd - sptr));
 									this->chkStatus = CS_MOVING;
-									IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
+									IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
 								}
 								this->chkStatus = CS_CHECKING;
 							}
@@ -266,7 +266,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 								}
 								sptr2 = Text::StrConcatC(sptr2, sptr, (UIntOS)(sptrEnd - sptr));
 								this->chkStatus = CS_MOVING;
-								IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
+								IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
 								this->chkStatus = CS_CHECKING;
 							}
 						}
@@ -279,7 +279,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 //				printf("MP4 found: %s\r\n", sptr);
 				sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff));
 				sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".part"));
-				if (IO::Path::GetPathType(CSTRP(sbuff2, sptr2)) == IO::Path::PathType::File)
+				if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 				{
 					downFound = true;
 				}
@@ -310,7 +310,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 					}
 					sptr2 = Text::StrConcatC(sptr2, sptr, (UIntOS)(sptrEnd - sptr));
 					this->chkStatus = CS_MOVING;
-					IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
+					IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
 					this->chkStatus = CS_CHECKING;
 				}
 			}
@@ -319,7 +319,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 				sptrEnd = sptr2;
 				sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff));
 				sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".part"));
-				if (IO::Path::GetPathType(CSTRP(sbuff2, sptr2)) == IO::Path::PathType::File)
+				if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 				{
 				}
 				else
@@ -327,10 +327,10 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 					sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff)) - 4;
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".mp4"));
 					this->chkStatus = CS_EXTRACTING;
-					if (ExtractZIP(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2)))
+					if (ExtractZIP(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2)))
 					{
 						this->chkStatus = CS_VALIDATING;
-						if (VideoValid(CSTRP(sbuff2, sptr2)))
+						if (VideoValid(CSTRZP(sbuff2, sptr2)))
 						{
 							IO::Path::DeleteFile(sbuff);
 							Text::StrConcatC(sbuff, sbuff2, (UIntOS)(sptr2 - sbuff2));
@@ -354,7 +354,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 							sptr2 = Text::StrConcat(sptr2, sptr) - 4;
 							sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".mp4"));
 							this->chkStatus = CS_MOVING;
-							IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
+							IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
 						}
 						else
 						{
@@ -367,7 +367,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 							}
 							sptr2 = Text::StrConcat(sptr2, sptr);
 							this->chkStatus = CS_MOVING;
-							IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, bnt);
+							IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, bnt);
 						}
 					}
 					this->chkStatus = CS_CHECKING;
@@ -384,7 +384,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 					sptrEnd = sptr2;
 					sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff));
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".part"));
-					if (IO::Path::GetPathType(CSTRP(sbuff2, sptr2)) == IO::Path::PathType::File)
+					if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 					{
 					}
 					else
@@ -392,10 +392,10 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 						sptr2 = Text::StrConcatC(sbuff2, sbuff, (UIntOS)(sptrEnd - sbuff)) - 4;
 						sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".mp4"));
 						this->chkStatus = CS_EXTRACTING;
-						if (ExtractZIP(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2)))
+						if (ExtractZIP(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2)))
 						{
 							this->chkStatus = CS_VALIDATING;
-							if (VideoValid(CSTRP(sbuff2, sptr2)))
+							if (VideoValid(CSTRZP(sbuff2, sptr2)))
 							{
 								IO::Path::DeleteFile(sbuff);
 								Text::StrConcatC(sbuff, sbuff2, (UIntOS)(sptr2 - sbuff2));
@@ -419,7 +419,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 								sptr2 = Text::StrConcatC(sptr2, sptr, (UIntOS)(sptrEnd - sptr)) - 4;
 								sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".mp4"));
 								this->chkStatus = CS_MOVING;
-								IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
+								IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Overwrite, nullptr, bnt);
 							}
 							else
 							{
@@ -432,7 +432,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 								}
 								sptr2 = Text::StrConcat(sptr2, sptr);
 								this->chkStatus = CS_MOVING;
-								IO::FileUtil::MoveFile(CSTRP(sbuff, sptrEnd), CSTRP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, bnt);
+								IO::FileUtil::MoveFile(CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2), IO::FileUtil::FileExistAction::Fail, nullptr, bnt);
 							}
 						}
 						this->chkStatus = CS_CHECKING;

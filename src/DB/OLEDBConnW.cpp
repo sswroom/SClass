@@ -532,7 +532,7 @@ Optional<DB::DBReader> DB::OLEDBConn::QueryTableData(Text::CString schemaName, T
 {
 	UTF8Char tmpBuff[256];
 	UnsafeArray<UTF8Char> sptr = tableName.ConcatTo(Text::StrConcatC(tmpBuff, UTF8STRC("select * from ")));
-	return ExecuteReader(CSTRP(tmpBuff, sptr));
+	return ExecuteReader(CSTRZP(tmpBuff, sptr));
 }
 
 Optional<DB::DBReader> DB::OLEDBConn::ExecuteReader(Text::CStringNN sql)

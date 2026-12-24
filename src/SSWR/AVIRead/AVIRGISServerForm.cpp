@@ -85,7 +85,7 @@ void __stdcall SSWR::AVIRead::AVIRGISServerForm::OnStartClicked(AnyType userObj)
 		IO::BuildTime::GetBuildTime(dt);
 		dt.ToUTCTime();
 		sptr = dt.ToString(Text::StrConcatC(sbuff, UTF8STRC("AVIRead_GIS/")), "yyyyMMddHHmmss");
-		NEW_CLASSNN(listener, Net::WebServer::WebListener(me->core->GetTCPClientFactory(), ssl, me->hdlr, port, 120, 2, Sync::ThreadUtil::GetThreadCnt(), CSTRP(sbuff, sptr), false, Net::WebServer::KeepAlive::Default, false));
+		NEW_CLASSNN(listener, Net::WebServer::WebListener(me->core->GetTCPClientFactory(), ssl, me->hdlr, port, 120, 2, Sync::ThreadUtil::GetThreadCnt(), CSTRZP(sbuff, sptr), false, Net::WebServer::KeepAlive::Default, false));
 		if (listener->IsError())
 		{
 			valid = false;
@@ -141,20 +141,20 @@ void __stdcall SSWR::AVIRead::AVIRGISServerForm::OnAssetSelChg(AnyType userObj)
 		UnsafeArray<UTF8Char> sptr;
 		me->txtAssetPath->SetText(layer->GetSourceNameObj()->ToCString());
 		sptr = Text::StrUInt32(sbuff, layer->GetCoordinateSystem()->GetSRID());
-		me->txtAssetSRID->SetText(CSTRP(sbuff, sptr));
+		me->txtAssetSRID->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrUIntOS(sbuff, layer->GetRecordCnt());
-		me->txtAssetCount->SetText(CSTRP(sbuff, sptr));
+		me->txtAssetCount->SetText(CSTRZP(sbuff, sptr));
 		Math::RectAreaDbl bbox;
 		if (layer->GetBounds(bbox))
 		{
 			sptr = Text::StrDouble(sbuff, bbox.min.x);
-			me->txtAssetMinX->SetText(CSTRP(sbuff, sptr));
+			me->txtAssetMinX->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, bbox.min.y);
-			me->txtAssetMinY->SetText(CSTRP(sbuff, sptr));
+			me->txtAssetMinY->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, bbox.max.x);
-			me->txtAssetMaxX->SetText(CSTRP(sbuff, sptr));
+			me->txtAssetMaxX->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, bbox.max.y);
-			me->txtAssetMaxY->SetText(CSTRP(sbuff, sptr));
+			me->txtAssetMaxY->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -310,7 +310,7 @@ SSWR::AVIRead::AVIRGISServerForm::AVIRGISServerForm(Optional<UI::GUIClientContro
 	this->lblWorkerCnt = ui->NewLabel(this->pnlConn, CSTR("Worker Count"));
 	this->lblWorkerCnt->SetRect(4, 52, 100, 23, false);
 	sptr = Text::StrUIntOS(sbuff, Sync::ThreadUtil::GetThreadCnt());
-	this->txtWorkerCnt = ui->NewTextBox(this->pnlConn, CSTRP(sbuff, sptr));
+	this->txtWorkerCnt = ui->NewTextBox(this->pnlConn, CSTRZP(sbuff, sptr));
 	this->txtWorkerCnt->SetRect(104, 52, 100, 23, false);
 	this->btnStart = ui->NewButton(this->pnlConn, CSTR("Start"));
 	this->btnStart->SetRect(104, 76, 75, 23, false);

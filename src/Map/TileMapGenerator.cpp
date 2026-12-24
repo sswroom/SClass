@@ -33,7 +33,7 @@ UnsafeArray<UTF8Char> Map::TileMapGenerator::GenFileName(UnsafeArray<UTF8Char> s
 	sptr = Text::StrInt32(sptr, x >> 5);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("_"));
 	sptr = Text::StrInt32(sptr, y >> 5);
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrInt32(sptr, x);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("_"));
@@ -60,7 +60,7 @@ void Map::TileMapGenerator::AppendDBFile(NN<IO::Writer> writer, Int32 x, Int32 y
 	}
 
 	sptr = GenFileName(sbuff2, x, y, scale, CSTR(".db"));
-	IO::FileStream sfs(CSTRP(sbuff2, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream sfs(CSTRZP(sbuff2, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (!sfs.IsError())
 	{
 		Text::UTF8Reader reader(sfs);
@@ -68,12 +68,12 @@ void Map::TileMapGenerator::AppendDBFile(NN<IO::Writer> writer, Int32 x, Int32 y
 		sptr = Text::StrInt32(sptr, xOfst);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(","));
 		sptr = Text::StrInt32(sptr, yOfst);
-		writer->WriteLine(CSTRP(sbuff2, sptr));
+		writer->WriteLine(CSTRZP(sbuff2, sptr));
 
 		while (reader.ReadLine(sbuff2, 509).SetTo(sptr))
 		{
 			sptr = reader.GetLastLineBreak(sptr);
-			writer->Write(CSTRP(sbuff2, sptr));
+			writer->Write(CSTRZP(sbuff2, sptr));
 		}
 	}
 }
@@ -95,7 +95,7 @@ Bool Map::TileMapGenerator::GenerateDBFile(Int32 x, Int32 y, UInt32 scale, NN<Ma
 	{
 		return true;
 	}
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::File)
 	{
 		return true;
 	}
@@ -114,7 +114,7 @@ Bool Map::TileMapGenerator::GenerateDBFile(Int32 x, Int32 y, UInt32 scale, NN<Ma
 	{
 		dimg2->SetHDPI(96.0 * UIntOS2Double(this->osSize));
 		dimg2->SetVDPI(96.0 * UIntOS2Double(this->osSize));
-		mcfg->DrawMap(dimg2, view, isLayerEmpty, mapSch, resizer, CSTRP(sbuff, sptr), params);
+		mcfg->DrawMap(dimg2, view, isLayerEmpty, mapSch, resizer, CSTRZP(sbuff, sptr), params);
 		mutUsage.BeginUse();
 		this->dbGenList.RemoveAt((UIntOS)this->dbGenList.SortedIndexOf(id));
 		this->dbEvt.Set();
@@ -168,7 +168,7 @@ Bool Map::TileMapGenerator::GenerateTile(Int64 tileId, UInt32 scale, NN<Map::Map
 	GenerateDBFile(x, y + 1, scale, mapSch);
 
 	sptr = GenFileName(sbuff2, x, y, scale, CSTR(".png"));
-	if (IO::Path::GetPathType(CSTRP(sbuff2, sptr)) == IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr)) == IO::Path::PathType::File)
 		return true;
 
 	IO::MemoryStream mstm(1048576);
@@ -226,7 +226,7 @@ Bool Map::TileMapGenerator::GenerateTile(Int64 tileId, UInt32 scale, NN<Map::Map
 		}
 
 		{
-			IO::FileStream dfs(CSTRP(sbuff2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream dfs(CSTRZP(sbuff2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			dimg->SavePng(dfs);
 			geng->DeleteImage(dimg);
 		}

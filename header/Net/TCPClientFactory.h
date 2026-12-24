@@ -17,7 +17,7 @@ namespace Net
 		TCPClientFactory(NN<Net::SocketFactory> sockf);
 		~TCPClientFactory();
 
-		void SetProxy(Text::CStringNN proxyHost, UInt16 proxyPort, Text::CString proxyUser, Text::CString proxyPwd);
+		void SetProxy(Text::CStringZ proxyHost, UInt16 proxyPort, Text::CString proxyUser, Text::CString proxyPwd);
 		NN<Net::SocketFactory> GetSocketFactory() const;
 		Text::CString GetProxyHost() const;
 		UInt16 GetProxyPort() const;

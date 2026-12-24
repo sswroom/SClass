@@ -90,7 +90,7 @@ void SSWR::AVIRead::AVIRLineSelector::OnDraw(NN<Media::DrawImage> img)
 			NN<Media::DrawFont> fnt;
 			if (this->CreateDrawFont(img).SetTo(fnt))
 			{
-				img->DrawString(Math::Coord2DDbl(itemW, UIntOS2Double(i + 1)), CSTRP(sbuff, sptr), fnt, bBlack);
+				img->DrawString(Math::Coord2DDbl(itemW, UIntOS2Double(i + 1)), CSTRZP(sbuff, sptr), fnt, bBlack);
 				img->DelFont(fnt);
 			}
 		}

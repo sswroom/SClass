@@ -269,7 +269,7 @@ C0 05 01 2A 00 C0 FF C3 04 02 12 12 12 DD 1E 00
 			{
 				if (retVal > 0)
 				{
-					NEW_CLASSNN(bssInfo, Net::WirelessLAN::BSSInfo(CSTRP(essid, essidEnd), &bss));
+					NEW_CLASSNN(bssInfo, Net::WirelessLAN::BSSInfo(CSTRZP(essid, essidEnd), &bss));
 					bssList->Add(bssInfo);
 					OPTSTR_DEL(bss.devManuf);
 					OPTSTR_DEL(bss.devModel);
@@ -302,7 +302,7 @@ C0 05 01 2A 00 C0 FF C3 04 02 12 12 12 DD 1E 00
 			{
 				if (retVal > 0)
 				{
-					NEW_CLASSNN(bssInfo, Net::WirelessLAN::BSSInfo(CSTRP(essid, essidEnd), &bss));
+					NEW_CLASSNN(bssInfo, Net::WirelessLAN::BSSInfo(CSTRZP(essid, essidEnd), &bss));
 					bssList->Add(bssInfo);
 					OPTSTR_DEL(bss.devManuf);
 					OPTSTR_DEL(bss.devModel);
@@ -543,7 +543,7 @@ C0 05 01 2A 00 C0 FF C3 04 02 12 12 12 DD 1E 00
 	}
 	if (retVal > 0)
 	{
-		NEW_CLASSNN(bssInfo, Net::WirelessLAN::BSSInfo(CSTRP(essid, essidEnd), &bss));
+		NEW_CLASSNN(bssInfo, Net::WirelessLAN::BSSInfo(CSTRZP(essid, essidEnd), &bss));
 		bssList->Add(bssInfo);
 		OPTSTR_DEL(bss.devManuf);
 		OPTSTR_DEL(bss.devModel);

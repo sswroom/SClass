@@ -31,7 +31,7 @@ void __stdcall Net::MQTTBroker::OnClientEvent(NN<Net::TCPClient> cli, AnyType us
 			sptr = Text::StrConcatC(sbuff, UTF8STRC("Client "));
 			sptr = cli->GetRemoteName(sptr).Or(sptr);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(" disconnect"));
-			listener->me->log->LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
+			listener->me->log->LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Action);
 		}
 		listener->me->StreamClosed(cli, cliData);
 		cli.Delete();

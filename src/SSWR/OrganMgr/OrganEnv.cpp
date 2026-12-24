@@ -156,7 +156,7 @@ SSWR::OrganMgr::OrganEnv::OrganEnv()
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("Lang"));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("zh-hk.txt"));
-	this->langFile = IO::IniFile::Parse(CSTRP(sbuff, sptr), 65001);
+	this->langFile = IO::IniFile::Parse(CSTRZP(sbuff, sptr), 65001);
 }
 
 SSWR::OrganMgr::OrganEnv::~OrganEnv()
@@ -272,7 +272,7 @@ Bool SSWR::OrganMgr::OrganEnv::SetSpeciesImg(NN<OrganSpecies> sp, NN<OrganImageI
 			sbuff[i] = 0;
 			sptr = &sbuff[i];
 		}
-		sp->SetPhoto(CSTRP(sbuff, sptr));
+		sp->SetPhoto(CSTRZP(sbuff, sptr));
 		sp->SetPhotoId(0);
 		sp->SetPhotoWId(0);
 	}
@@ -626,7 +626,7 @@ void SSWR::OrganMgr::OrganEnv::ExportWeb(UnsafeArray<const UTF8Char> exportDir, 
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptrEnd = Text::StrConcatC(sptr, UTF8STRC("indexhd"));
-	IO::Path::CreateDirectory(CSTRP(sbuff, sptrEnd));
+	IO::Path::CreateDirectory(CSTRZP(sbuff, sptrEnd));
 
 	sptrEnd = Text::StrConcatC(sptr, UTF8STRC("indexhd.html"));
 
@@ -801,7 +801,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 				if (fs == 0)
 				{
 					sptr = Text::StrInt32(Text::StrConcatC(pathAppend, UTF8STRC("indexhd\\grp")), grp->GetGroupId());
-					IO::Path::CreateDirectory(CSTRP(fullPath, sptr));
+					IO::Path::CreateDirectory(CSTRZP(fullPath, sptr));
 					sptr = Text::StrConcatC(sptr, UTF8STRC("\\index.html"));
 
 					NN<IO::FileStream> nnfs;
@@ -859,7 +859,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 				if (fs == 0)
 				{
 					sptr = Text::StrInt32(Text::StrConcatC(pathAppend, UTF8STRC("indexhd\\grp")), grp->GetGroupId());
-					IO::Path::CreateDirectory(CSTRP(fullPath, sptr));
+					IO::Path::CreateDirectory(CSTRZP(fullPath, sptr));
 					sptr = Text::StrConcatC(sptr, UTF8STRC("\\index.html"));
 
 					NN<IO::FileStream> nnfs;
@@ -983,7 +983,7 @@ Bool SSWR::OrganMgr::OrganEnv::ExportSpecies(NN<OrganSpecies> sp, UnsafeArray<co
 	*sptr++ = str->v[1];
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = str->ConcatTo(sptr);
-	IO::Path::CreateDirectory(CSTRP(fullPath, sptr));
+	IO::Path::CreateDirectory(CSTRZP(fullPath, sptr));
 
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("index.html"));

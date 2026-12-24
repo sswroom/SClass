@@ -49,7 +49,7 @@ void Media::MediaPlayerWebInterface::BrowseRequest(NN<Net::WebServer::WebRequest
 	if (fname.SetTo(s))
 	{
 		sptr2 = s->ConcatTo(sptr);
-		if (this->iface->OpenFile(CSTRP(sbuff, sptr2), IO::ParserType::MediaFile))
+		if (this->iface->OpenFile(CSTRZP(sbuff, sptr2), IO::ParserType::MediaFile))
 		{
 			this->iface->PBStart();
 			resp->RedirectURL(req, CSTR("/"), 0);
@@ -81,7 +81,7 @@ void Media::MediaPlayerWebInterface::BrowseRequest(NN<Net::WebServer::WebRequest
 		writer.WriteLine(CSTR("<tr><td>Name</td><td>Size</td><td>MIME Type</td></tr>"));
 
 		sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-		if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+		if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 		{
 			Data::ArrayListNN<VideoFileInfo> fileList;
 			NN<VideoFileInfo> vfile;
@@ -119,11 +119,11 @@ void Media::MediaPlayerWebInterface::BrowseRequest(NN<Net::WebServer::WebRequest
 				s->Release();
 				writer.Write(CSTR("</a></td><td>"));
 				sptr2 = Text::StrUInt64(sbuff2, vfile->fileSize);
-				writer.Write(CSTRP(sbuff2, sptr2));
+				writer.Write(CSTRZP(sbuff2, sptr2));
 				writer.Write(CSTR("</td><td>"));
 
 				sptr2 = IO::Path::GetFileExt(sbuff2, vfile->fileName->v, vfile->fileName->leng);
-				Text::CStringNN mime = Net::MIME::GetMIMEFromExt(CSTRP(sbuff2, sptr2));
+				Text::CStringNN mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr2));
 				writer.Write(mime);
 				writer.WriteLine(CSTR("</td></tr>"));
 

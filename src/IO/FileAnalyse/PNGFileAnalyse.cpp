@@ -342,7 +342,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PNGFileAnalyse::GetFrame
 		return nullptr;
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(tag->ofst, tag->size));
 	sptr = Text::StrUIntOS(Text::StrConcat(sbuff, U8STR("Tag")), index);
-	frame->AddHeader(CSTRP(sbuff, sptr));
+	frame->AddHeader(CSTRZP(sbuff, sptr));
 	frame->AddUInt(0, 4, CSTR("Size"), tag->size - 12);
 	frame->AddStrC(4, 4, CSTR("TagType"), (const UTF8Char*)&tag->tagType);
 	if (tag->tagType == *(Int32*)"IHDR")
@@ -474,7 +474,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PNGFileAnalyse::GetFrame
 				sptr = Text::StrUInt16(sptr, tagData[j + 1]);
 				sptr = Text::StrConcat(sptr, (const UTF8Char*)"B");
 				sptr = Text::StrUInt16(sptr, tagData[j + 2]);
-				frame->AddField(8 + j, 3, CSTRP(sbuff, sptr), CSTRP(sptr2, sptr));
+				frame->AddField(8 + j, 3, CSTRZP(sbuff, sptr), CSTRZP(sptr2, sptr));
 				
 				i++;
 				j += 3;

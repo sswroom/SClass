@@ -26,7 +26,7 @@ void __stdcall SSWR::DiscDB::DiscDBSearchDiscForm::OnSearchClicked(AnyType userO
 		else
 		{
 			sptr = disc->burntDate.ToString(sbuff, "yyyy-MM-dd");
-			me->txtBurntDate->SetText(CSTRP(sbuff, sptr));
+			me->txtBurntDate->SetText(CSTRZP(sbuff, sptr));
 		}
 		me->txtDiscType->SetText(disc->discTypeId->ToCString());
 		me->txtDiscIdOut->SetText(disc->discId->ToCString());
@@ -41,7 +41,7 @@ void __stdcall SSWR::DiscDB::DiscDBSearchDiscForm::OnSearchClicked(AnyType userO
 			file = fileList.GetItemNoCheck(i);
 			k = me->lvFiles->AddItem(file->fileName, 0);
 			sptr = Text::StrUInt64(sbuff, file->fileSize);
-			me->lvFiles->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			me->lvFiles->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			me->lvFiles->SetSubItem(k, 2, Text::CStringNN::FromPtr(file->category));
 			i++;
 		}

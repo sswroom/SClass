@@ -91,11 +91,11 @@ SSWR::AVIRead::AVIRInvestmentDepositForm::AVIRInvestmentDepositForm(Optional<UI:
 	this->lblStartDate = ui->NewLabel(*this, CSTR("Start Date"));
 	this->lblStartDate->SetRect(4, 4, 100, 23, false);
 	sptr = Data::Date::Today().ToString(sbuff);
-	this->txtStartDate = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtStartDate = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtStartDate->SetRect(104, 4, 150, 23, false);
 	this->lblEndDate = ui->NewLabel(*this, CSTR("End Date"));
 	this->lblEndDate->SetRect(4, 28, 100, 23, false);
-	this->txtEndDate = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtEndDate = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtEndDate->SetRect(104, 28, 150, 23, false);
 	this->lblCurrency = ui->NewLabel(*this, CSTR("Currency"));
 	this->lblCurrency->SetRect(4, 52, 100, 23, false);

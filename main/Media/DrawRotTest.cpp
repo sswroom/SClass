@@ -16,10 +16,10 @@ void GenerateAngle(NN<Media::DrawEngine> deng, UIntOS angleDegree)
 	{
 		NN<Media::DrawFont> f = dimg->NewFontPt(CSTR("Arial"), 9, Media::DrawEngine::DFS_NORMAL, 0);
 		NN<Media::DrawBrush> b = dimg->NewBrushARGB(0xffffffff);
-		dimg->DrawStringRot(Math::Coord2DDbl(80, 80), CSTRP(sbuff, sptr), f, b, UIntOS2Double(angleDegree));
+		dimg->DrawStringRot(Math::Coord2DDbl(80, 80), CSTRZP(sbuff, sptr), f, b, UIntOS2Double(angleDegree));
 		dimg->DelBrush(b);
 		dimg->DelFont(f);
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		dimg->SavePng(fs);
 		deng->DeleteImage(dimg);
 	}

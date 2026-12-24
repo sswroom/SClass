@@ -65,11 +65,11 @@ void __stdcall SSWR::AVIRead::AVIRBandwidthLogForm::OnExportClicked(AnyType user
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
 	NN<BandwidthIP> ipItem;
-	if (me->startTime != 0 && me->endTime != 0 && me->cboIP->GetSelectedItemText(sbuff).SetTo(sptr) && me->bandwidthMap.GetC(CSTRP(sbuff, sptr)).SetTo(ipItem))
+	if (me->startTime != 0 && me->endTime != 0 && me->cboIP->GetSelectedItemText(sbuff).SetTo(sptr) && me->bandwidthMap.GetC(CSTRZP(sbuff, sptr)).SetTo(ipItem))
 	{
 		NN<UI::GUIFileDialog> dlg = me->ui->NewFileDialog(L"SSWR", L"AVIRead", L"BandwidthLogExport", true);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".csv"));
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		dlg->AddFilter(CSTR("*.csv"), CSTR("CSV File"));
 		if (dlg->ShowDialog(me->GetHandle()))
 		{
@@ -426,20 +426,20 @@ void SSWR::AVIRead::AVIRBandwidthLogForm::LoadSIDELog(Text::CStringNN filePath)
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("*.csv"));
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2) && pt == IO::Path::PathType::File)
 		{
-			DB::CSVFile csv(CSTRP(sbuff, sptr2), 65001);
+			DB::CSVFile csv(CSTRZP(sbuff, sptr2), 65001);
 			if (csv.QueryTableData(nullptr, CSTR(""), nullptr, 0, 0, nullptr, nullptr).SetTo(r))
 			{
 				startTime = nullptr;
 				endTime = nullptr;
 				Bool valid = true;
-				if (!r->GetName(0, sbuff2).SetTo(sptr3) || !CSTRP(sbuff2, sptr3).Equals(CSTR("Time"))) valid = false;
-				if (!r->GetName(1, sbuff2).SetTo(sptr3) || !CSTRP(sbuff2, sptr3).Equals(CSTR("TestId"))) valid = false;
-				if (!r->GetName(2, sbuff2).SetTo(sptr3) || !CSTRP(sbuff2, sptr3).Equals(CSTR("Step"))) valid = false;
-				if (!r->GetName(3, sbuff2).SetTo(sptr3) || !CSTRP(sbuff2, sptr3).Equals(CSTR("Duration"))) valid = false;
+				if (!r->GetName(0, sbuff2).SetTo(sptr3) || !CSTRZP(sbuff2, sptr3).Equals(CSTR("Time"))) valid = false;
+				if (!r->GetName(1, sbuff2).SetTo(sptr3) || !CSTRZP(sbuff2, sptr3).Equals(CSTR("TestId"))) valid = false;
+				if (!r->GetName(2, sbuff2).SetTo(sptr3) || !CSTRZP(sbuff2, sptr3).Equals(CSTR("Step"))) valid = false;
+				if (!r->GetName(3, sbuff2).SetTo(sptr3) || !CSTRZP(sbuff2, sptr3).Equals(CSTR("Duration"))) valid = false;
 				if (valid)
 				{
 					while (r->ReadNext())

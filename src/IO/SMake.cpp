@@ -89,7 +89,7 @@ void IO::SMake::AppendCfgItem(NN<Text::StringBuilderUTF8> sb, Text::CStringNN va
 		{
 			sptr = Text::StrConcatC(sbuff, &val.v[i + 2], (UIntOS)j - 2);
 			i += j + 1;
-			if (this->cfgMap.GetC(CSTRP(sbuff, sptr)).SetTo(cfg))
+			if (this->cfgMap.GetC(CSTRZP(sbuff, sptr)).SetTo(cfg))
 			{
 				sb->Append(cfg->value);
 			}
@@ -927,13 +927,13 @@ Bool IO::SMake::ParseHeader(NN<Data::FastStringMapNative<Int32>> objList,
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = headerFile->ConcatTo(sptr);
 
-		if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::File)
+		if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::File)
 		{
 			if (headerList.SetTo(nnheaderList) && nnheaderList->SortedIndexOf(headerFile) < 0)
 			{
 				nnheaderList->SortedInsert(headerFile);
 			}
-			if (this->ParseSource(objList, libList, procList, headerList, thisTime, CSTRP(sbuff, sptr), headerFile->ToCString(), objParsedProgs, tmpSb))
+			if (this->ParseSource(objList, libList, procList, headerList, thisTime, CSTRZP(sbuff, sptr), headerFile->ToCString(), objParsedProgs, tmpSb))
 			{
 #if defined(VERBOSE)
 				tmpSb->ClearStr();
@@ -966,13 +966,13 @@ Bool IO::SMake::ParseHeader(NN<Data::FastStringMapNative<Int32>> objList,
 	tmpSb->AppendUTF8Char(IO::Path::PATH_SEPERATOR);
 	tmpSb->AppendC(currHeader, (UIntOS)(currHeaderEnd - currHeader));
 	sptr = IO::Path::GetRealPath(sbuff, tmpSb->ToString(), tmpSb->GetLength());
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::File)
 	{
 		if (headerList.SetTo(nnheaderList) && nnheaderList->SortedIndexOf(headerFile) < 0)
 		{
 			nnheaderList->SortedInsert(headerFile);
 		}
-		if (this->ParseSource(objList, libList, procList, headerList, thisTime, CSTRP(sbuff, sptr), headerFile->ToCString(), objParsedProgs, tmpSb))
+		if (this->ParseSource(objList, libList, procList, headerList, thisTime, CSTRZP(sbuff, sptr), headerFile->ToCString(), objParsedProgs, tmpSb))
 		{
 #if defined(VERBOSE)
 			tmpSb->ClearStr();
@@ -2039,7 +2039,7 @@ void IO::SMake::CleanFiles()
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("*.o"));
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).NotNull())
 		{

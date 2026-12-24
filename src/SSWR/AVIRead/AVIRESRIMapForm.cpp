@@ -74,7 +74,7 @@ void __stdcall SSWR::AVIRead::AVIRESRIMapForm::OKClicked(AnyType userObj)
 		}
 		else
 		{
-			NEW_CLASSNN(esriMap, Map::ESRI::ESRIMapServer(CSTRP(sbuff, sptr), me->core->GetTCPClientFactory(), me->ssl, noResource));
+			NEW_CLASSNN(esriMap, Map::ESRI::ESRIMapServer(CSTRZP(sbuff, sptr), me->core->GetTCPClientFactory(), me->ssl, noResource));
 			if (noResource)
 			{
 				esriMap->SetSRID(srid);

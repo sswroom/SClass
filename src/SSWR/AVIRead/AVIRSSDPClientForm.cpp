@@ -21,7 +21,7 @@ void __stdcall SSWR::AVIRead::AVIRSSDPClientForm::OnTimerTick(AnyType userObj)
 		{
 			dev = devList->GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetAddrName(sbuff, dev->addr).Or(sbuff);
-			me->lbDevice->AddItem(CSTRP(sbuff, sptr), dev);
+			me->lbDevice->AddItem(CSTRZP(sbuff, sptr), dev);
 			i++;
 		}
 	}
@@ -67,7 +67,7 @@ void __stdcall SSWR::AVIRead::AVIRSSDPClientForm::OnServiceSelChg(AnyType userOb
 			dt.SetTicks(svc->time);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff zzz");
-			me->txtDate->SetText(CSTRP(sbuff, sptr));
+			me->txtDate->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{

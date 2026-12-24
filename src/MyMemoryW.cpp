@@ -436,15 +436,15 @@ Int32 MemCheckError()
 		if (console == 0)
 			console = MemOpenWriter();
 		sptr = Data::Timestamp::Now().ToString(buff, "HH:mm:ss");
-		console->Write(CSTRP(buff, sptr));
+		console->Write(CSTRZP(buff, sptr));
 		console->Write(CSTR(" Memory leaks occurs for "));
 		sptr = Text::StrInt32(buff, cnt);
-		console->Write(CSTRP(buff, sptr));
+		console->Write(CSTRZP(buff, sptr));
 		console->Write(CSTR(" times at "));
 		Data::DateTime dt;
 		dt.SetCurrTimeUTC();
 		sptr = dt.ToString(buff, "yyyy-MM-dd HH:mm:ss");
-		console->WriteLine(CSTRP(buff, sptr));
+		console->WriteLine(CSTRZP(buff, sptr));
 		found = true;
 	}
 
@@ -533,7 +533,7 @@ Int32 MemCheckError()
 
 				if (console == 0)
 					console = MemOpenWriter();
-				console->WriteLine(CSTRP(buff, sptr));
+				console->WriteLine(CSTRZP(buff, sptr));
 				lastData = ent.lpData;
 				found = true;
 			}

@@ -24,11 +24,11 @@ void __stdcall SSWR::AVIRead::AVIRUSBDeviceForm::OnDevicesSelChg(AnyType userObj
 		UTF8Char sbuff[32];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrHexVal16(sbuff, usb->GetVendorId());
-		me->txtVendorId->SetText(CSTRP(sbuff, sptr));
+		me->txtVendorId->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal16(sbuff, usb->GetProductId());
-		me->txtProductId->SetText(CSTRP(sbuff, sptr));
+		me->txtProductId->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal16(sbuff, usb->GetRevision());
-		me->txtDevice->SetText(CSTRP(sbuff, sptr));
+		me->txtDevice->SetText(CSTRZP(sbuff, sptr));
 		me->txtDispName->SetText(usb->GetDispName());
 
 		NN<const IO::DeviceDB::USBDeviceInfo> dev;
@@ -142,7 +142,7 @@ SSWR::AVIRead::AVIRUSBDeviceForm::AVIRUSBDeviceForm(Optional<UI::GUIClientContro
 		sptr = Text::StrHexVal16(sbuff, usb->GetVendorId());
 		*sptr++ = ':';
 		sptr = Text::StrHexVal16(sptr, usb->GetProductId());
-		this->lbDevices->AddItem(CSTRP(sbuff, sptr), usb);
+		this->lbDevices->AddItem(CSTRZP(sbuff, sptr), usb);
 		i++;
 	}
 }

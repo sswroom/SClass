@@ -241,7 +241,7 @@ SSWR::AVIRead::AVIRAudioViewerForm::AVIRAudioViewerForm(Optional<UI::GUIClientCo
 	this->SetFont(nullptr, 8.25, false);
 	sptr = Text::StrConcatC(sbuff, UTF8STRC("Audio Viewer - "));
 	sptr = audSrc->GetSourceName(sptr).Or(sptr);
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 
 	this->core = core;
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));

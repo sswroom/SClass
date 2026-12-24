@@ -133,13 +133,13 @@ void __stdcall SSWR::AVIRead::AVIRUDPTestForm::OnTimerTick(AnyType userObj)
 	dt.SetCurrTimeUTC();
 	diffMS = dt.DiffMS(me->lastTime);
 	sptr = Text::StrUInt64(sbuff, thisRecvCnt);
-	me->txtRecvCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtRecvCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt64(sbuff, thisRecvSize);
-	me->txtRecvSize->SetText(CSTRP(sbuff, sptr));
+	me->txtRecvSize->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt64(sbuff, sendSuccCnt);
-	me->txtSentSuccCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtSentSuccCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt64(sbuff, sendFailCnt);
-	me->txtSentFailCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtSentFailCnt->SetText(CSTRZP(sbuff, sptr));
 	if (diffMS == 0)
 	{
 		me->txtRecvCntRate->SetText(CSTR("0"));
@@ -150,13 +150,13 @@ void __stdcall SSWR::AVIRead::AVIRUDPTestForm::OnTimerTick(AnyType userObj)
 	else
 	{
 		sptr = Text::StrDouble(sbuff, (Double)(thisRecvCnt - me->lastRecvCnt) * 1000.0 / (Double)diffMS);
-		me->txtRecvCntRate->SetText(CSTRP(sbuff, sptr));
+		me->txtRecvCntRate->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, (Double)(thisRecvSize - me->lastRecvSize) * 1000.0 / (Double)diffMS);
-		me->txtRecvSizeRate->SetText(CSTRP(sbuff, sptr));
+		me->txtRecvSizeRate->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, (Double)(sendSuccCnt - me->lastSentSuccCnt) * 1000.0 / (Double)diffMS);
-		me->txtSentSuccCntRate->SetText(CSTRP(sbuff, sptr));
+		me->txtSentSuccCntRate->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, (Double)(sendFailCnt - me->lastSentFailCnt) * 1000.0 / (Double)diffMS);
-		me->txtSentFailCntRate->SetText(CSTRP(sbuff, sptr));
+		me->txtSentFailCntRate->SetText(CSTRZP(sbuff, sptr));
 	}
 	me->lastRecvCnt = thisRecvCnt;
 	me->lastRecvSize = thisRecvSize;

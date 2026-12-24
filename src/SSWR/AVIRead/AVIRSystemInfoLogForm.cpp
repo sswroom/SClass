@@ -78,17 +78,17 @@ SSWR::AVIRead::AVIRSystemInfoLogForm::AVIRSystemInfoLogForm(Optional<UI::GUIClie
 	if (this->sysInfo->GetOSLocale())
 	{
 		sptr = Text::StrUInt32(sbuff, this->sysInfo->GetOSLocale());
-		this->txtOSLocale->SetText(CSTRP(sbuff, sptr));
+		this->txtOSLocale->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->sysInfo->GetArchitecture())
 	{
 		sptr = Text::StrUInt32(sbuff, this->sysInfo->GetArchitecture());
-		this->txtArchitecture->SetText(CSTRP(sbuff, sptr));
+		this->txtArchitecture->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (this->sysInfo->GetProductType())
 	{
 		sptr = Text::StrUInt32(sbuff, this->sysInfo->GetProductType());
-		this->txtProductType->SetText(CSTRP(sbuff, sptr));
+		this->txtProductType->SetText(CSTRZP(sbuff, sptr));
 	}
 
 	NN<const Data::ArrayListNN<IO::SystemInfoLog::DeviceInfo>> devList = this->sysInfo->GetDeviceInfos();
@@ -120,7 +120,7 @@ SSWR::AVIRead::AVIRSystemInfoLogForm::AVIRSystemInfoLogForm(Optional<UI::GUIClie
 		driver = driverList->GetItemNoCheck(i);
 		this->lvDrivers->AddItem(driver->fileName, driver);
 		sptr = Text::StrUInt64(sbuff, driver->fileSize);
-		this->lvDrivers->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+		this->lvDrivers->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 
 		if (driver->creationDate.SetTo(s))
 		{
@@ -145,7 +145,7 @@ SSWR::AVIRead::AVIRSystemInfoLogForm::AVIRSystemInfoLogForm(Optional<UI::GUIClie
 		if (driver->altitude)
 		{
 			sptr = Text::StrUInt32(sbuff, driver->altitude);
-			this->lvDrivers->SetSubItem(i, 7, CSTRP(sbuff, sptr));
+			this->lvDrivers->SetSubItem(i, 7, CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}

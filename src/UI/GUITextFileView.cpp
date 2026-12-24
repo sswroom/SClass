@@ -1236,7 +1236,7 @@ void UI::GUITextFileView::DrawImage(NN<Media::DrawImage> dimg)
 		return;
 	}
 	sbuffEnd = Text::StrUIntOS(sbuff, this->pageLineCnt + yPos);
-	sz = dimg->GetTextSize(fnt, CSTRP(sbuff, sbuffEnd));
+	sz = dimg->GetTextSize(fnt, CSTRZP(sbuff, sbuffEnd));
 	this->dispLineNumW = (UInt32)Double2Int32(sz.x) + 8;
 
 	UInt32 selTopX;
@@ -1326,7 +1326,7 @@ void UI::GUITextFileView::DrawImage(NN<Media::DrawImage> dimg)
 			Double drawTop = UIntOS2Double(i) * sz.y;
 			Double drawLeft = sz.x + 8 - UIntOS2Double(xPos);
 			sbuffEnd = Text::StrUIntOS(sbuff, i + yPos + 1);
-			dimg->DrawString(Math::Coord2DDbl(-UIntOS2Double(xPos), drawTop), CSTRP(sbuff, sbuffEnd), fnt, lineNumBrush);
+			dimg->DrawString(Math::Coord2DDbl(-UIntOS2Double(xPos), drawTop), CSTRZP(sbuff, sbuffEnd), fnt, lineNumBrush);
 
 			if (i + yPos > selTopY && i + yPos < selBottomY)
 			{

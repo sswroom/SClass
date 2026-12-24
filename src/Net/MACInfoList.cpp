@@ -163,7 +163,7 @@ void Net::MACInfoList::Load()
 	Text::StringBuilderUTF8 sbName;
 	UInt64 rangeStart;
 	UInt64 rangeEnd;
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (!fs.IsError())
 	{
 		Text::UTF8Reader reader(fs);
@@ -226,7 +226,7 @@ Bool Net::MACInfoList::Store()
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("MACList.txt"));
 	UIntOS i;
 	UIntOS j;
-	IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
 	{
 		return false;

@@ -606,7 +606,7 @@ NN<Net::RTPCliChannel> Net::RTPCliChannel::CreateChannel(NN<Net::SocketFactory> 
 			{
 				sptr = Text::StrConcatC(ctrlURL.ConcatTo(sbuff), UTF8STRC("/"));
 				sptr = Text::URLString::AppendURLPath(sbuff, sptr, Text::CStringNN(&desc[10], descLen - 10)).Or(sbuff);
-				ch->SetControlURL(CSTRP(sbuff, sptr));
+				ch->SetControlURL(CSTRZP(sbuff, sptr));
 			}
 		}
 		else if (Text::StrStartsWithC(desc, descLen, UTF8STRC("a=rtpmap:")))

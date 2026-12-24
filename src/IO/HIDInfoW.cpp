@@ -147,7 +147,7 @@ IntOS IO::HIDInfo::GetHIDList(NN<Data::ArrayListNN<HIDInfo>> hidList)
 		Int32 busType;
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("/sys/bus/hid/devices/"));
 		sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-		if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+		if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 		{
 			while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).SetTo(sptr2))
 			{
@@ -177,7 +177,7 @@ IntOS IO::HIDInfo::GetHIDList(NN<Data::ArrayListNN<HIDInfo>> hidList)
 					}
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC("/hidraw/"));
 					sptr3 = Text::StrConcatC(sptr2, UTF8STRC("hidraw*"));
-					if (IO::Path::FindFile(CSTRP(sbuff, sptr3)).SetTo(sess2))
+					if (IO::Path::FindFile(CSTRZP(sbuff, sptr3)).SetTo(sess2))
 					{
 						if (IO::Path::FindNextFile(sptr2, sess2, 0, pt, 0).NotNull())
 						{

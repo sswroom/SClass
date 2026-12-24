@@ -100,9 +100,9 @@ void SSWR::AVIRead::AVIRTimestampForm::DisplayTime(const Data::Timestamp &ts)
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = ts.ToUTCTime().ToString(sbuff);
-	this->txtUTCTime->SetText(CSTRP(sbuff, sptr));
+	this->txtUTCTime->SetText(CSTRZP(sbuff, sptr));
 	sptr = ts.ToLocalTime().ToString(sbuff);
-	this->txtLocalTime->SetText(CSTRP(sbuff, sptr));
+	this->txtLocalTime->SetText(CSTRZP(sbuff, sptr));
 }
 
 SSWR::AVIRead::AVIRTimestampForm::AVIRTimestampForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core) : UI::GUIForm(parent, 480, 216, ui)

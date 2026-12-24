@@ -164,7 +164,7 @@ void SSWR::AVIRead::AVIRSeleniumIDEForm::DisplayTest()
 		while (test->GetCommand(i).SetTo(command))
 		{
 			sptr = Text::StrUIntOS(sbuff, i);
-			j = this->lvCommand->AddItem(CSTRP(sbuff, sptr), command);
+			j = this->lvCommand->AddItem(CSTRZP(sbuff, sptr), command);
 			if (command->GetCommand().SetTo(s)) this->lvCommand->SetSubItem(j, 1, s);
 			if (command->GetTarget().SetTo(s)) this->lvCommand->SetSubItem(j, 2, s);
 			if (command->GetValue().SetTo(s)) this->lvCommand->SetSubItem(j, 3, s);
@@ -185,11 +185,11 @@ void SSWR::AVIRead::AVIRSeleniumIDEForm::DisplayStatus()
 	{
 		status = this->statusList.GetItemNoCheck(i);
 		sptr = status->ts.ToStringNoZone(sbuff);
-		this->lvRunLog->AddItem(CSTRP(sbuff, sptr), 0);
+		this->lvRunLog->AddItem(CSTRZP(sbuff, sptr), 0);
 		sptr = Text::StrUIntOS(sbuff, status->index);
-		this->lvRunLog->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+		this->lvRunLog->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, status->dur.GetTotalSec());
-		this->lvRunLog->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+		this->lvRunLog->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 		i++;
 	}
 }
@@ -318,22 +318,22 @@ SSWR::AVIRead::AVIRSeleniumIDEForm::AVIRSeleniumIDEForm(Optional<UI::GUIClientCo
 	this->lblTimeoutScript = ui->NewLabel(this->tpTimeout, CSTR("Script"));
 	this->lblTimeoutScript->SetRect(4, 4, 100, 23, false);
 	sptr = Text::StrInt64(sbuff, IO::SeleniumIDERunner::GetDefaultScriptTimeout());
-	this->txtTimeoutScript = ui->NewTextBox(this->tpTimeout, CSTRP(sbuff, sptr));
+	this->txtTimeoutScript = ui->NewTextBox(this->tpTimeout, CSTRZP(sbuff, sptr));
 	this->txtTimeoutScript->SetRect(104, 4, 150, 23, false);
 	this->lblTimeoutPageLoad = ui->NewLabel(this->tpTimeout, CSTR("PageLoad"));
 	this->lblTimeoutPageLoad->SetRect(4, 28, 100, 23, false);
 	sptr = Text::StrInt64(sbuff, IO::SeleniumIDERunner::GetDefaultPageLoadTimeout());
-	this->txtTimeoutPageLoad = ui->NewTextBox(this->tpTimeout, CSTRP(sbuff, sptr));
+	this->txtTimeoutPageLoad = ui->NewTextBox(this->tpTimeout, CSTRZP(sbuff, sptr));
 	this->txtTimeoutPageLoad->SetRect(104, 28, 150, 23, false);
 	this->lblTimeoutImplicit = ui->NewLabel(this->tpTimeout, CSTR("Implicit"));
 	this->lblTimeoutImplicit->SetRect(4, 52, 100, 23, false);
 	sptr = Text::StrInt64(sbuff, IO::SeleniumIDERunner::GetDefaultImplicitTimeout());
-	this->txtTimeoutImplicit = ui->NewTextBox(this->tpTimeout, CSTRP(sbuff, sptr));
+	this->txtTimeoutImplicit = ui->NewTextBox(this->tpTimeout, CSTRZP(sbuff, sptr));
 	this->txtTimeoutImplicit->SetRect(104, 52, 150, 23, false);
 	this->lblTimeoutCommand = ui->NewLabel(this->tpTimeout, CSTR("Command"));
 	this->lblTimeoutCommand->SetRect(4, 76, 100, 23, false);
 	sptr = Text::StrInt64(sbuff, IO::SeleniumIDERunner::GetDefaultCommandTimeout());
-	this->txtTimeoutCommand = ui->NewTextBox(this->tpTimeout, CSTRP(sbuff, sptr));
+	this->txtTimeoutCommand = ui->NewTextBox(this->tpTimeout, CSTRZP(sbuff, sptr));
 	this->txtTimeoutCommand->SetRect(104, 76, 150, 23, false);
 
 	NN<IO::SeleniumTest> test;

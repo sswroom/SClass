@@ -187,7 +187,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MEVParser::ParseFileHdr(NN<IO::St
 			*u8ptr2 = 0;
 		}
 		fontSize = *(Int32*)&buff[16] * 0.75;
-		env->AddFontStyle(CSTRP(sbuff2, u8ptr2), CSTRP(sbuff, u8ptr), fontSize, ReadLUInt32(&buff[20]) != 0, ReadLUInt32(&buff[24]), ReadLUInt32(&buff[28]), ReadLUInt32(&buff[32]));
+		env->AddFontStyle(CSTRZP(sbuff2, u8ptr2), CSTRZP(sbuff, u8ptr), fontSize, ReadLUInt32(&buff[20]) != 0, ReadLUInt32(&buff[24]), ReadLUInt32(&buff[28]), ReadLUInt32(&buff[32]));
 		
 		i++;
 		currPos += 36;
@@ -203,7 +203,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MEVParser::ParseFileHdr(NN<IO::St
 		{
 			fd->GetRealData(ReadLUInt32(&buff[0]), ReadLUInt32(&buff[4]), BYTEARR(buff).SubArray(12));
 			u8ptr2 = Text::StrConcatC(sbuff2, &buff[12], ReadLUInt32(&buff[4]));
-			env->SetLineStyleName(i, CSTRP(sbuff2, u8ptr2));
+			env->SetLineStyleName(i, CSTRZP(sbuff2, u8ptr2));
 		}
 
 		j = ReadLUInt32(&buff[8]);

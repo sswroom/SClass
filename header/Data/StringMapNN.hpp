@@ -16,18 +16,18 @@ namespace Data
 
 		virtual Optional<T> Put(Optional<Text::String> key, NN<T> val);
 		Optional<T> PutNN(NN<Text::String> key, NN<T> val);
-		Optional<T> PutC(Text::CStringNN key, NN<T> val);
+		Optional<T> PutC(Text::CStringZ key, NN<T> val);
 		virtual Optional<T> Get(Optional<Text::String> key) const;
 		Optional<T> GetNN(NN<Text::String> key) const;
-		Optional<T> GetC(Text::CStringNN key) const;
+		Optional<T> GetC(Text::CStringZ key) const;
 		virtual Optional<T> Remove(Optional<Text::String> key);
 		Optional<T> RemoveNN(NN<Text::String> key);
-		Optional<T> RemoveC(Text::CStringNN key);
+		Optional<T> RemoveC(Text::CStringZ key);
 		virtual Optional<Text::String> GetKey(UIntOS index) const;
 		virtual void Clear();
 		virtual NN<StringMapNN<T>> Clone() const;
 		IntOS IndexOf(NN<Text::String> s) const;
-		IntOS IndexOfC(Text::CStringNN s) const;
+		IntOS IndexOfC(Text::CStringZ s) const;
 	};
 
 
@@ -95,7 +95,7 @@ namespace Data
 		}
 	}
 
-	template <class T> Optional<T> StringMapNN<T>::PutC(Text::CStringNN key, NN<T> val)
+	template <class T> Optional<T> StringMapNN<T>::PutC(Text::CStringZ key, NN<T> val)
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
@@ -236,7 +236,7 @@ namespace Data
 		return this->IndexOfC(s->ToCString());
 	}
 
-	template <class T> IntOS StringMapNN<T>::IndexOfC(Text::CStringNN s) const
+	template <class T> IntOS StringMapNN<T>::IndexOfC(Text::CStringZ s) const
 	{
 		IntOS i;
 		IntOS j;
@@ -247,7 +247,7 @@ namespace Data
 		while (i <= j)
 		{
 			k = (i + j) >> 1;
-			l = Text::String::OrEmpty(this->keys->GetItem((UIntOS)k))->CompareTo(s);
+			l = Text::String::OrEmpty(this->keys->GetItem((UIntOS)k))->CompareToZ(s);
 			if (l > 0)
 			{
 				j = k - 1;

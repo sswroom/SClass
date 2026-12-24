@@ -185,9 +185,9 @@ Bool __stdcall Net::PushServerHandler::ListDevicesHandler(NN<Net::WebServer::Web
 				body->AddTableData(dev->userName->ToCString());
 				body->AddTableData(OPTSTR_CSTR(dev->devModel).OrEmpty());
 				sptr = Net::SocketUtil::GetAddrName(sbuff, dev->subscribeAddr).Or(sbuff);
-				body->AddTableData(CSTRP(sbuff, sptr));
+				body->AddTableData(CSTRZP(sbuff, sptr));
 				sptr = dev->lastSubscribeTime.ToString(sbuff);
-				body->AddTableData(CSTRP(sbuff, sptr));
+				body->AddTableData(CSTRZP(sbuff, sptr));
 				body->AddTableData(Net::PushManager::DeviceTypeGetName(dev->devType));
 				body->EndElement();
 				body->BeginTableRowPixelHeight(50);

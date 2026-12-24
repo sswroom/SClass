@@ -38,7 +38,7 @@ Net::Spring::SpringBootApplication::SpringBootApplication(Text::CStringNN appNam
 		sptr2 = sarr[0].ConcatTo(sptr);
 		sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".properties"));
 		NN<IO::ConfigFile> nncfg;
-		if (this->cfg.SetTo(nncfg) && IO::Java::JavaProperties::Parse(CSTRP(sbuff, sptr2)).SetTo(cfg))
+		if (this->cfg.SetTo(nncfg) && IO::Java::JavaProperties::Parse(CSTRZP(sbuff, sptr2)).SetTo(cfg))
 		{
 			nncfg->MergeConfig(cfg);
 			cfg.Delete();

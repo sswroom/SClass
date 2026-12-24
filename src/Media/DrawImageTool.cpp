@@ -34,7 +34,7 @@ void Media::DrawImageTool::SplitString(NN<Media::DrawImage> dimg, Text::CStringN
 				}
 				else
 				{
-					sz = dimg->GetTextSize(f, CSTRP(currTxt, currTxtEnd));
+					sz = dimg->GetTextSize(f, CSTRZP(currTxt, currTxtEnd));
 					if (sz.x <= width)
 					{
 						outStr->Add(Text::String::NewP(currTxt, currTxtEnd));

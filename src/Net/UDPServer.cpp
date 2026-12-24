@@ -43,7 +43,7 @@ UInt32 __stdcall Net::UDPServer::DataV4Thread(AnyType obj)
 					sptr = Text::StrUIntOS(sptr, recvSize);
 					sptr = Text::StrConcatC(sptr, UTF8STRC(" bytes from "));
 					sptr = Net::SocketUtil::GetAddrName(sptr, recvAddr, recvPort).Or(sptr);
-					stat->me->msgLog->LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Raw);
+					stat->me->msgLog->LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Raw);
 				}
 
 				if (stat->me->logPrefix.SetTo(s))
@@ -55,7 +55,7 @@ UInt32 __stdcall Net::UDPServer::DataV4Thread(AnyType obj)
 						sptr = s->ConcatTo(sbuff);
 						sptr = logTime.ToString(sptr, "yyyyMMdd");
 						sptr = Text::StrConcatC(sptr, UTF8STRC("r.udp"));
-						NEW_CLASSOPT(stat->me->logFileR, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyWrite, IO::FileStream::BufferType::Normal));
+						NEW_CLASSOPT(stat->me->logFileR, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyWrite, IO::FileStream::BufferType::Normal));
 					}
 
 					NN<IO::FileStream> logFileR;
@@ -118,7 +118,7 @@ UInt32 __stdcall Net::UDPServer::DataV6Thread(AnyType obj)
 					sptr = Text::StrUIntOS(sptr, recvSize);
 					sptr = Text::StrConcatC(sptr, UTF8STRC(" bytes from "));
 					sptr = Net::SocketUtil::GetAddrName(sptr, recvAddr, recvPort).Or(sptr);
-					stat->me->msgLog->LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Raw);
+					stat->me->msgLog->LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Raw);
 				}
 
 				if (stat->me->logPrefix.SetTo(s))
@@ -130,7 +130,7 @@ UInt32 __stdcall Net::UDPServer::DataV6Thread(AnyType obj)
 						sptr = s->ConcatTo(sbuff);
 						sptr = logTime.ToString(sptr, "yyyyMMdd");
 						sptr = Text::StrConcatC(sptr, UTF8STRC("r.udp"));
-						NEW_CLASSOPT(stat->me->logFileR, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyWrite, IO::FileStream::BufferType::Normal));
+						NEW_CLASSOPT(stat->me->logFileR, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyWrite, IO::FileStream::BufferType::Normal));
 					}
 
 					NN<IO::FileStream> logFileR;
@@ -437,7 +437,7 @@ Bool Net::UDPServer::SendTo(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 
 			sptr = s->ConcatTo(sbuff);
 			sptr = logTime.ToString(sptr, "yyyyMMdd");
 			sptr = Text::StrConcatC(sptr, UTF8STRC("s.udp"));
-			NEW_CLASSOPT(this->logFileS, IO::FileStream(CSTRP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyWrite, IO::FileStream::BufferType::Normal));
+			NEW_CLASSOPT(this->logFileS, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Append, IO::FileShare::DenyWrite, IO::FileStream::BufferType::Normal));
 		}
 
 		NN<IO::FileStream> logFileS;
@@ -469,7 +469,7 @@ Bool Net::UDPServer::SendTo(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 
 		sptr = Text::StrUIntOS(sptr, dataSize);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(" bytes to "));
 		sptr = Net::SocketUtil::GetAddrName(sptr, addr, port).Or(sptr);
-		this->msgLog->LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Raw);
+		this->msgLog->LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Raw);
 	}
 
 	succ = false;
@@ -487,7 +487,7 @@ Bool Net::UDPServer::SendTo(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 
 				else
 					sptr = sbuff;
 				sptr = Text::StrConcatC(sptr, UTF8STRC("Send UDP data failed"));
-				this->msgLog->LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Error);
+				this->msgLog->LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Error);
 			}
 		}
 		else
@@ -506,7 +506,7 @@ Bool Net::UDPServer::SendTo(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 
 				else
 					sptr = sbuff;
 				sptr = Text::StrConcatC(sptr, UTF8STRC("Send UDP data failed"));
-				this->msgLog->LogMessage(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::Error);
+				this->msgLog->LogMessage(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::Error);
 			}
 		}
 		else

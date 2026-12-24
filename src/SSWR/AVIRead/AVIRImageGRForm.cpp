@@ -18,7 +18,7 @@ void __stdcall SSWR::AVIRead::AVIRImageGRForm::OnHOfstChanged(AnyType userObj, U
 		me->grFilter->SetParameter(me->currLayer, (IntOS)newPos - 100, vOfst, level, status);
 		me->UpdatePreview();
 		sptr = Text::StrIntOS(sbuff, (IntOS)newPos - 100);
-		me->txtHOfst->SetText(CSTRP(sbuff, sptr));
+		me->txtHOfst->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -36,7 +36,7 @@ void __stdcall SSWR::AVIRead::AVIRImageGRForm::OnVOfstChanged(AnyType userObj, U
 		me->grFilter->SetParameter(me->currLayer, hOfst, (IntOS)newPos - 100, level, status);
 		me->UpdatePreview();
 		sptr = Text::StrIntOS(sbuff, (IntOS)newPos - 100);
-		me->txtVOfst->SetText(CSTRP(sbuff, sptr));
+		me->txtVOfst->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -54,7 +54,7 @@ void __stdcall SSWR::AVIRead::AVIRImageGRForm::OnLevelChanged(AnyType userObj, U
 		me->grFilter->SetParameter(me->currLayer, hOfst, vOfst, (IntOS)newPos - 100, status);
 		me->UpdatePreview();
 		sptr=  Text::StrIntOS(sbuff, (IntOS)newPos - 100);
-		me->txtLevel->SetText(CSTRP(sbuff, sptr));
+		me->txtLevel->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -128,13 +128,13 @@ void __stdcall SSWR::AVIRead::AVIRImageGRForm::OnLayersChanged(AnyType userObj)
 		{
 			me->modifying = true;
 			sptr = Text::StrIntOS(sbuff, hOfst);
-			me->txtHOfst->SetText(CSTRP(sbuff, sptr));
+			me->txtHOfst->SetText(CSTRZP(sbuff, sptr));
 			me->hsbHOfst->SetPos((UIntOS)(hOfst + 100));
 			sptr = Text::StrIntOS(sbuff, vOfst);
-			me->txtVOfst->SetText(CSTRP(sbuff, sptr));
+			me->txtVOfst->SetText(CSTRZP(sbuff, sptr));
 			me->hsbVOfst->SetPos((UIntOS)(vOfst + 100));
 			sptr = Text::StrIntOS(sbuff, level);
-			me->txtLevel->SetText(CSTRP(sbuff, sptr));
+			me->txtLevel->SetText(CSTRZP(sbuff, sptr));
 			me->hsbLevel->SetPos((UIntOS)(level + 100));
 			me->cboType->SetSelectedIndex(status & 3);
 			me->chkEnable->SetChecked((status & 4) == 0);
@@ -201,7 +201,7 @@ void SSWR::AVIRead::AVIRImageGRForm::UpdateLayers()
 	while (i < j)
 	{
 		sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Layer ")), i + 1);
-		this->lbLayers->AddItem(CSTRP(sbuff, sptr), (void*)i);
+		this->lbLayers->AddItem(CSTRZP(sbuff, sptr), (void*)i);
 		i++;
 	}
 }

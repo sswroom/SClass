@@ -11,7 +11,7 @@ IO::PackageFile::PackageFile(NN<Text::String> fileName) : IO::ParsedObject(fileN
 {
 }
 
-IO::PackageFile::PackageFile(Text::CStringNN fileName) : IO::ParsedObject(fileName)
+IO::PackageFile::PackageFile(Text::CStringNZ fileName) : IO::ParsedObject(fileName)
 {
 }
 
@@ -62,14 +62,14 @@ Optional<IO::StreamData> IO::PackageFile::GetItemStmDataPathNew(Text::CStringNN 
 	{
 		sptr = Text::StrConcatC(sbuff, path.v, i);
 		path = path.Substring(i + 1);
-		j = GetItemIndex(CSTRP(sbuff, sptr));
+		j = GetItemIndex(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
 		UnsafeArray<UTF8Char> tmpBuff = MemAllocArr(UTF8Char, i + 1);
 		sptr = Text::StrConcatC(tmpBuff, path.v, i);
 		path = path.Substring(i + 1);
-		j = GetItemIndex(CSTRP(tmpBuff, sptr));
+		j = GetItemIndex(CSTRZP(tmpBuff, sptr));
 		MemFreeArr(tmpBuff);
 	}
 	if (j == INVALID_INDEX)
@@ -112,14 +112,14 @@ Optional<IO::PackageFile> IO::PackageFile::GetItemPack(Text::CStringNN path, Out
 	{
 		sptr = Text::StrConcatC(sbuff, path.v, i);
 		path = path.Substring(i + 1);
-		j = GetItemIndex(CSTRP(sbuff, sptr));
+		j = GetItemIndex(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
 		UnsafeArray<UTF8Char> tmpBuff = MemAllocArr(UTF8Char, i + 1);
 		sptr = Text::StrConcatC(tmpBuff, path.v, i);
 		path = path.Substring(i + 1);
-		j = GetItemIndex(CSTRP(tmpBuff, sptr));
+		j = GetItemIndex(CSTRZP(tmpBuff, sptr));
 		MemFreeArr(tmpBuff);
 	}
 	if (j == INVALID_INDEX)

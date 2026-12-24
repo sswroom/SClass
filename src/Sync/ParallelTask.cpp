@@ -9,7 +9,7 @@ UInt32 __stdcall Sync::ParallelTask::WorkerThread(AnyType userObj)
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("ParallelTask")), stat->index);
-	Sync::ThreadUtil::SetName(CSTRP(sbuff, sptr));
+	Sync::ThreadUtil::SetName(CSTRZP(sbuff, sptr));
 	{
 		Sync::Event evt;
 		stat->evt = &evt;

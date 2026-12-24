@@ -85,14 +85,14 @@ Bool Exporter::ZIPExporter::ExportPackage(NN<IO::ZIPMTBuilder> zip, UnsafeArray<
 #endif
 						return false;
 					}
-					if (!zip->AddDeflate(CSTRP(buffStart, sptr), buff, pitem->compInfo->decSize, ReadMUInt32(pitem->compInfo->checkBytes), pitem->modTime, pitem->accTime, pitem->createTime, pitem->unixAttr))
+					if (!zip->AddDeflate(CSTRZP(buffStart, sptr), buff, pitem->compInfo->decSize, ReadMUInt32(pitem->compInfo->checkBytes), pitem->modTime, pitem->accTime, pitem->createTime, pitem->unixAttr))
 					{
 						return false;
 					}
 				}
 				else if (pkg->GetItemStmDataNew(i).SetTo(fd))
 				{
-					if (!zip->AddFile(CSTRP(buffStart, sptr), fd, pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), Data::Compress::Deflater::CompLevel::BestCompression, pkg->GetItemUnixAttr(i)))
+					if (!zip->AddFile(CSTRZP(buffStart, sptr), fd, pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), Data::Compress::Deflater::CompLevel::BestCompression, pkg->GetItemUnixAttr(i)))
 					{
 						fd.Delete();
 						return false;
@@ -109,7 +109,7 @@ Bool Exporter::ZIPExporter::ExportPackage(NN<IO::ZIPMTBuilder> zip, UnsafeArray<
 			}
 			else if (pkg->GetItemStmDataNew(i).SetTo(fd))
 			{
-				if (!zip->AddFile(CSTRP(buffStart, sptr), fd, pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), Data::Compress::Deflater::CompLevel::BestCompression, pkg->GetItemUnixAttr(i)))
+				if (!zip->AddFile(CSTRZP(buffStart, sptr), fd, pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), Data::Compress::Deflater::CompLevel::BestCompression, pkg->GetItemUnixAttr(i)))
 				{
 					fd.Delete();
 					return false;
@@ -128,7 +128,7 @@ Bool Exporter::ZIPExporter::ExportPackage(NN<IO::ZIPMTBuilder> zip, UnsafeArray<
 		{
 			*sptr++ = '/';
 			*sptr = 0;
-			zip->AddDir(CSTRP(buffStart, sptr), pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), pkg->GetItemUnixAttr(i));
+			zip->AddDir(CSTRZP(buffStart, sptr), pkg->GetItemModTime(i), pkg->GetItemAccTime(i), pkg->GetItemCreateTime(i), pkg->GetItemUnixAttr(i));
 			NN<IO::PackageFile> innerPkg;
 			Bool innerNeedDelete;
 			if (pkg->GetItemPack(i, innerNeedDelete).SetTo(innerPkg))

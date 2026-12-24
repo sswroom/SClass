@@ -27,11 +27,11 @@ void __stdcall SSWR::AVIRead::AVIRWebSiteTwitterForm::OnRequestPageClicked(AnyTy
 		{
 			item = itemList.GetItemNoCheck(i);
 			sptr = Text::StrInt64(sbuff, item->id);
-			me->lvItems->AddItem(CSTRP(sbuff, sptr), 0);
+			me->lvItems->AddItem(CSTRZP(sbuff, sptr), 0);
 			dt.SetTicks(item->recTime);
 			dt.ToLocalTime();
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			me->lvItems->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvItems->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			if (item->imgURL.SetTo(s))
 			{
 				sb.ClearStr();

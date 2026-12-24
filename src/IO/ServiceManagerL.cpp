@@ -8,7 +8,7 @@
 
 IntOS IO::ServiceManager::ServiceComparator::Compare(NN<ServiceItem> a, NN<ServiceItem> b) const
 {
-	return a->name->CompareTo(b->name);
+	return a->name->CompareToZ(b->name);
 }
 
 IO::ServiceManager::ServiceManager()

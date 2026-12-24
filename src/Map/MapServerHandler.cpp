@@ -94,9 +94,9 @@ Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebReq
 						sptr = name->ConcatTo(sbuff);
 						*sptr++ = '_';
 						sptr = Text::StrInt64(sptr, objId);
-						json.ObjectAddStr(CSTR("id"), CSTRP(sbuff, sptr));
+						json.ObjectAddStr(CSTR("id"), CSTRZP(sbuff, sptr));
 						sptr = Text::StrInt64(sbuff, objId);
-						json.ObjectAddStr(CSTR("name"), CSTRP(sbuff, sptr));
+						json.ObjectAddStr(CSTR("name"), CSTRZP(sbuff, sptr));
 						sb.ClearStr();
 						k = 0;
 						l = layer->GetColumnCnt();
@@ -191,7 +191,7 @@ Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebReq
 					sptr = name->ConcatTo(sbuff);
 					*sptr++ = '_';
 					sptr = Text::StrInt64(sptr, objId);
-					json.ObjectAddStr(CSTR("id"), CSTRP(sbuff, sptr));
+					json.ObjectAddStr(CSTR("id"), CSTRZP(sbuff, sptr));
 					json.ObjectBeginObject(CSTR("properties"));
 
 					k = 0;
@@ -203,11 +203,11 @@ Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebReq
 							sbTmp.ClearStr();
 							if (layer->GetString(sbTmp, nameArr, objId, k))
 							{
-								json.ObjectAddStr(CSTRP(sbuff, sptr), sbTmp.ToCString());
+								json.ObjectAddStr(CSTRZP(sbuff, sptr), sbTmp.ToCString());
 							}
 							else
 							{
-								json.ObjectAddNull(CSTRP(sbuff, sptr));
+								json.ObjectAddNull(CSTRZP(sbuff, sptr));
 							}
 						}
 						k++;

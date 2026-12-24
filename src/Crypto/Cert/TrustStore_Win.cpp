@@ -47,7 +47,7 @@ NN<Crypto::Cert::CertStore> Crypto::Cert::TrustStore::LoadJavaCA()
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 		}
 		sptr = Text::StrConcatC(sptr, UTF8STRC("lib\\security\\cacerts"));
-		store->LoadJavaCACerts(CSTRP(sbuff, sptr));
+		store->LoadJavaCACerts(CSTRZP(sbuff, sptr));
 	}
 	return store;
 }

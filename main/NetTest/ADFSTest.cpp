@@ -48,11 +48,11 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		sptr1 = IO::Path::AppendPath(sbuff1, sptr1, CSTR("ADFSCert.crt"));
 		sptr2 = IO::Path::GetProcessFileName(sbuff2).Or(sbuff1);
 		sptr2 = IO::Path::AppendPath(sbuff2, sptr2, CSTR("ADFSCert.key"));
-		if (nnssl->ServerSetCerts(CSTRP(sbuff1, sptr1), CSTRP(sbuff2, sptr2)))
+		if (nnssl->ServerSetCerts(CSTRZP(sbuff1, sptr1), CSTRZP(sbuff2, sptr2)))
 		{
 			Parser::FileParser::X509Parser parser;
 			NN<IO::ParsedObject> pobj;
-			if (parser.ParseFilePath(CSTRP(sbuff1, sptr1)).SetTo(pobj))
+			if (parser.ParseFilePath(CSTRZP(sbuff1, sptr1)).SetTo(pobj))
 			{
 				if (pobj->GetParserType() == IO::ParserType::ASN1Data)
 				{
@@ -104,12 +104,12 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		NN<Net::SAMLHandler> samlHdlr;
 		NN<Net::WebServer::SAMLService> samlService;
 		Net::SAMLConfig cfg;
-		cfg.serverHost = CSTRP(sbuff5, sptr5);
+		cfg.serverHost = CSTRZP(sbuff5, sptr5);
 		cfg.metadataPath = CSTR("/saml/metadata");
 		cfg.logoutPath = CSTR("/saml/SingleLogout");
 		cfg.ssoPath = CSTR("/saml/SSO");
-		cfg.signCertPath = CSTRP(sbuff3, sptr3);
-		cfg.signKeyPath = CSTRP(sbuff4, sptr4);
+		cfg.signCertPath = CSTRZP(sbuff3, sptr3);
+		cfg.signKeyPath = CSTRZP(sbuff4, sptr4);
 		NEW_CLASSNN(samlHdlr, Net::SAMLHandler(cfg, ssl));
 		NEW_CLASSNN(samlService, Net::WebServer::SAMLService(samlHdlr));
 		NEW_CLASSNN(logHdlr, Net::WebServer::PrintLogWebHandler(samlService, console));

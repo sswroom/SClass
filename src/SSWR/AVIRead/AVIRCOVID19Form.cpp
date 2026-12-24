@@ -76,7 +76,7 @@ void __stdcall SSWR::AVIRead::AVIRCOVID19Form::OnNewCasesSizeChanged(AnyType use
 		UnsafeArray<UTF8Char> sptr;
 		{
 			sptr = country->name->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("New Cases in ")));
-			Data::ChartPlotter chart(CSTRP(sbuff, sptr));
+			Data::ChartPlotter chart(CSTRZP(sbuff, sptr));
 			chart.SetFontHeightPt(9.0);
 			chart.SetDateFormat(CSTR("yyyy-MM-dd"));
 			i = 0;
@@ -188,7 +188,7 @@ Bool SSWR::AVIRead::AVIRCOVID19Form::LoadCSV(NN<IO::SeekableStream> stm)
 		while (r->ReadNext())
 		{
 			sptr = r->GetStr(colIsoCode, sbuff, sizeof(sbuff)).Or(sbuff);
-			if (!this->countries.GetC(CSTRP(sbuff, sptr)).SetTo(country))
+			if (!this->countries.GetC(CSTRZP(sbuff, sptr)).SetTo(country))
 			{
 				NEW_CLASSNN(country, SSWR::AVIRead::AVIRCOVID19Form::CountryInfo());
 				country->isoCode = Text::String::New(sbuff, (UIntOS)(sptr - sbuff));
@@ -223,11 +223,11 @@ Bool SSWR::AVIRead::AVIRCOVID19Form::LoadCSV(NN<IO::SeekableStream> stm)
 		this->lvCountry->SetSubItem(k, 1, country->name);
 		record = country->records.GetItemNoCheck(country->records.GetCount() - 1);
 		sptr = Text::StrInt64(sbuff, record->totalCases);
-		this->lvCountry->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+		this->lvCountry->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt64(sbuff, record->totalDeaths);
-		this->lvCountry->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+		this->lvCountry->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, country->population / (Double)record->totalCases);
-		this->lvCountry->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+		this->lvCountry->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 
 		i++;
 	}

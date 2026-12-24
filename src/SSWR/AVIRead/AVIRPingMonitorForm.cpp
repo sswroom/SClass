@@ -149,7 +149,7 @@ void __stdcall SSWR::AVIRead::AVIRPingMonitorForm::OnIPSelChg(AnyType userObj)
 		UTF8Char sbuff[32];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrInt64(sbuff, currIP->count);
-		me->txtIPCount->SetText(CSTRP(sbuff, sptr));
+		me->txtIPCount->SetText(CSTRZP(sbuff, sptr));
 		me->txtIPName->SetText(currIP->name->ToCString());
 		me->txtIPCountry->SetText(currIP->country->ToCString());
 
@@ -179,7 +179,7 @@ void __stdcall SSWR::AVIRead::AVIRPingMonitorForm::OnTimerTick(AnyType userObj)
 		if (me->currIP.SetTo(currIP))
 		{
 			sptr = Text::StrInt64(sbuff, currIP->count);
-			me->txtIPCount->SetText(CSTRP(sbuff, sptr));
+			me->txtIPCount->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 	if (me->ipListUpdated)
@@ -196,7 +196,7 @@ void __stdcall SSWR::AVIRead::AVIRPingMonitorForm::OnTimerTick(AnyType userObj)
 		{
 			ipInfo = me->ipMap.GetItemNoCheck(i);
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, ipInfo->ip);
-			me->lbIP->AddItem(CSTRP(sbuff, sptr), ipInfo);
+			me->lbIP->AddItem(CSTRZP(sbuff, sptr), ipInfo);
 			if (ipInfo.Ptr() == me->currIP.OrNull())
 			{
 				me->lbIP->SetSelectedIndex(i);
@@ -306,7 +306,7 @@ SSWR::AVIRead::AVIRPingMonitorForm::AVIRPingMonitorForm(Optional<UI::GUIClientCo
 				if (ip == 0)
 					break;
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-				this->cboIP->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)ip);
+				this->cboIP->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)ip);
 				k++;
 			}
 		}

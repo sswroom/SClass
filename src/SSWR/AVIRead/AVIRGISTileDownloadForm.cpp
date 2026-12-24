@@ -81,7 +81,7 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRGISTileDownloadForm::OnMouseUp(AnyTy
 			currLyr++;
 		}
 		sptr = Text::StrUIntOS(sbuff, cnt);
-		me->txtTotalImages->SetText(CSTRP(sbuff, sptr));
+		me->txtTotalImages->SetText(CSTRZP(sbuff, sptr));
 
 		return UI::EventState::StopEvent;
 	}
@@ -248,7 +248,7 @@ void SSWR::AVIRead::AVIRGISTileDownloadForm::WriteTiles(NN<Map::TileMapWriter> w
 	while (currLyr <= userMaxLevel)
 	{
 		sptr = Text::StrUIntOS(sbuff, currLyr);
-		this->txtLayer->SetText(CSTRP(sbuff, sptr));
+		this->txtLayer->SetText(CSTRZP(sbuff, sptr));
 		writer->BeginLevel(currLyr);
 
 		imgIdList.Clear();
@@ -258,7 +258,7 @@ void SSWR::AVIRead::AVIRGISTileDownloadForm::WriteTiles(NN<Map::TileMapWriter> w
 		while (i-- > 0)
 		{
 			sptr = Text::StrUIntOS(Text::StrConcatC(Text::StrUIntOS(sbuff, cnt - i), UTF8STRC("/")), cnt);
-			this->txtImages->SetText(CSTRP(sbuff, sptr));
+			this->txtImages->SetText(CSTRZP(sbuff, sptr));
 			this->ui->ProcessMessages();
 			Math::Coord2D<Int32> imageId = imgIdList.GetItem(i);
 			writer->AddX(imageId.x);
@@ -289,7 +289,7 @@ void SSWR::AVIRead::AVIRGISTileDownloadForm::WriteTiles(NN<Map::TileMapWriter> w
 			{
 				err = this->errCnt;
 				sptr = Text::StrIntOS(sbuff, err);
-				this->txtError->SetText(CSTRP(sbuff, sptr));
+				this->txtError->SetText(CSTRZP(sbuff, sptr));
 			}
 			if (this->stopDownload)
 				break;

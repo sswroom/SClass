@@ -149,7 +149,7 @@ Bool Exporter::DBFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 			if (colTypes[i] == DB::DBUtil::CT_UTF8Char || colTypes[i] == DB::DBUtil::CT_VarUTF8Char)
 			{
 				sptr = r->GetStr(j, sbuff, sizeof(sbuff)).Or(sbuff);
-				writer->SetColumnStr(i, CSTRP(sbuff, sptr));
+				writer->SetColumnStr(i, CSTRZP(sbuff, sptr));
 			}
 			else if (colTypes[i] == DB::DBUtil::CT_Int16)
 			{
@@ -174,7 +174,7 @@ Bool Exporter::DBFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 			else
 			{
 				sptr = r->GetStr(j, sbuff, sizeof(sbuff)).Or(sbuff);
-				writer->SetColumnStr(i, CSTRP(sbuff, sptr));
+				writer->SetColumnStr(i, CSTRZP(sbuff, sptr));
 			}
 		}
 		writer->WriteRecord();

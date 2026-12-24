@@ -135,7 +135,7 @@ private:
 
 		IO::Path::GetProcessFileName(sbuff);
 		sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("prg"));
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal);
 		if (!fs.IsError())
 		{
 			Text::UTF8Reader reader(fs);

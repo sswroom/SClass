@@ -30,7 +30,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		sptr = Text::StrConcatC(sptr, UTF8STRC(" "));
 		if (dasm->DasmNext(sess, sptr).SetTo(sptr))
 		{
-			console->Write(CSTRP(sbuff, sptr));
+			console->Write(CSTRZP(sbuff, sptr));
 		}
 		else
 		{

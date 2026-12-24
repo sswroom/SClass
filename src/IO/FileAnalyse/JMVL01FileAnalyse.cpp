@@ -198,7 +198,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 	
 	NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(tag->ofst, tag->size));
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Packet ")), index);
-	frame->AddHeader(CSTRP(sbuff, sptr));
+	frame->AddHeader(CSTRZP(sbuff, sptr));
 
 	Data::ByteBuffer tagData(tag->size);
 	fd->GetRealData(tag->ofst, tag->size, tagData);
@@ -245,7 +245,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 					*sptr++ = '0';
 				}
 				sptr = Text::StrUIntOS(sptr, (tz % 100) * 3 / 5);
-				frame->AddField(currOfst + 11, 2, CSTR("Time Zone"), CSTRP(sbuff, sptr));
+				frame->AddField(currOfst + 11, 2, CSTR("Time Zone"), CSTRZP(sbuff, sptr));
 			}
 			parsed = true;
 		}
@@ -256,7 +256,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 			Data::DateTime dt;
 			dt.SetValue((UInt16)(2000 + tagData[currOfst + 1]), tagData[currOfst + 2], tagData[currOfst + 3], tagData[currOfst + 4], tagData[currOfst + 5], tagData[currOfst + 6], 0, 0);
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			frame->AddField(currOfst + 1, 6, CSTR("Date Time"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 1, 6, CSTR("Date Time"), CSTRZP(sbuff, sptr));
 			frame->AddUInt(currOfst + 7, 1, CSTR("Length of GPS information"), (UIntOS)tagData[currOfst + 7] >> 4);
 			frame->AddUInt(currOfst + 7, 1, CSTR("Quantity of positioning satellites"), tagData[currOfst + 7] & 15);
 			Double lat = ReadMUInt32(&tagData[currOfst + 8]) / 1800000.0;
@@ -270,9 +270,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 				lon = -lon;
 			}
 			sptr = Text::StrDouble(sbuff, lat);
-			frame->AddField(currOfst + 8, 4, CSTR("Latitude"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 8, 4, CSTR("Latitude"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, lon);
-			frame->AddField(currOfst + 12, 4, CSTR("Longitude"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 12, 4, CSTR("Longitude"), CSTRZP(sbuff, sptr));
 			frame->AddUInt(currOfst + 16, 1, CSTR("Speed (km/h)"), tagData[currOfst + 16]);
 			frame->AddUInt(currOfst + 17, 2, CSTR("Course"), ReadMUInt16(&tagData[currOfst + 17]) & 0x3FF);
 			frame->AddUInt(currOfst + 17, 1, CSTR("GPS differential positioning"), (tagData[currOfst + 17] & 0x20) >> 5);
@@ -380,7 +380,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 			Data::DateTime dt;
 			dt.SetValue((UInt16)(2000 + tagData[currOfst + 1]), tagData[currOfst + 2], tagData[currOfst + 3], tagData[currOfst + 4], tagData[currOfst + 5], tagData[currOfst + 6], 0, 0);
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			frame->AddField(currOfst + 1, 6, CSTR("Date Time"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 1, 6, CSTR("Date Time"), CSTRZP(sbuff, sptr));
 			frame->AddUInt(currOfst + 7, 1, CSTR("Length of GPS information"), (UIntOS)tagData[currOfst + 7] >> 4);
 			frame->AddUInt(currOfst + 7, 1, CSTR("Quantity of positioning satellites"), tagData[currOfst + 7] & 15);
 			Double lat = ReadMUInt32(&tagData[currOfst + 8]) / 1800000.0;
@@ -394,9 +394,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 				lon = -lon;
 			}
 			sptr = Text::StrDouble(sbuff, lat);
-			frame->AddField(currOfst + 8, 4, CSTR("Latitude"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 8, 4, CSTR("Latitude"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, lon);
-			frame->AddField(currOfst + 12, 4, CSTR("Longitude"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 12, 4, CSTR("Longitude"), CSTRZP(sbuff, sptr));
 			frame->AddUInt(currOfst + 16, 1, CSTR("Speed (km/h)"), tagData[currOfst + 16]);
 			frame->AddUInt(currOfst + 17, 2, CSTR("Course"), ReadMUInt16(&tagData[currOfst + 17]) & 0x3FF);
 			frame->AddUInt(currOfst + 17, 1, CSTR("GPS differential positioning"), (tagData[currOfst + 17] & 0x20) >> 5);
@@ -433,7 +433,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 			Data::DateTime dt;
 			dt.SetValue((UInt16)(2000 + tagData[currOfst + 1]), tagData[currOfst + 2], tagData[currOfst + 3], tagData[currOfst + 4], tagData[currOfst + 5], tagData[currOfst + 6], 0, 0);
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			frame->AddField(currOfst + 1, 6, CSTR("Date Time"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 1, 6, CSTR("Date Time"), CSTRZP(sbuff, sptr));
 			frame->AddUInt(currOfst + 7, 1, CSTR("GPS information length"), (UIntOS)(tagData[currOfst + 7] >> 4));
 			frame->AddUInt(currOfst + 7, 1, CSTR("Number of Satellites used"), tagData[currOfst + 7] & 15);
 			Double lat = ReadMUInt32(&tagData[currOfst + 8]) / 1800000.0;
@@ -447,9 +447,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::JMVL01FileAnalyse::GetFr
 				lon = -lon;
 			}
 			sptr = Text::StrDouble(sbuff, lat);
-			frame->AddField(currOfst + 8, 4, CSTR("Latitude"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 8, 4, CSTR("Latitude"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, lon);
-			frame->AddField(currOfst + 12, 4, CSTR("Longitude"), CSTRP(sbuff, sptr));
+			frame->AddField(currOfst + 12, 4, CSTR("Longitude"), CSTRZP(sbuff, sptr));
 			frame->AddUInt(currOfst + 16, 1, CSTR("Speed (km/h)"), tagData[currOfst + 16]);
 			frame->AddUInt(currOfst + 17, 2, CSTR("Course"), ReadMUInt16(&tagData[currOfst + 17]) & 0x3FF);
 			frame->AddUInt(currOfst + 17, 1, CSTR("GPS differential positioning"), (tagData[currOfst + 17] & 0x20) >> 5);

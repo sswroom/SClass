@@ -108,7 +108,7 @@ Bool Exporter::PLTExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 				sptr = Text::StrConcatC(sptr, UTF8STRC(", "));
 				sptr = dt.ToString(sptr, "hh:mm:ss tt");
 
-				writer.WriteLine(CSTRP(sbuff, sptr));
+				writer.WriteLine(CSTRZP(sbuff, sptr));
 
 				k++;
 			}

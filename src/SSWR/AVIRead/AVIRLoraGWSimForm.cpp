@@ -75,7 +75,7 @@ void __stdcall SSWR::AVIRead::AVIRLoraGWSimForm::OnPredefClicked(AnyType userObj
 		UTF8Char sbuff[16];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrUInt16(sbuff, data->fPort);
-		me->txtFPort->SetText(CSTRP(sbuff, sptr));
+		me->txtFPort->SetText(CSTRZP(sbuff, sptr));
 		me->txtData->SetText(Text::CStringNN(nndata, data->dataLen));
 	}
 }

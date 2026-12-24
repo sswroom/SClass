@@ -20,7 +20,7 @@ namespace Crypto
 			virtual ~JasyptConfigFile();
 
 			virtual Optional<Text::String> GetCateValue(NN<Text::String> category, NN<Text::String> name);
-			virtual Optional<Text::String> GetCateValue(Text::CStringNN category, Text::CStringNN name);
+			virtual Optional<Text::String> GetCateValue(Text::CStringNZ category, Text::CStringNZ name);
 		};
 	}
 }

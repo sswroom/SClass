@@ -132,7 +132,7 @@ SSWR::AIDemo::AIDemoCore::AIDemoCore(NN<Core::ProgControl> progCtrl) : sockf(tru
 		sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("files"));
 		NN<SSWR::AIDemo::AIDemoHandler> hdlr;
-		NEW_CLASSNN(hdlr, SSWR::AIDemo::AIDemoHandler(CSTRP(sbuff, sptr), log, *this));
+		NEW_CLASSNN(hdlr, SSWR::AIDemo::AIDemoHandler(CSTRZP(sbuff, sptr), log, *this));
 		this->hdlr = hdlr;
 		NN<Net::WebServer::WebListener> listener;
 		NEW_CLASSNN(listener, Net::WebServer::WebListener(clif, nullptr, hdlr, port, 60, 1, Sync::ThreadUtil::GetThreadCnt(), CSTR("AIDemo/1.0"), false, Net::WebServer::KeepAlive::Default, false));

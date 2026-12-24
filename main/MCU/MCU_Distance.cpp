@@ -42,7 +42,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("distance(mm) = "));
 				sptr = Text::StrInt32(sptr, distSensor.ConvDistanceMM_RoomTemp(t0));
 
-				console.WriteLine(CSTRP(sbuff, sptr));
+				console.WriteLine(CSTRZP(sbuff, sptr));
 			}
 		}
 		Sync::ThreadUtil::SleepDur(1000);

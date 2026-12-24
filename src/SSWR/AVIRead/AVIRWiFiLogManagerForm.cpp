@@ -142,7 +142,7 @@ Bool SSWR::AVIRead::AVIRWiFiLogManagerForm::LogFileStore()
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("WiFiLog.txt"));
-	return this->wifiLogFile->StoreFile(CSTRP(sbuff, sptr));
+	return this->wifiLogFile->StoreFile(CSTRZP(sbuff, sptr));
 }
 
 void SSWR::AVIRead::AVIRWiFiLogManagerForm::LogUIUpdate()
@@ -226,7 +226,7 @@ void SSWR::AVIRead::AVIRWiFiLogManagerForm::LogUIUpdate()
 		if (valid)
 		{
 			sptr = Text::StrHexBytes(sbuff, log->mac, 6, ':');
-			l = this->lvContent->AddItem(CSTRP(sbuff, sptr), log);
+			l = this->lvContent->AddItem(CSTRZP(sbuff, sptr), log);
 			if (addrType == Net::MACInfo::AddressType::UniversalMulticast || addrType == Net::MACInfo::AddressType::UniversalUnicast)
 			{
 				if (entry.SetTo(entry2))
@@ -244,9 +244,9 @@ void SSWR::AVIRead::AVIRWiFiLogManagerForm::LogUIUpdate()
 			}
 			this->lvContent->SetSubItem(l, 2, log->ssid);
 			sptr = Text::StrInt32(sbuff, log->phyType);
-			this->lvContent->SetSubItem(l, 3, CSTRP(sbuff, sptr));
+			this->lvContent->SetSubItem(l, 3, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, log->freq);
-			this->lvContent->SetSubItem(l, 4, CSTRP(sbuff, sptr));
+			this->lvContent->SetSubItem(l, 4, CSTRZP(sbuff, sptr));
 			if (log->ieBuff.SetTo(ieBuff))
 			{
 				Optional<Text::String> manuf = nullptr;
@@ -295,7 +295,7 @@ void SSWR::AVIRead::AVIRWiFiLogManagerForm::LogUIUpdate()
 				k++;
 			}
 			sptr = Text::StrUIntOS(sbuff, cnt);
-			this->lvContent->SetSubItem(l, 12, CSTRP(sbuff, sptr));
+			this->lvContent->SetSubItem(l, 12, CSTRZP(sbuff, sptr));
 
 			recCnt++;
 			if (recCnt >= MAX_ROW)
@@ -405,7 +405,7 @@ SSWR::AVIRead::AVIRWiFiLogManagerForm::AVIRWiFiLogManagerForm(Optional<UI::GUICl
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("WiFiLog.txt"));
-	this->wifiLogFile->LoadFile(CSTRP(sbuff, sptr));
+	this->wifiLogFile->LoadFile(CSTRZP(sbuff, sptr));
 	this->LogUIUpdate();
 }
 

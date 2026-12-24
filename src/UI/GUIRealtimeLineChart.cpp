@@ -62,16 +62,16 @@ void UI::GUIRealtimeLineChart::OnPaint(NN<Media::DrawImage> dimg)
 		sptr = Text::StrDoubleFmt(sbuff, this->chartMax, "0.##");
 		if (this->unit.SetTo(nns))
 			sptr =Text::StrConcat(sptr, nns);
-		sz = img->GetTextSize(f, CSTRP(sbuff, sptr));
+		sz = img->GetTextSize(f, CSTRZP(sbuff, sptr));
 		strWidth = sz.x;
-		img->DrawString(Math::Coord2DDbl(0, 1), CSTRP(sbuff, sptr), f, b);
+		img->DrawString(Math::Coord2DDbl(0, 1), CSTRZP(sbuff, sptr), f, b);
 		sptr = Text::StrDoubleFmt(sbuff, this->chartMin, "0.##");
 		if (this->unit.SetTo(nns))
 			sptr =Text::StrConcat(sptr, nns);
-		sz = img->GetTextSize(f, CSTRP(sbuff, sptr));
+		sz = img->GetTextSize(f, CSTRZP(sbuff, sptr));
 		if (sz.x > strWidth)
 			strWidth = sz.x;
-		img->DrawString(Math::Coord2DDbl(0, UIntOS2Double(dimg->GetHeight()) - sz.y), CSTRP(sbuff, sptr), f, b);
+		img->DrawString(Math::Coord2DDbl(0, UIntOS2Double(dimg->GetHeight()) - sz.y), CSTRZP(sbuff, sptr), f, b);
 		img->DrawLine(strWidth, 0, strWidth, UIntOS2Double(dimg->GetHeight()), p);
 		img->DelBrush(b);
 		img->DelPen(p);

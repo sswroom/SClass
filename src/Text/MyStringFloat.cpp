@@ -921,7 +921,7 @@ UnsafeArray<UTF8Char> Text::StrDoubleFmt(UnsafeArray<UTF8Char> oriStr, Double va
 	Int32 afterDigitS = 0;
 	Int32 afterDigitZ = 0;
 	Int32 beforeDigit = 0;
-	Int32 eDigit = 0;
+	//Int32 eDigit = 0;
 	IntOS leng;
 
 	Char sbuff[256];
@@ -1102,7 +1102,7 @@ UnsafeArray<UTF8Char> Text::StrDoubleFmt(UnsafeArray<UTF8Char> oriStr, Double va
 		{
 			if (emode)
 			{
-				eDigit++;
+				//eDigit++;
 			}
 			else if (beginDigit)
 			{
@@ -1357,7 +1357,7 @@ UnsafeArray<UTF16Char> Text::StrDoubleFmtW(UnsafeArray<UTF16Char> oriStr, Double
 	Int32 afterDigitS = 0;
 	Int32 afterDigitZ = 0;
 	Int32 beforeDigit = 0;
-	Int32 eDigit = 0;
+	//Int32 eDigit = 0;
 	IntOS leng;
 
 	Char sbuff[256];
@@ -1530,7 +1530,7 @@ UnsafeArray<UTF16Char> Text::StrDoubleFmtW(UnsafeArray<UTF16Char> oriStr, Double
 		{
 			if (emode)
 			{
-				eDigit++;
+				//eDigit++;
 			}
 			else if (beginDigit)
 			{
@@ -1785,7 +1785,7 @@ UnsafeArray<UTF32Char> Text::StrDoubleFmtW(UnsafeArray<UTF32Char> oriStr, Double
 	Int32 afterDigitS = 0;
 	Int32 afterDigitZ = 0;
 	Int32 beforeDigit = 0;
-	Int32 eDigit = 0;
+	//Int32 eDigit = 0;
 	IntOS leng;
 
 	Char sbuff[256];
@@ -1959,7 +1959,7 @@ UnsafeArray<UTF32Char> Text::StrDoubleFmtW(UnsafeArray<UTF32Char> oriStr, Double
 		{
 			if (emode)
 			{
-				eDigit++;
+				//eDigit++;
 			}
 			else if (beginDigit)
 			{

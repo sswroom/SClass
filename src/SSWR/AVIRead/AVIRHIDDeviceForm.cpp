@@ -22,9 +22,9 @@ void __stdcall SSWR::AVIRead::AVIRHIDDeviceForm::OnDevicesSelChg(AnyType userObj
 		UTF8Char sbuff[32];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrHexVal16(sbuff, hid->GetVendorId());
-		me->txtVendorId->SetText(CSTRP(sbuff, sptr));
+		me->txtVendorId->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexVal16(sbuff, hid->GetProductId());
-		me->txtProductId->SetText(CSTRP(sbuff, sptr));
+		me->txtProductId->SetText(CSTRZP(sbuff, sptr));
 		me->txtDevPath->SetText(hid->GetDevPath()->ToCString());
 	}
 }
@@ -101,7 +101,7 @@ SSWR::AVIRead::AVIRHIDDeviceForm::AVIRHIDDeviceForm(Optional<UI::GUIClientContro
 		sptr = Text::StrHexVal16(sbuff, hid->GetVendorId());
 		*sptr++ = ':';
 		sptr = Text::StrHexVal16(sptr, hid->GetProductId());
-		this->lbDevices->AddItem(CSTRP(sbuff, sptr), hid);
+		this->lbDevices->AddItem(CSTRZP(sbuff, sptr), hid);
 		i++;
 	}
 }

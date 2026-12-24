@@ -429,16 +429,16 @@ void Net::PacketAnalyzerEthernet::PacketIEEE802_2LLCGetDetail(UnsafeArray<const 
 			frame->AddHex8(frameOfst + 7, CSTR("Flags"), packet[7]);
 			frame->AddHex16(frameOfst + 8, CSTR("Root Bridge"), ReadMUInt16(&packet[8]));
 			sptr = Text::StrUInt16(sbuff, (UInt16)(packet[8] >> 4));
-			frame->AddSubfield(frameOfst + 8, 2, CSTR("Root Bridge Priority"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 8, 2, CSTR("Root Bridge Priority"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, ReadMUInt16(&packet[8]) & 0xfff);
-			frame->AddSubfield(frameOfst + 8, 2, CSTR("Root Bridge System ID Extension"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 8, 2, CSTR("Root Bridge System ID Extension"), CSTRZP(sbuff, sptr));
 			frame->AddMACAddr(frameOfst + 10, CSTR("Root Bridge MAC Address"), &packet[10], false);
 			frame->AddUInt(frameOfst + 16, 4, CSTR("Root Path Cost"), ReadMUInt32(&packet[16]));
 			frame->AddHex16(frameOfst + 20, CSTR("Bridge"), ReadMUInt16(&packet[20]));
 			sptr = Text::StrUInt16(sbuff, (UInt16)(packet[20] >> 4));
-			frame->AddSubfield(frameOfst + 20, 2, CSTR("Bridge Priority"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 20, 2, CSTR("Bridge Priority"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, ReadMUInt16(&packet[20]) & 0xfff);
-			frame->AddSubfield(frameOfst + 20, 2, CSTR("Bridge System ID Extension"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 20, 2, CSTR("Bridge System ID Extension"), CSTRZP(sbuff, sptr));
 			frame->AddMACAddr(frameOfst + 22, CSTR("Bridge MAC Address"), &packet[22], false);
 			frame->AddUInt(frameOfst + 28, 2, CSTR("Port ID"), ReadMUInt16(&packet[28]));
 			frame->AddFloat(frameOfst + 30, 2, CSTR("Message Age"), ReadMUInt16(&packet[30]) / 256.0);
@@ -546,11 +546,11 @@ void Net::PacketAnalyzerEthernet::PacketIPv6GetDetail(UnsafeArray<const UInt8> p
 	frame->AddHexBuff(frameOfst, 4, CSTR("Header Misc"), packet, false);
 	frame->AddSubfield(frameOfst, 1, CSTR("Version"), CSTR("6"));
 	sptr = Text::StrUInt16(sbuff, (UInt16)(((packet[0] & 0xf) << 2) | (packet[1] >> 6)));
-	frame->AddSubfield(frameOfst, 2, CSTR("DS"), CSTRP(sbuff, sptr));
+	frame->AddSubfield(frameOfst, 2, CSTR("DS"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt16(sbuff, (UInt16)((packet[1] & 0x30) >> 4));
-	frame->AddSubfield(frameOfst, 2, CSTR("ECN"), CSTRP(sbuff, sptr));
+	frame->AddSubfield(frameOfst, 2, CSTR("ECN"), CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, (UInt32)(((packet[1] & 0xf) << 16) | ReadMUInt16(&packet[2])));
-	frame->AddSubfield(frameOfst + 1, 3, CSTR("Flow Label"), CSTRP(sbuff, sptr));
+	frame->AddSubfield(frameOfst + 1, 3, CSTR("Flow Label"), CSTRZP(sbuff, sptr));
 	frame->AddUInt(frameOfst + 4, 2, CSTR("Payload Length"), ReadMUInt16(&packet[4]));
 	frame->AddUInt(frameOfst + 6, 1, CSTR("Next Header"), packet[6]);
 	frame->AddUInt(frameOfst + 7, 1, CSTR("Hop Limit"), packet[7]);
@@ -809,7 +809,7 @@ void Net::PacketAnalyzerEthernet::PacketIPDataGetDetail(UInt8 protocol, UnsafeAr
 						while (i < n)
 						{
 							sptr = Text::StrConcatC(Text::StrUInt16(Text::StrConcatC(sbuff, UTF8STRC("Source Address[")), i), UTF8STRC("]"));
-							frame->AddIPv4(frameOfst + 12 + (UIntOS)i * 4, CSTRP(sbuff, sptr), &packet[12 + i * 4]);
+							frame->AddIPv4(frameOfst + 12 + (UIntOS)i * 4, CSTRZP(sbuff, sptr), &packet[12 + i * 4]);
 							i++;
 						}
 						if (packetSize > 12 + (UIntOS)n * 4)
@@ -863,24 +863,24 @@ void Net::PacketAnalyzerEthernet::PacketIPDataGetDetail(UInt8 protocol, UnsafeAr
 			frame->AddUInt(frameOfst + 8, 4, CSTR("Acknowledgment Number"), ReadMUInt32(&packet[8]));
 			frame->AddUInt(frameOfst + 12, 1, CSTR("Data Offset"), (UInt16)(packet[12] >> 4));
 			sptr = Text::StrUInt16(sbuff, packet[12] & 1);
-			frame->AddSubfield(frameOfst + 12, 1, CSTR("NS"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 12, 1, CSTR("NS"), CSTRZP(sbuff, sptr));
 			frame->AddHex8(frameOfst + 13, CSTR("Flags"), packet[13]);
 			sptr = Text::StrUInt16(sbuff, (UInt16)((packet[13] >> 7) & 1));
-			frame->AddSubfield(frameOfst + 13, 1, CSTR("CWR"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 13, 1, CSTR("CWR"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, (UInt16)((packet[13] >> 6) & 1));
-			frame->AddSubfield(frameOfst + 13, 1, CSTR("ECE"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 13, 1, CSTR("ECE"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, (UInt16)((packet[13] >> 5) & 1));
-			frame->AddSubfield(frameOfst + 13, 1, CSTR("URG"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 13, 1, CSTR("URG"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, (UInt16)((packet[13] >> 4) & 1));
-			frame->AddSubfield(frameOfst + 13, 1, CSTR("ACK"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 13, 1, CSTR("ACK"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, (UInt16)((packet[13] >> 3) & 1));
-			frame->AddSubfield(frameOfst + 13, 1, CSTR("PSH"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 13, 1, CSTR("PSH"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, (UInt16)((packet[13] >> 2) & 1));
-			frame->AddSubfield(frameOfst + 13, 1, CSTR("RST"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 13, 1, CSTR("RST"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, (UInt16)((packet[13] >> 1) & 1));
-			frame->AddSubfield(frameOfst + 13, 1, CSTR("SYN"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 13, 1, CSTR("SYN"), CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, packet[13] & 1);
-			frame->AddSubfield(frameOfst + 13, 1, CSTR("FIN"), CSTRP(sbuff, sptr));
+			frame->AddSubfield(frameOfst + 13, 1, CSTR("FIN"), CSTRZP(sbuff, sptr));
 			frame->AddUInt(frameOfst + 14, 2, CSTR("Window Size"), ReadMUInt16(&packet[14]));
 			frame->AddHex16(frameOfst + 16, CSTR("Checksum"), ReadMUInt16(&packet[16]));
 			frame->AddHex16(frameOfst + 18, CSTR("Urgent Pointer"), ReadMUInt16(&packet[18]));
@@ -1432,7 +1432,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 					while (i < len)
 					{
 						sptr = Text::StrIntOS(Text::StrConcatC(sbuff, UTF8STRC("DNS")), i >> 2);
-						frame->AddIPv4(frameOfst + (UInt32)(currPtr - packet), CSTRP(sbuff, sptr), &currPtr[i]);
+						frame->AddIPv4(frameOfst + (UInt32)(currPtr - packet), CSTRZP(sbuff, sptr), &currPtr[i]);
 						i += 4;
 					}
 				}
@@ -1484,7 +1484,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 					while (i < len)
 					{
 						sptr = Text::StrIntOS(Text::StrConcatC(sbuff, UTF8STRC("Parameter Request ")), i);
-						frame->AddUIntName(frameOfst + (UInt32)(currPtr - packet + i), 1, CSTRP(sbuff, sptr), currPtr[i], DHCPOptionGetName(currPtr[i]));
+						frame->AddUIntName(frameOfst + (UInt32)(currPtr - packet + i), 1, CSTRZP(sbuff, sptr), currPtr[i], DHCPOptionGetName(currPtr[i]));
 						i++;
 					}
 				}
@@ -1606,7 +1606,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 					{
 						sptr = Text::StrIntOS(Text::StrConcatC(sbuff, UTF8STRC("Option")), 1 + (optId >> 1));
 					}
-					frame->AddField(frameOfst + (UInt32)i, (UInt32)len + 1, CSTRP(sbuff, sptr), {&packet[i], len});
+					frame->AddField(frameOfst + (UInt32)i, (UInt32)len + 1, CSTRZP(sbuff, sptr), {&packet[i], len});
 					i += len + 1;
 					optId++;
 				}
@@ -1716,7 +1716,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
 			}
-			frame->AddField(frameOfst + 16, 8, CSTR("Reference Timestamp"), CSTRP(sbuff, sptr));
+			frame->AddField(frameOfst + 16, 8, CSTR("Reference Timestamp"), CSTRZP(sbuff, sptr));
 			if (ReadNInt64(&packet[24]) == 0)
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("0"));
 			else
@@ -1725,7 +1725,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
 			}
-			frame->AddField(frameOfst + 24, 8, CSTR("Origin Timestamp"), CSTRP(sbuff, sptr));
+			frame->AddField(frameOfst + 24, 8, CSTR("Origin Timestamp"), CSTRZP(sbuff, sptr));
 			if (ReadNInt64(&packet[32]) == 0)
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("0"));
 			else
@@ -1734,7 +1734,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
 			}
-			frame->AddField(frameOfst + 32, 8, CSTR("Receive Timestamp"), CSTRP(sbuff, sptr));
+			frame->AddField(frameOfst + 32, 8, CSTR("Receive Timestamp"), CSTRZP(sbuff, sptr));
 			if (ReadNInt64(&packet[40]) == 0)
 				sptr = Text::StrConcatC(sbuff, UTF8STRC("0"));
 			else
@@ -1743,7 +1743,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
 			}
-			frame->AddField(frameOfst + 40, 8, CSTR("Transmit Timestamp"), CSTRP(sbuff, sptr));
+			frame->AddField(frameOfst + 40, 8, CSTR("Transmit Timestamp"), CSTRZP(sbuff, sptr));
 			if (packetSize > 48)
 			{
 				frame->AddTextHexBuff(frameOfst + 48, packetSize - 48, &packet[48], true);
@@ -1760,13 +1760,13 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 		frame->AddHex16(frameOfst + 0, CSTR("NAME_TRN_ID"), ReadMUInt16(&packet[0]));
 		frame->AddHex16(frameOfst + 2, CSTR("Flags"), ReadMUInt16(&packet[2]));
 		sptr = Text::StrUInt16(sbuff, (UInt16)(packet[2] >> 7));
-		frame->AddSubfield(frameOfst + 2, 2, CSTR("Response"), CSTRP(sbuff, sptr));
+		frame->AddSubfield(frameOfst + 2, 2, CSTR("Response"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, (UInt16)((packet[2] & 0x78) >> 3));
-		frame->AddSubfield(frameOfst + 2, 2, CSTR("OPCODE"), CSTRP(sbuff, sptr));
+		frame->AddSubfield(frameOfst + 2, 2, CSTR("OPCODE"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrHexByte(Text::StrConcatC(sbuff, UTF8STRC("0x")), (UInt8)((ReadMUInt16(&packet[2]) & 0x7F0) >> 4));
-		frame->AddSubfield(frameOfst + 2, 2, CSTR("NMFLAGS"), CSTRP(sbuff, sptr));
+		frame->AddSubfield(frameOfst + 2, 2, CSTR("NMFLAGS"), CSTRZP(sbuff, sptr));
 		sptr = Text::StrUInt16(sbuff, packet[3] & 0xf);
-		frame->AddSubfield(frameOfst + 2, 2, CSTR("RCODE"), CSTRP(sbuff, sptr));
+		frame->AddSubfield(frameOfst + 2, 2, CSTR("RCODE"), CSTRZP(sbuff, sptr));
 		frame->AddUInt(frameOfst + 4, 2, CSTR("QDCOUNT"), qdcount);
 		frame->AddUInt(frameOfst + 6, 2, CSTR("ANCOUNT"), ancount);
 		frame->AddUInt(frameOfst + 8, 2, CSTR("NSCOUNT"), nscount);
@@ -1784,7 +1784,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 		while (j < qdcount)
 		{
 			k = Net::DNSClient::ParseString(sbuff, packet, i, packetSize, sptr);
-			frame->AddNetBIOSName(frameOfst + i, k - i, CSTR("QUESTION_NAME"), CSTRP(sbuff, sptr));
+			frame->AddNetBIOSName(frameOfst + i, k - i, CSTR("QUESTION_NAME"), CSTRZP(sbuff, sptr));
 			i = k;
 			qType = ReadMUInt16(&packet[i]);
 			vName = nullptr;
@@ -1814,7 +1814,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 		while (j < ancount)
 		{
 			k = Net::DNSClient::ParseString(sbuff, packet, i, packetSize, sptr);
-			frame->AddNetBIOSName(frameOfst + i, k - i, CSTR("RR_NAME"), CSTRP(sbuff, sptr));
+			frame->AddNetBIOSName(frameOfst + i, k - i, CSTR("RR_NAME"), CSTRZP(sbuff, sptr));
 			i = k;
 			rrType = ReadMUInt16(&packet[i]);
 			vName = nullptr;
@@ -1859,11 +1859,11 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 						MemCopyNO(sbuff2, &packet[i + 1 + k * 18], 15);
 						sbuff2[15] = 0;
 						sptr2 = Text::StrRTrim(sbuff2);
-						frame->AddField(frameOfst + (UInt32)i + 1 + (UInt32)k * 18, 15, CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+						frame->AddField(frameOfst + (UInt32)i + 1 + (UInt32)k * 18, 15, CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 						sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Type")), k);
-						frame->AddUIntName(frameOfst + i + 1 + k * 18 + 15, 1, CSTRP(sbuff, sptr), packet[i + 1 + k * 18 + 15], Net::NetBIOSUtil::NameTypeGetName(packet[i + 1 + k * 18 + 15]));
+						frame->AddUIntName(frameOfst + i + 1 + k * 18 + 15, 1, CSTRZP(sbuff, sptr), packet[i + 1 + k * 18 + 15], Net::NetBIOSUtil::NameTypeGetName(packet[i + 1 + k * 18 + 15]));
 						sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Flags")), k);
-						frame->AddHex16(frameOfst + i + 1 + k * 18 + 16, CSTRP(sbuff, sptr), ReadMUInt16(&packet[i + 1 + k * 18 + 16]));
+						frame->AddHex16(frameOfst + i + 1 + k * 18 + 16, CSTRZP(sbuff, sptr), ReadMUInt16(&packet[i + 1 + k * 18 + 16]));
 						k++;
 					}
 					frame->AddMACAddr(frameOfst + i + 1 + nName * 18, CSTR("Unit ID"), &packet[i + 1 + nName * 18], true);
@@ -1952,10 +1952,10 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 			frame->AddUInt(frameOfst + 12, 2, CSTR("PACKET_OFFSET"), ReadMUInt16(&packet[12]));
 			i = 14;
 			j = Net::DNSClient::ParseString(sbuff, packet, i, packetSize, sptr);
-			frame->AddNetBIOSName(frameOfst + i, (UInt32)(j - i), CSTR("SOURCE_NAME"), CSTRP(sbuff, sptr));
+			frame->AddNetBIOSName(frameOfst + i, (UInt32)(j - i), CSTR("SOURCE_NAME"), CSTRZP(sbuff, sptr));
 			i = j;
 			j = Net::DNSClient::ParseString(sbuff, packet, i, packetSize, sptr);
-			frame->AddNetBIOSName(frameOfst + i, (UInt32)(j - i), CSTR("DESTINATION_NAME"), CSTRP(sbuff, sptr));
+			frame->AddNetBIOSName(frameOfst + i, (UInt32)(j - i), CSTR("DESTINATION_NAME"), CSTRZP(sbuff, sptr));
 			i = j;
 			break;
 		case 0x13:
@@ -1982,7 +1982,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 		case 0x15:
 		case 0x16:
 			j = Net::DNSClient::ParseString(sbuff, packet, i, packetSize, sptr);
-			frame->AddNetBIOSName(frameOfst + i, (UInt32)(j - i), CSTR("DESTINATION_NAME"), CSTRP(sbuff, sptr));
+			frame->AddNetBIOSName(frameOfst + i, (UInt32)(j - i), CSTR("DESTINATION_NAME"), CSTRZP(sbuff, sptr));
 			i = j;
 			break;
 		}
@@ -2388,7 +2388,7 @@ void Net::PacketAnalyzerEthernet::PacketDNSGetDetail(UnsafeArray<const UInt8> pa
 	while (j < qdcount)
 	{
 		k = Net::DNSClient::ParseString(sbuff, packet, i, packetSize, sptr);
-		frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("QNAME"), CSTRP(sbuff, sptr));
+		frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("QNAME"), CSTRZP(sbuff, sptr));
 		i = k;
 		t = ReadMUInt16(&packet[i]);
 		frame->AddUIntName(frameOfst + i, 2, CSTR("QTYPE"), t, Net::DNSClient::TypeGetID(t));
@@ -2408,7 +2408,7 @@ void Net::PacketAnalyzerEthernet::PacketDNSGetDetail(UnsafeArray<const UInt8> pa
 		UIntOS l;
 
 		k = Net::DNSClient::ParseString(sbuff, packet, i, packetSize, sptr);
-		frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("NAME"), CSTRP(sbuff, sptr));
+		frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("NAME"), CSTRZP(sbuff, sptr));
 		i = k;
 		rrType = ReadMUInt16(&packet[i]);
 		rrClass = ReadMUInt16(&packet[i + 2]);
@@ -2427,13 +2427,13 @@ void Net::PacketAnalyzerEthernet::PacketDNSGetDetail(UnsafeArray<const UInt8> pa
 		case 5: // CNAME - the canonical name for an alias
 		case 12: // PTR - a domain name pointer
 			k = Net::DNSClient::ParseString(sbuff, packet, i, i + rdLength, sptr);
-			frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("RDATA"), CSTRP(sbuff, sptr));
+			frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("RDATA"), CSTRZP(sbuff, sptr));
 			break;
 		case 6:
 			k = Net::DNSClient::ParseString(sbuff, packet, i, i + rdLength, sptr);
-			frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("RDATA"), CSTRP(sbuff, sptr));
+			frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("RDATA"), CSTRZP(sbuff, sptr));
 			l = Net::DNSClient::ParseString(sbuff, packet, k, i + rdLength, sptr);
-			frame->AddField(frameOfst + (UInt32)k, (UInt32)(l - k), CSTR("-MailAddr"), CSTRP(sbuff, sptr));
+			frame->AddField(frameOfst + (UInt32)k, (UInt32)(l - k), CSTR("-MailAddr"), CSTRZP(sbuff, sptr));
 			k = l;
 			if (k + 20 <= i + rdLength)
 			{
@@ -2456,7 +2456,7 @@ void Net::PacketAnalyzerEthernet::PacketDNSGetDetail(UnsafeArray<const UInt8> pa
 		case 15: // MX - mail exchange
 			frame->AddUInt(frameOfst + i, 2, CSTR("Priority"), ReadMUInt16(&packet[i]));
 			k = Net::DNSClient::ParseString(sbuff, packet, i + 2, i + rdLength, sptr);
-			frame->AddField(frameOfst + (UInt32)i + 2, (UInt32)(k - i - 2), CSTR("RDATA"), CSTRP(sbuff, sptr));
+			frame->AddField(frameOfst + (UInt32)i + 2, (UInt32)(k - i - 2), CSTR("RDATA"), CSTRZP(sbuff, sptr));
 			break;
 		case 16: // TXT - text strings
 			{
@@ -2485,7 +2485,7 @@ void Net::PacketAnalyzerEthernet::PacketDNSGetDetail(UnsafeArray<const UInt8> pa
 				frame->AddUInt(frameOfst + i + 2, 2, CSTR("Weight"), ReadMUInt16(&packet[i + 2]));
 				frame->AddUInt(frameOfst + i + 4, 2, CSTR("Port"), ReadMUInt16(&packet[i + 4]));
 				k = Net::DNSClient::ParseString(sbuff, packet, i + 6, i + rdLength, sptr);
-				frame->AddField(frameOfst + (UInt32)i + 6, (UInt32)(k - i - 6), CSTR("Target"), CSTRP(sbuff, sptr));
+				frame->AddField(frameOfst + (UInt32)i + 6, (UInt32)(k - i - 6), CSTR("Target"), CSTRZP(sbuff, sptr));
 			}
 			break;
 		case 41: // OPT - 
@@ -2520,7 +2520,7 @@ void Net::PacketAnalyzerEthernet::PacketDNSGetDetail(UnsafeArray<const UInt8> pa
 		case 47: // NSEC - Next Secure record
 			{
 				UIntOS k = Net::DNSClient::ParseString(sbuff, packet, i, i + rdLength, sptr);
-				frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("Next Domain Name"), CSTRP(sbuff, sptr));
+				frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("Next Domain Name"), CSTRZP(sbuff, sptr));
 				if (k < i + rdLength)
 				{
 					frame->AddHexBuff(frameOfst + k, i + rdLength - k, CSTR("RDATA"), &packet[k], false);
@@ -2538,14 +2538,14 @@ void Net::PacketAnalyzerEthernet::PacketDNSGetDetail(UnsafeArray<const UInt8> pa
 		case 250: // TSIG
 			{
 				UIntOS k = Net::DNSClient::ParseString(sbuff, packet, i, i + rdLength, sptr);
-				frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("Algorithm"), CSTRP(sbuff, sptr));
+				frame->AddField(frameOfst + (UInt32)i, (UInt32)(k - i), CSTR("Algorithm"), CSTRZP(sbuff, sptr));
 				if (k + 10 < i + rdLength)
 				{
 					Data::DateTime dt;
 					dt.SetUnixTimestamp((Int64)(((UInt64)(ReadMUInt16(&packet[k])) << 32) | ReadMUInt32(&packet[k + 2])));
 					dt.ToLocalTime();
 					sptr = dt.ToString(sbuff, CHSTR("yyyy-MM-dd HH:mm:ss zzzz"));
-					frame->AddField(frameOfst + (UInt32)k, 6, CSTR("Time Signed"), CSTRP(sbuff, sptr));
+					frame->AddField(frameOfst + (UInt32)k, 6, CSTR("Time Signed"), CSTRZP(sbuff, sptr));
 					frame->AddUInt(frameOfst + k + 6, 2, CSTR("Fudge"), ReadMUInt16(&packet[k + 6]));
 					UIntOS macSize = ReadMUInt16(&packet[k + 8]);
 					frame->AddUInt(frameOfst + k + 8, 2, CSTR("MAC Size"), macSize);

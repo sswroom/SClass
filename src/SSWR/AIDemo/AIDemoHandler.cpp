@@ -137,7 +137,7 @@ Bool __stdcall SSWR::AIDemo::AIDemoHandler::BotFunc(NN<Net::WebServer::WebReques
 									sptr = r->GetName(i, sbuff).Or(sbuff);
 									if (r->IsNull(i))
 									{
-										json.ObjectAddNull(CSTRP(sbuff, sptr));
+										json.ObjectAddNull(CSTRZP(sbuff, sptr));
 									}
 									else
 									{
@@ -148,19 +148,19 @@ Bool __stdcall SSWR::AIDemo::AIDemoHandler::BotFunc(NN<Net::WebServer::WebReques
 										case DB::DBUtil::CT_UInt16:
 										case DB::DBUtil::CT_Int32:
 										case DB::DBUtil::CT_UInt32:
-											json.ObjectAddInt32(CSTRP(sbuff, sptr), r->GetInt32(i));
+											json.ObjectAddInt32(CSTRZP(sbuff, sptr), r->GetInt32(i));
 											break;
 										case DB::DBUtil::CT_Int64:
 										case DB::DBUtil::CT_UInt64:
-											json.ObjectAddInt64(CSTRP(sbuff, sptr), r->GetInt64(i));
+											json.ObjectAddInt64(CSTRZP(sbuff, sptr), r->GetInt64(i));
 											break;
 										case DB::DBUtil::CT_Float:
 										case DB::DBUtil::CT_Double:
 										case DB::DBUtil::CT_Decimal:
-											json.ObjectAddFloat64(CSTRP(sbuff, sptr), r->GetDblOrNAN(i));
+											json.ObjectAddFloat64(CSTRZP(sbuff, sptr), r->GetDblOrNAN(i));
 											break;
 										case DB::DBUtil::CT_Bool:
-											json.ObjectAddBool(CSTRP(sbuff, sptr), r->GetBool(i));
+											json.ObjectAddBool(CSTRZP(sbuff, sptr), r->GetBool(i));
 											break;
 										case DB::DBUtil::CT_Date:
 										case DB::DBUtil::CT_DateTime:
@@ -178,7 +178,7 @@ Bool __stdcall SSWR::AIDemo::AIDemoHandler::BotFunc(NN<Net::WebServer::WebReques
 										default:
 											sb.ClearStr();
 											r->GetStr(i, sb);
-											json.ObjectAddStr(CSTRP(sbuff, sptr), sb.ToCString());
+											json.ObjectAddStr(CSTRZP(sbuff, sptr), sb.ToCString());
 											break;
 										}
 									}
@@ -199,7 +199,7 @@ Bool __stdcall SSWR::AIDemo::AIDemoHandler::BotFunc(NN<Net::WebServer::WebReques
 						while (i < colCnt)
 						{
 							sptr = r->GetName(i, sbuff).Or(sbuff);
-							json.ArrayAddStr(CSTRP(sbuff, sptr));
+							json.ArrayAddStr(CSTRZP(sbuff, sptr));
 							i++;
 						}
 						json.ArrayEnd();

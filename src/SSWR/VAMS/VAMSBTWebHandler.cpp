@@ -67,14 +67,14 @@ Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::LogData(NN<Net::WebServer::WebReque
 			*sptr++ = IO::Path::PATH_SEPERATOR;
 		}
 		sptr = Text::StrInt32(sptr, logDate / 100);
-		IO::Path::CreateDirectory(CSTRP(sbuff, sptr));
+		IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrConcatC(sptr, UTF8STRC("IPC"));
 		sptr = Text::StrInt32(sptr, progId);
 		*sptr++ = '_';
 		sptr = Text::StrInt32(sptr, logDate);
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".log"));
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		fs.Write(Data::ByteArrayR(reqData, dataSize));
 		return me->ResponseJSONStr(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
 	}

@@ -22,7 +22,7 @@ UnsafeArrayOpt<UTF8Char> OCVUtil_TestDataPath(UnsafeArray<UTF8Char> sbuff, Unsaf
 	sptr = Text::StrConcat(sbuff, basePath);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcat(sptr, dataFile);
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::Unknown)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::Unknown)
 	{
 		return sptr;
 	}

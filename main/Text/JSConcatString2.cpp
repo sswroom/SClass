@@ -43,7 +43,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NN<IO::ConsoleWriter> console;
 	NEW_CLASSNN(console, IO::ConsoleWriter());
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, t1), UTF8STRC(" s"));
-	console->WriteLine(CSTRP(sbuff, sptr));
+	console->WriteLine(CSTRZP(sbuff, sptr));
 	console.Delete();
 
 	clk.Delete();

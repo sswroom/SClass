@@ -63,7 +63,7 @@ Optional<Text::String> Crypto::Encrypt::JasyptConfigFile::GetCateValue(NN<Text::
 	}
 }
 
-Optional<Text::String> Crypto::Encrypt::JasyptConfigFile::GetCateValue(Text::CStringNN category, Text::CStringNN name)
+Optional<Text::String> Crypto::Encrypt::JasyptConfigFile::GetCateValue(Text::CStringNZ category, Text::CStringNZ name)
 {
 	UTF8Char sbuff[512];
 	NN<Text::String> s;

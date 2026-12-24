@@ -89,13 +89,13 @@ void __stdcall SSWR::AVIRead::AVIRImageBatchForm::OnColorChg(AnyType userObj, UI
 	Double gvalue = UIntOS2Double(me->hsbGamma->GetPos());
 	UIntOS hdrLev = me->hsbHDRLev->GetPos();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, bvalue), UTF8STRC("%"));
-	me->lblBrightV->SetText(CSTRP(sbuff, sptr));
+	me->lblBrightV->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, cvalue), UTF8STRC("%"));
-	me->lblContrV->SetText(CSTRP(sbuff, sptr));
+	me->lblContrV->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, gvalue), UTF8STRC("%"));
-	me->lblGammaV->SetText(CSTRP(sbuff, sptr));
+	me->lblGammaV->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUIntOS(sbuff, hdrLev);
-	me->lblHDRLevV->SetText(CSTRP(sbuff, sptr));
+	me->lblHDRLevV->SetText(CSTRZP(sbuff, sptr));
 
 	if (!me->initPos)
 	{
@@ -206,7 +206,7 @@ void SSWR::AVIRead::AVIRImageBatchForm::OpenFolder(NN<Text::String> folder)
 	sptr2 = Text::StrConcatC(sptr, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	UIntOS fileCnt = 0;
 	NN<IO::Path::FindFileSession> sess;
-	if (IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		IO::Path::PathType pt;
 		while (IO::Path::FindNextFile(sptr, sess, 0, pt, 0).NotNull())

@@ -48,7 +48,7 @@ void Media::Batch::BatchSaveJPEGSize::ImageOutput(NN<Media::ImageList> imgList, 
 
 	mstm.Clear();
 	this->exporter.SetParamInt32(param, 0, 0);
-	this->exporter.ExportFile(mstm, CSTRP(sbuff, sptr), imgList, param);
+	this->exporter.ExportFile(mstm, CSTRZP(sbuff, sptr), imgList, param);
 	minIndex = 0;
 	minSize = mstm.GetLength();
 	if (minSize > targetSize)
@@ -59,7 +59,7 @@ void Media::Batch::BatchSaveJPEGSize::ImageOutput(NN<Media::ImageList> imgList, 
 	{
 		mstm.Clear();
 		this->exporter.SetParamInt32(param, 0, 100);
-		this->exporter.ExportFile(mstm, CSTRP(sbuff, sptr), imgList, param);
+		this->exporter.ExportFile(mstm, CSTRZP(sbuff, sptr), imgList, param);
 		maxIndex = 100;
 		maxSize = mstm.GetLength();
 		if (maxSize < targetSize)
@@ -85,7 +85,7 @@ void Media::Batch::BatchSaveJPEGSize::ImageOutput(NN<Media::ImageList> imgList, 
 				}
 				mstm.Clear();
 				this->exporter.SetParamInt32(param, 0, currIndex);
-				this->exporter.ExportFile(mstm, CSTRP(sbuff, sptr), imgList, param);
+				this->exporter.ExportFile(mstm, CSTRZP(sbuff, sptr), imgList, param);
 				currSize = mstm.GetLength();
 				if (currSize > targetSize)
 				{
@@ -106,9 +106,9 @@ void Media::Batch::BatchSaveJPEGSize::ImageOutput(NN<Media::ImageList> imgList, 
 	}
 
 	{
-		IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
+		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 		this->exporter.SetParamInt32(param, 0, currIndex);
-		this->exporter.ExportFile(fs, CSTRP(sbuff, sptr), imgList, param);
+		this->exporter.ExportFile(fs, CSTRZP(sbuff, sptr), imgList, param);
 	}
 	this->exporter.DeleteParam(param);
 }

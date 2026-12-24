@@ -2369,7 +2369,7 @@ Optional<IO::ParsedObject> Parser::FileParser::TIFFParser::ParseFileHdr(NN<IO::S
 		{
 			fd->GetShortName().OrEmpty().ConcatTo(fileNameBuff);
 			sptr = IO::Path::ReplaceExt(UARR(fileNameBuff), UTF8STRC("tfw"));
-			if (nnpkgFile->GetItemStmDataNew(CSTRP(fileNameBuff, sptr)).SetTo(pkgFd))
+			if (nnpkgFile->GetItemStmDataNew(CSTRZP(fileNameBuff, sptr)).SetTo(pkgFd))
 			{
 				Text::StringBuilderUTF8 sb;
 				valid = true;
@@ -2414,12 +2414,12 @@ Optional<IO::ParsedObject> Parser::FileParser::TIFFParser::ParseFileHdr(NN<IO::S
 		{
 			fd->GetFullFileName()->ConcatTo(fileNameBuff);
 			sptr = IO::Path::ReplaceExt(UARR(fileNameBuff), UTF8STRC("tfw"));
-			if (IO::Path::GetPathType(CSTRP(fileNameBuff, sptr)) == IO::Path::PathType::File)
+			if (IO::Path::GetPathType(CSTRZP(fileNameBuff, sptr)) == IO::Path::PathType::File)
 			{
 				Text::StringBuilderUTF8 sb;
 				valid = true;
 				{
-					IO::FileStream fs(CSTRP(fileNameBuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
+					IO::FileStream fs(CSTRZP(fileNameBuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 					IO::StreamReader reader(fs, 0);
 					sb.ClearStr();
 					if (!reader.ReadLine(sb, 1024) || !Text::StrToDouble(sb.ToString(), xPxSize))

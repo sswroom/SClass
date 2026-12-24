@@ -47,7 +47,7 @@ namespace IO
 		LastType = CangjieData
 	};
 
-	Text::CStringNN ParserTypeGetName(ParserType pt);
+	Text::CStringZ ParserTypeGetName(ParserType pt);
 
 	class ParsedObject
 	{
@@ -55,7 +55,7 @@ namespace IO
 		NN<Text::String> sourceName;
 
 		ParsedObject(NN<Text::String> sourceName);
-		ParsedObject(const Text::CStringNN &sourceName);
+		ParsedObject(const Text::CStringNZ &sourceName);
 	public:
 		virtual ~ParsedObject();
 
@@ -63,7 +63,7 @@ namespace IO
 		UnsafeArray<UTF8Char> GetSourceName(UnsafeArray<UTF8Char> oriStr) const;
 		NN<Text::String> GetSourceNameObj() const { return this->sourceName; }
 		void SetSourceName(NN<Text::String> sourceName);
-		void SetSourceName(Text::CStringNN sourceName);
+		void SetSourceName(Text::CStringNZ sourceName);
 	};
 }
 

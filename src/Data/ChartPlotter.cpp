@@ -1262,7 +1262,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 	{
 		NN<Int32Axis> iAxis = NN<Int32Axis>::ConvertFrom(xAxis);
 		sptr = Text::StrInt32(sbuff, iAxis->GetMax());
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (xMode == 1)
 		{
 			rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1275,7 +1275,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		xLeng = rotLeng;
 
 		sptr = Text::StrInt32(sbuff, iAxis->GetMin());
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (xMode == 1)
 		{
 			rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1292,7 +1292,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 	{
 		NN<UInt32Axis> iAxis = NN<UInt32Axis>::ConvertFrom(xAxis);
 		sptr = Text::StrUInt32(sbuff, iAxis->GetMax());
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (xMode == 1)
 		{
 			rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1305,7 +1305,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		xLeng = rotLeng;
 
 		sptr = Text::StrUInt32(sbuff, iAxis->GetMin());
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (xMode == 1)
 		{
 			rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1322,7 +1322,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 	{
 		NN<DoubleAxis> dAxis = NN<DoubleAxis>::ConvertFrom(xAxis);
 		sptr = Text::StrDoubleFmt(sbuff, dAxis->GetMax(), UnsafeArray<const Char>::ConvertFrom(this->dblFormat->v));
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (xMode == 1)
 		{
 			rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1335,7 +1335,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		xLeng = rotLeng;
 		
 		sptr = Text::StrDoubleFmt(sbuff, dAxis->GetMin(), UnsafeArray<const Char>::ConvertFrom(this->dblFormat->v));
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (xMode == 1)
 		{
 			rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1358,7 +1358,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		if (dt1.IsSameDay(dt2))
 		{
 			sptr = dt1.ToString(sbuff, UnsafeArray<const Char>::ConvertFrom(this->timeFormat->v));
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			if (xMode == 1)
 			{
 				rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1377,7 +1377,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 			{
 				sptr = dt2.ToString(sbuff, UnsafeArray<const Char>::ConvertFrom(this->timeFormat->v));
 			}
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			if (xMode == 1)
 			{
 				rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1393,7 +1393,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		else
 		{
 			sptr = dt1.ToString(sbuff, UnsafeArray<const Char>::ConvertFrom(this->dateFormat->v));
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			if (xMode == 1)
 			{
 				rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1405,7 +1405,7 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 			}
 			xLeng = rotLeng;
 			sptr = dt1.ToString(sbuff, UnsafeArray<const Char>::ConvertFrom(this->timeFormat->v));
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			if (xMode == 1)
 			{
 				rotLeng = rcSize.x * 0.5 * sRotate + rcSize.y * cRotate;
@@ -1432,13 +1432,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		sptr = Text::StrInt32(sbuff, iAxis->GetMax());
 		if (this->yUnit.SetTo(s))
 			sptr = s->ConcatTo(sptr);
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		y1Leng = rcSize.x;
 
 		sptr = Text::StrInt32(sbuff, iAxis->GetMin());
 		if (this->yUnit.SetTo(s))
 			sptr = s->ConcatTo(sptr);
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (rcSize.x > y1Leng)
 			y1Leng = rcSize.x;
 	}
@@ -1448,13 +1448,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		sptr = Text::StrUInt32(sbuff, iAxis->GetMax());
 		if (this->yUnit.SetTo(s))
 			sptr = s->ConcatTo(sptr);
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		y1Leng = rcSize.x;
 
 		sptr = Text::StrUInt32(sbuff, iAxis->GetMin());
 		if (this->yUnit.SetTo(s))
 			sptr = s->ConcatTo(sptr);
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (rcSize.x > y1Leng)
 			y1Leng = rcSize.x;
 	}
@@ -1464,13 +1464,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		sptr = Text::StrDoubleFmt(sbuff, dAxis->GetMax(), UnsafeArray<const Char>::ConvertFrom(this->dblFormat->v));
 		if (this->yUnit.SetTo(s))
 			sptr = s->ConcatTo(sptr);
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		y1Leng = rcSize.x;
 
 		sptr = Text::StrDoubleFmt(sbuff, dAxis->GetMin(), UnsafeArray<const Char>::ConvertFrom(this->dblFormat->v));
 		if (this->yUnit.SetTo(s))
 			sptr = s->ConcatTo(sptr);
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		if (rcSize.x > y1Leng)
 			y1Leng = rcSize.x;
 	}
@@ -1480,13 +1480,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 		dt1.SetInstant(tAxis->GetMax());
 		dt1.ConvertTimeZoneQHR(this->timeZoneQHR);
 		sptr = dt1.ToString(sbuff, UnsafeArray<const Char>::ConvertFrom(this->dateFormat->v));
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 		y1Leng = rcSize.x;
 
 		dt1.SetInstant(tAxis->GetMin());
 		dt1.ConvertTimeZoneQHR(this->timeZoneQHR);
 		sptr = dt1.ToString(sbuff, UnsafeArray<const Char>::ConvertFrom(this->dateFormat->v));
-		rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));;
+		rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));;
 		if (rcSize.x > y1Leng)
 			y1Leng = rcSize.x;
 	}
@@ -1506,13 +1506,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 			sptr = Text::StrInt32(sbuff, iAxis->GetMax());
 			if (this->yUnit.SetTo(s))
 				sptr = s->ConcatTo(sptr);
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			y2Leng = rcSize.x;
 
 			sptr = Text::StrInt32(sbuff, iAxis->GetMin());
 			if (this->yUnit.SetTo(s))
 				sptr = s->ConcatTo(sptr);
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			if (rcSize.x > y2Leng)
 				y2Leng = rcSize.x;
 
@@ -1525,13 +1525,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 			sptr = Text::StrInt32(sbuff, iAxis->GetMax());
 			if (this->yUnit.SetTo(s))
 				sptr = s->ConcatTo(sptr);
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			y2Leng = rcSize.x;
 
 			sptr = Text::StrInt32(sbuff, iAxis->GetMin());
 			if (this->yUnit.SetTo(s))
 				sptr = s->ConcatTo(sptr);
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			if (rcSize.x > y2Leng)
 				y2Leng = rcSize.x;
 
@@ -1544,13 +1544,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 			sptr = Text::StrDoubleFmt(sbuff, dAxis->GetMax(), UnsafeArray<const Char>::ConvertFrom(this->dblFormat->v));
 			if (this->yUnit.SetTo(s))
 				sptr = s->ConcatTo(sptr);
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			y2Leng = rcSize.x;
 
 			sptr = Text::StrDoubleFmt(sbuff, dAxis->GetMin(), UnsafeArray<const Char>::ConvertFrom(this->dblFormat->v));
 			if (this->yUnit.SetTo(s))
 				sptr = s->ConcatTo(sptr);
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			if (rcSize.x > y2Leng)
 				y2Leng = rcSize.x;
 
@@ -1563,13 +1563,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 			dt1.SetInstant(tAxis->GetMax());
 			dt1.ConvertTimeZoneQHR(this->timeZoneQHR);
 			sptr = dt1.ToString(sbuff, UnsafeArray<const Char>::ConvertFrom(this->dateFormat->v));
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			y2Leng = rcSize.x;
 
 			dt1.SetInstant(tAxis->GetMin());
 			dt1.ConvertTimeZoneQHR(this->timeZoneQHR);
 			sptr = dt1.ToString(sbuff, UnsafeArray<const Char>::ConvertFrom(this->dateFormat->v));
-			rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
+			rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
 			if (rcSize.x > y2Leng)
 				y2Leng = rcSize.x;
 
@@ -1890,13 +1890,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 					sptr = s->ConcatTo(sptr);
 				if (this->refType == RefType::LeftAlign)
 				{
-					rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-					img->DrawString(Math::Coord2DDbl(x + y1Leng, yPos - rcSize.y), CSTRP(sbuff, sptr), fnt, fontBrush);
+					rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+					img->DrawString(Math::Coord2DDbl(x + y1Leng, yPos - rcSize.y), CSTRZP(sbuff, sptr), fnt, fontBrush);
 				}
 				else if (this->refType == RefType::RightAlign)
 				{
-					rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-					img->DrawString(Math::Coord2DDbl(x + width - y2Leng - rcSize.x, yPos - rcSize.y), CSTRP(sbuff, sptr), fnt, fontBrush);
+					rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+					img->DrawString(Math::Coord2DDbl(x + width - y2Leng - rcSize.x, yPos - rcSize.y), CSTRZP(sbuff, sptr), fnt, fontBrush);
 				}
 			}
 		}
@@ -1915,13 +1915,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 					sptr = s->ConcatTo(sptr);
 				if (this->refType == RefType::LeftAlign)
 				{
-					rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-					img->DrawString(Math::Coord2DDbl(x + y1Leng, yPos - rcSize.y), CSTRP(sbuff, sptr), fnt, fontBrush);
+					rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+					img->DrawString(Math::Coord2DDbl(x + y1Leng, yPos - rcSize.y), CSTRZP(sbuff, sptr), fnt, fontBrush);
 				}
 				else if (this->refType == RefType::RightAlign)
 				{
-					rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-					img->DrawString(Math::Coord2DDbl(x + width - y2Leng - rcSize.x, yPos - rcSize.y), CSTRP(sbuff, sptr), fnt, fontBrush);
+					rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+					img->DrawString(Math::Coord2DDbl(x + width - y2Leng - rcSize.x, yPos - rcSize.y), CSTRZP(sbuff, sptr), fnt, fontBrush);
 				}
 			}
 		}
@@ -1941,13 +1941,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 					sptr = s->ConcatTo(sptr);
 				if (this->refType == RefType::LeftAlign)
 				{
-					rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-					img->DrawString(Math::Coord2DDbl(x + y1Leng, yPos - rcSize.y), CSTRP(sbuff, sptr), fnt, fontBrush);
+					rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+					img->DrawString(Math::Coord2DDbl(x + y1Leng, yPos - rcSize.y), CSTRZP(sbuff, sptr), fnt, fontBrush);
 				}
 				else if (this->refType == RefType::RightAlign)
 				{
-					rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-					img->DrawString(Math::Coord2DDbl(x + width - y2Leng - rcSize.x, yPos - rcSize.y), CSTRP(sbuff, sptr), fnt, fontBrush);
+					rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+					img->DrawString(Math::Coord2DDbl(x + width - y2Leng - rcSize.x, yPos - rcSize.y), CSTRZP(sbuff, sptr), fnt, fontBrush);
 				}
 			}
 		}
@@ -1966,13 +1966,13 @@ void Data::ChartPlotter::Plot(NN<Media::DrawImage> img, Double x, Double y, Doub
 					sptr = s->ConcatTo(sptr);
 				if (this->refType == RefType::LeftAlign)
 				{
-					rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-					img->DrawString(Math::Coord2DDbl(x + y1Leng, yPos - rcSize.y), CSTRP(sbuff, sptr), fnt, fontBrush);
+					rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+					img->DrawString(Math::Coord2DDbl(x + y1Leng, yPos - rcSize.y), CSTRZP(sbuff, sptr), fnt, fontBrush);
 				}
 				else if (this->refType == RefType::RightAlign)
 				{
-					rcSize = img->GetTextSize(fnt, CSTRP(sbuff, sptr));
-					img->DrawString(Math::Coord2DDbl(x + width - y2Leng - rcSize.x, yPos - rcSize.y), CSTRP(sbuff, sptr), fnt, fontBrush);
+					rcSize = img->GetTextSize(fnt, CSTRZP(sbuff, sptr));
+					img->DrawString(Math::Coord2DDbl(x + width - y2Leng - rcSize.x, yPos - rcSize.y), CSTRZP(sbuff, sptr), fnt, fontBrush);
 				}
 			}
 		}

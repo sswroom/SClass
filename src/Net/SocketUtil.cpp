@@ -261,7 +261,7 @@ UInt32 Net::SocketUtil::GetIPAddr(UnsafeArray<const WChar> ipName)
 	return *(UInt32*)ip;
 }
 
-UInt32 Net::SocketUtil::GetIPAddr(Text::CStringNN ipName)
+UInt32 Net::SocketUtil::GetIPAddr(Text::CStringNZ ipName)
 {
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sarr[4];
@@ -332,7 +332,7 @@ void Net::SocketUtil::SetAddrInfoV6(NN<AddressInfo> addr, UnsafeArray<const UInt
 }
 
 
-Bool Net::SocketUtil::SetAddrInfo(NN<AddressInfo> addr, Text::CStringNN ipName)
+Bool Net::SocketUtil::SetAddrInfo(NN<AddressInfo> addr, Text::CStringNZ ipName)
 {
 	UTF8Char sbuff[51];
 	UnsafeArray<UTF8Char> sarr[9];

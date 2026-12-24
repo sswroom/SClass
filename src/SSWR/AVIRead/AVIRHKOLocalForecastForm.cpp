@@ -16,11 +16,11 @@ void SSWR::AVIRead::AVIRHKOLocalForecastForm::Reload(Net::HKOWeather::Language l
 	Net::HKOWeather::LocalForecast forecast;
 	Data::Timestamp reqTime = Data::Timestamp::Now();
 	sptr = reqTime.ToStringNoZone(sbuff);
-	this->txtReqTime->SetText(CSTRP(sbuff, sptr));
+	this->txtReqTime->SetText(CSTRZP(sbuff, sptr));
 	if (Net::HKOWeather::GetLocalForecast(this->core->GetTCPClientFactory(), this->ssl, lang, forecast))
 	{
 		sptr = forecast.updateTime.ToStringNoZone(sbuff);
-		this->txtUpdateTime->SetText(CSTRP(sbuff, sptr));
+		this->txtUpdateTime->SetText(CSTRZP(sbuff, sptr));
 		this->txtGeneralSituation->SetText(Text::String::OrEmpty(forecast.generalSituation)->ToCString());
 		this->txtTCInfo->SetText(Text::String::OrEmpty(forecast.tcInfo)->ToCString());
 		this->txtFireDangerWarning->SetText(Text::String::OrEmpty(forecast.fireDangerWarning)->ToCString());

@@ -74,7 +74,7 @@ void __stdcall SSWR::SHPConv::SHPConvMainForm::OnSBrowseClicked(AnyType userObj)
 		UTF8Char sbuff[16];
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrInt32(sbuff, me->LoadShape(ofd->GetFileName()->ToCString(), true));
-		me->txtBlkScale->SetText(CSTRP(sbuff, sptr));
+		me->txtBlkScale->SetText(CSTRZP(sbuff, sptr));
 	}
 	ofd.Delete();
 }
@@ -85,7 +85,7 @@ void __stdcall SSWR::SHPConv::SHPConvMainForm::OnLangSelChg(AnyType userObj)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrIntOS(sbuff, (IntOS)me->lstLang->GetSelectedItem().p);
-	me->txtCodePage->SetText(CSTRP(sbuff, sptr));
+	me->txtCodePage->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::SHPConv::SHPConvMainForm::OnRecordsSelChg(AnyType userObj)
@@ -119,7 +119,7 @@ void __stdcall SSWR::SHPConv::SHPConvMainForm::OnRecordsSelChg(AnyType userObj)
 			sptr = Text::StrConcatC(sptr, UTF8STRC("%>"));
 			i++;
 		}
-		me->txtLabel->SetText(CSTRP(sbuff, sptr));
+		me->txtLabel->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -242,7 +242,7 @@ void __stdcall SSWR::SHPConv::SHPConvMainForm::OnFile(AnyType userObj, Data::Dat
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt32(sbuff, me->LoadShape(files[0]->ToCString(), true));
-	me->txtBlkScale->SetText(CSTRP(sbuff, sptr));
+	me->txtBlkScale->SetText(CSTRZP(sbuff, sptr));
 }
 
 Int32 SSWR::SHPConv::SHPConvMainForm::GroupConvert(Text::CStringNN sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, UIntOS groupCol, Optional<Data::ArrayListArr<const UTF8Char>> outNames, NN<Data::ArrayListNative<UInt32>> dbCols2)
@@ -1151,27 +1151,27 @@ Int32 SSWR::SHPConv::SHPConvMainForm::LoadShape(Text::CStringNN fileName, Bool u
 		if (updateTxt)
 		{
 			sptr = Text::StrInt32(sbuff, ReadMInt32(&buff[24]) * 2);
-			this->txtFileLength->SetText(CSTRP(sbuff, sptr));
+			this->txtFileLength->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, ReadLInt32(&buff[28]));
-			this->txtVersion->SetText(CSTRP(sbuff, sptr));
+			this->txtVersion->SetText(CSTRZP(sbuff, sptr));
 			this->txtShpType->SetText(this->typeName[ReadLInt32(&buff[32])]);
 			sptr = Text::StrDouble(sbuff, xMin);
-			this->txtXMin->SetText(CSTRP(sbuff, sptr));
+			this->txtXMin->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, yMin);
-			this->txtYMin->SetText(CSTRP(sbuff, sptr));
+			this->txtYMin->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, xMax);
-			this->txtXMax->SetText(CSTRP(sbuff, sptr));
+			this->txtXMax->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, yMax);
-			this->txtYMax->SetText(CSTRP(sbuff, sptr));
+			this->txtYMax->SetText(CSTRZP(sbuff, sptr));
 			this->isGrid80 = (xMin >= 180);
 			sptr = Text::StrDouble(sbuff, ReadLDouble(&buff[68]));
-			this->txtZMin->SetText(CSTRP(sbuff, sptr));
+			this->txtZMin->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ReadLDouble(&buff[76]));
-			this->txtZMax->SetText(CSTRP(sbuff, sptr));
+			this->txtZMax->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ReadLDouble(&buff[84]));
-			this->txtMMin->SetText(CSTRP(sbuff, sptr));
+			this->txtMMin->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, ReadLDouble(&buff[92]));
-			this->txtMMax->SetText(CSTRP(sbuff, sptr));
+			this->txtMMax->SetText(CSTRZP(sbuff, sptr));
 			this->txtSource->SetText(fileName);
 			this->ClearFilter();
 			this->btnConvert->SetEnabled(true);
@@ -1186,7 +1186,7 @@ Int32 SSWR::SHPConv::SHPConvMainForm::LoadShape(Text::CStringNN fileName, Bool u
 	sptr = Text::StrConcatC(&sbuff[i + 1], UTF8STRC("dbf"));
 
 	{
-		IO::StmData::FileData fd(CSTRP(sbuff, sptr), false);
+		IO::StmData::FileData fd(CSTRZP(sbuff, sptr), false);
 		DB::DBFFile dbf(fd, (UInt32)(UIntOS)this->lstLang->GetSelectedItem().p);
 		if (!dbf.IsError())
 		{
@@ -1197,12 +1197,12 @@ Int32 SSWR::SHPConv::SHPConvMainForm::LoadShape(Text::CStringNN fileName, Bool u
 			{
 				sbuff[0] = 0;
 				sptr = dbf.GetColumnName(dbOfst, sbuff).Or(sbuff);
-				this->lstRecords->AddItem(CSTRP(sbuff, sptr), 0);
+				this->lstRecords->AddItem(CSTRZP(sbuff, sptr), 0);
 				dbOfst++;
 			}
 			dbRecCnt = dbf.GetRowCnt();
 			sptr = Text::StrUIntOS(sbuff, dbRecCnt);
-			this->txtRecCnt->SetText(CSTRP(sbuff, sptr));
+			this->txtRecCnt->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 
@@ -1532,7 +1532,7 @@ SSWR::SHPConv::SHPConvMainForm::SHPConvMainForm(Optional<UI::GUIClientControl> p
 		else
 		{
 			sptr = Text::EncodingFactory::GetDotNetName(sbuff, cp);
-			k = this->lstLang->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)cp);
+			k = this->lstLang->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)cp);
 			if (cp == sysCP)
 			{
 				this->lstLang->SetSelectedIndex(k);
@@ -1575,7 +1575,7 @@ void SSWR::SHPConv::SHPConvMainForm::ProgressUpdate(UInt64 currCount, UInt64 new
 	sptr = Text::StrUInt64(sptr, this->totalVal);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(" ("));
 	sptr = Text::StrUInt32(sptr, (UInt32)(currCount * 100 / totalVal));
-	this->lblProgress->SetText(CSTRP(sbuff, sptr));
+	this->lblProgress->SetText(CSTRZP(sbuff, sptr));
 	this->ui->ProcessMessages();
 }
 

@@ -1035,7 +1035,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PCapngFileAnalyse::GetFr
 				Net::SocketUtil::AddressInfo addr;
 				Net::SocketUtil::SetAddrInfoV6(addr, &this->packetBuff[i + 4], 0);
 				sptr = Text::StrUInt16(Text::StrConcatC(Net::SocketUtil::GetAddrName(sbuff, addr).Or(sbuff), UTF8STRC("/")), this->packetBuff[i + 20]);
-				frame->AddField(i + 4, 17, CSTR("IPv6 Address"), CSTRP(sbuff, sptr));
+				frame->AddField(i + 4, 17, CSTR("IPv6 Address"), CSTRZP(sbuff, sptr));
 			}
 			else if (optCode == 6)
 			{
@@ -1059,7 +1059,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PCapngFileAnalyse::GetFr
 					speed = ReadLInt64(&this->packetBuff[i + 4]);
 				}
 				sptr = Text::StrConcatC(Text::StrInt64(sbuff, speed), UTF8STRC("bps"));
-				frame->AddField(i + 4, 8, CSTR("Speed"), CSTRP(sbuff, sptr));
+				frame->AddField(i + 4, 8, CSTR("Speed"), CSTRZP(sbuff, sptr));
 			}
 			else if (optCode == 9)
 			{
@@ -1110,7 +1110,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PCapngFileAnalyse::GetFr
 					tsOffset = ReadLInt64(&this->packetBuff[i + 4]);
 				}
 				sptr = Text::StrConcatC(Text::StrInt64(sbuff, tsOffset), UTF8STRC("sec."));
-				frame->AddField(i + 4, 8, CSTR("TS Offset"), CSTRP(sbuff, sptr));
+				frame->AddField(i + 4, 8, CSTR("TS Offset"), CSTRZP(sbuff, sptr));
 			}
 			else if (optCode == 15)
 			{
@@ -1162,7 +1162,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PCapngFileAnalyse::GetFr
 		SetTime(dt, ts, block->timeResol);
 		dt.ToLocalTime();
 		sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-		frame->AddField(12, 8, CSTR("Time"), CSTRP(sbuff, sptr));
+		frame->AddField(12, 8, CSTR("Time"), CSTRZP(sbuff, sptr));
 		frame->AddUInt(20, 4, CSTR("Captured Packet Length"), capPSize);
 		frame->AddUInt(24, 4, CSTR("Original Packet Length"), oriPSize);
 		UInt32 i;
@@ -1263,7 +1263,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PCapngFileAnalyse::GetFr
 		SetTime(dt, ts, block->timeResol);
 		dt.ToLocalTime();
 		sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-		frame->AddField(12, 8, CSTR("Time"), CSTRP(sbuff, sptr));
+		frame->AddField(12, 8, CSTR("Time"), CSTRZP(sbuff, sptr));
 		UInt16 optCode;
 		UInt16 optLeng;
 		UInt32 i = 20;
@@ -1307,7 +1307,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PCapngFileAnalyse::GetFr
 				SetTime(dt, ts, block->timeResol);
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				frame->AddField(i + 4, 8, CSTR("Start Time"), CSTRP(sbuff, sptr));
+				frame->AddField(i + 4, 8, CSTR("Start Time"), CSTRZP(sbuff, sptr));
 			}
 			else if (optCode == 3)
 			{
@@ -1322,7 +1322,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::PCapngFileAnalyse::GetFr
 				SetTime(dt, ts, block->timeResol);
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				frame->AddField(i + 4, 8, CSTR("End Time"), CSTRP(sbuff, sptr));
+				frame->AddField(i + 4, 8, CSTR("End Time"), CSTRZP(sbuff, sptr));
 			}
 			else if (optCode == 4)
 			{

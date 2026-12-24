@@ -152,7 +152,7 @@ UnsafeArrayOpt<UTF8Char> Map::GoogleMap::GoogleWSSearcherJSON::SearchName(Unsafe
 		sptr = s->ConcatTo(sptr);
 	}
 
-	cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
+	cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTRZP(url, sptr), Net::WebUtil::RequestMethod::HTTP_GET, true);
 	if (!cli->IsError())
 	{
 		if (lang.SetTo(nnlang))
@@ -231,7 +231,7 @@ UnsafeArrayOpt<UTF8Char> Map::GoogleMap::GoogleWSSearcherJSON::SearchName(Unsafe
 								sptr = Text::StrConcatC(url, UTF8STRC("Google JSON Status "));
 								sptr = jstr->GetValue()->ConcatTo(sptr);
 								sptr = Text::StrConcatC(sptr, UTF8STRC(" Error"));
-								errWriter->WriteLine(CSTRP(url, sptr));
+								errWriter->WriteLine(CSTRZP(url, sptr));
 								this->lastIsError = 1;
 							}
 						}
@@ -259,11 +259,11 @@ UnsafeArrayOpt<UTF8Char> Map::GoogleMap::GoogleWSSearcherJSON::SearchName(Unsafe
 		}
 		else
 		{
-			errWriter->WriteLine(CSTRP(url, sptr));
+			errWriter->WriteLine(CSTRZP(url, sptr));
 			sptr = Text::StrConcatC(url, UTF8STRC("Google HTTP "));
 			sptr = Text::StrInt32(sptr, status);
 			sptr = Text::StrConcatC(sptr, UTF8STRC(" Error"));
-			errWriter->WriteLine(CSTRP(url, sptr));
+			errWriter->WriteLine(CSTRZP(url, sptr));
 			*buff = 0;
 			this->lastIsError = 1;
 		}

@@ -163,7 +163,7 @@ Bool Crypto::Encrypt::RSACipher::MGF1(UnsafeArray<UInt8> destBuff, UnsafeArray<c
 	return true;
 }
 
-Text::CStringNN Crypto::Encrypt::RSACipher::PaddingGetName(Padding rsaPadding)
+Text::CStringZ Crypto::Encrypt::RSACipher::PaddingGetName(Padding rsaPadding)
 {
 	switch (rsaPadding)
 	{

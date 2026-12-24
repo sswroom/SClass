@@ -175,7 +175,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MDBFileAnalyse::GetFrame
 				Text::XLSUtil::Number2Date(dt, ddays);
 				dt.ToLocalTime();
 				sptr = Text::StrConcatC(dt.ToString(Text::StrConcatC(Text::StrDouble(sbuff, ddays), UTF8STRC(" (")), "yyyy-MM-dd HH:mm:ss.fff"), UTF8STRC(")"));
-				frame->AddField(24 + 0x5A, 8, CSTR("Creation date"), CSTRP(sbuff, sptr));
+				frame->AddField(24 + 0x5A, 8, CSTR("Creation date"), CSTRZP(sbuff, sptr));
 				frame->AddHexBuff(24 + 0x62, 28, CSTR("Unknown"), &decBuff[0x62], true);
 			}
 			else
@@ -198,14 +198,14 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MDBFileAnalyse::GetFrame
 				WriteLUInt32(&decBuff[0x4E], ReadLUInt32(&decBuff[0x4E]) ^ ndays);
 				sptr = Text::StrUTF16_UTF8C(sbuff, (const UTF16Char*)&decBuff[0x2A], 20);
 				sptr[0] = 0;
-				frame->AddField(24 + 0x2A, 40, CSTR("Database Password"), CSTRP(sbuff, sptr));
+				frame->AddField(24 + 0x2A, 40, CSTR("Database Password"), CSTRZP(sbuff, sptr));
 				frame->AddHex32(24 + 0x52, CSTR("Unknown"), ReadLUInt32(&decBuff[0x52]));
 				frame->AddUInt(24 + 0x56, 4, CSTR("System Collation"), ReadLUInt32(&decBuff[0x56]));
 				Data::DateTime dt;
 				Text::XLSUtil::Number2Date(dt, ddays);
 				dt.ToLocalTime();
 				sptr = Text::StrConcatC(dt.ToString(Text::StrConcatC(Text::StrDouble(sbuff, ddays), UTF8STRC(" (")), "yyyy-MM-dd HH:mm:ss.fff"), UTF8STRC(")"));
-				frame->AddField(24 + 0x5A, 8, CSTR("Creation date"), CSTRP(sbuff, sptr));
+				frame->AddField(24 + 0x5A, 8, CSTR("Creation date"), CSTRZP(sbuff, sptr));
 				frame->AddHexBuff(24 + 0x62, 30, CSTR("Unknown"), &decBuff[0x62], true);
 
 				frame->AddUInt(152, 4, CSTR("Unknown"), ReadLUInt32(&packBuff[152]));
@@ -234,10 +234,10 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MDBFileAnalyse::GetFrame
 				{
 					sptr = Text::StrConcatC(sptr, UTF8STRC(" (deleted)"));
 				}
-				frame->AddField(14 + i * 2, 2, CSTR("Record Offset"), CSTRP(sbuff, sptr));
+				frame->AddField(14 + i * 2, 2, CSTR("Record Offset"), CSTRZP(sbuff, sptr));
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Record ")), i);
 				thisOfst &= 0xfff;
-				frame->AddHexBuff(thisOfst, lastOfst - thisOfst, CSTRP(sbuff, sptr), &packBuff[thisOfst], true);
+				frame->AddHexBuff(thisOfst, lastOfst - thisOfst, CSTRZP(sbuff, sptr), &packBuff[thisOfst], true);
 				lastOfst = thisOfst;
 				i++;
 			}
@@ -310,11 +310,11 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MDBFileAnalyse::GetFrame
 			{
 				UIntOS colSize = ReadLUInt16(&packBuff[ofst]);
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Column Name Size ")), i);
-				frame->AddUInt(ofst, 2, CSTRP(sbuff, sptr), colSize);
+				frame->AddUInt(ofst, 2, CSTRZP(sbuff, sptr), colSize);
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Column Name ")), i);
 				sptr2 = Text::StrUTF16_UTF8C(sbuff2, (const UTF16Char*)&packBuff[ofst + 2], colSize >> 1);
 				sptr2[0] = 0;
-				frame->AddField(ofst + 2, colSize, CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				frame->AddField(ofst + 2, colSize, CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 				ofst += 2 + colSize;
 				i++;
 			}
@@ -372,11 +372,11 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MDBFileAnalyse::GetFrame
 			{
 				UIntOS colSize = ReadLUInt16(&packBuff[ofst]);
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Index Name Size ")), i);
-				frame->AddUInt(ofst, 2, CSTRP(sbuff, sptr), colSize);
+				frame->AddUInt(ofst, 2, CSTRZP(sbuff, sptr), colSize);
 				sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("Index Name ")), i);
 				sptr2 = Text::StrUTF16_UTF8C(sbuff2, (const UTF16Char*)&packBuff[ofst + 2], colSize >> 1);
 				sptr2[0] = 0;
-				frame->AddField(ofst + 2, colSize, CSTRP(sbuff, sptr), CSTRP(sbuff2, sptr2));
+				frame->AddField(ofst + 2, colSize, CSTRZP(sbuff, sptr), CSTRZP(sbuff2, sptr2));
 				ofst += 2 + colSize;
 				i++;
 			}

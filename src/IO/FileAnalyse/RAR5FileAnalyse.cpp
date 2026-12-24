@@ -782,7 +782,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::RAR5FileAnalyse::GetFram
 							nextPtr2 = packPtr + 8;
 						}
 						sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-						frame->AddField((UIntOS)(packPtr - packBuff), (UIntOS)(nextPtr2 - packPtr), CSTR("mtime"), CSTRP(sbuff, sptr));
+						frame->AddField((UIntOS)(packPtr - packBuff), (UIntOS)(nextPtr2 - packPtr), CSTR("mtime"), CSTRZP(sbuff, sptr));
 						packPtr = nextPtr2;
 					}
 					if (headerFlags & 4)
@@ -798,7 +798,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::RAR5FileAnalyse::GetFram
 							nextPtr2 = packPtr + 8;
 						}
 						sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-						frame->AddField((UIntOS)(packPtr - packBuff), (UIntOS)(nextPtr2 - packPtr), CSTR("ctime"), CSTRP(sbuff, sptr));
+						frame->AddField((UIntOS)(packPtr - packBuff), (UIntOS)(nextPtr2 - packPtr), CSTR("ctime"), CSTRZP(sbuff, sptr));
 						packPtr = nextPtr2;
 					}
 					if (headerFlags & 8)
@@ -814,7 +814,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::RAR5FileAnalyse::GetFram
 							nextPtr2 = packPtr + 8;
 						}
 						sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-						frame->AddField((UIntOS)(packPtr - packBuff), (UIntOS)(nextPtr2 - packPtr), CSTR("atime"), CSTRP(sbuff, sptr));
+						frame->AddField((UIntOS)(packPtr - packBuff), (UIntOS)(nextPtr2 - packPtr), CSTR("atime"), CSTRZP(sbuff, sptr));
 						packPtr = nextPtr2;
 					}
 				}

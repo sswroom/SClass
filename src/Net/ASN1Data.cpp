@@ -8,7 +8,7 @@ Net::ASN1Data::ASN1Data(NN<Text::String> sourceName, Data::ByteArrayR buff) : IO
 	this->buff.CopyFrom(buff);
 }
 
-Net::ASN1Data::ASN1Data(Text::CStringNN sourceName, Data::ByteArrayR buff) : IO::ParsedObject(sourceName), buff(buff.GetSize())
+Net::ASN1Data::ASN1Data(Text::CStringNZ sourceName, Data::ByteArrayR buff) : IO::ParsedObject(sourceName), buff(buff.GetSize())
 {
 	this->buff.CopyFrom(buff);
 }

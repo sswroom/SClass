@@ -255,7 +255,7 @@ void Net::WiFiCapturer::StoreStatus()
 	sptr = Text::StrConcatC(sptr, UTF8STRC(".txt"));
 
 	Sync::MutexUsage mutUsage(this->logMut);
-	if (this->wifiLog.StoreFile(CSTRP(sbuff, sptr)))
+	if (this->wifiLog.StoreFile(CSTRZP(sbuff, sptr)))
 	{
 		UnsafeArray<const UTF8Char> lastFileName;
 		if (this->lastFileName.SetTo(lastFileName))

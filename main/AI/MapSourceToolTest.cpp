@@ -120,7 +120,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	uuid.ToString(id);
 	UTF8Char path[512];
 	UnsafeArray<UTF8Char> end = IO::Path::GetTempFile(path, id, 36);
-	Text::CStringNN fileName = CSTRP(path, end);
+	Text::CStringNN fileName = CSTRZP(path, end);
 	Bool ok = WriteFile(fileName, CSTR("[{\"name\":\"roads\",\"description\":\"Roads\",\"type\":\"WMS\",\"url\":\"https://example.com/wms?layers=roads\",\"cql\":\"active=1\"},{\"name\":\"base\",\"type\":\"ESRIMapServer\",\"url\":\"https://example.com/MapServer\"}]"));
 	if (ok)
 		ok = TestTool(fileName);

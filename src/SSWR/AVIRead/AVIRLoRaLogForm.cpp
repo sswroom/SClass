@@ -230,25 +230,25 @@ void SSWR::AVIRead::AVIRLoRaLogForm::ShowLog(Text::CString gateway)
 				{
 					buffSize = b64.DecodeBin(data->ToCString(), buff);
 					sptr = logEntry->ts.ToStringNoZone(sbuff);
-					UIntOS k = this->lvLog->AddItem(CSTRP(sbuff, sptr), logEntry);
+					UIntOS k = this->lvLog->AddItem(CSTRZP(sbuff, sptr), logEntry);
 					this->lvLog->SetSubItem(k, 1, logEntry->frServer?CSTR("Yes"):CSTR("No"));
 					sptr = Text::StrHexBytes(sbuff, logEntry->gwEUI, 8, 0);
-					this->lvLog->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+					this->lvLog->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 					this->lvLog->SetSubItem(k, 3, logEntry->push?CSTR("Yes"):CSTR("No"));
 					sptr = Text::StrUInt32(sbuff, logEntry->token);
-					this->lvLog->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+					this->lvLog->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 					if (buffSize >= 5)
 					{
 						UInt8 msgType = buff[0] >> 5;
 						UInt32 mic = ReadMUInt32(&buff[buffSize - 4]);
 						sptr = Text::StrHexVal32(sbuff, mic);
-						this->lvLog->SetSubItem(k, 7, CSTRP(sbuff, sptr));
+						this->lvLog->SetSubItem(k, 7, CSTRZP(sbuff, sptr));
 						if (msgType >= 2 && msgType <= 5)
 						{
 							UInt32 devAddr = ReadLUInt32(&buff[1]);
 							sptr = Text::StrHexVal32(sbuff, devAddr);
 
-							this->lvLog->SetSubItem(k, 5, CSTRP(sbuff, sptr));
+							this->lvLog->SetSubItem(k, 5, CSTRZP(sbuff, sptr));
 
 							NN<Net::LoRaGWUtil::LoRaDevInfo> dev;
 							if (this->devMap.Get(devAddr).SetTo(dev))
@@ -263,9 +263,9 @@ void SSWR::AVIRead::AVIRLoRaLogForm::ShowLog(Text::CString gateway)
 									devAddr = Net::LoRaGWUtil::MACPayloadDetail(sb, this->devMap, false, buff + 1, buffSize - 5, fCnt);
 									Net::LoRaGWUtil::CalcMIC(calcMIC, devAddr, fCnt, false, dev->nwkSKey, buff, buffSize - 4);
 									sptr = Text::StrHexBytes(sbuff, calcMIC, 4, 0);
-									this->lvLog->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+									this->lvLog->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 									sptr = Text::StrUInt32(sbuff, fCnt);
-									this->lvLog->SetSubItem(k, 9, CSTRP(sbuff, sptr));
+									this->lvLog->SetSubItem(k, 9, CSTRZP(sbuff, sptr));
 									if (ReadMUInt32(calcMIC) != mic)
 									{
 										while (l < 8)
@@ -275,9 +275,9 @@ void SSWR::AVIRead::AVIRLoRaLogForm::ShowLog(Text::CString gateway)
 											if (ReadMUInt32(calcMIC) == mic)
 											{
 												sptr = Text::StrHexBytes(sbuff, calcMIC, 4, 0);
-												this->lvLog->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+												this->lvLog->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 												sptr = Text::StrUInt32(sbuff, fCnt);
-												this->lvLog->SetSubItem(k, 9, CSTRP(sbuff, sptr));
+												this->lvLog->SetSubItem(k, 9, CSTRZP(sbuff, sptr));
 												break;
 											}
 											l++;
@@ -289,9 +289,9 @@ void SSWR::AVIRead::AVIRLoRaLogForm::ShowLog(Text::CString gateway)
 									devAddr = Net::LoRaGWUtil::MACPayloadDetail(sb, this->devMap, true, buff + 1, buffSize - 5, fCnt);
 									Net::LoRaGWUtil::CalcMIC(calcMIC, devAddr, fCnt, true, dev->nwkSKey, buff, buffSize - 4);
 									sptr = Text::StrHexBytes(sbuff, calcMIC, 4, 0);
-									this->lvLog->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+									this->lvLog->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 									sptr = Text::StrUInt32(sbuff, fCnt);
-									this->lvLog->SetSubItem(k, 9, CSTRP(sbuff, sptr));
+									this->lvLog->SetSubItem(k, 9, CSTRZP(sbuff, sptr));
 									if (ReadMUInt32(calcMIC) != mic)
 									{
 										while (l < 8)
@@ -301,9 +301,9 @@ void SSWR::AVIRead::AVIRLoRaLogForm::ShowLog(Text::CString gateway)
 											if (ReadMUInt32(calcMIC) == mic)
 											{
 												sptr = Text::StrHexBytes(sbuff, calcMIC, 4, 0);
-												this->lvLog->SetSubItem(k, 8, CSTRP(sbuff, sptr));
+												this->lvLog->SetSubItem(k, 8, CSTRZP(sbuff, sptr));
 												sptr = Text::StrUInt32(sbuff, fCnt);
-												this->lvLog->SetSubItem(k, 9, CSTRP(sbuff, sptr));
+												this->lvLog->SetSubItem(k, 9, CSTRZP(sbuff, sptr));
 												break;
 											}
 											l++;

@@ -158,10 +158,10 @@ Optional<Map::ESRI::FileGDBTable> Map::ESRI::FileGDBDir::GetTable(Text::CStringN
 	NN<FileGDBTable> innerTable;
 	sptr = Text::StrConcatC(Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("a")), (UInt32)id), UTF8STRC(".gdbtablx"));
 	sptr = Text::StrToLowerC(sbuff, sbuff, (UIntOS)(sptr - sbuff));
-	indexFD = this->pkg->GetItemStmDataNew(CSTRP(sbuff, sptr));
+	indexFD = this->pkg->GetItemStmDataNew(CSTRZP(sbuff, sptr));
 	sptr = Text::StrConcatC(Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("a")), (UInt32)id), UTF8STRC(".gdbtable"));
 	sptr = Text::StrToLowerC(sbuff, sbuff, (UIntOS)(sptr - sbuff));
-	if (pkg->GetItemStmDataNew(CSTRP(sbuff, sptr)).SetTo(tableFD))
+	if (pkg->GetItemStmDataNew(CSTRZP(sbuff, sptr)).SetTo(tableFD))
 	{
 		NEW_CLASSNN(innerTable, FileGDBTable(name, tableFD, indexFD, prjParser));
 		tableFD.Delete();

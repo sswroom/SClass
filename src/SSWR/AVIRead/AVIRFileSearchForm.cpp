@@ -105,7 +105,7 @@ void SSWR::AVIRead::AVIRFileSearchForm::FindDir(UnsafeArray<UTF8Char> dir, Unsaf
 		*dirEnd++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(dirEnd, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
 	NN<IO::Path::FindFileSession> sess;
-	if (!IO::Path::FindFile(CSTRP(dir, sptr)).SetTo(sess))
+	if (!IO::Path::FindFile(CSTRZP(dir, sptr)).SetTo(sess))
 		return;
 
 	UInt8 *fileBuff = 0;
@@ -129,7 +129,7 @@ void SSWR::AVIRead::AVIRFileSearchForm::FindDir(UnsafeArray<UTF8Char> dir, Unsaf
 				fileBuff = MemAlloc(UInt8, FILEBUFFSIZE);
 			matchCount = 0;
 			fileBuffSize = 0;
-			IO::FileStream fs(CSTRP(dir, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(dir, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			while (true)
 			{
 				readSize = fs.Read(Data::ByteArray(&fileBuff[fileBuffSize], FILEBUFFSIZE - fileBuffSize));
@@ -163,7 +163,7 @@ void SSWR::AVIRead::AVIRFileSearchForm::FindDir(UnsafeArray<UTF8Char> dir, Unsaf
 				NN<Text::String> s = Text::String::NewP(dir, sptr);
 				i = this->lvFiles->AddItem(s, s.Ptr());
 				sptr = Text::StrUIntOS(dirEnd, matchCount);
-				this->lvFiles->SetSubItem(i, 1, CSTRP(dirEnd, sptr));
+				this->lvFiles->SetSubItem(i, 1, CSTRZP(dirEnd, sptr));
 				this->fileList.Add(s);
 			}
 		}

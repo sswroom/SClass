@@ -180,17 +180,17 @@ void __stdcall SSWR::AVIRead::AVIRHTTPTestForm::OnTimerTick(AnyType userObj)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrUInt32(sbuff, me->connLeftCnt);
-	me->txtConnLeftCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtConnLeftCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, me->threadCurrCnt);
-	me->txtThreadCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtThreadCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, me->connCnt);
-	me->txtSuccCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtSuccCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt32(sbuff, me->failCnt);
-	me->txtFailCnt->SetText(CSTRP(sbuff, sptr));
+	me->txtFailCnt->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, me->t);
-	me->txtTimeUsed->SetText(CSTRP(sbuff, sptr));
+	me->txtTimeUsed->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrUInt64(sbuff, me->totalSize);
-	me->txtTotalSize->SetText(CSTRP(sbuff, sptr));
+	me->txtTotalSize->SetText(CSTRZP(sbuff, sptr));
 	if (me->t <= 0 || me->connSteps.GetCount() == 0)
 	{
 		me->txtReqPerSec->SetText(CSTR("0"));
@@ -199,9 +199,9 @@ void __stdcall SSWR::AVIRead::AVIRHTTPTestForm::OnTimerTick(AnyType userObj)
 	else
 	{
 		sptr = Text::StrDouble(sbuff, me->connCnt / me->t / (Double)me->connSteps.GetCount());
-		me->txtReqPerSec->SetText(CSTRP(sbuff, sptr));
+		me->txtReqPerSec->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, (Double)me->totalSize / me->t);
-		me->txtDataRate->SetText(CSTRP(sbuff, sptr));
+		me->txtDataRate->SetText(CSTRZP(sbuff, sptr));
 	}
 }
 

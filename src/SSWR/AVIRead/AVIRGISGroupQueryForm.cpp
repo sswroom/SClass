@@ -283,13 +283,13 @@ void SSWR::AVIRead::AVIRGISGroupQueryForm::SetQueryItem(UIntOS index)
 	this->txtShapeArea->SetText(sb.ToCString());
 
 	sptr = Text::StrDouble(sbuff, bounds.min.x);
-	this->txtMinX->SetText(CSTRP(sbuff, sptr));
+	this->txtMinX->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, bounds.min.y);
-	this->txtMinY->SetText(CSTRP(sbuff, sptr));
+	this->txtMinY->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, bounds.max.x);
-	this->txtMaxX->SetText(CSTRP(sbuff, sptr));
+	this->txtMaxX->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrDouble(sbuff, bounds.max.y);
-	this->txtMaxY->SetText(CSTRP(sbuff, sptr));*/
+	this->txtMaxY->SetText(CSTRZP(sbuff, sptr));*/
 }
 
 SSWR::AVIRead::AVIRGISGroupQueryForm::AVIRGISGroupQueryForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<AVIRMapNavigator> navi, NN<Map::MapEnv> env, Optional<Map::MapEnv::GroupItem> group) : UI::GUIForm(parent, 416, 408, ui)

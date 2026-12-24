@@ -84,7 +84,7 @@ void SSWR::AVIRead::AVIRMediaForm::UpdateStreamList()
 				Text::StrConcatC(sptr, UTF8STRC("(A)"));
 			}
 			sptr = medSource->GetSourceName(sptr).Or(sptr);
-			this->lbFiles->AddItem(CSTRP(sbuff, sptr), medSource);
+			this->lbFiles->AddItem(CSTRZP(sbuff, sptr), medSource);
 		}
 		i++;
 	}
@@ -114,7 +114,7 @@ void SSWR::AVIRead::AVIRMediaForm::UpdateChapters()
 				sptr = Text::StrInt32(sptr, (Int32)j + 1);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(" "));
 				sptr = Text::String::OrEmpty(currChapters->GetChapterName(j))->ConcatTo(sptr);
-				this->mnuChapters->AddItem(CSTRP(sbuff, sptr), (UInt16)(MNU_PB_CHAPTERS + j), UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+				this->mnuChapters->AddItem(CSTRZP(sbuff, sptr), (UInt16)(MNU_PB_CHAPTERS + j), UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
 				j++;
 			}
 		}
@@ -263,7 +263,7 @@ Bool __stdcall SSWR::AVIRead::AVIRMediaForm::OnFrameTime(Data::Duration frameTim
 	UnsafeArray<UTF8Char> sptr;
 	NN<IO::Writer> writer = userData.GetNN<IO::Writer>();
 	sptr = Text::StrInt64(sbuff, frameTime.GetTotalMS());
-	writer->WriteLine(CSTRP(sbuff, sptr));
+	writer->WriteLine(CSTRZP(sbuff, sptr));
 	return true;
 }
 
@@ -330,7 +330,7 @@ SSWR::AVIRead::AVIRMediaForm::AVIRMediaForm(Optional<UI::GUIClientControl> paren
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = mediaFile->GetSourceNameObj()->ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("Media Form - ")));
-	this->SetText(CSTRP(sbuff, sptr));
+	this->SetText(CSTRZP(sbuff, sptr));
 
 	this->core = core;
 	this->colorSess = this->core->GetColorManager()->CreateSess(this->GetHMonitor());
@@ -615,7 +615,7 @@ void SSWR::AVIRead::AVIRMediaForm::EventMenuClicked(UInt16 cmdId)
 					while (i < j)
 					{
 						sptr = Text::StrInt64(sbuff, video->GetFrameTime(i).GetTotalMS());
-						writer.WriteLine(CSTRP(sbuff, sptr));
+						writer.WriteLine(CSTRZP(sbuff, sptr));
 						i++;
 					}
 				}
@@ -653,7 +653,7 @@ void SSWR::AVIRead::AVIRMediaForm::EventMenuClicked(UInt16 cmdId)
 					this->core->GetDrawEngine()->DeleteImage(img);
 					sbuff[0] = 0;
 					sptr = audio->GetSourceName(sbuff).Or(sbuff);
-					NEW_CLASSNN(imgList, Media::ImageList(CSTRP(sbuff, sptr)));
+					NEW_CLASSNN(imgList, Media::ImageList(CSTRZP(sbuff, sptr)));
 					imgList->AddImage(simg, 0);
 					this->core->OpenObject(imgList);
 				}

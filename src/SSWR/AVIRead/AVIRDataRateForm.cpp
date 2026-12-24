@@ -79,9 +79,9 @@ SSWR::AVIRead::AVIRDataRateForm::AVIRDataRateForm(Optional<UI::GUIClientControl>
 		if (this->dataRate->GetItem(i).SetTo(stat))
 		{
 			sptr = Data::Timestamp::FromEpochSec(stat->sec, Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff);
-			k = this->lvDataRates->AddItem(CSTRP(sbuff, sptr), 0);
+			k = this->lvDataRates->AddItem(CSTRZP(sbuff, sptr), 0);
 			sptr = Text::StrUInt64(sbuff, stat->dataSize);
-			this->lvDataRates->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvDataRates->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}

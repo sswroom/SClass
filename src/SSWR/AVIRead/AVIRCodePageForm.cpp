@@ -63,7 +63,7 @@ SSWR::AVIRead::AVIRCodePageForm::AVIRCodePageForm(Optional<UI::GUIClientControl>
 	{
 		codePage = codePages.GetItem(i);
 		sptr = Text::EncodingFactory::GetName(Text::StrConcatC(Text::StrUInt32(sbuff, codePage), UTF8STRC(" ")), codePage);
-		ind = this->lbCodePages->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)codePage);
+		ind = this->lbCodePages->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)codePage);
 		if (codePage == currCodePage)
 		{
 			this->lbCodePages->SetSelectedIndex(ind);

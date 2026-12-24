@@ -31,7 +31,7 @@ SSWR::SHPConv::SHPConvDBFViewForm::SHPConvDBFViewForm(Optional<UI::GUIClientCont
 	{
 		sbuff[0] = 0;
 		sptr = dbf->GetColumnName(i, sbuff).Or(sbuff);
-		this->lvDBF->AddColumn(CSTRP(sbuff, sptr), 60);
+		this->lvDBF->AddColumn(CSTRZP(sbuff, sptr), 60);
 		i += 1;
 	}
 

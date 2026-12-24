@@ -22,7 +22,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonProfileChg(AnyType user
 			me->txtMonTran->SetText(Media::CS::TransferTypeGetName(rgbParam->monProfile.GetRTranParamRead()->GetTranType()));
 			me->txtMonPrimaries->SetText(Media::ColorProfile::ColorTypeGetName(rgbParam->monProfile.GetPrimariesRead()->colorType));
 			sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetRTranParamRead()->GetGamma());
-			me->txtMonRGBGamma->SetText(CSTRP(sbuff, sptr));
+			me->txtMonRGBGamma->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -31,7 +31,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonProfileChg(AnyType user
 			me->txtMonTran->SetText(Media::CS::TransferTypeGetName(rgbParam->monProfile.GetRTranParamRead()->GetTranType()));
 			me->txtMonPrimaries->SetText(Media::ColorProfile::ColorTypeGetName(rgbParam->monProfile.GetPrimariesRead()->colorType));
 			sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetRTranParamRead()->GetGamma());
-			me->txtMonRGBGamma->SetText(CSTRP(sbuff, sptr));
+			me->txtMonRGBGamma->SetText(CSTRZP(sbuff, sptr));
 		}
 	}
 }
@@ -50,7 +50,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonProfileClicked(AnyType 
 		sptr = Media::ICCProfile::GetProfilePath(sbuff);
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		*sptr = 0;
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 		if (dlg->ShowDialog(me->GetHandle()))
 		{
 			NN<Text::String> s = dlg->GetFileName();
@@ -63,7 +63,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonProfileClicked(AnyType 
 				me->txtMonTran->SetText(Media::CS::TransferTypeGetName(rgbParam->monProfile.GetRTranParamRead()->GetTranType()));
 				me->txtMonPrimaries->SetText(Media::ColorProfile::ColorTypeGetName(rgbParam->monProfile.GetPrimariesRead()->colorType));
 				sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetRTranParamRead()->GetGamma());
-				me->txtMonRGBGamma->SetText(CSTRP(sbuff, sptr));
+				me->txtMonRGBGamma->SetText(CSTRZP(sbuff, sptr));
 				me->cboMonProfile->SetSelectedIndex(me->cboMonProfile->GetCount() - 1);
 			}
 		}
@@ -87,7 +87,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonCustomClicked(AnyType u
 		me->txtMonTran->SetText(Media::CS::TransferTypeGetName(rgbParam->monProfile.GetRTranParamRead()->GetTranType()));
 		me->txtMonPrimaries->SetText(Media::ColorProfile::ColorTypeGetName(rgbParam->monProfile.GetPrimariesRead()->colorType));
 		sptr = Text::StrDouble(sbuff, rgbParam->monProfile.GetRTranParamRead()->GetGamma());
-		me->txtMonRGBGamma->SetText(CSTRP(sbuff, sptr));
+		me->txtMonRGBGamma->SetText(CSTRZP(sbuff, sptr));
 		me->cboMonProfile->SetSelectedIndex(me->cboMonProfile->GetCount() - 2);
 	}
 }
@@ -155,7 +155,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalRedBChg(AnyType userObj
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblCalRedBV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalRedBV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetRMonBright(UIntOS2Double(newPos) * 0.001);
@@ -168,7 +168,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalRedCChg(AnyType userObj
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblCalRedCV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalRedCV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetRMonContr(UIntOS2Double(newPos) * 0.001);
@@ -182,7 +182,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalRedGChg(AnyType userObj
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	Double v = UIntOS2Double(newPos) * 0.001;
 	sptr = Text::StrDouble(sbuff, v);
-	me->lblCalRedGV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalRedGV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetRMonGamma(v);
@@ -195,7 +195,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalGreenBChg(AnyType userO
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblCalGreenBV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalGreenBV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetGMonBright(UIntOS2Double(newPos) * 0.001);
@@ -208,7 +208,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalGreenCChg(AnyType userO
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblCalGreenCV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalGreenCV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetGMonContr(UIntOS2Double(newPos) * 0.001);
@@ -222,7 +222,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalGreenGChg(AnyType userO
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	Double v = UIntOS2Double(newPos) * 0.001;
 	sptr = Text::StrDouble(sbuff, v);
-	me->lblCalGreenGV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalGreenGV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetGMonGamma(v);
@@ -235,7 +235,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalBlueBChg(AnyType userOb
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblCalBlueBV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalBlueBV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetBMonBright(UIntOS2Double(newPos) * 0.001);
@@ -248,7 +248,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalBlueCChg(AnyType userOb
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblCalBlueCV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalBlueCV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetBMonContr(UIntOS2Double(newPos) * 0.001);
@@ -262,7 +262,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnCalBlueGChg(AnyType userOb
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	Double v = UIntOS2Double(newPos) * 0.001;
 	sptr = Text::StrDouble(sbuff, v);
-	me->lblCalBlueGV->SetText(CSTRP(sbuff, sptr));
+	me->lblCalBlueGV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetBMonGamma(v);
@@ -275,7 +275,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonVBrigChg(AnyType userOb
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblMonVBrigV->SetText(CSTRP(sbuff, sptr));
+	me->lblMonVBrigV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetMonVBright(UIntOS2Double(newPos) * 0.001);
@@ -288,7 +288,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonPBrigChg(AnyType userOb
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblMonPBrigV->SetText(CSTRP(sbuff, sptr));
+	me->lblMonPBrigV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetMonPBright(UIntOS2Double(newPos) * 0.001);
@@ -301,7 +301,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonRBrigChg(AnyType userOb
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblMonRBrigV->SetText(CSTRP(sbuff, sptr));
+	me->lblMonRBrigV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetMonRBright(UIntOS2Double(newPos) * 0.001);
@@ -314,7 +314,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonGBrigChg(AnyType userOb
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblMonGBrigV->SetText(CSTRP(sbuff, sptr));
+	me->lblMonGBrigV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetMonGBright(UIntOS2Double(newPos) * 0.001);
@@ -327,7 +327,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnMonBBrigChg(AnyType userOb
 	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	sptr = Text::StrConcatC(Text::StrDouble(sbuff, UIntOS2Double(newPos) * 0.1), UTF8STRC("%"));
-	me->lblMonBBrigV->SetText(CSTRP(sbuff, sptr));
+	me->lblMonBBrigV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetMonBBright(UIntOS2Double(newPos) * 0.001);
@@ -341,7 +341,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnYUVBrigChg(AnyType userObj
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	Double v = UIntOS2Double(newPos) * 0.001;
 	sptr = Text::StrDouble(sbuff, v);
-	me->lblYUVBrigV->SetText(CSTRP(sbuff, sptr));
+	me->lblYUVBrigV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetYUVBright(v);
@@ -355,7 +355,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnYUVContChg(AnyType userObj
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	Double v = UIntOS2Double(newPos) * 0.001;
 	sptr = Text::StrDouble(sbuff, v);
-	me->lblYUVContV->SetText(CSTRP(sbuff, sptr));
+	me->lblYUVContV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetYUVContr(v);
@@ -369,7 +369,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnYUVSatChg(AnyType userObj,
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	Double v = UIntOS2Double(newPos) * 0.001;
 	sptr = Text::StrDouble(sbuff, v);
-	me->lblYUVSatV->SetText(CSTRP(sbuff, sptr));
+	me->lblYUVSatV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetYUVSat(v);
@@ -383,7 +383,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnYUVYGammaChg(AnyType userO
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	Double v = UIntOS2Double(newPos) * 0.001;
 	sptr = Text::StrDouble(sbuff, v);
-	me->lblYUVYGammaV->SetText(CSTRP(sbuff, sptr));
+	me->lblYUVYGammaV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetYGamma(v);
@@ -397,7 +397,7 @@ void __stdcall SSWR::AVIRead::AVIRColorSettingForm::OnYUVCGammaChg(AnyType userO
 	NN<SSWR::AVIRead::AVIRColorSettingForm> me = userObj.GetNN<SSWR::AVIRead::AVIRColorSettingForm>();
 	Double v = UIntOS2Double(newPos) * 0.001;
 	sptr = Text::StrDouble(sbuff, v);
-	me->lblYUVCGammaV->SetText(CSTRP(sbuff, sptr));
+	me->lblYUVCGammaV->SetText(CSTRZP(sbuff, sptr));
 	if (me->inited)
 	{
 		me->monColor->SetCGamma(v);
@@ -863,7 +863,7 @@ SSWR::AVIRead::AVIRColorSettingForm::AVIRColorSettingForm(Optional<UI::GUIClient
 		break;
 	}
 	sptr = Text::StrDouble(sbuff, rgbParam->monLuminance);
-	this->txtLuminance->SetText(CSTRP(sbuff, sptr));
+	this->txtLuminance->SetText(CSTRZP(sbuff, sptr));
 
 	this->inited = true;
 	OnMonProfileChg(this);

@@ -46,7 +46,7 @@ void __stdcall SSWR::AVIRead::AVIRTFTPClientForm::OnRecvClick(AnyType userObj)
 	UnsafeArray<UTF8Char> sptr;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, sb.ToCString());
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::Unknown)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::Unknown)
 	{
 		me->ui->ShowMsgOK(CSTR("File is already exist"), CSTR("TFTP Client"), me);
 		me->txtFileName->Focus();
@@ -65,7 +65,7 @@ void __stdcall SSWR::AVIRead::AVIRTFTPClientForm::OnRecvClick(AnyType userObj)
 			UnsafeArray<UInt8> buff;
 			UIntOS buffSize;
 			buff = mstm.GetBuff(buffSize);
-			IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+			IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 			if (fs.IsError())
 			{
 				me->ui->ShowMsgOK(CSTR("Error in creating file"), CSTR("TFTP Client"), me);

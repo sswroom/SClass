@@ -106,9 +106,9 @@ void SSWR::AVIRead::AVIRARPScanForm::UpdateARPList()
 	{
 		ipInfo = this->arpMap.GetItemNoCheck(i);
 		sptr = Net::SocketUtil::GetIPv4Name(sbuff, ipInfo->ipAddr);
-		k = this->lvARP->AddItem(CSTRP(sbuff, sptr), ipInfo);
+		k = this->lvARP->AddItem(CSTRZP(sbuff, sptr), ipInfo);
 		sptr = Text::StrHexBytes(sbuff, ipInfo->hwAddr, 6, ':');
-		this->lvARP->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+		this->lvARP->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 		macEntry = Net::MACInfo::GetMACInfoBuff(ipInfo->hwAddr);
 		this->lvARP->SetSubItem(k, 2, {macEntry->name, macEntry->nameLen});
 		i++;
@@ -206,7 +206,7 @@ SSWR::AVIRead::AVIRARPScanForm::AVIRARPScanForm(Optional<UI::GUIClientControl> p
 					MemCopyNO(adapter->hwAddr, hwAddr, 6);
 					this->adapters.Add(adapter);
 					sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-					this->cboAdapter->AddItem(CSTRP(sbuff, sptr), adapter);
+					this->cboAdapter->AddItem(CSTRZP(sbuff, sptr), adapter);
 				}
 			}
 			k++;

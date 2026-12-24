@@ -75,9 +75,9 @@ void SSWR::AVIRead::AVIRWifiScanForm::WifiScan()
 		t2 = clk.GetTimeDiff();
 
 		sptr = Text::StrDouble(sbuff, t1);
-		this->txtScanTime->SetText(CSTRP(sbuff, sptr));
+		this->txtScanTime->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, t2);
-		this->txtResultTime->SetText(CSTRP(sbuff, sptr));
+		this->txtResultTime->SetText(CSTRZP(sbuff, sptr));
 
 		i = 0;
 		j = bssList.GetCount();
@@ -93,21 +93,21 @@ void SSWR::AVIRead::AVIRWifiScanForm::WifiScan()
 			this->lvWifi->AddItem(ssid, bss);
 			this->bssList.Add(bss);
 			sptr = Text::StrUInt32(sbuff, bss->GetPHYId());
-			this->lvWifi->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			this->lvWifi->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			sptr = Text::StrHexBytes(sbuff, &id[0], 6, ':');
-			this->lvWifi->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			this->lvWifi->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, bss->GetBSSType());
 			NN<const Net::MACInfo::MACEntry> entry = Net::MACInfo::GetMAC64Info(imac);
 			this->lvWifi->SetSubItem(i, 3, {entry->name, entry->nameLen});
-			this->lvWifi->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			this->lvWifi->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, bss->GetPHYType());
-			this->lvWifi->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+			this->lvWifi->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, bss->GetRSSI());
-			this->lvWifi->SetSubItem(i, 6, CSTRP(sbuff, sptr));
+			this->lvWifi->SetSubItem(i, 6, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, bss->GetLinkQuality());
-			this->lvWifi->SetSubItem(i, 7, CSTRP(sbuff, sptr));
+			this->lvWifi->SetSubItem(i, 7, CSTRZP(sbuff, sptr));
 			sptr = Text::StrDouble(sbuff, bss->GetFreq());
-			this->lvWifi->SetSubItem(i, 8, CSTRP(sbuff, sptr));
+			this->lvWifi->SetSubItem(i, 8, CSTRZP(sbuff, sptr));
 			UnsafeArray<const UInt8> oui;
 			if (bss->GetCountry().SetTo(csptr))
 				this->lvWifi->SetSubItem(i, 9, Text::CStringNN::FromPtr(csptr));

@@ -331,7 +331,7 @@ Optional<Map::MapDrawLayer> Map::RegionalMapSource::OpenMap(NN<const MapInfo> ma
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		Crypto::Hash::CRC32RC crc;
 		sptr = Text::StrHexVal32(sptr, crc.CalcDirect(map->url, map->urlLen));
-		NEW_CLASSNN(tileMap, Map::CustomTileMap(Text::CStringNN(map->url, map->urlLen), CSTRP(sbuff, sptr), map->minLevel, map->maxLevel, clif, ssl));
+		NEW_CLASSNN(tileMap, Map::CustomTileMap(Text::CStringNN(map->url, map->urlLen), CSTRZP(sbuff, sptr), map->minLevel, map->maxLevel, clif, ssl));
 		tileMap->SetName(Text::CStringNN(map->name, map->nameLen));
 		tileMap->SetBounds(Math::RectAreaDbl(Math::Coord2DDbl(map->boundsX1, map->boundsY1), Math::Coord2DDbl(map->boundsX2, map->boundsY2)));
 		NEW_CLASSNN(layer, Map::TileMapLayer(tileMap, parsers));

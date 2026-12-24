@@ -281,7 +281,7 @@ Bool __stdcall Net::EthernetWebHandler::DNSReqv4Req(NN<EthernetWebHandler> me, N
 			NN<Net::DNSClient::RequestAnswer> ans;
 			Data::DateTime reqTime;
 			UInt32 ttl;
-			if (me->analyzer->DNSReqv4GetInfo(CSTRP(sbuff, sptr), ansList, reqTime, ttl))
+			if (me->analyzer->DNSReqv4GetInfo(CSTRZP(sbuff, sptr), ansList, reqTime, ttl))
 			{
 				sb.AppendC(UTF8STRC("<table border=\"1\"><tr><td>Request Name</td><td>"));
 				sb.AppendP(sbuff, sptr);
@@ -391,7 +391,7 @@ Bool __stdcall Net::EthernetWebHandler::DNSReqv6Req(NN<EthernetWebHandler> me, N
 			NN<Net::DNSClient::RequestAnswer> ans;
 			Data::DateTime reqTime;
 			UInt32 ttl;
-			if (me->analyzer->DNSReqv6GetInfo(CSTRP(sbuff, sptr), ansList, reqTime, ttl))
+			if (me->analyzer->DNSReqv6GetInfo(CSTRZP(sbuff, sptr), ansList, reqTime, ttl))
 			{
 				sb.AppendC(UTF8STRC("<table border=\"1\"><tr><td>Request Name</td><td>"));
 				sb.AppendP(sbuff, sptr);
@@ -501,7 +501,7 @@ Bool __stdcall Net::EthernetWebHandler::DNSReqOthReq(NN<EthernetWebHandler> me, 
 			NN<Net::DNSClient::RequestAnswer> ans;
 			Data::DateTime reqTime;
 			UInt32 ttl;
-			if (me->analyzer->DNSReqOthGetInfo(CSTRP(sbuff, sptr), ansList, reqTime, ttl))
+			if (me->analyzer->DNSReqOthGetInfo(CSTRZP(sbuff, sptr), ansList, reqTime, ttl))
 			{
 				sb.AppendC(UTF8STRC("<table border=\"1\"><tr><td>Request Name</td><td>"));
 				sb.AppendP(sbuff, sptr);

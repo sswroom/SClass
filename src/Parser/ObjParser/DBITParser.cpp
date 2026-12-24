@@ -157,7 +157,7 @@ Optional<IO::ParsedObject> Parser::ObjParser::DBITParser::ParseObject(NN<IO::Par
 			while (r->ReadNext())
 			{
 				sptr = r->GetStr(2, sbuff, sizeof(sbuff)).Or(sbuff);
-				trk->SetTrackName(CSTRP(sbuff, sptr));
+				trk->SetTrackName(CSTRZP(sbuff, sptr));
 				i = (UIntOS)r->GetInt32(9);
 				j = (UIntOS)r->GetInt32(10);
 				while (i <= j)

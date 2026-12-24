@@ -128,7 +128,7 @@ void __stdcall SSWR::AVIRead::AVIRTVControlForm::OnSendCommandClicked(AnyType us
 				sb.AppendC(UTF8STRC(" success, reply = "));
 				sb.AppendP(sbuff, sptr);
 				me->log.LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Action);
-				me->txtCommand->SetText(CSTRP(sbuff, sptr));
+				me->txtCommand->SetText(CSTRZP(sbuff, sptr));
 			}
 			else
 			{
@@ -248,7 +248,7 @@ SSWR::AVIRead::AVIRTVControlForm::AVIRTVControlForm(Optional<UI::GUIClientContro
 		while (i < j)
 		{
 			sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("COM")), ports.GetItem(i));
-			this->cboPort->AddItem(CSTRP(sbuff, sptr), (void*)ports.GetItem(i));
+			this->cboPort->AddItem(CSTRZP(sbuff, sptr), (void*)ports.GetItem(i));
 			i++;
 		}
 		if (j > 0)

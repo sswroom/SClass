@@ -197,7 +197,7 @@ SSWR::AVIRead::AVIRPDFObjectForm::AVIRPDFObjectForm(Optional<UI::GUIClientContro
 				sptr = s->ConcatTo(sptr);
 			}
 		}
-		this->lbObject->AddItem(CSTRP(sbuff, sptr), obj);
+		this->lbObject->AddItem(CSTRZP(sbuff, sptr), obj);
 		i++;
 	}
 }

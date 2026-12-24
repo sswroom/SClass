@@ -312,7 +312,7 @@ Math::BigFloat::BigFloat(NN<const BigFloat> val)
 	MemCopyNO(this->tmpArr.Ptr(), val->tmpArr.Ptr(), this->valCnt * sizeof(UIntOS));
 }
 
-Math::BigFloat::BigFloat(UIntOS valSize, Text::CStringNN val)
+Math::BigFloat::BigFloat(UIntOS valSize, Text::CStringNZ val)
 {
 	if (valSize < 16)
 		valSize = 16;
@@ -401,62 +401,7 @@ IntOS Math::BigFloat::operator =(IntOS val)
 	return val;
 }
 
-/*Double Math::BigFloat::operator =(Double val)
-{
-	Char *strBuff;
-	Int32 digit;
-	Int32 sign;
-#ifdef __linux__
-	strBuff = ecvt(val, 20, &digit, &sign);
-#else
-	strBuff = _ecvt(val, 20, &digit, &sign);
-#endif
-	MemClear(this->valArr, this->valSize);
-	UInt8 *varr = valArr;
-	Int32 vsize = valSize;
-	Int32 strLen = 0;
-	_asm
-	{
-		mov esi,strBuff
-		mov ebx,10
-bfequlop:
-		mov ecx,vsize
-		mov edi,varr
-		mov edx,0
-		shr ecx,2
-		cmp byte ptr [esi],0
-		jz bfequlop5
-bfequlop2:
-		mov eax,dword ptr [edi]
-		mov dword ptr [edi],edx
-		mul ebx
-		add dword ptr [edi],eax
-		adc edx,0
-		add edi,4
-		dec ecx
-		jnz bfequlop2
-		movzx eax,byte ptr [esi]
-		inc esi
-		mov edi,varr
-		sub eax,0x30
-		add dword ptr [edi],eax
-		jnb bfequlop4
-bfequlop3:
-		add edi,4
-		inc dword ptr [edi]
-		jb bfequlop3
-bfequlop4:
-		inc strLen
-		jmp bfequlop
-bfequlop5:
-	}
-	this->isNeg = (sign != 0);
-	this->valIndex = -strLen + digit;
-	this->RemZero();
-	return val;
-}*/
-
-NN<Math::BigFloat> Math::BigFloat::operator =(Text::CStringNN val)
+NN<Math::BigFloat> Math::BigFloat::operator =(Text::CStringNZ val)
 {
 	this->nanVal = 0.0;
 	if (val.leng == 3 && Text::StrEqualsICaseC(val.v, val.leng, UTF8STRC("NaN")))
@@ -483,8 +428,9 @@ NN<Math::BigFloat> Math::BigFloat::operator =(Text::CStringNN val)
 	}
 	MemClear(&varr[0], vCnt * sizeof(UIntOS));
 	
-	while ((c = val.v[cInd++]) != 0)
+	while (cInd < val.leng)
 	{
+		c = val.v[cInd++];
 		if (c == '.')
 		{
 			if (isDot)

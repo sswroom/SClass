@@ -142,7 +142,7 @@ SSWR::AVIRead::AVIRDBAssignColumnForm::AVIRDBAssignColumnForm(Optional<UI::GUICl
 				i = 0;
 				while (i < j)
 				{
-					colsItem[i].cbo->AddItem(CSTRP(sbuff, sptr), (void*)k);
+					colsItem[i].cbo->AddItem(CSTRZP(sbuff, sptr), (void*)k);
 					i++;
 				}
 			}

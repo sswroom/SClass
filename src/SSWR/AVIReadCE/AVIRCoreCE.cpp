@@ -220,7 +220,7 @@ void SSWR::AVIReadCE::AVIRCoreCE::SaveData(NN<UI::GUIForm> ownerForm, NN<IO::Par
 			sbuff1[i] = 0;
 			sptr = &sbuff1[i];
 		}
-		sfd->SetFileName(CSTRP(sbuff1, sptr));
+		sfd->SetFileName(CSTRZP(sbuff1, sptr));
 		if (sfd->ShowDialog(ownerForm->GetHandle()))
 		{
 			NN<IO::FileStream> fs;

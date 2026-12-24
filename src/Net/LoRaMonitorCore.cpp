@@ -224,11 +224,11 @@ Net::LoRaMonitorCore::LoRaMonitorCore(NN<Net::SocketFactory> sockf, UInt16 loraP
 	sbuff[0] = 0;
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("db"));
-	NEW_CLASSNN(this->db, DB::SQLiteFile(CSTRP(sbuff, sptr)));
+	NEW_CLASSNN(this->db, DB::SQLiteFile(CSTRZP(sbuff, sptr)));
 	this->LoadDB();
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("web"));
-	NEW_CLASSNN(this->handler, LoRaMonitorHandler(*this, CSTRP(sbuff, sptr)));
+	NEW_CLASSNN(this->handler, LoRaMonitorHandler(*this, CSTRZP(sbuff, sptr)));
 	this->listener = nullptr;
 	this->s = this->sockf->CreateRAWSocket();
 	NN<Net::WebServer::WebListener> listener;

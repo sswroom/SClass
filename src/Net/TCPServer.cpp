@@ -25,7 +25,7 @@ void Net::TCPServer::AddLogMsgC(Text::CStringNN msg, IO::LogHandler::LogLevel lo
 			UTF8Char buff[1024];
 			UnsafeArray<UTF8Char> str = s->ConcatTo(buff);
 			str = msg.ConcatTo(str);
-			log->LogMessage(CSTRP(buff, str), logLev);
+			log->LogMessage(CSTRZP(buff, str), logLev);
 		}
 		else
 		{
@@ -71,7 +71,7 @@ UInt32 __stdcall Net::TCPServer::Svrv4Thread(AnyType o)
 	svr->threadRunning |= 1;
 	str = Text::StrConcatC(buff, UTF8STRC("Start listening to v4 port "));
 	str = Text::StrInt32(str, svr->port);
-	svr->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Action);
+	svr->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Action);
 
 	if (sthreadCnt > 0)
 	{
@@ -152,7 +152,7 @@ UInt32 __stdcall Net::TCPServer::Svrv4Thread(AnyType o)
 	}
 	str = Text::StrConcatC(buff, UTF8STRC("End listening on v4 port "));
 	str = Text::StrInt32(str, svr->port);
-	svr->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Action);
+	svr->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Action);
 	svr->threadRunning &= ~1;
 	return 0;
 }
@@ -194,7 +194,7 @@ UInt32 __stdcall Net::TCPServer::Svrv6Thread(AnyType o)
 	svr->threadRunning |= 4;
 	str = Text::StrConcatC(buff, UTF8STRC("Start listening to v6 port "));
 	str = Text::StrInt32(str, svr->port);
-	svr->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Action);
+	svr->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Action);
 
 	if (sthreadCnt > 0)
 	{
@@ -274,7 +274,7 @@ UInt32 __stdcall Net::TCPServer::Svrv6Thread(AnyType o)
 	}
 	str = Text::StrConcatC(buff, UTF8STRC("End listening on v6 port "));
 	str = Text::StrInt32(str, svr->port);
-	svr->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Action);
+	svr->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Action);
 	svr->threadRunning &= ~4;
 	return 0;
 }
@@ -297,7 +297,7 @@ UInt32 __stdcall Net::TCPServer::WorkerThread(AnyType o)
 			{
 				str = Text::StrConcatC(buff, UTF8STRC("Client connected: "));
 				str = svr->socf->GetRemoteName(str, s).Or(str);
-				svr->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Action);
+				svr->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Action);
 				svr->hdlr.func(s, svr->hdlr.userObj);
 			}
 		}
@@ -317,7 +317,7 @@ void Net::TCPServer::AcceptSocket(NN<Socket> svrSoc)
 		Int32 errCode = this->socf->SocketGetLastError();
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("Client connect error: "));
 		sptr = Text::StrInt32(sptr, errCode);
-		this->AddLogMsgC(CSTRP(sbuff, sptr), IO::LogHandler::LogLevel::ErrorDetail);
+		this->AddLogMsgC(CSTRZP(sbuff, sptr), IO::LogHandler::LogLevel::ErrorDetail);
 		if (errCode == 24) // too many opened files
 		{
 			Sync::SimpleThread::Sleep(2000);
@@ -372,7 +372,7 @@ Net::TCPServer::TCPServer(NN<SocketFactory> socf, Optional<Net::SocketUtil::Addr
 	{
 		str = Text::StrConcatC(buff, UTF8STRC("Cannot bind to the v4 port: "));
 		str = Text::StrInt32(str, this->port);
-		this->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Error);
+		this->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Error);
 		this->socf->DestroySocket(soc);
 		this->svrSocv4 = nullptr;
 		this->errorv4 = true;
@@ -381,7 +381,7 @@ Net::TCPServer::TCPServer(NN<SocketFactory> socf, Optional<Net::SocketUtil::Addr
 	{
 		str = Text::StrConcatC(buff, UTF8STRC("Cannot start listening the v4 port: "));
 		str = Text::StrInt32(str, this->port);
-		this->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Error);
+		this->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Error);
 		this->socf->DestroySocket(soc);
 		this->svrSocv4 = nullptr;
 		this->errorv4 = true;
@@ -422,7 +422,7 @@ Net::TCPServer::TCPServer(NN<SocketFactory> socf, Optional<Net::SocketUtil::Addr
 		{
 			str = Text::StrConcatC(buff, UTF8STRC("Cannot bind to the v6 port: "));
 			str = Text::StrInt32(str, this->port);
-			this->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Error);
+			this->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Error);
 			this->socf->DestroySocket(soc);
 			this->svrSocv6 = nullptr;
 			this->errorv6 = true;
@@ -431,7 +431,7 @@ Net::TCPServer::TCPServer(NN<SocketFactory> socf, Optional<Net::SocketUtil::Addr
 		{
 			str = Text::StrConcatC(buff, UTF8STRC("Cannot start listening the v6 port: "));
 			str = Text::StrInt32(str, this->port);
-			this->AddLogMsgC(CSTRP(buff, str), IO::LogHandler::LogLevel::Error);
+			this->AddLogMsgC(CSTRZP(buff, str), IO::LogHandler::LogLevel::Error);
 			this->socf->DestroySocket(soc);
 			this->svrSocv6 = nullptr;
 			this->errorv6 = true;

@@ -106,7 +106,7 @@ Bool __stdcall SSWR::SDNSProxy::SDNSProxyWebHandler::ReqV4Req(NN<SSWR::SDNSProxy
 		NN<Net::DNSClient::RequestAnswer> ans;
 		Data::DateTime reqTime;
 		UInt32 ttl;
-		if (me->proxy->GetRequestInfov4(CSTRP(sbuff, sptr), ansList, reqTime, ttl))
+		if (me->proxy->GetRequestInfov4(CSTRZP(sbuff, sptr), ansList, reqTime, ttl))
 		{
 			sbOut.AppendC(UTF8STRC("<table border=\"1\"><tr><td>Request Name</td><td>"));
 			sbOut.AppendP(sbuff, sptr);
@@ -204,7 +204,7 @@ Bool __stdcall SSWR::SDNSProxy::SDNSProxyWebHandler::ReqV6Req(NN<SSWR::SDNSProxy
 		NN<Net::DNSClient::RequestAnswer> ans;
 		Data::DateTime reqTime;
 		UInt32 ttl;
-		if (me->proxy->GetRequestInfov6(CSTRP(sbuff, sptr), ansList, reqTime, ttl))
+		if (me->proxy->GetRequestInfov6(CSTRZP(sbuff, sptr), ansList, reqTime, ttl))
 		{
 			sbOut.AppendC(UTF8STRC("<table border=\"1\"><tr><td>Request Name</td><td>"));
 			sbOut.AppendP(sbuff, sptr);
@@ -302,7 +302,7 @@ Bool __stdcall SSWR::SDNSProxy::SDNSProxyWebHandler::ReqOthReq(NN<SSWR::SDNSProx
 		NN<Net::DNSClient::RequestAnswer> ans;
 		Data::DateTime reqTime;
 		UInt32 ttl;
-		if (me->proxy->GetRequestInfoOth(CSTRP(sbuff, sptr), ansList, reqTime, ttl))
+		if (me->proxy->GetRequestInfoOth(CSTRZP(sbuff, sptr), ansList, reqTime, ttl))
 		{
 			sbOut.AppendC(UTF8STRC("<table border=\"1\"><tr><td>Request Name</td><td>"));
 			sbOut.AppendP(sbuff, sptr);

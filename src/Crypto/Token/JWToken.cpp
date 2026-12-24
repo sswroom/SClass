@@ -343,7 +343,7 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Generate(JWSignature::A
 	}
 	NN<JWToken> token;
 	NEW_CLASSNN(token, JWToken(alg));
-	token->SetHeader(CSTRP(sbuff, sptr));
+	token->SetHeader(CSTRZP(sbuff, sptr));
 	token->SetPayload(payload);
 	token->SetSignature(sign.GetSignature(), sign.GetSignatureLen());
 	return token;

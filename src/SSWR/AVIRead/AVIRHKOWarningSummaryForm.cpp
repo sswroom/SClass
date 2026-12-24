@@ -8,7 +8,7 @@ void SSWR::AVIRead::AVIRHKOWarningSummaryForm::Reload()
 	UnsafeArray<UTF8Char> sptr;
 	Data::Timestamp reqTime = Data::Timestamp::Now();
 	sptr = reqTime.ToStringNoZone(sbuff);
-	this->txtReqTime->SetText(CSTRP(sbuff, sptr));
+	this->txtReqTime->SetText(CSTRZP(sbuff, sptr));
 
 	NN<Net::HKOWeather::WarningSummary> warning;
 	Data::ArrayListNN<Net::HKOWeather::WarningSummary> warnings;
@@ -24,11 +24,11 @@ void SSWR::AVIRead::AVIRHKOWarningSummaryForm::Reload()
 			this->lvWarning->SetSubItem(i, 1, Net::HKOWeather::WeatherWarningGetName(warning->code));
 			this->lvWarning->SetSubItem(i, 2, Net::HKOWeather::SignalActionGetName(warning->actionCode));
 			sptr = warning->issueTime.ToString(sbuff);
-			this->lvWarning->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			this->lvWarning->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			sptr = warning->updateTime.ToString(sbuff);
-			this->lvWarning->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			this->lvWarning->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			sptr = warning->expireTime.ToString(sbuff);
-			this->lvWarning->SetSubItem(i, 5, CSTRP(sbuff, sptr));
+			this->lvWarning->SetSubItem(i, 5, CSTRZP(sbuff, sptr));
 			i++;
 		}
 		Net::HKOWeather::FreeWarningSummary(warnings);

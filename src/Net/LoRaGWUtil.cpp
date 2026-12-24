@@ -432,7 +432,7 @@ Bool Net::LoRaGWUtil::LoadCSV(Text::CStringNN fileName, NN<Data::UInt32FastMapNN
 	{
 		if (r->GetName(j, sbuff).SetTo(sptr))
 		{
-			Text::CStringNN colName = CSTRP(sbuff, sptr);
+			Text::CStringNN colName = CSTRZP(sbuff, sptr);
 			if (colName.EqualsICase(UTF8STRC("DevEUI")))
 			{
 				devEUICol = j;

@@ -13,7 +13,7 @@ namespace Net
 		Bool skipCertCheck;
 
 		virtual Optional<Net::SSLClient> CreateServerConn(NN<Socket> s);
-		Optional<Net::SSLClient> CreateClientConn(void *sslObj, NN<Socket> s, Text::CStringNN hostName, OptOut<ErrorType> err);
+		Optional<Net::SSLClient> CreateClientConn(void *sslObj, NN<Socket> s, Text::CStringZ hostName, OptOut<ErrorType> err);
 
 		static Bool SetRSAPadding(void *ctx, Crypto::Encrypt::RSACipher::Padding rsaPadding);
 	public:
@@ -24,16 +24,16 @@ namespace Net
 
 		virtual Bool ServerSetCertsASN1(NN<Crypto::Cert::X509Cert> certASN1, NN<Crypto::Cert::X509File> keyASN1, NN<Data::ArrayListNN<Crypto::Cert::X509Cert>> caCerts);
 		virtual Bool ServerSetRequireClientCert(ClientCertType cliCert);
-		virtual Bool ServerSetClientCA(Text::CStringNN clientCA);
-		virtual Bool ServerAddALPNSupport(Text::CStringNN proto);
+		virtual Bool ServerSetClientCA(Text::CStringZ clientCA);
+		virtual Bool ServerAddALPNSupport(Text::CStringZ proto);
 
 		virtual Bool ClientSetCertASN1(NN<Crypto::Cert::X509Cert> certASN1, NN<Crypto::Cert::X509File> keyASN1);
 		virtual void ClientSetSkipCertCheck(Bool skipCertCheck);
-		virtual Optional<Net::SSLClient> ClientConnect(Text::CStringNN hostName, UInt16 port, OptOut<ErrorType> err, Data::Duration timeout);
-		virtual Optional<Net::SSLClient> ClientInit(NN<Socket> s, Text::CStringNN hostName, OptOut<ErrorType> err);
+		virtual Optional<Net::SSLClient> ClientConnect(Text::CStringZ hostName, UInt16 port, OptOut<ErrorType> err, Data::Duration timeout);
+		virtual Optional<Net::SSLClient> ClientInit(NN<Socket> s, Text::CStringZ hostName, OptOut<ErrorType> err);
 
 		virtual UnsafeArray<UTF8Char> GetErrorDetail(UnsafeArray<UTF8Char> sbuff);
-		virtual Bool GenerateCert(Text::CString country, Text::CString company, Text::CStringNN commonName, OutParam<NN<Crypto::Cert::X509Cert>> certASN1, OutParam<NN<Crypto::Cert::X509File>> keyASN1, UIntOS keyLength);
+		virtual Bool GenerateCert(Text::CString country, Text::CString company, Text::CStringZ commonName, OutParam<NN<Crypto::Cert::X509Cert>> certASN1, OutParam<NN<Crypto::Cert::X509File>> keyASN1, UIntOS keyLength);
 		virtual Optional<Crypto::Cert::X509Key> GenerateRSAKey(UIntOS keyLength);
 		virtual Optional<Crypto::Cert::X509Key> GenerateECDSAKey(Crypto::Cert::X509File::ECName name);
 		virtual Bool Signature(NN<Crypto::Cert::X509Key> key, Crypto::Hash::HashType hashType, Data::ByteArrayR payload, UnsafeArray<UInt8> signData, OutParam<UIntOS> signLen);

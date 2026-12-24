@@ -28,9 +28,9 @@ void __stdcall SSWR::AVIRead::AVIRMACGenForm::OnGenerateClicked(AnyType userObj)
 	iMAC = (ent->rangeStart & 0xffffff000000) | (irand & 0xffffff);
 	WriteMUInt64(macBuff, iMAC);
 	sptr = Text::StrHexBytes(sbuff, &macBuff[2], 6, ':');
-	me->txtColonFormat->SetText(CSTRP(sbuff, sptr));
+	me->txtColonFormat->SetText(CSTRZP(sbuff, sptr));
 	sptr = Text::StrHexBytes(sbuff, &macBuff[2], 6, 0);
-	me->txtPlainFormat->SetText(CSTRP(sbuff, sptr));
+	me->txtPlainFormat->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRMACGenForm::OnAdapterSetClicked(AnyType userObj)
@@ -165,7 +165,7 @@ SSWR::AVIRead::AVIRMACGenForm::AVIRMACGenForm(Optional<UI::GUIClientControl> par
 		if (connInfo->GetConnectionType() != Net::ConnectionInfo::ConnectionType::Loopback)
 		{
 			sptr = connInfo->GetName(sbuff).Or(sbuff);
-			this->cboAdapter->AddItem(CSTRP(sbuff, sptr), 0);
+			this->cboAdapter->AddItem(CSTRZP(sbuff, sptr), 0);
 		}
 		connInfo.Delete();
 		i++;

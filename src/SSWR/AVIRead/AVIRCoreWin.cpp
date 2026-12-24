@@ -384,7 +384,7 @@ void SSWR::AVIRead::AVIRCoreWin::SaveData(NN<UI::GUIForm> ownerForm, NN<IO::Pars
 			sbuff3[i] = 0;
 			sptr = &sbuff3[i];
 		}
-		sfd->SetFileName(CSTRP(sbuff3, sptr));
+		sfd->SetFileName(CSTRZP(sbuff3, sptr));
 		if (sfd->ShowDialog(ownerForm->GetHandle()))
 		{
 			IO::FileExporter::SupportType suppType;

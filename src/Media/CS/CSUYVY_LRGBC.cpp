@@ -15,7 +15,7 @@ UInt32 Media::CS::CSUYVY_LRGBC::WorkerThread(AnyType obj)
 	UnsafeArray<UTF8Char> sptr;
 	UIntOS threadId = converter->currId;
 	sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("CSUYVY_LRGBC")), threadId);
-	Sync::ThreadUtil::SetName(CSTRP(sbuff, sptr));
+	Sync::ThreadUtil::SetName(CSTRZP(sbuff, sptr));
 	THREADSTAT *ts = &converter->stats[threadId];
 
 	ts->status = 1;

@@ -191,9 +191,9 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnTimerTick(AnyType userObj)
 		if (me->regNetN == IO::GSMModemController::NetworkResult::Enable_w_Location)
 		{
 			sptr = Text::StrUInt16(sbuff, me->regNetLAC);
-			me->txtLAC->SetText(CSTRP(sbuff, sptr));
+			me->txtLAC->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, me->regNetCI);
-			me->txtCI->SetText(CSTRP(sbuff, sptr));
+			me->txtCI->SetText(CSTRZP(sbuff, sptr));
 			me->txtACT->SetText(IO::GSMModemController::AccessTechGetName(me->regNetACT));
 		}
 	}
@@ -212,7 +212,7 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnTimerTick(AnyType userObj)
 	{
 		me->signalUpdated = false;
 		sptr = IO::GSMModemController::RSSIGetName(sbuff, me->signalQuality);
-		me->txtSignalQuality->SetText(CSTRP(sbuff, sptr));
+		me->txtSignalQuality->SetText(CSTRZP(sbuff, sptr));
 		values[0] = (Double)IO::GSMModemController::RSSIGetdBm(me->signalQuality);
 		values[1] = 0;
 		values[2] = 0;
@@ -254,28 +254,28 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnTimerTick(AnyType userObj)
 		{
 			me->lblHuaweiCSQ1->SetText(CSTR("LTE RSSI"));
 			sptr = IO::Device::HuaweiGSMModemController::RSSIGetName(sbuff, me->huaweiCSQ.lteRSSI);
-			me->txtHuaweiCSQ1->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ1->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ2->SetText(CSTR("LTE RSRP"));
 			sptr = IO::Device::HuaweiGSMModemController::RSRPGetName(sbuff, me->huaweiCSQ.lteRSRP);
-			me->txtHuaweiCSQ2->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ2->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ3->SetText(CSTR("LTE SINR"));
 			sptr = IO::Device::HuaweiGSMModemController::SINRGetName(sbuff, me->huaweiCSQ.lteSINR);
-			me->txtHuaweiCSQ3->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ3->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ4->SetText(CSTR("LTE RSRQ"));
 			sptr = IO::Device::HuaweiGSMModemController::RSRQGetName(sbuff, me->huaweiCSQ.lteRSRQ);
-			me->txtHuaweiCSQ4->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ4->SetText(CSTRZP(sbuff, sptr));
 		}
 		else if (me->huaweiCSQ.sysmode == IO::Device::HuaweiGSMModemController::SysMode::TD_SCDMA)
 		{
 			me->lblHuaweiCSQ1->SetText(CSTR("TD-SCDMA RSSI"));
 			sptr = IO::Device::HuaweiGSMModemController::RSSIGetName(sbuff, me->huaweiCSQ.tdscdmaRSSI);
-			me->txtHuaweiCSQ1->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ1->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ2->SetText(CSTR("TD-SCDMA RSCP"));
 			sptr = IO::Device::HuaweiGSMModemController::RSCPGetName(sbuff, me->huaweiCSQ.tdscdmaRSCP);
-			me->txtHuaweiCSQ2->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ2->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ3->SetText(CSTR("TD-SCDMA ECIO"));
 			sptr = IO::Device::HuaweiGSMModemController::ECIOGetName(sbuff, me->huaweiCSQ.tdscdmaECIO);
-			me->txtHuaweiCSQ3->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ3->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ4->SetText(CSTR("-"));
 			me->txtHuaweiCSQ4->SetText(CSTR(""));
 		}
@@ -283,13 +283,13 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnTimerTick(AnyType userObj)
 		{
 			me->lblHuaweiCSQ1->SetText(CSTR("WCDMA RSSI"));
 			sptr = IO::Device::HuaweiGSMModemController::RSSIGetName(sbuff, me->huaweiCSQ.wcdmaRSSI);
-			me->txtHuaweiCSQ1->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ1->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ2->SetText(CSTR("WCDMA RSCP"));
 			sptr = IO::Device::HuaweiGSMModemController::RSCPGetName(sbuff, me->huaweiCSQ.wcdmaRSCP);
-			me->txtHuaweiCSQ2->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ2->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ3->SetText(CSTR("WCDMA ECIO"));
 			sptr = IO::Device::HuaweiGSMModemController::ECIOGetName(sbuff, me->huaweiCSQ.wcdmaECIO);
-			me->txtHuaweiCSQ3->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ3->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ4->SetText(CSTR("-"));
 			me->txtHuaweiCSQ4->SetText(CSTR(""));
 		}
@@ -297,7 +297,7 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnTimerTick(AnyType userObj)
 		{
 			me->lblHuaweiCSQ1->SetText(CSTR("GSM RSSI"));
 			sptr = IO::Device::HuaweiGSMModemController::RSSIGetName(sbuff, me->huaweiCSQ.gsmRSSI);
-			me->txtHuaweiCSQ1->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiCSQ1->SetText(CSTRZP(sbuff, sptr));
 			me->lblHuaweiCSQ2->SetText(CSTR("-"));
 			me->txtHuaweiCSQ2->SetText(CSTR(""));
 			me->lblHuaweiCSQ3->SetText(CSTR("-"));
@@ -371,7 +371,7 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnSMSSaveClick(AnyType userObj)
 		sptr = Text::StrConcatC(sptr, UTF8STRC("_"));
 		sptr = Text::StrUTF16_UTF8(sptr, smsMsg->GetAddress().Or(U16STR("")));
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".sms"));
-		dlg->SetFileName(CSTRP(sbuff, sptr));
+		dlg->SetFileName(CSTRZP(sbuff, sptr));
 
 		if (dlg->ShowDialog(me->GetHandle()))
 		{
@@ -387,7 +387,7 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnSMSSaveClick(AnyType userObj)
 			}
 			writer.Write(CSTR("Date: "));
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss zzzz");
-			writer.WriteLine(CSTRP(sbuff, sptr));
+			writer.WriteLine(CSTRZP(sbuff, sptr));
 			writer.WriteLine(CSTR("Content: "));
 			writer.WriteLineW(smsMsg->GetContent().Or(U16STR("")));
 		}
@@ -464,7 +464,7 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnSMSSaveAllClick(AnyType userOb
 					}
 					writer.Write(CSTR("Date: "));
 					sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss zzzz");
-					writer.WriteLine(CSTRP(sbuff, sptr));
+					writer.WriteLine(CSTRZP(sbuff, sptr));
 					writer.WriteLine(CSTR("Content: "));
 					writer.WriteLineW(smsMsg->GetContent().Or(U16STR("")));
 				}
@@ -753,21 +753,21 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnHuaweiDHCPClicked(AnyType user
 		if (huawei->HuaweiGetDHCP(clientIP, netmask, gateway, dhcp, priDNS, secDNS, maxRXbps, maxTXbps))
 		{
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, clientIP);
-			me->txtHuaweiDHCPClientIP->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiDHCPClientIP->SetText(CSTRZP(sbuff, sptr));
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, netmask);
-			me->txtHuaweiDHCPNetmask->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiDHCPNetmask->SetText(CSTRZP(sbuff, sptr));
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, gateway);
-			me->txtHuaweiDHCPGateway->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiDHCPGateway->SetText(CSTRZP(sbuff, sptr));
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, dhcp);
-			me->txtHuaweiDHCPServer->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiDHCPServer->SetText(CSTRZP(sbuff, sptr));
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, priDNS);
-			me->txtHuaweiDHCPPriDNS->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiDHCPPriDNS->SetText(CSTRZP(sbuff, sptr));
 			sptr = Net::SocketUtil::GetIPv4Name(sbuff, secDNS);
-			me->txtHuaweiDHCPSecDNS->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiDHCPSecDNS->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, maxRXbps);
-			me->txtHuaweiDHCPMaxRXbps->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiDHCPMaxRXbps->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, maxTXbps);
-			me->txtHuaweiDHCPMaxTXbps->SetText(CSTRP(sbuff, sptr));
+			me->txtHuaweiDHCPMaxTXbps->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{
@@ -843,7 +843,7 @@ void SSWR::AVIRead::AVIRGSMModemForm::LoadSMS()
 	modem->SMSSetStorage(store, IO::GSMModemController::SMSSTORE_SIM, IO::GSMModemController::SMSSTORE_SIM);
 	if (modem->SMSGetSMSC(sbuff).SetTo(sptr))
 	{
-		this->txtSMSC->SetText(CSTRP(sbuff, sptr));
+		this->txtSMSC->SetText(CSTRZP(sbuff, sptr));
 	}
 	else
 	{
@@ -866,9 +866,9 @@ void SSWR::AVIRead::AVIRGSMModemForm::LoadSMS()
 	#endif
 			smsMsg->GetMessageTime(dt);
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss zzzz");
-			this->lvSMS->SetSubItem(k, 1, CSTRP(sbuff, sptr));
+			this->lvSMS->SetSubItem(k, 1, CSTRZP(sbuff, sptr));
 			sptr = Text::StrInt32(sbuff, sms->index);
-			this->lvSMS->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+			this->lvSMS->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 			UnsafeArray<const UTF16Char> cont;
 			if (smsMsg->GetContent().SetTo(cont))
 			{
@@ -886,7 +886,7 @@ void SSWR::AVIRead::AVIRGSMModemForm::LoadSMS()
 			k = this->lvSMS->AddItem(CSTR("?"), sms);
 			this->lvSMS->SetSubItem(k, 1, CSTR("?"));
 			sptr = Text::StrInt32(sbuff, sms->index);
-			this->lvSMS->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+			this->lvSMS->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		}
 		i++;
 	}
@@ -913,7 +913,7 @@ void SSWR::AVIRead::AVIRGSMModemForm::LoadPDPContext()
 	{
 		ctx = ctxList.GetItemNoCheck(i);
 		sptr = Text::StrUInt32(sbuff, ctx->cid);
-		k = this->lvPDPContext->AddItem(CSTRP(sbuff, sptr), (void*)(UIntOS)ctx->cid);
+		k = this->lvPDPContext->AddItem(CSTRZP(sbuff, sptr), (void*)(UIntOS)ctx->cid);
 		dataMap.Put(ctx->cid, k);
 		this->lvPDPContext->SetSubItem(k, 1, ctx->type);
 		this->lvPDPContext->SetSubItem(k, 2, ctx->apn);
@@ -937,7 +937,7 @@ void SSWR::AVIRead::AVIRGSMModemForm::LoadPDPContext()
 		if (k == 0 && !dataMap.ContainsKey(act.cid))
 		{
 			sptr = Text::StrUInt32(sbuff, act.cid);
-			k = this->lvPDPContext->AddItem(CSTRP(sbuff, sptr), (void*)(UIntOS)act.cid);
+			k = this->lvPDPContext->AddItem(CSTRZP(sbuff, sptr), (void*)(UIntOS)act.cid);
 			dataMap.Put(act.cid, k);
 		}
 		if (act.active)
@@ -1496,7 +1496,7 @@ SSWR::AVIRead::AVIRGSMModemForm::AVIRGSMModemForm(Optional<UI::GUIClientControl>
 		{
 			sbuff[0] = 0;
 			sptr = IO::SerialPort::GetPortName(sbuff, ports.GetItem(i)).Or(sbuff);
-			this->cboDeviceSerial->AddItem(CSTRP(sbuff, sptr), (void*)ports.GetItem(i));
+			this->cboDeviceSerial->AddItem(CSTRZP(sbuff, sptr), (void*)ports.GetItem(i));
 			i++;
 		}
 		if (j > 0)

@@ -56,11 +56,11 @@ namespace Text
 		UIntOS IndexOfICase(NN<StringBase<UTF8Char>> s) const;
 		UIntOS LastIndexOf(UTF8Char c) const;
 		UIntOS LastIndexOf(UTF8Char c, UIntOS startIndex) const;
-		IntOS CompareTo(NN<StringBase<UTF8Char>> s) const;
-		IntOS CompareTo(StringBase<const UTF8Char> s) const;
-		IntOS CompareTo(UnsafeArray<const UTF8Char> s) const;
-		IntOS CompareToICase(NN<StringBase<UTF8Char>> s) const;
-		IntOS CompareToICase(UnsafeArray<const UTF8Char> s) const;
+		IntOS CompareToZ(NN<StringBase<UTF8Char>> s) const;
+		IntOS CompareToZ(StringBase<const UTF8Char> s) const;
+		IntOS CompareToZ(UnsafeArray<const UTF8Char> s) const;
+		IntOS CompareToICaseZ(NN<StringBase<UTF8Char>> s) const;
+		IntOS CompareToICaseZ(UnsafeArray<const UTF8Char> s) const;
 		IntOS CompareToFast(StringBase<const UTF8Char> s) const;
 
 		Int32 ToInt32() const;
@@ -386,27 +386,27 @@ template <typename T> UIntOS Text::StringBase<T>::LastIndexOf(UTF8Char c, UIntOS
 	return i + startIndex;
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareTo(NN<StringBase<UTF8Char>> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareToZ(NN<StringBase<UTF8Char>> s) const
 {
 	return MyString_StrCompare(this->v.Ptr(), s->v.Ptr());
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareTo(StringBase<const UTF8Char> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareToZ(StringBase<const UTF8Char> s) const
 {
 	return MyString_StrCompare(this->v.Ptr(), s.v.Ptr());
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareTo(UnsafeArray<const UTF8Char> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareToZ(UnsafeArray<const UTF8Char> s) const
 {
 	return MyString_StrCompare(this->v.Ptr(), s.Ptr());
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareToICase(NN<StringBase<UTF8Char>> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareToICaseZ(NN<StringBase<UTF8Char>> s) const
 {
 	return MyString_StrCompareICase(this->v.Ptr(), s->v.Ptr());
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareToICase(UnsafeArray<const UTF8Char> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareToICaseZ(UnsafeArray<const UTF8Char> s) const
 {
 	return MyString_StrCompareICase(this->v.Ptr(), s.Ptr());
 }

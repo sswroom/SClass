@@ -1285,7 +1285,7 @@ Bool Net::ASN1Util::OIDStartsWith(UnsafeArray<const UInt8> oid1, UIntOS oid1Len,
 	return true;
 }
 
-Bool Net::ASN1Util::OIDEqualsText(Data::ByteArrayR oidPDU, Text::CStringNN oidText)
+Bool Net::ASN1Util::OIDEqualsText(Data::ByteArrayR oidPDU, Text::CStringNZ oidText)
 {
 	UInt8 oid2[32];
 	UIntOS oidLen2 = OIDText2PDU(oidText, oid2);
@@ -1312,7 +1312,7 @@ void Net::ASN1Util::OIDToString(Data::ByteArrayR pdu, NN<Text::StringBuilderUTF8
 	}
 }
 
-UIntOS Net::ASN1Util::OIDCalcPDUSize(Text::CStringNN oidText)
+UIntOS Net::ASN1Util::OIDCalcPDUSize(Text::CStringNZ oidText)
 {
 	UInt32 v;
 	UIntOS retSize = 1;
@@ -1348,7 +1348,7 @@ UIntOS Net::ASN1Util::OIDCalcPDUSize(Text::CStringNN oidText)
 	return retSize;
 }
 
-UIntOS Net::ASN1Util::OIDText2PDU(Text::CStringNN oidText, UnsafeArray<UInt8> pduBuff)
+UIntOS Net::ASN1Util::OIDText2PDU(Text::CStringNZ oidText, UnsafeArray<UInt8> pduBuff)
 {
 	UInt32 v;
 	UIntOS retSize = 1;
@@ -1431,7 +1431,7 @@ UIntOS Net::ASN1Util::OIDText2PDU(Text::CStringNN oidText, UnsafeArray<UInt8> pd
 	return retSize;
 }
 
-void Net::ASN1Util::OIDToCPPCode(Data::ByteArrayR oid, Text::CStringNN objectName, NN<Text::StringBuilderUTF8> sb)
+void Net::ASN1Util::OIDToCPPCode(Data::ByteArrayR oid, Text::CStringNZ objectName, NN<Text::StringBuilderUTF8> sb)
 {
 	IntOS k;
 	sb->AppendUTF8Char('\t');

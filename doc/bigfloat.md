@@ -19,7 +19,7 @@ Math::BigFloat divisor(128, (IntOS)2);
 Math::BigFloat result(128);
 ```
 
-Constructors accept a decimal `Text::CStringNN`, an `IntOS`, or another
+Constructors accept a decimal `Text::CStringNZ`, an `IntOS`, or another
 `BigFloat`. `GetSize()` returns the configured capacity in bytes. When
 operands have different capacities, arithmetic uses the capacity of the
 mutated (left-hand) instance.

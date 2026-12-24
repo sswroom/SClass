@@ -11,7 +11,7 @@ NN<Crypto::Cert::CertStore> Crypto::Cert::TrustStore::Load()
 	
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
 	sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("trustcerts"));
-	store->LoadDir(CSTRP(sbuff, sptr));
+	store->LoadDir(CSTRZP(sbuff, sptr));
 
 	if (store->LoadDir(CSTR("/usr/share/ca-certificates/mozilla"))) return store;
 	return store;

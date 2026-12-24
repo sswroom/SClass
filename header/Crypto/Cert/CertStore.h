@@ -15,18 +15,18 @@ namespace Crypto
 			Data::FastStringMapNN<Crypto::Cert::X509Cert> certMap;
 			NN<Text::String> storeName;
 		public:
-			CertStore(Text::CStringNN name);
+			CertStore(Text::CStringNZ name);
 			CertStore(NN<Text::String> name);
 			virtual ~CertStore();
 
 			NN<CertStore> Clone() const;
-			Bool LoadDir(Text::CStringNN certsDir);
-			Bool LoadJavaCACerts(Text::CStringNN jksPath);
+			Bool LoadDir(Text::CStringZ certsDir);
+			Bool LoadJavaCACerts(Text::CStringZ jksPath);
 			void AddCert(NN<Crypto::Cert::X509Cert> cert);
 			void FromPackageFile(NN<IO::PackageFile> pkg);
 			NN<Text::String> GetStoreName() const;
 
-			Optional<Crypto::Cert::X509Cert> GetCertByCN(Text::CStringNN commonName);
+			Optional<Crypto::Cert::X509Cert> GetCertByCN(Text::CStringNZ commonName);
 			virtual UIntOS GetCount() const;
 			virtual Optional<Crypto::Cert::X509Cert> GetItem(UIntOS index) const;
 			virtual NN<Crypto::Cert::X509Cert> GetItemNoCheck(UIntOS index) const;

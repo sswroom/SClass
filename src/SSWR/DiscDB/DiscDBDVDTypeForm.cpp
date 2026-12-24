@@ -9,7 +9,7 @@ void SSWR::DiscDB::DiscDBDVDTypeForm::ShowStatus()
 	sptr = Text::StrUIntOS(sptr, this->currIndex + 1);
 	sptr = Text::StrConcatC(sptr, UTF8STRC(" of "));
 	sptr = Text::StrUIntOS(sptr, this->env->GetDVDTypeCount());
-	this->lblDisplay->SetText(CSTRP(sbuff, sptr));
+	this->lblDisplay->SetText(CSTRZP(sbuff, sptr));
 }
 
 void SSWR::DiscDB::DiscDBDVDTypeForm::UpdateDisplay()

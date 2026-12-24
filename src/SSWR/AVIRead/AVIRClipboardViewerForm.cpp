@@ -45,7 +45,7 @@ SSWR::AVIRead::AVIRClipboardViewerForm::AVIRClipboardViewerForm(Optional<UI::GUI
 	{
 		fmt = formats.GetItem(i);
 		sptr = UI::Clipboard::GetFormatName(fmt, sbuff, 256);
-		this->lbType->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)fmt);
+		this->lbType->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)fmt);
 		i++;
 	}
 

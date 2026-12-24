@@ -73,7 +73,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		sptr = IO::Path::AppendPath(sbuff, sptr, CSTR("RAW"));
 		sptr = Text::StrInt64(sptr, Data::DateTimeUtil::GetCurrTimeMillis());
 		sptr = Text::StrConcatC(sptr, UTF8STRC(".pcapng"));
-		IO::PcapngWriter plogWriter(CSTRP(sbuff, sptr), linkType, CSTR("NetRAWLogger"));
+		IO::PcapngWriter plogWriter(CSTRZP(sbuff, sptr), linkType, CSTR("NetRAWLogger"));
 		if (plogWriter.IsError())
 		{
 			Text::StringBuilderUTF8 sb;

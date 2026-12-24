@@ -215,7 +215,7 @@ SSWR::AVIRead::AVIRInvestmentAInterestForm::AVIRInvestmentAInterestForm(Optional
 	this->lblStartDate = ui->NewLabel(*this, CSTR("Start Date"));
 	this->lblStartDate->SetRect(4, 28, 100, 23, false);
 	sptr = Data::Date::Today().ToString(sbuff);
-	this->txtStartDate = ui->NewTextBox(*this, CSTRP(sbuff, sptr));
+	this->txtStartDate = ui->NewTextBox(*this, CSTRZP(sbuff, sptr));
 	this->txtStartDate->SetRect(104, 28, 150, 23, false);
 	this->txtStartDate->HandleTextChanged(OnStartDateChg, this);
 	this->lblEndDate = ui->NewLabel(*this, CSTR("End Date"));
@@ -281,7 +281,7 @@ void SSWR::AVIRead::AVIRInvestmentAInterestForm::SetEntry(NN<Data::Invest::Trade
 		UnsafeArray<UTF8Char> sptr;
 		this->txtStartDate->SetReadOnly(true);
 		sptr = ent->fromDetail.tranBeginDate.ToString(sbuff, "yyyy-MM-dd");
-		this->txtStartDate->SetText(CSTRP(sbuff, sptr));
+		this->txtStartDate->SetText(CSTRZP(sbuff, sptr));
 		if (ent->toDetail.tranEndDate.IsNull())
 		{
 			this->txtEndDate->SetText(CSTR(""));
@@ -289,7 +289,7 @@ void SSWR::AVIRead::AVIRInvestmentAInterestForm::SetEntry(NN<Data::Invest::Trade
 		else
 		{
 			sptr = ent->toDetail.tranEndDate.ToString(sbuff, "yyyy-MM-dd");
-			this->txtEndDate->SetText(CSTRP(sbuff, sptr));
+			this->txtEndDate->SetText(CSTRZP(sbuff, sptr));
 		}
 		this->cboAsset->SetEnabled(false);
 		NN<Data::Invest::Asset> ass;
@@ -307,7 +307,7 @@ void SSWR::AVIRead::AVIRInvestmentAInterestForm::SetEntry(NN<Data::Invest::Trade
 			i++;
 		}
 		sptr = Text::StrDouble(sbuff, ent->toDetail.amount);
-		this->txtCurrencyValue->SetText(CSTRP(sbuff, sptr));
+		this->txtCurrencyValue->SetText(CSTRZP(sbuff, sptr));
 		this->btnOK->SetText(CSTR("Update"));
 		this->ent = ent;
 	}

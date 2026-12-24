@@ -21,7 +21,7 @@ Map::RevGeoDir::RevGeoDir(Text::CStringNN cfgDir, UInt32 defLCID, NN<IO::Writer>
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
 	sptr2 = Text::StrConcatC(sptr, UTF8STRC("RevGeo_*.*"));
-	if (!IO::Path::FindFile(CSTRP(sbuff, sptr2)).SetTo(sess))
+	if (!IO::Path::FindFile(CSTRZP(sbuff, sptr2)).SetTo(sess))
 	{
 		return;
 	}
@@ -30,13 +30,13 @@ Map::RevGeoDir::RevGeoDir(Text::CStringNN cfgDir, UInt32 defLCID, NN<IO::Writer>
 		if (Text::StrStartsWithICaseC(sptr, (UIntOS)(sptr2 - sptr), UTF8STRC("REVGEO_")))
 		{
 			errWriter->Write(CSTR("Loading search file "));
-			errWriter->Write(CSTRP(sptr, sptr2));
+			errWriter->Write(CSTRZP(sptr, sptr2));
 			errWriter->Write(CSTR("..."));
 			
 			NN<Map::RevGeoCfg> revGeo;
 			NN<RevGeoFile> file;
 			UIntOS i;
-			NEW_CLASSNN(revGeo, Map::RevGeoCfg(CSTRP(sbuff, sptr2), &this->mapSrchMgr));
+			NEW_CLASSNN(revGeo, Map::RevGeoCfg(CSTRZP(sbuff, sptr2), &this->mapSrchMgr));
 			file = MemAllocNN(RevGeoFile);
 			file->cfg = revGeo;
 			i = Text::StrIndexOfChar(sptr, '.');

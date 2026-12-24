@@ -164,7 +164,7 @@ void __stdcall SSWR::AVIRead::AVIRDHCPServerForm::OnTimerTick(AnyType userObj)
 				dhcp = dhcpList->GetItemNoCheck(i);
 				WriteMUInt64(mac, dhcp->hwAddr64);
 				sptr = Text::StrHexBytes(sbuff, &mac[0], 6, ':');
-				me->lvDevices->AddItem(CSTRP(sbuff, sptr), dhcp);
+				me->lvDevices->AddItem(CSTRZP(sbuff, sptr), dhcp);
 				macInfo = Net::MACInfo::GetMAC64Info(dhcp->hwAddr64);
 				me->lvDevices->SetSubItem(i, 1, {macInfo->name, macInfo->nameLen});
 				if (dhcp.Ptr() == currSel.OrNull())
@@ -186,14 +186,14 @@ void __stdcall SSWR::AVIRead::AVIRDHCPServerForm::OnTimerTick(AnyType userObj)
 				Data::DateTime dt;
 				dhcp->updated = false;
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, dhcp->assignedIP);
-				me->lvDevices->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+				me->lvDevices->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 				dt.SetTicks(dhcp->assignTime);
 				dt.ToLocalTime();
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				me->lvDevices->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+				me->lvDevices->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 				dt.AddSecond((IntOS)svr->GetIPLeaseTime());
 				sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-				me->lvDevices->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+				me->lvDevices->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 				if (dhcp->hostName.SetTo(s))
 					me->lvDevices->SetSubItem(i, 5, s);
 				if (dhcp->vendorClass.SetTo(s))
@@ -283,7 +283,7 @@ SSWR::AVIRead::AVIRDHCPServerForm::AVIRDHCPServerForm(Optional<UI::GUIClientCont
 			if (ipType == Net::IPType::Private)
 			{
 				sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip);
-				this->cboIP->AddItem(CSTRP(sbuff, sptr), (void*)(IntOS)ip);
+				this->cboIP->AddItem(CSTRZP(sbuff, sptr), (void*)(IntOS)ip);
 			}
 			k++;
 		}

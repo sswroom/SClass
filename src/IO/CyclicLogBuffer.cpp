@@ -26,7 +26,7 @@ IO::CyclicLogBuffer::~CyclicLogBuffer()
 	MemFreeArr(this->logLeng);
 }
 
-void IO::CyclicLogBuffer::LogAdded(const Data::Timestamp &logTime, Text::CStringNN logMsg, LogLevel logLev)
+void IO::CyclicLogBuffer::LogAdded(const Data::Timestamp &logTime, Text::CStringNZ logMsg, LogLevel logLev)
 {
 	UnsafeArray<UTF8Char> strBuff = MemAllocArr(UTF8Char, 25 + logMsg.leng);
 	UnsafeArray<UTF8Char> sptr = logTime.ToString(strBuff, "yyyy-MM-dd HH:mm:ss.fff");
@@ -51,7 +51,7 @@ void IO::CyclicLogBuffer::LogClosed()
 
 }
 
-void IO::CyclicLogBuffer::GetLogs(NN<Text::StringBuilderUTF8> sb, Text::CStringNN seperator)
+void IO::CyclicLogBuffer::GetLogs(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ seperator)
 {
 	Sync::MutexUsage mutUsage(this->logMut);
 	UIntOS i = this->logInd;

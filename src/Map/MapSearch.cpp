@@ -72,7 +72,7 @@ Map::MapSearch::MapSearch(Text::CStringNN fileName, NN<Map::MapSearchManager> ma
 				lyr = MemAllocNN(Map::MapSearchLayerInfo);
 				lyr->searchType = layerType;
 				lyr->searchDist = 0;
-				lyr->mapLayer = manager->LoadLayer(CSTRP(sbuff2, tmp));
+				lyr->mapLayer = manager->LoadLayer(CSTRZP(sbuff2, tmp));
 				lyr->searchStr = nullptr;
 				lyr->strIndex = 0;
 				this->layersArr[layerId]->Add(lyr);
@@ -92,7 +92,7 @@ Map::MapSearch::MapSearch(Text::CStringNN fileName, NN<Map::MapSearchManager> ma
 				lyr = MemAllocNN(Map::MapSearchLayerInfo);
 				lyr->searchType = layerType;
 				lyr->searchDist = layerDist;
-				lyr->mapLayer = manager->LoadLayer(CSTRP(sbuff2, tmp));
+				lyr->mapLayer = manager->LoadLayer(CSTRZP(sbuff2, tmp));
 				lyr->searchStr = nullptr;
 				lyr->strIndex = 0;
 				this->layersArr[layerId]->Add(lyr);
@@ -112,7 +112,7 @@ Map::MapSearch::MapSearch(Text::CStringNN fileName, NN<Map::MapSearchManager> ma
 				lyr = MemAllocNN(Map::MapSearchLayerInfo);
 				lyr->searchType = layerType;
 				lyr->searchDist = layerDist;
-				lyr->mapLayer = manager->LoadLayer(CSTRP(sbuff2, tmp));
+				lyr->mapLayer = manager->LoadLayer(CSTRZP(sbuff2, tmp));
 				if (strs[4].v[0] == 0)
 				{
 					lyr->searchStr = nullptr;

@@ -99,12 +99,12 @@ SSWR::AVIRead::AVIRTrustStoreForm::AVIRTrustStoreForm(Optional<UI::GUIClientCont
 		if (entry->cert->GetNotBefore(dt))
 		{
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			this->lvTrustCert->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+			this->lvTrustCert->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 		}
 		if (entry->cert->GetNotAfter(dt))
 		{
 			sptr = dt.ToString(sbuff, "yyyy-MM-dd HH:mm:ss");
-			this->lvTrustCert->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+			this->lvTrustCert->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 		}
 		if (this->ssl.SetTo(ssl))
 		{

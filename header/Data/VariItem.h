@@ -222,7 +222,7 @@ namespace Data
 		static Bool PtrEquals(void *ptr1, void *ptr2, ItemType itemType);
 
 		static UIntOS GetItemSize(ItemType itemType);
-		static Text::CStringNN ItemTypeGetName(ItemType itemType);
+		static Text::CStringZ ItemTypeGetName(ItemType itemType);
 	};
 }
 #endif

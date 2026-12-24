@@ -199,12 +199,12 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::SMTCFileAnalyse::GetFram
 	fd->GetRealData(data->ofst, (UIntOS)data->size, this->packetBuff);
 	Data::Timestamp ts = Data::Timestamp(Data::TimeInstant(this->packetBuff.ReadI64(0), this->packetBuff.ReadU32(8)), Data::DateTimeUtil::GetLocalTzQhr());
 	sptr = ts.ToStringNoZone(sbuff);
-	frame->AddField(0, 12, CSTR("Time"), CSTRP(sbuff, sptr));
+	frame->AddField(0, 12, CSTR("Time"), CSTRZP(sbuff, sptr));
 	UInt32 ip;
 	UInt16 port;
 	Net::SocketFactory::FromSocketId(this->packetBuff.ReadU64(12), ip, port);
 	sptr = Net::SocketUtil::GetIPv4Name(sbuff, ip, port);
-	frame->AddField(12, 8, CSTR("Client IP"), CSTRP(sbuff, sptr));
+	frame->AddField(12, 8, CSTR("Client IP"), CSTRZP(sbuff, sptr));
 	Bool hasData = false;
 	switch (data->type)
 	{

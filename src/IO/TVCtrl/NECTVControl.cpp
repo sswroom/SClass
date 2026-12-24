@@ -377,7 +377,7 @@ Bool IO::TVCtrl::NECTVControl::SendInstruction(CommandType ct)
 			byteBuff[7] = dt.GetMinute();
 			byteBuff[8] = 0;
 			sptr = Text::StrHexBytes(buff, byteBuff, 9, 0);
-			if (SendCommand(CSTRP(buff, sptr), buff, 2000) && buff[0] == 'C' && buff[1] == '3' && buff[2] == '1' && buff[3] == '2')
+			if (SendCommand(CSTRZP(buff, sptr), buff, 2000) && buff[0] == 'C' && buff[1] == '3' && buff[2] == '1' && buff[3] == '2')
 				return true;
 		}
 		return false;

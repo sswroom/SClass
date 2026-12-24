@@ -175,14 +175,14 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 					imac = ReadMUInt64(id);
 
 					sptr = Text::StrHexBytes(sbuff, &id[0], 6, ':');
-					k = me->lvWiFi->AddItem(CSTRP(sbuff, sptr), bss);
+					k = me->lvWiFi->AddItem(CSTRZP(sbuff, sptr), bss);
 					me->lvWiFi->SetSubItem(k, 1, Net::MACInfo::AddressTypeGetName(Net::MACInfo::GetAddressType(&id[0])));
 					sptr = Math::Unit::Count::WellFormat(sbuff, bss->GetFreq(), "0.000");
-					me->lvWiFi->SetSubItem(k, 2, CSTRP(sbuff, sptr));
+					me->lvWiFi->SetSubItem(k, 2, CSTRZP(sbuff, sptr));
 					sptr = Text::StrDouble(sbuff, bss->GetRSSI());
-					me->lvWiFi->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+					me->lvWiFi->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 					if (Net::WiFiUtil::GuessDeviceType(sbuff, bss).SetTo(sptr))
-						me->lvWiFi->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+						me->lvWiFi->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 					me->lvWiFi->SetSubItem(k, 5, ssid);
 					NN<const Net::MACInfo::MACEntry> entry = Net::MACInfo::GetMAC64Info(imac);
 					me->lvWiFi->SetSubItem(k, 6, {entry->name, entry->nameLen});
@@ -196,7 +196,7 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 					i++;
 				}
 				sptr = Text::StrUIntOS(sbuff, j);
-				me->lvDashboard->SetSubItem(0, 2, CSTRP(sbuff, sptr));
+				me->lvDashboard->SetSubItem(0, 2, CSTRZP(sbuff, sptr));
 
 				wlanInterf->Scan();
 
@@ -228,7 +228,7 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 				minTime = minTime2;
 			me->btMinTime = minTime;
 			sptr = Text::StrUIntOS(sbuff, cnt);
-			me->lvDashboard->SetSubItem(1, 2, CSTRP(sbuff, sptr));
+			me->lvDashboard->SetSubItem(1, 2, CSTRZP(sbuff, sptr));
 		}
 	}
 
@@ -237,39 +237,39 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 		me->gnssLastUpdateTime = Data::DateTimeUtil::GetCurrTimeMillis();
 		Sync::MutexUsage mutUsage(me->gnssRecMut);
 		sptr = Data::Timestamp(me->gnssRecCurr.recTime, Data::DateTimeUtil::GetLocalTzQhr()).ToStringNoZone(sbuff);
-		me->txtGNSSTime->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSTime->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->gnssRecCurr.pos.GetLat());
-		me->txtGNSSLatitude->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSLatitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->gnssRecCurr.pos.GetLon());
-		me->txtGNSSLongitude->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSLongitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->gnssRecCurr.altitude);
-		me->txtGNSSAltitude->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSAltitude->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->gnssRecCurr.speed);
-		me->txtGNSSSpeed->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSSpeed->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrDouble(sbuff, me->gnssRecCurr.heading);
-		me->txtGNSSHeading->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSHeading->SetText(CSTRZP(sbuff, sptr));
 		if (me->gnssRecCurr.valid)
 			me->txtGNSSValid->SetText(CSTR("Valid"));
 		else
 			me->txtGNSSValid->SetText(CSTR("Invalid"));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateUsed);
-		me->txtGNSSNSateUsed->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateUsed->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateUsedGPS);
-		me->txtGNSSNSateUsedGPS->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateUsedGPS->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateUsedSBAS);
-		me->txtGNSSNSateUsedSBAS->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateUsedSBAS->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateUsedGLO);
-		me->txtGNSSNSateUsedGLO->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateUsedGLO->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateViewGPS);
-		me->txtGNSSNSateViewGPS->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateViewGPS->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateViewGLO);
-		me->txtGNSSNSateViewGLO->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateViewGLO->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateViewGA);
-		me->txtGNSSNSateViewGA->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateViewGA->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateViewQZSS);
-		me->txtGNSSNSateViewQZSS->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateViewQZSS->SetText(CSTRZP(sbuff, sptr));
 		sptr = Text::StrInt32(sbuff, me->gnssRecCurr.nSateViewBD);
-		me->txtGNSSNSateViewBD->SetText(CSTRP(sbuff, sptr));
+		me->txtGNSSNSateViewBD->SetText(CSTRZP(sbuff, sptr));
 
 		me->lvGNSSSatellite->ClearItems();
 		UIntOS actCnt = 0;
@@ -278,15 +278,15 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 		{
 			me->lvGNSSSatellite->AddItem(Map::LocationService::SateTypeGetName(me->gnssRecSates[i].sateType), 0);
 			sptr = Text::StrUInt16(sbuff, me->gnssRecSates[i].prn);
-			me->lvGNSSSatellite->SetSubItem(i, 1, CSTRP(sbuff, sptr));
+			me->lvGNSSSatellite->SetSubItem(i, 1, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, me->gnssRecSates[i].elev);
-			me->lvGNSSSatellite->SetSubItem(i, 2, CSTRP(sbuff, sptr));
+			me->lvGNSSSatellite->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt16(sbuff, me->gnssRecSates[i].azimuth);
-			me->lvGNSSSatellite->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvGNSSSatellite->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			if (me->gnssRecSates[i].snr >= 0)
 			{
 				sptr = Text::StrInt16(sbuff, me->gnssRecSates[i].snr);
-				me->lvGNSSSatellite->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+				me->lvGNSSSatellite->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 				actCnt++;
 			}
 			i++;
@@ -294,7 +294,7 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 		sptr = Text::StrUIntOS(sbuff, actCnt);
 		*sptr++ = '/';
 		sptr = Text::StrUIntOS(sptr, me->gnssRecSateCnt);
-		me->lvDashboard->SetSubItem(2, 2, CSTRP(sbuff, sptr));
+		me->lvDashboard->SetSubItem(2, 2, CSTRZP(sbuff, sptr));
 
 		me->gnssRecUpdated = false;
 	}
@@ -365,9 +365,9 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 		if (me->cellularRegNetN == IO::GSMModemController::NetworkResult::Enable_w_Location)
 		{
 			sptr = Text::StrUInt16(sbuff, me->cellularRegNetLAC);
-			me->txtCellularLAC->SetText(CSTRP(sbuff, sptr));
+			me->txtCellularLAC->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, me->cellularRegNetCI);
-			me->txtCellularCI->SetText(CSTRP(sbuff, sptr));
+			me->txtCellularCI->SetText(CSTRZP(sbuff, sptr));
 			me->txtCellularACT->SetText(IO::GSMModemController::AccessTechGetName(me->cellularRegNetACT));
 		}
 	}
@@ -375,7 +375,7 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 	{
 		me->cellularSignalUpdated = false;
 		sptr = IO::GSMModemController::RSSIGetName(sbuff, me->cellularSignalQuality);
-		me->txtCellularSignalQuality->SetText(CSTRP(sbuff, sptr));
+		me->txtCellularSignalQuality->SetText(CSTRZP(sbuff, sptr));
 	}
 	if (me->cellularCellsUpdated)
 	{
@@ -395,23 +395,23 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 			me->lvCellularCells->SetSubItem(i, 1, Text::CStringNN(cell->mcc, 3));
 			me->lvCellularCells->SetSubItem(i, 2, Text::CStringNN::FromPtr(cell->mnc));
 			sptr = Text::StrUInt16(sbuff, cell->lac);
-			me->lvCellularCells->SetSubItem(i, 3, CSTRP(sbuff, sptr));
+			me->lvCellularCells->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, cell->cellid);
-			me->lvCellularCells->SetSubItem(i, 4, CSTRP(sbuff, sptr));
+			me->lvCellularCells->SetSubItem(i, 4, CSTRZP(sbuff, sptr));
 			me->lvCellularCells->SetSubItem(i, 5, IO::GSMModemController::SysModeGetName(cell->sysMode));
-			if (!cell->rssi.IsNull()) { sptr = Text::StrInt32(sbuff, cell->rssi.val); me->lvCellularCells->SetSubItem(i, 6, CSTRP(sbuff, sptr)); }
-			if (!cell->rscp.IsNull()) { sptr = Text::StrInt32(sbuff, cell->rscp.val); me->lvCellularCells->SetSubItem(i, 7, CSTRP(sbuff, sptr)); }
-			if (!Math::IsNAN(cell->ecio)) { sptr = Text::StrDouble(sbuff, cell->ecio); me->lvCellularCells->SetSubItem(i, 8, CSTRP(sbuff, sptr)); }
-			if (!cell->rsrp.IsNull()) { sptr = Text::StrInt32(sbuff, cell->rsrp.val); me->lvCellularCells->SetSubItem(i, 9, CSTRP(sbuff, sptr)); }
-			if (!Math::IsNAN(cell->sinr)) { sptr = Text::StrDouble(sbuff, cell->sinr); me->lvCellularCells->SetSubItem(i, 10, CSTRP(sbuff, sptr)); }
-			if (!Math::IsNAN(cell->rsrq)) { sptr = Text::StrDouble(sbuff, cell->rsrq); me->lvCellularCells->SetSubItem(i, 11, CSTRP(sbuff, sptr)); }
-			if (!cell->rssi2.IsNull()) { sptr = Text::StrInt32(sbuff, cell->rssi2.val); me->lvCellularCells->SetSubItem(i, 12, CSTRP(sbuff, sptr)); }
-			if (!Math::IsNAN(cell->ecio2)) { sptr = Text::StrDouble(sbuff, cell->ecio2); me->lvCellularCells->SetSubItem(i, 13, CSTRP(sbuff, sptr)); }
-			if (!Math::IsNAN(cell->sinr2)) { sptr = Text::StrDouble(sbuff, cell->sinr2); me->lvCellularCells->SetSubItem(i, 14, CSTRP(sbuff, sptr)); }
+			if (!cell->rssi.IsNull()) { sptr = Text::StrInt32(sbuff, cell->rssi.val); me->lvCellularCells->SetSubItem(i, 6, CSTRZP(sbuff, sptr)); }
+			if (!cell->rscp.IsNull()) { sptr = Text::StrInt32(sbuff, cell->rscp.val); me->lvCellularCells->SetSubItem(i, 7, CSTRZP(sbuff, sptr)); }
+			if (!Math::IsNAN(cell->ecio)) { sptr = Text::StrDouble(sbuff, cell->ecio); me->lvCellularCells->SetSubItem(i, 8, CSTRZP(sbuff, sptr)); }
+			if (!cell->rsrp.IsNull()) { sptr = Text::StrInt32(sbuff, cell->rsrp.val); me->lvCellularCells->SetSubItem(i, 9, CSTRZP(sbuff, sptr)); }
+			if (!Math::IsNAN(cell->sinr)) { sptr = Text::StrDouble(sbuff, cell->sinr); me->lvCellularCells->SetSubItem(i, 10, CSTRZP(sbuff, sptr)); }
+			if (!Math::IsNAN(cell->rsrq)) { sptr = Text::StrDouble(sbuff, cell->rsrq); me->lvCellularCells->SetSubItem(i, 11, CSTRZP(sbuff, sptr)); }
+			if (!cell->rssi2.IsNull()) { sptr = Text::StrInt32(sbuff, cell->rssi2.val); me->lvCellularCells->SetSubItem(i, 12, CSTRZP(sbuff, sptr)); }
+			if (!Math::IsNAN(cell->ecio2)) { sptr = Text::StrDouble(sbuff, cell->ecio2); me->lvCellularCells->SetSubItem(i, 13, CSTRZP(sbuff, sptr)); }
+			if (!Math::IsNAN(cell->sinr2)) { sptr = Text::StrDouble(sbuff, cell->sinr2); me->lvCellularCells->SetSubItem(i, 14, CSTRZP(sbuff, sptr)); }
 			i++;
 		}
 		sptr = Text::StrUIntOS(sbuff, j);
-		me->lvDashboard->SetSubItem(3, 2, CSTRP(sbuff, sptr));
+		me->lvDashboard->SetSubItem(3, 2, CSTRZP(sbuff, sptr));
 	}
 }
 
@@ -695,13 +695,13 @@ UIntOS SSWR::AVIRead::AVIRRadioScanForm::AppendBTList(NN<Data::FastMapNN<UInt64,
 		if (rec->lastSeenTime >= expTime)
 		{
 			sptr = Text::StrHexBytes(sbuff, rec->mac, 6, ':');
-			k = this->lvBluetooth->AddItem(CSTRP(sbuff, sptr), 0);
+			k = this->lvBluetooth->AddItem(CSTRZP(sbuff, sptr), 0);
 			this->lvBluetooth->SetSubItem(k, 1, IO::BTScanLog::AddressTypeGetName(rec->addrType));
 			this->lvBluetooth->SetSubItem(k, 2, IO::BTScanLog::RadioTypeGetName(rec->radioType));
 			sptr = Text::StrInt32(sbuff, rec->rssi);
-			this->lvBluetooth->SetSubItem(k, 3, CSTRP(sbuff, sptr));
+			this->lvBluetooth->SetSubItem(k, 3, CSTRZP(sbuff, sptr));
 			sptr = Data::Timestamp(rec->lastSeenTime, Data::DateTimeUtil::GetLocalTzQhr()).ToString(sbuff, "yyyy-MM-dd HH:mm:ss.fff");
-			this->lvBluetooth->SetSubItem(k, 4, CSTRP(sbuff, sptr));
+			this->lvBluetooth->SetSubItem(k, 4, CSTRZP(sbuff, sptr));
 			if (rec->name.SetTo(s))
 			{
 				this->lvBluetooth->SetSubItem(k, 5, s);

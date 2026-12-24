@@ -29,7 +29,7 @@ Optional<Data::Compress::Decompressor> Data::Compress::Decompressor::CreateDecom
 	return decomp;
 }
 
-Text::CStringNN Data::Compress::Decompressor::GetCompMethName(Data::Compress::Decompressor::CompressMethod compMethod)
+Text::CStringZ Data::Compress::Decompressor::GetCompMethName(Data::Compress::Decompressor::CompressMethod compMethod)
 {
 	switch (compMethod)
 	{

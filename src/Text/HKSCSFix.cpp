@@ -17,7 +17,7 @@ Text::HKSCSFix::HKSCSFix()
 	sptr = IO::Path::GetFileDirectory(dir, fileName);
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("HKSCSTab.dat"));
-	IO::FileStream file(CSTRP(dir, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+	IO::FileStream file(CSTRZP(dir, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (!file.IsError())
 	{
 		if (file.GetLength() == 32768)

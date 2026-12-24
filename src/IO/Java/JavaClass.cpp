@@ -4362,7 +4362,7 @@ void IO::Java::JavaClass::AppendCodeField(NN<Text::StringBuilderUTF8> sb, UIntOS
 	sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	NN<Data::FastStringMapNN<Text::String>> nnfieldInitMap;
 	NN<Text::String> s;
-	if (fieldInitMap.SetTo(nnfieldInitMap) && nnfieldInitMap->GetC(CSTRP(sbuff, sptr)).SetTo(s))
+	if (fieldInitMap.SetTo(nnfieldInitMap) && nnfieldInitMap->GetC(CSTRZP(sbuff, sptr)).SetTo(s))
 	{
 		sb->Append(s);
 	}

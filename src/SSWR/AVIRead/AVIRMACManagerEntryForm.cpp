@@ -96,7 +96,7 @@ SSWR::AVIRead::AVIRMACManagerEntryForm::AVIRMACManagerEntryForm(Optional<UI::GUI
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrHexBytes(sbuff, mac, 6, ':');
-	this->txtMAC->SetText(CSTRP(sbuff, sptr));
+	this->txtMAC->SetText(CSTRZP(sbuff, sptr));
 	if (name.leng > 0)
 	{
 		this->cboName->SetText(name.OrEmpty());

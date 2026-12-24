@@ -18,11 +18,11 @@ void __stdcall SSWR::AVIRead::AVIRServiceForm::OnServiceSelChg(AnyType userObj)
 			me->txtStatus->SetText(IO::ServiceInfo::RunStatusGetName(svc.status));
 			me->txtEnabled->SetText(IO::ServiceInfo::ServiceStateGetName(svc.enabled));
 			sptr = svc.startTime.ToStringNoZone(sbuff);
-			me->txtStartTime->SetText(CSTRP(sbuff, sptr));
+			me->txtStartTime->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt32(sbuff, svc.procId);
-			me->txtProcId->SetText(CSTRP(sbuff, sptr));
+			me->txtProcId->SetText(CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, svc.memoryUsage);
-			me->txtMemory->SetText(CSTRP(sbuff, sptr));
+			me->txtMemory->SetText(CSTRZP(sbuff, sptr));
 		}
 		else
 		{

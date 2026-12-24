@@ -29,7 +29,7 @@ IntOS Data::ArrayListString::Compare(Optional<Text::String> obj1, Optional<Text:
 		return -1;
 	if (!obj2.SetTo(s2))
 		return 1;
-	return s1->CompareTo(s2);
+	return s1->CompareToZ(s2);
 }
 
 IntOS Data::ArrayListString::SortedIndexOfPtr(UnsafeArray<const UTF8Char> val, UIntOS len) const
@@ -43,7 +43,7 @@ IntOS Data::ArrayListString::SortedIndexOfPtr(UnsafeArray<const UTF8Char> val, U
 	while (i <= j)
 	{
 		k = (i + j) >> 1;
-		l = Text::String::OrEmpty(this->arr[k])->CompareTo(val);
+		l = Text::String::OrEmpty(this->arr[k])->CompareToZ(val);
 		if (l > 0)
 		{
 			j = k - 1;

@@ -44,22 +44,22 @@ Optional<IO::ParsedObject> Parser::FileParser::SPDParser::ParseFileHdr(NN<IO::St
 	{
 		return nullptr;
 	}
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		return nullptr;
 	}
 	sptr = Text::StrConcatC(&sbuff[i], UTF8STRC(".sps"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		return nullptr;
 	}
 	sptr = Text::StrConcatC(&sbuff[i], UTF8STRC(".spi"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		return nullptr;
 	}
 	sptr = Text::StrConcatC(&sbuff[i], UTF8STRC(".spb"));
-	if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) != IO::Path::PathType::File)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		return nullptr;
 	}

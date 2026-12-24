@@ -242,7 +242,7 @@ void __stdcall SSWR::AVIRead::AVIRAudioFilterForm::OnVolBoostBGChg(AnyType userO
 		volBooster->SetBGLevel(Math_Pow(10, IntOS2Double((IntOS)scrollPos - 192) / 20.0));
 	}
 	sptr = Text::StrConcatC(Text::StrIntOS(sbuff, (IntOS)scrollPos - 192), UTF8STRC("dB"));
-	me->lblVolBoostBGVol->SetText(CSTRP(sbuff, sptr));
+	me->lblVolBoostBGVol->SetText(CSTRZP(sbuff, sptr));
 }
 
 void __stdcall SSWR::AVIRead::AVIRAudioFilterForm::OnDTMFClearClicked(AnyType userObj)
@@ -888,7 +888,7 @@ void __stdcall SSWR::AVIRead::AVIRAudioFilterForm::OnCaptureStartClicked(AnyType
 		i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
 		dt.SetCurrTimeUTC();
 		sptr = Text::StrConcatC(Text::StrInt64(&sbuff[i + 1], dt.ToTicks()), UTF8STRC(".wav"));
-		audioCapture->StartCapture(CSTRP(sbuff, sptr));
+		audioCapture->StartCapture(CSTRZP(sbuff, sptr));
 	}
 }
 

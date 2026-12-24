@@ -370,7 +370,7 @@ Bool DB::DBChangeChecker::InitColMapping(NN<Data::ArrayListNative<UIntOS>> colIn
 				if (sptr)
 				{
 					sb.AppendC(UTF8STRC(" ("));
-					sb.Append(CSTRP(sbuff, sptr));
+					sb.Append(CSTRZP(sbuff, sptr));
 					sb.AppendUTF8Char(')');
 				}
 				sb.AppendC(UTF8STRC(" not found"));

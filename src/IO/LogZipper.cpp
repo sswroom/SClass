@@ -12,7 +12,7 @@ Bool IO::LogZipper::ZipDir(NN<IO::ZIPMTBuilder> zip, UnsafeArray<UTF8Char> fileP
 	IO::Path::PathType pt;
 	Bool succ = true;
 	sptr = Text::StrConcatC(filePathEnd, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(filePath, sptr)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(filePath, sptr)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(filePathEnd, sess, 0, pt, 0).SetTo(sptr))
 		{
@@ -21,12 +21,12 @@ Bool IO::LogZipper::ZipDir(NN<IO::ZIPMTBuilder> zip, UnsafeArray<UTF8Char> fileP
 				Data::Timestamp lastModTime = nullptr;
 				Data::Timestamp createTime = nullptr;
 				Data::Timestamp accessTime = nullptr;
-				if (!IO::Path::GetFileTime(CSTRP(filePath, sptr), lastModTime, createTime, accessTime))
+				if (!IO::Path::GetFileTime(CSTRZP(filePath, sptr), lastModTime, createTime, accessTime))
 				{
 					succ = false;
 					break;
 				}
-				zip->AddDir(CSTRP(refPathStart, sptr), lastModTime, accessTime, createTime, 0);
+				zip->AddDir(CSTRZP(refPathStart, sptr), lastModTime, accessTime, createTime, 0);
 				sptr[0] = IO::Path::PATH_SEPERATOR;
 				if (!ZipDir(zip, filePath, sptr + 1, refPathStart))
 				{
@@ -37,14 +37,14 @@ Bool IO::LogZipper::ZipDir(NN<IO::ZIPMTBuilder> zip, UnsafeArray<UTF8Char> fileP
 			else if (pt == IO::Path::PathType::File)
 			{
 				NN<IO::FileStream> rfs;
-				NEW_CLASSNN(rfs, IO::FileStream(CSTRP(filePath, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
-				UInt32 unixAttr = IO::Path::GetFileUnixAttr(CSTRP(filePath, filePathEnd));
+				NEW_CLASSNN(rfs, IO::FileStream(CSTRZP(filePath, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
+				UInt32 unixAttr = IO::Path::GetFileUnixAttr(CSTRZP(filePath, filePathEnd));
 				Data::Timestamp lastModTime = nullptr;
 				Data::Timestamp createTime = nullptr;
 				Data::Timestamp accessTime = nullptr;
 				rfs->GetFileTimes(createTime, accessTime, lastModTime);
 
-				if (!zip->AddFileOTF(CSTRP(refPathStart, sptr), rfs, lastModTime, accessTime, createTime, Data::Compress::Deflater::CompLevel::BestCompression, unixAttr))
+				if (!zip->AddFileOTF(CSTRZP(refPathStart, sptr), rfs, lastModTime, accessTime, createTime, Data::Compress::Deflater::CompLevel::BestCompression, unixAttr))
 				{
 					succ = false;
 					break;
@@ -79,7 +79,7 @@ Bool IO::LogZipper::ZipLogs(Text::CStringNN logDir)
 	{
 		return false;
 	}
-	if (IO::Path::GetPathType(CSTRP(sbuff, filePath)) != IO::Path::PathType::Directory)
+	if (IO::Path::GetPathType(CSTRZP(sbuff, filePath)) != IO::Path::PathType::Directory)
 	{
 		return false;
 	}
@@ -88,7 +88,7 @@ Bool IO::LogZipper::ZipLogs(Text::CStringNN logDir)
 		*filePath++ = IO::Path::PATH_SEPERATOR;
 	}
 	filePathEnd = Text::StrConcatC(filePath, IO::Path::ALL_FILES, IO::Path::ALL_FILES_LEN);
-	if (IO::Path::FindFile(CSTRP(sbuff, filePathEnd)).SetTo(sess))
+	if (IO::Path::FindFile(CSTRZP(sbuff, filePathEnd)).SetTo(sess))
 	{
 		while (IO::Path::FindNextFile(filePath, sess, 0, pt, 0).SetTo(filePathEnd))
 		{
@@ -96,14 +96,14 @@ Bool IO::LogZipper::ZipLogs(Text::CStringNN logDir)
 			if (nameSize >= 6 && pt == IO::Path::PathType::Directory)
 			{
 				sptr = Text::StrConcatC(filePathEnd, UTF8STRC(".zip"));
-				if (IO::Path::GetPathType(CSTRP(sbuff, sptr)) == IO::Path::PathType::Unknown)
+				if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::Unknown)
 				{
 					logTime = Text::StrToInt32(&sbuff2[nameSize - 6]);
 					if (logTime > 200000 && logTime < currTime.GetYear() * 100 + currTime.GetMonth())
 					{
 						succ = true;
 						{
-							IO::FileStream fs(CSTRP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
+							IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 							IO::ZIPMTBuilder zip(fs, IO::ZIPOS::UNIX);
 							filePathEnd[0] = IO::Path::PATH_SEPERATOR;
 							if (!ZipDir(NN<IO::ZIPMTBuilder>(zip), sbuff, filePathEnd + 1, filePathEnd + 1))
@@ -114,7 +114,7 @@ Bool IO::LogZipper::ZipLogs(Text::CStringNN logDir)
 						if (succ)
 						{
 							filePathEnd[0] = 0;
-							IO::FileUtil::DeleteFile(CSTRP(sbuff, filePathEnd), true);
+							IO::FileUtil::DeleteFile(CSTRZP(sbuff, filePathEnd), true);
 						}
 					}
 				}

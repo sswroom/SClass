@@ -48,12 +48,24 @@ NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::Append(const Text::StringBa
 	return *this;
 }
 
-NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::Append(const Text::StringBase<const UTF8Char> &s)
+NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::Append(const Text::CStringZ &s)
 {
 	if (s.leng > 0)
 	{
 		STRINGBUILDER_ALLOCLENG(s.leng);
 		MemCopyNO(&this->v[this->leng], s.v.Ptr(), s.leng + 1);
+		this->leng += s.leng;
+	}
+	return *this;
+}
+
+NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::Append(const Text::CStringNZ &s)
+{
+	if (s.leng > 0)
+	{
+		STRINGBUILDER_ALLOCLENG(s.leng);
+		MemCopyNO(&this->v[this->leng], s.v.Ptr(), s.leng);
+		this->v[this->leng + s.leng] = 0;
 		this->leng += s.leng;
 	}
 	return *this;
@@ -77,7 +89,7 @@ NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::AppendOpt(Optional<Text::St
 
 NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::AppendOpt(Text::CString s)
 {
-	Text::CStringNN ns;
+	Text::CStringZ ns;
 	if (!s.SetTo(ns))
 	{
 		return *this;

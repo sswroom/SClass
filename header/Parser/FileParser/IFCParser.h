@@ -1,6 +1,7 @@
 #ifndef _SM_PARSER_FILEPARSER_IFCPARSER
 #define _SM_PARSER_FILEPARSER_IFCPARSER
 #include "Data/ArrayListA.hpp"
+#include "Data/ArrayListNative.hpp"
 #include "Data/ArrayListObj.hpp"
 #include "IO/FileParser.h"
 #include "Math/Model3D.h"
@@ -16,16 +17,22 @@ namespace Parser
 			struct IFCEntity
 			{
 				UInt32 id;
-				Text::CStringNN type;
-				Data::ArrayListObj<Text::CString> args;
+				Text::CStringNZ type;
+				Data::ArrayListObj<Text::CStringOptNZ> args;
 			};
 
-			static void SplitArgs(NN<Data::ArrayListObj<Text::CString>> args, Text::CStringNN s);
+			static void SplitArgs(NN<Data::ArrayListObj<Text::CStringOptNZ>> args, Text::CStringNZ s);
+		private:
+			static UInt32 ParseUInt(Text::CStringNZ s);
+		public:
 			static void ParseEntities(NN<Data::ArrayListNN<IFCEntity>> entities, Data::ByteArrayR data);
 			static Optional<IFCEntity> Find(NN<Data::ArrayListNN<IFCEntity>> entities, UInt32 id);
-			static UInt32 Ref(Text::CString s);
-			static Data::ArrayListNative<UInt32> Refs(Text::CString s);
-			static Data::ArrayListNative<Double> Numbers(Text::CString s);
+			static UInt32 Ref(Text::CStringOptNZ s);
+			static Data::ArrayListNative<UInt32> Refs(Text::CStringOptNZ s);
+		private:
+			static Double Number(Text::CStringOptNZ s);
+		public:
+			static Data::ArrayListNative<Double> Numbers(Text::CStringOptNZ s);
 			static Math::Vector3D GetPoint(NN<Data::ArrayListNN<IFCEntity>> entities, UInt32 id);
 			static Math::Vector3D GetDirection(NN<Data::ArrayListNN<IFCEntity>> entities, UInt32 id, Math::Vector3D defVal);
 			static Math::Transform GetAxisPlacement(NN<Data::ArrayListNN<IFCEntity>> entities, UInt32 id);
