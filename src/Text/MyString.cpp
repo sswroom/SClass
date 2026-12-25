@@ -1539,6 +1539,77 @@ Bool Text::StrDBLike(UnsafeArray<const UTF8Char> str1, UIntOS str1Len, UnsafeArr
 	}
 }
 
+class MyStringBoundedCompare
+{
+public:
+	template <Bool IgnoreCase> static IntOS Compare(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2)
+	{
+		while (len1 > 0 && len2 > 0)
+		{
+			UTF8Char c1 = *str1;
+			UTF8Char c2 = *str2;
+			if (c1 >= '0' && c1 <= '9' && c2 >= '0' && c2 <= '9')
+			{
+				while (len1 > 0 && *str1 == '0')
+				{
+					str1++;
+					len1--;
+				}
+				while (len2 > 0 && *str2 == '0')
+				{
+					str2++;
+					len2--;
+				}
+				IntOS digitResult = 0;
+				while (len1 > 0 && len2 > 0 &&
+					*str1 >= '0' && *str1 <= '9' && *str2 >= '0' && *str2 <= '9')
+				{
+					if (digitResult == 0 && *str1 != *str2)
+						digitResult = *str1 > *str2 ? 1 : -1;
+					str1++;
+					str2++;
+					len1--;
+					len2--;
+				}
+				// A longer significant run overrides any earlier digit difference.
+				if (len1 > 0 && *str1 >= '0' && *str1 <= '9')
+					return 1;
+				if (len2 > 0 && *str2 >= '0' && *str2 <= '9')
+					return -1;
+				if (digitResult != 0)
+					return digitResult;
+			}
+			else
+			{
+				if (IgnoreCase)
+				{
+					if (c1 >= 'a' && c1 <= 'z')
+						c1 = (UTF8Char)(c1 - 32);
+					if (c2 >= 'a' && c2 <= 'z')
+						c2 = (UTF8Char)(c2 - 32);
+				}
+				if (c1 != c2)
+					return c1 > c2 ? 1 : -1;
+				str1++;
+				str2++;
+				len1--;
+				len2--;
+			}
+		}
+		return len1 == len2 ? 0 : len1 > 0 ? 1 : -1;
+	}
+};
+
+IntOS Text::StrCompareC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2)
+{
+	return MyStringBoundedCompare::Compare<false>(str1, len1, str2, len2);
+}
+
+IntOS Text::StrCompareICaseC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2)
+{
+	return MyStringBoundedCompare::Compare<true>(str1, len1, str2, len2);
+}
+
 IntOS Text::StrCompareFastC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2)
 {
 	IntOS defRet;
@@ -1603,6 +1674,19 @@ Bool Text::StrHasUpperCase(UnsafeArray<const UTF8Char> str)
 	UTF8Char c;
 	while ((c = *str++) != 0)
 	{
+		if (c >= 'A' && c <= 'Z')
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+Bool Text::StrHasUpperCaseC(UnsafeArray<const UTF8Char> str, UIntOS len)
+{
+	while (len-- > 0)
+	{
+		UTF8Char c = *str++;
 		if (c >= 'A' && c <= 'Z')
 		{
 			return true;
@@ -2157,19 +2241,49 @@ Bool Text::StrHex2Int64V(UnsafeArray<const UTF8Char> str, OutParam<Int64> outVal
 		{
 			currVal = (currVal << 4) | (c - 48);
 		}
-		else if (c >= 'A' && c <= 'F')
+		else
 		{
-			currVal = (currVal << 4) | (c - 0x37);
+			c |= 0x20;
+			if (c >= 'a' && c <= 'f')
+			{
+				currVal = (currVal << 4) | (c - 0x57);
+			}
+			else
+			{
+				return false;
+			}
 		}
-		else if (c >= 'a' && c <= 'f')
+	}
+}
+
+Bool Text::StrHex2Int64VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<Int64> outVal)
+{
+	if (len >= 17 || len == 0)
+		return false;
+	Int64 currVal = 0;
+	UTF8Char c;
+	while (len-- > 0)
+	{
+		c = *str++;
+		if (c >= '0' && c <= '9')
 		{
-			currVal = (currVal << 4) | (c - 0x57);
+			currVal = (currVal << 4) | (c - 48);
 		}
 		else
 		{
-			return false;
+			c |= 0x20;
+			if (c >= 'a' && c <= 'f')
+			{
+				currVal = (currVal << 4) | (c - 0x57);
+			}
+			else
+			{
+				return false;
+			}
 		}
 	}
+	outVal.Set(currVal);
+	return true;
 }
 
 Bool Text::StrHex2Int64S(UnsafeArray<const UTF8Char> str, OutParam<Int64> outVal, Int64 failVal)
@@ -2225,17 +2339,17 @@ Int32 Text::StrHex2Int32C(UnsafeArray<const UTF8Char> str)
 		{
 			outVal = (outVal << 4) | (c - 48);
 		}
-		else if (c >= 'A' && c <= 'F')
-		{
-			outVal = (outVal << 4) | (c - 0x37);
-		}
-		else if (c >= 'a' && c <= 'f')
-		{
-			outVal = (outVal << 4) | (c - 0x57);
-		}
 		else
 		{
-			return 0;
+			c |= 0x20;
+			if (c >= 'a' && c <= 'f')
+			{
+				outVal = (outVal << 4) | (c - 0x57);
+			}
+			else
+			{
+				return 0;
+			}
 		}
 	}
 	return outVal;
@@ -2265,19 +2379,49 @@ Bool Text::StrHex2Int32V(UnsafeArray<const UTF8Char> str, OutParam<Int32> outVal
 		{
 			currVal = (currVal << 4) | (c - 48);
 		}
-		else if (c >= 'A' && c <= 'F')
+		else
 		{
-			currVal = (currVal << 4) | (c - 0x37);
+			c |= 0x20;
+			if (c >= 'a' && c <= 'f')
+			{
+				currVal = (currVal << 4) | (c - 0x57);
+			}
+			else
+			{
+				return false;
+			}
 		}
-		else if (c >= 'a' && c <= 'f')
+	}
+}
+
+Bool Text::StrHex2Int32VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<Int32> outVal)
+{
+	if (len >= 9 || len == 0)
+		return false;
+	Int32 currVal = 0;
+	UTF8Char c;
+	while (len-- > 0)
+	{
+		c = *str++;
+		if (c >= '0' && c <= '9')
 		{
-			currVal = (currVal << 4) | (c - 0x57);
+			currVal = (currVal << 4) | (c - 48);
 		}
 		else
 		{
-			return false;
+			c |= 0x20;
+			if (c >= 'a' && c <= 'f')
+			{
+				currVal = (currVal << 4) | (c - 0x57);
+			}
+			else
+			{
+				return false;
+			}
 		}
 	}
+	outVal.Set(currVal);
+	return true;
 }
 
 Int16 Text::StrHex2Int16C(UnsafeArray<const UTF8Char> str)
@@ -2294,17 +2438,17 @@ Int16 Text::StrHex2Int16C(UnsafeArray<const UTF8Char> str)
 		{
 			outVal = (outVal << 4) | (c - 48);
 		}
-		else if (c >= 'A' && c <= 'F')
-		{
-			outVal = (outVal << 4) | (c - 0x37);
-		}
-		else if (c >= 'a' && c <= 'f')
-		{
-			outVal = (outVal << 4) | (c - 0x57);
-		}
 		else
 		{
-			return 0;
+			c |= 0x20;
+			if (c >= 'a' && c <= 'f')
+			{
+				outVal = (outVal << 4) | (c - 0x57);
+			}
+			else
+			{
+				return 0;
+			}
 		}
 	}
 	return (Int16)outVal;
@@ -2332,19 +2476,49 @@ Bool Text::StrHex2Int16V(UnsafeArray<const UTF8Char> str, OutParam<Int16> outVal
 		{
 			currVal = (Int16)((currVal << 4) | (c - 48));
 		}
-		else if (c >= 'A' && c <= 'F')
+		else
 		{
-			currVal = (Int16)((currVal << 4) | (c - 0x37));
+			c |= 0x20;
+			if (c >= 'a' && c <= 'f')
+			{
+				currVal = (Int16)((currVal << 4) | (c - 0x57));
+			}
+			else
+			{
+				return false;
+			}
 		}
-		else if (c >= 'a' && c <= 'f')
+	}
+}
+
+Bool Text::StrHex2Int16VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<Int16> outVal)
+{
+	if (len >= 5 || len == 0)
+		return false;
+	Int16 currVal = 0;
+	UTF8Char c;
+	while (len-- > 0)
+	{
+		c = *str++;
+		if (c >= '0' && c <= '9')
 		{
-			currVal = (Int16)((currVal << 4) | (c - 0x57));
+			currVal = (Int16)((currVal << 4) | (c - 48));
 		}
 		else
 		{
-			return false;
+			c |= 0x20;
+			if (c >= 'a' && c <= 'f')
+			{
+				currVal = (Int16)((currVal << 4) | (c - 0x57));
+			}
+			else
+			{
+				return false;
+			}
 		}
 	}
+	outVal.Set(currVal);
+	return true;
 }
 
 UInt8 Text::StrHex2UInt8C(UnsafeArray<const UTF8Char> str)
@@ -2455,6 +2629,69 @@ UIntOS Text::StrHex2BytesS(UnsafeArray<const UTF8Char> str, UnsafeArray<UInt8> b
 		*buff++ = tmpVal;
 	}
 	return 0;
+}
+
+UIntOS Text::StrHex2BytesC(UnsafeArray<const UTF8Char> str, UIntOS strLen, UnsafeArray<UInt8> buff)
+{
+	return StrHex2BytesSC(str, strLen, buff, ' ');
+}
+
+UIntOS Text::StrHex2BytesSC(UnsafeArray<const UTF8Char> str, UIntOS strLen, UnsafeArray<UInt8> buff, UTF8Char seperator)
+{
+	UIntOS outVal = 0;
+	while (strLen > 0)
+	{
+		UTF8Char c = *str++;
+		strLen--;
+		UInt8 tmpVal;
+		if (c >= '0' && c <= '9')
+		{
+			tmpVal = (UInt8)((c - 48) << 4);
+		}
+		else if (c >= 'A' && c <= 'F')
+		{
+			tmpVal = (UInt8)((c - 0x37) << 4);
+		}
+		else if (c >= 'a' && c <= 'f')
+		{
+			tmpVal = (UInt8)((c - 0x57) << 4);
+		}
+		else if (c == seperator)
+		{
+			continue;
+		}
+		else
+		{
+			return outVal;
+		}
+
+		if (strLen == 0)
+		{
+			// Preserve the legacy output for a trailing unpaired digit.
+			buff[outVal] = 'c';
+			return outVal + 1;
+		}
+		c = *str++;
+		strLen--;
+		if (c >= '0' && c <= '9')
+		{
+			tmpVal |= (UInt8)(c - 48);
+		}
+		else if (c >= 'A' && c <= 'F')
+		{
+			tmpVal |= (UInt8)(c - 0x37);
+		}
+		else if (c >= 'a' && c <= 'f')
+		{
+			tmpVal |= (UInt8)(c - 0x57);
+		}
+		else
+		{
+			return outVal;
+		}
+		buff[outVal++] = tmpVal;
+	}
+	return outVal;
 }
 
 Int64 Text::StrOct2Int64(UnsafeArray<const UTF8Char> str)
@@ -2621,6 +2858,107 @@ UIntOS Text::StrSplitWS(UnsafeArray<UnsafeArray<UTF8Char>> strs, UIntOS maxStrs,
 	return i;
 }
 
+class MyStringIntegerParser
+{
+private:
+	template <class U> static Bool ParseHex(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, U limit, OutParam<U> outVal)
+	{
+		if (intStrLen == 0)
+			return false;
+		U value = 0;
+		U quotient = (U)(limit >> 4);
+		U remainder = (U)(limit & 15);
+		while (intStrLen > 0)
+		{
+			UInt32 c = *intStr;
+			UInt32 digit = c - '0';
+			if (digit > 9)
+			{
+				digit = (c | 32) - 'a';
+				if (digit > 5)
+					return false;
+				digit += 10;
+			}
+			if (value > quotient || (value == quotient && digit > remainder))
+				return false;
+			value = (U)((value << 4) | digit);
+			intStr++;
+			intStrLen--;
+		}
+		outVal.Set(value);
+		return true;
+	}
+
+	template <class U, Bool AllowHex> static Bool ParseMagnitude(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, U limit, OutParam<U> outVal)
+	{
+		if (AllowHex && intStrLen >= 2 && intStr[0] == '0' && intStr[1] == 'x')
+			return ParseHex<U>(intStr + 2, intStrLen - 2, limit, outVal);
+		U value = 0;
+		// This many decimal digits fit even the signed range without per-digit overflow checks.
+		const UIntOS safeDigits = sizeof(U) == 1 ? 2 : sizeof(U) == 2 ? 4 : sizeof(U) == 4 ? 9 : 18;
+		UIntOS fastLen = intStrLen < safeDigits ? intStrLen : safeDigits;
+		intStrLen -= fastLen;
+		while (fastLen > 0)
+		{
+			UInt32 digit = (UInt32)*intStr - '0';
+			if (digit > 9)
+				return false;
+			value = (U)(value * 10 + digit);
+			intStr++;
+			fastLen--;
+		}
+		if (intStrLen == 0)
+		{
+			outVal.Set(value);
+			return true;
+		}
+		U quotient = (U)(limit / 10);
+		U remainder = (U)(limit % 10);
+		while (intStrLen > 0)
+		{
+			UInt32 digit = (UInt32)*intStr - '0';
+			if (digit > 9 || value > quotient || (value == quotient && digit > remainder))
+				return false;
+			value = (U)(value * 10 + digit);
+			intStr++;
+			intStrLen--;
+		}
+		outVal.Set(value);
+		return true;
+	}
+
+public:
+	template <class U, Bool AllowHex> static Bool ParseUnsigned(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<U> outVal)
+	{
+		return ParseMagnitude<U, AllowHex>(intStr, intStrLen, (U)~(U)0, outVal);
+	}
+
+	template <class S, class U, Bool AllowHex> static Bool ParseSigned(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<S> outVal)
+	{
+		if (intStrLen == 0)
+			return false;
+		Bool negative = *intStr == '-';
+		if (negative)
+		{
+			intStr++;
+			intStrLen--;
+			if (intStrLen == 0)
+				return false;
+		}
+		U limit = (U)((U)~(U)0 >> 1);
+		if (negative)
+			limit++;
+		U value;
+		if (!ParseMagnitude<U, AllowHex>(intStr, intStrLen, limit, value))
+			return false;
+		if (negative && value != 0)
+			outVal.Set((S)(-(S)(value - 1) - 1));
+		else
+			outVal.Set((S)value);
+		return true;
+	}
+};
+
 Bool Text::StrToUInt8(UnsafeArray<const UTF8Char> intStr, OutParam<UInt8> outVal)
 {
 	UInt32 retVal = 0;
@@ -2652,6 +2990,18 @@ UInt8 Text::StrToUInt8(UnsafeArray<const UTF8Char> intStr)
 		intStr++;
 	}
 	return (UInt8)retVal;
+}
+
+Bool Text::StrToUInt8C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UInt8> outVal)
+{
+	return MyStringIntegerParser::ParseUnsigned<UInt8, true>(intStr, intStrLen, outVal);
+}
+
+UInt8 Text::StrToUInt8C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	UInt8 value = 0;
+	MyStringIntegerParser::ParseUnsigned<UInt8, false>(intStr, intStrLen, value);
+	return value;
 }
 
 Bool Text::StrToUInt16(UnsafeArray<const UTF8Char> intStr, OutParam<UInt16> outVal)
@@ -2706,6 +3056,18 @@ Bool Text::StrToUInt16S(UnsafeArray<const UTF8Char> intStr, OutParam<UInt16> out
 	}
 	outVal.Set((UInt16)retVal);
 	return true;
+}
+
+Bool Text::StrToUInt16C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UInt16> outVal)
+{
+	return MyStringIntegerParser::ParseUnsigned<UInt16, true>(intStr, intStrLen, outVal);
+}
+
+UInt16 Text::StrToUInt16C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	UInt16 value = 0;
+	MyStringIntegerParser::ParseUnsigned<UInt16, false>(intStr, intStrLen, value);
+	return value;
 }
 
 Bool Text::StrToInt16(UnsafeArray<const UTF8Char> intStr, OutParam<Int16> outVal)
@@ -2776,6 +3138,18 @@ Int16 Text::StrToInt16(UnsafeArray<const UTF8Char> intStr)
 		return (Int16)retVal;
 }
 
+Bool Text::StrToInt16C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<Int16> outVal)
+{
+	return MyStringIntegerParser::ParseSigned<Int16, UInt16, true>(intStr, intStrLen, outVal);
+}
+
+Int16 Text::StrToInt16C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	Int16 value = 0;
+	MyStringIntegerParser::ParseSigned<Int16, UInt16, false>(intStr, intStrLen, value);
+	return value;
+}
+
 Bool Text::StrToUInt32(UnsafeArray<const UTF8Char> intStr, OutParam<UInt32> outVal)
 {
 	UInt32 retVal = 0;
@@ -2785,11 +3159,12 @@ Bool Text::StrToUInt32(UnsafeArray<const UTF8Char> intStr, OutParam<UInt32> outV
 	}
 	else
 	{
-		while (*intStr)
+		UTF8Char c;
+		while ((c = *intStr) != 0)
 		{
-			if (*intStr < '0' || *intStr > '9')
+			if (c < '0' || c > '9')
 				return false;
-			retVal = retVal * 10 + (UInt32)*intStr - 48;
+			retVal = retVal * 10 + (UInt32)c - 48;
 			intStr++;
 		}
 	}
@@ -2828,6 +3203,49 @@ UInt32 Text::StrToUInt32(UnsafeArray<const UTF8Char> intStr)
 			return 0;
 		retVal = newVal;
 		intStr++;
+	}
+	return retVal;
+}
+
+Bool Text::StrToUInt32C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UInt32> outVal)
+{
+	if (intStrLen >= 2 && intStr[0] == '0' && intStr[1] == 'x')
+		return MyStringIntegerParser::ParseUnsigned<UInt32, true>(intStr, intStrLen, outVal);
+	UInt32 retVal = 0;
+	UInt32 newVal;
+	UInt32 c;
+	while (intStrLen > 0)
+	{
+		c = (UInt32)*intStr - '0';
+		if (c > 9)
+			return false;
+		newVal = retVal * 10 + c;
+		if (newVal < retVal)
+			return false;
+		retVal = newVal;
+		intStr++;
+		intStrLen--;
+	}
+	outVal.Set(retVal);
+	return true;
+}
+
+UInt32 Text::StrToUInt32C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	UInt32 retVal = 0;
+	UInt32 newVal;
+	UInt32 c;
+	while (intStrLen > 0)
+	{
+		c = (UInt32)*intStr - '0';
+		if (c > 9)
+			return 0;
+		newVal = retVal * 10 + c;
+		if (newVal < retVal)
+			return 0;
+		retVal = newVal;
+		intStr++;
+		intStrLen--;
 	}
 	return retVal;
 }
@@ -2919,6 +3337,18 @@ Int32 Text::StrToInt32(UnsafeArray<const UTF8Char> intStr)
 		return retVal;
 }
 
+Bool Text::StrToInt32C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<Int32> outVal)
+{
+	return MyStringIntegerParser::ParseSigned<Int32, UInt32, true>(intStr, intStrLen, outVal);
+}
+
+Int32 Text::StrToInt32C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	Int32 value = 0;
+	MyStringIntegerParser::ParseSigned<Int32, UInt32, false>(intStr, intStrLen, value);
+	return value;
+}
+
 Bool Text::StrToInt64(UnsafeArray<const UTF8Char> intStr, OutParam<Int64> outVal)
 {
 	Int64 ret = Text::StrToInt64(intStr);
@@ -2930,6 +3360,20 @@ Bool Text::StrToInt64(UnsafeArray<const UTF8Char> intStr, OutParam<Int64> outVal
 	outVal.Set(ret);
 	return true;
 }
+
+#ifdef HAS_INT64
+Bool Text::StrToInt64C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<Int64> outVal)
+{
+	return MyStringIntegerParser::ParseSigned<Int64, UInt64, true>(intStr, intStrLen, outVal);
+}
+
+Int64 Text::StrToInt64C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	Int64 value = 0;
+	MyStringIntegerParser::ParseSigned<Int64, UInt64, false>(intStr, intStrLen, value);
+	return value;
+}
+#endif
 
 Bool Text::StrToUInt64(UnsafeArray<const UTF8Char> intStr, OutParam<UInt64> outVal)
 {
@@ -2977,6 +3421,20 @@ Bool Text::StrToUInt64S(UnsafeArray<const UTF8Char> intStr, OutParam<UInt64> out
 	return true;
 }
 
+#ifdef HAS_INT64
+Bool Text::StrToUInt64C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UInt64> outVal)
+{
+	return MyStringIntegerParser::ParseUnsigned<UInt64, true>(intStr, intStrLen, outVal);
+}
+
+UInt64 Text::StrToUInt64C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	UInt64 value = 0;
+	MyStringIntegerParser::ParseUnsigned<UInt64, false>(intStr, intStrLen, value);
+	return value;
+}
+#endif
+
 IntOS Text::StrToIntOS(UnsafeArray<const UTF8Char> str)
 {
 #if _OSINT_SIZE == 64
@@ -3000,6 +3458,18 @@ Bool Text::StrToIntOS(UnsafeArray<const UTF8Char> intStr, OutParam<IntOS> outVal
 }
 
 
+Bool Text::StrToIntOSC(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<IntOS> outVal)
+{
+	return MyStringIntegerParser::ParseSigned<IntOS, UIntOS, true>(intStr, intStrLen, outVal);
+}
+
+IntOS Text::StrToIntOSC(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	IntOS value = 0;
+	MyStringIntegerParser::ParseSigned<IntOS, UIntOS, false>(intStr, intStrLen, value);
+	return value;
+}
+
 UIntOS Text::StrToUIntOS(UnsafeArray<const UTF8Char> str)
 {
 #if _OSINT_SIZE == 64
@@ -3022,6 +3492,18 @@ Bool Text::StrToUIntOS(UnsafeArray<const UTF8Char> intStr, OutParam<UIntOS> outV
 #endif
 }
 
+Bool Text::StrToUIntOSC(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UIntOS> outVal)
+{
+	return MyStringIntegerParser::ParseUnsigned<UIntOS, true>(intStr, intStrLen, outVal);
+}
+
+UIntOS Text::StrToUIntOSC(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen)
+{
+	UIntOS value = 0;
+	MyStringIntegerParser::ParseUnsigned<UIntOS, false>(intStr, intStrLen, value);
+	return value;
+}
+
 Bool Text::StrToBool(UnsafeArrayOpt<const UTF8Char> str)
 {
 	UnsafeArray<const UTF8Char> nnstr;
@@ -3040,6 +3522,26 @@ Bool Text::StrToBool(UnsafeArrayOpt<const UTF8Char> str)
 	else
 	{
 		return Text::StrToInt32(nnstr) != 0;
+	}
+}
+
+Bool Text::StrToBoolC(UnsafeArray<const UTF8Char> str, UIntOS len)
+{
+	if (len == 0)
+	{
+		return false;
+	}
+	else if (str[0] == 'T' || str[0] == 't')
+	{
+		return true;
+	}
+	else if (str[0] == 'F' || str[0] == 'f')
+	{
+		return false;
+	}
+	else
+	{
+		return Text::StrToInt32C(str, len) != 0;
 	}
 }
 
@@ -3235,6 +3737,49 @@ UIntOS Text::StrIndexOfICase(UnsafeArray<const UTF8Char> str1, UnsafeArray<const
 	return INVALID_INDEX;
 }
 
+UIntOS Text::StrIndexOfICaseC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2)
+{
+	if (len1 < len2)
+	{
+		return INVALID_INDEX;
+	}
+	UnsafeArray<const UTF8Char> ptr = str1;
+	UnsafeArray<const UTF8Char> ptr2;
+	UnsafeArray<const UTF8Char> ptr3;
+	UTF8Char c2;
+	UTF8Char c3;
+	UIntOS l2;
+	Int32 i;
+	while (len1-- >= len2)
+	{
+		ptr2 = ptr;
+		ptr3 = str2;
+		i = 0;
+		l2 = len2;
+		while (l2-- > 0)
+		{
+			c2 = *ptr2++;
+			c3 = *ptr3++;
+			if (c2 != c3)
+			{
+				if (c2 >= 'a' && c2 <= 'z')
+					c2 = (UTF8Char)(c2 - 32);
+				if (c3 >= 'a' && c3 <= 'z')
+					c3 = (UTF8Char)(c3 - 32);
+				if (c2 != c3)
+				{
+					i = 1;
+					break;
+				}
+			}
+		}
+		if (i == 0)
+			return (UIntOS)(ptr - str1);
+		ptr++;
+	}
+	return INVALID_INDEX;
+}
+
 UIntOS Text::StrLastIndexOfChar(UnsafeArray<const UTF8Char> str1, UTF8Char c)
 {
 	UnsafeArray<const UTF8Char> sptr;
@@ -3340,6 +3885,25 @@ Bool Text::StrContainChars(UnsafeArray<const UTF8Char> str, UnsafeArray<const UT
 			{
 				break;
 			}
+		}
+	}
+	return false;
+}
+
+Bool Text::StrContainCharsC(UnsafeArray<const UTF8Char> str, UIntOS len, UnsafeArray<const UTF8Char> chars, UIntOS charsLen)
+{
+	UnsafeArray<const UTF8Char> cptr;
+	UIntOS cLen;
+	UTF8Char c;
+	while (len-- > 0)
+	{
+		c = *str++;
+		cptr = chars;
+		cLen = charsLen;
+		while (cLen-- > 0)
+		{
+			if (c == *cptr++)
+				return true;
 		}
 	}
 	return false;
@@ -3995,6 +4559,19 @@ UIntOS Text::StrCountChar(UnsafeArray<const UTF8Char> str1, UTF8Char c)
 	while ((c2 = *str1++) != 0)
 		if (c2 == c)
 			cnt++;
+	return cnt;
+}
+
+UIntOS Text::StrCountCharC(UnsafeArray<const UTF8Char> str1, UIntOS len, UTF8Char c)
+{
+	UIntOS cnt = 0;
+	UTF8Char c2;
+	while (len-- > 0)
+	{
+		c2 = *str1++;
+		if (c2 == c)
+			cnt++;
+	}
 	return cnt;
 }
 

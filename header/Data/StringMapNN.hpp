@@ -247,7 +247,7 @@ namespace Data
 		while (i <= j)
 		{
 			k = (i + j) >> 1;
-			l = Text::String::OrEmpty(this->keys->GetItem((UIntOS)k))->CompareToZ(s);
+			l = Text::String::OrEmpty(this->keys->GetItem((UIntOS)k))->CompareTo(s);
 			if (l > 0)
 			{
 				j = k - 1;

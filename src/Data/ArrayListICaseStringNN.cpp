@@ -23,7 +23,7 @@ IntOS Data::ArrayListICaseStringNN::Compare(NN<Text::String> obj1, NN<Text::Stri
 {
 	if (obj1 == obj2)
 		return 0;
-	return obj1->CompareToICaseZ(obj2);
+	return obj1->CompareToICase(obj2);
 }
 
 IntOS Data::ArrayListICaseStringNN::SortedIndexOfC(Text::CStringZ val) const
@@ -37,7 +37,7 @@ IntOS Data::ArrayListICaseStringNN::SortedIndexOfC(Text::CStringZ val) const
 	while (i <= j)
 	{
 		k = (i + j) >> 1;
-		l = this->arr[k]->CompareToICaseZ(val.v);
+		l = this->arr[k]->CompareToICase(val);
 		if (l > 0)
 		{
 			j = k - 1;

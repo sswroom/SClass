@@ -429,57 +429,60 @@ namespace Text
 
 	template<class T> Bool Text::StringBuilder<T>::ToUInt16(OutParam<UInt16> outVal)
 	{
-		return Text::StrToUInt16(this->buff, outVal);
+		return Text::StrToUInt16C(this->buff, this->GetLength(), outVal);
 	}
 
 	template<class T> Bool Text::StringBuilder<T>::ToUInt32(OutParam<UInt32> outVal)
 	{
-		return Text::StrToUInt32(this->buff, outVal);
+		return Text::StrToUInt32C(this->buff, this->GetLength(), outVal);
 	}
 
 	template<class T> Bool Text::StringBuilder<T>::ToUInt32S(OutParam<UInt32> outVal, UInt32 failVal)
 	{
-		return Text::StrToUInt32S(this->buff, outVal, failVal);
+		if (Text::StrToUInt32C(this->buff, this->GetLength(), outVal))
+			return true;
+		outVal.Set(failVal);
+		return false;
 	}
 
 	template<class T> Bool Text::StringBuilder<T>::ToUIntOS(OutParam<UIntOS> outVal)
 	{
-		return Text::StrToUIntOS(this->buff, outVal);
+		return Text::StrToUIntOSC(this->buff, this->GetLength(), outVal);
 	}
 
 	template<class T> Bool Text::StringBuilder<T>::ToInt32(OutParam<Int32> outVal)
 	{
-		return Text::StrToInt32(this->buff, outVal);
+		return Text::StrToInt32C(this->buff, this->GetLength(), outVal);
 	}
 
 	template<class T> Bool Text::StringBuilder<T>::ToIntOS(OutParam<IntOS> outVal)
 	{
-		return Text::StrToIntOS(this->buff, outVal);
+		return Text::StrToIntOSC(this->buff, this->GetLength(), outVal);
 	}
 
 	template<class T> Int32 Text::StringBuilder<T>::ToInt32()
 	{
-		return Text::StrToInt32(this->buff);
+		return Text::StrToInt32C(this->buff, this->GetLength());
 	}
 
 	template<class T> Bool Text::StringBuilder<T>::ToInt64(OutParam<Int64> outVal)
 	{
-		return Text::StrToInt64(this->buff, outVal);
+		return Text::StrToInt64C(this->buff, this->GetLength(), outVal);
 	}
 
 	template<class T> Int64 Text::StringBuilder<T>::ToInt64()
 	{
-		return Text::StrToInt64(this->buff);
+		return Text::StrToInt64C(this->buff, this->GetLength());
 	}
 
 	template<class T> Bool Text::StringBuilder<T>::ToUInt64(OutParam<UInt64> outVal)
 	{
-		return Text::StrToUInt64(this->buff, outVal);
+		return Text::StrToUInt64C(this->buff, this->GetLength(), outVal);
 	}
 
 	template<class T> UInt64 Text::StringBuilder<T>::ToUInt64()
 	{
-		return Text::StrToUInt64(this->buff);
+		return Text::StrToUInt64C(this->buff, this->GetLength());
 	}
 
 	template<class T> UIntOS Text::StringBuilder<T>::Hex2Bytes(OutParam<UInt8> buff)

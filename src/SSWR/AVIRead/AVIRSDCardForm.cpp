@@ -79,7 +79,7 @@ void __stdcall SSWR::AVIRead::AVIRSDCardForm::OnDevicesSelChg(AnyType userObj)
 
 IntOS __stdcall SSWR::AVIRead::AVIRSDCardForm::ItemCompare(NN<IO::SDCardInfo> item1, NN<IO::SDCardInfo> item2)
 {
-	return item1->GetName()->CompareToZ(item2->GetName());
+	return item1->GetName()->CompareTo(item2->GetName());
 }
 
 SSWR::AVIRead::AVIRSDCardForm::AVIRSDCardForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core) : UI::GUIForm(parent, 1024, 768, ui)

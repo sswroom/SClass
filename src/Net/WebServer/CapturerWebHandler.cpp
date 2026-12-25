@@ -642,7 +642,7 @@ IntOS __stdcall Net::WebServer::CapturerWebHandler::WiFiLogRSSICompare(NN<Net::W
 		}
 		else
 		{
-			return obj1->ssid->CompareToZ(obj2->ssid);
+			return obj1->ssid->CompareTo(obj2->ssid);
 		}
 	}
 	else if (obj1->lastRSSI == 0)

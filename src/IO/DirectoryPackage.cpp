@@ -483,7 +483,7 @@ Optional<IO::PackageFile> IO::DirectoryPackage::GetParent(OutParam<Bool> needRel
 
 IntOS __stdcall DirectoryPackage_Compare(IO::DirectoryPackage::FileItem obj1, IO::DirectoryPackage::FileItem obj2)
 {
-	return obj1.fileName->CompareToZ(obj2.fileName);
+	return obj1.fileName->CompareTo(obj2.fileName);
 }
 
 Bool IO::DirectoryPackage::DeleteItem(UIntOS index)

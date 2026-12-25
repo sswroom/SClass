@@ -89,7 +89,7 @@ void IO::Java::JavaClass::AppendCond(NN<Text::StringBuilderUTF8> sb, NN<Decompil
 		else if ((ct == CondType::EQ && inv && Text::String::OrEmpty(env->stacks->GetItem(index + 1))->Equals(UTF8STRC("1"))) ||
 				(ct == CondType::NE && !inv && Text::String::OrEmpty(env->stacks->GetItem(index + 1))->Equals(UTF8STRC("1"))))
 		{
-			if (s->IndexOf(UTF8STRC(" instanceof ")) != INVALID_INDEX || s->ContainChars((const UTF8Char*)"><=|&^"))
+			if (s->IndexOf(UTF8STRC(" instanceof ")) != INVALID_INDEX || s->ContainChars(CSTR("><=|&^")))
 			{
 				sb->AppendUTF8Char('(');
 				sb->Append(s);
@@ -106,7 +106,7 @@ void IO::Java::JavaClass::AppendCond(NN<Text::StringBuilderUTF8> sb, NN<Decompil
 		else if ((ct == CondType::EQ && !inv && Text::String::OrEmpty(env->stacks->GetItem(index + 1))->Equals(UTF8STRC("1"))) ||
 				(ct == CondType::NE && inv && Text::String::OrEmpty(env->stacks->GetItem(index + 1))->Equals(UTF8STRC("1"))))
 		{
-			if (s->IndexOf(UTF8STRC(" instanceof ")) != INVALID_INDEX || s->ContainChars((const UTF8Char*)"><=|&^"))
+			if (s->IndexOf(UTF8STRC(" instanceof ")) != INVALID_INDEX || s->ContainChars(CSTR("><=|&^")))
 			{
 				sb->AppendUTF8Char('(');
 				sb->Append(s);
@@ -6762,7 +6762,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				NN<Text::String> s;
 				if (env->stacks->RemoveAt(env->stacks->GetCount() - 2).SetTo(s))
 				{
-					if (s->ContainChars((const UTF8Char*)"<>?"))
+					if (s->ContainChars(CSTR("<>?")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -6777,7 +6777,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				sbTmp.AppendC(UTF8STRC(" + "));
 				if (env->stacks->Pop().SetTo(s))
 				{
-					if (s->ContainChars((const UTF8Char*)"<>?"))
+					if (s->ContainChars(CSTR("<>?")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -6999,7 +6999,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				sbTmp.ClearStr();
 				if (env->stacks->RemoveAt(env->stacks->GetCount() - 2).SetTo(s))
 				{
-					if (s->ContainChars((const UTF8Char*)"+-"))
+					if (s->ContainChars(CSTR("+-")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -7014,7 +7014,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				sbTmp.AppendC(UTF8STRC(" * "));
 				if (env->stacks->Pop().SetTo(s))
 				{
-					if (s->ContainChars((const UTF8Char*)"+-"))
+					if (s->ContainChars(CSTR("+-")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -7047,7 +7047,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				sbTmp.ClearStr();
 				if (env->stacks->RemoveAt(env->stacks->GetCount() - 2).SetTo(s))
 				{
-					if (s->ContainChars((const UTF8Char*)"+-"))
+					if (s->ContainChars(CSTR("+-")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -7062,7 +7062,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				sbTmp.AppendC(UTF8STRC(" * "));
 				if (env->stacks->Pop().SetTo(s))
 				{
-					if (s->ContainChars((const UTF8Char*)"+-"))
+					if (s->ContainChars(CSTR("+-")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -7120,7 +7120,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				if (env->stacks->Pop().SetTo(s))
 				{
 					sbTmp.AppendUTF8Char('-');
-					if (s->ContainChars((const UTF8Char*)"+-*/"))
+					if (s->ContainChars(CSTR("+-*/")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -7153,7 +7153,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				{
 					if (env->stacks->Pop().SetTo(s2))
 					{
-						if (s2->ContainChars((const UTF8Char*)"+-*/"))
+						if (s2->ContainChars(CSTR("+-*/")))
 						{
 							sbTmp.AppendUTF8Char('(');
 							sbTmp.Append(s2);
@@ -7193,7 +7193,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				{
 					if (env->stacks->Pop().SetTo(s2))
 					{
-						if (s2->ContainChars((const UTF8Char*)"+-*/"))
+						if (s2->ContainChars(CSTR("+-*/")))
 						{
 							sbTmp.AppendUTF8Char('(');
 							sbTmp.Append(s2);
@@ -7233,7 +7233,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				{
 					if (env->stacks->Pop().SetTo(s2))
 					{
-						if (s2->ContainChars((const UTF8Char*)"+-*/><"))
+						if (s2->ContainChars(CSTR("+-*/><")))
 						{
 							sbTmp.AppendUTF8Char('(');
 							sbTmp.Append(s2);
@@ -7247,7 +7247,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 						}
 					}
 					sbTmp.AppendC(UTF8STRC(" & "));
-					if (s->ContainChars((const UTF8Char*)"+-*/><"))
+					if (s->ContainChars(CSTR("+-*/><")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -7283,7 +7283,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				{
 					if (env->stacks->Pop().SetTo(s2))
 					{
-						if (s2->ContainChars((const UTF8Char*)"+-*/><"))
+						if (s2->ContainChars(CSTR("+-*/><")))
 						{
 							sbTmp.AppendUTF8Char('(');
 							sbTmp.Append(s2);
@@ -7297,7 +7297,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 						}
 					}
 					sbTmp.AppendC(UTF8STRC(" | "));
-					if (s->ContainChars((const UTF8Char*)"+-*/><"))
+					if (s->ContainChars(CSTR("+-*/><")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);
@@ -7379,7 +7379,7 @@ IO::Java::JavaClass::EndType IO::Java::JavaClass::DecompileCode(UnsafeArray<cons
 				NN<Text::String> s;
 				if (env->stacks->Pop().SetTo(s))
 				{
-					if (s->ContainChars((const UTF8Char*)"+-*/<>?|&"))
+					if (s->ContainChars(CSTR("+-*/<>?|&")))
 					{
 						sbTmp.AppendUTF8Char('(');
 						sbTmp.Append(s);

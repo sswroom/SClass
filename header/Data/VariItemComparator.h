@@ -54,7 +54,7 @@ namespace Data
 			case VariItem::ItemType::BOOL:
 				return (av.boolean == bv.boolean)?0:(av.boolean?1:-1);
 			case VariItem::ItemType::CStr:
-				return Text::CStringZ(av.cstr.v, av.cstr.leng).CompareToZ(Text::CStringZ(bv.cstr.v, bv.cstr.leng));
+				return Text::CStringZ(av.cstr.v, av.cstr.leng).CompareTo(Text::CStringZ(bv.cstr.v, bv.cstr.leng));
 			case VariItem::ItemType::Date:
 				return av.date.CompareTo(bv.date);
 			case VariItem::ItemType::NI32:
@@ -119,7 +119,7 @@ namespace Data
 			case VariItem::ItemType::BOOL:
 				return (av.boolean == bv.boolean)?0:(av.boolean?1:-1);
 			case VariItem::ItemType::CStr:
-				return Text::CStringZ(av.cstr.v, av.cstr.leng).CompareToZ(Text::CStringZ(bv.cstr.v, bv.cstr.leng));
+				return Text::CStringZ(av.cstr.v, av.cstr.leng).CompareTo(Text::CStringZ(bv.cstr.v, bv.cstr.leng));
 			case VariItem::ItemType::Date:
 				return av.date.CompareTo(bv.date);
 			case VariItem::ItemType::NI32:

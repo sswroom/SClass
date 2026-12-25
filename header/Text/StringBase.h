@@ -44,7 +44,7 @@ namespace Text
 		Bool DBLike(StringBase<const UTF8Char> s) const;
 		Bool DBLike(UnsafeArray<const UTF8Char> s, UIntOS len) const;
 		Bool HasUpperCase() const;
-		Bool ContainChars(UnsafeArray<const UTF8Char> chars) const;
+		Bool ContainChars(StringBase<const UTF8Char> chars) const;
 		UIntOS IndexOf(UnsafeArray<const UTF8Char> s, UIntOS len) const;
 		UIntOS IndexOf(NN<StringBase<UTF8Char>> s) const;
 		UIntOS IndexOf(StringBase<const UTF8Char> s) const;
@@ -56,11 +56,10 @@ namespace Text
 		UIntOS IndexOfICase(NN<StringBase<UTF8Char>> s) const;
 		UIntOS LastIndexOf(UTF8Char c) const;
 		UIntOS LastIndexOf(UTF8Char c, UIntOS startIndex) const;
-		IntOS CompareToZ(NN<StringBase<UTF8Char>> s) const;
-		IntOS CompareToZ(StringBase<const UTF8Char> s) const;
-		IntOS CompareToZ(UnsafeArray<const UTF8Char> s) const;
-		IntOS CompareToICaseZ(NN<StringBase<UTF8Char>> s) const;
-		IntOS CompareToICaseZ(UnsafeArray<const UTF8Char> s) const;
+		IntOS CompareTo(NN<StringBase<UTF8Char>> s) const;
+		IntOS CompareTo(StringBase<const UTF8Char> s) const;
+		IntOS CompareToICase(NN<StringBase<UTF8Char>> s) const;
+		IntOS CompareToICase(StringBase<const UTF8Char> s) const;
 		IntOS CompareToFast(StringBase<const UTF8Char> s) const;
 
 		Int32 ToInt32() const;
@@ -212,7 +211,7 @@ template <typename T> Bool Text::StringBase<T>::TrimEquals(UnsafeArray<const UTF
 
 template <typename T> Bool Text::StringBase<T>::StartsWith(UTF8Char c) const
 {
-	return this->v[0] == c;
+	return this->leng > 0 && this->v[0] == c;
 }
 
 template <typename T> Bool Text::StringBase<T>::StartsWith(NN<StringBase<UTF8Char>> s) const
@@ -306,12 +305,12 @@ template <typename T> Bool Text::StringBase<T>::DBLike(UnsafeArray<const UTF8Cha
 
 template <typename T> Bool Text::StringBase<T>::HasUpperCase() const
 {
-	return Text::StrHasUpperCase(this->v);
+	return Text::StrHasUpperCaseC(this->v, this->leng);
 }
 
-template <typename T> Bool Text::StringBase<T>::ContainChars(UnsafeArray<const UTF8Char> chars) const
+template <typename T> Bool Text::StringBase<T>::ContainChars(StringBase<const UTF8Char> chars) const
 {
-	return Text::StrContainChars(this->v, chars);
+	return Text::StrContainCharsC(this->v, this->leng, chars.v, chars.leng);
 }
 
 template <typename T> UIntOS Text::StringBase<T>::IndexOf(UnsafeArray<const UTF8Char> s, UIntOS len) const
@@ -358,7 +357,7 @@ template <typename T> UIntOS Text::StringBase<T>::IndexOf(UTF8Char c, UIntOS sta
 
 template <typename T> UIntOS Text::StringBase<T>::IndexOfICase(UnsafeArray<const UTF8Char> s, UIntOS len) const
 {
-	return Text::StrIndexOfICase(this->v, s);
+	return Text::StrIndexOfICaseC(this->v, this->leng, s, len);
 }
 
 template <typename T> UIntOS Text::StringBase<T>::IndexOfICase(StringBase<const UTF8Char> s) const
@@ -386,29 +385,24 @@ template <typename T> UIntOS Text::StringBase<T>::LastIndexOf(UTF8Char c, UIntOS
 	return i + startIndex;
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareToZ(NN<StringBase<UTF8Char>> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareTo(NN<StringBase<UTF8Char>> s) const
 {
-	return MyString_StrCompare(this->v.Ptr(), s->v.Ptr());
+	return Text::StrCompareC(this->v, this->leng, s->v, s->leng);
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareToZ(StringBase<const UTF8Char> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareTo(StringBase<const UTF8Char> s) const
 {
-	return MyString_StrCompare(this->v.Ptr(), s.v.Ptr());
+	return Text::StrCompareC(this->v, this->leng, s.v, s.leng);
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareToZ(UnsafeArray<const UTF8Char> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareToICase(NN<StringBase<UTF8Char>> s) const
 {
-	return MyString_StrCompare(this->v.Ptr(), s.Ptr());
+	return Text::StrCompareICaseC(this->v, this->leng, s->v, s->leng);
 }
 
-template <typename T> IntOS Text::StringBase<T>::CompareToICaseZ(NN<StringBase<UTF8Char>> s) const
+template <typename T> IntOS Text::StringBase<T>::CompareToICase(StringBase<const UTF8Char> s) const
 {
-	return MyString_StrCompareICase(this->v.Ptr(), s->v.Ptr());
-}
-
-template <typename T> IntOS Text::StringBase<T>::CompareToICaseZ(UnsafeArray<const UTF8Char> s) const
-{
-	return MyString_StrCompareICase(this->v.Ptr(), s.Ptr());
+	return Text::StrCompareICaseC(this->v, this->leng, s.v, s.leng);
 }
 
 template <typename T> IntOS Text::StringBase<T>::CompareToFast(StringBase<const UTF8Char> s) const
@@ -468,13 +462,13 @@ template <typename T> IntOS Text::StringBase<T>::CompareToFast(StringBase<const 
 
 template <typename T> Int32 Text::StringBase<T>::ToInt32() const
 {
-	return Text::StrToInt32(this->v);
+	return Text::StrToInt32C(this->v, this->leng);
 }
 
 template <typename T> NInt32 Text::StringBase<T>::ToNInt32() const
 {
 	Int32 v;
-	if (Text::StrToInt32(this->v, v))
+	if (Text::StrToInt32C(this->v, this->leng, v))
 		return v;
 	else
 		return nullptr;
@@ -482,112 +476,120 @@ template <typename T> NInt32 Text::StringBase<T>::ToNInt32() const
 
 template <typename T> UInt32 Text::StringBase<T>::ToUInt32() const
 {
-	return Text::StrToUInt32(this->v);
+	return Text::StrToUInt32C(this->v, this->leng);
 }
 
 template <typename T> Int64 Text::StringBase<T>::ToInt64() const
 {
-	return Text::StrToInt64(this->v);
+	return Text::StrToInt64C(this->v, this->leng);
 }
 
 template <typename T> UInt64 Text::StringBase<T>::ToUInt64() const
 {
-	return Text::StrToUInt64(this->v);
+	return Text::StrToUInt64C(this->v, this->leng);
 }
 
 template <typename T> IntOS Text::StringBase<T>::ToIntOS() const
 {
-	return Text::StrToIntOS(this->v);
+	return Text::StrToIntOSC(this->v, this->leng);
 }
 
 template <typename T> UIntOS Text::StringBase<T>::ToUIntOS() const
 {
-	return Text::StrToUIntOS(this->v);
+	return Text::StrToUIntOSC(this->v, this->leng);
 }
 
 template <typename T> Double Text::StringBase<T>::ToDoubleOr(Double v) const
 {
-	return Text::StrToDoubleOr(this->v, v);
+	Double ret;
+	return Text::StrToDoubleC(this->v, this->leng, ret)? ret : v;
 }
 
 template <typename T> Double Text::StringBase<T>::ToDoubleOrNAN() const
 {
-	return Text::StrToDoubleOrNAN(this->v);
+	Double ret;
+	return Text::StrToDoubleC(this->v, this->leng, ret)? ret : NAN;
 }
 
 template <typename T> Bool Text::StringBase<T>::ToUInt8(OutParam<UInt8> outVal) const
 {
-	return Text::StrToUInt8(this->v, outVal);
+	return Text::StrToUInt8C(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToInt16(OutParam<Int16> outVal) const
 {
-	return Text::StrToInt16(this->v, outVal);
+	return Text::StrToInt16C(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToUInt16(OutParam<UInt16> outVal) const
 {
-	return Text::StrToUInt16(this->v, outVal);
+	return Text::StrToUInt16C(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToInt32(OutParam<Int32> outVal) const
 {
-	return Text::StrToInt32(this->v, outVal);
+	return Text::StrToInt32C(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToUInt32(OutParam<UInt32> outVal) const
 {
-	return Text::StrToUInt32(this->v, outVal);
+	return Text::StrToUInt32C(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToInt64(OutParam<Int64> outVal) const
 {
-	return Text::StrToInt64(this->v, outVal);
+	return Text::StrToInt64C(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToUInt64(OutParam<UInt64> outVal) const
 {
-	return Text::StrToUInt64(this->v, outVal);
+	return Text::StrToUInt64C(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToIntOS(OutParam<IntOS> outVal) const
 {
-	return Text::StrToIntOS(this->v, outVal);
+	return Text::StrToIntOSC(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToUIntOS(OutParam<UIntOS> outVal) const
 {
-	return Text::StrToUIntOS(this->v, outVal);
+	return Text::StrToUIntOSC(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToDouble(OutParam<Double> outVal) const
 {
-	return Text::StrToDouble(this->v, outVal);
+	return Text::StrToDoubleC(this->v, this->leng, outVal);
 }
 
 template <typename T> Bool Text::StringBase<T>::ToUInt16S(OutParam<UInt16> outVal, UInt16 failVal) const
 {
-	return Text::StrToUInt16S(this->v, outVal, failVal);
+	if (Text::StrToUInt16C(this->v, this->leng, outVal))
+		return true;
+	outVal.Set(failVal);
+	return false;
 }
 
 template <typename T> Bool Text::StringBase<T>::ToUInt32S(OutParam<UInt32> outVal, UInt32 failVal) const
 {
-	return Text::StrToUInt32S(this->v, outVal, failVal);
+	if (Text::StrToUInt32C(this->v, this->leng, outVal))
+		return true;
+	outVal.Set(failVal);
+	return false;
 }
 
 template <typename T> Bool Text::StringBase<T>::ToBool() const
 {
-	return Text::StrToBool(UnsafeArray<const UTF8Char>(this->v));
+	return Text::StrToBoolC(this->v, this->leng);
 }
 
 template<typename T> UIntOS Text::StringBase<T>::Hex2Bytes(UnsafeArray<UInt8> buff) const
 {
-	return Text::StrHex2Bytes(this->v, buff);
+	return Text::StrHex2BytesC(this->v, this->leng, buff);
 }
 
 template<typename T> UIntOS Text::StringBase<T>::CountChar(UTF8Char c) const
 {
-	return Text::StrCountChar(this->v, c);
+	return Text::StrCountCharC(this->v, this->leng, c);
 }
 
 template<typename T> UIntOS Text::StringBase<T>::CountStr(UnsafeArray<const UTF8Char> s, UIntOS len) const
@@ -607,38 +609,17 @@ template<typename T> UIntOS Text::StringBase<T>::CountStr(const StringBase<const
 
 template<typename T> Bool Text::StringBase<T>::Hex2UInt16(OutParam<UInt16> outVal) const
 {
-	if (this->leng > 4)
-	{
-		return false;
-	}
-	else
-	{
-		return Text::StrHex2UInt16V(this->v, outVal);
-	}
+	return Text::StrHex2UInt16VC(this->v, this->leng, outVal);
 }
 
 template<typename T> Bool Text::StringBase<T>::Hex2UInt32(OutParam<UInt32> outVal) const
 {
-	if (this->leng > 8)
-	{
-		return false;
-	}
-	else
-	{
-		return Text::StrHex2UInt32V(this->v, outVal);
-	}
+	return Text::StrHex2UInt32VC(this->v, this->leng, outVal);
 }
 
 template<typename T> Bool Text::StringBase<T>::Hex2UInt64(OutParam<UInt64> outVal) const
 {
-	if (this->leng > 16)
-	{
-		return false;
-	}
-	else
-	{
-		return Text::StrHex2UInt64V(this->v, outVal);
-	}
+	return Text::StrHex2UInt64VC(this->v, this->leng, outVal);
 }
 
 template <typename T> Double Text::StringBase<T>::MatchRating(NN<StringBase<UTF8Char>> s) const

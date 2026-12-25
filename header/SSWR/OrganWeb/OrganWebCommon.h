@@ -350,7 +350,7 @@ namespace SSWR
 				}
 				if (aDesc && bDesc && a->descript.SetTo(aStr) && b->descript.SetTo(bStr))
 				{
-					IntOS ret = aStr->CompareToZ(bStr);
+					IntOS ret = aStr->CompareTo(bStr);
 					if (ret != 0)
 						return ret;
 				}

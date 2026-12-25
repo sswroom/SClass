@@ -2323,6 +2323,72 @@ Bool Text::StrToDouble(UnsafeArray<const UTF8Char> str1, OutParam<Double> outVal
 	return true;
 }
 
+Bool Text::StrToDoubleC(UnsafeArray<const UTF8Char> str, UIntOS strLen, OutParam<Double> outVal)
+{
+	Bool neg = false;
+	if (strLen > 0 && *str == '-')
+	{
+		neg = true;
+		str++;
+		strLen--;
+	}
+	Double r = 0;
+	while (strLen > 0)
+	{
+		UInt32 digit = (UInt32)*str - '0';
+		if (digit > 9)
+			break;
+		r = r * 10 + digit;
+		str++;
+		strLen--;
+	}
+	if (strLen > 0)
+	{
+		if (*str != '.')
+			return false;
+		str++;
+		strLen--;
+		Double fmul = 1;
+		while (strLen > 0)
+		{
+			UInt32 digit = (UInt32)*str - '0';
+			if (digit > 9)
+				break;
+			fmul *= 0.1;
+			r += digit * fmul;
+			str++;
+			strLen--;
+		}
+		if (strLen > 0 && (*str == 'e' || *str == 'E'))
+		{
+			str++;
+			strLen--;
+			Bool eneg = false;
+			if (strLen > 0 && (*str == '+' || *str == '-'))
+			{
+				eneg = *str == '-';
+				str++;
+				strLen--;
+			}
+			Int32 expV = 0;
+			while (strLen > 0)
+			{
+				UInt32 digit = (UInt32)*str - '0';
+				if (digit > 9 || expV > 214748364 || (expV == 214748364 && digit > 7))
+					return false;
+				expV = expV * 10 + (Int32)digit;
+				str++;
+				strLen--;
+			}
+			r *= Math_Pow(10.0, eneg ? -expV : expV);
+		}
+		if (strLen > 0)
+			return false;
+	}
+	outVal.Set(neg ? -r : r);
+	return true;
+}
+
 Double Text::StrToDoubleB(UnsafeArray<const UTF8Char> str, OptOut<UnsafeArray<const UTF8Char>> numEnd)
 {
 	Bool neg = false;

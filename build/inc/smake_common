@@ -1315,11 +1315,20 @@ TestMDTableBuilder:
 TestMyString:
 @TestMyString.o
 @ConsoleStartup.o
+TestStrToUInt32Speed:
+@TestStrToUInt32Speed.o
+@ConsoleStartup.o
+TestStrToDoubleSpeed:
+@TestStrToDoubleSpeed.o
+@ConsoleStartup.o
 TestPunycode:
 @TestPunycode.o
 @ConsoleStartup.o
 TestStrCompareICase:
 @TestStrCompareICase.o
+@ConsoleStartup.o
+TestStrCompareSpeed:
+@TestStrCompareSpeed.o
 @ConsoleStartup.o
 TestStrConcat:
 @TestStrConcat.o
@@ -1769,10 +1778,13 @@ TestSQLParser.o: ../../main/Test/Parser/TestSQLParser.cpp
 TestOrganWebPhoto.o: ../../main/Test/SSWR/TestOrganWebPhoto.cpp
 TestPathW.o: ../../main/Test/IO/TestPathW.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
+TestStrToUInt32Speed.o: ../../main/Test/Text/TestStrToUInt32Speed.cpp
+TestStrToDoubleSpeed.o: ../../main/Test/Text/TestStrToDoubleSpeed.cpp
 TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
 TestMDTableBuilder.o: ../../main/Test/Text/TestMDTableBuilder.cpp
 TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp
 TestStrCompareICase.o: ../../main/Test/Text/TestStrCompareICase.cpp
+TestStrCompareSpeed.o: ../../main/Test/Text/TestStrCompareSpeed.cpp
 TestStrConcat.o: ../../main/Test/Text/TestStrConcat.cpp
 TestStrConcatF.o: ../../main/Test/Text/TestStrConcatF.cpp
 TestStrConcatSW.o: ../../main/Test/Text/TestStrConcatSW.cpp

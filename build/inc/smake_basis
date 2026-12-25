@@ -5,6 +5,7 @@ Media/KTX2Decoder.h:
 @BasisZstdDecoder.o
 KTX2Decoder.o: ../../src/Media/KTX2Decoder.cpp
 $-I ../../ThirdParty/basis_universal/transcoder -fno-strict-aliasing
+$-w
 BasisTranscoder.o: ../../ThirdParty/basis_universal/transcoder/basisu_transcoder.cpp
 $-I ../../ThirdParty/basis_universal/transcoder -fno-strict-aliasing -w
 BasisZstdDecoder.o: ../../ThirdParty/basis_universal/zstd/zstddeclib.c

@@ -1427,7 +1427,7 @@ public:
 
 	virtual IntOS Compare(NN<MD5Entry> a, NN<MD5Entry> b) const
 	{
-		return a->fileName->CompareToZ(b->fileName);
+		return a->fileName->CompareTo(b->fileName);
 	}
 };
 
@@ -1442,7 +1442,7 @@ Optional<MD5Entry> MD5FindEntry(NN<Data::ArrayListNN<MD5Entry>> md5List, Text::C
 	{
 		k = (i + j) >> 1;
 		entry = md5List->GetItemNoCheck((UIntOS)k);
-		l = entry->fileName->CompareToZ(fileName);
+		l = entry->fileName->CompareTo(fileName);
 		if (l == 0)
 		{
 			return entry;

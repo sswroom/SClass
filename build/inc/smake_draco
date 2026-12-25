@@ -320,6 +320,7 @@ draco/tools/draco_transcoder_lib.h:
 draco/unity/draco_unity_plugin.h:
 DracoDecoder.o: ../../src/Data/Compress/DracoDecoder.cpp
 $-I ../../ThirdParty/draco/src
+$-w
 Draco_attributes_attribute_octahedron_transform.o: ../../ThirdParty/draco/src/draco/attributes/attribute_octahedron_transform.cc
 $-I ../../ThirdParty/draco/src -w
 Draco_attributes_attribute_quantization_transform.o: ../../ThirdParty/draco/src/draco/attributes/attribute_quantization_transform.cc

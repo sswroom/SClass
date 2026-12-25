@@ -33,10 +33,191 @@ terminator. The macro does not check this. On a `CStringZ`, `Substring` and
 `LTrim` retain the terminator and return `CStringZ`; `SubstringNoZ` and
 `TrimNZ` return `CStringNZ` because their result may end before the terminator.
 
-Some operations inherited from `StringBase`, including `CompareTo` and numeric
-conversion methods such as `ToInt32`, still expect null-terminated input and
-must not be used on an unterminated view. Check an operation's requirements
-before using it with `CStringNZ`, even when it accepts a length-bearing view.
+Integer-conversion methods on `StringBase` use the length-bounded `C`
+parsers described below. This applies to `CStringNZ`, `CStringZ`, `PString`,
+and `String`, including `ToNInt32` and the fail-value overloads `ToUInt16S`
+and `ToUInt32S`. UTF-8 string builders also use their stored length.
+Value-returning conversions are decimal-only; `Bool` conversions and
+`ToNInt32` additionally support `0x`. Signed conversions validate the
+destination range. These rules also apply to null-terminated string objects;
+the standalone null-terminated parsing functions remain unchanged.
+
+`StringBase` comparisons (`CompareTo`, `CompareToICase`, `CompareToFast`),
+double and Boolean conversions, hexadecimal conversions, `HasUpperCase`,
+and `CountChar` also use bounded implementations. Concatenation methods
+write a terminator to their output but do not require terminated input.
+
+All `StringBase::IndexOfICase` overloads now pass both lengths to
+`Text::StrIndexOfICaseC(array, byteLength, needle, needleLength)`.
+Neither input requires termination; embedded NULs are compared as data.
+The search folds ASCII `a`-`z` to uppercase, returns the first matching byte
+offset or `INVALID_INDEX`, and returns zero for an empty needle.
+[TestMyString](main/Test/Text/TestMyString.cpp) covers these cases, including
+unterminated arrays, explicit length boundaries, and non-ASCII bytes.
+
+`StringBase::ContainChars` accepts a length-bearing character-set view and
+passes both lengths to `StrContainCharsC`. Neither the source nor the
+character set needs termination. No current instance operation on
+`StringBase` or `CStringNZ` requires null-terminated input.
+
+`CStringNZ::FromPtr` intentionally accepts a null-terminated source and scans
+for its length; this is by design, not a limitation of bounded views.
+For non-null-terminated storage, use `CStringNZ(array, byteLength)` directly.
+Its substring and trimming operations retain explicit lengths without
+requiring or adding a terminator.
+
+### Length-bounded hexadecimal byte decoding
+
+`Text::StrHex2BytesC(array, byteLength, output)` decodes hexadecimal pairs,
+skipping spaces between bytes. `StrHex2BytesSC(array, byteLength, output,
+separator)` uses a caller-specified separator instead. Separators are skipped
+only before a pair, not between its two digits; hexadecimal digits take
+precedence over the separator. Both forms accept uppercase and lowercase
+digits, require no terminator, and return the number of bytes written.
+Invalid input stops decoding and retains the complete bytes already written;
+embedded NULs are invalid unless used as the separator between bytes.
+
+For compatibility, an unpaired hex digit at the end of the supplied range
+emits `0x63` (`'c'`), matching the original decoders. The output buffer must
+have room for the decoded bytes, including this legacy trailing byte;
+`(byteLength / 2) + (byteLength & 1)` bytes is sufficient. The original
+null-terminated functions are unchanged. `StringBase::Hex2Bytes` uses
+`StrHex2BytesC` with the stored length.
+
+### Length-bounded hexadecimal integer conversion
+
+[Text/MyString.h](header/Text/MyString.h) provides `Text::StrHex2Int16VC`,
+`StrHex2Int32VC`, and `StrHex2Int64VC`, plus the unsigned wrappers
+`StrHex2UInt16VC`, `StrHex2UInt32VC`, and `StrHex2UInt64VC`.
+Each takes `(array, byteLength, outValue)` and returns `Bool`.
+The readable input range need not be null-terminated.
+
+Only hexadecimal digits (`0`-`9`, `a`-`f`, `A`-`F`) are accepted.
+Empty input, signs, whitespace, `0x` prefixes, and embedded NULs are rejected.
+The maximum lengths are 4, 8, and 16 digits for 16-, 32-, and 64-bit values,
+respectively; leading zeros count toward these limits.
+Output is written only on success and remains unchanged on failure.
+
+These functions decode the full bit pattern rather than a signed magnitude:
+`ffff` yields `-1` through `StrHex2Int16VC` and `65535` through
+`StrHex2UInt16VC`. The original null-terminated APIs are unchanged.
+
+[TestMyString](main/Test/Text/TestMyString.cpp) covers signed and unsigned
+boundaries, mixed case, length limits, unterminated slices, invalid input,
+empty-input rejection, and unchanged output on failure.
+
+### Length-bounded integer conversion
+
+[Text/MyString.h](header/Text/MyString.h) provides `Text::StrToUInt8C`,
+`StrToUInt16C`, `StrToUInt32C`, `StrToUInt64C`, `StrToUIntOSC`,
+`StrToInt16C`, `StrToInt32C`, `StrToInt64C`, and `StrToIntOSC`.
+The 64-bit APIs require `HAS_INT64`; the OS-sized APIs use the native
+`UIntOS` or `IntOS` range.
+
+Each API takes a UTF-8 array and a byte length, excluding any terminator.
+The supplied range must be readable, but need not be null-terminated.
+Decimal digits are accepted; signed forms also allow a leading `-`.
+The `Bool` overloads additionally accept a lowercase `0x` prefix followed
+by hexadecimal digits (`0`-`9`, `a`-`f`, or `A`-`F`), including signed
+inputs such as `-0x80`. At least one digit must follow the prefix, and the
+value must fit the destination type. `0X`, whitespace, `+`, and embedded
+nulls are invalid. Value-returning overloads remain decimal-only.
+
+The `Bool` overload takes an `OutParam` and writes it only on success.
+The value-returning overload returns zero on failure, so use the `Bool`
+form when zero must be distinguished from invalid input:
+
+```cpp
+UInt16 value;
+if (Text::StrToUInt16C(view.v, view.leng, value))
+{
+    // Use value.
+}
+```
+
+Empty unsigned input succeeds with zero. Empty signed input and a lone `-`
+are invalid. For types other than `UInt32`, the parsers check the destination
+range before accumulation, including signed minimum values. `StrToUInt32C`
+retains its earlier decimal overflow check, which does not detect every
+overflow; its `Bool` hexadecimal path checks the full destination range.
+The original null-terminated APIs are unchanged.
+
+The shared decimal parser uses the supplied length to accumulate an initial
+digit count that is guaranteed to fit without per-digit overflow checks.
+Remaining digits use full range checks; leading zeros and longer bounded
+inputs remain supported.
+
+[TestStrToUInt32Speed](main/Test/Text/TestStrToUInt32Speed.cpp) prints median
+nanoseconds per call for the null-terminated and length-bounded `UInt32`
+and `Int32` value-returning parsers. Unsigned inputs have 1, 2, 5, 9, and
+10 digits; signed inputs include zero, positive and negative numbers, and
+both signed limits. Additional `0x` inputs compare the `Bool` overloads,
+including mixed-case digits and signed limits. The program labels the
+overload being measured, alternates measurement order, and verifies result
+checksums against known values. It is not part of the silent self-test suite.
+Build and run it from the default Linux build directory:
+
+```sh
+cd build/Linux_dbg_x64
+smake TestStrToUInt32Speed
+./bin/TestStrToUInt32Speed
+```
+
+The length is already available during measurement; finding it first would
+add another scan. Native timings depend on compiler settings and hardware;
+equal Valgrind instruction counts do not guarantee equal execution time.
+
+### Length-bounded floating-point conversion
+
+`Text::StrToDoubleC(array, byteLength, outValue)` parses without requiring
+a terminator, leaves output unchanged on failure, and rejects embedded NULs.
+It follows `StrToDouble` syntax: an optional leading `-`, decimal digits,
+and an optional decimal point. An `e` or `E` exponent is supported only
+after a decimal point, with an optional exponent sign. Existing permissive
+cases, such as empty input as zero and an empty exponent as zero, are retained.
+Exponent magnitudes above `2147483647` are rejected to avoid integer overflow.
+`StringBase::ToDouble`, `ToDoubleOr`, and `ToDoubleOrNAN` use `StrToDoubleC`
+with the stored length.
+
+The standalone [TestStrToDoubleSpeed](main/Test/Text/TestStrToDoubleSpeed.cpp)
+compares Bool overloads for integer, fractional, negative, and exponent
+inputs. It alternates order across nine samples and checks known results.
+It is not part of the silent self-test suite:
+
+```sh
+cd build/Linux_dbg_x64
+smake TestStrToDoubleSpeed
+./bin/TestStrToDoubleSpeed
+```
+
+### Length-bounded natural comparison
+
+`Text::StrCompareC(a, aLength, b, bLength)` and `StrCompareICaseC` return
+`-1`, `0`, or `1` using natural ordering, like the original null-terminated
+comparators. Digit runs compare numerically, so `file2` precedes `file10`;
+leading zeros do not affect their numeric value. The case-insensitive form
+folds ASCII `a`-`z` to uppercase, without Unicode case folding.
+
+Inputs need not be terminated. Embedded NUL bytes are compared as data.
+Numeric runs of any length are compared without integer overflow; this may
+differ from the original comparators for runs overflowing their accumulator.
+After skipping leading zeros, significant digits are compared in a single
+paired scan; a longer run takes precedence over its first differing digit.
+`StrCompareFastC` remains the separate bytewise lexicographic comparator.
+`StringBase::CompareTo` and `CompareToICase` use these bounded comparators;
+`CompareToFast` remains bounded and bytewise.
+
+[TestStrCompareSpeed](main/Test/Text/TestStrCompareSpeed.cpp) compares both
+forms with the null-terminated functions using equal strings, early and late
+differences, numeric runs, leading zeros, and mixed case, including
+`file123456789a` versus `file123456789b`. It alternates order,
+checks expected results, and prints median timings; it is not a self-test:
+
+```sh
+cd build/Linux_dbg_x64
+smake TestStrCompareSpeed
+./bin/TestStrCompareSpeed
+```
 
 ## Java Spring controller export
 

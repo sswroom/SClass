@@ -2191,35 +2191,38 @@ _MyString_StrCompare:
 scmplop:
 	movzx rcx,byte [rdi]
 	movzx rdx,byte [rsi]
-	test cl,cl
-	jz scmplop2
+	jrcxz scmplop2
 	test dl,dl
 	jz scmplop3
 
-	cmp cl,'9'
+	sub rcx,'0'
+	sub rdx,'0'
+	cmp cl,9
 	ja scmplop5
-	cmp dl,'9'
+	cmp dl,9
 	ja scmplop5
-	cmp cl,'0'
-	jb scmplop5
-	cmp dl,'0'
-	jb scmplop5
 	
-	lea rax,[rcx-48]
-	lea rdx,[rdx-48]
-	lea rdi,[rdi+1]
-	lea rsi,[rsi+1]
+	inc rdi
+	inc rsi
 	align 16
 scmplop6:
-	movzx rcx,byte [rdi]
-	cmp cl,'0'
-	jb scmplop7
-	cmp cl,'9'
+	movzx rax,byte [rdi]
+	sub al,'0'
+	cmp al,9
 	ja scmplop7
-	lea rax,[rax+rax*4]
-	lea rdi,[rdi+1]
-	lea rax,[rcx+rax*2-48]
+	lea rcx,[rcx+rcx*4]
+	inc rdi
+	lea rcx,[rax+rcx*2]
 	jmp scmplop6
+	
+	align 16
+scmplop5:
+	cmp rcx,rdx
+	jg scmplop10
+	jl scmplop9
+	inc rsi
+	inc rdi
+	jmp scmplop
 
 	align 16
 scmplop2:
@@ -2240,19 +2243,18 @@ scmplop4:
 
 	align 16
 scmplop7:
-	movzx rcx,byte [rsi]
-	cmp cl,'0'
-	jb scmplop8
-	cmp cl,'9'
+	movzx rax,byte [rsi]
+	sub al,'0'
+	cmp al,9
 	ja scmplop8
 	lea rdx,[rdx+rdx*4]
-	lea rsi,[rsi+1]
-	lea rdx,[rcx+rdx*2-48]
+	inc rsi
+	lea rdx,[rax+rdx*2]
 	jmp scmplop7
 	
 	align 16
 scmplop8:
-	cmp rax,rdx
+	cmp rcx,rdx
 	jz scmplop
 	ja scmplop10
 scmplop9:
@@ -2263,15 +2265,6 @@ scmplop9:
 scmplop10:
 	mov rax,1
 	ret
-	
-	align 16
-scmplop5:
-	cmp cl,dl
-	ja scmplop10
-	jb scmplop9
-	lea rsi,[rsi+1]
-	lea rdi,[rdi+1]
-	jmp scmplop
 
 ;IntOS MyString_StrCompareICase(const Char *str1, const Char *str2)
 ;0 retAddr
@@ -2297,18 +2290,19 @@ scmpiclop:
 	cmp dl,'0'
 	jb scmpiclop5
 	
-	xor rax,rax
-	xor rdx,rdx
+	sub rcx,'0'
+	sub rdx,'0'
+	inc rdi
+	inc rsi
 	align 16
 scmpiclop6:
-	movzx rcx,byte [rdi]
-	cmp cl,'0'
-	jb scmpiclop7
-	cmp cl,'9'
+	movzx rax,byte [rdi]
+	sub rax,'0'
+	cmp al,9
 	ja scmpiclop7
-	lea rax,[rax+rax*4]
-	lea rdi,[rdi+1]
-	lea rax,[rcx+rax*2-48]
+	lea rcx,[rcx+rcx*4]
+	inc rdi
+	lea rcx,[rax+rcx*2]
 	jmp scmpiclop6
 
 	align 16
@@ -2330,19 +2324,18 @@ scmpiclop4:
 
 	align 16
 scmpiclop7:
-	movzx rcx,byte [rsi]
-	cmp cl,'0'
-	jb scmpiclop8
-	cmp cl,'9'
+	movzx rax,byte [rsi]
+	sub rax,'0'
+	cmp al,9
 	ja scmpiclop8
 	lea rdx,[rdx+rdx*4]
-	lea rsi,[rsi+1]
-	lea rdx,[rcx+rdx*2-48]
+	inc rsi
+	lea rdx,[rax+rdx*2]
 	jmp scmpiclop7
 	
 	align 16
 scmpiclop8:
-	cmp rax,rdx
+	cmp rcx,rdx
 	jz scmpiclop
 	ja scmpiclop10
 	
@@ -2374,8 +2367,8 @@ scmpiclop12:
 	cmp cl,dl
 	ja scmpiclop10
 	jb scmpiclop9
-	lea rsi,[rsi+1]
-	lea rdi,[rdi+1]
+	inc rsi
+	inc rdi
 	jmp scmpiclop
 	
 	align 16

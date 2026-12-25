@@ -22,7 +22,7 @@ NN<Data::ArrayListNN<Text::String>> Data::ArrayListStringNN::Clone() const
 
 IntOS Data::ArrayListStringNN::Compare(NN<Text::String> obj1, NN<Text::String> obj2) const
 {
-	return obj1->CompareToZ(obj2->ToCString());
+	return obj1->CompareTo(obj2->ToCString());
 }
 
 IntOS Data::ArrayListStringNN::SortedIndexOfC(Text::CStringZ val) const
@@ -36,7 +36,7 @@ IntOS Data::ArrayListStringNN::SortedIndexOfC(Text::CStringZ val) const
 	while (i <= j)
 	{
 		k = (i + j) >> 1;
-		l = this->arr[k]->CompareToZ(val);
+		l = this->arr[k]->CompareTo(val);
 		if (l > 0)
 		{
 			j = k - 1;

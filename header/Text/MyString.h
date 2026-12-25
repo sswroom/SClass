@@ -126,6 +126,8 @@ namespace Text
 
 	FORCEINLINE IntOS StrCompare(UnsafeArray<const UTF8Char> str1, UnsafeArray<const UTF8Char> str2) { return MyString_StrCompare(str1.Ptr(), str2.Ptr()); }
 	FORCEINLINE IntOS StrCompareICase(UnsafeArray<const UTF8Char> str1, UnsafeArray<const UTF8Char> str2) { return MyString_StrCompareICase(str1.Ptr(), str2.Ptr()); }
+	IntOS StrCompareC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2);
+	IntOS StrCompareICaseC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2);
 	IntOS StrCompareFastC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2);
 
 	FORCEINLINE UIntOS StrCharCnt(UnsafeArray<const UTF8Char> str)
@@ -139,6 +141,7 @@ namespace Text
 	UIntOS StrCharCntS(UnsafeArray<const UTF8Char> str, UIntOS maxLen);
 
 	Bool StrHasUpperCase(UnsafeArray<const UTF8Char> str);
+	Bool StrHasUpperCaseC(UnsafeArray<const UTF8Char> str, UIntOS len);
 
 #ifdef HAS_INT64
 	UnsafeArray<UTF8Char> StrHexVal64V(UnsafeArray<UTF8Char> oriStr, UInt64 val);
@@ -161,21 +164,29 @@ namespace Text
 	UnsafeArray<UTF8Char> StrHexBytesLC(UnsafeArray<UTF8Char> oriStr, UnsafeArray<const UInt8> buff, UIntOS buffSize, UTF8Char seperator);
 	Int64 StrHex2Int64C(UnsafeArray<const UTF8Char> str);
 	Bool StrHex2Int64V(UnsafeArray<const UTF8Char> str, OutParam<Int64> outVal);
+	Bool StrHex2Int64VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<Int64> outVal);
 	Bool StrHex2Int64S(UnsafeArray<const UTF8Char> str, OutParam<Int64> outVal, Int64 failVal);
 	Int32 StrHex2Int32C(UnsafeArray<const UTF8Char> str);
 	Bool StrHex2Int32V(UnsafeArray<const UTF8Char> str, OutParam<Int32> outVal);
+	Bool StrHex2Int32VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<Int32> outVal);
 	Int16 StrHex2Int16C(UnsafeArray<const UTF8Char> str);
 	Bool StrHex2Int16V(UnsafeArray<const UTF8Char> str, OutParam<Int16> outVal);
+	Bool StrHex2Int16VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<Int16> outVal);
 	UInt8 StrHex2UInt8C(UnsafeArray<const UTF8Char> str);
 	FORCEINLINE UInt64 StrHex2UInt64C(UnsafeArray<const UTF8Char> str) { return (UInt64)StrHex2Int64C(str); }
 	FORCEINLINE Bool StrHex2UInt64V(UnsafeArray<const UTF8Char> str, OutParam<UInt64> outVal) { return StrHex2Int64V(str, OutParam<Int64>::ConvertFrom(outVal)); }
+	FORCEINLINE Bool StrHex2UInt64VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<UInt64> outVal) { return StrHex2Int64VC(str, len, OutParam<Int64>::ConvertFrom(outVal)); }
 	FORCEINLINE Bool StrHex2UInt64S(UnsafeArray<const UTF8Char> str, OutParam<UInt64> outVal, UInt64 failVal) { return StrHex2Int64S(str, OutParam<Int64>::ConvertFrom(outVal), (Int64)failVal); }
 	FORCEINLINE UInt32 StrHex2UInt32C(UnsafeArray<const UTF8Char> str) { return (UInt32)StrHex2Int32C(str); }
 	FORCEINLINE Bool StrHex2UInt32V(UnsafeArray<const UTF8Char> str, OutParam<UInt32> outVal) { return StrHex2Int32V(str, OutParam<Int32>::ConvertFrom(outVal)); }
+	FORCEINLINE Bool StrHex2UInt32VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<UInt32> outVal) { return StrHex2Int32VC(str, len, OutParam<Int32>::ConvertFrom(outVal)); }
 	FORCEINLINE UInt16 StrHex2UInt16C(UnsafeArray<const UTF8Char> str) { return (UInt16)StrHex2Int16C(str); }
 	FORCEINLINE Bool StrHex2UInt16V(UnsafeArray<const UTF8Char> str, OutParam<UInt16> outVal) { return StrHex2Int16V(str, OutParam<Int16>::ConvertFrom(outVal)); }
+	FORCEINLINE Bool StrHex2UInt16VC(UnsafeArray<const UTF8Char> str, UIntOS len, OutParam<UInt16> outVal) { return StrHex2Int16VC(str, len, OutParam<Int16>::ConvertFrom(outVal)); }
 	UIntOS StrHex2Bytes(UnsafeArray<const UTF8Char> str, UnsafeArray<UInt8> buff);
 	UIntOS StrHex2BytesS(UnsafeArray<const UTF8Char> str, UnsafeArray<UInt8> buff, UTF8Char seperator);
+	UIntOS StrHex2BytesC(UnsafeArray<const UTF8Char> str, UIntOS strLen, UnsafeArray<UInt8> buff);
+	UIntOS StrHex2BytesSC(UnsafeArray<const UTF8Char> str, UIntOS strLen, UnsafeArray<UInt8> buff, UTF8Char seperator);
 #ifdef HAS_INT64
 	Int64 StrOct2Int64(UnsafeArray<const UTF8Char> str);
 #endif
@@ -206,39 +217,64 @@ namespace Text
 	UIntOS StrSplitWS(UnsafeArray<UnsafeArray<UTF8Char>> strs, UIntOS maxStrs, UnsafeArray<UTF8Char> str); //Optimized
 	Bool StrToUInt8(UnsafeArray<const UTF8Char> intStr, OutParam<UInt8> outVal);
 	UInt8 StrToUInt8(UnsafeArray<const UTF8Char> intStr);
+	// Length-bounded C parsers accept decimal digits; signed forms allow a leading '-'.
+	// Bool forms also accept a '0x' prefix with hexadecimal digits.
+	// Bool forms leave output unchanged on failure; value forms return zero on failure.
+	// Empty unsigned input is zero; empty signed input and a lone '-' are invalid.
+	Bool StrToUInt8C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UInt8> outVal);
+	UInt8 StrToUInt8C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 	Bool StrToUInt16(UnsafeArray<const UTF8Char> intStr, OutParam<UInt16> outVal);
 	Bool StrToUInt16S(UnsafeArray<const UTF8Char> intStr, OutParam<UInt16> outVal, UInt16 failVal);
+	Bool StrToUInt16C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UInt16> outVal);
+	UInt16 StrToUInt16C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 	Bool StrToInt16(UnsafeArray<const UTF8Char> str, OutParam<Int16> outVal);
 	Int16 StrToInt16(UnsafeArray<const UTF8Char> str);
+	Bool StrToInt16C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<Int16> outVal);
+	Int16 StrToInt16C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 	Bool StrToUInt32(UnsafeArray<const UTF8Char> intStr, OutParam<UInt32> outVal);
 	Bool StrToUInt32S(UnsafeArray<const UTF8Char> intStr, OutParam<UInt32> outVal, UInt32 failVal);
 	UInt32 StrToUInt32(UnsafeArray<const UTF8Char> intStr);
+	Bool StrToUInt32C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UInt32> outVal);
+	UInt32 StrToUInt32C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 	UInt32 StrToUInt32B(UnsafeArray<const UTF8Char> intStr, OptOut<UnsafeArray<const UTF8Char>> numEnd);
 	Bool StrToInt32(UnsafeArray<const UTF8Char> str, OutParam<Int32> outVal);
 	Int32 StrToInt32(UnsafeArray<const UTF8Char> str);
+	Bool StrToInt32C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<Int32> outVal);
+	Int32 StrToInt32C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 #ifdef HAS_INT64
 	Bool StrToInt64(UnsafeArray<const UTF8Char> intStr, OutParam<Int64> outVal);
 	FORCEINLINE Int64 StrToInt64(UnsafeArray<const UTF8Char> str) { return MyString_StrToInt64UTF8(str.Ptr()); }
+	Bool StrToInt64C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<Int64> outVal);
+	Int64 StrToInt64C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 	Bool StrToUInt64(UnsafeArray<const UTF8Char> intStr, OutParam<UInt64> outVal);
 	Bool StrToUInt64S(UnsafeArray<const UTF8Char> intStr, OutParam<UInt64> outVal, UInt64 failVal);
 	FORCEINLINE UInt64 StrToUInt64(UnsafeArray<const UTF8Char> str) { UInt64 v; StrToUInt64S(str, v, 0); return v; }
+	Bool StrToUInt64C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UInt64> outVal);
+	UInt64 StrToUInt64C(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 #endif
 
 	IntOS StrToIntOS(UnsafeArray<const UTF8Char> str);
 	Bool StrToIntOS(UnsafeArray<const UTF8Char> intStr, OutParam<IntOS> outVal);
+	Bool StrToIntOSC(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<IntOS> outVal);
+	IntOS StrToIntOSC(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 	UIntOS StrToUIntOS(UnsafeArray<const UTF8Char> str);
 	Bool StrToUIntOS(UnsafeArray<const UTF8Char> intStr, OutParam<UIntOS> outVal);
+	Bool StrToUIntOSC(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen, OutParam<UIntOS> outVal);
+	UIntOS StrToUIntOSC(UnsafeArray<const UTF8Char> intStr, UIntOS intStrLen);
 	Bool StrToBool(UnsafeArrayOpt<const UTF8Char> str);
+	Bool StrToBoolC(UnsafeArray<const UTF8Char> str, UIntOS len);
 	UIntOS StrIndexOf(UnsafeArray<const UTF8Char> str1, UnsafeArray<const UTF8Char> str2);
 	UIntOS StrIndexOfChar(UnsafeArray<const UTF8Char> str1, UTF8Char c);
 	UIntOS StrIndexOfCharC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UTF8Char c);
 	UIntOS StrIndexOfC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2);
 	UIntOS StrIndexOfICase(UnsafeArray<const UTF8Char> str1, UnsafeArray<const UTF8Char> str2);
+	UIntOS StrIndexOfICaseC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UnsafeArray<const UTF8Char> str2, UIntOS len2);
 	UIntOS StrLastIndexOfChar(UnsafeArray<const UTF8Char> str1, UTF8Char c);
 	UIntOS StrLastIndexOfCharC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UTF8Char c);
 	UIntOS StrLastIndexOfC(UnsafeArray<const UTF8Char> str1, UIntOS len1, UTF8Char c);
 	UIntOS StrLastIndexOf(UnsafeArray<const UTF8Char> str1, UnsafeArray<const UTF8Char> str2);
 	Bool StrContainChars(UnsafeArray<const UTF8Char> str, UnsafeArray<const UTF8Char> chars);
+	Bool StrContainCharsC(UnsafeArray<const UTF8Char> str, UIntOS len, UnsafeArray<const UTF8Char> chars, UIntOS charsLen);
 	UnsafeArray<UTF8Char> StrRTrim(UnsafeArray<UTF8Char> str1);
 	UnsafeArray<UTF8Char> StrLTrim(UnsafeArray<UTF8Char> str1);
 	UnsafeArray<UTF8Char> StrTrim(UnsafeArray<UTF8Char> str1);
@@ -273,6 +309,7 @@ namespace Text
 	UIntOS StrCSVSplit(UnsafeArray<UnsafeArray<UTF8Char>> strs, UIntOS maxStrs, UnsafeArray<UTF8Char> strToSplit);
 	UnsafeArray<UTF8Char> StrCSVJoin(UnsafeArray<UTF8Char> oriStr, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> strs, UIntOS nStrs);
 	UIntOS StrCountChar(UnsafeArray<const UTF8Char> str1, UTF8Char c);
+	UIntOS StrCountCharC(UnsafeArray<const UTF8Char> str1, UIntOS len, UTF8Char c);
 	UIntOS StrCountStr(UnsafeArray<const UTF8Char> str1, UIntOS strLen1, UnsafeArray<const UTF8Char> str2, UIntOS strLen2);
 	UnsafeArray<UTF8Char> StrRemoveANSIEscapes(UnsafeArray<UTF8Char> str1);
 
