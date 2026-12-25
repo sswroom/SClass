@@ -35,7 +35,6 @@ namespace DB
 		void AppendStr(Optional<Text::String> val);
 		void AppendStr(NN<Text::String> val);
 		void AppendStrC(Text::CString val);
-		void AppendStrUTF8(UnsafeArrayOpt<const UTF8Char> val);
 		void AppendStrW(UnsafeArray<const WChar> val);
 		void AppendDateTime(Optional<Data::DateTime> val);
 		void AppendTS(const Data::Timestamp &val);

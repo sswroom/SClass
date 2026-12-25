@@ -35,7 +35,7 @@ void __stdcall SSWR::OrganMgr::OrganUserEditForm::OnOKClicked(AnyType userObj)
 			me->ui->ShowMsgOK(CSTR("Please enter password"), CSTR("Error"), me);
 			return;
 		}
-		if (me->env->AddWebUser(sb1.ToString(), sb2.ToString(), sb3.ToString(), SSWR::OrganMgr::UT_USER))
+		if (me->env->AddWebUser(sb1.ToCString(), sb2.ToCString(), sb3.ToCString(), SSWR::OrganMgr::UT_USER))
 		{
 			me->SetDialogResult(UI::GUIForm::DR_OK);
 		}
@@ -44,14 +44,14 @@ void __stdcall SSWR::OrganMgr::OrganUserEditForm::OnOKClicked(AnyType userObj)
 	{
 		if (sb2.GetLength() == 0)
 		{
-			if (me->env->ModifyWebUser(user->id, sb1.ToString(), nullptr, sb3.ToString()))
+			if (me->env->ModifyWebUser(user->id, sb1.ToCString(), nullptr, sb3.ToCString()))
 			{
 				me->SetDialogResult(UI::GUIForm::DR_OK);
 			}
 		}
 		else
 		{
-			if (me->env->ModifyWebUser(user->id, sb1.ToString(), sb2.ToString(), sb3.ToString()))
+			if (me->env->ModifyWebUser(user->id, sb1.ToCString(), sb2.ToCString(), sb3.ToCString()))
 			{
 				me->SetDialogResult(UI::GUIForm::DR_OK);
 			}

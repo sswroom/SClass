@@ -18,10 +18,10 @@ namespace SSWR
 		private:
 			typedef struct
 			{
-				UnsafeArray<const UTF8Char> mainTitle;
+				NN<Text::String> mainTitle;
 				NN<Text::String> type;
-				UnsafeArrayOpt<const UTF8Char> chapter;
-				UnsafeArrayOpt<const UTF8Char> chapterTitle;
+				Optional<Text::String> chapter;
+				Optional<Text::String> chapterTitle;
 				Text::CString videoFormat;
 				Int32 width;
 				Int32 height;
@@ -30,8 +30,8 @@ namespace SSWR
 				Text::CString audioFormat;
 				Int32 samplingRate;
 				Int32 bitRate;
-				UnsafeArrayOpt<const UTF8Char> aspectRatio;
-				UnsafeArrayOpt<const UTF8Char> remark;
+				Optional<Text::String> aspectRatio;
+				Optional<Text::String> remark;
 			} MovieCols;
 
 			typedef struct
@@ -41,11 +41,11 @@ namespace SSWR
 				Text::CStringNN cate;
 				Int32 videoId;
 				Bool video;
-				MovieCols *anime;
+				Optional<MovieCols> anime;
 			} BurntFile;
 
 		private:
-			SSWR::DiscDB::DiscDBEnv *env;
+			NN<SSWR::DiscDB::DiscDBEnv> env;
 			Optional<BurntFile> selectedFile;
 			Data::ArrayListNN<BurntFile> fileList;
 
@@ -97,8 +97,8 @@ namespace SSWR
 			NN<BurntFile> BurntFileNew(Text::CStringNN fileName, Text::CStringNN relPath, UInt64 fileSize);
 			static void __stdcall BurntFileFree(NN<BurntFile> file);
 
-			MovieCols *MovieColsNew(Text::CStringNN fileName); //
-			static void MovieColsFree(MovieCols *anime);
+			NN<MovieCols> MovieColsNew(Text::CStringNN fileName); //
+			static void MovieColsFree(NN<MovieCols> anime);
 
 			static void __stdcall OnBrowseClicked(AnyType userObj);
 			static void __stdcall OnFileNameSelChg(AnyType userObj); //
@@ -116,7 +116,7 @@ namespace SSWR
 			static void __stdcall OnAllFileClicked(AnyType userObj);
 
 		public:
-			DiscDBBurntDiscForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, SSWR::DiscDB::DiscDBEnv *env);
+			DiscDBBurntDiscForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::DiscDB::DiscDBEnv> env);
 			virtual ~DiscDBBurntDiscForm();
 
 			virtual void OnMonitorChanged();

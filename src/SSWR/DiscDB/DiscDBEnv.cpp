@@ -310,18 +310,18 @@ IntOS SSWR::DiscDB::DiscDBEnv::GetBurntDiscIndex(Text::CStringNN discId)
 	return this->discMap.IndexOfC(discId);
 }
 
-Bool SSWR::DiscDB::DiscDBEnv::NewBurntFile(UnsafeArray<const UTF8Char> discId, UIntOS fileId, UnsafeArray<const UTF8Char> name, UInt64 fileSize, Text::CString category, Int32 videoId)
+	Bool SSWR::DiscDB::DiscDBEnv::NewBurntFile(Text::CStringNN discId, UIntOS fileId, Text::CStringNN name, UInt64 fileSize, Text::CString category, Int32 videoId)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into BurntFile (DiscID, FileID, Name, FileSize, Category, VIDEOID) values ("));
-	sql.AppendStrUTF8(discId);
+	sql.AppendStrC(discId);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32((Int32)fileId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(name);
+	sql.AppendStrC(name);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt64((Int64)fileSize);
 	sql.AppendCmdC(CSTR(", "));
@@ -492,29 +492,29 @@ UIntOS SSWR::DiscDB::DiscDBEnv::GetDiscTypesByBrand(NN<Data::ArrayListNN<const D
 	return ret;
 }
 
-Int32 SSWR::DiscDB::DiscDBEnv::NewDVDVideo(UnsafeArray<const UTF8Char> anime, UnsafeArrayOpt<const UTF8Char> series, UnsafeArrayOpt<const UTF8Char> volume, UnsafeArray<const UTF8Char> dvdType)
+Int32 SSWR::DiscDB::DiscDBEnv::NewDVDVideo(Text::CStringNN anime, Text::CString series, Text::CString volume, Text::CStringNN dvdType)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
 		return -1;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into DVDVIDEO (ANIME, SERIES, VOLUME, DISCTYPE) values ("));
-	sql.AppendStrUTF8(anime);
+	sql.AppendStrC(anime);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(series);
+	sql.AppendStrC(series);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(volume);
+	sql.AppendStrC(volume);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(dvdType);
+	sql.AppendStrC(dvdType);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 	{
 		NN<DVDVideoInfo> dvdVideo = MemAllocNN(DVDVideoInfo);
 		dvdVideo->videoId = db->GetLastIdentity32();
-		dvdVideo->anime = Text::String::NewNotNullSlow(anime);
-		dvdVideo->series = Text::String::NewOrNullSlow(series);
-		dvdVideo->volume = Text::String::NewOrNullSlow(volume);
-		dvdVideo->dvdType = Text::String::NewNotNullSlow(dvdType);
+		dvdVideo->anime = Text::String::New(anime);
+		dvdVideo->series = Text::String::NewOrNull(series);
+		dvdVideo->volume = Text::String::NewOrNull(volume);
+		dvdVideo->dvdType = Text::String::New(dvdType);
 		this->dvdVideoMap.Put(dvdVideo->videoId, dvdVideo);
 		return dvdVideo->videoId;
 	}
@@ -535,24 +535,24 @@ Optional<const SSWR::DiscDB::DiscDBEnv::DVDVideoInfo> SSWR::DiscDB::DiscDBEnv::G
 	return this->dvdVideoMap.Get(videoId);
 }
 
-Bool SSWR::DiscDB::DiscDBEnv::NewMovies(UnsafeArray<const UTF8Char> discId, UIntOS fileId, UnsafeArray<const UTF8Char> mainTitle, NN<Text::String> type, UnsafeArrayOpt<const UTF8Char> chapter, UnsafeArrayOpt<const UTF8Char> chapterTitle, Text::CString videoFormat, Int32 width, Int32 height, Int32 fps, Int32 length, Text::CString audioFormat, Int32 samplingRate, Int32 bitRate, UnsafeArrayOpt<const UTF8Char> aspectRatio, UnsafeArrayOpt<const UTF8Char> remark)
+Bool SSWR::DiscDB::DiscDBEnv::NewMovies(Text::CStringNN discId, UIntOS fileId, Text::CStringNN mainTitle, NN<Text::String> type, Text::CString chapter, Text::CString chapterTitle, Text::CString videoFormat, Int32 width, Int32 height, Int32 fps, Int32 length, Text::CString audioFormat, Int32 samplingRate, Int32 bitRate, Text::CString aspectRatio, Text::CString remark)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into Movies (DiscID, FileID, MainTitle, Type, Chapter, ChapterTitle, VideoFormat, Width, Height, fps, length, AudioFormat, SamplingRate, Bitrate, AspectRatio, Remarks) values ("));
-	sql.AppendStrUTF8(discId);
+	sql.AppendStrC(discId);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32((Int32)(UInt32)fileId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(mainTitle);
+	sql.AppendStrC(mainTitle);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendStr(type);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(chapter);
+	sql.AppendStrC(chapter);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(chapterTitle);
+	sql.AppendStrC(chapterTitle);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendStrC(videoFormat);
 	sql.AppendCmdC(CSTR(", "));
@@ -570,9 +570,9 @@ Bool SSWR::DiscDB::DiscDBEnv::NewMovies(UnsafeArray<const UTF8Char> discId, UInt
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(bitRate);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(aspectRatio);
+	sql.AppendStrC(aspectRatio);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(remark);
+	sql.AppendStrC(remark);
 	sql.AppendCmdC(CSTR(")"));
 	return db->ExecuteNonQuery(sql.ToCString()) > 0;
 }

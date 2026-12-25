@@ -13,7 +13,7 @@ namespace SSWR
 		class DiscDBDVDTypeForm : public UI::GUIForm
 		{
 		private:
-			SSWR::DiscDB::DiscDBEnv *env;
+			NN<SSWR::DiscDB::DiscDBEnv> env;
 			UIntOS currIndex;
 			Bool newRec;
 			Optional<const SSWR::DiscDB::DiscDBEnv::DVDTypeInfo> currRec;
@@ -36,7 +36,7 @@ namespace SSWR
 			Bool UpdateRow();
 
 		public:
-			DiscDBDVDTypeForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, SSWR::DiscDB::DiscDBEnv *env);
+			DiscDBDVDTypeForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::DiscDB::DiscDBEnv> env);
 			virtual ~DiscDBDVDTypeForm();
 
 			virtual void OnMonitorChanged();

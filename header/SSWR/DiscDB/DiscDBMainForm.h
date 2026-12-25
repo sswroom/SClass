@@ -11,13 +11,13 @@ namespace SSWR
 		class DiscDBMainForm : public UI::GUIForm
 		{
 		private:
-			SSWR::DiscDB::DiscDBEnv *env;
+			NN<SSWR::DiscDB::DiscDBEnv> env;
 			NN<UI::GUIMainMenu> mnuMain;
 
 			static void __stdcall OnFileDrop(AnyType userObj, Data::DataArray<NN<Text::String>> files);
 
 		public:
-			DiscDBMainForm(NN<UI::GUICore> ui, Optional<UI::GUIClientControl> parent, SSWR::DiscDB::DiscDBEnv *env);
+			DiscDBMainForm(NN<UI::GUICore> ui, Optional<UI::GUIClientControl> parent, NN<SSWR::DiscDB::DiscDBEnv> env);
 			virtual ~DiscDBMainForm();
 
 			virtual void EventMenuClicked(UInt16 cmdId);

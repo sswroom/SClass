@@ -61,7 +61,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::IndexReq(NN<SSWR::SMonitor::S
 			{
 				if (pwd->leng >= 3 && pwd->Equals(retype))
 				{
-					me->core->UserAdd((const UTF8Char*)"admin", pwd->v, 1);
+					me->core->UserAdd(CSTR("admin"), pwd->v, 1);
 					return resp->RedirectURL(req, CSTR("index"), 0);
 				}
 			}
@@ -713,7 +713,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReadingReq(NN<SSWR::SMo
 				}
 				i++;
 			}
-			if (me->core->DeviceSetReadings(dev, sb.ToString()))
+			if (me->core->DeviceSetReadings(dev, sb.ToCString()))
 			{
 				sess->EndUse();
 				return resp->RedirectURL(req, CSTR("/monitor/device"), 0);
@@ -854,7 +854,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceDigitalsReq(NN<SSWR::SM
 				}
 				i++;
 			}
-			if (me->core->DeviceSetDigitals(dev, sb.ToString()))
+			if (me->core->DeviceSetDigitals(dev, sb.ToCString()))
 			{
 				sess->EndUse();
 				return resp->RedirectURL(req, CSTR("/monitor/device"), 0);
@@ -1983,7 +1983,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::UserAddReq(NN<SSWR::SMonitor:
 			UIntOS len = userName->leng;
 			if (len >= 3 && len < 128)
 			{
-				if (me->core->UserAdd(userName->v, userName->v, 2))
+				if (me->core->UserAdd(userName->ToCString(), userName->v, 2))
 				{
 					sess->EndUse();
 					return resp->RedirectURL(req, CSTR("/monitor/users"), 0);

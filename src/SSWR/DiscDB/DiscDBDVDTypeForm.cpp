@@ -80,7 +80,7 @@ Bool SSWR::DiscDB::DiscDBDVDTypeForm::UpdateRow()
 	}
 }
 
-SSWR::DiscDB::DiscDBDVDTypeForm::DiscDBDVDTypeForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, SSWR::DiscDB::DiscDBEnv *env) : UI::GUIForm(parent, 358, 223, ui)
+SSWR::DiscDB::DiscDBDVDTypeForm::DiscDBDVDTypeForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::DiscDB::DiscDBEnv> env) : UI::GUIForm(parent, 358, 223, ui)
 {
 	this->SetText(CSTR("Maintain DVD Types"));
 	this->SetFont(nullptr, 8.25, false);

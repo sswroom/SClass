@@ -250,7 +250,7 @@ Bool SSWR::DiscDB::DiscDBBurntDiscForm::UpdateFileInfo(NN<BurntFile> selectedFil
 	{
 		Text::StringBuilderUTF8 sbDVDType;
 		this->cboDVDType->GetText(sbDVDType);
-		maxId = this->env->NewDVDVideo(sbName.ToString(), sbSeries.ToString(), sbVolume.ToString(), sbDVDType.ToString());
+		maxId = this->env->NewDVDVideo(sbName.ToCString(), sbSeries.ToCString(), sbVolume.ToCString(), sbDVDType.ToCString());
 		if (maxId >= 0)
 		{
 			selectedFile->videoId = maxId;
@@ -388,7 +388,7 @@ NN<SSWR::DiscDB::DiscDBBurntDiscForm::BurntFile> SSWR::DiscDB::DiscDBBurntDiscFo
 	file->videoId = 0;
 	file->cate = CSTR("ISO");
 	file->video = true;
-	file->anime = 0;
+	file->anime = nullptr;
 	UnsafeArray<const WChar> wfileName = Text::StrToWCharNew(fileName.v);
 	if (fileName.IndexOfICase(UTF8STRC("EAC")) != INVALID_INDEX)
 	{
@@ -487,23 +487,24 @@ NN<SSWR::DiscDB::DiscDBBurntDiscForm::BurntFile> SSWR::DiscDB::DiscDBBurntDiscFo
 void SSWR::DiscDB::DiscDBBurntDiscForm::BurntFileFree(NN<BurntFile> file)
 {
 	file->fname->Release();
-	if (file->anime)
+	NN<MovieCols> anime;
+	if (file->anime.SetTo(anime))
 	{
-		MovieColsFree(file->anime);
+		MovieColsFree(anime);
 	}
 	MemFreeNN(file);
 }
 
-SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm::MovieColsNew(Text::CStringNN fileName)
+NN<SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols> SSWR::DiscDB::DiscDBBurntDiscForm::MovieColsNew(Text::CStringNN fileName)
 {
 	WChar fname[512];
 	WChar *mainTitle;
 	WChar chapterTitle[256];
-	UnsafeArray<const UTF8Char> nns;
+	NN<Text::String> nns;
 	Text::StrUTF8_WChar(fname, fileName.v, 0);
 	UIntOS i;
 	UIntOS j;
-	MovieCols *anime = MemAlloc(MovieCols, 1);
+	NN<MovieCols> anime = MemAllocNN(MovieCols);
 	anime->type = Text::String::New(UTF8STRC("TV"));
 	anime->remark = nullptr;
 	anime->chapter = nullptr;
@@ -591,13 +592,13 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 		Text::StrConcat(chapterTitle, &fname[i + 1]);
 		if ((i = Text::StrIndexOfW(chapterTitle, L"」")) != INVALID_INDEX)
 		{
-			anime->remark = Text::StrToUTF8New(&chapterTitle[i + 1]);
+			anime->remark = Text::String::NewNotNull(&chapterTitle[i + 1]);
 			chapterTitle[i] = 0;
 		}
 		else if ((i = Text::StrLastIndexOfW(chapterTitle, L".")) != INVALID_INDEX)
 		{
 			chapterTitle[i] = 0;
-			anime->remark = Text::StrCopyNewC(UTF8STRC("")).Ptr();
+			anime->remark = Text::String::NewEmpty();
 		}
 	}
 	else if ((i = Text::StrIndexOfW(fname, L"｢")) != INVALID_INDEX)
@@ -607,43 +608,43 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 		Text::StrConcat(chapterTitle, &fname[i + 1]);
 		if ((i = Text::StrIndexOfW(chapterTitle, L"｣")) != INVALID_INDEX)
 		{
-			anime->remark = Text::StrToUTF8New(&chapterTitle[i + 1]);
+			anime->remark = Text::String::NewNotNull(&chapterTitle[i + 1]);
 			chapterTitle[i] = 0;
 		}
 		else if ((i = Text::StrLastIndexOfW(chapterTitle, L".")) != INVALID_INDEX)
 		{
 			chapterTitle[i] = 0;
-			anime->remark = Text::StrCopyNewC(UTF8STRC("")).Ptr();
+			anime->remark = Text::String::NewEmpty();
 		}
 	}
 	else if ((i = Text::StrIndexOfW(fname, L"(")) != INVALID_INDEX)
 	{
-		anime->remark = Text::StrToUTF8New(&fname[i]);
+		anime->remark = Text::String::NewNotNull(&fname[i]);
 		mainTitle = fname;
 		fname[i] = 0;
 	}
 	else if ((i = Text::StrIndexOfW(fname, L"（")) != INVALID_INDEX)
 	{
-		anime->remark = Text::StrToUTF8New(&fname[i]);
+		anime->remark = Text::String::NewNotNull(&fname[i]);
 		mainTitle = fname;
 		fname[i] = 0;
 	}
 	else if ((i = Text::StrIndexOfW(fname, L"640")) != INVALID_INDEX)
 	{
-		anime->remark = Text::StrToUTF8New(&fname[i]);
+		anime->remark = Text::String::NewNotNull(&fname[i]);
 		mainTitle = fname;
 		fname[i] = 0;
 	}
 	else if ((i = Text::StrIndexOfW(fname, L"848")) != INVALID_INDEX)
 	{
-		anime->remark = Text::StrToUTF8New(&fname[i]);
+		anime->remark = Text::String::NewNotNull(&fname[i]);
 		mainTitle = fname;
 		fname[i] = 0;
 	}
 	else
 	{
 		mainTitle = fname;
-		anime->remark = Text::StrCopyNewC(UTF8STRC("")).Ptr();
+		anime->remark = Text::String::NewEmpty();
 	}
 	if ((i = Text::StrIndexOfW(mainTitle, L"\\")) != INVALID_INDEX)
 	{
@@ -695,7 +696,7 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 				else
 				{
 					mainTitle[i] = 0;
-					anime->chapter = Text::StrToUTF8New(mainTitle);
+					anime->chapter = Text::String::NewNotNull(mainTitle);
 					Text::StrConcat(mainTitle, &mainTitle[i + 1]);
 				}
 			}
@@ -716,13 +717,13 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 					}
 					else
 					{
-						anime->chapter = Text::StrToUTF8New(&mainTitle[j]);
+						anime->chapter = Text::String::NewNotNull(&mainTitle[j]);
 						mainTitle[j] = 0;
 					}
 				}
 				else
 				{
-					anime->chapter = Text::StrToUTF8New(&mainTitle[i + 1]);
+					anime->chapter = Text::String::NewNotNull(&mainTitle[i + 1]);
 					mainTitle[i] = 0;
 				}
 			}
@@ -730,10 +731,10 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 		}
 	}
 	Text::StrTrim(mainTitle);
-	anime->mainTitle = Text::StrToUTF8New(mainTitle);
+	anime->mainTitle = Text::String::NewNotNull(mainTitle);
 	if (chapterTitle[0])
 	{
-		anime->chapterTitle = Text::StrToUTF8New(chapterTitle);
+		anime->chapterTitle = Text::String::NewNotNull(chapterTitle);
 	}
 	else
 	{
@@ -741,24 +742,23 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 	}
 	if (anime->remark.SetTo(nns))
 	{
-		Text::StrUTF8_WChar(fname, nns, 0);
-		Text::StrDelNew(nns);
+		Text::StrUTF8_WCharC(fname, nns->v, nns->leng, 0);
+		nns->Release();
 	}
 	else
 	{
 		fname[0] = 0;
-
 	}
 	anime->remark = nullptr;
 	if ((i = Text::StrIndexOfW(fname, L"(")) != INVALID_INDEX && (j = Text::StrIndexOfW(fname, L")")) != INVALID_INDEX)
 	{
 		fname[j] = 0;
-		anime->remark = Text::StrToUTF8New(&fname[i + 1]);
+		anime->remark = Text::String::NewNotNull(&fname[i + 1]);
 	}
 	else if ((i = Text::StrIndexOfW(fname, L"（")) != INVALID_INDEX && (j = Text::StrIndexOfW(fname, L"）")) != INVALID_INDEX)
 	{
 		fname[j] = 0;
-		anime->remark = Text::StrToUTF8New(&fname[i + 1]);
+		anime->remark = Text::String::NewNotNull(&fname[i + 1]);
 	}
 	else
 	{
@@ -766,7 +766,7 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 		if (ui > 3 && fname[ui - 4] == '.')
 		{
 			fname[ui - 4] = 0;
-			anime->remark = Text::StrToUTF8New(fname);
+			anime->remark = Text::String::NewNotNull(fname);
 		}
 		else
 		{
@@ -775,7 +775,7 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 	}
 	if (anime->type->Equals(UTF8STRC("TV")))
 	{
-		Text::StrUTF8_WChar(fname, anime->mainTitle, 0);
+		Text::StrUTF8_WCharC(fname, anime->mainTitle->v, anime->mainTitle->leng, 0);
 		if (Text::StrIndexOfW(fname, L"ショウ") != INVALID_INDEX)
 		{
 			anime->type->Release();
@@ -820,16 +820,16 @@ SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols *SSWR::DiscDB::DiscDBBurntDiscForm:
 	return anime;
 }
 
-void SSWR::DiscDB::DiscDBBurntDiscForm::MovieColsFree(MovieCols *anime)
+void SSWR::DiscDB::DiscDBBurntDiscForm::MovieColsFree(NN<MovieCols> anime)
 {
 	anime->type->Release();
-	Text::StrDelNew(anime->mainTitle);
-	SDEL_TEXT(anime->chapter);
-	SDEL_TEXT(anime->chapterTitle);
-	SDEL_TEXT(anime->remark);
-	SDEL_TEXT(anime->aspectRatio);
+	anime->mainTitle->Release();
+	OPTSTR_DEL(anime->chapter);
+	OPTSTR_DEL(anime->chapterTitle);
+	OPTSTR_DEL(anime->remark);
+	OPTSTR_DEL(anime->aspectRatio);
 
-	MemFree(anime);
+	MemFreeNN(anime);
 }
 
 
@@ -1157,6 +1157,7 @@ void __stdcall SSWR::DiscDB::DiscDBBurntDiscForm::OnFinishClicked(AnyType userOb
 	NN<const SSWR::DiscDB::DiscDBEnv::BurntDiscInfo> disc;
 	if (me->env->NewBurntDisc(sbDVDId.ToCString(), sbDiscId.ToCString(), theDate).SetTo(disc))
 	{
+		NN<MovieCols> anime;
 		NN<BurntFile> file;
 		UIntOS i;
 		UIntOS j;
@@ -1165,10 +1166,12 @@ void __stdcall SSWR::DiscDB::DiscDBBurntDiscForm::OnFinishClicked(AnyType userOb
 		while (i < j)
 		{
 			file = me->fileList.GetItemNoCheck(i);
-			me->env->NewBurntFile(disc->discId->v, i, file->fname->v, file->fSize, file->cate, file->videoId);
-			if (file->anime)
+			me->env->NewBurntFile(disc->discId->ToCString(), i, file->fname->ToCString(), file->fSize, file->cate, file->videoId);
+			if (file->anime.SetTo(anime))
 			{
-				me->env->NewMovies(disc->discId->v, i, file->anime->mainTitle, file->anime->type, file->anime->chapter, file->anime->chapterTitle, file->anime->videoFormat, file->anime->width, file->anime->height, file->anime->fps, file->anime->length, file->anime->audioFormat, file->anime->samplingRate, file->anime->bitRate, file->anime->aspectRatio, file->anime->remark);
+				me->env->NewMovies(disc->discId->ToCString(), i, anime->mainTitle->ToCString(), anime->type, OPTSTR_CSTR(anime->chapter),
+					OPTSTR_CSTR(anime->chapterTitle), anime->videoFormat, anime->width, anime->height, anime->fps, anime->length, anime->audioFormat,
+					anime->samplingRate, anime->bitRate, OPTSTR_CSTR(anime->aspectRatio), OPTSTR_CSTR(anime->remark));
 			}
 			i++;
 		}
@@ -1320,7 +1323,7 @@ void __stdcall SSWR::DiscDB::DiscDBBurntDiscForm::OnAllFileClicked(AnyType userO
 	}
 }
 
-SSWR::DiscDB::DiscDBBurntDiscForm::DiscDBBurntDiscForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, SSWR::DiscDB::DiscDBEnv *env) : UI::GUIForm(parent, 632, 483, ui)
+SSWR::DiscDB::DiscDBBurntDiscForm::DiscDBBurntDiscForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::DiscDB::DiscDBEnv> env) : UI::GUIForm(parent, 632, 483, ui)
 {
 	this->SetText(CSTR("Burnt Disc"));
 	this->SetFont(nullptr, 8.25, false);

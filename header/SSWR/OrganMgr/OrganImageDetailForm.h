@@ -15,7 +15,7 @@ namespace SSWR
 		{
 		private:
 			NN<OrganEnv> env;
-			UnsafeArrayOpt<const UTF8Char> descript;
+			Optional<Text::String> descript;
 
 			NN<UI::GUILabel> lblId;
 			NN<UI::GUITextBox> txtId;
@@ -42,7 +42,7 @@ namespace SSWR
 
 			virtual void OnMonitorChanged();
 
-			UnsafeArrayOpt<const UTF8Char> GetDescript();
+			Text::CString GetDescript();
 		};
 	}
 }

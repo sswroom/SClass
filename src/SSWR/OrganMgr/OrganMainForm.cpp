@@ -648,7 +648,7 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnImgDblClicked(AnyType userObj)
 				OrganImageDetailForm frm(nullptr, me->GetUI(), me->env, userFile);
 				if (frm.ShowDialog(me) == UI::GUIForm::DR_OK)
 				{
-					me->env->UpdateUserFileDesc(userFile, frm.GetDescript().Or(U8STR("")));
+					me->env->UpdateUserFileDesc(userFile, frm.GetDescript().Or(CSTR("")));
 				}
 			}
 			else if (imgItem->GetSrcURL().SetTo(sURL) && imgItem->GetWebFile().SetTo(wfile))
@@ -951,13 +951,13 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnSpAddClicked(AnyType userObj)
 			Int32 id = grp->GetGroupId();
 			sb.ClearStr();
 			me->txtSpeciesSName->GetText(sb);
-			if (me->env->IsSpeciesExist(sb.ToString()))
+			if (me->env->IsSpeciesExist(sb.ToCString()))
 			{
 				me->ui->ShowMsgOK(CSTR("Species already exist"), CSTR("Add Species"), me);
 				return;
 			}
 			sb2.AppendC(UTF8STRC("Species already exist in book:\r\n"));
-			if (me->env->IsBookSpeciesExist(sb.ToString(), sb2))
+			if (me->env->IsBookSpeciesExist(sb.ToCString(), sb2))
 			{
 				sb2.AppendC(UTF8STRC("\r\n, continue?"));
 				if (!me->ui->ShowMsgYesNo(sb2.ToCString(), CSTR("Add Species"), me))
@@ -1181,7 +1181,7 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnSpBookAddClicked(AnyType userObj
 		}
 	}
 
-	if (me->env->NewSpeciesBook(me->lastSpeciesObj->GetSpeciesId(), bk->GetBookId(), sb.ToString()))
+	if (me->env->NewSpeciesBook(me->lastSpeciesObj->GetSpeciesId(), bk->GetBookId(), sb.ToCString()))
 	{
 		UIntOS i;
 		i = me->lvSpBook->AddItem(sb.ToCString(), 0);
@@ -2026,7 +2026,7 @@ void SSWR::OrganMgr::OrganMainForm::UpdateImgDir()
 							sptr = s->ConcatTo(sptr);
 							if (optuserFile.SetTo(userFile))
 							{
-								this->env->UpdateUserFileLoc(userFile, s->v);
+								this->env->UpdateUserFileLoc(userFile, s->ToCString());
 							}
 						}
 					}

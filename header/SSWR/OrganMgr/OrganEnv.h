@@ -242,8 +242,8 @@ namespace SSWR
 //			OrganTripList *GetTripList();
 			virtual UnsafeArray<UTF8Char> GetSpeciesDir(NN<OrganSpecies> sp, UnsafeArray<UTF8Char> sbuff) = 0; /////////////////
 //			virtual Bool CreateSpeciesDir(OrganSpecies *sp) = 0; ////////////////////////
-			virtual Bool IsSpeciesExist(UnsafeArray<const UTF8Char> sName) = 0;
-			virtual Bool IsBookSpeciesExist(UnsafeArray<const UTF8Char> sName, NN<Text::StringBuilderUTF8> sb) = 0;
+			virtual Bool IsSpeciesExist(Text::CStringNN sName) = 0;
+			virtual Bool IsBookSpeciesExist(Text::CStringNN sName, NN<Text::StringBuilderUTF8> sb) = 0;
 			virtual Bool AddSpecies(NN<OrganSpecies> sp) = 0;
 			virtual Bool DelSpecies(NN<OrganSpecies> sp) = 0;
 			virtual FileStatus AddSpeciesFile(NN<OrganSpecies> sp, Text::CStringNN fileName, Bool firstPhoto, Bool moveFile, OptOut<Int32> fileId) = 0;
@@ -265,14 +265,14 @@ namespace SSWR
 			virtual Bool CombineSpecies(NN<OrganSpecies> destSp, NN<OrganSpecies> srcSp) = 0;
 
 			virtual UIntOS GetWebUsers(NN<Data::ArrayListNN<OrganWebUser>> userList) = 0;
-			virtual Bool AddWebUser(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> pwd, UnsafeArray<const UTF8Char> watermark, UserType userType) = 0;
-			virtual Bool ModifyWebUser(Int32 id, UnsafeArray<const UTF8Char> userName, UnsafeArrayOpt<const UTF8Char> pwd, UnsafeArray<const UTF8Char> watermark) = 0;
+			virtual Bool AddWebUser(Text::CStringNN userName, Text::CStringNN pwd, Text::CStringNN watermark, UserType userType) = 0;
+			virtual Bool ModifyWebUser(Int32 id, Text::CStringNN userName, Text::CString pwd, Text::CStringNN watermark) = 0;
 			virtual void ReleaseWebUsers(NN<Data::ArrayListNN<OrganWebUser>> userList) = 0;
 
 			UIntOS GetBooksAll(NN<Data::ArrayListNN<OrganBook>> items);
 			UIntOS GetBooksOfYear(NN<Data::ArrayListNN<OrganBook>> items, Int32 year);
 			virtual Bool IsSpeciesBookExist(Int32 speciesId, Int32 bookId) = 0;
-			virtual Bool NewSpeciesBook(Int32 speciesId, Int32 bookId, UnsafeArray<const UTF8Char> dispName) = 0;
+			virtual Bool NewSpeciesBook(Int32 speciesId, Int32 bookId, Text::CStringNN dispName) = 0;
 			virtual UIntOS GetSpeciesBooks(NN<Data::ArrayListNN<SpeciesBook>> items, Int32 speciesId) = 0;
 			virtual void ReleaseSpeciesBooks(NN<Data::ArrayListNN<SpeciesBook>> items) = 0;
 			virtual Int32 NewBook(Text::CString title, Text::CString author, Text::CString press, const Data::Timestamp &publishDate, Text::CString url) = 0;
@@ -292,8 +292,8 @@ namespace SSWR
 			virtual Bool UpdateUserFilePos(NN<UserFileInfo> userFile, const Data::Timestamp &captureTime, Double lat, Double lon) = 0;
 			UIntOS GetUserFiles(NN<Data::ArrayListNN<UserFileInfo>> userFiles, const Data::Timestamp &fromTime, const Data::Timestamp &toTime);
 			virtual Bool GetUserFilePath(NN<UserFileInfo> userFile, NN<Text::StringBuilderUTF8> sb) = 0;
-			virtual Bool UpdateUserFileDesc(NN<UserFileInfo> userFile, UnsafeArray<const UTF8Char> descript) = 0;
-			virtual Bool UpdateUserFileLoc(NN<UserFileInfo> userFile, UnsafeArray<const UTF8Char> location) = 0;
+			virtual Bool UpdateUserFileDesc(NN<UserFileInfo> userFile, Text::CStringNN descript) = 0;
+			virtual Bool UpdateUserFileLoc(NN<UserFileInfo> userFile, Text::CStringNN location) = 0;
 			virtual void UpdateWebFileCrop(NN<WebFileInfo> userFile, Double cropLeft, Double cropTop, Double cropRight, Double cropBottom) = 0;
 
 		protected:
@@ -325,7 +325,7 @@ namespace SSWR
 			virtual Optional<Media::ImageList> ParseFileImage(NN<UserFileInfo> userFile) = 0;
 			virtual Optional<Media::ImageList> ParseWebImage(NN<WebFileInfo> webFile) = 0;
 			Optional<Text::String> GetLocName(Int32 userId, const Data::Timestamp &ts, UI::GUIForm *ownerFrm, NN<UI::GUICore> ui);
-			virtual Optional<OrganGroup> SearchObject(UnsafeArray<const UTF8Char> searchStr, UnsafeArray<UTF8Char> resultStr, UIntOS resultStrBuffSize, Int32 *parentId) = 0;
+			virtual Optional<OrganGroup> SearchObject(Text::CStringNN searchStr, UnsafeArray<UTF8Char> resultStr, UIntOS resultStrBuffSize, Int32 *parentId) = 0;
 
 			void SetCurrCategory(NN<Category> currCate);
 		protected:

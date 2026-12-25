@@ -90,12 +90,6 @@ void DB::SQLBuilder::AppendStrC(Text::CString val)
 	this->sb.SetEndPtr(DB::DBUtil::SDBStrUTF8(this->sb.GetEndPtr(), val.v, this->sqlType));
 }
 
-void DB::SQLBuilder::AppendStrUTF8(UnsafeArrayOpt<const UTF8Char> val)
-{
-	this->sb.AllocLeng(DB::DBUtil::SDBStrUTF8Leng(val, this->sqlType));
-	this->sb.SetEndPtr(DB::DBUtil::SDBStrUTF8(this->sb.GetEndPtr(), val, this->sqlType));
-}
-
 void DB::SQLBuilder::AppendStrW(UnsafeArray<const WChar> val)
 {
 	UnsafeArray<const UTF8Char> v = Text::StrToUTF8New(val);

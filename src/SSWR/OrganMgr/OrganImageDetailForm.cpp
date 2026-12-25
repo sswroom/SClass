@@ -8,8 +8,8 @@ void __stdcall SSWR::OrganMgr::OrganImageDetailForm::OnOKClicked(AnyType userObj
 	NN<OrganImageDetailForm> me = userObj.GetNN<OrganImageDetailForm>();
 	Text::StringBuilderUTF8 sb;
 	me->txtDescript->GetText(sb);
-	SDEL_TEXT(me->descript);
-	me->descript = Text::StrCopyNew(sb.ToString()).Ptr();
+	OPTSTR_DEL(me->descript);
+	me->descript = Text::String::New(sb.ToCString());
 	me->SetDialogResult(UI::GUIForm::DR_OK);
 }
 
@@ -84,7 +84,7 @@ SSWR::OrganMgr::OrganImageDetailForm::OrganImageDetailForm(Optional<UI::GUIClien
 
 SSWR::OrganMgr::OrganImageDetailForm::~OrganImageDetailForm()
 {
-	SDEL_TEXT(this->descript);
+	OPTSTR_DEL(this->descript);
 }
 
 void SSWR::OrganMgr::OrganImageDetailForm::OnMonitorChanged()
@@ -92,7 +92,7 @@ void SSWR::OrganMgr::OrganImageDetailForm::OnMonitorChanged()
 	this->SetDPI(this->env->GetMonitorHDPI(this->GetHMonitor()), this->env->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-UnsafeArrayOpt<const UTF8Char> SSWR::OrganMgr::OrganImageDetailForm::GetDescript()
+Text::CString SSWR::OrganMgr::OrganImageDetailForm::GetDescript()
 {
-	return this->descript;
+	return OPTSTR_CSTR(this->descript);
 }

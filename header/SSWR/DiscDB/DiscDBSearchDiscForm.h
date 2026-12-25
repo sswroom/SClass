@@ -15,7 +15,7 @@ namespace SSWR
 		class DiscDBSearchDiscForm : public UI::GUIForm
 		{
 		private:
-			SSWR::DiscDB::DiscDBEnv *env;
+			NN<SSWR::DiscDB::DiscDBEnv> env;
 
 			NN<UI::GUIPanel> pnlDiscId;
 			NN<UI::GUILabel> lblDiscId;
@@ -32,7 +32,7 @@ namespace SSWR
 
 			static void __stdcall OnSearchClicked(AnyType userObj);
 		public:
-			DiscDBSearchDiscForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, SSWR::DiscDB::DiscDBEnv *env);
+			DiscDBSearchDiscForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::DiscDB::DiscDBEnv> env);
 			virtual ~DiscDBSearchDiscForm();
 
 			virtual void OnMonitorChanged();

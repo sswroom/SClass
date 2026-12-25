@@ -103,7 +103,7 @@ namespace SSWR
 			UIntOS GetBurntDiscs(NN<Data::ArrayListNN<BurntDiscInfo>> discList);
 			Optional<const BurntDiscInfo> GetBurntDisc(Text::CStringNN discId);
 			IntOS GetBurntDiscIndex(Text::CStringNN discId);
-			Bool NewBurntFile(UnsafeArray<const UTF8Char> discId, UIntOS fileId, UnsafeArray<const UTF8Char> name, UInt64 fileSize, Text::CString category, Int32 videoId);
+			Bool NewBurntFile(Text::CStringNN discId, UIntOS fileId, Text::CStringNN name, UInt64 fileSize, Text::CString category, Int32 videoId);
 			UIntOS GetBurntFiles(Text::CString discId, NN<Data::ArrayListNN<DiscFileInfo>> fileList);
 			void FreeBurntFiles(NN<Data::ArrayListNN<DiscFileInfo>> fileList);
 			UIntOS GetDVDTypeCount();
@@ -115,10 +115,10 @@ namespace SSWR
 			Optional<const DiscTypeInfo> GetDiscType(Text::CStringNN discTypeId);
 			UIntOS GetDiscTypes(NN<Data::ArrayListNN<DiscTypeInfo>> discTypeList);
 			UIntOS GetDiscTypesByBrand(NN<Data::ArrayListNN<const DiscTypeInfo>> discTypeList, UnsafeArray<const UTF8Char> brand, UIntOS brandLen);
-			Int32 NewDVDVideo(UnsafeArray<const UTF8Char> anime, UnsafeArrayOpt<const UTF8Char> series, UnsafeArrayOpt<const UTF8Char> volume, UnsafeArray<const UTF8Char> dvdType);
+			Int32 NewDVDVideo(Text::CStringNN anime, Text::CString series, Text::CString volume, Text::CStringNN dvdType);
 			UIntOS GetDVDVideos(NN<Data::ArrayListNN<DVDVideoInfo>> dvdVideoList);
 			Optional<const DVDVideoInfo> GetDVDVideo(Int32 videoId);
-			Bool NewMovies(UnsafeArray<const UTF8Char> discId, UIntOS fileId, UnsafeArray<const UTF8Char> mainTitle, NN<Text::String> type, UnsafeArrayOpt<const UTF8Char> chapter, UnsafeArrayOpt<const UTF8Char> chapterTitle, Text::CString videoFormat, Int32 width, Int32 height, Int32 fps, Int32 length, Text::CString audioFormat, Int32 samplingRate, Int32 bitRate, UnsafeArrayOpt<const UTF8Char> aspectRatio, UnsafeArrayOpt<const UTF8Char> remark);
+			Bool NewMovies(Text::CStringNN discId, UIntOS fileId, Text::CStringNN mainTitle, NN<Text::String> type, Text::CString chapter, Text::CString chapterTitle, Text::CString videoFormat, Int32 width, Int32 height, Int32 fps, Int32 length, Text::CString audioFormat, Int32 samplingRate, Int32 bitRate, Text::CString aspectRatio, Text::CString remark);
 			Bool AddMD5(NN<IO::StreamData> fd);
 		};
 	}

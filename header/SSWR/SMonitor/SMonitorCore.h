@@ -104,13 +104,13 @@ namespace SSWR
 
 			virtual Optional<DeviceInfo> DeviceGet(Int64 cliId) = 0;
 			virtual Bool DeviceModify(Int64 cliId, Text::CString devName, Int32 flags) = 0;
-			virtual Bool DeviceSetReadings(NN<DeviceInfo> dev, UnsafeArrayOpt<const UTF8Char> readings) = 0;
-			virtual Bool DeviceSetDigitals(NN<DeviceInfo> dev, UnsafeArrayOpt<const UTF8Char> digitals) = 0;
+			virtual Bool DeviceSetReadings(NN<DeviceInfo> dev, Text::CString readings) = 0;
+			virtual Bool DeviceSetDigitals(NN<DeviceInfo> dev, Text::CString digitals) = 0;
 			virtual UIntOS DeviceQueryRec(Int64 cliId, Int64 startTime, Int64 endTime, NN<Data::ArrayListNN<DevRecord2>> recList) = 0;
 			virtual Bool DeviceSetOutput(Int64 cliId, UInt32 outputNum, Bool toHigh) = 0;
 
 			virtual Bool UserExist() = 0;
-			virtual Bool UserAdd(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> password, Int32 userType) = 0;
+			virtual Bool UserAdd(Text::CStringNN userName, UnsafeArray<const UTF8Char> password, Int32 userType) = 0;
 			virtual Bool UserSetPassword(Int32 userId, UnsafeArray<const UTF8Char> password) = 0;
 			virtual Optional<LoginInfo> UserLogin(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> password) = 0;
 			virtual void UserFreeLogin(NN<LoginInfo> login) = 0;

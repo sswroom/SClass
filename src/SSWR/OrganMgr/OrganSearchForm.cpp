@@ -5,14 +5,15 @@ void __stdcall SSWR::OrganMgr::OrganSearchForm::OnOKClicked(AnyType userObj)
 {
 	UTF8Char sbuff[256];
 	UTF8Char sbuff2[256];
+	UnsafeArray<UTF8Char> sptr;
 	NN<OrganSearchForm> me = userObj.GetNN<OrganSearchForm>();
-	if (sbuff == me->txt->GetText(sbuff).Or(sbuff).Ptr())
+	if ((sptr = me->txt->GetText(sbuff).Or(sbuff)) == sbuff)
 	{
 		return;
 	}
-	Text::StrTrim(sbuff);
+	sptr = Text::StrTrimC(sbuff, (UIntOS)(sptr - sbuff));
 
-	me->foundGroup = me->env->SearchObject(sbuff, sbuff2, sizeof(sbuff2), &me->parentId);
+	me->foundGroup = me->env->SearchObject(CSTRZP(sbuff, sptr), sbuff2, sizeof(sbuff2), &me->parentId);
 	if (me->foundGroup.NotNull())
 	{
 		me->foundStr = Text::String::NewNotNullSlow(sbuff2);

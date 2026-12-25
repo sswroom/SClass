@@ -21,7 +21,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		if (env.GetErrorType() == SSWR::DiscDB::DiscDBEnv::ERR_NONE)
 		{
 			NN<SSWR::DiscDB::DiscDBMainForm> frm;
-			NEW_CLASSNN(frm, SSWR::DiscDB::DiscDBMainForm(ui, nullptr, &env));
+			NEW_CLASSNN(frm, SSWR::DiscDB::DiscDBMainForm(ui, nullptr, env));
 			frm->SetExitOnClose(true);
 			frm->Show();
 			ui->Run();

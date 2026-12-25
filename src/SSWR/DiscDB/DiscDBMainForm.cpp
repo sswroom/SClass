@@ -60,7 +60,7 @@ void __stdcall SSWR::DiscDB::DiscDBMainForm::OnFileDrop(AnyType userObj, Data::D
 	}
 }
 
-SSWR::DiscDB::DiscDBMainForm::DiscDBMainForm(NN<UI::GUICore> ui, Optional<UI::GUIClientControl> parent, SSWR::DiscDB::DiscDBEnv *env) : UI::GUIForm(parent, 430, 344, ui)
+SSWR::DiscDB::DiscDBMainForm::DiscDBMainForm(NN<UI::GUICore> ui, Optional<UI::GUIClientControl> parent, NN<SSWR::DiscDB::DiscDBEnv> env) : UI::GUIForm(parent, 430, 344, ui)
 {
 	this->SetText(CSTR("Main Menu"));
 	this->SetFont(nullptr, 8.25, false);

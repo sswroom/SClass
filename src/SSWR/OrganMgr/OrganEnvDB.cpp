@@ -1333,7 +1333,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::CreateSpeciesDir(NN<OrganSpecies> sp)
 	return IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(UnsafeArray<const UTF8Char> sName)
+Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(Text::CStringNN sName)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -1342,7 +1342,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(UnsafeArray<const UTF8Char> sNam
 	NN<DB::DBReader> r;
 	Bool found = false;
 	sql.AppendCmdC(CSTR("select id from species where sci_name = "));
-	sql.AppendStrUTF8(sName);
+	sql.AppendStrC(sName);
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
 		found = r->ReadNext();
@@ -1351,7 +1351,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(UnsafeArray<const UTF8Char> sNam
 	return found;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::IsBookSpeciesExist(UnsafeArray<const UTF8Char> sName, NN<Text::StringBuilderUTF8> sb)
+Bool SSWR::OrganMgr::OrganEnvDB::IsBookSpeciesExist(Text::CStringNN sName, NN<Text::StringBuilderUTF8> sb)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -1365,7 +1365,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::IsBookSpeciesExist(UnsafeArray<const UTF8Char> 
 	Int32 spId;
 	Bool found;
 	sql.AppendCmdC(CSTR("select species_id from species_book where dispName = "));
-	sql.AppendStrUTF8(sName);
+	sql.AppendStrC(sName);
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
 		while (r->ReadNext())
@@ -2955,14 +2955,14 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetWebUsers(NN<Data::ArrayListNN<OrganWebUser
 	return userList->GetCount() - initCnt;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> pwd, UnsafeArray<const UTF8Char> watermark, UserType userType)
+Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(Text::CStringNN userName, Text::CStringNN pwd, Text::CStringNN watermark, UserType userType)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("select id from webuser where userName = "));
-	sql.AppendStrUTF8(userName);
+	sql.AppendStrC(userName);
 	NN<DB::DBReader> r;
 	if (!db->ExecuteReader(sql.ToCString()).SetTo(r))
 		return false;
@@ -2974,34 +2974,34 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(UnsafeArray<const UTF8Char> userName
 	db->CloseReader(r);
 	sql.Clear();
 	sql.AppendCmdC(CSTR("insert into webuser (userName, pwd, watermark, userType) values ("));
-	sql.AppendStrUTF8(userName);
+	sql.AppendStrC(userName);
 	sql.AppendCmdC(CSTR(", "));
 	{
-		UIntOS len = Text::StrCharCnt(pwd);
 		UInt8 md5Value[16];
 		UTF8Char sbuff[33];
+		UnsafeArray<UTF8Char> sptr;
 		Crypto::Hash::MD5 md5;
-		md5.Calc(pwd, len);
+		md5.Calc(pwd.v, pwd.leng);
 		md5.GetValue(md5Value);
-		Text::StrHexBytes(sbuff, md5Value, 16, 0);
-		sql.AppendStrUTF8(sbuff);
+		sptr = Text::StrHexBytes(sbuff, md5Value, 16, 0);
+		sql.AppendStrC(CSTRZP(sbuff, sptr));
 	}
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(watermark);
+	sql.AppendStrC(watermark);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(userType);
 	sql.AppendCmdC(CSTR(")"));
 	return db->ExecuteNonQuery(sql.ToCString()) >= 1;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, UnsafeArray<const UTF8Char> userName, UnsafeArrayOpt<const UTF8Char> pwd, UnsafeArray<const UTF8Char> watermark)
+Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, Text::CStringNN userName, Text::CString pwd, Text::CStringNN watermark)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("select id from webuser where userName = "));
-	sql.AppendStrUTF8(userName);
+	sql.AppendStrC(userName);
 	NN<DB::DBReader> r;
 	if (!db->ExecuteReader(sql.ToCString()).SetTo(r))
 		return false;
@@ -3016,22 +3016,21 @@ Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, UnsafeArray<const UTF8C
 	db->CloseReader(r);
 	sql.Clear();
 	sql.AppendCmdC(CSTR("update webuser set userName = "));
-	sql.AppendStrUTF8(userName);
-	UnsafeArray<const UTF8Char> nnpwd;
+	sql.AppendStrC(userName);
+	Text::CStringNN nnpwd;
 	if (pwd.SetTo(nnpwd))
 	{
-		UIntOS len = Text::StrCharCnt(nnpwd);
 		UInt8 md5Value[16];
 		UTF8Char sbuff[33];
 		Crypto::Hash::MD5 md5;
-		md5.Calc(nnpwd, len);
+		md5.Calc(nnpwd.v, nnpwd.leng);
 		md5.GetValue(md5Value);
-		Text::StrHexBytes(sbuff, md5Value, 16, 0);
+		UnsafeArray<UTF8Char> sptr = Text::StrHexBytes(sbuff, md5Value, 16, 0);
 		sql.AppendCmdC(CSTR(", pwd = "));
-		sql.AppendStrUTF8(sbuff);
+		sql.AppendStrC(CSTRZP(sbuff, sptr));
 	}
 	sql.AppendCmdC(CSTR(", watermark = "));
-	sql.AppendStrUTF8(watermark);
+	sql.AppendStrC(watermark);
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(id);
 	return db->ExecuteNonQuery(sql.ToCString()) >= 0;
@@ -3075,7 +3074,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesBookExist(Int32 speciesId, Int32 bookI
 	return found;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::NewSpeciesBook(Int32 speciesId, Int32 bookId, UnsafeArray<const UTF8Char> dispName)
+Bool SSWR::OrganMgr::OrganEnvDB::NewSpeciesBook(Int32 speciesId, Int32 bookId, Text::CStringNN dispName)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -3086,7 +3085,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::NewSpeciesBook(Int32 speciesId, Int32 bookId, U
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(bookId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(dispName);
+	sql.AppendStrC(dispName);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) == -2)
 	{
@@ -3333,9 +3332,9 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddDataFile(Text::CStringNN fileName)
 			sql.AppendCmdC(CSTR(", "));
 			sql.AppendTS(endTime);
 			sql.AppendCmdC(CSTR(", "));
-			sql.AppendStrUTF8(oriFileName);
+			sql.AppendStrC(CSTRZP(oriFileName, oriFileNameEnd));
 			sql.AppendCmdC(CSTR(", "));
-			sql.AppendStrUTF8(dataFileName);
+			sql.AppendStrC(CSTRZP(dataFileName, UnsafeArray<const UTF8Char>(sptr)));
 			sql.AppendCmdC(CSTR(", "));
 			sql.AppendInt32(this->userId);
 			sql.AppendCmdC(CSTR(")"));
@@ -3626,7 +3625,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::GetUserFilePath(NN<UserFileInfo> userFile, NN<T
 	return true;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileDesc(NN<UserFileInfo> userFile, UnsafeArray<const UTF8Char> descript)
+Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileDesc(NN<UserFileInfo> userFile, Text::CStringNN descript)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -3634,19 +3633,19 @@ Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileDesc(NN<UserFileInfo> userFile, U
 	Bool succ = false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update userfile set descript = "));
-	sql.AppendStrUTF8(descript);
+	sql.AppendStrC(descript);
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(userFile->id);
 	if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
 	{
 		succ = true;
 		OPTSTR_DEL(userFile->descript);
-		userFile->descript = Text::String::NewOrNullSlow(descript);
+		userFile->descript = Text::String::New(descript);
 	}
 	return succ;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileLoc(NN<UserFileInfo> userFile, UnsafeArray<const UTF8Char> location)
+Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileLoc(NN<UserFileInfo> userFile, Text::CStringNN location)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -3654,14 +3653,14 @@ Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileLoc(NN<UserFileInfo> userFile, Un
 	Bool succ = false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update userfile set location = "));
-	sql.AppendStrUTF8(location);
+	sql.AppendStrC(location);
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(userFile->id);
 	if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
 	{
 		succ = true;
 		OPTSTR_DEL(userFile->location);
-		userFile->location = Text::String::NewOrNullSlow(location);
+		userFile->location = Text::String::New(location);
 	}
 	return succ;
 }
@@ -4345,11 +4344,10 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseWebImage(NN<WebFileI
 	return nullptr;
 }
 
-Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(UnsafeArray<const UTF8Char> searchStr, UnsafeArray<UTF8Char> resultStr, UIntOS resultStrBuffSize, Int32 *parentId)
+Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Text::CStringNN searchStr, UnsafeArray<UTF8Char> resultStr, UIntOS resultStrBuffSize, Int32 *parentId)
 {
 	Optional<OrganGroup> foundGroup = nullptr;
 	NN<OrganGroup> group;
-	UIntOS searchStrLen = Text::StrCharCnt(searchStr);
 	Bool found = false;
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -4365,9 +4363,9 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Un
 	Text::StringBuilderUTF8 sb;
 
 	sql.AppendCmdC(CSTR("select group_id, sci_name from species where chi_name = "));
-	sql.AppendStrUTF8(searchStr);
+	sql.AppendStrC(searchStr);
 	sql.AppendCmdC(CSTR(" or sci_name = "));
-	sql.AppendStrUTF8(searchStr);
+	sql.AppendStrC(searchStr);
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
 		if (r->ReadNext())
@@ -4382,7 +4380,7 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Un
 	{
 		sql.Clear();
 		sql.AppendCmdC(CSTR("select group_id, sci_name from species s, species_book sb where sb.dispName = "));
-		sql.AppendStrUTF8(searchStr);
+		sql.AppendStrC(searchStr);
 		sql.AppendCmdC(CSTR(" and s.id = sb.species_id group by sb.species_id"));
 		if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 		{
@@ -4409,11 +4407,11 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Un
 		sql.AppendCmdC(CSTR("select id, group_type, eng_name, chi_name, description, parent_id, photo_group, photo_species, idKey, flags from "));
 		sql.AppendCol((const UTF8Char*)"groups");
 		sql.AppendCmdC(CSTR(" where eng_name like "));
-		Text::StrConcatC(Text::StrConcatC(Text::StrConcatC(sbuff, UTF8STRC("%")), searchStr, searchStrLen), UTF8STRC("%"));
-		sql.AppendStrUTF8(sbuff);
+		sptr = Text::StrConcatC(searchStr.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("%"))), UTF8STRC("%"));
+		sql.AppendStrC(CSTRZP(sbuff, sptr));
 		sql.AppendCmdC(CSTR(" or chi_name like "));
-		sql.AppendStrUTF8(sbuff);
-		Text::StrConcatC(resultStr, searchStr, searchStrLen);
+		sql.AppendStrC(CSTRZP(sbuff, sptr));
+		searchStr.ConcatTo(resultStr);
 	}
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
@@ -4451,7 +4449,7 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Un
 
 			*parentId = r->GetInt32(5);
 
-			if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), searchStr, searchStrLen) || Text::StrEqualsC(sbuff2, (UIntOS)(sptr2 - sbuff2), searchStr, searchStrLen))
+			if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), searchStr.v, searchStr.leng) || Text::StrEqualsC(sbuff2, (UIntOS)(sptr2 - sbuff2), searchStr.v, searchStr.leng))
 			{
 			}
 			else
@@ -4460,7 +4458,7 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Un
 				{
 					sptr = r->GetStr(2, sbuff, sizeof(sbuff)).Or(sbuff);//engName
 					sptr2 = r->GetStr(3, sbuff2, sizeof(sbuff2)).Or(sbuff2);//chiName
-					if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), searchStr, searchStrLen) || Text::StrEqualsC(sbuff2, (UIntOS)(sptr2 - sbuff2), searchStr, searchStrLen))
+					if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), searchStr.v, searchStr.leng) || Text::StrEqualsC(sbuff2, (UIntOS)(sptr2 - sbuff2), searchStr.v, searchStr.leng))
 					{
 						photoGroup = -1;
 						if (!r->IsNull(6))
@@ -4694,7 +4692,7 @@ void SSWR::OrganMgr::OrganEnvDB::Test()
 			{
 				if (this->TripGet(userId, userFile->captureTime).SetTo(tr) && this->LocationGet(tr->locId).SetTo(loc))
 				{
-					this->UpdateUserFileLoc(userFile, loc->cname->v);
+					this->UpdateUserFileLoc(userFile, loc->cname->ToCString());
 				}
 			}
 		}

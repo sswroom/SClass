@@ -2042,10 +2042,10 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceModify(Int64 cliId, Text::CString de
 	return succ;
 }
 
-Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReadings(NN<DeviceInfo> dev, UnsafeArrayOpt<const UTF8Char> readings)
+Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReadings(NN<DeviceInfo> dev, Text::CString readings)
 {
-	UnsafeArray<const UTF8Char> nnreadings;
-	if (readings.SetTo(nnreadings) && nnreadings[0] == 0)
+	Text::CStringNN nnreadings;
+	if (readings.SetTo(nnreadings) && nnreadings.leng == 0)
 	{
 		readings = nullptr;
 	}
@@ -2057,7 +2057,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReadings(NN<DeviceInfo> dev, Unsa
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update device set readingNames = "));
-		sql.AppendStrUTF8(readings);
+		sql.AppendStrC(readings);
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt64(dev->cliId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
@@ -2074,7 +2074,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReadings(NN<DeviceInfo> dev, Unsa
 			{
 				Text::StringBuilderUTF8 sb;
 				UnsafeArray<UTF8Char> sarr[2];
-				sb.AppendSlow(nnreadings);
+				sb.Append(nnreadings);
 				sarr[1] = sb.v;
 				i = 0;
 				while (true)
@@ -2096,10 +2096,10 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReadings(NN<DeviceInfo> dev, Unsa
 	return succ;
 }
 
-Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetDigitals(NN<DeviceInfo> dev, UnsafeArrayOpt<const UTF8Char> digitals)
+Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetDigitals(NN<DeviceInfo> dev, Text::CString digitals)
 {
-	UnsafeArray<const UTF8Char> nndigitals;
-	if (digitals.SetTo(nndigitals) && nndigitals[0] == 0)
+	Text::CStringNN nndigitals;
+	if (digitals.SetTo(nndigitals) && nndigitals.leng == 0)
 	{
 		digitals = nullptr;
 	}
@@ -2111,7 +2111,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetDigitals(NN<DeviceInfo> dev, Unsa
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update device set digitalNames = "));
-		sql.AppendStrUTF8(digitals);
+		sql.AppendStrC(digitals);
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt64(dev->cliId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
@@ -2128,7 +2128,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetDigitals(NN<DeviceInfo> dev, Unsa
 			{
 				Text::StringBuilderUTF8 sb;
 				UnsafeArray<UTF8Char> sarr[2];
-				sb.AppendSlow(nndigitals);
+				sb.Append(nndigitals);
 				sarr[1] = sb.v;
 				i = 0;
 				while (true)
@@ -2280,19 +2280,20 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserExist()
 	return this->userMap.GetCount() > 0;
 }
 
-Bool SSWR::SMonitor::SMonitorSvrCore::UserAdd(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> password, Int32 userType)
+Bool SSWR::SMonitor::SMonitorSvrCore::UserAdd(Text::CStringNN userName, UnsafeArray<const UTF8Char> password, Int32 userType)
 {
 	NN<WebUser> user;
 	Bool succ = false;
 	Sync::RWMutexUsage userMutUsage(this->userMut, true);
-	if (this->userNameMap.Get(userName))
+	if (this->userNameMap.Get(userName.v))
 	{
 		return false;
 	}
 	UTF8Char sbuff[64];
+	UnsafeArray<UTF8Char> sptr;
 	UInt8 pwdBuff[16];
-	this->UserPwdCalc(userName, password, pwdBuff);
-	Text::StrHexBytes(sbuff, pwdBuff, 16, 0);
+	this->UserPwdCalc(userName.v, password, pwdBuff);
+	sptr = Text::StrHexBytes(sbuff, pwdBuff, 16, 0);
 
 	Sync::MutexUsage dbMutUsage;
 	NN<DB::DBTool> db;
@@ -2300,9 +2301,9 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserAdd(UnsafeArray<const UTF8Char> userNa
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("insert into webuser (userName, pwd, userType) values ("));
-		sql.AppendStrUTF8(userName);
+		sql.AppendStrC(userName);
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendStrUTF8(sbuff);
+		sql.AppendStrC(CSTRZP(sbuff, sptr));
 		sql.AppendCmdC(CSTR(", "));
 		sql.AppendInt32(userType);
 		sql.AppendCmdC(CSTR(")"));
@@ -2310,7 +2311,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserAdd(UnsafeArray<const UTF8Char> userNa
 		{
 			NEW_CLASSNN(user, WebUser());
 			user->userId = db->GetLastIdentity32();
-			user->userName = Text::StrCopyNew(userName).Ptr();
+			user->userName = Text::StrCopyNewC(userName.v, userName.leng).Ptr();
 			MemCopyNO(user->md5Pwd, pwdBuff, 16);
 			user->userType = userType;
 
@@ -2333,10 +2334,11 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserSetPassword(Int32 userId, UnsafeArray<
 	}
 	userMutUsage.EndUse();
 	UTF8Char sbuff[64];
+	UnsafeArray<UTF8Char> sptr;
 	UInt8 pwdBuff[16];
 	userMutUsage.ReplaceMutex(user->mut, false);
 	this->UserPwdCalc(user->userName, password, pwdBuff);
-	Text::StrHexBytes(sbuff, pwdBuff, 16, 0);
+	sptr = Text::StrHexBytes(sbuff, pwdBuff, 16, 0);
 	userMutUsage.EndUse();
 
 	Sync::MutexUsage dbMutUsage;
@@ -2345,7 +2347,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserSetPassword(Int32 userId, UnsafeArray<
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update webuser set pwd = "));
-		sql.AppendStrUTF8(sbuff);
+		sql.AppendStrC(CSTRZP(sbuff, sptr));
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt32(userId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
