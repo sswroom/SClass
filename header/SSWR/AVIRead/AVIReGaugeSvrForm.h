@@ -1,6 +1,5 @@
 #ifndef _SM_SSWR_AVIREAD_AVIREGAUGESVRFORM
 #define _SM_SSWR_AVIREAD_AVIREGAUGESVRFORM
-#include "Data/ArrayListStrUTF8.h"
 #include "Net/WebServer/EGaugeHandler.h"
 #include "Net/WebServer/WebListener.h"
 #include "SSWR/AVIRead/AVIRCore.h"

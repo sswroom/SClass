@@ -38,7 +38,7 @@ namespace DB
 	protected:
 		DataError lastDataError;
 		DBConn(NN<Text::String> sourceName);
-		DBConn(Text::CStringNN sourceName);
+		DBConn(Text::CStringNZ sourceName);
 	public:
 		virtual ~DBConn();
 

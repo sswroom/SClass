@@ -28,161 +28,131 @@ UIntOS Text::TextBinEnc::Punycode::Adapt(UIntOS delta, UIntOS numPoints, Bool fi
 	return k + (BASE - TMIN + 1) * delta / (delta + SKEW);
 }
 
-UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Encode(UnsafeArray<UTF8Char> buff, Text::CStringNN strToEnc)
+UTF8Char Text::TextBinEnc::Punycode::EncodeDigit(UIntOS digit)
 {
-	return strToEnc.ConcatTo(buff);
+	if (digit < 26)
+		return (UTF8Char)('a' + digit);
+	return (UTF8Char)('0' + digit - 26);
 }
 
-UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Encode(UnsafeArray<UTF8Char> buff, const WChar *strToEnc)
+UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::EncodeLabel(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF32Char> str, UIntOS strLen)
 {
-/*	const WChar *srcPtr;
-	WChar c;
-	srcPtr = strToEnc;
-	while (true)
+	UIntOS n = 128;
+	UIntOS delta = 0;
+	UIntOS bias = 72;
+	UIntOS h = 0;
+	UIntOS b = 0;
+	UIntOS i;
+	UIntOS k;
+	UIntOS t;
+	UIntOS m;
+	UIntOS q;
+	UIntOS cp;
+
+	for (i = 0; i < strLen; i++)
 	{
-		c = *strToEnc++;
-		if (c == 0 || c == '.')
+		cp = (UIntOS)str[i];
+		if (cp < 128)
 		{
-
+			*buff++ = (UTF8Char)cp;
+			b++;
 		}
-	}*/
+	}
+	h = b;
+	if (b > 0)
+		*buff++ = '-';
 
-	return Text::StrWChar_UTF8(buff, strToEnc);
-/*
-	punycode_uint n, delta, h, b, out, max_out, bias, j, m, q, k, t;
+	while (h < strLen)
+	{
+		m = 0x10FFFF;
+		for (i = 0; i < strLen; i++)
+		{
+			cp = (UIntOS)str[i];
+			if (cp >= n && cp < m)
+				m = cp;
+		}
+		delta += (m - n) * (h + 1);
+		n = m;
 
-  n = initial_n;
-  delta = out = 0;
-  max_out = *output_length;
-  bias = initial_bias;
+		for (i = 0; i < strLen; i++)
+		{
+			cp = (UIntOS)str[i];
+			if (cp < n)
+			{
+				delta++;
+				continue;
+			}
+			if (cp != n)
+				continue;
 
-  for (j = 0;  j < input_length;  ++j) {
-    if (basic(input[j])) {
-      if (max_out - out < 2) return punycode_big_output;
-      output[out++] =
-        case_flags ?  encode_basic(input[j], case_flags[j]) : input[j];
-    }
-  }
+			q = delta;
+			k = BASE;
+			while (true)
+			{
+				t = (k <= bias)?TMIN:((k >= bias + TMAX)?TMAX:k - bias);
+				if (q < t)
+					break;
+				*buff++ = EncodeDigit(t + ((q - t) % (BASE - t)));
+				q = (q - t) / (BASE - t);
+				k += BASE;
+			}
+			*buff++ = EncodeDigit(q);
+			bias = Adapt(delta, h + 1, h == b);
+			delta = 0;
+			h++;
+		}
 
-  h = b = out;
-
-  if (b > 0) output[out++] = delimiter;
-
-  while (h < input_length) {
-    for (m = maxint, j = 0;  j < input_length;  ++j) {
-      if (input[j] >= n && input[j] < m) m = input[j];
-    }
-
-    if (m - n > (maxint - delta) / (h + 1)) return punycode_overflow;
-    delta += (m - n) * (h + 1);
-    n = m;
-
-    for (j = 0;  j < input_length;  ++j) {
-      if (input[j] < n  ) {
-        if (++delta == 0) return punycode_overflow;
-      }
-
-      if (input[j] == n) {
-
-        for (q = delta, k = base;  ;  k += base) {
-          if (out >= max_out) return punycode_big_output;
-          t = k <= bias  ? tmin :     
-              k >= bias + tmax ? tmax : k - bias;
-          if (q < t) break;
-          output[out++] = encode_digit(t + (q - t) % (base - t), 0);
-          q = (q - t) / (base - t);
-        }
-
-        output[out++] = encode_digit(q, case_flags && case_flags[j]);
-        bias = adapt(delta, h + 1, h == b);
-        delta = 0;
-        ++h;
-      }
-    }
-
-    ++delta, ++n;
-  }
-
-  *output_length = out;
-  return punycode_success;
-  */
-	return Text::StrWChar_UTF8(buff, strToEnc);
+		delta++;
+		n++;
+	}
+	return buff;
 }
 
-UnsafeArray<WChar> Text::TextBinEnc::Punycode::Encode(UnsafeArray<WChar> buff, UnsafeArray<const WChar> strToEnc)
+UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Encode(UnsafeArray<UTF8Char> buff, Text::CStringNZ strToEnc)
 {
-/*	const WChar *srcPtr;
-	WChar c;
-	srcPtr = strToEnc;
-	while (true)
+	UIntOS cpCnt = Text::StrUTF8_UTF32CntC(strToEnc.v, strToEnc.leng);
+	UnsafeArray<UTF32Char> cpBuff = MemAllocArr(UTF32Char, cpCnt + 1);
+	Text::StrUTF8_UTF32C(cpBuff, strToEnc.v, strToEnc.leng, 0);
+
+	UIntOS labelStart = 0;
+	UIntOS i;
+	UIntOS j;
+	for (i = 0; i <= cpCnt; i++)
 	{
-		c = *strToEnc++;
-		if (c == 0 || c == '.')
+		if (i == cpCnt || cpBuff[i] == '.')
 		{
+			Bool hasNonAscii = false;
+			for (j = labelStart; j < i; j++)
+			{
+				if (cpBuff[j] >= 128)
+				{
+					hasNonAscii = true;
+					break;
+				}
+			}
 
+			if (hasNonAscii)
+			{
+				*buff++ = 'x';
+				*buff++ = 'n';
+				*buff++ = '-';
+				*buff++ = '-';
+				buff = EncodeLabel(buff, cpBuff + labelStart, i - labelStart);
+			}
+			else
+			{
+				for (j = labelStart; j < i; j++)
+					*buff++ = (UTF8Char)cpBuff[j];
+			}
+
+			if (i < cpCnt)
+				*buff++ = '.';
+			labelStart = i + 1;
 		}
-	}*/
-
-	return Text::StrConcat(buff, strToEnc);
-/*
-	punycode_uint n, delta, h, b, out, max_out, bias, j, m, q, k, t;
-
-  n = initial_n;
-  delta = out = 0;
-  max_out = *output_length;
-  bias = initial_bias;
-
-  for (j = 0;  j < input_length;  ++j) {
-    if (basic(input[j])) {
-      if (max_out - out < 2) return punycode_big_output;
-      output[out++] =
-        case_flags ?  encode_basic(input[j], case_flags[j]) : input[j];
-    }
-  }
-
-  h = b = out;
-
-  if (b > 0) output[out++] = delimiter;
-
-  while (h < input_length) {
-    for (m = maxint, j = 0;  j < input_length;  ++j) {
-      if (input[j] >= n && input[j] < m) m = input[j];
-    }
-
-    if (m - n > (maxint - delta) / (h + 1)) return punycode_overflow;
-    delta += (m - n) * (h + 1);
-    n = m;
-
-    for (j = 0;  j < input_length;  ++j) {
-      if (input[j] < n  ) {
-        if (++delta == 0) return punycode_overflow;
-      }
-
-      if (input[j] == n) {
-
-        for (q = delta, k = base;  ;  k += base) {
-          if (out >= max_out) return punycode_big_output;
-          t = k <= bias  ? tmin :     
-              k >= bias + tmax ? tmax : k - bias;
-          if (q < t) break;
-          output[out++] = encode_digit(t + (q - t) % (base - t), 0);
-          q = (q - t) / (base - t);
-        }
-
-        output[out++] = encode_digit(q, case_flags && case_flags[j]);
-        bias = adapt(delta, h + 1, h == b);
-        delta = 0;
-        ++h;
-      }
-    }
-
-    ++delta, ++n;
-  }
-
-  *output_length = out;
-  return punycode_success;
-  */
-	return Text::StrConcat(buff, strToEnc);
+	}
+	*buff = 0;
+	MemFreeArr(cpBuff);
+	return buff;
 }
 
 UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Decode(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> strToDec, UIntOS strLen)
@@ -191,7 +161,7 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Decode(UnsafeArray<UTF8Char> b
 	UTF32Char tmpBuff[128];
 	while (strLen > 0)
 	{
-		if ((strToDec[0] == 'X' || strToDec[0] == 'x') && (strToDec[1] == 'n' || strToDec[1] == 'N') && strToDec[2] == '-' && strToDec[3] == '-')
+		if (strLen >= 4 && (strToDec[0] == 'X' || strToDec[0] == 'x') && (strToDec[1] == 'n' || strToDec[1] == 'N') && strToDec[2] == '-' && strToDec[3] == '-')
 		{
 			strToDec += 4;
 			strLen -= 4;
@@ -306,229 +276,12 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Decode(UnsafeArray<UTF8Char> b
 	return buff;
 }
 
-WChar *Text::TextBinEnc::Punycode::Decode(WChar *buff, UnsafeArray<const UTF8Char> strToDec)
-{
-	while (*strToDec)
-	{
-		if ((strToDec[0] == 'X' || strToDec[0] == 'x') && (strToDec[1] == 'n' || strToDec[1] == 'N') && strToDec[2] == '-' && strToDec[3] == '-')
-		{
-			strToDec += 4;
-			UnsafeArray<const UTF8Char> sptr;
-			UTF8Char c;
-
-			UIntOS n = 128;//initial_n
-			UIntOS i = 0;
-			UIntOS bias = 72;//initial_bias
-
-			UIntOS destSize = 0;
-			UIntOS lastMinus = 0;
-			sptr = strToDec;
-			while (true)
-			{
-				c = *sptr;
-				if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))
-				{
-					sptr++;
-				}
-				else if (c == '-')
-				{
-					lastMinus = (UIntOS)(sptr - strToDec);
-					sptr++;
-				}
-				else
-					break;
-			}
-
-			if (lastMinus > 0)
-			{
-				sptr = &strToDec[lastMinus];
-				while (strToDec < sptr)
-				{
-					buff[destSize] = *strToDec++;
-					destSize++;
-				}
-				strToDec = sptr + 1;
-			}
-			UIntOS digit;
-			UIntOS t;
-			UIntOS out = destSize;
-			while (true)
-			{
-				c = *strToDec;
-				if ((c < 'a' || c > 'z') && (c < 'A' || c > 'Z') && (c < '0' || c > '9'))
-				{
-					break;
-				}
-				UIntOS oldi = i;
-				UIntOS w = 1;
-				UIntOS k = BASE; //base;
-				while (true)
-				{
-					c = *strToDec;
-					if (c >= 'a' && c <= 'z')
-					{
-						digit = (UIntOS)(c - 'a');
-					}
-					else if (c >= 'A' && c <= 'Z')
-					{
-						digit = (UIntOS)(c - 'A');
-					}
-					else if (c >= '0' && c <= '9')
-					{
-						digit = (UIntOS)(c - '0' + 26);
-					}
-					else
-					{
-						break;
-					}
-					strToDec++;
-
-					i += digit * w;
-					t = (k <= bias)?TMIN:((k >= bias + TMAX)?TMAX:k - bias);
-					if (digit < t)
-						break;
-					w = w * (BASE - t);
-					k += BASE; //base;
-				}
-
-				bias = Adapt(i - oldi, out + 1, oldi == 0);
-				n += i / (out + 1);
-				i %= (out + 1);
-
-				MemCopyO(&buff[i + 1], &buff[i], (destSize - i) * sizeof(WChar));
-				buff[i] = (WChar)n;
-				destSize++;
-				i++;
-				out++;
-			}
-			buff += destSize;
-		}
-		else
-		{
-			*buff++ = *strToDec++;
-		}
-	}
-	*buff = 0;
-	return buff;
-}
-
-WChar *Text::TextBinEnc::Punycode::Decode(WChar *buff, const WChar *strToDec)
-{
-	while (*strToDec)
-	{
-		if ((strToDec[0] == 'X' || strToDec[0] == 'x') && (strToDec[1] == 'n' || strToDec[1] == 'N') && strToDec[2] == '-' && strToDec[3] == '-')
-		{
-			strToDec += 4;
-			const WChar *wptr;
-			WChar c;
-
-			UIntOS n = 128;//initial_n
-			UIntOS i = 0;
-			UIntOS bias = 72;//initial_bias
-
-			UIntOS destSize = 0;
-			UIntOS lastMinus = 0;
-			wptr = strToDec;
-			while (true)
-			{
-				c = *wptr;
-				if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'))
-				{
-					wptr++;
-				}
-				else if (c == '-')
-				{
-					lastMinus = (UIntOS)(wptr - strToDec);
-					wptr++;
-				}
-				else
-					break;
-			}
-
-			if (lastMinus > 0)
-			{
-				wptr = &strToDec[lastMinus];
-				while (strToDec < wptr)
-				{
-					buff[destSize] = *strToDec++;
-					destSize++;
-				}
-				strToDec = wptr + 1;
-			}
-			UIntOS digit;
-			UIntOS t;
-			UIntOS out = destSize;
-			while (true)
-			{
-				c = *strToDec;
-				if ((c < 'a' || c > 'z') && (c < 'A' || c > 'Z') && (c < '0' || c > '9'))
-				{
-					break;
-				}
-				UIntOS oldi = i;
-				UIntOS w = 1;
-				UIntOS k = BASE; //base;
-				while (true)
-				{
-					c = *strToDec;
-					if (c >= 'a' && c <= 'z')
-					{
-						digit = (UIntOS)(c - 'a');
-					}
-					else if (c >= 'A' && c <= 'Z')
-					{
-						digit = (UIntOS)(c - 'A');
-					}
-					else if (c >= '0' && c <= '9')
-					{
-						digit = (UIntOS)(c - '0' + 26);
-					}
-					else
-					{
-						break;
-					}
-					strToDec++;
-
-					i += digit * w;
-					t = (k <= bias)?TMIN:((k >= bias + TMAX)?TMAX:k - bias);
-					if (digit < t)
-						break;
-					w = w * (BASE - t);
-					k += BASE; //base;
-				}
-
-				bias = Adapt(i - oldi, out + 1, oldi == 0);
-				n += i / (out + 1);
-				i %= (out + 1);
-
-				MemCopyO(&buff[i + 1], &buff[i], (destSize - i) * sizeof(WChar));
-				buff[i] = (WChar)n;
-				destSize++;
-				i++;
-				out++;
-			}
-			buff += destSize;
-		}
-		else
-		{
-			*buff++ = *strToDec++;
-		}
-	}
-	*buff = 0;
-	return buff;
-}
-
 Text::TextBinEnc::Punycode::Punycode()
 {
 }
 
 Text::TextBinEnc::Punycode::~Punycode()
 {
-}
-
-UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::EncodeString(UnsafeArray<UTF8Char> buff, const WChar *strToEnc) const
-{
-	return Encode(buff, strToEnc);
 }
 
 UIntOS Text::TextBinEnc::Punycode::EncodeBin(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize) const
@@ -548,7 +301,7 @@ UIntOS Text::TextBinEnc::Punycode::DecodeBin(Text::CStringNN str, UnsafeArray<UI
 	return (UIntOS)(Decode(dataBuff, str.v, str.leng) - dataBuff);
 }
 
-Text::CStringNN Text::TextBinEnc::Punycode::GetName() const
+Text::CStringZ Text::TextBinEnc::Punycode::GetName() const
 {
 	return CSTR("Punycode");
 }

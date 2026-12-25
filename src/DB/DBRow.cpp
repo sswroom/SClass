@@ -8,8 +8,8 @@ void __stdcall DB::DBRow::FreeField(NN<DB::DBRow::Field> field)
 	DataType dtype = GetDataType(field);
 	if (dtype == DT_STRING)
 	{
-		SDEL_TEXT(field->committedData.str);
-		SDEL_TEXT(field->currentData.str);
+		OPTSTR_DEL(field->committedData.str);
+		OPTSTR_DEL(field->currentData.str);
 	}
 	else if (dtype == DT_VECTOR)
 	{
@@ -69,7 +69,7 @@ Bool DB::DBRow::SetFieldNull(NN<DB::DBRow::Field> field)
 	switch (dtype)
 	{
 	case DT_STRING:
-		SDEL_TEXT(field->currentData.str);
+		OPTSTR_DEL(field->currentData.str);
 		break;
 	case DT_VECTOR:
 		field->currentData.vec.Delete();
@@ -88,15 +88,15 @@ Bool DB::DBRow::SetFieldNull(NN<DB::DBRow::Field> field)
 	return true;
 }
 
-Bool DB::DBRow::SetFieldStr(NN<DB::DBRow::Field> field, UnsafeArrayOpt<const UTF8Char> strValue)
+Bool DB::DBRow::SetFieldStr(NN<DB::DBRow::Field> field, Text::CString strValue)
 {
 	DB::DBRow::DataType dtype = this->GetDataType(field);
 	if (dtype != DT_STRING)
 	{
 		return false;
 	}
-	SDEL_TEXT(field->currentData.str);
-	field->currentData.str = Text::StrSCopyNew(strValue);
+	OPTSTR_DEL(field->currentData.str);
+	field->currentData.str = Text::String::NewOrNull(strValue);
 	field->currentChanged = true;
 	field->currentNull = field->currentData.str.IsNull();
 	return true;
@@ -207,7 +207,7 @@ Bool DB::DBRow::IsFieldNull(NN<DB::DBRow::Field> field) const
 	}
 }
 
-UnsafeArrayOpt<const UTF8Char> DB::DBRow::GetFieldStr(NN<DB::DBRow::Field> field) const
+Optional<Text::String> DB::DBRow::GetFieldStr(NN<DB::DBRow::Field> field) const
 {
 	DataType dtype = this->GetDataType(field);
 	if (dtype != DT_STRING)
@@ -391,7 +391,7 @@ Bool DB::DBRow::SetByReader(NN<DB::DBReader> r, Bool commit)
 			case DT_STRING:
 				{
 					NN<Text::String> s = r->GetNewStrNN(i);
-					this->SetFieldStr(field, UnsafeArray<const UTF8Char>(s->v));
+					this->SetFieldStr(field, s->ToCString());
 					s->Release();
 				}
 				break;
@@ -447,7 +447,7 @@ Bool DB::DBRow::SetValueNull(Text::CStringNN fieldName)
 	return this->SetFieldNull(field);
 }
 
-Bool DB::DBRow::SetValueStr(Text::CStringNN fieldName, UnsafeArrayOpt<const UTF8Char> strValue)
+Bool DB::DBRow::SetValueStr(Text::CStringNN fieldName, Text::CString strValue)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -487,7 +487,7 @@ Bool DB::DBRow::SetValueDate(Text::CStringNN fieldName, const Data::Timestamp &t
 	return this->SetFieldDate(field, ts);
 }
 
-Bool DB::DBRow::SetValueVector(Text::CStringNN fieldName, Math::Geometry::Vector2D *vec)
+Bool DB::DBRow::SetValueVector(Text::CStringNN fieldName, Optional<Math::Geometry::Vector2D> vec)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -497,7 +497,7 @@ Bool DB::DBRow::SetValueVector(Text::CStringNN fieldName, Math::Geometry::Vector
 	return this->SetFieldVector(field, vec);
 }
 
-Bool DB::DBRow::SetValueBinary(Text::CStringNN fieldName, const UInt8 *buff, UIntOS buffSize)
+Bool DB::DBRow::SetValueBinary(Text::CStringNN fieldName, UnsafeArrayOpt<const UInt8> buff, UIntOS buffSize)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -517,7 +517,7 @@ Bool DB::DBRow::IsNull(Text::CStringNN fieldName) const
 	return this->IsFieldNull(field);
 }
 
-UnsafeArrayOpt<const UTF8Char> DB::DBRow::GetValueStr(Text::CStringNN fieldName) const
+Optional<Text::String> DB::DBRow::GetValueStr(Text::CStringNN fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -590,7 +590,7 @@ void DB::DBRow::Commit()
 			switch (dtype)
 			{
 			case DT_STRING:
-				SDEL_TEXT(field->committedData.str);
+				OPTSTR_DEL(field->committedData.str);
 				field->committedData.str = field->currentData.str;
 				field->currentData.str = nullptr;
 				break;
@@ -642,7 +642,7 @@ void DB::DBRow::Rollback()
 			switch (dtype)
 			{
 			case DT_STRING:
-				SDEL_TEXT(field->currentData.str);
+				OPTSTR_DEL(field->currentData.str);
 				break;
 			case DT_VECTOR:
 				field->currentData.vec.Delete();
@@ -708,6 +708,8 @@ void DB::DBRow::ToString(NN<Text::StringBuilderUTF8> sb) const
 	UnsafeArray<const UInt8> buff;
 	Math::WKTWriter wkt;
 	NN<Math::Geometry::Vector2D> vec;
+	Optional<Text::String> s;
+	Text::CStringNN cstr;
 	DataType dtype;
 	UIntOS k;
 	UIntOS strLen;
@@ -771,17 +773,18 @@ void DB::DBRow::ToString(NN<Text::StringBuilderUTF8> sb) const
 					sb->AppendP(sbuff, sptr);
 					break;
 				case DT_STRING:
-					buff = this->GetFieldStr(field).Or(U8STR(""));
-					strLen = DB::DBUtil::SDBStrUTF8Leng(buff, table->GetSQLType());
+					s = this->GetFieldStr(field);
+					cstr = OPTSTR_CSTR(s).Or(CSTR(""));
+					strLen = DB::DBUtil::SDBStrUTF8Leng(cstr.v, table->GetSQLType());
 					if (strLen < sizeof(sbuff) - 1)
 					{
-						sptr = DB::DBUtil::SDBStrUTF8(sbuff, buff, table->GetSQLType());
+						sptr = DB::DBUtil::SDBStrUTF8(sbuff, cstr.v, table->GetSQLType());
 						sb->AppendP(sbuff, sptr);
 					}
 					else
 					{
 						UnsafeArray<UTF8Char> tmpBuff = MemAllocArr(UTF8Char, strLen + 1);
-						sptr = DB::DBUtil::SDBStrUTF8(tmpBuff, buff, table->GetSQLType());
+						sptr = DB::DBUtil::SDBStrUTF8(tmpBuff, cstr.v, table->GetSQLType());
 						sb->AppendP(tmpBuff, sptr);
 						MemFreeArr(tmpBuff);
 					}

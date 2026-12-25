@@ -1866,7 +1866,7 @@ Bool Net::ASN1MIB::LoadFileInner(Text::CStringNN fileName, NN<Text::StringBuilde
 			module = MemAllocNN(ModuleInfo);
 			module->moduleName = Text::StrCopyNew(sb.ToString());
 			module->moduleFileName = Text::StrCopyNew(fileName);
-			NEW_CLASSNN(module->objKeys, Data::ArrayListStrUTF8());
+			NEW_CLASSNN(module->objKeys, Data::ArrayListStringNN());
 			NEW_CLASSNN(module->objValues, Data::ArrayListNN<ObjectInfo>());
 			NEW_CLASSNN(module->oidList, Data::ArrayListNN<ObjectInfo>());
 			this->moduleMap->Put(module->moduleName, module);

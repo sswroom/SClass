@@ -26,7 +26,7 @@ namespace DB
 		{
 			Int64 iVal;
 			Data::Timestamp ts;
-			UnsafeArrayOpt<const UTF8Char> str;
+			Optional<Text::String> str;
 			Double dVal;
 			Optional<Math::Geometry::Vector2D> vec;
 			UnsafeArrayOpt<UInt8> bin;
@@ -49,7 +49,7 @@ namespace DB
 		static DataType GetDataType(NN<Field> field);
 
 		Bool SetFieldNull(NN<Field> field);
-		Bool SetFieldStr(NN<Field> field, UnsafeArrayOpt<const UTF8Char> strValue);
+		Bool SetFieldStr(NN<Field> field, Text::CString strValue);
 		Bool SetFieldInt64(NN<Field> field, Int64 intValue);
 		Bool SetFieldDouble(NN<Field> field, Double dblValue);
 		Bool SetFieldDate(NN<Field> field, const Data::Timestamp &ts);
@@ -57,7 +57,7 @@ namespace DB
 		Bool SetFieldBinary(NN<Field> field, UnsafeArrayOpt<const UInt8> buff, UIntOS buffSize);
 
 		Bool IsFieldNull(NN<Field> field) const;
-		UnsafeArrayOpt<const UTF8Char> GetFieldStr(NN<Field> field) const;
+		Optional<Text::String> GetFieldStr(NN<Field> field) const;
 		Int64 GetFieldInt64(NN<Field> field) const;
 		Double GetFieldDouble(NN<Field> field) const;
 		Data::Timestamp GetFieldDate(NN<Field> field) const;
@@ -73,15 +73,15 @@ namespace DB
 		DB::ColDef *GetFieldType(Text::CStringNN fieldName) const;
 		DataType GetFieldDataType(Text::CStringNN fieldName) const;
 		Bool SetValueNull(Text::CStringNN fieldName);
-		Bool SetValueStr(Text::CStringNN fieldName, UnsafeArrayOpt<const UTF8Char> strValue);
+		Bool SetValueStr(Text::CStringNN fieldName, Text::CString strValue);
 		Bool SetValueInt64(Text::CStringNN fieldName, Int64 intValue);
 		Bool SetValueDouble(Text::CStringNN fieldName, Double dblValue);
 		Bool SetValueDate(Text::CStringNN fieldName, const Data::Timestamp &ts);
-		Bool SetValueVector(Text::CStringNN fieldName, Math::Geometry::Vector2D *vec);
-		Bool SetValueBinary(Text::CStringNN fieldName, const UInt8 *buff, UIntOS buffSize);
+		Bool SetValueVector(Text::CStringNN fieldName, Optional<Math::Geometry::Vector2D> vec);
+		Bool SetValueBinary(Text::CStringNN fieldName, UnsafeArrayOpt<const UInt8> buff, UIntOS buffSize);
 
 		Bool IsNull(Text::CStringNN fieldName) const;
-		UnsafeArrayOpt<const UTF8Char> GetValueStr(Text::CStringNN fieldName) const;
+		Optional<Text::String> GetValueStr(Text::CStringNN fieldName) const;
 		Int64 GetValueInt64(Text::CStringNN fieldName) const;
 		Double GetValueDouble(Text::CStringNN fieldName) const;
 		Data::Timestamp GetValueDate(Text::CStringNN fieldName) const;

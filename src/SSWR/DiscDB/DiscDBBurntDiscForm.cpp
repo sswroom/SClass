@@ -26,13 +26,14 @@ void SSWR::DiscDB::DiscDBBurntDiscForm::UpdateDiscId()
 void SSWR::DiscDB::DiscDBBurntDiscForm::UpdateBrand()
 {
 	UTF8Char sbuff[128];
+	UnsafeArray<UTF8Char> sptr;
 	UIntOS i;
 	UIntOS j;
 	IntOS k;
 	NN<SSWR::DiscDB::DiscDBEnv::DiscTypeInfo> dType;
 	Data::ArrayListNN<SSWR::DiscDB::DiscDBEnv::DiscTypeInfo> dTypeList;
-	Data::ArrayListStrUTF8 brandList;
-	UnsafeArray<const UTF8Char> brand;
+	Data::ArrayListStringNN brandList;
+	NN<Text::String> brand;
 	this->lbBrand->ClearItems();
 	this->env->GetDiscTypes(dTypeList);
 	i = 0;
@@ -40,11 +41,11 @@ void SSWR::DiscDB::DiscDBBurntDiscForm::UpdateBrand()
 	while (i < j)
 	{
 		dType = dTypeList.GetItemNoCheck(i);
-		Text::StrToUpperC(sbuff, dType->brand->v, dType->brand->leng);
-		k = brandList.SortedIndexOf(sbuff);
+		sptr = Text::StrToUpperC(sbuff, dType->brand->v, dType->brand->leng);
+		k = brandList.SortedIndexOfC(CSTRZP(sbuff, sptr));
 		if (k < 0)
 		{
-			brandList.Insert((UIntOS)~k, Text::StrCopyNew(sbuff).Ptr());
+			brandList.Insert((UIntOS)~k, Text::String::NewP(sbuff, sptr));
 		}
 		i++;
 	}
@@ -54,8 +55,8 @@ void SSWR::DiscDB::DiscDBBurntDiscForm::UpdateBrand()
 	{
 		if (brandList.GetItem(i).SetTo(brand))
 		{
-			this->lbBrand->AddItem({brand, Text::StrCharCnt(brand)}, 0);
-			Text::StrDelNew(brand);
+			this->lbBrand->AddItem(brand, 0);
+			brand->Release();
 		}
 		i++;
 	}

@@ -1199,7 +1199,7 @@ Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schema
 			case DB::DBUtil::CT_Binary:
 				if (r->IsNull(i))
 				{
-					sql->AppendStrUTF8(nullptr);
+					sql->AppendNull();
 				}
 				else
 				{

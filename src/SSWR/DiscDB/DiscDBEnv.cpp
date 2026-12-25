@@ -269,9 +269,9 @@ Optional<const SSWR::DiscDB::DiscDBEnv::BurntDiscInfo> SSWR::DiscDB::DiscDBEnv::
 		return nullptr;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into BurntDisc (DiscID, DiscTypeID, BurntDate, Status) values ("));
-	sql.AppendStrUTF8(discId.v);
+	sql.AppendStrC(discId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(discTypeId.v);
+	sql.AppendStrC(discTypeId);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendTS(ts);
 	sql.AppendCmdC(CSTR(", "));
@@ -341,7 +341,7 @@ UIntOS SSWR::DiscDB::DiscDBEnv::GetBurntFiles(Text::CString discId, NN<Data::Arr
 		return 0;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("select FileID, Name, FileSize, Category, VIDEOID from BurntFile where DiscID = "));
-	sql.AppendStrUTF8(discId.v);
+	sql.AppendStrC(discId);
 	sql.AppendCmdC(CSTR(" order by FileID"));
 	NN<DB::DBReader> r;
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
@@ -409,11 +409,11 @@ Bool SSWR::DiscDB::DiscDBEnv::ModifyDVDType(Text::CStringNN discTypeID, Text::CS
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update DVDType set Name = "));
-	sql.AppendStrUTF8(name.v);
+	sql.AppendStrC(name);
 	sql.AppendCmdC(CSTR(", Description = "));
-	sql.AppendStrUTF8(desc.v);
+	sql.AppendStrC(desc);
 	sql.AppendCmdC(CSTR(" where DiscTypeID = "));
-	sql.AppendStrUTF8(discTypeID.v);
+	sql.AppendStrC(discTypeID);
 	if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
 	{
 		dvdType->name->Release();
@@ -435,11 +435,11 @@ Optional<const SSWR::DiscDB::DiscDBEnv::DVDTypeInfo> SSWR::DiscDB::DiscDBEnv::Ne
 		return nullptr;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into DVDType (DiscTypeID, Name, Description) values ("));
-	sql.AppendStrUTF8(discTypeID.v);
+	sql.AppendStrC(discTypeID);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(name.v);
+	sql.AppendStrC(name);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(desc.v);
+	sql.AppendStrC(desc);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 	{
@@ -613,7 +613,7 @@ Bool SSWR::DiscDB::DiscDBEnv::AddMD5(NN<IO::StreamData> fd)
 	NN<DB::DBReader> r;
 	sql.Clear();
 	sql.AppendCmdC(CSTR("select Name, FileID from BurntFile where DiscID = "));
-	sql.AppendStrUTF8(sbDiscId.ToString());
+	sql.AppendStrC(sbDiscId.ToCString());
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
 		while (r->ReadNext())
@@ -626,19 +626,20 @@ Bool SSWR::DiscDB::DiscDBEnv::AddMD5(NN<IO::StreamData> fd)
 	}
 
 	UTF8Char sbuff[33];
+	UnsafeArray<UTF8Char> sptr;
 	UInt8 md5Hash[16];
 	i = 0;
 	j = fileChk->GetCount();
 	while (i < j)
 	{
 		fileChk->GetEntryHash(i, md5Hash);
-		Text::StrHexBytes(sbuff, md5Hash, 16, 0);
+		sptr = Text::StrHexBytes(sbuff, md5Hash, 16, 0);
 
 		sql.Clear();
 		sql.AppendCmdC(CSTR("update BurntFile set filemd5 = "));
-		sql.AppendStrUTF8(sbuff);
+		sql.AppendStrC(CSTRZP(sbuff, sptr));
 		sql.AppendCmdC(CSTR(" where DiscID = "));
-		sql.AppendStrUTF8(sbDiscId.ToString());
+		sql.AppendStrC(sbDiscId.ToCString());
 		NN<Text::String> fileName;
 		if (fileChk->GetEntryName(i).SetTo(fileName))
 		{
@@ -651,7 +652,7 @@ Bool SSWR::DiscDB::DiscDBEnv::AddMD5(NN<IO::StreamData> fd)
 			else
 			{
 				sql.AppendCmdC(CSTR(" and Name = "));
-				sql.AppendStrUTF8(&fileName->v[k + 1]);
+				sql.AppendStrC(fileName->ToCString().Substring(k + 1));
 			}
 		}
 		db->ExecuteNonQuery(sql.ToCString());

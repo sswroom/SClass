@@ -18,7 +18,7 @@ UIntOS Media::WIAManager::GetDeviceCount()
 	return 0;
 }
 
-UnsafeArrayOpt<const UTF8Char> Media::WIAManager::GetDeviceName(UIntOS index)
+Optional<Text::String> Media::WIAManager::GetDeviceName(UIntOS index)
 {
 	return nullptr;
 }

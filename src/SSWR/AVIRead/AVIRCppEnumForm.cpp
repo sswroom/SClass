@@ -1,5 +1,4 @@
 #include "Stdafx.h"
-#include "Data/ArrayListICaseStrUTF8.h"
 #include "SSWR/AVIRead/AVIRCppEnumForm.h"
 #include "Text/CPPText.h"
 #include "Text/MyString.h"

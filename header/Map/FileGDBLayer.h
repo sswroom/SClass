@@ -1,6 +1,5 @@
 #ifndef _SM_MAP_FILEGDBLAYER
 #define _SM_MAP_FILEGDBLAYER
-#include "Data/ArrayListStrUTF8.h"
 #include "Data/FastMapNN.hpp"
 #include "Data/FastMapObj.hpp"
 #include "DB/SharedReadingDB.h"

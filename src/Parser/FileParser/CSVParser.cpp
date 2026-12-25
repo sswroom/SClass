@@ -77,13 +77,13 @@ Optional<IO::ParsedObject> Parser::FileParser::CSVParser::ParseFileHdr(NN<IO::St
 
 	UInt32 gloggerMatches = 0;
 
-	Data::ArrayListStrUTF8 colNames;
+	Data::ArrayListObj<Text::CString> colNames;
 	reader.ReadLine(sbuff, 1024);
 	colCnt = Text::StrCSVSplitP(tmpArr, 2, sbuff);
 	currCol = 0;
 	while (true)
 	{
-		colNames.Add(UnsafeArray<const UTF8Char>(tmpArr[0].v));
+		colNames.Add(tmpArr[0].ToCString());
 		
 		if (tmpArr[0].EqualsICase(UTF8STRC("UTC DATE")))
 		{
@@ -378,7 +378,7 @@ Optional<IO::ParsedObject> Parser::FileParser::CSVParser::ParseFileHdr(NN<IO::St
 		i = currCol;
 		while (i-- > 0)
 		{
-			tmpcArr2[i] = colNames.GetItem(i).Or(U8STR(""));
+			tmpcArr2[i] = colNames.GetItem(i).v.Or(U8STR(""));
 			if (Text::StrEndsWithICase(tmpcArr2[i], (const UTF8Char*)"NAME") == 0)
 			{
 				nameCol = i;

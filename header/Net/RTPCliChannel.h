@@ -1,7 +1,7 @@
 #ifndef _SM_NET_RTPCLICHANNEL
 #define _SM_NET_RTPCLICHANNEL
 #include "AnyType.h"
-#include "Data/ArrayListStrUTF8.h"
+#include "Data/ArrayListStringNN.h"
 #include "Data/FastMapNN.hpp"
 #include "Media/AudioSource.h"
 #include "Media/MediaSource.h"
@@ -92,7 +92,7 @@ namespace Net
 		Bool MapPayloadType(Int32 payloadType, Text::CStringNN typ, UInt32 freq, UInt32 nChannel);
 		Bool SetPayloadFormat(Int32 paylodType, UnsafeArray<const UTF8Char> format);
 
-		static NN<RTPCliChannel> CreateChannel(NN<Net::SocketFactory> sockf, NN<Data::ArrayListStrUTF8> sdpDesc, Text::CStringNN ctrlURL, NN<Net::RTPController> playCtrl, NN<IO::LogTool> log);
+		static NN<RTPCliChannel> CreateChannel(NN<Net::SocketFactory> sockf, NN<Data::ArrayListStringNN> sdpDesc, Text::CStringNN ctrlURL, NN<Net::RTPController> playCtrl, NN<IO::LogTool> log);
 	};
 }
 #endif

@@ -438,7 +438,7 @@ Optional<IO::ParsedObject> Net::RTSPClient::ParseURL(NN<Net::TCPClientFactory> c
 		j = sdp->GetMediaCount();
 		while (i < j)
 		{
-			NN<Data::ArrayListStrUTF8> mediaDesc;
+			NN<Data::ArrayListStringNN> mediaDesc;
 			if (sdp->GetMediaDesc(i).SetTo(mediaDesc))
 			{
 				NN<Net::RTPCliChannel> rtp = Net::RTPCliChannel::CreateChannel(clif->GetSocketFactory(), mediaDesc, url, cli, log);

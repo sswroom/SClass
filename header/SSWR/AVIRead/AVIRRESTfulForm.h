@@ -1,6 +1,5 @@
 #ifndef _SM_SSWR_AVIREAD_AVIRRESTFULFORM
 #define _SM_SSWR_AVIREAD_AVIRRESTFULFORM
-#include "Data/ArrayListStrUTF8.h"
 #include "DB/DBCache.h"
 #include "Net/WebServer/RESTfulHandler.h"
 #include "Net/WebServer/WebListener.h"

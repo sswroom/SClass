@@ -27,7 +27,7 @@ Map::TileMapOruxWriter::TileMapOruxWriter(Text::CStringNN fileName, UIntOS minLe
 		db->ExecuteNonQuery(CSTR("delete from tiles"));
 		sql.Clear();
 		sql.AppendCmdC(CSTR("insert into android_metadata (locale) values ("));
-		sql.AppendStrUTF8((const UTF8Char*)"zh_TW");//loc->shortName);
+		sql.AppendStrC(CSTR("zh_TW"));//loc->shortName);
 		sql.AppendCmdC(CSTR(")"));
 		db->ExecuteNonQuery(sql.ToCString());
 

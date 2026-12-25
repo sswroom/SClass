@@ -16,6 +16,7 @@ Optional<Map::VectorLayer> Map::LayerTools::CombineLayers(NN<Data::ArrayListNN<M
 	IntOS si;
 	NN<Map::MapDrawLayer> lyr;
 	UTF8Char sbuff[512];
+	UnsafeArray<UTF8Char> sptr;
 	NN<Text::String> sourceName;
 
 	if (layerCnt <= 0 || !layers->GetItem(0).SetTo(lyr))
@@ -48,7 +49,11 @@ Optional<Map::VectorLayer> Map::LayerTools::CombineLayers(NN<Data::ArrayListNN<M
 			j = 0;
 			while (j < k)
 			{
-				lyr->GetColumnName(sbuff, j);
+				if (!lyr->GetColumnName(sbuff, j).SetTo(sptr))
+				{
+					sbuff[0] = 0;
+					sptr = sbuff;
+				}
 				r->GetColDef(j, colDef);
 				si = nameIndex.SortedIndexOf(sbuff);
 				if (si >= 0)

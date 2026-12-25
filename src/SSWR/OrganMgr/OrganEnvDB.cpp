@@ -1696,7 +1696,6 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 					NN<DB::DBTool> db;
 					if (this->db.SetTo(db))
 					{
-						NN<Text::String> nncamera;
 						DB::SQLBuilder sql(db);
 						sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, camera, cropLeft, cropTop, cropRight, cropBottom, locType) values ("));
 						sql.AppendInt32(fileType);
@@ -1715,11 +1714,11 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendTS(fileTime);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStrUTF8(UnsafeArray<const UTF8Char>(dataFileName));
+						sql.AppendStrC(CSTRZP(dataFileName, sptr));
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendInt32((Int32)crcVal);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStrUTF8(camera.SetTo(nncamera)?UnsafeArray<const UTF8Char>(nncamera->v):UnsafeArrayOpt<const UTF8Char>(nullptr));
+						sql.AppendStr(camera);
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendDbl(0);
 						sql.AppendCmdC(CSTR(", "));
@@ -1943,11 +1942,11 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendTS(fileTime);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStrUTF8(UnsafeArray<const UTF8Char>(dataFileName));
+						sql.AppendStrC(CSTRZP(dataFileName, sptr));
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendInt32((Int32)crcVal);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStrUTF8(nullptr);
+						sql.AppendNull();
 						sql.AppendCmdC(CSTR(")"));
 						if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 						{
@@ -2143,7 +2142,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesWeb
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendDbl(0);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8((const UTF8Char*)"");
+	sql.AppendStrC(CSTR(""));
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 	{
@@ -3161,17 +3160,17 @@ Int32 SSWR::OrganMgr::OrganEnvDB::NewBook(Text::CString title, Text::CString aut
 	UIntOS i;
 
 	sql.AppendCmdC(CSTR("insert into book (title, dispAuthor, press, publishDate, groupId, url) values ("));
-	sql.AppendStrUTF8(title.v);
+	sql.AppendStrC(title);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(author.v);
+	sql.AppendStrC(author);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(press.v);
+	sql.AppendStrC(press);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendTS(publishDate);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(0);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(url.v);
+	sql.AppendStrC(url);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) < -1)
 	{
@@ -3813,9 +3812,9 @@ Bool SSWR::OrganMgr::OrganEnvDB::LocationUpdate(Int32 locId, Text::CStringNN eng
 
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update location set ename="));
-	sql.AppendStrUTF8(engName.v);
+	sql.AppendStrC(engName);
 	sql.AppendCmdC(CSTR(", cname="));
-	sql.AppendStrUTF8(chiName.v);
+	sql.AppendStrC(chiName);
 	sql.AppendCmdC(CSTR(" where id="));
 	sql.AppendInt32(locId);
 	if (db->ExecuteNonQuery(sql.ToCString()) == -2)
@@ -3857,9 +3856,9 @@ Bool SSWR::OrganMgr::OrganEnvDB::LocationAdd(Int32 locId, Text::CStringNN engNam
 	sql.AppendCmdC(CSTR("insert into location (parentId, ename, cname, cate_id, locType) values ("));
 	sql.AppendInt32(locId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(engName.v);
+	sql.AppendStrC(engName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(chiName.v);
+	sql.AppendStrC(chiName);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(this->currCate->cateId);
 	sql.AppendCmdC(CSTR(", "));
@@ -4895,9 +4894,9 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeDB2()
 							sql.AppendCmdC(CSTR(", "));
 							sql.AppendInt32((Int32)crcVal);
 							sql.AppendCmdC(CSTR(", "));
-							sql.AppendStrUTF8(UnsafeArray<const UTF8Char>(cols[1].v));
+							sql.AppendStrC(cols[1].ToCString());
 							sql.AppendCmdC(CSTR(", "));
-							sql.AppendStrUTF8(UnsafeArray<const UTF8Char>(cols[2].v));
+							sql.AppendStrC(cols[2].ToCString());
 							sql.AppendCmdC(CSTR(", "));
 							sql.AppendInt32(0);
 							sql.AppendCmdC(CSTR(", "));
@@ -4909,7 +4908,7 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeDB2()
 							sql.AppendCmdC(CSTR(", "));
 							sql.AppendDbl(0);
 							sql.AppendCmdC(CSTR(", "));
-							sql.AppendStrUTF8((const UTF8Char*)"");
+							sql.AppendStrC(CSTR(""));
 							sql.AppendCmdC(CSTR(")"));
 							if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 							{
@@ -4967,7 +4966,7 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeDB2()
 
 										sql.Clear();
 										sql.AppendCmdC(CSTR("update species set photo = "));
-										sql.AppendStrUTF8(nullptr);
+										sql.AppendNull();
 										sql.AppendCmdC(CSTR(", photoWId = "));
 										sql.AppendInt32(id);
 										sql.AppendCmdC(CSTR(" where id = "));

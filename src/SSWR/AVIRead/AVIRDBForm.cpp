@@ -1,5 +1,4 @@
 #include "Stdafx.h"
-#include "Data/ArrayListStrUTF8.h"
 #include "Data/Sort/ArtificialQuickSort.h"
 #include "DB/ColDef.h"
 #include "DB/DBExporter.h"

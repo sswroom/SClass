@@ -68,60 +68,6 @@ void Text::JSONBuilder::AppendStr(Text::CStringNN val)
 	this->sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 }
 
-void Text::JSONBuilder::AppendStrUTF8(UnsafeArray<const UTF8Char> val)
-{
-	UTF8Char sbuff[256];
-	UnsafeArray<UTF8Char> sptr;
-	UTF8Char c;
-	sptr = sbuff;
-	*sptr++ = '\"';
-	while ((c = *val++) != 0)
-	{
-		switch (c)
-		{
-		case '\\':
-			sptr[0] = '\\';
-			sptr[1] = '\\';
-			sptr += 2;
-			break;
-		case '\"':
-			sptr[0] = '\\';
-			sptr[1] = '\"';
-			sptr += 2;
-			break;
-		case '\r':
-			sptr[0] = '\\';
-			sptr[1] = 'r';
-			sptr += 2;
-			break;
-		case '\n':
-			sptr[0] = '\\';
-			sptr[1] = 'n';
-			sptr += 2;
-			break;
-		default:
-			if (c < 32)
-			{
-				sptr[0] = '\\';
-				sptr[1] = 'u';
-				sptr = Text::StrHexVal16(sptr + 2, c);
-			}
-			else
-			{
-				*sptr++ = c;
-			}
-			break;
-		}
-		if (sptr - sbuff >= 250)
-		{
-			this->sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
-			sptr = sbuff;
-		}
-	}
-	*sptr++ = '\"';
-	this->sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
-}
-
 void Text::JSONBuilder::AppendStrW(UnsafeArray<const WChar> val)
 {
 	UTF8Char sbuff[256];
@@ -464,7 +410,36 @@ Bool Text::JSONBuilder::ArrayAddBool(Bool val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ArrayAddStr(Text::CString val)
+Bool Text::JSONBuilder::ArrayAddStr(Text::CStringNN val)
+{
+	if (this->currType != OT_ARRAY)
+		return false;
+	if (this->isFirst)
+		this->isFirst = false;
+	else
+	{
+		this->sb.AppendUTF8Char(',');
+	}
+	this->AppendStr(val);
+	return true;
+}
+
+Bool Text::JSONBuilder::ArrayAddStr(NN<Text::String> val)
+{
+	if (this->currType != OT_ARRAY)
+		return false;
+	if (this->isFirst)
+		this->isFirst = false;
+	else
+	{
+		this->sb.AppendUTF8Char(',');
+	}
+	this->AppendStr(val->ToCString());
+	return true;
+}
+
+
+Bool Text::JSONBuilder::ArrayAddStrOptC(Text::CString val)
 {
 	if (this->currType != OT_ARRAY)
 		return false;
@@ -481,22 +456,8 @@ Bool Text::JSONBuilder::ArrayAddStr(Text::CString val)
 	}
 	else
 	{
-		this->AppendStrUTF8(nnval.v);
+		this->AppendStr(nnval);
 	}
-	return true;
-}
-
-Bool Text::JSONBuilder::ArrayAddStr(NN<Text::String> val)
-{
-	if (this->currType != OT_ARRAY)
-		return false;
-	if (this->isFirst)
-		this->isFirst = false;
-	else
-	{
-		this->sb.AppendUTF8Char(',');
-	}
-	this->AppendStrUTF8(val->v);
 	return true;
 }
 
@@ -517,7 +478,7 @@ Bool Text::JSONBuilder::ArrayAddStrOpt(Optional<Text::PString> val)
 	}
 	else
 	{
-		this->AppendStrUTF8(nnval->v);
+		this->AppendStr(nnval->ToCString());
 	}
 	return true;
 }
@@ -539,32 +500,10 @@ Bool Text::JSONBuilder::ArrayAddStrOpt(Optional<Text::String> val)
 	}
 	else
 	{
-		this->AppendStrUTF8(nnval->v);
+		this->AppendStr(nnval->ToCString());
 	}
 	return true;
 
-}
-
-Bool Text::JSONBuilder::ArrayAddStrUTF8(UnsafeArrayOpt<const UTF8Char> val)
-{
-	if (this->currType != OT_ARRAY)
-		return false;
-	if (this->isFirst)
-		this->isFirst = false;
-	else
-	{
-		this->sb.AppendUTF8Char(',');
-	}
-	UnsafeArray<const UTF8Char> nnval;
-	if (!val.SetTo(nnval))
-	{
-		this->sb.AppendC(UTF8STRC("null"));
-	}
-	else
-	{
-		this->AppendStrUTF8(nnval);
-	}
-	return true;
 }
 
 Bool Text::JSONBuilder::ArrayAddTSStr(Data::Timestamp ts)
@@ -946,7 +885,7 @@ Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNN name, NN<const Text::String
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNN name, Text::CString val)
+Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNN name, Text::CStringNN val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -958,14 +897,7 @@ Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNN name, Text::CString val)
 	}
 	this->AppendStr(name);
 	this->sb.AppendC(UTF8STRC(":"));
-	if (val.v.IsNull())
-	{
-		this->sb.AppendC(UTF8STRC("null"));
-	}
-	else
-	{
-		this->AppendStr(val.OrEmpty());
-	}
+	this->AppendStr(val);
 	return true;
 }
 
@@ -993,7 +925,7 @@ Bool Text::JSONBuilder::ObjectAddStrOpt(Text::CStringNN name, Optional<Text::PSt
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddStrUTF8(Text::CStringNN name, UnsafeArrayOpt<const UTF8Char> val)
+Bool Text::JSONBuilder::ObjectAddStrOptC(Text::CStringNN name, Text::CString val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1005,14 +937,13 @@ Bool Text::JSONBuilder::ObjectAddStrUTF8(Text::CStringNN name, UnsafeArrayOpt<co
 	}
 	this->AppendStr(name);
 	this->sb.AppendC(UTF8STRC(":"));
-	UnsafeArray<const UTF8Char> nnval;
-	if (!val.SetTo(nnval))
+	if (val.v.IsNull())
 	{
 		this->sb.AppendC(UTF8STRC("null"));
 	}
 	else
 	{
-		this->AppendStrUTF8(nnval);
+		this->AppendStr(val.OrEmpty());
 	}
 	return true;
 }
@@ -1094,7 +1025,7 @@ Bool Text::JSONBuilder::ObjectAddChar(Text::CStringNN name, UTF8Char val)
 	{
 		sbuff[0] = val;
 		sbuff[1] = 0;
-		this->AppendStrUTF8(sbuff);
+		this->AppendStr(Text::CStringZ(sbuff, 1));
 	}
 	return true;
 }
@@ -1327,7 +1258,7 @@ Bool Text::JSONBuilder::ObjectAddVarItem(Text::CStringNN name, NN<Data::VariItem
 	case Data::VariItem::ItemType::CStr:
 	{
 		Data::VariItem::ItemValue v = item->GetItemValue();
-		return ObjectAddStr(name, Text::CString(v.cstr.v, v.cstr.leng));
+		return ObjectAddStr(name, Text::CStringNN(v.cstr.v, v.cstr.leng));
 	}
 	case Data::VariItem::ItemType::Date:
 		return ObjectAddDateStr(name, item->GetAsDate());

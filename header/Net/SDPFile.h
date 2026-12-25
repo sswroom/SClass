@@ -1,7 +1,7 @@
 #ifndef _SM_NET_SDPFILE
 #define _SM_NET_SDPFILE
 #include "Data/ArrayListNative.hpp"
-#include "Data/ArrayListStrUTF8.h"
+#include "Data/ArrayListObj.hpp"
 #include "Data/ArrayListStringNN.h"
 #include "IO/Stream.h"
 #include "Net/SDPMedia.h"
@@ -35,7 +35,7 @@ namespace Net
 		Data::ArrayListNative<Int32> sessDescType;
 		Data::ArrayListObj<Net::SDPMedia *> sessMedia;
 
-		Data::ArrayListNN<Data::ArrayListStrUTF8> mediaList;
+		Data::ArrayListNN<Data::ArrayListStringNN> mediaList;
 
 		void InitSDP();
 	public:
@@ -66,7 +66,7 @@ namespace Net
 		UIntOS GetLength();
 
 		UIntOS GetMediaCount();
-		Optional<Data::ArrayListStrUTF8> GetMediaDesc(UIntOS index);
+		Optional<Data::ArrayListStringNN> GetMediaDesc(UIntOS index);
 	};
 }
 #endif

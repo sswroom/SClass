@@ -228,9 +228,9 @@ namespace Net
 
 		Bool ReloadDNS();
 		Bool ForceDNSServer(Text::CStringNN ip);
-		Bool DNSResolveIP(Text::CStringNN host, NN<Net::SocketUtil::AddressInfo> addr);
-		UIntOS DNSResolveIPs(Text::CStringNN host, Data::DataArray<Net::SocketUtil::AddressInfo> addrs);
-		UInt32 DNSResolveIPv4(Text::CStringNN host);
+		Bool DNSResolveIP(Text::CStringNZ host, NN<Net::SocketUtil::AddressInfo> addr);
+		UIntOS DNSResolveIPs(Text::CStringNZ host, Data::DataArray<Net::SocketUtil::AddressInfo> addrs);
+		UInt32 DNSResolveIPv4(Text::CStringNZ host);
 
 		UnsafeArrayOpt<UTF8Char> GetRemoteName(UnsafeArray<UTF8Char> buff, NN<Socket> socket);
 		UnsafeArrayOpt<UTF8Char> GetLocalName(UnsafeArray<UTF8Char> buff, NN<Socket> socket);

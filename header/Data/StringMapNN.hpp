@@ -16,18 +16,18 @@ namespace Data
 
 		virtual Optional<T> Put(Optional<Text::String> key, NN<T> val);
 		Optional<T> PutNN(NN<Text::String> key, NN<T> val);
-		Optional<T> PutC(Text::CStringZ key, NN<T> val);
+		Optional<T> PutC(Text::CStringNZ key, NN<T> val);
 		virtual Optional<T> Get(Optional<Text::String> key) const;
 		Optional<T> GetNN(NN<Text::String> key) const;
-		Optional<T> GetC(Text::CStringZ key) const;
+		Optional<T> GetC(Text::CStringNZ key) const;
 		virtual Optional<T> Remove(Optional<Text::String> key);
 		Optional<T> RemoveNN(NN<Text::String> key);
-		Optional<T> RemoveC(Text::CStringZ key);
+		Optional<T> RemoveC(Text::CStringNZ key);
 		virtual Optional<Text::String> GetKey(UIntOS index) const;
 		virtual void Clear();
 		virtual NN<StringMapNN<T>> Clone() const;
 		IntOS IndexOf(NN<Text::String> s) const;
-		IntOS IndexOfC(Text::CStringZ s) const;
+		IntOS IndexOfC(Text::CStringNZ s) const;
 	};
 
 
@@ -95,7 +95,7 @@ namespace Data
 		}
 	}
 
-	template <class T> Optional<T> StringMapNN<T>::PutC(Text::CStringZ key, NN<T> val)
+	template <class T> Optional<T> StringMapNN<T>::PutC(Text::CStringNZ key, NN<T> val)
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
@@ -141,7 +141,7 @@ namespace Data
 		}
 	}
 
-	template <class T> Optional<T> StringMapNN<T>::GetC(Text::CStringNN key) const
+	template <class T> Optional<T> StringMapNN<T>::GetC(Text::CStringNZ key) const
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
@@ -189,7 +189,7 @@ namespace Data
 		}
 	}
 
-	template <class T> Optional<T> StringMapNN<T>::RemoveC(Text::CStringNN key)
+	template <class T> Optional<T> StringMapNN<T>::RemoveC(Text::CStringNZ key)
 	{
 		NN<Text::String> s;
 		IntOS i;
@@ -236,7 +236,7 @@ namespace Data
 		return this->IndexOfC(s->ToCString());
 	}
 
-	template <class T> IntOS StringMapNN<T>::IndexOfC(Text::CStringZ s) const
+	template <class T> IntOS StringMapNN<T>::IndexOfC(Text::CStringNZ s) const
 	{
 		IntOS i;
 		IntOS j;

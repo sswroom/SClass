@@ -2943,7 +2943,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendTS(fileTime);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendStrUTF8(UnsafeArray<const UTF8Char>(dataFileName));
+					sql.AppendStrC(CSTRZP(dataFileName, sptr));
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendInt32((Int32)crcVal);
 					sql.AppendCmdC(CSTR(", "));
@@ -3170,11 +3170,11 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendTS(fileTime);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendStrUTF8(UnsafeArray<const UTF8Char>(dataFileName));
+					sql.AppendStrC(CSTRZP(dataFileName, sptr));
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendInt32((Int32)crcVal);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendStrUTF8(nullptr);
+					sql.AppendNull();
 					if (location.SetTo(s) && s->leng > 0)
 					{
 						sql.AppendStr(s);
@@ -3700,7 +3700,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::DataFileAdd(NN<Sync::RWMutexUsage> mutUsage, I
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendStrC(fileName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(UnsafeArray<const UTF8Char>(dataFileName));
+	sql.AppendStrC(CSTRZP(dataFileName, sptr));
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(webuserId);
 	sql.AppendCmdC(CSTR(")"));
@@ -3840,7 +3840,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::GroupAdd(NN<Sync::RWMutexUsage> mutUsage, Tex
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(parentId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrUTF8(nullptr);
+	sql.AppendNull();
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(cateId);
 	sql.AppendCmdC(CSTR(", "));

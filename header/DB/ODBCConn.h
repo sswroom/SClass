@@ -50,12 +50,12 @@ namespace DB
 
 	protected:		
 		Bool Connect(NN<Text::String> connStr);
-		Bool Connect(Text::CStringNN connStr);
-		ODBCConn(Text::CStringNN sourceName, NN<IO::LogTool> log);
+		Bool Connect(Text::CStringNZ connStr);
+		ODBCConn(Text::CStringNZ sourceName, NN<IO::LogTool> log);
 	public:
 		ODBCConn(NN<Text::String> dsn, Optional<Text::String> uid, Optional<Text::String> pwd, Optional<Text::String> schema, NN<IO::LogTool> log);
-		ODBCConn(Text::CStringNN dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log);
-		ODBCConn(Text::CStringNN connStr, Text::CStringNN sourceName, NN<IO::LogTool> log);
+		ODBCConn(Text::CStringNZ dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log);
+		ODBCConn(Text::CStringNZ connStr, Text::CStringNZ sourceName, NN<IO::LogTool> log);
 		virtual ~ODBCConn();
 
 		virtual DB::SQLType GetSQLType() const;
@@ -100,7 +100,7 @@ namespace DB
 		static UIntOS GetDriverList(NN<Data::ArrayListStringNN> driverList);
 		static Optional<IO::ConfigFile> GetDriverInfo(Text::CString driverName);
 		static Optional<DBTool> CreateDBTool(NN<Text::String> dsn, Optional<Text::String> uid, Optional<Text::String> pwd, Optional<Text::String> schema, NN<IO::LogTool> log, Text::CString logPrefix);
-		static Optional<DBTool> CreateDBTool(Text::CStringNN dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log, Text::CString logPrefix);
+		static Optional<DBTool> CreateDBTool(Text::CStringNZ dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log, Text::CString logPrefix);
 	};
 
 	class ODBCReader : public DB::DBReader

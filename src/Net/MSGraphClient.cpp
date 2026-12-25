@@ -710,7 +710,7 @@ Optional<Net::MSGraphEventMessageRequest> Net::MSGraphClient::MailMessageCreate(
 	}
 	sb.Append(CSTR("/messages"));
 	Text::JSONBuilder builder(Text::JSONBuilder::OT_OBJECT);
-	builder.ObjectAddStr(CSTR("subject"), message->GetSubject());
+	builder.ObjectAddStrOptC(CSTR("subject"), message->GetSubject());
 	UIntOS contentLen;
 	UnsafeArray<UInt8> content;
 	Text::CStringNN cstr;

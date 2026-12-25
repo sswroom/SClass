@@ -12,7 +12,7 @@ namespace Data
 
 		virtual NN<Data::ArrayListNN<Text::String>> Clone() const;
 		virtual IntOS Compare(NN<Text::String> obj1, NN<Text::String> obj2) const;
-		virtual IntOS SortedIndexOfC(Text::CStringZ val) const;
+		virtual IntOS SortedIndexOfC(Text::CStringNZ val) const;
 	};
 }
 #endif

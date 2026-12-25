@@ -7,7 +7,7 @@ DB::ReadingDB::ReadingDB(NN<Text::String> sourceName) : IO::ParsedObject(sourceN
 {
 }
 
-DB::ReadingDB::ReadingDB(Text::CStringNN sourceName) : IO::ParsedObject(sourceName)
+DB::ReadingDB::ReadingDB(Text::CStringNZ sourceName) : IO::ParsedObject(sourceName)
 {
 }
 

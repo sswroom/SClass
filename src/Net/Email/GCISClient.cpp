@@ -65,7 +65,7 @@ Bool Net::Email::GCISClient::SendMessage(Bool intranetChannel, Text::CString cha
 	builder.ObjectAddBool(CSTR("IsUrgent"), false);
 	builder.ObjectAddInt32(CSTR("ValidityPeriod"), -1);
 	builder.ObjectBeginObject(CSTR("ContentDetail"));
-	builder.ObjectAddStr(CSTR("CharSet"), charset);
+	builder.ObjectAddStrOptC(CSTR("CharSet"), charset);
 	builder.ObjectAddStr(CSTR("ContentType"), contentType);
 	builder.ObjectAddStr(CSTR("Subject"), subject);
 	builder.ObjectAddStr(CSTR("Content"), content);

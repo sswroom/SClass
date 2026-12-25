@@ -35,7 +35,6 @@ namespace Text
 		Bool isFirst;
 
 		void AppendStr(Text::CStringNN val);
-		void AppendStrUTF8(UnsafeArray<const UTF8Char> val);
 		void AppendStrW(UnsafeArray<const WChar> val);
 		void AppendDouble(Double val);
 		void AppendTSStr(Data::Timestamp ts);
@@ -54,11 +53,11 @@ namespace Text
 		Bool ArrayAddInt64(Int64 val);
 		Bool ArrayAddFloat64(Double val);
 		Bool ArrayAddBool(Bool val);
-		Bool ArrayAddStr(Text::CString val);
+		Bool ArrayAddStr(Text::CStringNN val);
 		Bool ArrayAddStr(NN<Text::String> val);
+		Bool ArrayAddStrOptC(Text::CString val);
 		Bool ArrayAddStrOpt(Optional<Text::PString> val);
 		Bool ArrayAddStrOpt(Optional<Text::String> val);
-		Bool ArrayAddStrUTF8(UnsafeArrayOpt<const UTF8Char> val);
 		Bool ArrayAddTSStr(Data::Timestamp ts);
 		Bool ArrayAddDateStr(Data::Date dat);
 		Bool ArrayAddNull();
@@ -79,9 +78,9 @@ namespace Text
 		Bool ObjectAddUInt64Str(Text::CStringNN name, UInt64 val);
 		Bool ObjectAddBool(Text::CStringNN name, Bool val);
 		Bool ObjectAddStr(Text::CStringNN name, NN<const Text::String> val);
-		Bool ObjectAddStr(Text::CStringNN name, Text::CString val);
+		Bool ObjectAddStr(Text::CStringNN name, Text::CStringNN val);
 		Bool ObjectAddStrOpt(Text::CStringNN name, Optional<Text::PString> val);
-		Bool ObjectAddStrUTF8(Text::CStringNN name, UnsafeArrayOpt<const UTF8Char> val);
+		Bool ObjectAddStrOptC(Text::CStringNN name, Text::CString val);
 		Bool ObjectAddStrW(Text::CStringNN name, UnsafeArrayOpt<const WChar> val);
 		Bool ObjectAddArrayStr(Text::CStringNN name, Text::CStringNN value, UTF8Char splitChar);
 		Bool ObjectAddChar(Text::CStringNN name, UTF8Char val);

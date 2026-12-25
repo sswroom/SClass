@@ -241,7 +241,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 			while (i < j)
 			{
 				param = me->params.GetItemNoCheck(i);
-				json.ObjectAddStrUTF8(param->name->ToCString(), UnsafeArray<const UTF8Char>(param->value->v));
+				json.ObjectAddStr(param->name->ToCString(), param->value->ToCString());
 				i++;
 			}
 			Text::CStringNN js = json.Build();

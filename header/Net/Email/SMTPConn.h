@@ -40,17 +40,17 @@ namespace Net
 			static UInt32 __stdcall SMTPThread(AnyType userObj);
 			UInt32 WaitForResult(OptOut<UnsafeArrayOpt<UTF8Char>> msgRetEnd);
 		public:
-			SMTPConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, ConnType connType, Optional<IO::Writer> logWriter, Data::Duration timeout);
+			SMTPConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, ConnType connType, Optional<IO::Writer> logWriter, Data::Duration timeout);
 			~SMTPConn();
 
 			Bool IsError();
 			UIntOS GetMaxSize();
 
-			Bool SendHelo(Text::CStringNN cliName);
-			Bool SendEHlo(Text::CStringNN cliName);
-			Bool SendAuth(Text::CStringNN userName, Text::CStringNN password);
-			Bool SendMailFrom(Text::CStringNN fromEmail);
-			Bool SendRcptTo(Text::CStringNN toEmail);
+			Bool SendHelo(Text::CStringNZ cliName);
+			Bool SendEHlo(Text::CStringNZ cliName);
+			Bool SendAuth(Text::CStringNZ userName, Text::CStringNZ password);
+			Bool SendMailFrom(Text::CStringNZ fromEmail);
+			Bool SendRcptTo(Text::CStringNZ toEmail);
 			Bool SendData(UnsafeArray<const UTF8Char> buff, UIntOS buffSize);
 			Bool SendQuit();
 		};

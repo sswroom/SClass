@@ -16,7 +16,7 @@ namespace DB
 	{
 	public:
 		ReadingDB(NN<Text::String> sourceName);
-		ReadingDB(Text::CStringNN sourceName);
+		ReadingDB(Text::CStringNZ sourceName);
 		virtual ~ReadingDB();
 
 		virtual UIntOS QuerySchemaNames(NN<Data::ArrayListStringNN> names);

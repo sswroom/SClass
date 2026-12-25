@@ -3,7 +3,6 @@
 #include "Data/ArrayListNative.hpp"
 #include "Data/ArrayListString.h"
 #include "Data/ArrayListStringNN.h"
-#include "Data/ArrayListStrUTF8.h"
 #include "Data/FastStringMapNN.hpp"
 #include "IO/ParsedObject.h"
 #include "Text/CString.h"

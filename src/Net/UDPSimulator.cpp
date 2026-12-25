@@ -6,7 +6,7 @@
 #include "Net/SocketFactory.h"
 #include "Net/UDPSimulator.h"
 
-Net::UDPSimulator::UDPSimulator(Text::CStringNN logFileName, Text::CStringNN rawFileName, UDPPacketHdlr hdlr, AnyType userObj)
+Net::UDPSimulator::UDPSimulator(Text::CStringNZ logFileName, Text::CStringNZ rawFileName, UDPPacketHdlr hdlr, AnyType userObj)
 {
 	this->logFileName = Text::String::New(logFileName);
 	this->rawFileName = Text::String::New(rawFileName);

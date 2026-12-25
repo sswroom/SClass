@@ -18,8 +18,8 @@ Media::WIAManager::WIAManager()
 {
 	HRESULT hr;
 	this->pWiaDevMgr = 0;
-	NEW_CLASSNN(this->devNames, Data::ArrayListStrUTF8());
-	NEW_CLASSNN(this->devIds, Data::ArrayListStrUTF8());
+	NEW_CLASSNN(this->devNames, Data::ArrayListStringNN());
+	NEW_CLASSNN(this->devIds, Data::ArrayListStringNN());
 	hr = CoInitializeEx(0, COINIT_APARTMENTTHREADED);
 
 #if defined(__WiaDevMgr2_FWD_DEFINED__) && (_MSC_VER >= 1400)
@@ -55,8 +55,8 @@ Media::WIAManager::WIAManager()
 				{
 					if (VT_BSTR == PropVar[0].vt && VT_BSTR == PropVar[1].vt)
 					{
-						this->devIds->Add(Text::StrToUTF8New(PropVar[0].bstrVal));
-						this->devNames->Add(Text::StrToUTF8New(PropVar[1].bstrVal));
+						this->devIds->Add(Text::String::New(PropVar[0].bstrVal));
+						this->devNames->Add(Text::String::New(PropVar[1].bstrVal));
 					}
 
 					FreePropVariantArray( c_nPropertyCount, PropVar );
@@ -76,8 +76,8 @@ Media::WIAManager::~WIAManager()
 	{
 		((DEVMGRTYPE*)this->pWiaDevMgr)->Release();
 	}
-	this->devNames->DeleteAll();
-	this->devIds->DeleteAll();
+	this->devNames->FreeAll();
+	this->devIds->FreeAll();
 	this->devNames.Delete();
 	this->devIds.Delete();
 	CoUninitialize();
@@ -89,18 +89,18 @@ UIntOS Media::WIAManager::GetDeviceCount()
 	return this->devNames->GetCount();
 }
 
-UnsafeArrayOpt<const UTF8Char> Media::WIAManager::GetDeviceName(UIntOS index)
+Optional<Text::String> Media::WIAManager::GetDeviceName(UIntOS index)
 {
 	return this->devNames->GetItem(index);
 }
 
 Optional<Media::WIADevice> Media::WIAManager::CreateDevice(UIntOS index)
 {
-	UnsafeArray<const UTF8Char> devId;
+	NN<Text::String> devId;
 	if (!this->devIds->GetItem(index).SetTo(devId))
 		return nullptr;
 	DEVITEMTYPE *devItem;
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(devId);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(devId->v);
 #if defined(__WiaDevMgr2_FWD_DEFINED__) && (_MSC_VER >= 1400)
 	HRESULT hr = ((DEVMGRTYPE*)this->pWiaDevMgr)->CreateDevice(0, (BSTR)wptr.Ptr(), &devItem);
 #else

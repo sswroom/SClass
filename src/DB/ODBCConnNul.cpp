@@ -21,7 +21,7 @@ Bool DB::ODBCConn::Connect(Optional<Text::String> dsn, Optional<Text::String> ui
 	return false;
 }
 
-Bool DB::ODBCConn::Connect(Text::CStringNN connStr)
+Bool DB::ODBCConn::Connect(Text::CStringNZ connStr)
 {
 	OPTSTR_DEL(this->connStr);
 	this->connStr = Text::String::New(connStr);
@@ -29,7 +29,7 @@ Bool DB::ODBCConn::Connect(Text::CStringNN connStr)
 	return false;
 }
 
-DB::ODBCConn::ODBCConn(Text::CStringNN sourceName, NN<IO::LogTool> log) : DB::DBConn(sourceName)
+DB::ODBCConn::ODBCConn(Text::CStringNZ sourceName, NN<IO::LogTool> log) : DB::DBConn(sourceName)
 {
 	connHand = 0;
 	envHand = 0;
@@ -50,7 +50,7 @@ DB::ODBCConn::ODBCConn(Text::CStringNN sourceName, NN<IO::LogTool> log) : DB::DB
 	this->axisAware = false;
 }
 
-DB::ODBCConn::ODBCConn(Text::CStringNN connStr, Text::CStringNN sourceName, NN<IO::LogTool> log) : DB::DBConn(sourceName)
+DB::ODBCConn::ODBCConn(Text::CStringNZ connStr, Text::CStringNZ sourceName, NN<IO::LogTool> log) : DB::DBConn(sourceName)
 {
 	this->connHand = 0;
 	this->envHand = 0;
@@ -67,14 +67,14 @@ DB::ODBCConn::ODBCConn(Text::CStringNN connStr, Text::CStringNN sourceName, NN<I
 	this->Connect(connStr);
 }
 
-DB::ODBCConn::ODBCConn(Text::CStringNN dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log) : DB::DBConn(dsn)
+DB::ODBCConn::ODBCConn(Text::CStringNZ dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log) : DB::DBConn(dsn)
 {
 	this->log = log;
 	this->connStr = nullptr;
 	this->tzQhr = 0;
 	this->lastStmtHand = 0;
 	this->connErr = DB::ODBCConn::CE_NOT_CONNECT;
-	this->dsn = Text::String::NewOrNull(dsn);
+	this->dsn = Text::String::New(dsn);
 	this->uid = Text::String::NewOrNull(uid);
 	this->pwd = Text::String::NewOrNull(pwd);
 	this->schema = Text::String::NewOrNull(schema);
@@ -342,7 +342,7 @@ Optional<DB::DBTool> DB::ODBCConn::CreateDBTool(NN<Text::String> dsn, Optional<T
 	return nullptr;
 }
 
-Optional<DB::DBTool> DB::ODBCConn::CreateDBTool(Text::CStringNN dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log, Text::CString logPrefix)
+Optional<DB::DBTool> DB::ODBCConn::CreateDBTool(Text::CStringNZ dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log, Text::CString logPrefix)
 {
 	return nullptr;
 }

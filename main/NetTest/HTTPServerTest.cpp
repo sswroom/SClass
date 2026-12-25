@@ -4,7 +4,6 @@
 #include "Net/OSSocketFactory.h"
 #include "Net/SSLEngineFactory.h"
 #include "Net/WebServer/HTTPDirectoryHandler.h"
-#include "Net/WebServer/HTTPFormParser.h"
 #include "Net/WebServer/WebListener.h"
 #include "Net/WebServer/WebStandardHandler.h"
 #include "Net/WebServer/WebServiceHandler.h"

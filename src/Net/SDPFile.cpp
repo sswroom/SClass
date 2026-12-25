@@ -2,7 +2,6 @@
 #include "MyMemory.h"
 #include "Data/ArrayListInt32.h"
 #include "Data/ArrayListString.h"
-#include "Data/ArrayListStrUTF8.h"
 #include "IO/MemoryReadingStream.h"
 #include "IO/MemoryStream.h"
 #include "IO/StreamReader.h"
@@ -44,8 +43,8 @@ Net::SDPFile::SDPFile(UnsafeArray<UInt8> buff, UIntOS buffSize)
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
 	Text::PString sarr[7];
-	Optional<Data::ArrayListStrUTF8> optcurrMedia = nullptr;
-	NN<Data::ArrayListStrUTF8> currMedia;
+	Optional<Data::ArrayListStringNN> optcurrMedia = nullptr;
+	NN<Data::ArrayListStringNN> currMedia;
 	IO::MemoryReadingStream mstm(this->buff, this->buffSize);
 	Text::UTF8Reader reader(mstm);
 	while (reader.ReadLine(sbuff, 255).SetTo(sptr))
@@ -97,7 +96,7 @@ Net::SDPFile::SDPFile(UnsafeArray<UInt8> buff, UIntOS buffSize)
 			case 'b': //bandwidth information
 				if (optcurrMedia.SetTo(currMedia))
 				{
-					currMedia->Add(Text::StrCopyNewC(sbuff, (UIntOS)(sptr - sbuff)).Ptr());
+					currMedia->Add(Text::String::NewP(sbuff, sptr));
 				}
 				break;
 			case 'z': //time zone adjustments
@@ -107,7 +106,7 @@ Net::SDPFile::SDPFile(UnsafeArray<UInt8> buff, UIntOS buffSize)
 			case 'a': //zero or more session attribute lines
 				if (optcurrMedia.SetTo(currMedia))
 				{
-					currMedia->Add(Text::StrCopyNewC(sbuff, (UIntOS)(sptr - sbuff)));
+					currMedia->Add(Text::String::NewP(sbuff, sptr));
 				}
 				else
 				{
@@ -158,8 +157,8 @@ Net::SDPFile::SDPFile(UnsafeArray<UInt8> buff, UIntOS buffSize)
 			case 'r': //zero or more repeat times
 				break;
 			case 'm': //media name and transport address
-				NEW_CLASSNN(currMedia, Data::ArrayListStrUTF8());
-				currMedia->Add(Text::StrCopyNew(sbuff).Ptr());
+				NEW_CLASSNN(currMedia, Data::ArrayListStringNN());
+				currMedia->Add(Text::String::NewP(sbuff, sptr));
 				this->mediaList.Add(currMedia);
 				optcurrMedia = currMedia;
 				break;
@@ -177,7 +176,7 @@ Net::SDPFile::SDPFile()
 Net::SDPFile::~SDPFile()
 {
 	UIntOS i;
-	NN<Data::ArrayListStrUTF8> currMedia;
+	NN<Data::ArrayListStringNN> currMedia;
 	MemFreeArr(this->buff);
 	OPTSTR_DEL(this->sessName);
 	OPTSTR_DEL(this->userName);
@@ -201,7 +200,7 @@ Net::SDPFile::~SDPFile()
 	{
 		if (this->mediaList.RemoveAt(i).SetTo(currMedia))
 		{
-			currMedia->DeleteAll();
+			currMedia->FreeAll();
 			currMedia.Delete();
 		}
 	}
@@ -503,7 +502,7 @@ UIntOS Net::SDPFile::GetMediaCount()
 	return this->mediaList.GetCount();
 }
 
-Optional<Data::ArrayListStrUTF8> Net::SDPFile::GetMediaDesc(UIntOS index)
+Optional<Data::ArrayListStringNN> Net::SDPFile::GetMediaDesc(UIntOS index)
 {
 	return this->mediaList.GetItem(index);
 }

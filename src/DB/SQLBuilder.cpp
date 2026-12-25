@@ -96,7 +96,7 @@ void DB::SQLBuilder::AppendStrUTF8(UnsafeArrayOpt<const UTF8Char> val)
 	this->sb.SetEndPtr(DB::DBUtil::SDBStrUTF8(this->sb.GetEndPtr(), val, this->sqlType));
 }
 
-void DB::SQLBuilder::AppendStrW(const WChar *val)
+void DB::SQLBuilder::AppendStrW(UnsafeArray<const WChar> val)
 {
 	UnsafeArray<const UTF8Char> v = Text::StrToUTF8New(val);
 	this->sb.AllocLeng(DB::DBUtil::SDBStrUTF8Leng(v, this->sqlType));
@@ -104,7 +104,7 @@ void DB::SQLBuilder::AppendStrW(const WChar *val)
 	Text::StrDelNew(v);
 }
 
-void DB::SQLBuilder::AppendDateTime(Data::DateTime *val)
+void DB::SQLBuilder::AppendDateTime(Optional<Data::DateTime> val)
 {
 	this->sb.AllocLeng(DB::DBUtil::SDBDateTimeLeng(val, this->sqlType));
 	this->sb.SetEndPtr(DB::DBUtil::SDBDateTime(this->sb.GetEndPtr(), val, this->sqlType, (Int8)this->tzQhr));

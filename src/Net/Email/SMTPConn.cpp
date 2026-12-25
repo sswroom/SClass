@@ -229,7 +229,7 @@ UIntOS Net::Email::SMTPConn::GetMaxSize()
 	return this->maxSize;
 }
 
-Bool Net::Email::SMTPConn::SendHelo(Text::CStringNN cliName)
+Bool Net::Email::SMTPConn::SendHelo(Text::CStringNZ cliName)
 {
 	NN<IO::Writer> lwriter;
 	UTF8Char sbuff[512];
@@ -242,7 +242,7 @@ Bool Net::Email::SMTPConn::SendHelo(Text::CStringNN cliName)
 	return code == 250;
 }
 
-Bool Net::Email::SMTPConn::SendEHlo(Text::CStringNN cliName)
+Bool Net::Email::SMTPConn::SendEHlo(Text::CStringNZ cliName)
 {
 	NN<IO::Writer> lwriter;
 	UTF8Char returnMsg[2048];
@@ -313,7 +313,7 @@ Bool Net::Email::SMTPConn::SendEHlo(Text::CStringNN cliName)
 	return code == 250;
 }
 
-Bool Net::Email::SMTPConn::SendAuth(Text::CStringNN userName, Text::CStringNN password)
+Bool Net::Email::SMTPConn::SendAuth(Text::CStringNZ userName, Text::CStringNZ password)
 {
 	NN<IO::Writer> lwriter;
 	if (this->authPlain)
@@ -383,7 +383,7 @@ Bool Net::Email::SMTPConn::SendAuth(Text::CStringNN userName, Text::CStringNN pa
 	}
 }
 
-Bool Net::Email::SMTPConn::SendMailFrom(Text::CStringNN fromEmail)
+Bool Net::Email::SMTPConn::SendMailFrom(Text::CStringNZ fromEmail)
 {
 	NN<IO::Writer> lwriter;
 	UTF8Char sbuff[512];
@@ -396,7 +396,7 @@ Bool Net::Email::SMTPConn::SendMailFrom(Text::CStringNN fromEmail)
 	return code == 250;
 }
 
-Bool Net::Email::SMTPConn::SendRcptTo(Text::CStringNN toEmail)
+Bool Net::Email::SMTPConn::SendRcptTo(Text::CStringNZ toEmail)
 {
 	NN<IO::Writer> lwriter;
 	UTF8Char sbuff[512];

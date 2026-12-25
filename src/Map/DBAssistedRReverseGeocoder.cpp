@@ -59,6 +59,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedRReverseGeocoder::SearchName(UnsafeArray
 	NN<DB::SQLBuilder> sql;
 	NN<DB::DBReader> r;
 	UnsafeArrayOpt<UTF8Char> sptr = nullptr;
+	UnsafeArray<UTF8Char> nnsptr;
 	IntOS i;
 	Int32 lang;
 	NN<DB::DBTool> conn;
@@ -106,7 +107,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedRReverseGeocoder::SearchName(UnsafeArray
 			break;
 		}
 	}
-	if (sptr.NotNull() && buff[0])
+	if (sptr.SetTo(nnsptr) && buff[0])
 	{
 		Data::DateTime dt;
 		dt.SetCurrTimeUTC();
@@ -118,7 +119,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedRReverseGeocoder::SearchName(UnsafeArray
 		sql->AppendCmdC(CSTR(", "));
 		sql->AppendInt32(yind);
 		sql->AppendCmdC(CSTR(", "));
-		sql->AppendStrUTF8(UnsafeArray<const UTF8Char>(buff));
+		sql->AppendStrC(CSTRZP(buff, nnsptr));
 		sql->AppendCmdC(CSTR(", "));
 		sql->AppendDateTime(&dt);
 		sql->AppendCmdC(CSTR(")"));
@@ -139,6 +140,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedRReverseGeocoder::CacheName(UnsafeArray<
 	NN<DB::SQLBuilder> sql;
 	NN<DB::DBReader> r;
 	UnsafeArrayOpt<UTF8Char> sptr = nullptr;
+	UnsafeArray<UTF8Char> nnsptr;
 	NN<DB::DBTool> conn;
 	IntOS i;
 	Int32 lang;
@@ -185,7 +187,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedRReverseGeocoder::CacheName(UnsafeArray<
 			break;
 		}
 	}
-	if (sptr.NotNull() && buff[0])
+	if (sptr.SetTo(nnsptr) && buff[0])
 	{
 		Data::DateTime dt;
 		dt.SetCurrTimeUTC();
@@ -197,7 +199,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedRReverseGeocoder::CacheName(UnsafeArray<
 		sql->AppendCmdC(CSTR(", "));
 		sql->AppendInt32(yind);
 		sql->AppendCmdC(CSTR(", "));
-		sql->AppendStrUTF8(UnsafeArray<const UInt8>(buff));
+		sql->AppendStrC(CSTRZP(buff, nnsptr));
 		sql->AppendCmdC(CSTR(", "));
 		sql->AppendDateTime(&dt);
 		sql->AppendCmdC(CSTR(")"));

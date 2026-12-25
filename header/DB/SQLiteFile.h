@@ -1,6 +1,5 @@
 #ifndef _SM_DB_SQLITEFILE
 #define _SM_DB_SQLITEFILE
-#include "Data/ArrayListStrUTF8.h"
 #include "DB/DBConn.h"
 #include "DB/DBReader.h"
 #include "DB/DBTool.h"

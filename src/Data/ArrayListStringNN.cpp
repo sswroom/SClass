@@ -25,7 +25,7 @@ IntOS Data::ArrayListStringNN::Compare(NN<Text::String> obj1, NN<Text::String> o
 	return obj1->CompareTo(obj2->ToCString());
 }
 
-IntOS Data::ArrayListStringNN::SortedIndexOfC(Text::CStringZ val) const
+IntOS Data::ArrayListStringNN::SortedIndexOfC(Text::CStringNZ val) const
 {
 	IntOS i;
 	IntOS j;

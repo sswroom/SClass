@@ -15,6 +15,7 @@ void Net::WebServer::RESTfulHandler::BuildJSON(NN<Text::JSONBuilder> json, NN<DB
 	NN<DB::ColDef> col;
 	Data::Timestamp ts;
 	UTF8Char sbuff[64];
+	UnsafeArray<UTF8Char> sptr;
 	DB::DBRow::DataType dtype;
 	NN<Math::Geometry::Vector2D> vec;
 	NN<DB::TableDef> table = row->GetTableDef();
@@ -28,7 +29,7 @@ void Net::WebServer::RESTfulHandler::BuildJSON(NN<Text::JSONBuilder> json, NN<DB
 		switch (dtype)
 		{
 		case DB::DBRow::DT_STRING:
-			json->ObjectAddStrUTF8(sb.ToCString(), row->GetValueStr(col->GetColName()->ToCString()));
+			json->ObjectAddStrOpt(sb.ToCString(), row->GetValueStr(col->GetColName()->ToCString()));
 			break;
 		case DB::DBRow::DT_DOUBLE:
 			json->ObjectAddFloat64(sb.ToCString(), row->GetValueDouble(col->GetColName()->ToCString()));
@@ -40,12 +41,12 @@ void Net::WebServer::RESTfulHandler::BuildJSON(NN<Text::JSONBuilder> json, NN<DB
 			ts = row->GetValueDate(col->GetColName()->ToCString());
 			if (!ts.IsNull())
 			{
-				ts.ToString(sbuff, "yyyy-MM-ddTHH:mm:ss.fffzzzz");
-				json->ObjectAddStrUTF8(sb.ToCString(), sbuff);
+				sptr = ts.ToString(sbuff, "yyyy-MM-ddTHH:mm:ss.fffzzzz");
+				json->ObjectAddStr(sb.ToCString(), CSTRZP(sbuff, sptr));
 			}
 			else
 			{
-				json->ObjectAddStrUTF8(sb.ToCString(), nullptr);
+				json->ObjectAddStrOpt(sb.ToCString(), nullptr);
 			}
 			break;
 		case DB::DBRow::DT_VECTOR:

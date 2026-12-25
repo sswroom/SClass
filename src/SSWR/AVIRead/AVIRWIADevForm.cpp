@@ -60,8 +60,11 @@ SSWR::AVIRead::AVIRWIADevForm::AVIRWIADevForm(Optional<UI::GUIClientControl> par
 	j = this->wiaMgr->GetDeviceCount();
 	while (i < j)
 	{
-		UnsafeArray<const UTF8Char> name = this->wiaMgr->GetDeviceName(i).Or(U8STR(""));
-		this->lbDevice->AddItem({name, Text::StrCharCnt(name)}, (void*)i);
+		NN<Text::String> name;
+		if (this->wiaMgr->GetDeviceName(i).SetTo(name))
+		{
+			this->lbDevice->AddItem(name, (void*)i);
+		}
 		i++;
 	}
 }

@@ -1,6 +1,5 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
-#include "Data/ArrayListStrUTF8.h"
 #include "DB/DBExporter.h"
 #include "DB/DBReader.h"
 #include "DB/DBUtil.h"

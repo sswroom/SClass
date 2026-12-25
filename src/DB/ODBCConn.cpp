@@ -360,7 +360,7 @@ Bool DB::ODBCConn::Connect(NN<Text::String> connStr)
 	return true;
 }
 
-Bool DB::ODBCConn::Connect(Text::CStringNN connStr)
+Bool DB::ODBCConn::Connect(Text::CStringNZ connStr)
 {
 	NN<Text::String> s = Text::String::New(connStr);
 	Bool ret = this->Connect(s);
@@ -368,7 +368,7 @@ Bool DB::ODBCConn::Connect(Text::CStringNN connStr)
 	return ret;
 }
 
-DB::ODBCConn::ODBCConn(Text::CStringNN sourceName, NN<IO::LogTool> log) : DB::DBConn(sourceName)
+DB::ODBCConn::ODBCConn(Text::CStringNZ  sourceName, NN<IO::LogTool> log) : DB::DBConn(sourceName)
 {
 	connHand = 0;
 	envHand = 0;
@@ -389,7 +389,7 @@ DB::ODBCConn::ODBCConn(Text::CStringNN sourceName, NN<IO::LogTool> log) : DB::DB
 	this->axisAware = false;
 }
 
-DB::ODBCConn::ODBCConn(Text::CStringNN connStr, Text::CStringNN sourceName, NN<IO::LogTool> log) : DB::DBConn(sourceName)
+DB::ODBCConn::ODBCConn(Text::CStringNZ connStr, Text::CStringNZ sourceName, NN<IO::LogTool> log) : DB::DBConn(sourceName)
 {
 	connHand = 0;
 	envHand = 0;
@@ -433,7 +433,7 @@ DB::ODBCConn::ODBCConn(NN<Text::String> dsn, Optional<Text::String> uid, Optiona
 	this->Connect(this->dsn, this->uid, this->pwd, this->schema);
 }
 
-DB::ODBCConn::ODBCConn(Text::CStringNN dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log) : DB::DBConn(dsn)
+DB::ODBCConn::ODBCConn(Text::CStringNZ dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log) : DB::DBConn(dsn)
 {
 	this->log = log;
 	this->connStr = nullptr;
@@ -1262,7 +1262,7 @@ Optional<DB::DBTool> DB::ODBCConn::CreateDBTool(NN<Text::String> dsn, Optional<T
 	}
 }
 
-Optional<DB::DBTool> DB::ODBCConn::CreateDBTool(Text::CStringNN dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log, Text::CString logPrefix)
+Optional<DB::DBTool> DB::ODBCConn::CreateDBTool(Text::CStringNZ dsn, Text::CString uid, Text::CString pwd, Text::CString schema, NN<IO::LogTool> log, Text::CString logPrefix)
 {
 	NN<DB::ODBCConn> conn;
 	NN<DB::DBTool> db;

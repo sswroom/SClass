@@ -23,7 +23,7 @@ Bool Net::Google::GoogleFCM::SendMessage(Text::CStringNN devToken, Text::CString
 
 	Text::JSONBuilder json(Text::JSONBuilder::OT_OBJECT);
 	json.ObjectBeginArray(CSTR("registration_ids"));
-	json.ArrayAddStrUTF8(devToken.v);
+	json.ArrayAddStr(devToken);
 	json.ArrayEnd();
 	json.ObjectAddStr(CSTR("collapse_key"), CSTR("optional"));
 	json.ObjectBeginObject(CSTR("data"));

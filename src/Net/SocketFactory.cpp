@@ -67,7 +67,7 @@ Bool Net::SocketFactory::ForceDNSServer(Text::CStringNN ip)
 	return false;
 }
 
-Bool Net::SocketFactory::DNSResolveIP(Text::CStringNN host, NN<Net::SocketUtil::AddressInfo> addr)
+Bool Net::SocketFactory::DNSResolveIP(Text::CStringNZ host, NN<Net::SocketUtil::AddressInfo> addr)
 {
 	UTF8Char sbuff[256];
 
@@ -102,7 +102,7 @@ Bool Net::SocketFactory::DNSResolveIP(Text::CStringNN host, NN<Net::SocketUtil::
 	return succ;
 }
 
-UIntOS Net::SocketFactory::DNSResolveIPs(Text::CStringNN host, Data::DataArray<Net::SocketUtil::AddressInfo> addrs)
+UIntOS Net::SocketFactory::DNSResolveIPs(Text::CStringNZ host, Data::DataArray<Net::SocketUtil::AddressInfo> addrs)
 {
 	UTF8Char sbuff[256];
 
@@ -137,7 +137,7 @@ UIntOS Net::SocketFactory::DNSResolveIPs(Text::CStringNN host, Data::DataArray<N
 	return ret;
 }
 
-UInt32 Net::SocketFactory::DNSResolveIPv4(Text::CStringNN host)
+UInt32 Net::SocketFactory::DNSResolveIPv4(Text::CStringNZ host)
 {
 	Net::SocketUtil::AddressInfo addr;
 	UTF8Char sbuff[256];

@@ -1,7 +1,6 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
 #include "Data/ArrayListStringNN.h"
-#include "Data/ArrayListStrUTF8.h"
 #include "IO/FileStream.h"
 #include "IO/IniFile.h"
 #include "IO/Path.h"
@@ -229,7 +228,7 @@ Optional<IO::Registry> IO::Registry::OpenSubReg(UnsafeArray<const WChar> name)
 
 UnsafeArrayOpt<WChar> IO::Registry::GetSubReg(UnsafeArray<WChar> buff, UIntOS index)
 {
-	Data::ArrayListStrUTF8 names;
+	Data::ArrayListStringNN names;
 	Data::ArrayListStringNN cateList;
 	Sync::MutexUsage mutUsage(this->clsData->reg->mut);
 	NN<IO::ConfigFile> cfg;
@@ -259,7 +258,7 @@ UnsafeArrayOpt<WChar> IO::Registry::GetSubReg(UnsafeArray<WChar> buff, UIntOS in
 			{
 				sbSubReg.AppendC(&cate->v[thisCateLen + 1], cate->leng - thisCateLen - 1);
 			}
-			if (names.SortedIndexOf(sbSubReg.ToString()) < 0)
+			if (names.SortedIndexOfC(sbSubReg.ToCString()) < 0)
 			{
 				if (names.GetCount() == index)
 				{
@@ -268,12 +267,12 @@ UnsafeArrayOpt<WChar> IO::Registry::GetSubReg(UnsafeArray<WChar> buff, UIntOS in
 				}
 				else
 				{
-					names.SortedInsert(Text::StrCopyNewC(sbSubReg.ToString(), sbSubReg.GetLength()).Ptr());
+					names.SortedInsert(Text::String::New(sbSubReg.ToCString()));
 				}
 			}
 		}
 	}
-	names.DeleteAll();
+	names.FreeAll();
 	return ret;
 }
 

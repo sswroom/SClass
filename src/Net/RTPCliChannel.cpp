@@ -564,14 +564,13 @@ Bool Net::RTPCliChannel::SetPayloadFormat(Int32 payloadType, UnsafeArray<const U
 	return false;
 }
 
-NN<Net::RTPCliChannel> Net::RTPCliChannel::CreateChannel(NN<Net::SocketFactory> sockf, NN<Data::ArrayListStrUTF8> sdpDesc, Text::CStringNN ctrlURL, NN<Net::RTPController> playCtrl, NN<IO::LogTool> log)
+NN<Net::RTPCliChannel> Net::RTPCliChannel::CreateChannel(NN<Net::SocketFactory> sockf, NN<Data::ArrayListStringNN> sdpDesc, Text::CStringNN ctrlURL, NN<Net::RTPController> playCtrl, NN<IO::LogTool> log)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	Text::PString sarr[5];
 	NN<Net::RTPCliChannel> ch;
-	UnsafeArray<const UTF8Char> desc;
-	UIntOS descLen;
+	NN<Text::String> desc;
 	NEW_CLASSNN(ch, Net::RTPCliChannel(sockf, 0, log));
 	ch->SetPlayControl(playCtrl->Clone());
 	Bool ctrlFound = false;
@@ -582,36 +581,35 @@ NN<Net::RTPCliChannel> Net::RTPCliChannel::CreateChannel(NN<Net::SocketFactory> 
 	UIntOS j = sdpDesc->GetCount();
 	while (i < j)
 	{
-		desc = sdpDesc->GetItem(i).Or(U8STR(""));
-		descLen = Text::StrCharCnt(desc);
-		if (Text::StrStartsWithC(desc, descLen, UTF8STRC("m=")))
+		desc = sdpDesc->GetItemNoCheck(i);
+		if (desc->StartsWith(UTF8STRC("m=")))
 		{
-			if (Text::StrStartsWithC(desc, descLen, UTF8STRC("m=video ")))
+			if (desc->StartsWith(UTF8STRC("m=video ")))
 			{
 				ch->SetMediaType(Media::MEDIA_TYPE_VIDEO);
 			}
-			else if (Text::StrStartsWithC(desc, descLen, UTF8STRC("m=audio ")))
+			else if (desc->StartsWith(UTF8STRC("m=audio ")))
 			{
 				ch->SetMediaType(Media::MEDIA_TYPE_AUDIO);
 			}
 		}
-		else if (Text::StrStartsWithC(desc, descLen, UTF8STRC("a=control:")))
+		else if (desc->StartsWith(UTF8STRC("a=control:")))
 		{
 			ctrlFound = true;
-			if (Text::StrIndexOfC(&desc[10], descLen - 10, UTF8STRC("://")) != INVALID_INDEX)
+			if (desc->IndexOf(UTF8STRC("://"), 10) != INVALID_INDEX)
 			{
-				ch->SetControlURL({&desc[10], descLen - 10});
+				ch->SetControlURL(desc->ToCString().Substring(10));
 			}
 			else
 			{
 				sptr = Text::StrConcatC(ctrlURL.ConcatTo(sbuff), UTF8STRC("/"));
-				sptr = Text::URLString::AppendURLPath(sbuff, sptr, Text::CStringNN(&desc[10], descLen - 10)).Or(sbuff);
+				sptr = Text::URLString::AppendURLPath(sbuff, sptr, desc->ToCString().Substring(10)).Or(sbuff);
 				ch->SetControlURL(CSTRZP(sbuff, sptr));
 			}
 		}
-		else if (Text::StrStartsWithC(desc, descLen, UTF8STRC("a=rtpmap:")))
+		else if (desc->StartsWith(UTF8STRC("a=rtpmap:")))
 		{
-			sptr = Text::StrConcatC(sbuff, &desc[9], descLen - 9);
+			sptr = Text::StrConcatC(sbuff, &desc->v[9], desc->leng - 9);
 			if (Text::StrSplitP(sarr, 3, {sbuff, (UIntOS)(sptr - sbuff)}, ' ') == 2)
 			{
 				payloadType = Text::StrToInt32(sarr[0].v);
@@ -630,9 +628,9 @@ NN<Net::RTPCliChannel> Net::RTPCliChannel::CreateChannel(NN<Net::SocketFactory> 
 				}
 			}
 		}
-		else if (Text::StrStartsWithC(desc, descLen, UTF8STRC("a=fmtp:")))
+		else if (desc->StartsWith(UTF8STRC("a=fmtp:")))
 		{
-			sptr = Text::StrConcatC(sbuff, &desc[7], descLen - 7);
+			sptr = Text::StrConcatC(sbuff, &desc->v[7], desc->leng - 7);
 			if (Text::StrSplitP(sarr, 2, {sbuff, (UIntOS)(sptr - sbuff)}, ' ') == 2)
 			{
 				payloadType = Text::StrToInt32(sarr[0].v);

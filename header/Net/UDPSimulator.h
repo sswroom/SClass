@@ -18,7 +18,7 @@ namespace Net
 		AnyType userObj;
 
 	public:
-		UDPSimulator(Text::CStringNN logFileName, Text::CStringNN rawFileName, UDPPacketHdlr hdlr, AnyType userObj);
+		UDPSimulator(Text::CStringNZ logFileName, Text::CStringNZ rawFileName, UDPPacketHdlr hdlr, AnyType userObj);
 		~UDPSimulator();
 
 		void Run();

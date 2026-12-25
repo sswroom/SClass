@@ -1,7 +1,6 @@
 #ifndef _SM_SSWR_AVIREAD_AVIRGISSEARCHFORM
 #define _SM_SSWR_AVIREAD_AVIRGISSEARCHFORM
 #include "Data/ArrayListInt32.h"
-#include "Data/ArrayListStrUTF8.h"
 #include "Map/MapDrawLayer.h"
 #include "SSWR/AVIRead/AVIRCore.h"
 #include "SSWR/AVIRead/AVIRMapNavigator.h"

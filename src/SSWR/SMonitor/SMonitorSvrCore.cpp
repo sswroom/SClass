@@ -1955,7 +1955,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReading(Int64 cliId, UInt32 index
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update device set readingNames = "));
-		sql.AppendStrUTF8(sb.ToString());
+		sql.AppendStrC(sb.ToCString());
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt64(dev->cliId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
