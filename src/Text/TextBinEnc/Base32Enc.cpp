@@ -104,13 +104,15 @@ UIntOS Text::TextBinEnc::Base32Enc::EncodeBin(NN<Text::StringBuilderUTF8> sb, Un
 	return outSize;
 }
 
-UIntOS Text::TextBinEnc::Base32Enc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::Base32Enc::CalcBinSize(Text::CStringNZ str) const
 {
 	UIntOS cnt = 0;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> sbuff = str.v;
-	while ((c = *sbuff++) != 0)
+	UIntOS len = str.leng;
+	while (len-- > 0)
 	{
+		c = *sbuff++;
 		if (c < 0x80 && decArr[c] != 0xff)
 		{
 			cnt++;
@@ -133,7 +135,7 @@ UIntOS Text::TextBinEnc::Base32Enc::CalcBinSize(const WChar *sbuff) const
 	return cnt * 5 / 8;
 }
 
-UIntOS Text::TextBinEnc::Base32Enc::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::Base32Enc::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	UIntOS decSize = 0;
 	UInt8 b = 0;
@@ -141,8 +143,10 @@ UIntOS Text::TextBinEnc::Base32Enc::DecodeBin(Text::CStringNN str, UnsafeArray<U
 	UInt8 code;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> b64Str = str.v;
-	while ((c = *b64Str++) != 0)
+	UIntOS len = str.leng;
+	while (len-- > 0)
 	{
+		c = *b64Str++;
 		if (c < 0x80)
 		{
 			code = decArr[c];
@@ -204,7 +208,7 @@ UIntOS Text::TextBinEnc::Base32Enc::DecodeBin(Text::CStringNN str, UnsafeArray<U
 	return decSize;
 }
 
-Text::CStringNN Text::TextBinEnc::Base32Enc::GetName() const
+Text::CStringZ Text::TextBinEnc::Base32Enc::GetName() const
 {
 	return CSTR("Base32");
 }

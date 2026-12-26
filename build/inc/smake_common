@@ -73,6 +73,7 @@ test:
 @TestMDTableBuilder
 @TestMyString
 @TestPunycode
+@TestTextBinEnc
 @TestStrCompareICase
 @TestStrConcat
 @TestStrConcatF
@@ -1328,6 +1329,9 @@ TestStrToDoubleSpeed:
 TestPunycode:
 @TestPunycode.o
 @ConsoleStartup.o
+TestTextBinEnc:
+@TestTextBinEnc.o
+@ConsoleStartup.o
 TestStrCompareICase:
 @TestStrCompareICase.o
 @ConsoleStartup.o
@@ -1788,6 +1792,7 @@ TestStrToDoubleSpeed.o: ../../main/Test/Text/TestStrToDoubleSpeed.cpp
 TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
 TestMDTableBuilder.o: ../../main/Test/Text/TestMDTableBuilder.cpp
 TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp
+TestTextBinEnc.o: ../../main/Test/Text/TestTextBinEnc.cpp
 TestStrCompareICase.o: ../../main/Test/Text/TestStrCompareICase.cpp
 TestStrCompareSpeed.o: ../../main/Test/Text/TestStrCompareSpeed.cpp
 TestStrConcat.o: ../../main/Test/Text/TestStrConcat.cpp

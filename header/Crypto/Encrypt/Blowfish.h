@@ -37,7 +37,7 @@ namespace Crypto
 			virtual UIntOS DecryptBlock(UnsafeArray<const UInt8> inBlock, UnsafeArray<UInt8> outBlock) const;
 
 			void SetKey(UnsafeArray<const UInt8> key, UIntOS keySize);
-			void EksBlowfishSetup(UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNN password);
+			void EksBlowfishSetup(UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNZ password);
 			void EncryptBlk(UnsafeArray<UInt32> lr);
 		};
 	}

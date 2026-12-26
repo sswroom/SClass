@@ -234,7 +234,7 @@ Bool Text::StringTool::IsInteger(UnsafeArray<const UTF8Char> s)
 	return IsUInteger(s);
 }
 
-Bool Text::StringTool::IsHKID(Text::CStringNN hkid)
+Bool Text::StringTool::IsHKID(Text::CStringNZ hkid)
 {
 	UTF8Char sbuff[9];
 	UIntOS idLen;

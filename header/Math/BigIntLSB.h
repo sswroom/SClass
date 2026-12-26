@@ -14,7 +14,7 @@ namespace Math
 
 	public:
 		BigIntLSB(UIntOS valSize);
-		BigIntLSB(UIntOS valSize, Text::CStringNN val);
+		BigIntLSB(UIntOS valSize, Text::CStringNZ val);
 		BigIntLSB(UIntOS valSize, UnsafeArray<const UInt8> val);
 		~BigIntLSB();
 
@@ -35,7 +35,8 @@ namespace Math
 		void AssignU32(UInt32 val);
 		void AssignI64(Int64 val);
 		void AssignU64(UInt64 val);
-		void AssignStr(UnsafeArray<const UTF8Char> val);
+		void AssignStr(Text::CStringNZ val);
+		void AssignStrZ(UnsafeArray<const UTF8Char> val);
 		void AssignBI(NN<const BigIntLSB> val);
 		void Neg();
 		void AndBI(NN<const BigIntLSB> val);
@@ -49,7 +50,7 @@ namespace Math
 		UInt32 operator =(UInt32 val);
 		Int64 operator =(Int64 val);
 		UInt64 operator =(UInt64 val);
-		NN<BigIntLSB> operator =(Text::CStringNN val);
+		NN<BigIntLSB> operator =(Text::CStringNZ val);
 		NN<BigIntLSB> operator =(NN<const BigIntLSB> val);
 		NN<BigIntLSB> operator +=(NN<BigIntLSB> val);
 		NN<BigIntLSB> operator ^=(NN<const BigIntLSB> val);

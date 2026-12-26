@@ -29,18 +29,18 @@ UIntOS Text::TextBinEnc::UTF8LCaseTextBinEnc::EncodeBin(NN<Text::StringBuilderUT
 	return buffSize;
 }
 
-UIntOS Text::TextBinEnc::UTF8LCaseTextBinEnc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::UTF8LCaseTextBinEnc::CalcBinSize(Text::CStringNZ str) const
 {
 	return str.leng;
 }
 
-UIntOS Text::TextBinEnc::UTF8LCaseTextBinEnc::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::UTF8LCaseTextBinEnc::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	MemCopyNO(dataBuff.Ptr(), str.v.Ptr(), str.leng);
 	return str.leng;
 }
 
-Text::CStringNN Text::TextBinEnc::UTF8LCaseTextBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::UTF8LCaseTextBinEnc::GetName() const
 {
 	return CSTR("UTF-8 LCase Text");
 }

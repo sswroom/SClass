@@ -5,7 +5,7 @@
 #include "Core/ByteTool_C.h"
 #include "Data/RandomBytesGenerator.h"
 
-void Crypto::Hash::Bcrypt::CalcHash(UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNN password, UnsafeArray<UInt8> hashBuff) const
+void Crypto::Hash::Bcrypt::CalcHash(UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNZ password, UnsafeArray<UInt8> hashBuff) const
 {
 	Crypto::Encrypt::Blowfish bf;
 	bf.EksBlowfishSetup(cost, salt, password);
@@ -41,7 +41,7 @@ Crypto::Hash::Bcrypt::~Bcrypt()
 {
 }
 
-Bool Crypto::Hash::Bcrypt::Matches(Text::CStringNN hash, Text::CStringNN password) const
+Bool Crypto::Hash::Bcrypt::Matches(Text::CStringNZ hash, Text::CStringNZ password) const
 {
 	if (hash.v[0] != '$' || hash.leng > 63)
 	{
@@ -61,8 +61,8 @@ Bool Crypto::Hash::Bcrypt::Matches(Text::CStringNN hash, Text::CStringNN passwor
 		UInt8 salt[16];
 		UInt8 hashCTxt[24];
 		UInt8 myCTxt[24];
-		this->radix64.DecodeBin(Text::CStringNN(sarr[2].v, 22), salt);
-		this->radix64.DecodeBin(Text::CStringNN(sarr[2].v + 22, 31), hashCTxt);
+		this->radix64.DecodeBin(Text::CStringNZ(sarr[2].v, 22), salt);
+		this->radix64.DecodeBin(Text::CStringNZ(sarr[2].v + 22, 31), hashCTxt);
 		this->CalcHash(Text::StrToUInt32(sarr[1].v), salt, password, myCTxt);
 		return Data::BinTool::Equals(hashCTxt, myCTxt, 23);
 	}
@@ -72,7 +72,7 @@ Bool Crypto::Hash::Bcrypt::Matches(Text::CStringNN hash, Text::CStringNN passwor
 	}
 }
 
-Bool Crypto::Hash::Bcrypt::GenHash(NN<Text::StringBuilderUTF8> sb, UInt32 cost, Text::CStringNN password)
+Bool Crypto::Hash::Bcrypt::GenHash(NN<Text::StringBuilderUTF8> sb, UInt32 cost, Text::CStringNZ password)
 {
 	if (cost < 4 || cost > 31)
 	{
@@ -84,7 +84,7 @@ Bool Crypto::Hash::Bcrypt::GenHash(NN<Text::StringBuilderUTF8> sb, UInt32 cost, 
 	return this->GenHash(sb, cost, salt, password);
 }
 
-Bool Crypto::Hash::Bcrypt::GenHash(NN<Text::StringBuilderUTF8> sb, UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNN password) const
+Bool Crypto::Hash::Bcrypt::GenHash(NN<Text::StringBuilderUTF8> sb, UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNZ password) const
 {
 	if (cost < 4 || cost > 31)
 	{

@@ -9,8 +9,8 @@ namespace Net
 	public:
 		virtual ~MQTTClient() {};
 
-		virtual Bool Subscribe(Text::CStringNN topic) = 0;
-		virtual Bool Publish(Text::CStringNN topic, Text::CStringNN message, Bool dup, UInt8 qos, Bool retain) = 0;
+		virtual Bool Subscribe(Text::CStringNZ topic) = 0;
+		virtual Bool Publish(Text::CStringNZ topic, Text::CStringNZ message, Bool dup, UInt8 qos, Bool retain) = 0;
 	};
 }
 #endif

@@ -951,14 +951,14 @@ void SSWR::SMonitor::SMonitorSvrCore::LoadData()
 			user->userId = r->GetInt32(0);
 			sb.ClearStr();
 			r->GetStr(1, sb);
-			user->userName = Text::StrCopyNew(sb.ToString()).Ptr();
+			user->userName = Text::String::New(sb.ToCString());
 			sb.ClearStr();
 			r->GetStr(2, sb);
 			sb.Hex2Bytes(user->md5Pwd);
 			user->userType = r->GetInt32(3);
 			Sync::RWMutexUsage mutUsage(this->userMut, true);
 			this->userMap.Put(user->userId, user);
-			this->userNameMap.Put(user->userName, user.Ptr());
+			this->userNameMap.Put(user->userName, user);
 			mutUsage.EndUse();
 		}
 		db->CloseReader(r);
@@ -1175,13 +1175,13 @@ Optional<DB::DBTool> SSWR::SMonitor::SMonitorSvrCore::UseDB(NN<Sync::MutexUsage>
 	return nullptr;
 }
 
-void SSWR::SMonitor::SMonitorSvrCore::UserPwdCalc(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> pwd, UInt8 *buff)
+void SSWR::SMonitor::SMonitorSvrCore::UserPwdCalc(Text::CStringNZ userName, Text::CStringNZ pwd, UInt8 *buff)
 {
 	Crypto::Hash::MD5 md5;
 	Text::StringBuilderUTF8 sb;
-	sb.AppendSlow(userName);
+	sb.Append(userName);
 	sb.AppendC(UTF8STRC(" pwd "));
-	sb.AppendSlow(pwd);
+	sb.Append(pwd);
 	md5.Calc(sb.ToString(), sb.GetLength());
 	md5.GetValue(buff);
 }
@@ -1491,7 +1491,7 @@ SSWR::SMonitor::SMonitorSvrCore::~SMonitorSvrCore()
 	while (i-- > 0)
 	{
 		user = this->userMap.GetItemNoCheck(i);
-		Text::StrDelNew(user->userName);
+		user->userName->Release();
 		user.Delete();
 	}
 
@@ -2280,19 +2280,19 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserExist()
 	return this->userMap.GetCount() > 0;
 }
 
-Bool SSWR::SMonitor::SMonitorSvrCore::UserAdd(Text::CStringNN userName, UnsafeArray<const UTF8Char> password, Int32 userType)
+Bool SSWR::SMonitor::SMonitorSvrCore::UserAdd(Text::CStringNZ userName, Text::CStringNZ password, Int32 userType)
 {
 	NN<WebUser> user;
 	Bool succ = false;
 	Sync::RWMutexUsage userMutUsage(this->userMut, true);
-	if (this->userNameMap.Get(userName.v))
+	if (this->userNameMap.GetC(userName).NotNull())
 	{
 		return false;
 	}
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
 	UInt8 pwdBuff[16];
-	this->UserPwdCalc(userName.v, password, pwdBuff);
+	this->UserPwdCalc(userName, password, pwdBuff);
 	sptr = Text::StrHexBytes(sbuff, pwdBuff, 16, 0);
 
 	Sync::MutexUsage dbMutUsage;
@@ -2311,19 +2311,19 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserAdd(Text::CStringNN userName, UnsafeAr
 		{
 			NEW_CLASSNN(user, WebUser());
 			user->userId = db->GetLastIdentity32();
-			user->userName = Text::StrCopyNewC(userName.v, userName.leng).Ptr();
+			user->userName = Text::String::New(userName);
 			MemCopyNO(user->md5Pwd, pwdBuff, 16);
 			user->userType = userType;
 
 			this->userMap.Put(user->userId, user);
-			this->userNameMap.Put(user->userName, user.Ptr());
+			this->userNameMap.Put(user->userName, user);
 			succ = true;
 		}
 	}
 	return succ;
 }
 
-Bool SSWR::SMonitor::SMonitorSvrCore::UserSetPassword(Int32 userId, UnsafeArray<const UTF8Char> password)
+Bool SSWR::SMonitor::SMonitorSvrCore::UserSetPassword(Int32 userId, Text::CStringNZ password)
 {
 	NN<WebUser> user;
 	Bool succ = false;
@@ -2337,7 +2337,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserSetPassword(Int32 userId, UnsafeArray<
 	UnsafeArray<UTF8Char> sptr;
 	UInt8 pwdBuff[16];
 	userMutUsage.ReplaceMutex(user->mut, false);
-	this->UserPwdCalc(user->userName, password, pwdBuff);
+	this->UserPwdCalc(user->userName->ToCString(), password, pwdBuff);
 	sptr = Text::StrHexBytes(sbuff, pwdBuff, 16, 0);
 	userMutUsage.EndUse();
 
@@ -2361,13 +2361,12 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserSetPassword(Int32 userId, UnsafeArray<
 	return succ;
 }
 
-Optional<SSWR::SMonitor::SMonitorCore::LoginInfo> SSWR::SMonitor::SMonitorSvrCore::UserLogin(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> password)
+Optional<SSWR::SMonitor::SMonitorCore::LoginInfo> SSWR::SMonitor::SMonitorSvrCore::UserLogin(Text::CStringNZ userName, Text::CStringNZ password)
 {
-	WebUser *user;
+	NN<WebUser> user;
 	NN<SSWR::SMonitor::SMonitorCore::LoginInfo> login;
 	Sync::RWMutexUsage mutUsage(this->userMut, false);
-	user = this->userNameMap.Get(userName);
-	if (user)
+	if (this->userNameMap.GetC(userName).SetTo(user))
 	{
 		Bool eq = true;
 		IntOS i;

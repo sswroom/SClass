@@ -36,7 +36,7 @@ UIntOS Text::TextBinEnc::QuotedPrintableEnc::EncodeBin(NN<Text::StringBuilderUTF
 			}
 			else
 			{
-				if (dataBuff[0] == 13 || dataBuff[0] == 10)
+				if (buffSize > 0 && (dataBuff[0] == 13 || dataBuff[0] == 10))
 				{
 					sbuff[lineCnt] = b;
 					lineCnt++;
@@ -64,7 +64,7 @@ UIntOS Text::TextBinEnc::QuotedPrintableEnc::EncodeBin(NN<Text::StringBuilderUTF
 			}
 			else
 			{
-				if (dataBuff[0] == 13 || dataBuff[0] == 10)
+				if (buffSize > 0 && (dataBuff[0] == 13 || dataBuff[0] == 10))
 				{
 					sbuff[lineCnt] = '=';
 					Text::StrHexByte(&sbuff[lineCnt + 1], b);
@@ -94,26 +94,31 @@ UIntOS Text::TextBinEnc::QuotedPrintableEnc::EncodeBin(NN<Text::StringBuilderUTF
 	return retCnt;
 }
 
-UIntOS Text::TextBinEnc::QuotedPrintableEnc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::QuotedPrintableEnc::CalcBinSize(Text::CStringNZ str) const
 {
 	UIntOS cnt = 0;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> sbuff = str.v;
-	while ((c = *sbuff++) != 0)
+	UIntOS len = str.leng;
+	while (len-- > 0)
 	{
+		c = *sbuff++;
 		if (c == '=')
 		{
-			if (sbuff[0] == '\r' && sbuff[1] == '\n')
+			if (len >= 2 && sbuff[0] == '\r' && sbuff[1] == '\n')
 			{
 				sbuff += 2;
+				len -= 2;
 			}
-			else if (sbuff[0] == '\r' || sbuff[0] == '\n')
+			else if (len >= 1 && (sbuff[0] == '\r' || sbuff[0] == '\n'))
 			{
 				sbuff += 1;
+				len -= 1;
 			}
-			else
+			else if (len >= 2)
 			{
 				sbuff += 2;
+				len -= 2;
 				cnt++;
 			}
 		}
@@ -125,7 +130,7 @@ UIntOS Text::TextBinEnc::QuotedPrintableEnc::CalcBinSize(Text::CStringNN str) co
 	return cnt;
 }
 
-UIntOS Text::TextBinEnc::QuotedPrintableEnc::DecodeBin(Text::CStringNN s, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::QuotedPrintableEnc::DecodeBin(Text::CStringNZ s, UnsafeArray<UInt8> dataBuff) const
 {
 	UIntOS cnt = 0;
 	UTF8Char c;
@@ -163,7 +168,7 @@ UIntOS Text::TextBinEnc::QuotedPrintableEnc::DecodeBin(Text::CStringNN s, Unsafe
 	return cnt;
 }
 
-Text::CStringNN Text::TextBinEnc::QuotedPrintableEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::QuotedPrintableEnc::GetName() const
 {
 	return CSTR("QuotedPrintable");
 }

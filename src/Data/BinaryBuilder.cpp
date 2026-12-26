@@ -50,37 +50,43 @@ void Data::BinaryBuilder::AppendF64(Double val)
 	this->mstm.Write(Data::ByteArrayR(buff, 8));
 }
 
-void Data::BinaryBuilder::AppendStr(Text::CString s)
+void Data::BinaryBuilder::AppendStr(Text::CStringNZ s)
 {
 	UInt8 buff[6];
-	Text::CStringNN nns;
-	if (!s.SetTo(nns))
+	if (s.leng < 65534)
 	{
-		WriteLInt32(buff, -1);
+		WriteLInt16(buff, s.leng);
 		this->mstm.Write(Data::ByteArrayR(buff, 2));
-		return;
-	}
-	if (nns.leng < 65534)
-	{
-		WriteLInt16(buff, nns.leng);
-		this->mstm.Write(Data::ByteArrayR(buff, 2));
-		if (nns.leng > 0)
+		if (s.leng > 0)
 		{
-			this->mstm.Write(nns.ToByteArray());
+			this->mstm.Write(s.ToByteArray());
 		}
 	}
 	else
 	{
 		WriteLInt16(buff, -2);
-		WriteLInt32(&buff[2], (Int32)(nns.leng - 65534));
+		WriteLInt32(&buff[2], (Int32)(s.leng - 65534));
 		this->mstm.Write(Data::ByteArrayR(buff, 6));
-		this->mstm.Write(nns.ToByteArray());
+		this->mstm.Write(s.ToByteArray());
 	}
+}
+
+void Data::BinaryBuilder::AppendStrOptC(Text::CStringOptNZ s)
+{
+	UInt8 buff[6];
+	Text::CStringNZ nns;
+	if (!s.SetTo(nns))
+	{
+		WriteLInt16(buff, -1);
+		this->mstm.Write(Data::ByteArrayR(buff, 2));
+		return;
+	}
+	AppendStr(nns);
 }
 
 void Data::BinaryBuilder::AppendStrOpt(Optional<Text::String> s)
 {
-	this->AppendStr(OPTSTR_CSTR(s));
+	this->AppendStrOptC(OPTSTR_CSTR(s));
 }
 
 void Data::BinaryBuilder::AppendChar(UTF8Char c)

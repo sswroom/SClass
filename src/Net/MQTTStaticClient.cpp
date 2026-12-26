@@ -171,7 +171,7 @@ Net::MQTTStaticClient::MQTTStaticClient(NN<Net::TCPClientFactory> clif, Net::MQT
 	this->Init(clif, hdlr, userObj, errLog);
 }
 
-Net::MQTTStaticClient::MQTTStaticClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, Text::CString username, Text::CString password, Bool webSocket, Net::MQTTConn::PublishMessageHdlr hdlr, AnyType userObj, UInt16 kaSeconds, Optional<IO::Writer> errLog) : kaThread(KAThread, this, CSTR("MQTTStaticCliKA"))
+Net::MQTTStaticClient::MQTTStaticClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ host, UInt16 port, Text::CString username, Text::CString password, Bool webSocket, Net::MQTTConn::PublishMessageHdlr hdlr, AnyType userObj, UInt16 kaSeconds, Optional<IO::Writer> errLog) : kaThread(KAThread, this, CSTR("MQTTStaticCliKA"))
 {
 	this->Init(clif, hdlr, userObj, errLog);
 	this->ssl = ssl;
@@ -215,7 +215,7 @@ void Net::MQTTStaticClient::HandlePublishMessage(Net::MQTTConn::PublishMessageHd
 	this->hdlrList.Add({hdlr, hdlrObj});
 }
 
-Bool Net::MQTTStaticClient::Subscribe(Text::CStringNN topic)
+Bool Net::MQTTStaticClient::Subscribe(Text::CStringNZ topic)
 {
 	Sync::MutexUsage mutUsage(this->topicMut);
 	NN<Net::MQTTConn> conn;
@@ -233,7 +233,7 @@ Bool Net::MQTTStaticClient::Subscribe(Text::CStringNN topic)
 	return false;
 }
 
-Bool Net::MQTTStaticClient::Publish(Text::CStringNN topic, Text::CStringNN message, Bool dup, UInt8 qos, Bool retain)
+Bool Net::MQTTStaticClient::Publish(Text::CStringNZ topic, Text::CStringNZ message, Bool dup, UInt8 qos, Bool retain)
 {
 	Sync::MutexUsage mutUsage(this->connMut);
 	NN<Net::MQTTConn> conn;

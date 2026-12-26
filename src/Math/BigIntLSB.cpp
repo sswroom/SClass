@@ -18,7 +18,7 @@ Math::BigIntLSB::BigIntLSB(UIntOS valSize)
 	this->tmpArr = MemAllocAArr(UIntOS, this->valCnt);
 }
 
-Math::BigIntLSB::BigIntLSB(UIntOS valSize, Text::CStringNN val)
+Math::BigIntLSB::BigIntLSB(UIntOS valSize, Text::CStringNZ val)
 {
 	if (valSize & 15)
 	{
@@ -29,7 +29,7 @@ Math::BigIntLSB::BigIntLSB(UIntOS valSize, Text::CStringNN val)
 	this->valCnt = valSize / sizeof(UIntOS);
 	this->valArr = MemAllocAArr(UIntOS, this->valCnt);
 	this->tmpArr = MemAllocAArr(UIntOS, this->valCnt);
-	this->AssignStr(val.v);
+	this->AssignStr(val);
 }
 
 Math::BigIntLSB::BigIntLSB(UIntOS valSize, UnsafeArray<const UInt8> val)
@@ -254,9 +254,14 @@ void Math::BigIntLSB::AssignU64(UInt64 val)
 #endif
 }
 
-void Math::BigIntLSB::AssignStr(UnsafeArray<const UTF8Char> val)
+void Math::BigIntLSB::AssignStr(Text::CStringNZ val)
 {
 	BigIntUtil::LSBAssignStr(this->valArr, this->valCnt, val);
+}
+
+void Math::BigIntLSB::AssignStrZ(UnsafeArray<const UTF8Char> val)
+{
+	BigIntUtil::LSBAssignStrZ(this->valArr, this->valCnt, val);
 }
 
 void Math::BigIntLSB::AssignBI(NN<const BigIntLSB> val)
@@ -350,9 +355,9 @@ UInt64 Math::BigIntLSB::operator =(UInt64 val)
 	return val;
 }
 
-NN<Math::BigIntLSB> Math::BigIntLSB::operator =(Text::CStringNN val)
+NN<Math::BigIntLSB> Math::BigIntLSB::operator =(Text::CStringNZ val)
 {
-	this->AssignStr(val.v);
+	this->AssignStr(val);
 	return *this;
 }
 

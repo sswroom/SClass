@@ -17,13 +17,15 @@ UIntOS Text::TextBinEnc::HexTextBinEnc::EncodeBin(NN<Text::StringBuilderUTF8> sb
 	return sb->GetCharCnt() - size;
 }
 
-UIntOS Text::TextBinEnc::HexTextBinEnc::CalcBinSize(Text::CStringNN s) const
+UIntOS Text::TextBinEnc::HexTextBinEnc::CalcBinSize(Text::CStringNZ s) const
 {
 	UIntOS cnt = 0;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> str = s.v;
-	while ((c = *str++) != 0)
+	UIntOS len = s.leng;
+	while (len-- > 0)
 	{
+		c = *str++;
 		if (c >= '0' && c <= '9')
 		{
 			cnt++;
@@ -40,15 +42,17 @@ UIntOS Text::TextBinEnc::HexTextBinEnc::CalcBinSize(Text::CStringNN s) const
 	return cnt >> 1;
 }
 
-UIntOS Text::TextBinEnc::HexTextBinEnc::DecodeBin(Text::CStringNN s, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::HexTextBinEnc::DecodeBin(Text::CStringNZ s, UnsafeArray<UInt8> dataBuff) const
 {
 	UIntOS cnt = 0;
 	UTF8Char c;
 	UInt8 b = 0;
 	Bool exist = false;
 	UnsafeArray<const UTF8Char> str = s.v;
-	while ((c = *str++) != 0)
+	UIntOS len = s.leng;
+	while (len-- > 0)
 	{
+		c = *str++;
 		if (c >= '0' && c <= '9')
 		{
 			b = (UInt8)(b | (c - 0x30));
@@ -81,7 +85,7 @@ UIntOS Text::TextBinEnc::HexTextBinEnc::DecodeBin(Text::CStringNN s, UnsafeArray
 	return cnt;
 }
 
-Text::CStringNN Text::TextBinEnc::HexTextBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::HexTextBinEnc::GetName() const
 {
 	return CSTR("Hex");
 }

@@ -10,7 +10,7 @@ Text::TextBinEnc::UTF8TextBinEnc::~UTF8TextBinEnc()
 {
 }
 
-Text::CStringNN Text::TextBinEnc::UTF8TextBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::UTF8TextBinEnc::GetName() const
 {
 	return CSTR("UTF-8 Text");
 }

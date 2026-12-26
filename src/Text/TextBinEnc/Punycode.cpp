@@ -158,7 +158,7 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Encode(UnsafeArray<UTF8Char> b
 UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Decode(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> strToDec, UIntOS strLen)
 {
 	UTF8Char c;
-	UTF32Char tmpBuff[128];
+	UnsafeArray<UTF32Char> tmpBuff = MemAllocArr(UTF32Char, strLen + 1);
 	while (strLen > 0)
 	{
 		if (strLen >= 4 && (strToDec[0] == 'X' || strToDec[0] == 'x') && (strToDec[1] == 'n' || strToDec[1] == 'N') && strToDec[2] == '-' && strToDec[3] == '-')
@@ -215,7 +215,7 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Decode(UnsafeArray<UTF8Char> b
 				UIntOS oldi = i;
 				UIntOS w = 1;
 				UIntOS k = BASE; //base;
-				while (true)
+				while (strToDec < sptrEnd)
 				{
 					c = *strToDec;
 					if (c >= 'a' && c <= 'z')
@@ -273,6 +273,7 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::Punycode::Decode(UnsafeArray<UTF8Char> b
 		}
 	}
 	*buff = 0;
+	MemFreeArr(tmpBuff);
 	return buff;
 }
 
@@ -290,13 +291,15 @@ UIntOS Text::TextBinEnc::Punycode::EncodeBin(NN<Text::StringBuilderUTF8> sb, Uns
 	return buffSize;
 }
 
-UIntOS Text::TextBinEnc::Punycode::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::Punycode::CalcBinSize(Text::CStringNZ str) const
 {
-	UTF8Char buff[256];
-	return (UIntOS)(Decode(buff, str.v, str.leng) - buff);
+	UnsafeArray<UTF8Char> buff = MemAllocArr(UTF8Char, str.leng * 6 + 1);
+	UIntOS size = (UIntOS)(Decode(buff, str.v, str.leng) - buff);
+	MemFreeArr(buff);
+	return size;
 }
 
-UIntOS Text::TextBinEnc::Punycode::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::Punycode::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	return (UIntOS)(Decode(dataBuff, str.v, str.leng) - dataBuff);
 }

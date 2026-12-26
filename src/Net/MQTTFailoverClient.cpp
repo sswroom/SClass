@@ -6,7 +6,7 @@ void __stdcall Net::MQTTFailoverClient::FreeClient(NN<ClientInfo> cliInfo)
 	MemFreeNN(cliInfo);
 }
 
-void __stdcall Net::MQTTFailoverClient::OnMessage(AnyType userObj, Text::CStringNN topic, const Data::ByteArrayR &buff)
+void __stdcall Net::MQTTFailoverClient::OnMessage(AnyType userObj, Text::CStringZ topic, const Data::ByteArrayR &buff)
 {
 	NN<ClientInfo> cliInfo = userObj.GetNN<ClientInfo>();
 	if (cliInfo->me->foHdlr.GetCurrChannel() == cliInfo->client)
@@ -33,7 +33,7 @@ Net::MQTTFailoverClient::~MQTTFailoverClient()
 	this->cliList.FreeAll(FreeClient);
 }
 
-void Net::MQTTFailoverClient::AddClient(Text::CStringNN host, UInt16 port, Text::CString username, Text::CString password, Bool webSocket)
+void Net::MQTTFailoverClient::AddClient(Text::CStringNZ host, UInt16 port, Text::CString username, Text::CString password, Bool webSocket)
 {
 	NN<ClientInfo> cliInfo = MemAllocNN(ClientInfo);
 	cliInfo->me = this;
@@ -48,7 +48,7 @@ void Net::MQTTFailoverClient::HandlePublishMessage(Net::MQTTConn::PublishMessage
 	this->hdlrList.Add({hdlr, hdlrObj});
 }
 
-Bool Net::MQTTFailoverClient::Subscribe(Text::CStringNN topic)
+Bool Net::MQTTFailoverClient::Subscribe(Text::CStringNZ topic)
 {
 	Data::ArrayListNN<Net::MQTTStaticClient> cliList;
 	this->foHdlr.GetAllChannels(cliList);
@@ -60,7 +60,7 @@ Bool Net::MQTTFailoverClient::Subscribe(Text::CStringNN topic)
 	return true;
 }
 
-Bool Net::MQTTFailoverClient::Publish(Text::CStringNN topic, Text::CStringNN message, Bool dup, UInt8 qos, Bool retain)
+Bool Net::MQTTFailoverClient::Publish(Text::CStringNZ topic, Text::CStringNZ message, Bool dup, UInt8 qos, Bool retain)
 {
 	NN<Net::MQTTStaticClient> cli;
 	if (!this->foHdlr.GetCurrChannel().SetTo(cli))

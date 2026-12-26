@@ -309,6 +309,7 @@ namespace Text
 	FORCEINLINE UIntOS StrWChar_UTF8Cnt(UnsafeArray<const WChar> stri) { return StrUTF16_UTF8Cnt(stri); }
 #endif
 	UnsafeArray<const UTF8Char> StrReadChar(UnsafeArray<const UTF8Char> sptr, OutParam<UTF32Char> outChar);
+	UnsafeArrayOpt<const UTF8Char> StrReadChar(UnsafeArray<const UTF8Char> sptr, UnsafeArray<const UTF8Char> endPtr, OutParam<UTF32Char> outChar);
 	UnsafeArray<const UTF16Char> StrReadChar(UnsafeArray<const UTF16Char> sptr, OutParam<UTF32Char> outChar);
 	UnsafeArray<const UTF32Char> StrReadChar(UnsafeArray<const UTF32Char> sptr, OutParam<UTF32Char> outChar);
 	UnsafeArray<UTF8Char> StrWriteChar(UnsafeArray<UTF8Char> sptr, UTF32Char c);

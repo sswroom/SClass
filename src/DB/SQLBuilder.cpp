@@ -90,7 +90,7 @@ void DB::SQLBuilder::AppendStrOpt(Optional<Text::String> val)
 	this->sb.SetEndPtr(DB::DBUtil::SDBStrOpt(this->sb.GetEndPtr(), OPTSTR_CSTR(val), this->sqlType));
 }
 
-void DB::SQLBuilder::AppendStrOptC(Text::CString val)
+void DB::SQLBuilder::AppendStrOptC(Text::CStringOptNZ val)
 {
 	this->sb.AllocLeng(DB::DBUtil::SDBStrOptLeng(val, this->sqlType));
 	this->sb.SetEndPtr(DB::DBUtil::SDBStrOpt(this->sb.GetEndPtr(), val, this->sqlType));

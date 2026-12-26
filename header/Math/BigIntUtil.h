@@ -1,5 +1,6 @@
 #ifndef _SM_MATH_BIGINTUTIL
 #define _SM_MATH_BIGINTUTIL
+#include "Text/CString.h"
 namespace Math
 {
 	class BigIntUtil
@@ -17,7 +18,8 @@ namespace Math
 		static UIntOS LSBDivUOS(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, UIntOS val); //return remainder
 		static void LSBAssignI(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, IntOS val);
 		static void LSBAssignU(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, UIntOS val);
-		static void LSBAssignStr(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, UnsafeArray<const UTF8Char> val);
+		static void LSBAssignStr(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, Text::CStringNZ val);
+		static void LSBAssignStrZ(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, UnsafeArray<const UTF8Char> val);
 		static UnsafeArray<UTF8Char> LSBToString(UnsafeArray<UTF8Char> buff, UnsafeArray<const UIntOS> valArr, UnsafeArray<UIntOS> tmpArr, UIntOS valCnt);
 	};
 }

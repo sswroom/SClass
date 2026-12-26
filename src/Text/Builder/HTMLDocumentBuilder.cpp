@@ -42,7 +42,7 @@ Optional<Text::Builder::HTMLBodyBuilder> Text::Builder::HTMLDocumentBuilder::Sta
 	return this->bodyBuilder;
 }
 
-Text::CStringNN Text::Builder::HTMLDocumentBuilder::Build()
+Text::CStringZ Text::Builder::HTMLDocumentBuilder::Build()
 {
 	if (this->headerBuilder.NotNull())
 	{
@@ -57,7 +57,7 @@ Text::CStringNN Text::Builder::HTMLDocumentBuilder::Build()
 	return this->sb.ToCString();
 }
 
-Text::CStringNN Text::Builder::HTMLDocumentBuilder::DocTypeGetText(DocType docType)
+Text::CStringZ Text::Builder::HTMLDocumentBuilder::DocTypeGetText(DocType docType)
 {
 	switch (docType)
 	{

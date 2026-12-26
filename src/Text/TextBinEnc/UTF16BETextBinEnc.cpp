@@ -37,12 +37,12 @@ UIntOS Text::TextBinEnc::UTF16BETextBinEnc::EncodeBin(NN<Text::StringBuilderUTF8
 	return sb->leng - initSize;
 }
 
-UIntOS Text::TextBinEnc::UTF16BETextBinEnc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::UTF16BETextBinEnc::CalcBinSize(Text::CStringNZ str) const
 {
 	return Text::StrUTF8_UTF16CntC(str.v, str.leng) << 1;
 }
 
-UIntOS Text::TextBinEnc::UTF16BETextBinEnc::DecodeBin(Text::CStringNN s, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::UTF16BETextBinEnc::DecodeBin(Text::CStringNZ s, UnsafeArray<UInt8> dataBuff) const
 {
 	UnsafeArray<UInt8> currBuff = dataBuff;
 	UnsafeArray<const UTF8Char> str = s.v;
@@ -50,10 +50,11 @@ UIntOS Text::TextBinEnc::UTF16BETextBinEnc::DecodeBin(Text::CStringNN s, UnsafeA
 	UTF32Char c;
 	while (str < strEnd)
 	{
-		str = Text::StrReadChar(str, c);
+		if (!Text::StrReadChar(str, strEnd, c).SetTo(str))
+			break;
 		if (c >= 0x10000)
 		{
-			WriteMUInt16(&currBuff[0], (UTF16Char)(0xd800 + (c >> 10)));
+			WriteMUInt16(&currBuff[0], (UTF16Char)(0xd800 + ((c - 0x10000) >> 10)));
 			WriteMUInt16(&currBuff[2], (UTF16Char)((c & 0x3ff) + 0xdc00));
 			currBuff += 4;
 		}
@@ -66,7 +67,7 @@ UIntOS Text::TextBinEnc::UTF16BETextBinEnc::DecodeBin(Text::CStringNN s, UnsafeA
 	return (UIntOS)(currBuff - dataBuff);
 }
 
-Text::CStringNN Text::TextBinEnc::UTF16BETextBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::UTF16BETextBinEnc::GetName() const
 {
 	return CSTR("UTF16BE Text");
 }

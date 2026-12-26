@@ -11,7 +11,7 @@ namespace Net
 		class WebServiceHandler : public Net::WebServer::HTTPDirectoryHandler
 		{
 		public:
-			typedef Bool (CALLBACKFUNC ServiceFunc)(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr);
+			typedef Bool (CALLBACKFUNC ServiceFunc)(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr);
 		private:
 			typedef struct
 			{
@@ -25,10 +25,10 @@ namespace Net
 			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
 		public:
 			WebServiceHandler();
-			WebServiceHandler(Text::CStringNN rootDir);
+			WebServiceHandler(Text::CStringNZ rootDir);
 			virtual ~WebServiceHandler();
 
-			void AddService(Text::CStringNN svcPath, Net::WebUtil::RequestMethod reqMeth, ServiceFunc func);
+			void AddService(Text::CStringNZ svcPath, Net::WebUtil::RequestMethod reqMeth, ServiceFunc func);
 		};
 	}
 }

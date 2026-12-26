@@ -747,7 +747,7 @@ UInt64 IO::VirtualPackageFile::GetItemSize(UIntOS index) const
 	return 0;
 }
 
-UIntOS IO::VirtualPackageFile::GetItemIndex(Text::CStringNN name) const
+UIntOS IO::VirtualPackageFile::GetItemIndex(Text::CStringNZ name) const
 {
 #if defined(VERBOSE)
 	printf("VirtualPackageFile: Searching for itemIndex: %s\r\n", name.v.Ptr());

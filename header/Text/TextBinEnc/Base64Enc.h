@@ -26,11 +26,11 @@ namespace Text
 			virtual UIntOS EncodeBin(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize) const;
 			UIntOS EncodeBin(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize, Text::LineBreakType lbt, UIntOS charsPerLine) const;
 			UnsafeArray<UTF8Char> EncodeBin(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize);
-			virtual UIntOS CalcBinSize(Text::CStringNN b64Str) const;
+			virtual UIntOS CalcBinSize(Text::CStringNZ b64Str) const;
 			UIntOS CalcBinSize(UnsafeArray<const WChar> sbuff) const;
-			virtual UIntOS DecodeBin(Text::CStringNN b64Str, UnsafeArray<UInt8> dataBuff) const;
+			virtual UIntOS DecodeBin(Text::CStringNZ b64Str, UnsafeArray<UInt8> dataBuff) const;
 			UIntOS DecodeBin(UnsafeArray<const WChar> sbuff, UnsafeArray<UInt8> dataBuff) const;
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 		};
 	}
 }

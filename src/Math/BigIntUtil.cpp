@@ -346,7 +346,64 @@ void Math::BigIntUtil::LSBAssignU(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, UI
 	}
 }
 
-void Math::BigIntUtil::LSBAssignStr(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, UnsafeArray<const UTF8Char> val)
+void Math::BigIntUtil::LSBAssignStr(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, Text::CStringNZ val)
+{
+	UIntOS maxCnt = 0;
+	UnsafeArray<UIntOS> valPtr;
+	Bool neg;
+	UnsafeArray<const UTF8Char> strPtr = val.v;
+	UIntOS strLen = val.leng;
+	UTF8Char c;
+	if (strLen > 0 && strPtr[0] == '-')
+	{
+		neg = true;
+		strPtr++;
+		strLen--;
+	}
+	else
+	{
+		neg = false;
+	}
+	while (true)
+	{
+		if (strLen == 0)
+		{
+			break;
+		}
+		c = *strPtr++;
+		strLen--;
+		if (c < '0' || c > '9')
+		{
+			MemClear(&valBuff[0], valCnt * sizeof(UIntOS));
+			return;
+		}
+		UIntOS v = (UIntOS)c - '0';
+		UIntOS v2;
+		UIntOS i = maxCnt;
+		valPtr = valBuff;
+		while (i-- > 0)
+		{
+			v2 += MyADD_UOS(MyMUL_UOS(*valPtr, 10, &v2), v, valPtr.Ptr());
+			v = v2;
+			valPtr++;
+		}
+		if (v && maxCnt < valCnt)
+		{
+			maxCnt++;
+			*valPtr = v;
+		}
+	}
+	if (maxCnt < valCnt)
+	{
+		MemClear(&valBuff[maxCnt], (valCnt - maxCnt) * sizeof(UIntOS));
+	}
+	if (neg)
+	{
+		LSBNeg(valBuff, valCnt);
+	}
+}
+
+void Math::BigIntUtil::LSBAssignStrZ(UnsafeArray<UIntOS> valBuff, UIntOS valCnt, UnsafeArray<const UTF8Char> val)
 {
 	UIntOS maxCnt = 0;
 	UnsafeArray<UIntOS> valPtr;

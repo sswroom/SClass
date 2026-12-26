@@ -19,24 +19,24 @@ namespace Net
 			Int64 sessId;
 
 		public:
-			MemoryWebSession(Int64 sessId, Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os, Text::CStringNN origin);
+			MemoryWebSession(Int64 sessId, Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os, Text::CStringNZ origin);
 			virtual ~MemoryWebSession();
 
-			virtual Bool RequestValid(Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os, Text::CStringNN origin);
+			virtual Bool RequestValid(Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os, Text::CStringNZ origin);
 			void BeginUse();
 			virtual void EndUse();
 			virtual Int64 GetSessId() const;
 			virtual NN<Text::String> GetOrigin() const;
 
-			virtual void SetValuePtr(Text::CStringNN name, AnyType val);
-			virtual void SetValueDbl(Text::CStringNN name, Double val);
-			virtual void SetValueInt64(Text::CStringNN name, Int64 val);
-			virtual void SetValueInt32(Text::CStringNN name, Int32 val);
+			virtual void SetValuePtr(Text::CStringNZ name, AnyType val);
+			virtual void SetValueDbl(Text::CStringNZ name, Double val);
+			virtual void SetValueInt64(Text::CStringNZ name, Int64 val);
+			virtual void SetValueInt32(Text::CStringNZ name, Int32 val);
 
-			virtual AnyType GetValuePtr(Text::CStringNN name);
-			virtual Double GetValueDbl(Text::CStringNN name);
-			virtual Int64 GetValueInt64(Text::CStringNN name);
-			virtual Int32 GetValueInt32(Text::CStringNN name);
+			virtual AnyType GetValuePtr(Text::CStringNZ name);
+			virtual Double GetValueDbl(Text::CStringNZ name);
+			virtual Int64 GetValueInt64(Text::CStringNZ name);
+			virtual Int32 GetValueInt32(Text::CStringNZ name);
 		};
 	}
 }

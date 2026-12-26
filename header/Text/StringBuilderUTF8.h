@@ -729,6 +729,7 @@ namespace Text
 		}
 
 		NN<StringBuilderUTF8> AppendCSV(UnsafeArray<UnsafeArrayOpt<const UTF8Char>> sarr, UIntOS nStr);
+		NN<StringBuilderUTF8> AppendCSV(UnsafeArray<Text::CStringOptNZ> sarr, UIntOS nStr);
 		NN<StringBuilderUTF8> AppendToUpper(UnsafeArray<const UTF8Char> s, UIntOS len);
 		NN<StringBuilderUTF8> AppendToLower(UnsafeArray<const UTF8Char> s, UIntOS len);
 		NN<StringBuilderUTF8> RemoveANSIEscapes();

@@ -300,13 +300,15 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::Base64Enc::EncodeBin(UnsafeArray<UTF8Cha
 
 }
 
-UIntOS Text::TextBinEnc::Base64Enc::CalcBinSize(Text::CStringNN b64Str) const
+UIntOS Text::TextBinEnc::Base64Enc::CalcBinSize(Text::CStringNZ b64Str) const
 {
 	UIntOS cnt = 0;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> sbuff = b64Str.v;
-	while ((c = *sbuff++) != 0)
+	UIntOS len = b64Str.leng;
+	while (len-- > 0)
 	{
+		c = *sbuff++;
 		if (c < 0x80 && decArr[c] != 0xff)
 		{
 			cnt++;
@@ -329,7 +331,7 @@ UIntOS Text::TextBinEnc::Base64Enc::CalcBinSize(UnsafeArray<const WChar> sbuff) 
 	return cnt * 3 / 4;
 }
 
-UIntOS Text::TextBinEnc::Base64Enc::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::Base64Enc::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	UIntOS decSize = 0;
 	UInt8 b = 0;
@@ -438,7 +440,7 @@ UIntOS Text::TextBinEnc::Base64Enc::DecodeBin(UnsafeArray<const WChar> b64Str, U
 	return decSize;
 }
 
-Text::CStringNN Text::TextBinEnc::Base64Enc::GetName() const
+Text::CStringZ Text::TextBinEnc::Base64Enc::GetName() const
 {
 	return CSTR("Base64");
 }

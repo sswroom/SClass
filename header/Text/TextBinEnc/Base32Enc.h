@@ -15,10 +15,10 @@ namespace Text
 			Base32Enc();
 			virtual ~Base32Enc();
 			virtual UIntOS EncodeBin(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize) const;
-			virtual UIntOS CalcBinSize(Text::CStringNN str) const;
+			virtual UIntOS CalcBinSize(Text::CStringNZ str) const;
 			virtual UIntOS CalcBinSize(const WChar *sbuff) const;
-			virtual UIntOS DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const;
-			virtual Text::CStringNN GetName() const;
+			virtual UIntOS DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const;
+			virtual Text::CStringZ GetName() const;
 
 			static Bool IsValid(UnsafeArray<const UTF8Char> b32Str);
 		};

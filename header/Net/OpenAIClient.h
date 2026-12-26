@@ -239,7 +239,7 @@ namespace Net
 		virtual UInt32 GetStatusCode() const;
 		NN<Text::String> GetResponseText() const;
 		virtual Text::CString GetOutputReasoning() const;
-		virtual Text::CStringNN GetOutputMessage() const;
+		virtual Text::CStringZ GetOutputMessage() const;
 		Bool IsQueuedOrInProgress() const;
 		Bool IsQueued() const;
 	};

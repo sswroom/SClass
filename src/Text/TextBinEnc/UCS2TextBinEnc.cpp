@@ -23,12 +23,12 @@ UIntOS Text::TextBinEnc::UCS2TextBinEnc::EncodeBin(NN<Text::StringBuilderUTF8> s
 	return buffSize >> 1;
 }
 
-UIntOS Text::TextBinEnc::UCS2TextBinEnc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::UCS2TextBinEnc::CalcBinSize(Text::CStringNZ str) const
 {
 	return Text::StrUTF8_UTF16CntC(str.v, str.leng) << 1;
 }
 
-UIntOS Text::TextBinEnc::UCS2TextBinEnc::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::UCS2TextBinEnc::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	UIntOS byteCnt = Text::StrUTF8_UTF16CntC(str.v, str.leng) << 1;
 	if (byteCnt > 0)
@@ -38,7 +38,7 @@ UIntOS Text::TextBinEnc::UCS2TextBinEnc::DecodeBin(Text::CStringNN str, UnsafeAr
 	return byteCnt;
 }
 
-Text::CStringNN Text::TextBinEnc::UCS2TextBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::UCS2TextBinEnc::GetName() const
 {
 	return CSTR("UTF16LE Text");
 }

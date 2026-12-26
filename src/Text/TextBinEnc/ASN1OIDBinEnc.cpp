@@ -18,12 +18,12 @@ UIntOS Text::TextBinEnc::ASN1OIDBinEnc::EncodeBin(NN<Text::StringBuilderUTF8> sb
 	return sb->GetCharCnt() - size;
 }
 
-UIntOS Text::TextBinEnc::ASN1OIDBinEnc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::ASN1OIDBinEnc::CalcBinSize(Text::CStringNZ str) const
 {
 	return Net::ASN1Util::OIDCalcPDUSize(str);
 }
 
-UIntOS Text::TextBinEnc::ASN1OIDBinEnc::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::ASN1OIDBinEnc::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	return Net::ASN1Util::OIDText2PDU(str, dataBuff);
 }

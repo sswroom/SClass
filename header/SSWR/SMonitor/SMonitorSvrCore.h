@@ -3,7 +3,7 @@
 #include "Crypto/Hash/CRC32RC.h"
 #include "Crypto/Hash/HashCalc.h"
 #include "Data/FastMapNN.hpp"
-#include "Data/StringUTF8Map.hpp"
+#include "Data/StringMapNN.hpp"
 #include "DB/DBTool.h"
 #include "IO/Writer.h"
 #include "IO/StringLogger.h"
@@ -71,7 +71,7 @@ namespace SSWR
 			Data::FastMapNN<Int64, DeviceInfo> devMap;
 			Sync::RWMutex userMut;
 			Data::FastMapNN<Int32, WebUser> userMap;
-			Data::StringUTF8Map<WebUser*> userNameMap;
+			Data::StringMapNN<WebUser> userNameMap;
 
 			IO::StringLogger uaLog;
 			IO::StringLogger refererLog;
@@ -106,7 +106,7 @@ namespace SSWR
 
 			void LoadData();
 			Optional<DB::DBTool> UseDB(NN<Sync::MutexUsage> mut);
-			void UserPwdCalc(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> pwd, UInt8 *buff);
+			void UserPwdCalc(Text::CStringNZ userName, Text::CStringNZ pwd, UInt8 *buff);
 		public:
 			SMonitorSvrCore(NN<IO::Writer> writer, NN<Media::DrawEngine> deng);
 			virtual ~SMonitorSvrCore();
@@ -132,9 +132,9 @@ namespace SSWR
 			virtual Bool DeviceSetOutput(Int64 cliId, UInt32 outputNum, Bool toHigh);
 
 			virtual Bool UserExist();
-			virtual Bool UserAdd(Text::CStringNN userName, UnsafeArray<const UTF8Char> password, Int32 userType);
-			virtual Bool UserSetPassword(Int32 userId, UnsafeArray<const UTF8Char> password);
-			virtual Optional<LoginInfo> UserLogin(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> password);
+			virtual Bool UserAdd(Text::CStringNZ userName, Text::CStringNZ password, Int32 userType);
+			virtual Bool UserSetPassword(Int32 userId, Text::CStringNZ password);
+			virtual Optional<LoginInfo> UserLogin(Text::CStringNZ userName, Text::CStringNZ password);
 			virtual void UserFreeLogin(NN<LoginInfo> login);
 			virtual UIntOS UserGetDevices(Int32 userId, Int32 userType, NN<Data::ArrayListNN<DeviceInfo>> devList);
 			virtual Bool UserHasDevice(Int32 userId, Int32 userType, Int64 cliId);

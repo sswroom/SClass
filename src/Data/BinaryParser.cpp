@@ -81,9 +81,9 @@ Double Data::BinaryParser::NextF64()
 	return ret;
 }
 
-Text::CStringNN Data::BinaryParser::NextStrNN()
+Text::CStringNZ Data::BinaryParser::NextStrNN()
 {
-	Text::CStringNN nns;
+	Text::CStringNZ nns;
 	if (this->NextStr().SetTo(nns))
 	{
 		return nns;
@@ -91,7 +91,7 @@ Text::CStringNN Data::BinaryParser::NextStrNN()
 	return CSTR("");
 }
 
-Text::CString Data::BinaryParser::NextStr()
+Text::CStringOptNZ Data::BinaryParser::NextStr()
 {
 	if (this->error)
 		return nullptr;
@@ -113,7 +113,7 @@ Text::CString Data::BinaryParser::NextStr()
 			this->error = true;
 			return nullptr;
 		}
-		Text::CStringNN s = Text::CStringNN(&this->buff[this->currOfst + 2], b1);
+		Text::CStringNZ s = Text::CStringNZ(&this->buff[this->currOfst + 2], b1);
 		this->currOfst = b1 + 2;
 		return s;
 	}
@@ -128,7 +128,7 @@ Text::CString Data::BinaryParser::NextStr()
 		this->error = true;
 		return nullptr;
 	}
-	Text::CStringNN s = Text::CStringNN(&this->buff[this->currOfst + 6], len);
+	Text::CStringNZ s = Text::CStringNZ(&this->buff[this->currOfst + 6], len);
 	this->currOfst = len + 6;
 	return s;
 }

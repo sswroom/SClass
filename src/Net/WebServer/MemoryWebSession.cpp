@@ -3,7 +3,7 @@
 #include "Text/MyString.h"
 #include "Net/WebServer/MemoryWebSession.h"
 
-Net::WebServer::MemoryWebSession::MemoryWebSession(Int64 sessId, Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os, Text::CStringNN origin)
+Net::WebServer::MemoryWebSession::MemoryWebSession(Int64 sessId, Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os, Text::CStringNZ origin)
 {
 	this->browser = browser;
 	this->os = os;
@@ -16,7 +16,7 @@ Net::WebServer::MemoryWebSession::~MemoryWebSession()
 	this->origin->Release();
 }
 
-Bool Net::WebServer::MemoryWebSession::RequestValid(Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os, Text::CStringNN origin)
+Bool Net::WebServer::MemoryWebSession::RequestValid(Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os, Text::CStringNZ origin)
 {
 	if (this->browser != Net::BrowserInfo::BT_UNKNOWN && this->browser != browser)
 		return false;
@@ -47,43 +47,43 @@ NN<Text::String> Net::WebServer::MemoryWebSession::GetOrigin() const
 	return this->origin;
 }
 
-void Net::WebServer::MemoryWebSession::SetValuePtr(Text::CStringNN name, AnyType val)
+void Net::WebServer::MemoryWebSession::SetValuePtr(Text::CStringNZ name, AnyType val)
 {
 	this->items.PutC(name, (Int64)val.GetIntOS());
 }
 
-void Net::WebServer::MemoryWebSession::SetValueDbl(Text::CStringNN name, Double val)
+void Net::WebServer::MemoryWebSession::SetValueDbl(Text::CStringNZ name, Double val)
 {
 	this->items.PutC(name, *(Int64*)&val);
 }
 
-void Net::WebServer::MemoryWebSession::SetValueInt64(Text::CStringNN name, Int64 val)
+void Net::WebServer::MemoryWebSession::SetValueInt64(Text::CStringNZ name, Int64 val)
 {
 	this->items.PutC(name, val);
 }
 
-void Net::WebServer::MemoryWebSession::SetValueInt32(Text::CStringNN name, Int32 val)
+void Net::WebServer::MemoryWebSession::SetValueInt32(Text::CStringNZ name, Int32 val)
 {
 	this->items.PutC(name, val);
 }
 
-AnyType Net::WebServer::MemoryWebSession::GetValuePtr(Text::CStringNN name)
+AnyType Net::WebServer::MemoryWebSession::GetValuePtr(Text::CStringNZ name)
 {
 	return (void*)this->items.GetC(name);
 }
 
-Double Net::WebServer::MemoryWebSession::GetValueDbl(Text::CStringNN name)
+Double Net::WebServer::MemoryWebSession::GetValueDbl(Text::CStringNZ name)
 {
 	Int64 ret = this->items.GetC(name);
 	return *(Double*)&ret;
 }
 
-Int64 Net::WebServer::MemoryWebSession::GetValueInt64(Text::CStringNN name)
+Int64 Net::WebServer::MemoryWebSession::GetValueInt64(Text::CStringNZ name)
 {
 	return this->items.GetC(name);
 }
 
-Int32 Net::WebServer::MemoryWebSession::GetValueInt32(Text::CStringNN name)
+Int32 Net::WebServer::MemoryWebSession::GetValueInt32(Text::CStringNZ name)
 {
 	return (Int32)this->items.GetC(name);
 }

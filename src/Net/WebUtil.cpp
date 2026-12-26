@@ -99,7 +99,7 @@ Net::WebUtil::RequestMethod Net::WebUtil::Str2RequestMethod(Text::CStringNN s)
 	return RequestMethod::Unknown;
 }
 
-Text::CStringNN Net::WebUtil::RequestMethodGetName(RequestMethod reqMeth)
+Text::CStringZ Net::WebUtil::RequestMethodGetName(RequestMethod reqMeth)
 {
 	switch (reqMeth)
 	{

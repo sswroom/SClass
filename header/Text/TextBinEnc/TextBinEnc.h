@@ -17,9 +17,9 @@ namespace Text
 			{
 				return this->EncodeBin(sb, dataBuff.Arr(), dataBuff.GetSize());
 			}
-			virtual UIntOS CalcBinSize(Text::CStringNN str) const = 0;
-			virtual UIntOS DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const = 0;
-			virtual Text::CStringNN GetName() const = 0;
+			virtual UIntOS CalcBinSize(Text::CStringNZ str) const = 0;
+			virtual UIntOS DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const = 0;
+			virtual Text::CStringZ GetName() const = 0;
 		};
 	}
 }

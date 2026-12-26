@@ -29,9 +29,9 @@ namespace Text
 
 			Optional<HTMLBodyBuilder> StartBody(Text::CString onLoadScript);
 
-			Text::CStringNN Build();
+			Text::CStringZ Build();
 
-			static Text::CStringNN DocTypeGetText(DocType docType);
+			static Text::CStringZ DocTypeGetText(DocType docType);
 		};
 	}
 }

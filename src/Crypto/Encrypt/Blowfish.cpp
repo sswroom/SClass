@@ -677,7 +677,7 @@ void Crypto::Encrypt::Blowfish::SetKey(UnsafeArray<const UInt8> key, UIntOS keyS
 	this->ExpandKey(nullptr, key, keySize);
 }
 
-void Crypto::Encrypt::Blowfish::EksBlowfishSetup(UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNN password)
+void Crypto::Encrypt::Blowfish::EksBlowfishSetup(UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNZ password)
 {
 	UIntOS i;
 

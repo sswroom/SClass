@@ -129,7 +129,7 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::ASCII85Enc::EncodeBin(UnsafeArray<UTF8Ch
 	return sbuff;
 }
 
-UIntOS Text::TextBinEnc::ASCII85Enc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::ASCII85Enc::CalcBinSize(Text::CStringNZ str) const
 {
 	UIntOS zCnt = 0;
 	UIntOS validCnt = 0;
@@ -182,7 +182,7 @@ UIntOS Text::TextBinEnc::ASCII85Enc::CalcBinSize(Text::CStringNN str) const
 	}
 }
 
-UIntOS Text::TextBinEnc::ASCII85Enc::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::ASCII85Enc::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	UnsafeArray<UInt8> destBuff = dataBuff;
 	UTF8Char sbuff[5];

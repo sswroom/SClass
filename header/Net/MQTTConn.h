@@ -63,20 +63,20 @@ namespace Net
 
 		void InitStream(NN<IO::Stream> stm);
 	public:
-		MQTTConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, DisconnectHdlr discHdlr, AnyType discHdlrObj, Data::Duration timeout);
+		MQTTConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, DisconnectHdlr discHdlr, AnyType discHdlrObj, Data::Duration timeout);
 		MQTTConn(NN<IO::Stream> stm, DisconnectHdlr discHdlr, AnyType discHdlrObj);
 		virtual ~MQTTConn();
 
 		void HandlePublishMessage(PublishMessageHdlr hdlr, AnyType userObj);
 		Bool IsError();
 
-		Bool SendConnect(UInt8 protoVer, UInt16 keepAliveS, Text::CStringNN clientId, Text::CString userName, Text::CString password);
-		Bool SendPublish(Text::CStringNN topic, Text::CStringNN message, Bool dup, UInt8 qos, Bool retain);
+		Bool SendConnect(UInt8 protoVer, UInt16 keepAliveS, Text::CStringNZ clientId, Text::CStringOptNZ userName, Text::CStringOptNZ password);
+		Bool SendPublish(Text::CStringNZ topic, Text::CStringNZ message, Bool dup, UInt8 qos, Bool retain);
 		Bool SendPubAck(UInt16 packetId);
 		Bool SendPubRec(UInt16 packetId);
 		Bool SendPubRel(UInt16 packetId);
 		Bool SendPubComp(UInt16 packetId);
-		Bool SendSubscribe(UInt16 packetId, Text::CStringNN topic);
+		Bool SendSubscribe(UInt16 packetId, Text::CStringNZ topic);
 		Bool SendPing();
 		Bool SendDisconnect();
 

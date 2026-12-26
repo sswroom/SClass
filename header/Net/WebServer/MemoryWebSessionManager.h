@@ -42,7 +42,7 @@ namespace Net
 			void SetForceSecure(Bool forceSecure);
 			void SetCheckReferer(Bool checkReferer);
 			Int64 GenSessId(NN<Net::WebServer::WebRequest> req);
-			NN<WebSession> CreateSession(Int64 sessId, Text::CStringNN origin);
+			NN<WebSession> CreateSession(Int64 sessId, Text::CStringNZ origin);
 			Optional<WebSession> GetSession(Int64 sessId);
 			void DeleteSession(Int64 sessId);
 

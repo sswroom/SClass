@@ -16,7 +16,7 @@ namespace Text
 
 		static Optional<String> NewOrNullSlow(UnsafeArrayOpt<const UTF8Char> str);
 		static NN<String> NewNotNullSlow(UnsafeArray<const UTF8Char> str);
-		static Optional<String> NewOrNull(Text::CString str);
+		static Optional<String> NewOrNull(Text::CStringOptNZ str);
 		static NN<String> New(const Text::CStringNZ &str)
 		{
 			if (str.leng == 0) return NewEmpty();
@@ -61,6 +61,7 @@ namespace Text
 		static NN<String> NewNotNull(UnsafeArray<const UTF32Char> str);
 		static NN<String> NewW(UnsafeArray<const UTF32Char> str, UIntOS len);
 		static NN<String> NewCSVRec(UnsafeArray<const UTF8Char> str);
+		static NN<String> NewCSVRec(Text::CStringNZ str);
 		static NN<String> NewSubstr(Text::CStringNZ s, UIntOS index, UIntOS maxLen);
 		static NN<String> NewEmpty() { return emptyStr.Clone(); }
 		static NN<String> OrEmpty(Optional<Text::String> s) { NN<Text::String> ret; if (s.SetTo(ret)) return ret; return emptyStr.Clone(); }

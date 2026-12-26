@@ -13,9 +13,9 @@ namespace Text
 			virtual ~ASCII85Enc();
 			virtual UIntOS EncodeBin(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize) const;
 			UnsafeArray<UTF8Char> EncodeBin(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize) const;
-			virtual UIntOS CalcBinSize(Text::CStringNN a85Str) const;
-			virtual UIntOS DecodeBin(Text::CStringNN a85Str, UnsafeArray<UInt8> dataBuff) const;
-			virtual Text::CStringNN GetName() const;
+			virtual UIntOS CalcBinSize(Text::CStringNZ a85Str) const;
+			virtual UIntOS DecodeBin(Text::CStringNZ a85Str, UnsafeArray<UInt8> dataBuff) const;
+			virtual Text::CStringZ GetName() const;
 		};
 	}
 }

@@ -367,7 +367,7 @@ UIntOS Text::Encoding::CountUTF8Chars(UnsafeArray<const UInt8> bytes, UIntOS byt
 		UIntOS charCnt = (UIntOS)MultiByteToWideChar(this->codePage, 0, (LPCSTR)bytes.Ptr(), (Int32)byteSize, 0, 0);
 		UnsafeArray<WChar> buff = MemAllocArr(WChar, charCnt + 1);
 		MultiByteToWideChar(this->codePage, 0, (LPCSTR)bytes.Ptr(), (Int32)byteSize, buff.Ptr(), (Int32)charCnt);
-		charCnt = Text::StrWChar_UTF8Cnt(buff);
+		charCnt = Text::StrWChar_UTF8CntC(buff, charCnt);
 		MemFreeArr(buff);
 		return charCnt;
 #else
@@ -531,10 +531,10 @@ UnsafeArray<UTF8Char> Text::Encoding::UTF8FromBytes(UnsafeArray<UTF8Char> buff, 
 		UIntOS charCnt = (UIntOS)MultiByteToWideChar(this->codePage, 0, (LPCSTR)bytes.Ptr(), (Int32)byteSize, 0, 0);
 		UnsafeArray<WChar> wbuff = MemAllocArr(WChar, charCnt + 1);
 		MultiByteToWideChar(this->codePage, 0, (LPCSTR)bytes.Ptr(), (Int32)byteSize, wbuff.Ptr(), (Int32)charCnt);
-		wbuff[charCnt] = 0;
-		UnsafeArray<UTF8Char> dest = Text::StrWChar_UTF8(buff, wbuff);
+		UnsafeArray<UTF8Char> dest = Text::StrWChar_UTF8C(buff, wbuff, charCnt);
+		*dest = 0;
 		MemFreeArr(wbuff);
-		byteConv.Set((UIntOS)(dest - buff));
+		byteConv.Set(byteSize);
 		return dest;
 #else
 		byteConv.Set(byteSize);
@@ -796,8 +796,8 @@ UIntOS Text::Encoding::UTF8CountBytesC(UnsafeArray<const UTF8Char> str, UIntOS s
 #if defined(_MSC_VER) || defined(__MINGW32__)
 		UIntOS ret = Text::StrUTF8_WCharCntC(str, strLen);
 		UnsafeArray<WChar> wptr = MemAllocArr(WChar, ret + 1);
-		Text::StrUTF8_WCharC(wptr, str, strLen, 0);
-		ret = (UIntOS)WideCharToMultiByte(this->codePage, 0, wptr.Ptr(), (Int32)ret, 0, 0, 0, 0) + 1;
+		ret = (UIntOS)(Text::StrUTF8_WCharC(wptr, str, strLen, 0) - wptr);
+		ret = (UIntOS)WideCharToMultiByte(this->codePage, 0, wptr.Ptr(), (Int32)ret, 0, 0, 0, 0);
 		MemFreeArr(wptr);
 		return ret;
 #else
@@ -1063,12 +1063,13 @@ UIntOS Text::Encoding::UTF8ToBytesC(UnsafeArray<UInt8> bytes, UnsafeArray<const 
 #if defined(_MSC_VER) || defined(__MINGW32__)
 		UIntOS ret = Text::StrUTF8_WCharCntC(str, strLen);
 		UnsafeArray<WChar> wptr = MemAllocArr(WChar, ret + 1);
-		Text::StrUTF8_WCharC(wptr, str, strLen, 0);
-		ret = (UIntOS)WideCharToMultiByte(this->codePage, 0, wptr.Ptr(), (Int32)ret, (LPSTR)bytes.Ptr(), (Int32)(ret * 3), 0, 0) + 1;
+		ret = (UIntOS)(Text::StrUTF8_WCharC(wptr, str, strLen, 0) - wptr);
+		ret = (UIntOS)WideCharToMultiByte(this->codePage, 0, wptr.Ptr(), (Int32)ret, (LPSTR)bytes.Ptr(), (Int32)(ret * 3), 0, 0);
 		MemFreeArr(wptr);
 		return ret;
 #else
-		return (UIntOS)(Text::StrConcatC(bytes, str, strLen) - bytes);
+		MemCopyNO(bytes.Ptr(), str.Ptr(), strLen);
+		return strLen;
 #endif
 	}
 }

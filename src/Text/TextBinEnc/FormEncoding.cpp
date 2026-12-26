@@ -243,7 +243,7 @@ UIntOS Text::TextBinEnc::FormEncoding::EncodeBin(NN<Text::StringBuilderUTF8> sb,
 	return sb->GetCharCnt() - initLen;
 }
 
-UIntOS Text::TextBinEnc::FormEncoding::CalcBinSize(Text::CStringNN s) const
+UIntOS Text::TextBinEnc::FormEncoding::CalcBinSize(Text::CStringNZ s) const
 {
 	UTF8Char c;
 	UIntOS retSize = 0;
@@ -273,7 +273,7 @@ UIntOS Text::TextBinEnc::FormEncoding::CalcBinSize(Text::CStringNN s) const
 	return retSize;
 }
 
-UIntOS Text::TextBinEnc::FormEncoding::DecodeBin(Text::CStringNN s, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::FormEncoding::DecodeBin(Text::CStringNZ s, UnsafeArray<UInt8> dataBuff) const
 {
 	UInt8 v;
 	UTF8Char c;
@@ -344,7 +344,7 @@ UIntOS Text::TextBinEnc::FormEncoding::DecodeBin(Text::CStringNN s, UnsafeArray<
 	return retSize;
 }
 
-Text::CStringNN Text::TextBinEnc::FormEncoding::GetName() const
+Text::CStringZ Text::TextBinEnc::FormEncoding::GetName() const
 {
 	return CSTR("Form Encoding");
 }

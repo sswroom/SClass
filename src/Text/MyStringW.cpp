@@ -4164,32 +4164,42 @@ UIntOS Text::StrUTF8_UTF16CntC(UnsafeArray<const UTF8Char> bytes, UIntOS byteSiz
 	UIntOS charCnt = 0;
 	while (byteSize > 0)
 	{
-		if ((bytes[0] & 0xfe) == 0xfc && byteSize >= 6)
+		if ((bytes[0] & 0xfe) == 0xfc)
 		{
+			if (byteSize < 6)
+				break;
 			charCnt += 2;
 			byteSize -= 6;
 			bytes += 6;
 		}
-		else if ((bytes[0] & 0xfc) == 0xf8 && byteSize >= 5)
+		else if ((bytes[0] & 0xfc) == 0xf8)
 		{
+			if (byteSize < 5)
+				break;
 			charCnt += 2;
 			byteSize -= 5;
 			bytes += 5;
 		}
-		else if ((bytes[0] & 0xf8) == 0xf0 && byteSize >= 4)
+		else if ((bytes[0] & 0xf8) == 0xf0)
 		{
+			if (byteSize < 4)
+				break;
 			charCnt += 2;
 			byteSize -= 4;
 			bytes += 4;
 		}
-		else if ((bytes[0] & 0xf0) == 0xe0 && byteSize >= 3)
+		else if ((bytes[0] & 0xf0) == 0xe0)
 		{
+			if (byteSize < 3)
+				break;
 			charCnt++;
 			byteSize -= 3;
 			bytes += 3;
 		}
-		else if ((bytes[0] & 0xe0) == 0xc0 && byteSize >= 2)
+		else if ((bytes[0] & 0xe0) == 0xc0)
 		{
+			if (byteSize < 2)
+				break;
 			charCnt++;
 			byteSize -= 2;
 			bytes += 2;
@@ -5536,6 +5546,55 @@ UnsafeArray<const UTF8Char> Text::StrReadChar(UnsafeArray<const UTF8Char> sptr, 
 	}
 	else if ((b & 0xfe) == 0xfc)
 	{
+		outChar.Set((UTF32Char)(((UInt32)(b & 0x1) << 30) | ((UInt32)(sptr[0] & 0x3f) << 24) | ((UInt32)(sptr[1] & 0x3f) << 18) | ((UInt32)(sptr[2] & 0x3f) << 12) | ((UInt32)(sptr[3] & 0x3f) << 6) | (UInt32)(sptr[4] & 0x3f)));
+		sptr += 5;
+	}
+	else
+	{
+		outChar.Set(b);
+	}
+	return sptr;
+}
+
+UnsafeArrayOpt<const UTF8Char> Text::StrReadChar(UnsafeArray<const UTF8Char> sptr, UnsafeArray<const UTF8Char> endPtr, OutParam<UTF32Char> outChar)
+{
+	UTF8Char b = *sptr++;
+	if (b < 0x80)
+	{
+		outChar.Set(b);
+	}
+	else if ((b & 0xe0) == 0xc0)
+	{
+		if (sptr >= endPtr)
+			return nullptr;
+		outChar.Set((UTF32Char)(((UInt32)(b & 0x1f) << 6) | (UInt32)(*sptr & 0x3f)));
+		sptr++;
+	}
+	else if ((b & 0xf0) == 0xe0)
+	{
+		if (sptr + 1 >= endPtr)
+			return nullptr;
+		outChar.Set((UTF32Char)(((UInt32)(b & 0x0f) << 12) | ((UInt32)(sptr[0] & 0x3f) << 6) | (UInt32)(sptr[1] & 0x3f)));
+		sptr += 2;
+	}
+	else if ((b & 0xf8) == 0xf0)
+	{
+		if (sptr + 2 >= endPtr)
+			return nullptr;
+		outChar.Set((UTF32Char)(((UInt32)(b & 0x7) << 18) | ((UInt32)(sptr[0] & 0x3f) << 12) | ((UInt32)(sptr[1] & 0x3f) << 6) | (UInt32)(sptr[2] & 0x3f)));
+		sptr += 3;
+	}
+	else if ((b & 0xfc) == 0xf8)
+	{
+		if (sptr + 3 >= endPtr)
+			return nullptr;
+		outChar.Set((UTF32Char)(((UInt32)(b & 0x3) << 24) | ((UInt32)(sptr[0] & 0x3f) << 18) | ((UInt32)(sptr[1] & 0x3f) << 12) | ((UInt32)(sptr[2] & 0x3f) << 6) | (UInt32)(sptr[3] & 0x3f)));
+		sptr += 4;
+	}
+	else if ((b & 0xfe) == 0xfc)
+	{
+		if (sptr + 4 >= endPtr)
+			return nullptr;
 		outChar.Set((UTF32Char)(((UInt32)(b & 0x1) << 30) | ((UInt32)(sptr[0] & 0x3f) << 24) | ((UInt32)(sptr[1] & 0x3f) << 18) | ((UInt32)(sptr[2] & 0x3f) << 12) | ((UInt32)(sptr[3] & 0x3f) << 6) | (UInt32)(sptr[4] & 0x3f)));
 		sptr += 5;
 	}

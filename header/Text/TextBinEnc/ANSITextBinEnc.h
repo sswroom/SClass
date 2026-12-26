@@ -11,7 +11,7 @@ namespace Text
 		public:
 			ANSITextBinEnc();
 			virtual ~ANSITextBinEnc();
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 		};
 	}
 }

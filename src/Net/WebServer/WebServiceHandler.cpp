@@ -64,7 +64,7 @@ Bool Net::WebServer::WebServiceHandler::ProcessRequest(NN<Net::WebServer::WebReq
 				{
 					sb.AppendC(UTF8STRC(", "));
 				}
-				Text::CStringNN name = Net::WebUtil::RequestMethodGetName((Net::WebUtil::RequestMethod)nnservice->funcs.GetKey(i));
+				Text::CStringZ name = Net::WebUtil::RequestMethodGetName((Net::WebUtil::RequestMethod)nnservice->funcs.GetKey(i));
 				sb.AppendC(name.v, name.leng);
 				i++;
 			}
@@ -92,11 +92,11 @@ Net::WebServer::WebServiceHandler::WebServiceHandler() : HTTPDirectoryHandler(CS
 {
 }
 
-Net::WebServer::WebServiceHandler::WebServiceHandler(Text::CStringNN rootDir) : HTTPDirectoryHandler(rootDir, false, 0, false)
+Net::WebServer::WebServiceHandler::WebServiceHandler(Text::CStringNZ rootDir) : HTTPDirectoryHandler(rootDir, false, 0, false)
 {
 }
 
-void Net::WebServer::WebServiceHandler::AddService(Text::CStringNN svcPath, Net::WebUtil::RequestMethod reqMeth, ServiceFunc func)
+void Net::WebServer::WebServiceHandler::AddService(Text::CStringNZ svcPath, Net::WebUtil::RequestMethod reqMeth, ServiceFunc func)
 {
 	NN<Net::WebServer::WebServiceHandler::ServiceInfo> service;
 	if (svcPath.leng == 0 || svcPath.v[0] != '/')

@@ -28,7 +28,7 @@ namespace Text
 		static Bool IsEmailAddress(UnsafeArray<const UTF8Char> s);
 		static Bool IsUInteger(UnsafeArray<const UTF8Char> s);
 		static Bool IsInteger(UnsafeArray<const UTF8Char> s);
-		static Bool IsHKID(Text::CStringNN hkid);
+		static Bool IsHKID(Text::CStringNZ hkid);
 		static UnsafeArray<const UTF8Char> Null2Empty(UnsafeArrayOpt<const UTF8Char> s);
 		static Bool SplitAsDouble(Text::CStringNN str, UTF8Char splitChar, NN<Data::ArrayListNative<Double>> outArr);
 		static UIntOS SplitAsNewString(Text::CStringNN str, UTF8Char splitChar, NN<Data::ArrayListStringNN> outArr);

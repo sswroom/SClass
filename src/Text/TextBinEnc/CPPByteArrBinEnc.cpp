@@ -31,30 +31,99 @@ UIntOS Text::TextBinEnc::CPPByteArrBinEnc::EncodeBin(NN<Text::StringBuilderUTF8>
 	return sb->GetCharCnt() - size;
 }
 
-UIntOS Text::TextBinEnc::CPPByteArrBinEnc::CalcBinSize(Text::CStringNN s) const
+UIntOS Text::TextBinEnc::CPPByteArrBinEnc::CalcBinSize(Text::CStringNZ s) const
 {
 	UIntOS cnt = 0;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> str = s.v;
-	while ((c = *str++) != 0)
+	UnsafeArray<const UTF8Char> end = s.GetEndPtr();
+	while (str < end)
 	{
-		if (c == ',')
+		c = *str++;
+		if (c == '0' && str < end && str[0] == 'x')
+		{
+			str++;
+			if (str == end)
+			{
+				cnt++;
+				break;
+			}
+			c = *str++;
+			if (c >= '0' && c <= '9')
+			{
+			}
+			else if (c >= 'A' && c <= 'F')
+			{
+			}
+			else if (c >= 'a' && c <= 'f')
+			{
+			}
+			else
+			{
+				str--;
+				continue;
+			}
+			if (str == end)
+			{
+				cnt++;
+				break;
+			}
+			c = *str++;
+			if (c >= '0' && c <= '9')
+			{
+			}
+			else if (c >= 'A' && c <= 'F')
+			{
+			}
+			else if (c >= 'a' && c <= 'f')
+			{
+			}
+			else
+			{
+				str--;
+				cnt++;
+				continue;
+			}
 			cnt++;
+			continue;
+		}
+		else if (c >= '0' && c <= '9')
+		{
+			while (str < end)
+			{
+				c = *str;
+				if (c >= '0' && c <= '9')
+				{
+					str++;
+				}
+				else
+				{
+					break;
+				}
+			}
+			cnt++;
+		}
 	}
-	return cnt + 1;
+	return cnt;
 }
 
-UIntOS Text::TextBinEnc::CPPByteArrBinEnc::DecodeBin(Text::CStringNN s, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::CPPByteArrBinEnc::DecodeBin(Text::CStringNZ s, UnsafeArray<UInt8> dataBuff) const
 {
 	UnsafeArray<UInt8> startPtr = dataBuff;
 	UTF8Char c;
 	UInt8 b = 0;
 	UnsafeArray<const UTF8Char> str = s.v;
-	while ((c = *str++) != 0)
+	UnsafeArray<const UTF8Char> end = s.GetEndPtr();
+	while (str < end)
 	{
-		if (c == '0' && str[0] == 'x')
+		c = *str++;
+		if (c == '0' && str < end && str[0] == 'x')
 		{
 			str++;
+			if (str == end)
+			{
+				break;
+			}
 			c = *str++;
 			if (c >= '0' && c <= '9')
 			{
@@ -70,9 +139,13 @@ UIntOS Text::TextBinEnc::CPPByteArrBinEnc::DecodeBin(Text::CStringNN s, UnsafeAr
 			}
 			else
 			{
-				*dataBuff++ = b;
 				str--;
 				continue;
+			}
+			if (str == end)
+			{
+				*dataBuff++ = b;
+				break;
 			}
 			c = *str++;
 			if (c >= '0' && c <= '9')
@@ -99,26 +172,26 @@ UIntOS Text::TextBinEnc::CPPByteArrBinEnc::DecodeBin(Text::CStringNN s, UnsafeAr
 		else if (c >= '0' && c <= '9')
 		{
 			b = (UInt8)(c - 0x30);
-			while (true)
+			while (str < end)
 			{
-				c = *str++;
+				c = *str;
 				if (c >= '0' && c <= '9')
 				{
 					b = (UInt8)(b * 10 + (c - 0x30));
+					str++;
 				}
 				else
 				{
-					*dataBuff++ = b;
-					str--;
 					break;
 				}
 			}
+			*dataBuff++ = b;
 		}
 	}
 	return (UIntOS)(dataBuff - startPtr);
 }
 
-Text::CStringNN Text::TextBinEnc::CPPByteArrBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::CPPByteArrBinEnc::GetName() const
 {
 	return CSTR("CPP Byte Arr");
 }

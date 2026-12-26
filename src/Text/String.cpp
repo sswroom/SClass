@@ -36,9 +36,9 @@ NN<Text::String> Text::String::NewNotNullSlow(UnsafeArray<const UTF8Char> str)
 	return s;
 }
 
-Optional<Text::String> Text::String::NewOrNull(Text::CString str)
+Optional<Text::String> Text::String::NewOrNull(Text::CStringOptNZ str)
 {
-	Text::CStringZ nnstr;
+	Text::CStringNZ nnstr;
 	if (!str.SetTo(nnstr)) return nullptr;
 	if (nnstr.leng == 0) return NewEmpty();
 	Text::String *s = (Text::String*)MemAllocA(UInt8, nnstr.leng + sizeof(String));
@@ -161,6 +161,55 @@ NN<Text::String> Text::String::NewCSVRec(UnsafeArray<const UTF8Char> str)
 	while ((c = *str++) != 0)
 	{
 		if (c == '"')
+		{
+			*sptr2++ = '"';
+			*sptr2++ = '"';
+		}
+		else
+		{
+			*sptr2++ = c;
+		}
+	}
+	*sptr2++ = '"';
+	*sptr2 = 0;
+	return s;
+}
+
+NN<Text::String> Text::String::NewCSVRec(Text::CStringNZ str)
+{
+	UIntOS len = 2;
+	UTF8Char c;
+	UnsafeArray<const UTF8Char> sptr = str.v;
+	UnsafeArray<const UTF8Char> sptrEnd = str.v + str.leng;
+	UnsafeArray<UTF8Char> sptr2;
+	while (sptr < sptrEnd)
+	{
+		c = *sptr++;
+		if (c == 0)
+		{
+
+		}
+		else if (c == '"')
+		{
+			len += 2;
+		}
+		else
+		{
+			len += 1;
+		}
+	}
+	NN<Text::String> s = New(len);
+	sptr2 = s->v;
+	*sptr2++ = '"';
+	sptr = str.v;
+	while (sptr < sptrEnd)
+	{
+		c = *sptr++;
+		if (c == 0)
+		{
+
+		}
+		else if (c == '"')
 		{
 			*sptr2++ = '"';
 			*sptr2++ = '"';

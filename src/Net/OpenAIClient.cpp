@@ -1142,7 +1142,7 @@ Text::CString Net::OpenAIResult::GetOutputReasoning() const
 	return nullptr;
 }
 
-Text::CStringNN Net::OpenAIResult::GetOutputMessage() const
+Text::CStringZ Net::OpenAIResult::GetOutputMessage() const
 {
 	NN<Text::JSONBase> jsonObj;
 	if (!this->responseJSON.SetTo(jsonObj))

@@ -46,15 +46,15 @@ namespace Net
 		void Init(NN<Net::TCPClientFactory> clif, Net::MQTTConn::PublishMessageHdlr hdlr, AnyType hdlrObj, Optional<IO::Writer> errLog);
 	public:
 		MQTTStaticClient(NN<Net::TCPClientFactory> clif, Net::MQTTConn::PublishMessageHdlr hdlr, AnyType hdlrObj, Optional<IO::Writer> errLog);
-		MQTTStaticClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, Text::CString username, Text::CString password, Bool webSocket, Net::MQTTConn::PublishMessageHdlr hdlr, AnyType userObj, UInt16 kaSeconds, Optional<IO::Writer> errLog);
+		MQTTStaticClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ host, UInt16 port, Text::CString username, Text::CString password, Bool webSocket, Net::MQTTConn::PublishMessageHdlr hdlr, AnyType userObj, UInt16 kaSeconds, Optional<IO::Writer> errLog);
 		virtual ~MQTTStaticClient();
 
 		Bool IsStarted();
 		virtual Bool ChannelFailure();
 
 		virtual void HandlePublishMessage(Net::MQTTConn::PublishMessageHdlr hdlr, AnyType hdlrObj);
-		virtual Bool Subscribe(Text::CStringNN topic);
-		virtual Bool Publish(Text::CStringNN topic, Text::CStringNN message, Bool dup, UInt8 qos, Bool retain);
+		virtual Bool Subscribe(Text::CStringNZ topic);
+		virtual Bool Publish(Text::CStringNZ topic, Text::CStringNZ message, Bool dup, UInt8 qos, Bool retain);
 	};
 }
 #endif

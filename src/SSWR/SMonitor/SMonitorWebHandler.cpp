@@ -61,7 +61,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::IndexReq(NN<SSWR::SMonitor::S
 			{
 				if (pwd->leng >= 3 && pwd->Equals(retype))
 				{
-					me->core->UserAdd(CSTR("admin"), pwd->v, 1);
+					me->core->UserAdd(CSTR("admin"), pwd->ToCString(), 1);
 					return resp->RedirectURL(req, CSTR("index"), 0);
 				}
 			}
@@ -304,7 +304,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::LoginReq(NN<SSWR::SMonitor::S
 			if (s2->v[0])
 			{
 				NN<SSWR::SMonitor::SMonitorCore::LoginInfo> login;
-				if (me->core->UserLogin(s2->v, s3->v).SetTo(login))
+				if (me->core->UserLogin(s2->ToCString(), s3->ToCString()).SetTo(login))
 				{
 					sess = me->sessMgr->CreateSession(req, resp);
 					sess->SetValueInt32(CSTR("UserId"), login->userId);
@@ -1842,7 +1842,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::UserPasswordReq(NN<SSWR::SMon
 			}
 			else
 			{
-				if (me->core->UserSetPassword(sess->GetValueInt32(CSTR("UserId")), pwd->v))
+				if (me->core->UserSetPassword(sess->GetValueInt32(CSTR("UserId")), pwd->ToCString()))
 				{
 					msg = CSTR("Password is changed successfully");
 				}
@@ -1983,7 +1983,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::UserAddReq(NN<SSWR::SMonitor:
 			UIntOS len = userName->leng;
 			if (len >= 3 && len < 128)
 			{
-				if (me->core->UserAdd(userName->ToCString(), userName->v, 2))
+				if (me->core->UserAdd(userName->ToCString(), userName->ToCString(), 2))
 				{
 					sess->EndUse();
 					return resp->RedirectURL(req, CSTR("/monitor/users"), 0);

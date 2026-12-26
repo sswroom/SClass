@@ -1314,26 +1314,31 @@ void Net::ASN1Util::OIDToString(Data::ByteArrayR pdu, NN<Text::StringBuilderUTF8
 
 UIntOS Net::ASN1Util::OIDCalcPDUSize(Text::CStringNZ oidText)
 {
+	if (oidText.leng == 0)
+		return 0;
 	UInt32 v;
 	UIntOS retSize = 1;
-	UnsafeArray<UTF8Char> buff = MemAllocArr(UTF8Char, oidText.leng + 1);
-	oidText.ConcatTo(buff);
-	UnsafeArray<UTF8Char> sarr[3];
-	UIntOS i;
-	i = Text::StrSplit(sarr, 3, buff, '.');
-	if (i == 1 || i == 2)
+	Text::CStringNZ sarr[3];
+	UIntOS i = oidText.Split(sarr, 3, '.');
+	if (i == 1)
 	{
-		MemFreeArr(buff);
-		return 1;
+		if (sarr[0].ToUInt32(v))
+			return 1;
+		return 0;	
+	}
+	if (i == 2)
+	{
+		if (sarr[0].ToUInt32(v) && sarr[1].ToUInt32(v))
+			return 1;
+		return 0;
 	}
 	sarr[1] = sarr[2];
 	while (true)
 	{
-		i = Text::StrSplit(sarr, 2, sarr[1], '.');
-		if (!Text::StrToUInt32(sarr[0], v))
+		i = sarr[1].Split(sarr, 2, '.');
+		if (!sarr[0].ToUInt32(v))
 		{
-			MemFreeArr(buff);
-			return retSize;
+			return 0;
 		}
 		while (v >= 128)
 		{
@@ -1344,48 +1349,41 @@ UIntOS Net::ASN1Util::OIDCalcPDUSize(Text::CStringNZ oidText)
 		if (i != 2)
 			break;
 	}
-	MemFreeArr(buff);
 	return retSize;
 }
 
 UIntOS Net::ASN1Util::OIDText2PDU(Text::CStringNZ oidText, UnsafeArray<UInt8> pduBuff)
 {
+	if (oidText.leng == 0)
+		return 0;
 	UInt32 v;
 	UIntOS retSize = 1;
-	UnsafeArray<UTF8Char> buff = MemAllocArr(UTF8Char, oidText.leng + 1);
-	oidText.ConcatTo(buff);
-	UnsafeArray<UTF8Char> sarr[3];
-	UIntOS i;
-	i = Text::StrSplit(sarr, 3, buff, '.');
+	Text::CStringNZ sarr[3];
+	UIntOS i = oidText.Split(sarr, 3, '.');
 	if (i == 1)
 	{
-		if (!Text::StrToUInt8(sarr[0], pduBuff[0]))
+		if (!sarr[0].ToUInt8(pduBuff[0]))
 		{
-			MemFreeArr(buff);
 			return 0;
 		}
 		pduBuff[0] = (UInt8)(pduBuff[0] * 40);
-		MemFreeArr(buff);
 		return 1;
 	}
-	if (!Text::StrToUInt8(sarr[0], pduBuff[0]) || !Text::StrToUInt8(sarr[1], pduBuff[1]))
+	if (!sarr[0].ToUInt8(pduBuff[0]) || !sarr[1].ToUInt8(pduBuff[1]))
 	{
-		MemFreeArr(buff);
 		return 0;
 	}
 	pduBuff[0] = (UInt8)(pduBuff[0] * 40 + pduBuff[1]);
 	if (i == 2)
 	{
-		MemFreeArr(buff);
 		return 1;
 	}
 	sarr[1] = sarr[2];
 	while (true)
 	{
-		i = Text::StrSplit(sarr, 2, sarr[1], '.');
-		if (!Text::StrToUInt32(sarr[0], v))
+		i = sarr[1].Split(sarr, 2, '.');
+		if (!sarr[0].ToUInt32(v))
 		{
-			MemFreeArr(buff);
 			return 0;
 		}
 		if (v < 128)
@@ -1427,7 +1425,6 @@ UIntOS Net::ASN1Util::OIDText2PDU(Text::CStringNZ oidText, UnsafeArray<UInt8> pd
 		if (i != 2)
 			break;
 	}
-	MemFreeArr(buff);
 	return retSize;
 }
 

@@ -230,7 +230,7 @@ UInt64 IO::DirectoryPackage::GetItemSize(UIntOS index) const
 	return this->files.GetItem(index).fileSize;
 }
 
-UIntOS IO::DirectoryPackage::GetItemIndex(Text::CStringNN name) const
+UIntOS IO::DirectoryPackage::GetItemIndex(Text::CStringNZ name) const
 {
 	UIntOS j = this->files.GetCount();
 	UIntOS i;

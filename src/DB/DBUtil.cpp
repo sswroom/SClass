@@ -1023,17 +1023,17 @@ UIntOS DB::DBUtil::SDBStrLeng(Text::CStringNZ str, SQLType sqlType)
 	}
 }
 
-UnsafeArray<UTF8Char> DB::DBUtil::SDBStrOpt(UnsafeArray<UTF8Char> sqlstr, Text::CString str, SQLType sqlType)
+UnsafeArray<UTF8Char> DB::DBUtil::SDBStrOpt(UnsafeArray<UTF8Char> sqlstr, Text::CStringOptNZ str, SQLType sqlType)
 {
-	Text::CStringZ nnstr;
+	Text::CStringNZ nnstr;
 	if (!str.SetTo(nnstr))
 		return SDBNull(sqlstr, sqlType);
 	return SDBStr(sqlstr, nnstr, sqlType);
 }
 
-UIntOS DB::DBUtil::SDBStrOptLeng(Text::CString str, SQLType sqlType)
+UIntOS DB::DBUtil::SDBStrOptLeng(Text::CStringOptNZ str, SQLType sqlType)
 {
-	Text::CStringZ nnstr;
+	Text::CStringNZ nnstr;
 	if (!str.SetTo(nnstr))
 		return 4;
 	return SDBStrLeng(nnstr, sqlType);

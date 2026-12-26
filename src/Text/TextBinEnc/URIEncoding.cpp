@@ -148,7 +148,7 @@ UIntOS Text::TextBinEnc::URIEncoding::EncodeBin(NN<Text::StringBuilderUTF8> sb, 
 
 }
 
-UIntOS Text::TextBinEnc::URIEncoding::CalcBinSize(Text::CStringNN s) const
+UIntOS Text::TextBinEnc::URIEncoding::CalcBinSize(Text::CStringNZ s) const
 {
 	UTF8Char c;
 	UIntOS retSize = 0;
@@ -176,7 +176,7 @@ UIntOS Text::TextBinEnc::URIEncoding::CalcBinSize(Text::CStringNN s) const
 
 }
 
-UIntOS Text::TextBinEnc::URIEncoding::DecodeBin(Text::CStringNN s, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::URIEncoding::DecodeBin(Text::CStringNZ s, UnsafeArray<UInt8> dataBuff) const
 {
 	UInt8 v;
 	UTF8Char c;
@@ -243,7 +243,7 @@ UIntOS Text::TextBinEnc::URIEncoding::DecodeBin(Text::CStringNN s, UnsafeArray<U
 	return retSize;
 }
 
-Text::CStringNN Text::TextBinEnc::URIEncoding::GetName() const
+Text::CStringZ Text::TextBinEnc::URIEncoding::GetName() const
 {
 	return CSTR("URI Encoding");
 }

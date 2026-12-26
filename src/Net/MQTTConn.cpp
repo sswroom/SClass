@@ -208,7 +208,7 @@ void Net::MQTTConn::InitStream(NN<IO::Stream> stm)
 	}
 }
 
-Net::MQTTConn::MQTTConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, DisconnectHdlr discHdlr, AnyType discHdlrObj, Data::Duration timeout) : protoHdlr(*this)
+Net::MQTTConn::MQTTConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, DisconnectHdlr discHdlr, AnyType discHdlrObj, Data::Duration timeout) : protoHdlr(*this)
 {
 	this->recvRunning = false;
 	this->recvStarted = false;
@@ -297,7 +297,7 @@ Bool Net::MQTTConn::IsError()
 	return this->stm.IsNull() || !this->recvRunning;
 }
 
-Bool Net::MQTTConn::SendConnect(UInt8 protoVer, UInt16 keepAliveS, Text::CStringNN clientId, Text::CString userName, Text::CString password)
+Bool Net::MQTTConn::SendConnect(UInt8 protoVer, UInt16 keepAliveS, Text::CStringNZ clientId, Text::CStringOptNZ userName, Text::CStringOptNZ password)
 {
 	UInt8 packet1[512];
 	UInt8 packet2[512];
@@ -338,7 +338,7 @@ Bool Net::MQTTConn::SendConnect(UInt8 protoVer, UInt16 keepAliveS, Text::CString
 	return this->SendPacket(packet2, j);
 }
 
-Bool Net::MQTTConn::SendPublish(Text::CStringNN topic, Text::CStringNN message, Bool dup, UInt8 qos, Bool retain)
+Bool Net::MQTTConn::SendPublish(Text::CStringNZ topic, Text::CStringNZ message, Bool dup, UInt8 qos, Bool retain)
 {
 	UIntOS i;
 	UIntOS j;
@@ -427,7 +427,7 @@ Bool Net::MQTTConn::SendPubComp(UInt16 packetId)
 	return this->SendPacket(packet2, j);
 }
 
-Bool Net::MQTTConn::SendSubscribe(UInt16 packetId, Text::CStringNN topic)
+Bool Net::MQTTConn::SendSubscribe(UInt16 packetId, Text::CStringNZ topic)
 {
 
 	UIntOS i;

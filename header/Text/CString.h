@@ -90,6 +90,7 @@ namespace Text
 		CStringOptNZ(IntOS) = delete;
 
 		CStringOptNZ(CStringNZ);
+		CStringOptNZ(CString);
 		CStringOptNZ(UnsafeArrayOpt<const UTF8Char> v, UIntOS leng)
 		{
 			this->v = v.Ptr();
@@ -122,6 +123,7 @@ namespace Text
 		}
 
 		FORCEINLINE Bool SetTo(CStringNZ &cstr) const;
+		Bool SetTo(CStringZ &cstr) const = delete;
 		FORCEINLINE CStringNZ OrEmpty() const;
 		FORCEINLINE CStringNZ Or(CStringNZ cstr) const;
 	};
@@ -179,6 +181,43 @@ namespace Text
 				i++;
 			}
 			return CStringNZ(this->v + i, this->leng - i);
+		}
+
+		UIntOS Split(UnsafeArray<Text::CStringNZ> arr, UIntOS maxCount, UTF8Char separator) const
+		{
+			if (maxCount <= 1)
+			{
+				arr[0] = *this;
+				return 1;
+			}
+			UIntOS i = 0;
+			UIntOS start = 0;
+			UIntOS count = 1;
+			while (i < this->leng)
+			{
+				if (this->v[i] == separator)
+				{
+					arr[count - 1] = CStringNZ(this->v + start, i - start);
+					start = i + 1;
+					count++;
+					if (count >= maxCount)
+						break;
+				}
+				i++;
+			}
+			arr[count - 1] = CStringNZ(this->v + start, this->leng - start);
+			return count;
+		}
+
+		UIntOS SplitTrim(UnsafeArray<Text::CStringNZ> arr, UIntOS maxCount, UTF8Char separator) const
+		{
+			UIntOS count = this->Split(arr, maxCount, separator);
+			UIntOS i = count;
+			while (i-- > 0)
+			{
+				arr[i] = arr[i].TrimNZ();
+			}
+			return count;
 		}
 
 		CStringNZ TrimNZ() const
@@ -261,6 +300,12 @@ namespace Text
 
 
 	FORCEINLINE CStringOptNZ::CStringOptNZ(Text::CStringNZ cstr)
+	{
+		this->v = cstr.v;
+		this->leng = cstr.leng;
+	}
+
+	FORCEINLINE CStringOptNZ::CStringOptNZ(Text::CString cstr)
 	{
 		this->v = cstr.v;
 		this->leng = cstr.leng;

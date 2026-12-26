@@ -63,14 +63,14 @@ namespace Net
 			Optional<Data::FastStringMapNN<PackageInfo>> packageMap;
 
 			void AddCacheHeader(NN<Net::WebServer::WebResponse> resp);
-			void ResponsePackageFile(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<IO::PackageFile> packageFile);
+			void ResponsePackageFile(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ subReq, NN<IO::PackageFile> packageFile);
 			Bool ResponsePackageFileItem(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<IO::VirtualPackageFile> packageFile, NN<const IO::PackFileItem> pitem);
 
 			void StatLoad(NN<StatInfo> stat);
 			void StatSave(NN<StatInfo> stat);
 		public:
 			HTTPDirectoryHandler(NN<Text::String> rootDir, Bool allowBrowsing, UInt64 fileCacheSize, Bool allowUpload);
-			HTTPDirectoryHandler(Text::CStringNN rootDir, Bool allowBrowsing, UInt64 fileCacheSize, Bool allowUpload);
+			HTTPDirectoryHandler(Text::CStringNZ rootDir, Bool allowBrowsing, UInt64 fileCacheSize, Bool allowUpload);
 			virtual ~HTTPDirectoryHandler();
 
 		protected:
@@ -80,18 +80,18 @@ namespace Net
 
 			Bool DoFileRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
 			Bool DoPackageRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
-			Optional<IO::PackageFile> GetPackageFile(Text::CStringNN path, OutParam<Bool> needRelease);
+			Optional<IO::PackageFile> GetPackageFile(Text::CStringNZ path, OutParam<Bool> needRelease);
 
 			void SetRootDir(NN<Text::String> rootDir);
-			void SetRootDir(Text::CStringNN rootDir);
+			void SetRootDir(Text::CStringNZ rootDir);
 			void SetAllowBrowsing(Bool allowBrowsing);
 			void SetCacheType(CacheType ctype);
 			void SetExpirePeriod(Int32 periodSec);
 			void ClearFileCache();
-			void ExpandPackageFiles(NN<Parser::ParserList> parsers, Text::CStringNN searchPattern);
+			void ExpandPackageFiles(NN<Parser::ParserList> parsers, Text::CStringNZ searchPattern);
 			void EnableStats();
 			void SaveStats();
-			void AddPackage(Text::CStringNN path, NN<IO::PackageFile> pkgFile);
+			void AddPackage(Text::CStringNZ path, NN<IO::PackageFile> pkgFile);
 		};
 	}
 }

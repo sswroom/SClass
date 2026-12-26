@@ -340,6 +340,27 @@ NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::AppendCSV(UnsafeArray<Unsaf
 	return *this;
 }
 
+NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::AppendCSV(UnsafeArray<Text::CStringOptNZ> sarr, UIntOS nStr)
+{
+	Text::CStringNZ cstr;
+	NN<Text::String> s;
+	UIntOS i;
+	i = 0;
+	while (i < nStr)
+	{
+		if (i > 0)
+			this->AppendUTF8Char(',');
+		if (sarr[i].SetTo(cstr))
+		{
+			s = Text::String::NewCSVRec(cstr);
+			this->Append(s);
+			s->Release();
+		}
+		i++;
+	}
+	return *this;
+}
+
 NN<Text::StringBuilderUTF8> Text::StringBuilderUTF8::AppendToUpper(UnsafeArray<const UTF8Char> s, UIntOS len)
 {
 	STRINGBUILDER_ALLOCLENG(len);

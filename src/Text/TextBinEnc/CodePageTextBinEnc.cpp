@@ -24,17 +24,17 @@ UIntOS Text::TextBinEnc::CodePageTextBinEnc::EncodeBin(NN<Text::StringBuilderUTF
 	return size;
 }
 
-UIntOS Text::TextBinEnc::CodePageTextBinEnc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::CodePageTextBinEnc::CalcBinSize(Text::CStringNZ str) const
 {
 	return this->enc->UTF8CountBytesC(str.v, str.leng);
 }
 
-UIntOS Text::TextBinEnc::CodePageTextBinEnc::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::CodePageTextBinEnc::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	return this->enc->UTF8ToBytesC(dataBuff, str.v, str.leng);
 }
 
-Text::CStringNN Text::TextBinEnc::CodePageTextBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::CodePageTextBinEnc::GetName() const
 {
 	return CSTR("Code Page Encoding");
 }

@@ -276,7 +276,7 @@ Int64 Net::WebServer::MemoryWebSessionManager::GenSessId(NN<Net::WebServer::WebR
 	return dt.ToTicks() + *(Int64*)buff;
 }
 
-NN<Net::WebServer::WebSession> Net::WebServer::MemoryWebSessionManager::CreateSession(Int64 sessId, Text::CStringNN origin)
+NN<Net::WebServer::WebSession> Net::WebServer::MemoryWebSessionManager::CreateSession(Int64 sessId, Text::CStringNZ origin)
 {
 	IntOS si;
 	NN<Net::WebServer::MemoryWebSession> sess;

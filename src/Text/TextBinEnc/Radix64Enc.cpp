@@ -68,13 +68,15 @@ UIntOS Text::TextBinEnc::Radix64Enc::EncodeBin(NN<Text::StringBuilderUTF8> sb, U
 	return outSize;
 }
 
-UIntOS Text::TextBinEnc::Radix64Enc::CalcBinSize(Text::CStringNN str) const
+UIntOS Text::TextBinEnc::Radix64Enc::CalcBinSize(Text::CStringNZ str) const
 {
 	UIntOS cnt = 0;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> sbuff = str.v;
-	while ((c = *sbuff++) != 0)
+	UIntOS len = str.leng;
+	while (len-- > 0)
 	{
+		c = *sbuff++;
 		if (c < 0x80 && decArr[c] != 0xff)
 		{
 			cnt++;
@@ -97,7 +99,7 @@ UIntOS Text::TextBinEnc::Radix64Enc::CalcBinSize(const WChar *sbuff) const
 	return cnt * 3 / 4;
 }
 
-UIntOS Text::TextBinEnc::Radix64Enc::DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::Radix64Enc::DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const
 {
 	UIntOS decSize = 0;
 	UInt8 b = 0;
@@ -194,7 +196,7 @@ UIntOS Text::TextBinEnc::Radix64Enc::DecodeBin(const WChar *b64Str, UnsafeArray<
 	return decSize;
 }
 
-Text::CStringNN Text::TextBinEnc::Radix64Enc::GetName() const
+Text::CStringZ Text::TextBinEnc::Radix64Enc::GetName() const
 {
 	return CSTR("Radix64");
 }

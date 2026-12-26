@@ -68,7 +68,7 @@ namespace Net
 			static void WriteB64Data(NN<IO::Stream> stm, UnsafeArray<const UInt8> data, UIntOS dataSize);
 			static void __stdcall AttachmentFree(NN<Attachment> attachment);
 			static void __stdcall EmailAddressFree(NN<EmailAddress> recipient);
-			static NN<EmailAddress> EmailAddressCreate(RecipientType type, Text::CString name, Text::CStringNN addr);
+			static NN<EmailAddress> EmailAddressCreate(RecipientType type, Text::CString name, Text::CStringNZ addr);
 		public:
 			EmailMessage();
 			~EmailMessage();
@@ -78,10 +78,10 @@ namespace Net
 			Bool SetSentDate(NN<Data::DateTime> dt);
 			Bool SetSentDate(Data::Timestamp ts);
 			Bool SetMessageId(Text::CStringNN msgId);
-			Bool SetFrom(Text::CString name, Text::CStringNN addr);
-			Bool AddTo(Text::CString name, Text::CStringNN addr);
+			Bool SetFrom(Text::CString name, Text::CStringNZ addr);
+			Bool AddTo(Text::CString name, Text::CStringNZ addr);
 			Bool AddToList(Text::CStringNN addrs);
-			Bool AddCc(Text::CString name, Text::CStringNN addr);
+			Bool AddCc(Text::CString name, Text::CStringNZ addr);
 			Bool AddCcList(Text::CStringNN addrs);
 			Bool AddBcc(Text::CStringNN addr);
 			Bool AddBccList(Text::CStringNN addrs);

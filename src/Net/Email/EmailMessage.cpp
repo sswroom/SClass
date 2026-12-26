@@ -287,7 +287,7 @@ void __stdcall Net::Email::EmailMessage::EmailAddressFree(NN<EmailAddress> addr)
 	MemFreeNN(addr);
 }
 
-NN<Net::Email::EmailMessage::EmailAddress> Net::Email::EmailMessage::EmailAddressCreate(RecipientType type, Text::CString name, Text::CStringNN addr)
+NN<Net::Email::EmailMessage::EmailAddress> Net::Email::EmailMessage::EmailAddressCreate(RecipientType type, Text::CString name, Text::CStringNZ addr)
 {
 	NN<EmailAddress> ret = MemAllocNN(EmailAddress);
 	ret->type = type;
@@ -390,7 +390,7 @@ void Net::Email::EmailMessage::AddCustomHeader(Text::CStringNN name, Text::CStri
 	}
 }
 
-Bool Net::Email::EmailMessage::SetFrom(Text::CString name, Text::CStringNN addr)
+Bool Net::Email::EmailMessage::SetFrom(Text::CString name, Text::CStringNZ addr)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::CStringNN nnname;
@@ -417,7 +417,7 @@ Bool Net::Email::EmailMessage::SetFrom(Text::CString name, Text::CStringNN addr)
 	return true;
 }
 
-Bool Net::Email::EmailMessage::AddTo(Text::CString name, Text::CStringNN addr)
+Bool Net::Email::EmailMessage::AddTo(Text::CString name, Text::CStringNZ addr)
 {
 	UIntOS i = this->GetHeaderIndex(CSTR("To"));
 	Text::StringBuilderUTF8 sb;
@@ -476,7 +476,7 @@ Bool Net::Email::EmailMessage::AddToList(Text::CStringNN addrs)
 	return succ;
 }
 
-Bool Net::Email::EmailMessage::AddCc(Text::CString name, Text::CStringNN addr)
+Bool Net::Email::EmailMessage::AddCc(Text::CString name, Text::CStringNZ addr)
 {
 	UIntOS i = this->GetHeaderIndex(CSTR("Cc"));
 	Text::StringBuilderUTF8 sb;

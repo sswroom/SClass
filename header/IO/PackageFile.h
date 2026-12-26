@@ -42,14 +42,14 @@ namespace IO
 		Optional<IO::StreamData> GetItemStmDataPathNew(Text::CStringNN path) const;
 		virtual Optional<IO::PackageFile> GetItemPack(UIntOS index, OutParam<Bool> needRelease) const = 0;
 		virtual Optional<IO::ParsedObject> GetItemPObj(UIntOS index, OutParam<Bool> needRelease) const = 0;
-		Optional<IO::PackageFile> GetItemPack(Text::CStringNN path, OutParam<Bool> needRelease) const;
+		Optional<IO::PackageFile> GetItemPack(Text::CStringNZ path, OutParam<Bool> needRelease) const;
 		virtual Data::Timestamp GetItemModTime(UIntOS index) const = 0;
 		virtual Data::Timestamp GetItemAccTime(UIntOS index) const = 0;
 		virtual Data::Timestamp GetItemCreateTime(UIntOS index) const = 0;
 		virtual UInt32 GetItemUnixAttr(UIntOS index) const = 0;
 		virtual UInt64 GetItemStoreSize(UIntOS index) const = 0;
 		virtual UInt64 GetItemSize(UIntOS index) const = 0;
-		virtual UIntOS GetItemIndex(Text::CStringNN name) const = 0;
+		virtual UIntOS GetItemIndex(Text::CStringNZ name) const = 0;
 		virtual Bool IsCompressed(UIntOS index) const = 0;
 		virtual Data::Compress::Decompressor::CompressMethod GetItemComp(UIntOS index) const = 0;
 		virtual NN<PackageFile> Clone() const = 0;

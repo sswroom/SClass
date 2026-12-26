@@ -20,7 +20,8 @@ namespace Data
 		void AppendNI32(NInt32 val);
 		void AppendI64(Int64 val);
 		void AppendF64(Double val);
-		void AppendStr(Text::CString s);
+		void AppendStr(Text::CStringNZ s);
+		void AppendStrOptC(Text::CStringOptNZ s);
 		void AppendStrOpt(Optional<Text::String> s);
 		void AppendChar(UTF8Char c);
 		void AppendBool(Bool b);

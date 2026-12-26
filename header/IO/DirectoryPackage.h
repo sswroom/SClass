@@ -68,7 +68,7 @@ namespace IO
 		virtual UInt32 GetItemUnixAttr(UIntOS index) const;
 		virtual UInt64 GetItemStoreSize(UIntOS index) const;
 		virtual UInt64 GetItemSize(UIntOS index) const;
-		virtual UIntOS GetItemIndex(Text::CStringNN name) const;
+		virtual UIntOS GetItemIndex(Text::CStringNZ name) const;
 		virtual Bool IsCompressed(UIntOS index) const;
 		virtual Data::Compress::Decompressor::CompressMethod GetItemComp(UIntOS index) const;
 		virtual NN<PackageFile> Clone() const;

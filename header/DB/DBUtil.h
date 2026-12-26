@@ -83,8 +83,8 @@ namespace DB
 
 		static UnsafeArray<UTF8Char> SDBStr(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ str, SQLType sqlType);
 		static UIntOS SDBStrLeng(Text::CStringNZ str, SQLType sqlType);
-		static UnsafeArray<UTF8Char> SDBStrOpt(UnsafeArray<UTF8Char> sqlstr, Text::CString str, SQLType sqlType);
-		static UIntOS SDBStrOptLeng(Text::CString str, SQLType sqlType);
+		static UnsafeArray<UTF8Char> SDBStrOpt(UnsafeArray<UTF8Char> sqlstr, Text::CStringOptNZ str, SQLType sqlType);
+		static UIntOS SDBStrOptLeng(Text::CStringOptNZ str, SQLType sqlType);
 		static UnsafeArray<UTF8Char> SDBStrW(UnsafeArray<UTF8Char> sqlstr, UnsafeArrayOpt<const WChar> str, SQLType sqlType);
 		static UIntOS SDBStrWLeng(UnsafeArrayOpt<const WChar> str, SQLType sqlType);
 		static UnsafeArray<UTF8Char> SDBInt32(UnsafeArray<UTF8Char> sqlstr, Int32 val, SQLType sqlType);

@@ -22,8 +22,8 @@ namespace Data
 		NInt32 NextNI32();
 		Int64 NextI64();
 		Double NextF64();
-		Text::CStringNN NextStrNN();
-		Text::CString NextStr();
+		Text::CStringNZ NextStrNN();
+		Text::CStringOptNZ NextStr();
 		Optional<Text::String> NextStrOpt();
 		UTF8Char NextChar();
 		Bool NextBool();

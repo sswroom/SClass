@@ -60,21 +60,21 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::EncodeBin(NN<Text::StringBuilderUTF8> sb
 			sb->AppendChar(b, 1);
 			ret += 1;
 		}
-		else if ((b & 0xe0) == 0xc0)
+		else if ((b & 0xe0) == 0xc0 && buffSize >= 1)
 		{
 			sb->AppendChar((UTF32Char)(((b & 0x1f) << 6) | (*dataBuff & 0x3f)), 1);
 			dataBuff++;
 			buffSize--;
 			ret += 1;
 		}
-		else if ((b & 0xf0) == 0xe0)
+		else if ((b & 0xf0) == 0xe0 && buffSize >= 2)
 		{
 			sb->AppendChar((UTF32Char)(((b & 0x0f) << 12) | ((dataBuff[0] & 0x3f) << 6) | (dataBuff[1] & 0x3f)), 1);
 			dataBuff += 2;
 			buffSize -= 2;
 			ret += 1;
 		}
-		else if ((b & 0xf8) == 0xf0)
+		else if ((b & 0xf8) == 0xf0 && buffSize >= 3)
 		{
 			code = (UInt32)(((b & 0x7) << 18) | ((dataBuff[0] & 0x3f) << 12) | ((dataBuff[1] & 0x3f) << 6) | (dataBuff[2] & 0x3f));
 			if (code >= 0x10000)
@@ -91,7 +91,7 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::EncodeBin(NN<Text::StringBuilderUTF8> sb
 			dataBuff += 3;
 			buffSize -= 3;
 		}
-		else if ((b & 0xfc) == 0xf8)
+		else if ((b & 0xfc) == 0xf8 && buffSize >= 4)
 		{
 			code = (UInt32)(((b & 0x3) << 24) | ((dataBuff[0] & 0x3f) << 18) | ((dataBuff[1] & 0x3f) << 12) | ((dataBuff[2] & 0x3f) << 6) | (dataBuff[3] & 0x3f));
 			if (code >= 0x10000)
@@ -108,7 +108,7 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::EncodeBin(NN<Text::StringBuilderUTF8> sb
 			dataBuff += 4;
 			buffSize -= 4;
 		}
-		else if ((b & 0xfe) == 0xfc)
+		else if ((b & 0xfe) == 0xfc && buffSize >= 5)
 		{
 			code = (UInt32)(((b & 0x1) << 30) | ((dataBuff[0] & 0x3f) << 24) | ((dataBuff[1] & 0x3f) << 18) | ((dataBuff[2] & 0x3f) << 12) | ((dataBuff[3] & 0x3f) << 6) | (dataBuff[4] & 0x3f));
 			if (code >= 0x10000)
@@ -133,16 +133,16 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::EncodeBin(NN<Text::StringBuilderUTF8> sb
 	return ret;
 }
 
-UIntOS Text::TextBinEnc::CPPTextBinEnc::CalcBinSize(Text::CStringNN s) const
+UIntOS Text::TextBinEnc::CPPTextBinEnc::CalcBinSize(Text::CStringNZ s) const
 {
 	Bool isQuote = false;
 	UIntOS ret = 0;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> str = s.v;
+	UIntOS len = s.leng;
 	while (true)
 	{
-		c = *str++;
-		if (c == 0)
+		if (len == 0)
 		{
 			if (isQuote)
 			{
@@ -153,7 +153,9 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::CalcBinSize(Text::CStringNN s) const
 			}
 			break;
 		}
-		else if (!isQuote)
+		c = *str++;
+		len--;
+		if (!isQuote)
 		{
 			if (c == '"')
 			{
@@ -170,17 +172,11 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::CalcBinSize(Text::CStringNN s) const
 				return 0;
 			}
 		}
-		else if (c == '\\')
+		else if (c == '\\' && len > 0)
 		{
 			c = *str++;
-			if (c == 0)
-			{
-#if defined(VERBOSE)
-				printf("End with \\\r\n");
-#endif
-				return 0;
-			}
-			else if (c == 'r')
+			len--;
+			if (c == 'r')
 			{
 				ret++;
 			}
@@ -224,16 +220,16 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::CalcBinSize(Text::CStringNN s) const
 	return ret;
 }
 
-UIntOS Text::TextBinEnc::CPPTextBinEnc::DecodeBin(Text::CStringNN s, UnsafeArray<UInt8> dataBuff) const
+UIntOS Text::TextBinEnc::CPPTextBinEnc::DecodeBin(Text::CStringNZ s, UnsafeArray<UInt8> dataBuff) const
 {
 	Bool isQuote = false;
 	UIntOS ret = 0;
 	UTF8Char c;
 	UnsafeArray<const UTF8Char> str = s.v;
+	UIntOS len = s.leng;
 	while (true)
 	{
-		c = *str++;
-		if (c == 0)
+		if (len == 0)
 		{
 			if (isQuote)
 			{
@@ -244,7 +240,9 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::DecodeBin(Text::CStringNN s, UnsafeArray
 			}
 			break;
 		}
-		else if (!isQuote)
+		c = *str++;
+		len--;
+		if (!isQuote)
 		{
 			if (c == '"')
 			{
@@ -261,17 +259,11 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::DecodeBin(Text::CStringNN s, UnsafeArray
 				return 0;
 			}
 		}
-		else if (c == '\\')
+		else if (c == '\\' && len > 0)
 		{
 			c = *str++;
-			if (c == 0)
-			{
-#if defined(VERBOSE)
-				printf("End with \\\r\n");
-#endif
-				return 0;
-			}
-			else if (c == 'r')
+			len--;
+			if (c == 'r')
 			{
 				*dataBuff++ = '\r';
 				ret++;
@@ -322,7 +314,7 @@ UIntOS Text::TextBinEnc::CPPTextBinEnc::DecodeBin(Text::CStringNN s, UnsafeArray
 	return ret;
 }
 
-Text::CStringNN Text::TextBinEnc::CPPTextBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::CPPTextBinEnc::GetName() const
 {
 	return CSTR("CPP String");
 }

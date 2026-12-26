@@ -94,7 +94,7 @@ namespace SSWR
 				Int32 userId;
 				Int32 userType; //0 = anonymous, 1 = admin, 2 = user
 				Sync::RWMutex mut;
-				UnsafeArray<const UTF8Char> userName;
+				NN<Text::String> userName;
 				UInt8 md5Pwd[16];
 				Data::FastMapNN<Int64, DeviceInfo> devMap;
 			};
@@ -110,9 +110,9 @@ namespace SSWR
 			virtual Bool DeviceSetOutput(Int64 cliId, UInt32 outputNum, Bool toHigh) = 0;
 
 			virtual Bool UserExist() = 0;
-			virtual Bool UserAdd(Text::CStringNN userName, UnsafeArray<const UTF8Char> password, Int32 userType) = 0;
-			virtual Bool UserSetPassword(Int32 userId, UnsafeArray<const UTF8Char> password) = 0;
-			virtual Optional<LoginInfo> UserLogin(UnsafeArray<const UTF8Char> userName, UnsafeArray<const UTF8Char> password) = 0;
+			virtual Bool UserAdd(Text::CStringNZ userName, Text::CStringNZ password, Int32 userType) = 0;
+			virtual Bool UserSetPassword(Int32 userId, Text::CStringNZ password) = 0;
+			virtual Optional<LoginInfo> UserLogin(Text::CStringNZ userName, Text::CStringNZ password) = 0;
 			virtual void UserFreeLogin(NN<LoginInfo> login) = 0;
 			virtual UIntOS UserGetDevices(Int32 userId, Int32 userType, NN<Data::ArrayListNN<DeviceInfo>> devList) = 0;
 			virtual Bool UserHasDevice(Int32 userId, Int32 userType, Int64 cliId) = 0;

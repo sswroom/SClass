@@ -121,7 +121,7 @@ void Net::WebServer::HTTPDirectoryHandler::AddCacheHeader(NN<Net::WebServer::Web
 	}
 }
 
-void Net::WebServer::HTTPDirectoryHandler::ResponsePackageFile(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<IO::PackageFile> packageFile)
+void Net::WebServer::HTTPDirectoryHandler::ResponsePackageFile(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ subReq, NN<IO::PackageFile> packageFile)
 {
 	if (!this->allowBrowsing)
 	{
@@ -442,7 +442,7 @@ Net::WebServer::HTTPDirectoryHandler::HTTPDirectoryHandler(NN<Text::String> root
 	this->statMut = nullptr;
 }
 
-Net::WebServer::HTTPDirectoryHandler::HTTPDirectoryHandler(Text::CStringNN rootDir, Bool allowBrowsing, UInt64 fileCacheSize, Bool allowUpload)
+Net::WebServer::HTTPDirectoryHandler::HTTPDirectoryHandler(Text::CStringNZ rootDir, Bool allowBrowsing, UInt64 fileCacheSize, Bool allowUpload)
 {
 	this->rootDir = Text::String::New(rootDir);
 	this->allowBrowsing = allowBrowsing;
@@ -1685,7 +1685,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoPackageRequest(NN<Net::WebServer::W
 	return false;
 }
 
-Optional<IO::PackageFile> Net::WebServer::HTTPDirectoryHandler::GetPackageFile(Text::CStringNN path, OutParam<Bool> needRelease)
+Optional<IO::PackageFile> Net::WebServer::HTTPDirectoryHandler::GetPackageFile(Text::CStringNZ path, OutParam<Bool> needRelease)
 {
 	if (path.StartsWith('/'))
 	{
@@ -1696,11 +1696,11 @@ Optional<IO::PackageFile> Net::WebServer::HTTPDirectoryHandler::GetPackageFile(T
 	NN<Sync::RWMutex> packageMut;
 	if (this->packageMap.SetTo(packageMap) && this->packageMut.SetTo(packageMut))
 	{
-		Text::CStringNN subPath;
+		Text::CStringNZ subPath;
 		UIntOS i = path.IndexOf('/');
 		Optional<PackageInfo> optpkgInfo;
 		NN<PackageInfo> pkgInfo;
-		Text::CStringNN pkgName;
+		Text::CStringNZ pkgName;
 		if (i == INVALID_INDEX)
 		{
 			pkgName = path;
@@ -1779,7 +1779,7 @@ void Net::WebServer::HTTPDirectoryHandler::SetRootDir(NN<Text::String> rootDir)
 	this->rootDir = rootDir->Clone();
 }
 
-void Net::WebServer::HTTPDirectoryHandler::SetRootDir(Text::CStringNN rootDir)
+void Net::WebServer::HTTPDirectoryHandler::SetRootDir(Text::CStringNZ rootDir)
 {
 	Sync::MutexUsage mutUsage(this->fileCacheMut);
 	this->rootDir->Release();
@@ -1823,7 +1823,7 @@ void Net::WebServer::HTTPDirectoryHandler::ClearFileCache()
 	this->fileCache.Clear();
 }
 
-void Net::WebServer::HTTPDirectoryHandler::ExpandPackageFiles(NN<Parser::ParserList> parsers, Text::CStringNN searchPattern)
+void Net::WebServer::HTTPDirectoryHandler::ExpandPackageFiles(NN<Parser::ParserList> parsers, Text::CStringNZ searchPattern)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -1926,7 +1926,7 @@ void Net::WebServer::HTTPDirectoryHandler::SaveStats()
 	}
 }
 
-void Net::WebServer::HTTPDirectoryHandler::AddPackage(Text::CStringNN path, NN<IO::PackageFile> pkgFile)
+void Net::WebServer::HTTPDirectoryHandler::AddPackage(Text::CStringNZ path, NN<IO::PackageFile> pkgFile)
 {
 	if (path.StartsWith('/'))
 	{

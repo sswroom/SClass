@@ -20,8 +20,8 @@ namespace Text
 			Punycode();
 			virtual ~Punycode();
 			virtual UIntOS EncodeBin(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize) const;
-			virtual UIntOS CalcBinSize(Text::CStringNN str) const;
-			virtual UIntOS DecodeBin(Text::CStringNN str, UnsafeArray<UInt8> dataBuff) const;
+			virtual UIntOS CalcBinSize(Text::CStringNZ str) const;
+			virtual UIntOS DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const;
 			virtual Text::CStringZ GetName() const;
 		};
 	}

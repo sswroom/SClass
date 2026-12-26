@@ -61,17 +61,17 @@ namespace Data
 		virtual Optional<Text::String> GetKey(UIntOS index) const;
 		virtual IntOS IndexOf(UInt32 hash, UnsafeArray<const UTF8Char> s, UIntOS len) const;
 		IntOS IndexOf(NN<Text::String> s) const;
-		IntOS IndexOfC(Text::CStringNN s) const;
+		IntOS IndexOfC(Text::CStringNZ s) const;
 
 		virtual T Put(Optional<Text::String> key, T val);
 		T PutNN(NN<Text::String> key, T val);
-		T PutC(Text::CStringNN key, T val);
+		T PutC(Text::CStringNZ key, T val);
 		virtual T Get(Optional<Text::String> key) const;
 		T GetNN(NN<Text::String> key) const;
-		T GetC(Text::CStringNN key) const;
+		T GetC(Text::CStringNZ key) const;
 		virtual T Remove(Optional<Text::String> key);
 		T RemoveNN(NN<Text::String> key);
-		T RemoveC(Text::CStringNN key);
+		T RemoveC(Text::CStringNZ key);
 		T RemoveAt(UIntOS index);
 		virtual Bool IsEmpty() const;
 		virtual void Clear();
@@ -255,7 +255,7 @@ namespace Data
 		return IndexOf(hash, s->v, s->leng);
 	}
 
-	template <class T> IntOS FastStringMapNative<T>::IndexOfC(Text::CStringNN s) const
+	template <class T> IntOS FastStringMapNative<T>::IndexOfC(Text::CStringNZ s) const
 	{
 		UInt32 hash = this->crc.CalcDirect(s.v, s.leng);
 		return IndexOf(hash, s.v, s.leng);
@@ -283,7 +283,7 @@ namespace Data
 		}
 	}
 
-	template <class T> T FastStringMapNative<T>::PutC(Text::CStringNN key, T val)
+	template <class T> T FastStringMapNative<T>::PutC(Text::CStringNZ key, T val)
 	{
 		UInt32 hash = this->crc.CalcDirect(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);
@@ -316,7 +316,7 @@ namespace Data
 		return 0;
 	}
 
-	template <class T> T FastStringMapNative<T>::GetC(Text::CStringNN key) const
+	template <class T> T FastStringMapNative<T>::GetC(Text::CStringNZ key) const
 	{
 		UInt32 hash = this->crc.CalcDirect(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);
@@ -350,7 +350,7 @@ namespace Data
 		return 0;
 	}
 
-	template <class T> T FastStringMapNative<T>::RemoveC(Text::CStringNN key)
+	template <class T> T FastStringMapNative<T>::RemoveC(Text::CStringNZ key)
 	{
 		UInt32 hash = this->crc.CalcDirect(key.v, key.leng);
 		IntOS index = this->IndexOf(hash, key.v, key.leng);

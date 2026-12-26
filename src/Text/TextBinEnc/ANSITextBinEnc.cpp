@@ -10,7 +10,7 @@ Text::TextBinEnc::ANSITextBinEnc::~ANSITextBinEnc()
 {
 }
 
-Text::CStringNN Text::TextBinEnc::ANSITextBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::ANSITextBinEnc::GetName() const
 {
 	return CSTR("ANSI Text");
 }

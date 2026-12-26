@@ -88,7 +88,7 @@ Optional<IO::StreamData> IO::PackageFile::GetItemStmDataPathNew(Text::CStringNN 
 	return nullptr;
 }
 
-Optional<IO::PackageFile> IO::PackageFile::GetItemPack(Text::CStringNN path, OutParam<Bool> needRelease) const
+Optional<IO::PackageFile> IO::PackageFile::GetItemPack(Text::CStringNZ path, OutParam<Bool> needRelease) const
 {
 	UIntOS i = path.IndexOf('\\');
 	UIntOS j = path.IndexOf('/');
