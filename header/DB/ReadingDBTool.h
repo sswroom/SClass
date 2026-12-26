@@ -88,7 +88,8 @@ namespace DB
 		UnsafeArray<UTF8Char> DBColUTF8(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const UTF8Char> colName);
 		UnsafeArray<UTF8Char> DBColW(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const WChar> colName);
 		UnsafeArray<UTF8Char> DBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNN val);
-		UnsafeArray<UTF8Char> DBStrUTF8(UnsafeArray<UTF8Char> sqlstr, UnsafeArrayOpt<const UTF8Char> str);
+		UnsafeArray<UTF8Char> DBStr(UnsafeArray<UTF8Char> sqlstr, Text::CStringNN str);
+		UnsafeArray<UTF8Char> DBStrOpt(UnsafeArray<UTF8Char> sqlstr, Text::CString str);
 		UnsafeArray<UTF8Char> DBStrW(UnsafeArray<UTF8Char> sqlstr, UnsafeArrayOpt<const WChar> str);
 		UnsafeArray<UTF8Char> DBInt32(UnsafeArray<UTF8Char> sqlstr, Int32 val);
 		UnsafeArray<UTF8Char> DBInt64(UnsafeArray<UTF8Char> sqlstr, Int64 val);

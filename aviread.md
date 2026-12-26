@@ -232,6 +232,32 @@ builder. Call `AppendHeader` once, followed by `AppendRow` for each data row,
 using the same number of columns. Cell text is escaped for Markdown and HTML;
 line breaks within cells become `<br>`.
 
+## DBUtil SQL string literals
+
+[DB::DBUtil](header/DB/DBUtil.h) provides SQL formatting helpers for string,
+numeric, date, binary and geometry values, as well as column names and types.
+`SDBStr` formats a non-null `Text::CStringZ` as a SQL string literal for the
+selected `DB::SQLType`. It processes the view's byte length, including embedded
+NUL bytes. It writes a terminating NUL and returns a pointer to that terminator.
+`SDBStrLeng` returns the number of output bytes excluding the terminator; the
+caller must provide at least that many bytes plus one.
+
+`SDBStrOpt` and `SDBStrOptLeng` accept a nullable `Text::CString`; a null
+view produces the SQL literal `NULL`. An empty non-null view produces an empty
+quoted string instead.
+
+SQL Server strings use an `N` prefix and doubled apostrophes. SQLite, Access,
+and PostgreSQL also double apostrophes. MySQL variants use backslash escapes,
+including `\0` for embedded NUL; other dialects replace embedded NUL with `?`.
+The MySQL variant replaces four-byte UTF-8 sequences with `?`, while
+`MySQLU8MB4` preserves them.
+
+These helpers do not fully validate UTF-8: malformed multibyte sequences can
+consume an apostrophe without escaping it. MySQL backslash escapes also depend
+on the server's SQL mode. Prefer parameterized queries for untrusted input.
+[TestDBUtil](main/Test/DB/TestDBUtil.cpp) covers output and reported lengths
+across SQL types, including quotes, embedded NULs, and multibyte text.
+
 ## Database geometry verification
 
 In DB Manager, right-click a schema and select **Verify Geometries**, then

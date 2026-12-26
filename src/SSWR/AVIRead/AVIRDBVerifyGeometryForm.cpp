@@ -140,9 +140,9 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::Verify()
 			"or abs(percentage) >= 'Infinity'::double precision then 'Non-finite measurement; ' "
 			"when dim in (1, 2) and percentage is null then 'Zero reference; ' "
 			"when abs(percentage) > "));
-		sql.AppendStrC(percentageText.ToCString());
+		sql.AppendStr(percentageText.ToCString());
 		sql.AppendCmdC(CSTR("::double precision then 'Difference > ' || "));
-		sql.AppendStrC(percentageText.ToCString());
+		sql.AppendStr(percentageText.ToCString());
 		sql.AppendCmdC(CSTR(" || '%; ' else '' end || "
 			"case when object_id is null then 'Missing OBJECTID; ' else '' end as problem from ("
 			"select *, case when reference = 0 then case when diff = 0 then 0::double precision end "
@@ -210,7 +210,7 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::Verify()
 		sql.AppendCol(geometry->v);
 		sql.AppendCmdC(CSTR(" is not null) measurements) percentages "
 			"where not valid or (dim in (1, 2) and (diff is null or percentage is null or abs(percentage) > "));
-		sql.AppendStrC(percentageText.ToCString());
+		sql.AppendStr(percentageText.ToCString());
 		sql.AppendCmdC(CSTR("::double precision or abs(diff) >= 'Infinity'::double precision or abs(reference) >= 'Infinity'::double precision))"));
 		if (!db->ExecuteReader(sql.ToCString()).SetTo(r))
 		{
@@ -334,10 +334,10 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, 
 			"case when valid=0 then '' when dim in (1,2) and diff is null then 'Missing comparison; ' "
 			"when dim in (1,2) and percentage is null then 'Zero reference; ' "
 			"when abs(percentage) > cast("));
-		sql.AppendStrC(percentageText);
+		sql.AppendStr(percentageText);
 		sql.AppendCmdC(mysql ? CSTR(" as double)") : CSTR(" as float)"));
 		sql.AppendCmdC(CSTR(" then concat('Difference > ', "));
-		sql.AppendStrC(percentageText);
+		sql.AppendStr(percentageText);
 		sql.AppendCmdC(CSTR(", '%; ') else '' end, "
 			"case when object_id is null then 'Missing OBJECTID; ' else '' end) as problem "
 			"from (select object_id,dim,diff,reference,valid,npoints, "
@@ -411,7 +411,7 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, 
 		sql.AppendCol(geometry->v);
 		sql.AppendCmdC(CSTR(" is not null) raw_measurements) measurements) percentages "
 			"where valid=0 or (dim in (1,2) and (diff is null or percentage is null or abs(percentage)>cast("));
-		sql.AppendStrC(percentageText);
+		sql.AppendStr(percentageText);
 		sql.AppendCmdC(mysql ? CSTR(" as double)))") : CSTR(" as float)))"));
 		if (!db->ExecuteReader(sql.ToCString()).SetTo(r))
 		{

@@ -1226,7 +1226,7 @@ Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schema
 			default:
 				sb.ClearStr();
 				r->GetStr(i, sb);
-				sql->AppendStrC(sb.ToCString());
+				sql->AppendStr(sb.ToCString());
 				break;
 			}
 		}
@@ -1438,6 +1438,7 @@ UnsafeArray<UTF8Char> DB::SQLGenerator::GenInsertCmd(UnsafeArray<UTF8Char> sqlst
 {
 	UnsafeArray<UTF8Char> currPtr;
 	UTF8Char tmpBuff[256];
+	UnsafeArray<UTF8Char> tmpPtr;
 	UIntOS i;
 	UIntOS j;
 	Text::CStringNN cstr;
@@ -1466,8 +1467,8 @@ UnsafeArray<UTF8Char> DB::SQLGenerator::GenInsertCmd(UnsafeArray<UTF8Char> sqlst
 	}
 	else
 	{
-		r->GetStr(0, tmpBuff, sizeof(tmpBuff));
-		currPtr = DB::DBUtil::SDBStrUTF8(currPtr, tmpBuff, sqlType);
+		tmpPtr = r->GetStr(0, tmpBuff, sizeof(tmpBuff)).Or(tmpBuff);
+		currPtr = DB::DBUtil::SDBStr(currPtr, CSTRZP(tmpBuff, tmpPtr), sqlType);
 	}
 	i = 1;
 	while (i < j)
@@ -1479,8 +1480,8 @@ UnsafeArray<UTF8Char> DB::SQLGenerator::GenInsertCmd(UnsafeArray<UTF8Char> sqlst
 		}
 		else
 		{
-			r->GetStr(i, tmpBuff, sizeof(tmpBuff));
-			currPtr = DB::DBUtil::SDBStrUTF8(currPtr, tmpBuff, sqlType);
+			tmpPtr = r->GetStr(i, tmpBuff, sizeof(tmpBuff)).Or(tmpBuff);
+			currPtr = DB::DBUtil::SDBStr(currPtr, CSTRZP(tmpBuff, tmpPtr), sqlType);
 		}
 		i++;
 	}

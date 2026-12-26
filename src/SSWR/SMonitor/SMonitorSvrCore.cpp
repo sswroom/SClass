@@ -1612,9 +1612,9 @@ Optional<SSWR::SMonitor::SMonitorSvrCore::DeviceInfo> SSWR::SMonitor::SMonitorSv
 	sql.AppendCmdC(CSTR("insert into device (id, cpuName, platformName, lastKATime, flags) values ("));
 	sql.AppendInt64(cliId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(cpuName);
+	sql.AppendStr(cpuName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(platformName);
+	sql.AppendStr(platformName);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendTS(ts);
 	sql.AppendCmdC(CSTR(", "));
@@ -1955,7 +1955,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReading(Int64 cliId, UInt32 index
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update device set readingNames = "));
-		sql.AppendStrC(sb.ToCString());
+		sql.AppendStr(sb.ToCString());
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt64(dev->cliId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
@@ -2022,7 +2022,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceModify(Int64 cliId, Text::CString de
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update device set devName = "));
-		sql.AppendStrC(devName);
+		sql.AppendStrOptC(devName);
 		sql.AppendCmdC(CSTR(", flags = "));
 		sql.AppendInt32(flags);
 		sql.AppendCmdC(CSTR(" where id = "));
@@ -2057,7 +2057,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReadings(NN<DeviceInfo> dev, Text
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update device set readingNames = "));
-		sql.AppendStrC(readings);
+		sql.AppendStrOptC(readings);
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt64(dev->cliId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
@@ -2111,7 +2111,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetDigitals(NN<DeviceInfo> dev, Text
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update device set digitalNames = "));
-		sql.AppendStrC(digitals);
+		sql.AppendStrOptC(digitals);
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt64(dev->cliId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
@@ -2301,9 +2301,9 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserAdd(Text::CStringNN userName, UnsafeAr
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("insert into webuser (userName, pwd, userType) values ("));
-		sql.AppendStrC(userName);
+		sql.AppendStr(userName);
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendStrC(CSTRZP(sbuff, sptr));
+		sql.AppendStr(CSTRZP(sbuff, sptr));
 		sql.AppendCmdC(CSTR(", "));
 		sql.AppendInt32(userType);
 		sql.AppendCmdC(CSTR(")"));
@@ -2347,7 +2347,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::UserSetPassword(Int32 userId, UnsafeArray<
 	{
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update webuser set pwd = "));
-		sql.AppendStrC(CSTRZP(sbuff, sptr));
+		sql.AppendStr(CSTRZP(sbuff, sptr));
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt32(userId);
 		if (db->ExecuteNonQuery(sql.ToCString()) >= 0)

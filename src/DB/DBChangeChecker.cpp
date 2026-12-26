@@ -1552,7 +1552,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										}
 										sql.AppendCol(col->GetColName()->v);
 										sql.AppendCmdC(CSTR(" = "));
-										sql.AppendStr(rowData[i]);
+										sql.AppendStrOpt(rowData[i]);
 										break;
 									case DB::DBUtil::CT_Date:
 										{
@@ -1750,7 +1750,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 									}
 									sql.AppendCol(col->GetColName()->v);
 									sql.AppendCmdC(CSTR(" = "));
-									sql.AppendStr(rowData[i]);
+									sql.AppendStrOpt(rowData[i]);
 								}
 								s->Release();
 								break;
@@ -1982,7 +1982,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 							if (table->GetCol(keyCol2).SetTo(col))
 								sql.AppendCol(col->GetColName()->v);
 							sql.AppendCmdC(CSTR(" = "));
-							sql.AppendStr(id2);
+							sql.AppendStrOpt(id2);
 						}
 						sqlList.Add(Text::String::New(sql.ToCString()));
 					}
@@ -2016,7 +2016,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 						if (table->GetCol(keyCol2).SetTo(col))
 							sql.AppendCol(col->GetColName()->v);
 						sql.AppendCmdC(CSTR(" = "));
-						sql.AppendStr(id2);
+						sql.AppendStrOpt(id2);
 					}
 					sqlList.Add(Text::String::New(sql.ToCString()));
 				}

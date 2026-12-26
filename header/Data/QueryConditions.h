@@ -442,10 +442,10 @@ namespace Data
 		class StringInCondition : public FieldCondition
 		{
 		private:
-			Data::ArrayListArr<const UTF8Char> vals;
+			Data::ArrayListStringNN vals;
 
 		public:
-			StringInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListArr<const UTF8Char>> val);
+			StringInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListStringNN> val);
 			virtual ~StringInCondition();
 
 			virtual ObjectType GetType() const;
@@ -460,10 +460,10 @@ namespace Data
 		class StringNotInCondition : public FieldCondition
 		{
 		private:
-			Data::ArrayListArr<const UTF8Char> vals;
+			Data::ArrayListStringNN vals;
 
 		public:
-			StringNotInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListArr<const UTF8Char>> val);
+			StringNotInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListStringNN> val);
 			virtual ~StringNotInCondition();
 
 			virtual ObjectType GetType() const;
@@ -636,8 +636,8 @@ namespace Data
 		NN<QueryConditions> DoubleGT(Text::CStringNN fieldName, Double val);
 		NN<QueryConditions> DoubleLT(Text::CStringNN fieldName, Double val);
 		NN<QueryConditions> DoubleBetween(Text::CStringNN fieldName, Double val1, Double val2);
-		NN<QueryConditions> StrIn(Text::CStringNN fieldName, NN<Data::ArrayListArr<const UTF8Char>> vals);
-		NN<QueryConditions> StrNotIn(Text::CStringNN fieldName, NN<Data::ArrayListArr<const UTF8Char>> vals);
+		NN<QueryConditions> StrIn(Text::CStringNN fieldName, NN<Data::ArrayListStringNN> vals);
+		NN<QueryConditions> StrNotIn(Text::CStringNN fieldName, NN<Data::ArrayListStringNN> vals);
 		NN<QueryConditions> StrContains(Text::CStringNN fieldName, Text::CStringNN val);
 		NN<QueryConditions> StrEquals(Text::CStringNN fieldName, Text::CStringNN val);
 		NN<QueryConditions> StrNotEquals(Text::CStringNN fieldName, Text::CStringNN val);

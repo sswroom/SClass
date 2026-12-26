@@ -186,7 +186,7 @@ SSWR::ServerMonitor::ServerMonitorCore::ServerMonitorCore() : checkThread(CheckT
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendCol(U8STR("role"));
 					sql.AppendCmdC(CSTR(") values ("));
-					sql.AppendStrC(CSTR("admin"));
+					sql.AppendStr(CSTR("admin"));
 					sql.AppendCmdC(CSTR(", "));
 					Text::StringBuilderUTF8 sb;
 					Crypto::Hash::Bcrypt bcrypt;
@@ -196,7 +196,7 @@ SSWR::ServerMonitor::ServerMonitorCore::ServerMonitorCore() : checkThread(CheckT
 					userInfo->passwordHash = Text::String::New(sb.ToCString());
 					userInfo->role = UserRole::Admin;
 					this->userMap.Put(userInfo->username, userInfo);
-					sql.AppendStrC(sb.ToCString());
+					sql.AppendStr(sb.ToCString());
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendInt32((Int32)UserRole::Admin);
 					sql.AppendCmdC(CSTR(")"));

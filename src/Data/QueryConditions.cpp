@@ -1307,26 +1307,20 @@ Bool Data::Conditions::Int32InCondition::DayAffected(Int32 year, UInt8 month, UI
 	return true;
 }
 
-Data::Conditions::StringInCondition::StringInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListArr<const UTF8Char>> val) : FieldCondition(fieldName)
+Data::Conditions::StringInCondition::StringInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListStringNN> val) : FieldCondition(fieldName)
 {
 	UIntOS i = 0;
 	UIntOS j = val->GetCount();
 	while (i < j)
 	{
-		this->vals.Add(Text::StrCopyNew(val->GetItemNoCheck(i)));
+		this->vals.Add(val->GetItemNoCheck(i)->Clone());
 		i++;
 	}
 }
 
 Data::Conditions::StringInCondition::~StringInCondition()
 {
-	UIntOS i = 0;
-	UIntOS j = this->vals.GetCount();
-	while (i < j)
-	{
-		Text::StrDelNew(this->vals.GetItemNoCheck(i));
-		i++;
-	}
+	this->vals.FreeAll();
 }
 
 Data::Conditions::ObjectType Data::Conditions::StringInCondition::GetType() const
@@ -1361,10 +1355,10 @@ Bool Data::Conditions::StringInCondition::ToWhereClause(NN<Text::StringBuilderUT
 			{
 				sb->AppendC(UTF8STRC(", "));
 			}
-			thisSize = DB::DBUtil::SDBStrUTF8Leng(this->vals.GetItem(i), sqlType);
+			thisSize = DB::DBUtil::SDBStrLeng(this->vals.GetItemNoCheck(i)->ToCString(), sqlType);
 			if (thisSize < 512)
 			{
-				sptr = DB::DBUtil::SDBStrUTF8(sbuff, this->vals.GetItem(i), sqlType);
+				sptr = DB::DBUtil::SDBStr(sbuff, this->vals.GetItemNoCheck(i)->ToCString(), sqlType);
 				sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 			}
 			else
@@ -1381,7 +1375,7 @@ Bool Data::Conditions::StringInCondition::ToWhereClause(NN<Text::StringBuilderUT
 				}
 				if (sptrTmp.SetTo(nnsptrTmp))
 				{
-					sptr = DB::DBUtil::SDBStrUTF8(nnsptrTmp, this->vals.GetItem(i), sqlType);
+					sptr = DB::DBUtil::SDBStr(nnsptrTmp, this->vals.GetItemNoCheck(i)->ToCString(), sqlType);
 					sb->AppendC(nnsptrTmp, (UIntOS)(sptr - nnsptrTmp));
 				}
 			}
@@ -1403,27 +1397,27 @@ Bool Data::Conditions::StringInCondition::CanWhereClause(UIntOS maxDBItem) const
 
 Bool Data::Conditions::StringInCondition::TestValid(NN<Data::VariItem> item) const
 {
-	UnsafeArray<const UTF8Char> csptr;
+	Text::CStringNN csptr;
 	UIntOS i;
 	switch (item->GetItemType())
 	{
 	case Data::VariItem::ItemType::Str:
-		csptr = item->GetItemValue().str->v;
+		csptr = item->GetItemValue().str->ToCString();
 		i = this->vals.GetCount();
 		while (i-- > 0)
 		{
-			if (Text::StrEquals(csptr, this->vals.GetItemNoCheck(i)))
+			if (csptr.Equals(this->vals.GetItemNoCheck(i)))
 			{
 				return true;
 			}
 		}
 		return false;
 	case Data::VariItem::ItemType::CStr:
-		csptr = item->GetItemValue().cstr.v;
+		csptr = Text::CStringZ(item->GetItemValue().cstr.v, item->GetItemValue().cstr.leng);
 		i = this->vals.GetCount();
 		while (i-- > 0)
 		{
-			if (Text::StrEquals(csptr, this->vals.GetItemNoCheck(i)))
+			if (csptr.Equals(this->vals.GetItemNoCheck(i)))
 			{
 				return true;
 			}
@@ -1463,26 +1457,20 @@ Bool Data::Conditions::StringInCondition::DayAffected(Int32 year, UInt8 month, U
 	return true;
 }
 
-Data::Conditions::StringNotInCondition::StringNotInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListArr<const UTF8Char>> val) : FieldCondition(fieldName)
+Data::Conditions::StringNotInCondition::StringNotInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListStringNN> val) : FieldCondition(fieldName)
 {
 	UIntOS i = 0;
 	UIntOS j = val->GetCount();
 	while (i < j)
 	{
-		this->vals.Add(Text::StrCopyNew(val->GetItemNoCheck(i)));
+		this->vals.Add(val->GetItemNoCheck(i)->Clone());
 		i++;
 	}
 }
 
 Data::Conditions::StringNotInCondition::~StringNotInCondition()
 {
-	UIntOS i = 0;
-	UIntOS j = this->vals.GetCount();
-	while (i < j)
-	{
-		Text::StrDelNew(this->vals.GetItemNoCheck(i));
-		i++;
-	}
+	this->vals.FreeAll();
 }
 
 Data::Conditions::ObjectType Data::Conditions::StringNotInCondition::GetType() const
@@ -1517,10 +1505,10 @@ Bool Data::Conditions::StringNotInCondition::ToWhereClause(NN<Text::StringBuilde
 			{
 				sb->AppendC(UTF8STRC(", "));
 			}
-			thisSize = DB::DBUtil::SDBStrUTF8Leng(this->vals.GetItem(i), sqlType);
+			thisSize = DB::DBUtil::SDBStrLeng(this->vals.GetItemNoCheck(i)->ToCString(), sqlType);
 			if (thisSize < 512)
 			{
-				sptr = DB::DBUtil::SDBStrUTF8(sbuff, this->vals.GetItem(i), sqlType);
+				sptr = DB::DBUtil::SDBStr(sbuff, this->vals.GetItemNoCheck(i)->ToCString(), sqlType);
 				sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 			}
 			else
@@ -1537,7 +1525,7 @@ Bool Data::Conditions::StringNotInCondition::ToWhereClause(NN<Text::StringBuilde
 				}
 				if (sptrTmp.SetTo(nnsptrTmp))
 				{
-					sptr = DB::DBUtil::SDBStrUTF8(nnsptrTmp, this->vals.GetItem(i), sqlType);
+					sptr = DB::DBUtil::SDBStr(nnsptrTmp, this->vals.GetItemNoCheck(i)->ToCString(), sqlType);
 					sb->AppendC(nnsptrTmp, (UIntOS)(sptr - nnsptrTmp));
 				}
 			}
@@ -1559,27 +1547,27 @@ Bool Data::Conditions::StringNotInCondition::CanWhereClause(UIntOS maxDBItem) co
 
 Bool Data::Conditions::StringNotInCondition::TestValid(NN<Data::VariItem> item) const
 {
-	UnsafeArray<const UTF8Char> csptr;
+	Text::CStringNN csptr;
 	UIntOS i;
 	switch (item->GetItemType())
 	{
 	case Data::VariItem::ItemType::Str:
-		csptr = item->GetItemValue().str->v;
+		csptr = item->GetItemValue().str->ToCString();
 		i = this->vals.GetCount();
 		while (i-- > 0)
 		{
-			if (Text::StrEquals(csptr, this->vals.GetItemNoCheck(i)))
+			if (csptr.Equals(this->vals.GetItemNoCheck(i)))
 			{
 				return false;
 			}
 		}
 		return true;
 	case Data::VariItem::ItemType::CStr:
-		csptr = item->GetItemValue().cstr.v;
+		csptr = Text::CStringZ(item->GetItemValue().cstr.v, item->GetItemValue().cstr.leng);
 		i = this->vals.GetCount();
 		while (i-- > 0)
 		{
-			if (Text::StrEquals(csptr, this->vals.GetItemNoCheck(i)))
+			if (csptr.Equals(this->vals.GetItemNoCheck(i)))
 			{
 				return false;
 			}
@@ -1645,16 +1633,16 @@ Bool Data::Conditions::StringContainsCondition::ToWhereClause(NN<Text::StringBui
 	sb2.AppendUTF8Char('%');
 	sb2.Append(this->val);
 	sb2.AppendUTF8Char('%');
-	UIntOS size = DB::DBUtil::SDBStrUTF8Leng(sb2.ToString(), sqlType);
+	UIntOS size = DB::DBUtil::SDBStrLeng(sb2.ToCString(), sqlType);
 	if (size < 512)
 	{
-		sptr2 = DB::DBUtil::SDBStrUTF8(sbuff, sb2.ToString(), sqlType);
+		sptr2 = DB::DBUtil::SDBStr(sbuff, sb2.ToCString(), sqlType);
 		sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	}
 	else
 	{
 		UnsafeArray<UTF8Char> sptr = MemAllocArr(UTF8Char, size + 1);
-		sptr2 = DB::DBUtil::SDBStrUTF8(sptr, sb2.ToString(), sqlType);
+		sptr2 = DB::DBUtil::SDBStr(sptr, sb2.ToCString(), sqlType);
 		sb->AppendC(sptr, (UIntOS)(sptr2 - sptr));
 		MemFreeArr(sptr);
 	}
@@ -1733,16 +1721,16 @@ Bool Data::Conditions::StringEqualsCondition::ToWhereClause(NN<Text::StringBuild
 	sptr2 = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	sb->AppendC(UTF8STRC(" = "));
-	UIntOS size = DB::DBUtil::SDBStrUTF8Leng(UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+	UIntOS size = DB::DBUtil::SDBStrLeng(this->val->ToCString(), sqlType);
 	if (size < 512)
 	{
-		sptr2 = DB::DBUtil::SDBStrUTF8(sbuff, UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+		sptr2 = DB::DBUtil::SDBStr(sbuff, this->val->ToCString(), sqlType);
 		sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	}
 	else
 	{
 		UnsafeArray<UTF8Char> sptr = MemAllocArr(UTF8Char, size + 1);
-		sptr2 = DB::DBUtil::SDBStrUTF8(sptr, UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+		sptr2 = DB::DBUtil::SDBStr(sptr, this->val->ToCString(), sqlType);
 		sb->AppendC(sptr, (UIntOS)(sptr2 - sptr));
 		MemFreeArr(sptr);
 	}
@@ -1821,16 +1809,16 @@ Bool Data::Conditions::StringNotEqualsCondition::ToWhereClause(NN<Text::StringBu
 	sptr2 = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	sb->AppendC(UTF8STRC(" <> "));
-	UIntOS size = DB::DBUtil::SDBStrUTF8Leng(UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+	UIntOS size = DB::DBUtil::SDBStrLeng(this->val->ToCString(), sqlType);
 	if (size < 512)
 	{
-		sptr2 = DB::DBUtil::SDBStrUTF8(sbuff, UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+		sptr2 = DB::DBUtil::SDBStr(sbuff, this->val->ToCString(), sqlType);
 		sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	}
 	else
 	{
 		UnsafeArray<UTF8Char> sptr = MemAllocArr(UTF8Char, size + 1);
-		sptr2 = DB::DBUtil::SDBStrUTF8(sptr, UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+		sptr2 = DB::DBUtil::SDBStr(sptr, this->val->ToCString(), sqlType);
 		sb->AppendC(sptr, (UIntOS)(sptr2 - sptr));
 		MemFreeArr(sptr);
 	}
@@ -1909,16 +1897,16 @@ Bool Data::Conditions::StringLikeCondition::ToWhereClause(NN<Text::StringBuilder
 	sptr2 = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	sb->AppendC(UTF8STRC(" LIKE "));
-	UIntOS size = DB::DBUtil::SDBStrUTF8Leng(UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+	UIntOS size = DB::DBUtil::SDBStrLeng(this->val->ToCString(), sqlType);
 	if (size < 512)
 	{
-		sptr2 = DB::DBUtil::SDBStrUTF8(sbuff, UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+		sptr2 = DB::DBUtil::SDBStr(sbuff, this->val->ToCString(), sqlType);
 		sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	}
 	else
 	{
 		UnsafeArray<UTF8Char> sptr = MemAllocArr(UTF8Char, size + 1);
-		sptr2 = DB::DBUtil::SDBStrUTF8(sptr, UnsafeArray<const UTF8Char>(this->val->v), sqlType);
+		sptr2 = DB::DBUtil::SDBStr(sptr, this->val->ToCString(), sqlType);
 		sb->AppendC(sptr, (UIntOS)(sptr2 - sptr));
 		MemFreeArr(sptr);
 	}
@@ -2506,7 +2494,7 @@ NN<Data::QueryConditions> Data::QueryConditions::DoubleBetween(Text::CStringNN f
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::StrIn(Text::CStringNN fieldName, NN<Data::ArrayListArr<const UTF8Char>> vals)
+NN<Data::QueryConditions> Data::QueryConditions::StrIn(Text::CStringNN fieldName, NN<Data::ArrayListStringNN> vals)
 {
 	NN<Conditions::StringInCondition> cond;
 	NEW_CLASSNN(cond, Conditions::StringInCondition(fieldName, vals));
@@ -2514,7 +2502,7 @@ NN<Data::QueryConditions> Data::QueryConditions::StrIn(Text::CStringNN fieldName
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::StrNotIn(Text::CStringNN fieldName, NN<Data::ArrayListArr<const UTF8Char>> vals)
+NN<Data::QueryConditions> Data::QueryConditions::StrNotIn(Text::CStringNN fieldName, NN<Data::ArrayListStringNN> vals)
 {
 	NN<Conditions::StringNotInCondition> cond;
 	NEW_CLASSNN(cond, Conditions::StringNotInCondition(fieldName, vals));
@@ -2688,7 +2676,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 					DB::SQL::SQLValue::ValueType itemType = item->GetValueType();
 					if (itemType == DB::SQL::SQLValue::ValueType::String)
 					{
-						Data::ArrayListArr<const UTF8Char> vals;
+						Data::ArrayListStringNN vals;
 						Data::ArrayIterator<NN<DB::SQL::SQLValue>> it = items.Iterator();
 						NN<DB::SQL::SQLValue> item;
 						while (it.HasNext())
@@ -2700,7 +2688,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 								cond.Delete();
 								return nullptr;
 							}
-							vals.Add(NN<DB::SQL::SQLValueString>::ConvertFrom(item)->GetValue()->v);
+							vals.Add(NN<DB::SQL::SQLValueString>::ConvertFrom(item)->GetValue());
 						}
 						cond->StrIn(sbField.ToCString(), vals);
 						items.DeleteAll();
@@ -2812,7 +2800,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 						DB::SQL::SQLValue::ValueType itemType = item->GetValueType();
 						if (itemType == DB::SQL::SQLValue::ValueType::String)
 						{
-							Data::ArrayListArr<const UTF8Char> vals;
+							Data::ArrayListStringNN vals;
 							Data::ArrayIterator<NN<DB::SQL::SQLValue>> it = items.Iterator();
 							NN<DB::SQL::SQLValue> item;
 							while (it.HasNext())
@@ -2824,7 +2812,7 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 									cond.Delete();
 									return nullptr;
 								}
-								vals.Add(NN<DB::SQL::SQLValueString>::ConvertFrom(item)->GetValue()->v);
+								vals.Add(NN<DB::SQL::SQLValueString>::ConvertFrom(item)->GetValue());
 							}
 							cond->StrNotIn(sbField.ToCString(), vals);
 							items.DeleteAll();

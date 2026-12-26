@@ -141,7 +141,7 @@ Bool Exporter::OruxMapExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CSt
 			{
 				sql.Clear();
 				sql.AppendCmdC(CSTR("insert into android_metadata (locale) values ("));
-				sql.AppendStrC(CSTR("zh_TW"));//loc->shortName);
+				sql.AppendStr(CSTR("zh_TW"));//loc->shortName);
 				sql.AppendCmdC(CSTR(")"));
 				db->ExecuteNonQuery(sql.ToCString());
 			}

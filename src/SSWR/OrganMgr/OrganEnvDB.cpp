@@ -1342,7 +1342,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(Text::CStringNN sName)
 	NN<DB::DBReader> r;
 	Bool found = false;
 	sql.AppendCmdC(CSTR("select id from species where sci_name = "));
-	sql.AppendStrC(sName);
+	sql.AppendStr(sName);
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
 		found = r->ReadNext();
@@ -1365,7 +1365,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::IsBookSpeciesExist(Text::CStringNN sName, NN<Te
 	Int32 spId;
 	Bool found;
 	sql.AppendCmdC(CSTR("select species_id from species_book where dispName = "));
-	sql.AppendStrC(sName);
+	sql.AppendStr(sName);
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
 		while (r->ReadNext())
@@ -1421,19 +1421,19 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddSpecies(NN<OrganSpecies> sp)
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into species (eng_name, chi_name, sci_name, group_id, description, dirName, idKey, cate_id, mapColor) values ("));
-	sql.AppendStr(sp->GetEName());
+	sql.AppendStrOpt(sp->GetEName());
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(sp->GetCName());
+	sql.AppendStrOpt(sp->GetCName());
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(sp->GetSName());
+	sql.AppendStrOpt(sp->GetSName());
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(sp->GetGroupId());
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(sp->GetDesc());
+	sql.AppendStrOpt(sp->GetDesc());
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(sp->GetDirName());
+	sql.AppendStrOpt(sp->GetDirName());
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(sp->GetIDKey());
+	sql.AppendStrOpt(sp->GetIDKey());
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(this->currCate->cateId);
 	sql.AppendCmdC(CSTR(", "));
@@ -1700,7 +1700,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 						sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, camera, cropLeft, cropTop, cropRight, cropBottom, locType) values ("));
 						sql.AppendInt32(fileType);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStrC(fileName.Substring(i + 1));
+						sql.AppendStr(fileName.Substring(i + 1));
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendTS(fileTime);
 						sql.AppendCmdC(CSTR(", "));
@@ -1714,11 +1714,11 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendTS(fileTime);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStrC(CSTRZP(dataFileName, sptr));
+						sql.AppendStr(CSTRZP(dataFileName, sptr));
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendInt32((Int32)crcVal);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStr(camera);
+						sql.AppendStrOpt(camera);
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendDbl(0);
 						sql.AppendCmdC(CSTR(", "));
@@ -1928,7 +1928,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 						sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, camera) values ("));
 						sql.AppendInt32(fileType);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStrC(fileName.Substring(i + 1));
+						sql.AppendStr(fileName.Substring(i + 1));
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendTS(fileTime);
 						sql.AppendCmdC(CSTR(", "));
@@ -1942,7 +1942,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendTS(fileTime);
 						sql.AppendCmdC(CSTR(", "));
-						sql.AppendStrC(CSTRZP(dataFileName, sptr));
+						sql.AppendStr(CSTRZP(dataFileName, sptr));
 						sql.AppendCmdC(CSTR(", "));
 						sql.AppendInt32((Int32)crcVal);
 						sql.AppendCmdC(CSTR(", "));
@@ -2142,7 +2142,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesWeb
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendDbl(0);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(CSTR(""));
+	sql.AppendStr(CSTR(""));
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 	{
@@ -2407,23 +2407,23 @@ Bool SSWR::OrganMgr::OrganEnvDB::SaveSpecies(NN<OrganSpecies> sp)
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update species set eng_name="));
-	sql.AppendStr(sp->GetEName());
+	sql.AppendStrOpt(sp->GetEName());
 	sql.AppendCmdC(CSTR(", chi_name="));
-	sql.AppendStr(sp->GetCName());
+	sql.AppendStrOpt(sp->GetCName());
 	sql.AppendCmdC(CSTR(", sci_name="));
-	sql.AppendStr(sp->GetSName());
+	sql.AppendStrOpt(sp->GetSName());
 	sql.AppendCmdC(CSTR(", description="));
-	sql.AppendStr(sp->GetDesc());
+	sql.AppendStrOpt(sp->GetDesc());
 	sql.AppendCmdC(CSTR(",dirName="));
-	sql.AppendStr(sp->GetDirName());
+	sql.AppendStrOpt(sp->GetDirName());
 	sql.AppendCmdC(CSTR(", photo="));
-	sql.AppendStr(sp->GetPhoto());
+	sql.AppendStrOpt(sp->GetPhoto());
 	sql.AppendCmdC(CSTR(", photoId="));
 	sql.AppendInt32(sp->GetPhotoId());
 	sql.AppendCmdC(CSTR(", photoWId="));
 	sql.AppendInt32(sp->GetPhotoWId());
 	sql.AppendCmdC(CSTR(", idKey="));
-	sql.AppendStr(sp->GetIDKey());
+	sql.AppendStrOpt(sp->GetIDKey());
 	sql.AppendCmdC(CSTR(", mapColor="));
 	sql.AppendInt32((Int32)sp->GetMapColor());
 	sql.AppendCmdC(CSTR(" where id="));
@@ -2447,13 +2447,13 @@ Bool SSWR::OrganMgr::OrganEnvDB::SaveGroup(NN<OrganGroup> grp)
 	sql.AppendCmdC(CSTR(" set group_type="));
 	sql.AppendInt32(grp->GetGroupType());
 	sql.AppendCmdC(CSTR(", eng_name="));
-	sql.AppendStr(grp->GetEName());
+	sql.AppendStrOpt(grp->GetEName());
 	sql.AppendCmdC(CSTR(", chi_name="));
-	sql.AppendStr(grp->GetCName());
+	sql.AppendStrOpt(grp->GetCName());
 	sql.AppendCmdC(CSTR(", description="));
-	sql.AppendStr(grp->GetDesc());
+	sql.AppendStrOpt(grp->GetDesc());
 	sql.AppendCmdC(CSTR(",idKey="));
-	sql.AppendStr(grp->GetIDKey());
+	sql.AppendStrOpt(grp->GetIDKey());
 	sql.AppendCmdC(CSTR(",flags="));
 	sql.AppendInt32(flags);
 	sql.AppendCmdC(CSTR(" where id="));
@@ -2533,15 +2533,15 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddGroup(NN<OrganGroup> grp, Int32 parGroupId)
 	sql.AppendCmdC(CSTR(" (group_type, eng_name, chi_name, description, parent_id, idKey, cate_id, flags) values ("));
 	sql.AppendInt32(grp->GetGroupType());
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(grp->GetEName());
+	sql.AppendStrOpt(grp->GetEName());
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(grp->GetCName());
+	sql.AppendStrOpt(grp->GetCName());
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(grp->GetDesc());
+	sql.AppendStrOpt(grp->GetDesc());
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(parGroupId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStr(grp->GetIDKey());
+	sql.AppendStrOpt(grp->GetIDKey());
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(this->currCate->cateId);
 	sql.AppendCmdC(CSTR(", "));
@@ -2588,7 +2588,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::SetGroupDefSp(NN<OrganGroup> grp, NN<OrganImage
 	else
 	{
 		sql.AppendCmdC(CSTR("update "));
-		sql.AppendCml((const UTF8Char*)"groups");
+		sql.AppendCol((const UTF8Char*)"groups");
 		sql.AppendCmdC(CSTR(" set photo_group=NULL, photo_species="));
 		sql.AppendInt32(sp->GetSpeciesId());
 		sql.AppendCmdC(CSTR(" where photo_species="));
@@ -2962,7 +2962,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(Text::CStringNN userName, Text::CStr
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("select id from webuser where userName = "));
-	sql.AppendStrC(userName);
+	sql.AppendStr(userName);
 	NN<DB::DBReader> r;
 	if (!db->ExecuteReader(sql.ToCString()).SetTo(r))
 		return false;
@@ -2974,7 +2974,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(Text::CStringNN userName, Text::CStr
 	db->CloseReader(r);
 	sql.Clear();
 	sql.AppendCmdC(CSTR("insert into webuser (userName, pwd, watermark, userType) values ("));
-	sql.AppendStrC(userName);
+	sql.AppendStr(userName);
 	sql.AppendCmdC(CSTR(", "));
 	{
 		UInt8 md5Value[16];
@@ -2984,10 +2984,10 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(Text::CStringNN userName, Text::CStr
 		md5.Calc(pwd.v, pwd.leng);
 		md5.GetValue(md5Value);
 		sptr = Text::StrHexBytes(sbuff, md5Value, 16, 0);
-		sql.AppendStrC(CSTRZP(sbuff, sptr));
+		sql.AppendStr(CSTRZP(sbuff, sptr));
 	}
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(watermark);
+	sql.AppendStr(watermark);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(userType);
 	sql.AppendCmdC(CSTR(")"));
@@ -3001,7 +3001,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, Text::CStringNN userNam
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("select id from webuser where userName = "));
-	sql.AppendStrC(userName);
+	sql.AppendStr(userName);
 	NN<DB::DBReader> r;
 	if (!db->ExecuteReader(sql.ToCString()).SetTo(r))
 		return false;
@@ -3016,7 +3016,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, Text::CStringNN userNam
 	db->CloseReader(r);
 	sql.Clear();
 	sql.AppendCmdC(CSTR("update webuser set userName = "));
-	sql.AppendStrC(userName);
+	sql.AppendStr(userName);
 	Text::CStringNN nnpwd;
 	if (pwd.SetTo(nnpwd))
 	{
@@ -3027,10 +3027,10 @@ Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, Text::CStringNN userNam
 		md5.GetValue(md5Value);
 		UnsafeArray<UTF8Char> sptr = Text::StrHexBytes(sbuff, md5Value, 16, 0);
 		sql.AppendCmdC(CSTR(", pwd = "));
-		sql.AppendStrC(CSTRZP(sbuff, sptr));
+		sql.AppendStr(CSTRZP(sbuff, sptr));
 	}
 	sql.AppendCmdC(CSTR(", watermark = "));
-	sql.AppendStrC(watermark);
+	sql.AppendStr(watermark);
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(id);
 	return db->ExecuteNonQuery(sql.ToCString()) >= 0;
@@ -3085,7 +3085,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::NewSpeciesBook(Int32 speciesId, Int32 bookId, T
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(bookId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(dispName);
+	sql.AppendStr(dispName);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) == -2)
 	{
@@ -3159,17 +3159,17 @@ Int32 SSWR::OrganMgr::OrganEnvDB::NewBook(Text::CString title, Text::CString aut
 	UIntOS i;
 
 	sql.AppendCmdC(CSTR("insert into book (title, dispAuthor, press, publishDate, groupId, url) values ("));
-	sql.AppendStrC(title);
+	sql.AppendStrOptC(title);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(author);
+	sql.AppendStrOptC(author);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(press);
+	sql.AppendStrOptC(press);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendTS(publishDate);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(0);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(url);
+	sql.AppendStrOptC(url);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) < -1)
 	{
@@ -3332,9 +3332,9 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddDataFile(Text::CStringNN fileName)
 			sql.AppendCmdC(CSTR(", "));
 			sql.AppendTS(endTime);
 			sql.AppendCmdC(CSTR(", "));
-			sql.AppendStrC(CSTRZP(oriFileName, oriFileNameEnd));
+			sql.AppendStr(CSTRZP(oriFileName, oriFileNameEnd));
 			sql.AppendCmdC(CSTR(", "));
-			sql.AppendStrC(CSTRZP(dataFileName, UnsafeArray<const UTF8Char>(sptr)));
+			sql.AppendStr(CSTRZP(dataFileName, UnsafeArray<const UTF8Char>(sptr)));
 			sql.AppendCmdC(CSTR(", "));
 			sql.AppendInt32(this->userId);
 			sql.AppendCmdC(CSTR(")"));
@@ -3633,7 +3633,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileDesc(NN<UserFileInfo> userFile, T
 	Bool succ = false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update userfile set descript = "));
-	sql.AppendStrC(descript);
+	sql.AppendStr(descript);
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(userFile->id);
 	if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
@@ -3653,7 +3653,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileLoc(NN<UserFileInfo> userFile, Te
 	Bool succ = false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update userfile set location = "));
-	sql.AppendStrC(location);
+	sql.AppendStr(location);
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(userFile->id);
 	if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
@@ -3811,9 +3811,9 @@ Bool SSWR::OrganMgr::OrganEnvDB::LocationUpdate(Int32 locId, Text::CStringNN eng
 
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update location set ename="));
-	sql.AppendStrC(engName);
+	sql.AppendStr(engName);
 	sql.AppendCmdC(CSTR(", cname="));
-	sql.AppendStrC(chiName);
+	sql.AppendStr(chiName);
 	sql.AppendCmdC(CSTR(" where id="));
 	sql.AppendInt32(locId);
 	if (db->ExecuteNonQuery(sql.ToCString()) == -2)
@@ -3855,9 +3855,9 @@ Bool SSWR::OrganMgr::OrganEnvDB::LocationAdd(Int32 locId, Text::CStringNN engNam
 	sql.AppendCmdC(CSTR("insert into location (parentId, ename, cname, cate_id, locType) values ("));
 	sql.AppendInt32(locId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(engName);
+	sql.AppendStr(engName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(chiName);
+	sql.AppendStr(chiName);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(this->currCate->cateId);
 	sql.AppendCmdC(CSTR(", "));
@@ -4363,9 +4363,9 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Te
 	Text::StringBuilderUTF8 sb;
 
 	sql.AppendCmdC(CSTR("select group_id, sci_name from species where chi_name = "));
-	sql.AppendStrC(searchStr);
+	sql.AppendStr(searchStr);
 	sql.AppendCmdC(CSTR(" or sci_name = "));
-	sql.AppendStrC(searchStr);
+	sql.AppendStr(searchStr);
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
 		if (r->ReadNext())
@@ -4380,7 +4380,7 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Te
 	{
 		sql.Clear();
 		sql.AppendCmdC(CSTR("select group_id, sci_name from species s, species_book sb where sb.dispName = "));
-		sql.AppendStrC(searchStr);
+		sql.AppendStr(searchStr);
 		sql.AppendCmdC(CSTR(" and s.id = sb.species_id group by sb.species_id"));
 		if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 		{
@@ -4408,9 +4408,9 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Te
 		sql.AppendCol((const UTF8Char*)"groups");
 		sql.AppendCmdC(CSTR(" where eng_name like "));
 		sptr = Text::StrConcatC(searchStr.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("%"))), UTF8STRC("%"));
-		sql.AppendStrC(CSTRZP(sbuff, sptr));
+		sql.AppendStr(CSTRZP(sbuff, sptr));
 		sql.AppendCmdC(CSTR(" or chi_name like "));
-		sql.AppendStrC(CSTRZP(sbuff, sptr));
+		sql.AppendStr(CSTRZP(sbuff, sptr));
 		searchStr.ConcatTo(resultStr);
 	}
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
@@ -4892,9 +4892,9 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeDB2()
 							sql.AppendCmdC(CSTR(", "));
 							sql.AppendInt32((Int32)crcVal);
 							sql.AppendCmdC(CSTR(", "));
-							sql.AppendStrC(cols[1].ToCString());
+							sql.AppendStr(cols[1].ToCString());
 							sql.AppendCmdC(CSTR(", "));
-							sql.AppendStrC(cols[2].ToCString());
+							sql.AppendStr(cols[2].ToCString());
 							sql.AppendCmdC(CSTR(", "));
 							sql.AppendInt32(0);
 							sql.AppendCmdC(CSTR(", "));
@@ -4906,7 +4906,7 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeDB2()
 							sql.AppendCmdC(CSTR(", "));
 							sql.AppendDbl(0);
 							sql.AppendCmdC(CSTR(", "));
-							sql.AppendStrC(CSTR(""));
+							sql.AppendStr(CSTR(""));
 							sql.AppendCmdC(CSTR(")"));
 							if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 							{

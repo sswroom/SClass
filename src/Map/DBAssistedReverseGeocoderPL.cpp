@@ -166,7 +166,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedReverseGeocoderPL::SearchName(UnsafeArra
 		sql.AppendCmdC(CSTR(", "));
 		sql.AppendInt32(keyy);
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendStrC(CSTRZP(buff, nnsptr));
+		sql.AppendStr(CSTRZP(buff, nnsptr));
 		sql.AppendCmdC(CSTR(", "));
 		sql.AppendTS(ts);
 		sql.AppendCmdC(CSTR(")"));

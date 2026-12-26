@@ -72,30 +72,36 @@ void DB::SQLBuilder::AppendUInt64(UInt64 val)
 	this->sb.SetEndPtr(DB::DBUtil::SDBUInt64(this->sb.GetEndPtr(), val, this->sqlType));
 }
 
-void DB::SQLBuilder::AppendStr(Optional<Text::String> val)
-{
-	this->sb.AllocLeng(DB::DBUtil::SDBStrUTF8Leng(OPTSTR_CSTR(val).v, this->sqlType));
-	this->sb.SetEndPtr(DB::DBUtil::SDBStrUTF8(this->sb.GetEndPtr(), OPTSTR_CSTR(val).v, this->sqlType));
-}
-
 void DB::SQLBuilder::AppendStr(NN<Text::String> val)
 {
-	this->sb.AllocLeng(DB::DBUtil::SDBStrUTF8Leng(UnsafeArray<const UTF8Char>(val->v), this->sqlType));
-	this->sb.SetEndPtr(DB::DBUtil::SDBStrUTF8(this->sb.GetEndPtr(), UnsafeArray<const UTF8Char>(val->v), this->sqlType));
+	this->sb.AllocLeng(DB::DBUtil::SDBStrLeng(val->ToCString(), this->sqlType));
+	this->sb.SetEndPtr(DB::DBUtil::SDBStr(this->sb.GetEndPtr(), val->ToCString(), this->sqlType));
 }
 
-void DB::SQLBuilder::AppendStrC(Text::CString val)
+void DB::SQLBuilder::AppendStr(Text::CStringNZ val)
 {
-	this->sb.AllocLeng(DB::DBUtil::SDBStrUTF8Leng(val.v, this->sqlType));
-	this->sb.SetEndPtr(DB::DBUtil::SDBStrUTF8(this->sb.GetEndPtr(), val.v, this->sqlType));
+	this->sb.AllocLeng(DB::DBUtil::SDBStrLeng(val, this->sqlType));
+	this->sb.SetEndPtr(DB::DBUtil::SDBStr(this->sb.GetEndPtr(), val, this->sqlType));
+}
+
+void DB::SQLBuilder::AppendStrOpt(Optional<Text::String> val)
+{
+	this->sb.AllocLeng(DB::DBUtil::SDBStrOptLeng(OPTSTR_CSTR(val), this->sqlType));
+	this->sb.SetEndPtr(DB::DBUtil::SDBStrOpt(this->sb.GetEndPtr(), OPTSTR_CSTR(val), this->sqlType));
+}
+
+void DB::SQLBuilder::AppendStrOptC(Text::CString val)
+{
+	this->sb.AllocLeng(DB::DBUtil::SDBStrOptLeng(val, this->sqlType));
+	this->sb.SetEndPtr(DB::DBUtil::SDBStrOpt(this->sb.GetEndPtr(), val, this->sqlType));
 }
 
 void DB::SQLBuilder::AppendStrW(UnsafeArray<const WChar> val)
 {
-	UnsafeArray<const UTF8Char> v = Text::StrToUTF8New(val);
-	this->sb.AllocLeng(DB::DBUtil::SDBStrUTF8Leng(v, this->sqlType));
-	this->sb.SetEndPtr(DB::DBUtil::SDBStrUTF8(this->sb.GetEndPtr(), v, this->sqlType));
-	Text::StrDelNew(v);
+	NN<Text::String> v = Text::String::NewNotNull(val);
+	this->sb.AllocLeng(DB::DBUtil::SDBStrLeng(v->ToCString(), this->sqlType));
+	this->sb.SetEndPtr(DB::DBUtil::SDBStr(this->sb.GetEndPtr(), v->ToCString(), this->sqlType));
+	v->Release();
 }
 
 void DB::SQLBuilder::AppendDateTime(Optional<Data::DateTime> val)

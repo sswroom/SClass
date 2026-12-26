@@ -119,7 +119,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedRReverseGeocoder::SearchName(UnsafeArray
 		sql->AppendCmdC(CSTR(", "));
 		sql->AppendInt32(yind);
 		sql->AppendCmdC(CSTR(", "));
-		sql->AppendStrC(CSTRZP(buff, nnsptr));
+		sql->AppendStr(CSTRZP(buff, nnsptr));
 		sql->AppendCmdC(CSTR(", "));
 		sql->AppendDateTime(&dt);
 		sql->AppendCmdC(CSTR(")"));
@@ -199,7 +199,7 @@ UnsafeArrayOpt<UTF8Char> Map::DBAssistedRReverseGeocoder::CacheName(UnsafeArray<
 		sql->AppendCmdC(CSTR(", "));
 		sql->AppendInt32(yind);
 		sql->AppendCmdC(CSTR(", "));
-		sql->AppendStrC(CSTRZP(buff, nnsptr));
+		sql->AppendStr(CSTRZP(buff, nnsptr));
 		sql->AppendCmdC(CSTR(", "));
 		sql->AppendDateTime(&dt);
 		sql->AppendCmdC(CSTR(")"));

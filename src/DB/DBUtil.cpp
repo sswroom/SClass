@@ -16,20 +16,19 @@
 #include "Text/StringBuilderUTF8.h"
 #include "Text/StringTool.h"
 
-UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, UnsafeArrayOpt<const UTF8Char> optval, SQLType sqlType)
+UnsafeArray<UTF8Char> DB::DBUtil::SDBStr(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ str, SQLType sqlType)
 {
 	UnsafeArray<UTF8Char> sptr;
-	UnsafeArray<const UTF8Char> val;
+	UnsafeArray<const UTF8Char> val = str.v;
+	UIntOS valLeng = str.leng;
 	UTF8Char c;
-	if (!optval.SetTo(val))
-		return SDBNull(sqlstr, sqlType);
-
 	if (sqlType == DB::SQLType::MySQL)
 	{
 		sptr = sqlstr;
 		*sptr++ = '\'';
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\\')
 			{
 				*sptr++ = '\\';
@@ -65,6 +64,11 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 				*sptr++ = '\\';
 				*sptr++ = 'b';
 			}
+			else if (c == '\0')
+			{
+				*sptr++ = '\\';
+				*sptr++ = '0';
+			}
 			else if (c == 26)
 			{
 				*sptr++ = '\\';
@@ -74,31 +78,36 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 			{
 				*sptr++ = c;
 			}
-			else if ((c & 0xe0) == 0xc0)
+			else if ((c & 0xe0) == 0xc0 && valLeng > 0)
 			{
 				*sptr++ = c;
 				*sptr++ = *val++;
+				valLeng--;
 			}
-			else if ((c & 0xf0) == 0xe0)
+			else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 			{
 				*sptr++ = c;
 				*sptr++ = *val++;
 				*sptr++ = *val++;
+				valLeng -= 2;
 			}
-			else if ((c & 0xf8) == 0xf0)
+			else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 			{
 				*sptr++ = '?';
 				val += 3;
+				valLeng -= 3;
 			}
-			else if ((c & 0xfc) == 0xf8)
+			else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 			{
 				*sptr++ = '?';
 				val += 4;
+				valLeng -= 4;
 			}
-			else if ((c & 0xfe) == 0xfc)
+			else if ((c & 0xfe) == 0xfc && valLeng > 4)
 			{
 				*sptr++ = '?';
 				val += 5;
+				valLeng -= 5;
 			}
 			else
 			{
@@ -113,8 +122,9 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 	{
 		sptr = sqlstr;
 		*sptr++ = '\'';
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\\')
 			{
 				*sptr++ = '\\';
@@ -150,6 +160,11 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 				*sptr++ = '\\';
 				*sptr++ = 'b';
 			}
+			else if (c == '\0')
+			{
+				*sptr++ = '\\';
+				*sptr++ = '0';
+			}
 			else if (c == 26)
 			{
 				*sptr++ = '\\';
@@ -159,33 +174,38 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 			{
 				*sptr++ = c;
 			}
-			else if ((c & 0xe0) == 0xc0)
+			else if ((c & 0xe0) == 0xc0 && valLeng > 0)
 			{
 				*sptr++ = c;
 				*sptr++ = *val++;
+				valLeng--;
 			}
-			else if ((c & 0xf0) == 0xe0)
-			{
-				*sptr++ = c;
-				*sptr++ = *val++;
-				*sptr++ = *val++;
-			}
-			else if ((c & 0xf8) == 0xf0)
+			else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 			{
 				*sptr++ = c;
 				*sptr++ = *val++;
 				*sptr++ = *val++;
-				*sptr++ = *val++;
+				valLeng -= 2;
 			}
-			else if ((c & 0xfc) == 0xf8)
+			else if ((c & 0xf8) == 0xf0 && valLeng > 2)
+			{
+				*sptr++ = c;
+				*sptr++ = *val++;
+				*sptr++ = *val++;
+				*sptr++ = *val++;
+				valLeng -= 3;
+			}
+			else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 			{
 				*sptr++ = '?';
 				val += 4;
+				valLeng -= 4;
 			}
-			else if ((c & 0xfe) == 0xfc)
+			else if ((c & 0xfe) == 0xfc && valLeng > 4)
 			{
 				*sptr++ = '?';
 				val += 5;
+				valLeng -= 5;
 			}
 			else
 			{
@@ -200,12 +220,17 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 	{
 		sptr = sqlstr;
 		*sptr++ = '\'';
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				*sptr++ = '\'';
 				*sptr++ = '\'';
+			}
+			else if (c == '\0')
+			{
+				*sptr++ = '?';
 			}
 			else if ((c & 0x80) == 0)
 			{
@@ -213,33 +238,37 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
+					valLeng--;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 2;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 3;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 4;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
@@ -247,6 +276,7 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 5;
 				}
 				else
 				{
@@ -263,12 +293,17 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 		sptr = sqlstr;
 		*sptr++ = 'N';
 		*sptr++ = '\'';
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
-				*sptr++ = '\\';
 				*sptr++ = '\'';
+				*sptr++ = '\'';
+			}
+			else if (c == '\0')
+			{
+				*sptr++ = '?';
 			}
 			else if ((c & 0x80) == 0)
 			{
@@ -276,33 +311,37 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
+					valLeng--;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 2;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 3;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 4;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
@@ -310,6 +349,7 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 5;
 				}
 				else
 				{
@@ -325,12 +365,17 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 	{
 		sptr = sqlstr;
 		*sptr++ = '\'';
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				*sptr++ = '\'';
 				*sptr++ = '\'';
+			}
+			else if (c == '\0')
+			{
+				*sptr++ = '?';
 			}
 			else if ((c & 0x80) == 0)
 			{
@@ -338,33 +383,37 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
+					valLeng--;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 2;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 3;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 4;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
@@ -372,6 +421,7 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 5;
 				}
 				else
 				{
@@ -387,12 +437,17 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 	{
 		sptr = sqlstr;
 		*sptr++ = '\'';
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				*sptr++ = '\'';
 				*sptr++ = '\'';
+			}
+			else if (c == '\0')
+			{
+				*sptr++ = '?';
 			}
 			else if ((c & 0x80) == 0)
 			{
@@ -400,33 +455,37 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
+					valLeng--;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 2;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 3;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 4;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
@@ -434,6 +493,7 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 5;
 				}
 				else
 				{
@@ -449,12 +509,17 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 	{
 		sptr = sqlstr;
 		*sptr++ = '\'';
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				*sptr++ = '\\';
 				*sptr++ = '\'';
+			}
+			else if (c == '\0')
+			{
+				*sptr++ = '?';
 			}
 			else if ((c & 0x80) == 0)
 			{
@@ -462,33 +527,37 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
+					valLeng--;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 2;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 3;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 4;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					*sptr++ = c;
 					*sptr++ = *val++;
@@ -496,6 +565,7 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 					*sptr++ = *val++;
 					*sptr++ = *val++;
 					*sptr++ = *val++;
+					valLeng -= 5;
 				}
 				else
 				{
@@ -509,18 +579,17 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBStrUTF8(UnsafeArray<UTF8Char> sqlstr, Unsaf
 	}
 }
 
-UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQLType sqlType)
+UIntOS DB::DBUtil::SDBStrLeng(Text::CStringNZ str, SQLType sqlType)
 {
 	UIntOS leng = 0;
-	UnsafeArray<const UTF8Char> val;
+	UnsafeArray<const UTF8Char> val = str.v;
+	UIntOS valLeng = str.leng;
 	UTF8Char c;
-	if (!optval.SetTo(val))
-		return 4;
-
 	if (sqlType == DB::SQLType::MySQL)
 	{
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\\')
 			{
 				leng += 2;
@@ -549,6 +618,10 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			{
 				leng += 2;
 			}
+			else if (c == '\0')
+			{
+				leng += 2;
+			}
 			else if (c == 26)
 			{
 				leng += 2;
@@ -557,30 +630,35 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			{
 				leng += 1;
 			}
-			else if ((c & 0xe0) == 0xc0)
+			else if ((c & 0xe0) == 0xc0 && valLeng > 0)
 			{
 				leng += 2;
 				val += 1;
+				valLeng--;
 			}
-			else if ((c & 0xf0) == 0xe0)
+			else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 			{
 				leng += 3;
 				val += 2;
+				valLeng -= 2;
 			}
-			else if ((c & 0xf8) == 0xf0)
+			else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 			{
 				leng += 1;
 				val += 3;
+				valLeng -= 3;
 			}
-			else if ((c & 0xfc) == 0xf8)
+			else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 			{
 				leng += 1;
 				val += 4;
+				valLeng -= 4;
 			}
-			else if ((c & 0xfe) == 0xfc)
+			else if ((c & 0xfe) == 0xfc && valLeng > 4)
 			{
 				leng += 1;
 				val += 5;
+				valLeng -= 5;
 			}
 			else
 			{
@@ -592,8 +670,9 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 	}
 	else if (sqlType == DB::SQLType::MySQLU8MB4)
 	{
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\\')
 			{
 				leng += 2;
@@ -622,6 +701,10 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			{
 				leng += 2;
 			}
+			else if (c == '\0')
+			{
+				leng += 2;
+			}
 			else if (c == 26)
 			{
 				leng += 2;
@@ -630,30 +713,35 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			{
 				leng += 1;
 			}
-			else if ((c & 0xe0) == 0xc0)
+			else if ((c & 0xe0) == 0xc0 && valLeng > 0)
 			{
 				leng += 2;
 				val += 1;
+				valLeng--;
 			}
-			else if ((c & 0xf0) == 0xe0)
+			else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 			{
 				leng += 3;
 				val += 2;
+				valLeng -= 2;
 			}
-			else if ((c & 0xf8) == 0xf0)
+			else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 			{
 				leng += 4;
 				val += 3;
+				valLeng -= 3;
 			}
-			else if ((c & 0xfc) == 0xf8)
+			else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 			{
 				leng += 1;
 				val += 4;
+				valLeng -= 4;
 			}
-			else if ((c & 0xfe) == 0xfc)
+			else if ((c & 0xfe) == 0xfc && valLeng > 4)
 			{
 				leng += 1;
 				val += 5;
+				valLeng -= 5;
 			}
 			else
 			{
@@ -665,8 +753,9 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 	}
 	else if (sqlType == DB::SQLType::SQLite)
 	{
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				leng += 2;
@@ -677,29 +766,34 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					val += 1;
+					valLeng--;
 					leng += 2;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					val += 2;
+					valLeng -= 2;
 					leng += 3;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					val += 3;
+					valLeng -= 3;
 					leng += 4;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					val += 4;
+					valLeng -= 4;
 					leng += 5;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					val += 5;
+					valLeng -= 5;
 					leng += 6;
 				}
 				else
@@ -713,8 +807,9 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 	}
 	else if (sqlType == DB::SQLType::MSSQL)
 	{
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				leng += 2;
@@ -725,29 +820,34 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					val += 1;
+					valLeng--;
 					leng += 2;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					val += 2;
+					valLeng -= 2;
 					leng += 3;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					val += 3;
+					valLeng -= 3;
 					leng += 4;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					val += 4;
+					valLeng -= 4;
 					leng += 5;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					val += 5;
+					valLeng -= 5;
 					leng += 6;
 				}
 				else
@@ -761,8 +861,9 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 	}
 	else if (sqlType == DB::SQLType::Access)
 	{
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				leng += 2;
@@ -773,29 +874,34 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					val += 1;
+					valLeng--;
 					leng += 2;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					val += 2;
+					valLeng -= 2;
 					leng += 3;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					val += 3;
+					valLeng -= 3;
 					leng += 4;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					val += 4;
+					valLeng -= 4;
 					leng += 5;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					val += 5;
+					valLeng -= 5;
 					leng += 6;
 				}
 				else
@@ -804,13 +910,14 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 				}
 			}
 		}
-		leng += 3;
+		leng += 2;
 		return leng;
 	}
 	else if (sqlType == DB::SQLType::PostgreSQL)
 	{
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				leng += 2;
@@ -821,29 +928,34 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					val += 1;
+					valLeng--;
 					leng += 2;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					val += 2;
+					valLeng -= 2;
 					leng += 3;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					val += 3;
+					valLeng -= 3;
 					leng += 4;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					val += 4;
+					valLeng -= 4;	
 					leng += 5;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					val += 5;
+					valLeng -= 5;
 					leng += 6;
 				}
 				else
@@ -857,8 +969,9 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 	}
 	else
 	{
-		while ((c = *val++) != 0)
+		while (valLeng-- > 0)
 		{
+			c = *val++;
 			if (c == '\'')
 			{
 				leng += 2;
@@ -869,29 +982,34 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 			}
 			else
 			{
-				if ((c & 0xe0) == 0xc0)
+				if ((c & 0xe0) == 0xc0 && valLeng > 0)
 				{
 					val += 1;
+					valLeng--;
 					leng += 2;
 				}
-				else if ((c & 0xf0) == 0xe0)
+				else if ((c & 0xf0) == 0xe0 && valLeng > 1)
 				{
 					val += 2;
+					valLeng -= 2;
 					leng += 3;
 				}
-				else if ((c & 0xf8) == 0xf0)
+				else if ((c & 0xf8) == 0xf0 && valLeng > 2)
 				{
 					val += 3;
+					valLeng -= 3;
 					leng += 4;
 				}
-				else if ((c & 0xfc) == 0xf8)
+				else if ((c & 0xfc) == 0xf8 && valLeng > 3)
 				{
 					val += 4;
+					valLeng -= 4;
 					leng += 5;
 				}
-				else if ((c & 0xfe) == 0xfc)
+				else if ((c & 0xfe) == 0xfc && valLeng > 4)
 				{
 					val += 5;
+					valLeng -= 5;
 					leng += 6;
 				}
 				else
@@ -903,6 +1021,22 @@ UIntOS DB::DBUtil::SDBStrUTF8Leng(UnsafeArrayOpt<const UTF8Char> optval, DB::SQL
 		leng += 2;
 		return leng;
 	}
+}
+
+UnsafeArray<UTF8Char> DB::DBUtil::SDBStrOpt(UnsafeArray<UTF8Char> sqlstr, Text::CString str, SQLType sqlType)
+{
+	Text::CStringZ nnstr;
+	if (!str.SetTo(nnstr))
+		return SDBNull(sqlstr, sqlType);
+	return SDBStr(sqlstr, nnstr, sqlType);
+}
+
+UIntOS DB::DBUtil::SDBStrOptLeng(Text::CString str, SQLType sqlType)
+{
+	Text::CStringZ nnstr;
+	if (!str.SetTo(nnstr))
+		return 4;
+	return SDBStrLeng(nnstr, sqlType);
 }
 
 UnsafeArray<UTF8Char> DB::DBUtil::SDBStrW(UnsafeArray<UTF8Char> sqlstr, UnsafeArrayOpt<const WChar> val, DB::SQLType sqlType)

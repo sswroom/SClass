@@ -163,7 +163,7 @@ UIntOS DB::PostgreSQLConn::QueryTableNames(Text::CString schemaName, NN<Data::Ar
 		schemaName = CSTR("public");
 	DB::SQLBuilder sql(DB::SQLType::PostgreSQL, false, this->tzQhr);
 	sql.AppendCmdC(CSTR("select tablename from pg_catalog.pg_tables where schemaname = "));
-	sql.AppendStrC(schemaName);
+	sql.AppendStrOptC(schemaName);
 	UIntOS initCnt = names->GetCount();
 	NN<DB::DBReader> r;
 	if (this->ExecuteReader(sql.ToCString()).SetTo(r))

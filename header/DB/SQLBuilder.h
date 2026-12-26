@@ -32,9 +32,10 @@ namespace DB
 		void AppendInt64(Int64 val);
 		void AppendUInt32(UInt32 val);
 		void AppendUInt64(UInt64 val);
-		void AppendStr(Optional<Text::String> val);
 		void AppendStr(NN<Text::String> val);
-		void AppendStrC(Text::CString val);
+		void AppendStr(Text::CStringNZ val);
+		void AppendStrOpt(Optional<Text::String> val);
+		void AppendStrOptC(Text::CString val);
 		void AppendStrW(UnsafeArray<const WChar> val);
 		void AppendDateTime(Optional<Data::DateTime> val);
 		void AppendTS(const Data::Timestamp &val);

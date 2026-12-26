@@ -775,16 +775,16 @@ void DB::DBRow::ToString(NN<Text::StringBuilderUTF8> sb) const
 				case DT_STRING:
 					s = this->GetFieldStr(field);
 					cstr = OPTSTR_CSTR(s).Or(CSTR(""));
-					strLen = DB::DBUtil::SDBStrUTF8Leng(cstr.v, table->GetSQLType());
+					strLen = DB::DBUtil::SDBStrLeng(cstr, table->GetSQLType());
 					if (strLen < sizeof(sbuff) - 1)
 					{
-						sptr = DB::DBUtil::SDBStrUTF8(sbuff, cstr.v, table->GetSQLType());
+						sptr = DB::DBUtil::SDBStr(sbuff, cstr, table->GetSQLType());
 						sb->AppendP(sbuff, sptr);
 					}
 					else
 					{
 						UnsafeArray<UTF8Char> tmpBuff = MemAllocArr(UTF8Char, strLen + 1);
-						sptr = DB::DBUtil::SDBStrUTF8(tmpBuff, cstr.v, table->GetSQLType());
+						sptr = DB::DBUtil::SDBStr(tmpBuff, cstr, table->GetSQLType());
 						sb->AppendP(tmpBuff, sptr);
 						MemFreeArr(tmpBuff);
 					}

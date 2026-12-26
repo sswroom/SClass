@@ -42,7 +42,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		Optional<DB::DBReader> tmpr = nullptr;
 		NN<DB::DBReader> r;
 		ptr = Text::StrConcatC(buff, UTF8STRC("show table status where Name = "));
-		ptr = DB::DBUtil::SDBStrUTF8(ptr, tableName.v, DB::SQLType::MySQL);
+		ptr = DB::DBUtil::SDBStr(ptr, tableName, DB::SQLType::MySQL);
 
 		while (i-- > 0 && tmpr.IsNull())
 		{
@@ -158,11 +158,11 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		Optional<DB::DBReader> tmpr = nullptr;
 		NN<DB::DBReader> r;
 		ptr = Text::StrConcatC(buff, UTF8STRC("exec sp_columns "));
-		ptr = DB::DBUtil::SDBStrUTF8(ptr, tableName.v, DB::SQLType::MSSQL);
+		ptr = DB::DBUtil::SDBStr(ptr, tableName, DB::SQLType::MSSQL);
 		if (schemaName.leng != 0)
 		{
 			ptr = Text::StrConcatC(ptr, UTF8STRC(", "));
-			ptr = DB::DBUtil::SDBStrUTF8(ptr, schemaName.v, DB::SQLType::MSSQL);
+			ptr = DB::DBUtil::SDBStrOpt(ptr, schemaName, DB::SQLType::MSSQL);
 		}
 		while (i-- > 0 && tmpr.IsNull())
 		{
@@ -273,7 +273,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 	{
 		DB::SQLBuilder sql(DB::SQLType::SQLite, false, this->GetTzQhr());
 		sql.AppendCmdC(CSTR("select sql from sqlite_master where type='table' and name="));
-		sql.AppendStrC(tableName);
+		sql.AppendStr(tableName);
 		NN<DB::DBReader> r;
 		if (!this->ExecuteReader(sql.ToCString()).SetTo(r))
 		{
@@ -304,7 +304,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		{
 			sql.Clear();
 			sql.AppendCmdC(CSTR("select srs_id from gpkg_contents where table_name="));
-			sql.AppendStrC(tableName);
+			sql.AppendStr(tableName);
 			if (this->ExecuteReader(sql.ToCString()).SetTo(r))
 			{
 				if (r->ReadNext())
@@ -333,15 +333,15 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 	{
 		DB::SQLBuilder sql(DB::SQLType::PostgreSQL, false, this->GetTzQhr());
 		sql.AppendCmdC(CSTR("select column_name, column_default, is_nullable, udt_name, character_maximum_length, datetime_precision, is_identity, identity_generation, identity_start, identity_increment, udt_schema from information_schema.columns where table_name="));
-		sql.AppendStrC(tableName);
+		sql.AppendStr(tableName);
 		sql.AppendCmdC(CSTR(" and table_schema = "));
 		if (schemaName.leng == 0)
 		{
-			sql.AppendStrC(CSTR("public"));
+			sql.AppendStr(CSTR("public"));
 		}
 		else
 		{
-			sql.AppendStrC(schemaName);
+			sql.AppendStrOptC(schemaName);
 		}
 		sql.AppendCmdC(CSTR(" order by ordinal_position"));
 		NN<DB::DBReader> r;
@@ -644,14 +644,14 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		if (schemaName.SetTo(nns) && nns.leng > 0)
 		{
 			sql.AppendCmdC(CSTR(" WHERE tc.table_schema="));
-			sql.AppendStrC(nns);
+			sql.AppendStr(nns);
 			sql.AppendCmdC(CSTR(" AND tc.table_name="));
-			sql.AppendStrC(tableName);
+			sql.AppendStr(tableName);
 		}
 		else
 		{
 			sql.AppendCmdC(CSTR(" WHERE tc.table_name="));
-			sql.AppendStrC(tableName);
+			sql.AppendStr(tableName);
 		}
 		if (this->ExecuteReader(sql.ToCString()).SetTo(r))
 		{
@@ -702,15 +702,15 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 				sql.AppendCmdC(CSTR("SELECT f_geometry_column, coord_dimension, srid FROM "));
 				sql.AppendCol(s->v);
 				sql.AppendCmdC(CSTR(".sde_geometry_columns where f_table_name = "));
-				sql.AppendStrC(tableName);
+				sql.AppendStr(tableName);
 				sql.AppendCmdC(CSTR(" and f_table_schema = "));
 				if (schemaName.leng == 0)
 				{
-					sql.AppendStrC(CSTR("public"));
+					sql.AppendStr(CSTR("public"));
 				}
 				else
 				{
-					sql.AppendStrC(schemaName);
+					sql.AppendStrOptC(schemaName);
 				}
 			}
 			else
@@ -719,15 +719,15 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 				sql.AppendCmdC(CSTR("SELECT f_geometry_column, coord_dimension, srid, type FROM "));
 				sql.AppendCol(s->v);
 				sql.AppendCmdC(CSTR(".geometry_columns where f_table_name = "));
-				sql.AppendStrC(tableName);
+				sql.AppendStr(tableName);
 				sql.AppendCmdC(CSTR(" and f_table_schema = "));
 				if (schemaName.leng == 0)
 				{
-					sql.AppendStrC(CSTR("public"));
+					sql.AppendStr(CSTR("public"));
 				}
 				else
 				{
-					sql.AppendStrC(schemaName);
+					sql.AppendStrOptC(schemaName);
 				}
 			}
 			if (this->ExecuteReader(sql.ToCString()).SetTo(r))

@@ -1170,7 +1170,7 @@ UIntOS DB::PostgreSQLTCPConn::QueryTableNames(Text::CString schemaName, NN<Data:
 	
 	DB::SQLBuilder sql(DB::SQLType::PostgreSQL, false, this->tzQhr);
 	sql.AppendCmdC(CSTR("select tablename from pg_catalog.pg_tables where schemaname = "));
-	sql.AppendStrC(nnschemaName);
+	sql.AppendStr(nnschemaName);
 	
 	UIntOS initCnt = names->GetCount();
 	NN<DB::DBReader> r;
@@ -1186,7 +1186,7 @@ UIntOS DB::PostgreSQLTCPConn::QueryTableNames(Text::CString schemaName, NN<Data:
 	{
 		sql.Clear();
 		sql.AppendCmdC(CSTR("select viewname from pg_catalog.pg_views where schemaname = "));
-		sql.AppendStrC(nnschemaName);
+		sql.AppendStr(nnschemaName);
 		if (this->ExecuteReader(sql.ToCString()).SetTo(r))
 		{
 			while (r->ReadNext())

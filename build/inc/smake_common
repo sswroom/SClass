@@ -48,6 +48,7 @@ test:
 @TestDateTime
 @TestFastStringMap
 @TestFloat16
+@TestDBUtil
 @TestPostgreSQLCommandTag
 @TestESRICurve
 @TestGMLXML
@@ -1246,6 +1247,9 @@ TestFastStringMap:
 TestFloat16:
 @TestFloat16.o
 @ConsoleStartup.o
+TestDBUtil:
+@TestDBUtil.o
+@ConsoleStartup.o
 TestPostgreSQLCommandTag:
 @TestPostgreSQLCommandTag.o
 @ConsoleStartup.o
@@ -1757,6 +1761,7 @@ TestAStruct.o: ../../main/Test/Data/TestAStruct.cpp
 TestDateTime.o: ../../main/Test/Data/TestDateTime.cpp
 TestFastStringMap.o: ../../main/Test/Data/TestFastStringMap.cpp
 TestFloat16.o: ../../main/Test/Data/TestFloat16.cpp
+TestDBUtil.o: ../../main/Test/DB/TestDBUtil.cpp
 TestPostgreSQLCommandTag.o: ../../main/Test/DB/TestPostgreSQLCommandTag.cpp
 TestESRICurve.o: ../../main/Test/Map/TestESRICurve.cpp
 TestGMLXML.o: ../../main/Test/Map/TestGMLXML.cpp

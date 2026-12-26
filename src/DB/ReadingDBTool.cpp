@@ -530,9 +530,14 @@ UnsafeArray<UTF8Char> DB::ReadingDBTool::DBTrim(UnsafeArray<UTF8Char> sqlstr, Te
 	return DB::DBUtil::SDBTrim(sqlstr, val, this->sqlType);
 }
 
-UnsafeArray<UTF8Char> DB::ReadingDBTool::DBStrUTF8(UnsafeArray<UTF8Char> sqlStr, UnsafeArrayOpt<const UTF8Char> val)
+UnsafeArray<UTF8Char> DB::ReadingDBTool::DBStr(UnsafeArray<UTF8Char> sqlStr, Text::CStringNN val)
 {
-	return DB::DBUtil::SDBStrUTF8(sqlStr, val, this->sqlType);
+	return DB::DBUtil::SDBStr(sqlStr, val, this->sqlType);
+}
+
+UnsafeArray<UTF8Char> DB::ReadingDBTool::DBStrOpt(UnsafeArray<UTF8Char> sqlStr, Text::CString str)
+{
+	return DB::DBUtil::SDBStrOpt(sqlStr, str, this->sqlType);
 }
 
 UnsafeArray<UTF8Char> DB::ReadingDBTool::DBStrW(UnsafeArray<UTF8Char> sqlStr, UnsafeArrayOpt<const WChar> val)
@@ -665,11 +670,11 @@ UIntOS DB::ReadingDBTool::QueryTableNames(Text::CString schemaName, NN<Data::Arr
 		sql.AppendCmdC(CSTR("select TABLE_SCHEMA, TABLE_NAME from INFORMATION_SCHEMA.TABLES where TABLE_TYPE='BASE TABLE' and TABLE_SCHEMA="));
 		if (schemaName.leng == 0)
 		{
-			sql.AppendStrC(CSTR("dbo"));
+			sql.AppendStr(CSTR("dbo"));
 		}
 		else
 		{
-			sql.AppendStrC(schemaName);
+			sql.AppendStrOptC(schemaName);
 		}
 		NN<DB::DBReader> r;
 		if (this->ExecuteReader(sql.ToCString()).SetTo(r))
@@ -1002,24 +1007,6 @@ Bool DB::ReadingDBTool::ChangeDatabase(Text::CStringNN databaseName)
 		{
 			return false;
 		}
-		UnsafeArray<UTF8Char> sptr = this->DBStrUTF8(Text::StrConcatC(sbuff, UTF8STRC("SET search_path = ")), databaseName.v);
-		NN<DB::DBReader> r;
-		if (this->ExecuteReader(CSTRZP(sbuff, sptr)).SetTo(r))
-		{
-			IntOS rowChg = r->GetRowChanged();
-			this->CloseReader(r);
-			if (rowChg >= -1)
-			{
-				OPTSTR_DEL(this->currDBName);
-				this->currDBName = Text::String::New(databaseName);
-				return true;
-			}
-			return false;
-		}
-		else
-		{
-			return false;
-		}
 	}
 	return false;
 }
@@ -1037,7 +1024,7 @@ Bool DB::ReadingDBTool::GetDBCollation(Text::CStringNN databaseName, NN<Collatio
 		Bool succ = false;
 		DB::SQLBuilder sql(this->sqlType, this->axisAware, this->GetTzQhr());
 		sql.AppendCmdC(CSTR("select DEFAULT_COLLATION_NAME from information_schema.SCHEMATA where SCHEMA_NAME = "));
-		sql.AppendStrC(databaseName);
+		sql.AppendStr(databaseName);
 		if (this->ExecuteReader(sql.ToCString()).SetTo(r))
 		{
 			if (r->ReadNext())

@@ -1144,11 +1144,11 @@ UIntOS DB::TDSConn::QueryTableNames(Text::CString schemaName, NN<Data::ArrayList
 		sql.AppendCmdC(CSTR("select TABLE_SCHEMA, TABLE_NAME from INFORMATION_SCHEMA.TABLES where TABLE_TYPE='BASE TABLE' and TABLE_SCHEMA="));
 		if (schemaName.leng == 0)
 		{
-			sql.AppendStrC(CSTR("dbo"));
+			sql.AppendStr(CSTR("dbo"));
 		}
 		else
 		{
-			sql.AppendStrC(schemaName);
+			sql.AppendStrOptC(schemaName);
 		}
 		NN<DB::DBReader> r;
 		if (this->ExecuteReader(sql.ToCString()).SetTo(r))

@@ -1664,19 +1664,19 @@ Int32 SSWR::OrganWeb::OrganWebEnv::SpeciesAdd(NN<Sync::RWMutexUsage> mutUsage, T
 	mutUsage->ReplaceMutex(this->dataMut, true);
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into species (eng_name, chi_name, sci_name, group_id, description, dirName, idKey, cate_id, mapColor) values ("));
-	sql.AppendStrC(engName);
+	sql.AppendStr(engName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(chiName);
+	sql.AppendStr(chiName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(sciName);
+	sql.AppendStr(sciName);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(groupId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(description);
+	sql.AppendStr(description);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(dirName);
+	sql.AppendStr(dirName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(idKey);
+	sql.AppendStr(idKey);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(cateId);
 	sql.AppendCmdC(CSTR(", "));
@@ -2141,15 +2141,15 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesModify(NN<Sync::RWMutexUsage> mutUsage,
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update species set eng_name = "));
-	sql.AppendStrC(engName);
+	sql.AppendStr(engName);
 	sql.AppendCmdC(CSTR(", chi_name = "));
-	sql.AppendStrC(chiName);
+	sql.AppendStr(chiName);
 	sql.AppendCmdC(CSTR(", sci_name = "));
-	sql.AppendStrC(sciName);
+	sql.AppendStr(sciName);
 	sql.AppendCmdC(CSTR(", description = "));
-	sql.AppendStrC(description);
+	sql.AppendStr(description);
 	sql.AppendCmdC(CSTR(", dirName = "));
-	sql.AppendStrC(dirName);
+	sql.AppendStr(dirName);
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(speciesId);
 	if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
@@ -2397,9 +2397,9 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesAddWebfile(NN<Sync::RWMutexUsage> mutUs
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32((Int32)crcVal);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(imgURL);
+	sql.AppendStr(imgURL);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(sourceURL);
+	sql.AppendStr(sourceURL);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(0);
 	sql.AppendCmdC(CSTR(", "));
@@ -2411,7 +2411,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesAddWebfile(NN<Sync::RWMutexUsage> mutUs
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendDbl(0);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(location);
+	sql.AppendStr(location);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 	{
@@ -2498,7 +2498,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesUpdateWebTag(NN<Sync::RWMutexUsage> mut
 		}
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update webfile set tag = "));
-		sql.AppendStrC(nullptr);
+		sql.AppendStrOpt(nullptr);
 		sql.AppendCmdC(CSTR(", tagDefault = "));
 		sql.AppendBool(false);
 		sql.AppendCmdC(CSTR(" where id = "));
@@ -2518,7 +2518,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesUpdateWebTag(NN<Sync::RWMutexUsage> mut
 	}
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update webfile set tag = "));
-	sql.AppendStrC(nntag);
+	sql.AppendStr(nntag);
 	sql.AppendCmdC(CSTR(", tagDefault = "));
 	sql.AppendBool(false);
 	sql.AppendCmdC(CSTR(" where id = "));
@@ -2929,7 +2929,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 					sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, rotType, camera, locType, cropLeft, cropTop, cropRight, cropBottom, location, deleteTime) values ("));
 					sql.AppendInt32((Int32)fileType);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendStrC(fileName);
+					sql.AppendStr(fileName);
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendTS(fileTime);
 					sql.AppendCmdC(CSTR(", "));
@@ -2943,13 +2943,13 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendTS(fileTime);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendStrC(CSTRZP(dataFileName, sptr));
+					sql.AppendStr(CSTRZP(dataFileName, sptr));
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendInt32((Int32)crcVal);
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendInt32(rotType);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendStr(camera);
+					sql.AppendStrOpt(camera);
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendInt32((Int32)locType);
 					sql.AppendCmdC(CSTR(", "));
@@ -3156,7 +3156,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 					sql.AppendCmdC(CSTR("insert into userfile (fileType, oriFileName, fileTime, lat, lon, webuser_id, species_id, captureTime, dataFileName, crcVal, camera, location, deleteTime) values ("));
 					sql.AppendInt32((Int32)fileType);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendStrC(fileName);
+					sql.AppendStr(fileName);
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendTS(fileTime);
 					sql.AppendCmdC(CSTR(", "));
@@ -3170,7 +3170,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendTS(fileTime);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendStrC(CSTRZP(dataFileName, sptr));
+					sql.AppendStr(CSTRZP(dataFileName, sptr));
 					sql.AppendCmdC(CSTR(", "));
 					sql.AppendInt32((Int32)crcVal);
 					sql.AppendCmdC(CSTR(", "));
@@ -3391,7 +3391,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::UserfileUpdateDesc(NN<Sync::RWMutexUsage> mutU
 	}
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update userfile set descript = "));
-	sql.AppendStrC(descr);
+	sql.AppendStrOptC(descr);
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(userfileId);
 	if (db->ExecuteNonQuery(sql.ToCString()) > 0)
@@ -3423,7 +3423,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::UserfileUpdateTag(NN<Sync::RWMutexUsage> mutUs
 		}
 		DB::SQLBuilder sql(db);
 		sql.AppendCmdC(CSTR("update userfile set tag = "));
-		sql.AppendStrC(nullptr);
+		sql.AppendStrOpt(nullptr);
 		sql.AppendCmdC(CSTR(", tagDefault = "));
 		sql.AppendBool(false);
 		sql.AppendCmdC(CSTR(" where id = "));
@@ -3443,7 +3443,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::UserfileUpdateTag(NN<Sync::RWMutexUsage> mutUs
 	}
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update userfile set tag = "));
-	sql.AppendStrC(nntag);
+	sql.AppendStr(nntag);
 	sql.AppendCmdC(CSTR(", tagDefault = "));
 	sql.AppendBool(false);
 	sql.AppendCmdC(CSTR(" where id = "));
@@ -3698,9 +3698,9 @@ Bool SSWR::OrganWeb::OrganWebEnv::DataFileAdd(NN<Sync::RWMutexUsage> mutUsage, I
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendTS(endTime);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(fileName);
+	sql.AppendStr(fileName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(CSTRZP(dataFileName, sptr));
+	sql.AppendStr(CSTRZP(dataFileName, sptr));
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(webuserId);
 	sql.AppendCmdC(CSTR(")"));
@@ -3832,11 +3832,11 @@ Int32 SSWR::OrganWeb::OrganWebEnv::GroupAdd(NN<Sync::RWMutexUsage> mutUsage, Tex
 	sql.AppendCmdC(CSTR(" (group_type, eng_name, chi_name, description, parent_id, idKey, cate_id, flags) values ("));
 	sql.AppendInt32(groupTypeId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(engName);
+	sql.AppendStr(engName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(chiName);
+	sql.AppendStr(chiName);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(descr);
+	sql.AppendStr(descr);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(parentId);
 	sql.AppendCmdC(CSTR(", "));
@@ -3896,11 +3896,11 @@ Bool SSWR::OrganWeb::OrganWebEnv::GroupModify(NN<Sync::RWMutexUsage> mutUsage, I
 	sql.AppendCmdC(CSTR(" set group_type = "));
 	sql.AppendInt32(groupTypeId);
 	sql.AppendCmdC(CSTR(", eng_name = "));
-	sql.AppendStrC(engName);
+	sql.AppendStr(engName);
 	sql.AppendCmdC(CSTR(", chi_name = "));
-	sql.AppendStrC(chiName);
+	sql.AppendStr(chiName);
 	sql.AppendCmdC(CSTR(", description = "));
-	sql.AppendStrC(descr);
+	sql.AppendStr(descr);
 	sql.AppendCmdC(CSTR(", flags = "));
 	sql.AppendInt32(flags);
 	sql.AppendCmdC(CSTR(" where id = "));

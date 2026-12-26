@@ -84,9 +84,9 @@ void Map::TileMapMbtilesWriter::AddMetadata(Text::CStringNN key, Text::CStringNN
 {
 	DB::SQLBuilder sql(this->db->GetSQLType(), this->db->IsAxisAware(), this->db->GetTzQhr());
 	sql.AppendCmdC(CSTR("INSERT INTO metadata (name, value) VALUES ("));
-	sql.AppendStrC(key);
+	sql.AppendStr(key);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(value);
+	sql.AppendStr(value);
 	sql.AppendCmdC(CSTR(")"));
 	this->db->ExecuteNonQuery(sql.ToCString());
 }

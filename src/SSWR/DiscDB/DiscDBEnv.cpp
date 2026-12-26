@@ -269,9 +269,9 @@ Optional<const SSWR::DiscDB::DiscDBEnv::BurntDiscInfo> SSWR::DiscDB::DiscDBEnv::
 		return nullptr;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into BurntDisc (DiscID, DiscTypeID, BurntDate, Status) values ("));
-	sql.AppendStrC(discId);
+	sql.AppendStr(discId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(discTypeId);
+	sql.AppendStr(discTypeId);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendTS(ts);
 	sql.AppendCmdC(CSTR(", "));
@@ -317,15 +317,15 @@ IntOS SSWR::DiscDB::DiscDBEnv::GetBurntDiscIndex(Text::CStringNN discId)
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into BurntFile (DiscID, FileID, Name, FileSize, Category, VIDEOID) values ("));
-	sql.AppendStrC(discId);
+	sql.AppendStr(discId);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32((Int32)fileId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(name);
+	sql.AppendStr(name);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt64((Int64)fileSize);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(category);
+	sql.AppendStrOptC(category);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(videoId);
 	sql.AppendCmdC(CSTR(")"));
@@ -341,7 +341,7 @@ UIntOS SSWR::DiscDB::DiscDBEnv::GetBurntFiles(Text::CString discId, NN<Data::Arr
 		return 0;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("select FileID, Name, FileSize, Category, VIDEOID from BurntFile where DiscID = "));
-	sql.AppendStrC(discId);
+	sql.AppendStrOptC(discId);
 	sql.AppendCmdC(CSTR(" order by FileID"));
 	NN<DB::DBReader> r;
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
@@ -409,11 +409,11 @@ Bool SSWR::DiscDB::DiscDBEnv::ModifyDVDType(Text::CStringNN discTypeID, Text::CS
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update DVDType set Name = "));
-	sql.AppendStrC(name);
+	sql.AppendStr(name);
 	sql.AppendCmdC(CSTR(", Description = "));
-	sql.AppendStrC(desc);
+	sql.AppendStr(desc);
 	sql.AppendCmdC(CSTR(" where DiscTypeID = "));
-	sql.AppendStrC(discTypeID);
+	sql.AppendStr(discTypeID);
 	if (db->ExecuteNonQuery(sql.ToCString()) >= 0)
 	{
 		dvdType->name->Release();
@@ -435,11 +435,11 @@ Optional<const SSWR::DiscDB::DiscDBEnv::DVDTypeInfo> SSWR::DiscDB::DiscDBEnv::Ne
 		return nullptr;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into DVDType (DiscTypeID, Name, Description) values ("));
-	sql.AppendStrC(discTypeID);
+	sql.AppendStr(discTypeID);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(name);
+	sql.AppendStr(name);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(desc);
+	sql.AppendStr(desc);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 	{
@@ -499,13 +499,13 @@ Int32 SSWR::DiscDB::DiscDBEnv::NewDVDVideo(Text::CStringNN anime, Text::CString 
 		return -1;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into DVDVIDEO (ANIME, SERIES, VOLUME, DISCTYPE) values ("));
-	sql.AppendStrC(anime);
+	sql.AppendStr(anime);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(series);
+	sql.AppendStrOptC(series);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(volume);
+	sql.AppendStrOptC(volume);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(dvdType);
+	sql.AppendStr(dvdType);
 	sql.AppendCmdC(CSTR(")"));
 	if (db->ExecuteNonQuery(sql.ToCString()) > 0)
 	{
@@ -542,19 +542,19 @@ Bool SSWR::DiscDB::DiscDBEnv::NewMovies(Text::CStringNN discId, UIntOS fileId, T
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into Movies (DiscID, FileID, MainTitle, Type, Chapter, ChapterTitle, VideoFormat, Width, Height, fps, length, AudioFormat, SamplingRate, Bitrate, AspectRatio, Remarks) values ("));
-	sql.AppendStrC(discId);
+	sql.AppendStr(discId);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32((Int32)(UInt32)fileId);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(mainTitle);
+	sql.AppendStr(mainTitle);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendStr(type);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(chapter);
+	sql.AppendStrOptC(chapter);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(chapterTitle);
+	sql.AppendStrOptC(chapterTitle);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(videoFormat);
+	sql.AppendStrOptC(videoFormat);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(width);
 	sql.AppendCmdC(CSTR(", "));
@@ -564,15 +564,15 @@ Bool SSWR::DiscDB::DiscDBEnv::NewMovies(Text::CStringNN discId, UIntOS fileId, T
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(length);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(audioFormat);
+	sql.AppendStrOptC(audioFormat);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(samplingRate);
 	sql.AppendCmdC(CSTR(", "));
 	sql.AppendInt32(bitRate);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(aspectRatio);
+	sql.AppendStrOptC(aspectRatio);
 	sql.AppendCmdC(CSTR(", "));
-	sql.AppendStrC(remark);
+	sql.AppendStrOptC(remark);
 	sql.AppendCmdC(CSTR(")"));
 	return db->ExecuteNonQuery(sql.ToCString()) > 0;
 }
@@ -613,7 +613,7 @@ Bool SSWR::DiscDB::DiscDBEnv::AddMD5(NN<IO::StreamData> fd)
 	NN<DB::DBReader> r;
 	sql.Clear();
 	sql.AppendCmdC(CSTR("select Name, FileID from BurntFile where DiscID = "));
-	sql.AppendStrC(sbDiscId.ToCString());
+	sql.AppendStr(sbDiscId.ToCString());
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
 		while (r->ReadNext())
@@ -637,9 +637,9 @@ Bool SSWR::DiscDB::DiscDBEnv::AddMD5(NN<IO::StreamData> fd)
 
 		sql.Clear();
 		sql.AppendCmdC(CSTR("update BurntFile set filemd5 = "));
-		sql.AppendStrC(CSTRZP(sbuff, sptr));
+		sql.AppendStr(CSTRZP(sbuff, sptr));
 		sql.AppendCmdC(CSTR(" where DiscID = "));
-		sql.AppendStrC(sbDiscId.ToCString());
+		sql.AppendStr(sbDiscId.ToCString());
 		NN<Text::String> fileName;
 		if (fileChk->GetEntryName(i).SetTo(fileName))
 		{
@@ -652,7 +652,7 @@ Bool SSWR::DiscDB::DiscDBEnv::AddMD5(NN<IO::StreamData> fd)
 			else
 			{
 				sql.AppendCmdC(CSTR(" and Name = "));
-				sql.AppendStrC(fileName->ToCString().Substring(k + 1));
+				sql.AppendStr(fileName->ToCString().Substring(k + 1));
 			}
 		}
 		db->ExecuteNonQuery(sql.ToCString());

@@ -14,7 +14,7 @@ void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UI
 		switch (sql->GetSQLType())
 		{
 		case DB::SQLType::MSSQL:
-			sql->AppendStrC(CSTR("CONVERT([datetime2](3),getutcdate())"));
+			sql->AppendStr(CSTR("CONVERT([datetime2](3),getutcdate())"));
 			break;
 		case DB::SQLType::PostgreSQL:
 			sql->AppendCmdC(CSTR("(current_timestamp(3) at time zone 'utc')"));
@@ -32,7 +32,7 @@ void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UI
 		case DB::SQLType::Unknown:
 		case DB::SQLType::WBEM:
 		default:
-			sql->AppendStrC(CSTR("utcnow(3)"));
+			sql->AppendStr(CSTR("utcnow(3)"));
 			break;
 		}
 	}
@@ -41,7 +41,7 @@ void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UI
 		switch (sql->GetSQLType())
 		{
 		case DB::SQLType::MSSQL:
-			sql->AppendStrC(CSTR("getdate()"));
+			sql->AppendStr(CSTR("getdate()"));
 			break;
 		case DB::SQLType::MySQL:
 		case DB::SQLType::MySQLU8MB4:
@@ -57,13 +57,13 @@ void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UI
 		case DB::SQLType::Unknown:
 		case DB::SQLType::WBEM:
 		default:
-			sql->AppendStrC(CSTR("now()"));
+			sql->AppendStr(CSTR("now()"));
 			break;
 		}
 	}
 	else
 	{
-		sql->AppendStrC(defVal);
+		sql->AppendStr(defVal);
 	}
 }
 
