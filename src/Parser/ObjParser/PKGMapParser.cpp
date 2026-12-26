@@ -43,7 +43,7 @@ Optional<IO::ParsedObject> Parser::ObjParser::PKGMapParser::ParseObject(NN<IO::P
 	if (layers.GetCount() == 1)
 		return layers.GetItemNoCheck(0);
 	NN<Map::MapLayerCollection> mapColl;
-	NEW_CLASSNN(mapColl, Map::MapLayerCollection(pobj->GetSourceNameObj(), 0));
+	NEW_CLASSNN(mapColl, Map::MapLayerCollection(pobj->GetSourceNameObj(), nullptr));
 	UIntOS i = 0;
 	UIntOS j = layers.GetCount();
 	while (i < j)

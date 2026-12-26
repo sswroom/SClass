@@ -62,7 +62,7 @@ UIntOS Map::ESRI::FileGDBDir::QueryTableNames(Text::CString schemaName, NN<Data:
 	return j;
 }
 
-Optional<DB::DBReader> Map::ESRI::FileGDBDir::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::ESRI::FileGDBDir::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<FileGDBTable> table;
 	if (!this->GetTable(tableName).SetTo(table))
@@ -82,7 +82,7 @@ Optional<DB::DBReader> Map::ESRI::FileGDBDir::QueryTableData(Text::CString schem
 	}
 }
 
-Optional<DB::TableDef> Map::ESRI::FileGDBDir::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::ESRI::FileGDBDir::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<FileGDBTable> table;
 	if (!this->GetTable(tableName).SetTo(table))
@@ -139,7 +139,7 @@ Bool Map::ESRI::FileGDBDir::IsError() const
 	return this->tableMap.GetCount() == 0;
 }
 
-Optional<Map::ESRI::FileGDBTable> Map::ESRI::FileGDBDir::GetTable(Text::CStringNN name)
+Optional<Map::ESRI::FileGDBTable> Map::ESRI::FileGDBDir::GetTable(Text::CStringNZ name)
 {
 	Int32 id = this->tableMap.GetC(name);
 	if (id == 0)

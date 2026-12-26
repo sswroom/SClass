@@ -47,32 +47,32 @@ namespace Text
 		void AddChild(NN<XMLNode> node);
 		UIntOS GetAttribCnt();
 		Optional<XMLAttrib> GetAttrib(UIntOS index);
-		Optional<XMLAttrib> GetFirstAttrib(Text::CStringNN attrName);
+		Optional<XMLAttrib> GetFirstAttrib(Text::CStringNZ attrName);
 
 		UIntOS GetChildCnt() const;
 		NN<XMLNode> GetChildNoCheck(UIntOS index) const;
 		Optional<XMLNode> GetChild(UIntOS index) const;
 
-		UnsafeArray<NN<XMLNode>> SearchNode(Text::CStringNN path, OutParam<UIntOS> cnt);
-		Optional<XMLNode> SearchFirstNode(Text::CStringNN path);
+		UnsafeArray<NN<XMLNode>> SearchNode(Text::CStringNZ path, OutParam<UIntOS> cnt);
+		Optional<XMLNode> SearchFirstNode(Text::CStringNZ path);
 		void ReleaseSearch(UnsafeArray<NN<XMLNode>> searchResult);
 
 		void GetInnerXML(NN<Text::StringBuilderUTF8> sb);
 		void GetInnerText(NN<Text::StringBuilderUTF8> sb);
 	private:
-		void SearchNodeBegin(Text::CStringNN path, NN<Data::ArrayListNN<XMLNode>> outArr, Bool singleResult);
+		void SearchNodeBegin(Text::CStringNZ path, NN<Data::ArrayListNN<XMLNode>> outArr, Bool singleResult);
 		Bool SearchNodeSub(NN<XMLNode> node, NN<Data::ArrayListArr<UTF8Char>> reqArr, NN<Data::ArrayListNN<XMLNode>> currPathArr, NN<Data::ArrayListNN<XMLNode>> outArr, Int32 searchType, Bool singleResult);
 		Bool SearchNodeSubElement(NN<XMLNode> node, NN<Data::ArrayListArr<UTF8Char>> reqArr, NN<Data::ArrayListNN<XMLNode>> currPathArr, NN<Data::ArrayListNN<XMLNode>> outArr, Int32 searchType, Bool singleResult);
 		Bool SearchEqual(UIntOS level, NN<Data::ArrayListArr<UTF8Char>> reqArr, NN<Data::ArrayListNN<XMLNode>> currPathArr);
 		Bool SearchEval(UIntOS level, NN<Data::ArrayListArr<UTF8Char>> reqArr, NN<Data::ArrayListNN<XMLNode>> currPathArr, NN<XMLNode> n, UnsafeArray<const UTF8Char> nameStart, UnsafeArray<const UTF8Char> nameEnd, NN<Text::StringBuilderUTF8> outSB);
 	public:
-		static Text::CStringNN NodeTypeGetName(NodeType ntype);
+		static Text::CStringZ NodeTypeGetName(NodeType ntype);
 	};
 
 	class XMLAttrib : public XMLNode
 	{
 	public:
-		XMLAttrib(Text::CStringNN name, Text::CString value);
+		XMLAttrib(Text::CStringNZ name, Text::CString value);
 		virtual ~XMLAttrib();
 
 		virtual Bool ToString(NN<Text::StringBuilderUTF8> sb) const;

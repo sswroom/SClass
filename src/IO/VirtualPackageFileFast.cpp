@@ -21,7 +21,7 @@ IO::VirtualPackageFileFast::VirtualPackageFileFast(NN<Text::String> fileName) : 
 {
 }
 
-IO::VirtualPackageFileFast::VirtualPackageFileFast(Text::CStringNN fileName) : VirtualPackageFile(fileName)
+IO::VirtualPackageFileFast::VirtualPackageFileFast(Text::CStringNZ fileName) : VirtualPackageFile(fileName)
 {
 }
 
@@ -29,7 +29,7 @@ IO::VirtualPackageFileFast::~VirtualPackageFileFast()
 {
 }
 
-Optional<const IO::PackFileItem> IO::VirtualPackageFileFast::GetItemByName(Text::CStringNN name) const
+Optional<const IO::PackFileItem> IO::VirtualPackageFileFast::GetItemByName(Text::CStringNZ name) const
 {
 	return this->namedItems.GetC(name);
 }

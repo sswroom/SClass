@@ -26,7 +26,7 @@ namespace DB
 		virtual ~DBReader(){};
 
 	public:
-		virtual Text::CStringNN GetClassName() const = 0;
+		virtual Text::CStringZ GetClassName() const = 0;
 		virtual Bool ReadNext() = 0;
 		virtual UIntOS ColCount() = 0;
 		virtual IntOS GetRowChanged() = 0; //-1 = error
@@ -107,7 +107,7 @@ namespace DB
 		virtual Bool GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef) = 0;
 		virtual UInt64 GetRowFileOfst() const { return 0; }
 
-		NN<TableDef> GenTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		NN<TableDef> GenTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		NN<Data::VariObject> CreateVariObject();
 		NN<Data::Class> CreateClass();
 	};

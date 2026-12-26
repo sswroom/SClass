@@ -32,7 +32,7 @@ namespace Net
 		static NN<const MACEntry> GetMACInfoOUI(UnsafeArray<const UInt8> oui);
 		static UnsafeArray<MACEntry> GetMACEntryList(OutParam<UIntOS> cnt);
 		static AddressType GetAddressType(UnsafeArray<const UInt8> mac);
-		static Text::CStringNN AddressTypeGetName(AddressType addrType);
+		static Text::CStringZ AddressTypeGetName(AddressType addrType);
 	};
 }
 #endif

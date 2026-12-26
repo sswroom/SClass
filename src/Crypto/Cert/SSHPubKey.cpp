@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Crypto/Cert/SSHPubKey.h"
 
-Crypto::Cert::SSHPubKey::SSHPubKey(Text::CStringNN sourceName, Data::ByteArrayR buff) : buff(buff)
+Crypto::Cert::SSHPubKey::SSHPubKey(Text::CStringNZ sourceName, Data::ByteArrayR buff) : buff(buff)
 {
 	this->sourceNameObj = Text::String::New(sourceName);
 }
@@ -27,7 +27,7 @@ UnsafeArrayOpt<const UInt8> Crypto::Cert::SSHPubKey::GetRSAModulus(OptOut<UIntOS
 		return nullptr;
 	UIntOS i;
 	UInt32 buffSize;
-	if (this->buff.ReadMU32(0) != 7 || !Text::CStringNN(&this->buff[4], 7).Equals(CSTR("ssh-rsa")))
+	if (this->buff.ReadMU32(0) != 7 || !Text::CStringNZ(&this->buff[4], 7).Equals(CSTR("ssh-rsa")))
 		return nullptr;
 	buffSize = this->buff.ReadMU32(11);
 	i = 15;
@@ -47,7 +47,7 @@ UnsafeArrayOpt<const UInt8> Crypto::Cert::SSHPubKey::GetRSAPublicExponent(OptOut
 		return nullptr;
 	UIntOS i;
 	UInt32 buffSize;
-	if (this->buff.ReadMU32(0) != 7 || !Text::CStringNN(&this->buff[4], 7).Equals(CSTR("ssh-rsa")))
+	if (this->buff.ReadMU32(0) != 7 || !Text::CStringNZ(&this->buff[4], 7).Equals(CSTR("ssh-rsa")))
 		return nullptr;
 	buffSize = this->buff.ReadMU32(11);
 	i = 15;
@@ -70,7 +70,7 @@ Optional<Crypto::Cert::X509Key> Crypto::Cert::SSHPubKey::CreateKey() const
 	return nullptr;
 }
 
-NN<Crypto::Cert::SSHPubKey> Crypto::Cert::SSHPubKey::CreateRSAPublicKey(Text::CStringNN name, Data::ByteArrayR modulus, Data::ByteArrayR publicExponent)
+NN<Crypto::Cert::SSHPubKey> Crypto::Cert::SSHPubKey::CreateRSAPublicKey(Text::CStringNZ name, Data::ByteArrayR modulus, Data::ByteArrayR publicExponent)
 {
 	static UInt8 header[] = {0x00, 0x00, 0x00, 0x07, 0x73, 0x73, 0x68, 0x2D, 0x72, 0x73, 0x61};
 	UnsafeArray<UInt8> buff = MemAllocArr(UInt8, modulus.GetSize() + publicExponent.GetSize() + 19);

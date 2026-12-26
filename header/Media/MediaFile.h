@@ -19,7 +19,7 @@ namespace Media
 
 	public:
 		MediaFile(NN<Text::String> name);
-		MediaFile(Text::CStringNN name);
+		MediaFile(Text::CStringNZ name);
 		virtual ~MediaFile();
 
 		virtual IO::ParserType GetParserType() const;

@@ -43,7 +43,7 @@ Optional<Net::SSHClient> DB::DBTool::GetSSHClient() const
 	return this->sshCli;
 }
 
-IntOS DB::DBTool::ExecuteNonQuery(Text::CStringNN sqlCmd)
+IntOS DB::DBTool::ExecuteNonQuery(Text::CStringZ sqlCmd)
 {
 	{
 		Text::StringBuilderUTF8 logMsg;
@@ -197,7 +197,7 @@ Int64 DB::DBTool::GetLastIdentity64()
 	}
 }
 
-Bool DB::DBTool::CreateDatabase(Text::CStringNN databaseName, const Collation *collation)
+Bool DB::DBTool::CreateDatabase(Text::CStringNZ databaseName, const Collation *collation)
 {
 	switch (this->sqlType)
 	{
@@ -223,7 +223,7 @@ Bool DB::DBTool::CreateDatabase(Text::CStringNN databaseName, const Collation *c
 	}
 }
 
-Bool DB::DBTool::DeleteDatabase(Text::CStringNN databaseName)
+Bool DB::DBTool::DeleteDatabase(Text::CStringNZ databaseName)
 {
 	switch (this->sqlType)
 	{
@@ -249,7 +249,7 @@ Bool DB::DBTool::DeleteDatabase(Text::CStringNN databaseName)
 	}
 }
 
-Bool DB::DBTool::CreateSchema(Text::CStringNN schemaName)
+Bool DB::DBTool::CreateSchema(Text::CStringNZ schemaName)
 {
 	switch (this->sqlType)
 	{
@@ -275,7 +275,7 @@ Bool DB::DBTool::CreateSchema(Text::CStringNN schemaName)
 	}
 }
 
-Bool DB::DBTool::DeleteSchema(Text::CStringNN schemaName)
+Bool DB::DBTool::DeleteSchema(Text::CStringNZ schemaName)
 {
 	switch (this->sqlType)
 	{
@@ -301,7 +301,7 @@ Bool DB::DBTool::DeleteSchema(Text::CStringNN schemaName)
 	}
 }
 
-Bool DB::DBTool::DeleteTableData(Text::CString schemaName, Text::CStringNN tableName)
+Bool DB::DBTool::DeleteTableData(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	DB::SQLBuilder sql(this->sqlType, this->axisAware, this->GetTzQhr());
 	DB::SQLGenerator::GenTruncateTableCmd(sql, schemaName, tableName);

@@ -16,10 +16,10 @@ namespace DB
 
 		Optional<Data::VariItem> GetItem(UIntOS colIndex);
 	public:
-		SortableDBReader(NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		SortableDBReader(NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
 		virtual ~SortableDBReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged(); //-1 = error

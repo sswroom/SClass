@@ -10,7 +10,7 @@ void __stdcall IO::FileAnalyse::FrameDetail::FreeFieldInfo(NN<FieldInfo> field)
 	MemFreeNN(field);
 }
 
-void IO::FileAnalyse::FrameDetail::AddFieldInfo(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value, FieldType fieldType)
+void IO::FileAnalyse::FrameDetail::AddFieldInfo(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value, FieldType fieldType)
 {
 	NN<FieldInfo> field = MemAllocNN(FieldInfo);
 	field->ofst = ofst;
@@ -112,27 +112,27 @@ Optional<IO::FileAnalyse::FileAnalyser>	IO::FileAnalyse::FrameDetail::CreateDevr
 	return analyseCreator->Create(memData);
 }
 
-void IO::FileAnalyse::FrameDetail::AddHeader(Text::CStringNN header)
+void IO::FileAnalyse::FrameDetail::AddHeader(Text::CStringNZ header)
 {
 	this->headers.Add(Text::String::New(header));
 }
 
-void IO::FileAnalyse::FrameDetail::AddField(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value)
+void IO::FileAnalyse::FrameDetail::AddField(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value)
 {
 	this->AddFieldInfo(ofst, size, name, value, FT_FIELD);
 }
 
-void IO::FileAnalyse::FrameDetail::AddSubfield(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value)
+void IO::FileAnalyse::FrameDetail::AddSubfield(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value)
 {
 	this->AddFieldInfo(ofst, size, name, value, FT_SUBFIELD);
 }
 
-void IO::FileAnalyse::FrameDetail::AddFieldSeperstor(UInt64 ofst, Text::CStringNN name)
+void IO::FileAnalyse::FrameDetail::AddFieldSeperstor(UInt64 ofst, Text::CStringNZ name)
 {
 	this->AddFieldInfo(ofst, 0, name, nullptr, FT_SEPERATOR);
 }
 
-void IO::FileAnalyse::FrameDetail::AddText(UInt64 ofst, Text::CStringNN name)
+void IO::FileAnalyse::FrameDetail::AddText(UInt64 ofst, Text::CStringNZ name)
 {
 	this->AddFieldInfo(ofst, 0, name, nullptr, FT_TEXT);
 }
@@ -142,7 +142,7 @@ void IO::FileAnalyse::FrameDetail::AddSubframe(UInt64 ofst, UInt64 size)
 	this->AddFieldInfo(ofst, size, CSTR("Subframe"), nullptr, FT_SUBFRAME);
 }
 
-void IO::FileAnalyse::FrameDetail::AddArea(UInt64 ofst, UIntOS size, Text::CStringNN name)
+void IO::FileAnalyse::FrameDetail::AddArea(UInt64 ofst, UIntOS size, Text::CStringNZ name)
 {
 	this->AddFieldInfo(ofst, size, name, nullptr, FT_AREA);
 }

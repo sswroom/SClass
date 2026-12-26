@@ -40,7 +40,7 @@ namespace Manage
 
 		virtual Optional<Manage::Dasm> CreateDasm() const = 0;
 
-		static Text::CStringNN ContextTypeGetName(ContextType contextType);
+		static Text::CStringZ ContextTypeGetName(ContextType contextType);
 	};
 }
 #endif

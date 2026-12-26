@@ -11,8 +11,8 @@ namespace IO
 	public:
 		virtual ~Writer() {};
 
-		virtual Bool Write(Text::CStringNN str) = 0;
-		virtual Bool WriteLine(Text::CStringNN str) = 0;
+		virtual Bool Write(Text::CStringZ str) = 0;
+		virtual Bool WriteLine(Text::CStringZ str) = 0;
 		virtual Bool WriteLine() = 0;
 
 		Bool WriteLines(Data::ArrayIterator<NN<Text::String>> it)

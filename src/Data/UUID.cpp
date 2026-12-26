@@ -13,7 +13,7 @@ Data::UUID::UUID(UnsafeArray<const UInt8> buff)
 	this->SetValue(buff);
 }
 
-Data::UUID::UUID(Text::CStringNN str)
+Data::UUID::UUID(Text::CStringNZ str)
 {
 	this->SetValue(str);
 }
@@ -32,7 +32,7 @@ void Data::UUID::SetValue(NN<UUID> uuid)
 	MemCopyNO(this->data, uuid->data, 16);
 }
 
-void Data::UUID::SetValue(Text::CStringNN str)
+void Data::UUID::SetValue(Text::CStringNZ str)
 {
 	if (str.leng == 38 && str.v[0] == '{' && str.v[37] == '}')
 	{

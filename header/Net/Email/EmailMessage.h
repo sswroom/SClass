@@ -57,10 +57,10 @@ namespace Net
 			Optional<Crypto::Cert::X509Cert> signCert;
 			Optional<Crypto::Cert::X509Key> signKey;
 
-			UIntOS GetHeaderIndex(Text::CStringNN name);
-			Bool SetHeader(Text::CStringNN name, Text::CStringNN val);
-			Bool AppendUTF8Header(NN<Text::StringBuilderUTF8> sb, Text::CStringNN val);
-			void GenMultipart(NN<IO::Stream> stm, Text::CStringNN boundary);
+			UIntOS GetHeaderIndex(Text::CStringNZ name);
+			Bool SetHeader(Text::CStringNZ name, Text::CStringNZ val);
+			Bool AppendUTF8Header(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ val);
+			void GenMultipart(NN<IO::Stream> stm, Text::CStringNZ boundary);
 
 			void WriteHeaders(NN<IO::Stream> stm);
 			Bool WriteContents(NN<IO::Stream> stm);
@@ -73,21 +73,21 @@ namespace Net
 			EmailMessage();
 			~EmailMessage();
 			
-			Bool SetSubject(Text::CStringNN subject);
-			Bool SetContent(Text::CStringNN content, Text::CStringNN contentType);
+			Bool SetSubject(Text::CStringNZ subject);
+			Bool SetContent(Text::CStringNZ content, Text::CStringNZ contentType);
 			Bool SetSentDate(NN<Data::DateTime> dt);
 			Bool SetSentDate(Data::Timestamp ts);
-			Bool SetMessageId(Text::CStringNN msgId);
+			Bool SetMessageId(Text::CStringNZ msgId);
 			Bool SetFrom(Text::CString name, Text::CStringNZ addr);
 			Bool AddTo(Text::CString name, Text::CStringNZ addr);
-			Bool AddToList(Text::CStringNN addrs);
+			Bool AddToList(Text::CStringNZ addrs);
 			Bool AddCc(Text::CString name, Text::CStringNZ addr);
-			Bool AddCcList(Text::CStringNN addrs);
-			Bool AddBcc(Text::CStringNN addr);
-			Bool AddBccList(Text::CStringNN addrs);
-			void AddCustomHeader(Text::CStringNN name, Text::CStringNN value);
-			Optional<Attachment> AddAttachment(Text::CStringNN fileName);
-			NN<Attachment> AddAttachment(UnsafeArray<const UInt8> content, UIntOS contentLen, Text::CStringNN fileName);
+			Bool AddCcList(Text::CStringNZ addrs);
+			Bool AddBcc(Text::CStringNZ addr);
+			Bool AddBccList(Text::CStringNZ addrs);
+			void AddCustomHeader(Text::CStringNZ name, Text::CStringNZ value);
+			Optional<Attachment> AddAttachment(Text::CStringNZ fileName);
+			NN<Attachment> AddAttachment(UnsafeArray<const UInt8> content, UIntOS contentLen, Text::CStringNZ fileName);
 			Bool AddSignature(Optional<Net::SSLEngine> ssl, Optional<Crypto::Cert::X509Cert> cert, Optional<Crypto::Cert::X509Key> key);
 			UIntOS AttachmentGetCount() const;
 			Optional<Attachment> AttachmentGetItem(UIntOS index) const;
@@ -100,7 +100,7 @@ namespace Net
 			UnsafeArrayOpt<UInt8> GetContent(OutParam<UIntOS> contentLeng);
 			Bool WriteToStream(NN<IO::Stream> stm);
 
-			static Bool GenerateMessageID(NN<Text::StringBuilderUTF8> sb, Text::CStringNN fromAddr);
+			static Bool GenerateMessageID(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ fromAddr);
 		};
 	}
 }

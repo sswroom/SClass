@@ -27,7 +27,7 @@ namespace Map
 	private:
 		Optional<Data::FastMapObj<Int32, UnsafeArrayOpt<UnsafeArrayOpt<const UTF8Char>>>> ReadNameArr();
 	public:
-		FileGDBLayer(NN<DB::SharedReadingDB> conn, Text::CStringNN sourceName, Text::CStringNN tableName, NN<Math::ArcGISPRJParser> prjParser);
+		FileGDBLayer(NN<DB::SharedReadingDB> conn, Text::CStringNZ sourceName, Text::CStringNZ tableName, NN<Math::ArcGISPRJParser> prjParser);
 		virtual ~FileGDBLayer();
 
 		virtual DrawLayerType GetLayerType() const;
@@ -54,8 +54,8 @@ namespace Map
 		virtual void WaitForLoad(Data::Duration maxWaitTime) {};
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnName, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnName, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		virtual void CloseReader(NN<DB::DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual void Reconnect();
@@ -74,7 +74,7 @@ namespace Map
 		FileGDBLReader(NN<DB::ReadingDB> conn, NN<DB::DBReader> r, NN<Sync::MutexUsage> mutUsage);
 		virtual ~FileGDBLReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

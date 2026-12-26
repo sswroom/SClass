@@ -28,11 +28,11 @@ Bool DB::DBConn::IsAxisAware() const
 	return false;
 }
 
-Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	UTF8Char buff[256];
 	UnsafeArray<UTF8Char> ptr;
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	switch (this->GetSQLType())
 	{
 	case DB::SQLType::MySQL:
@@ -217,15 +217,15 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 
 		Text::StringBuilderUTF8 sb;
 		sb.AppendC(UTF8STRC("SELECT c.name AS column_name, i.name AS index_name, c.is_identity, IDENT_CURRENT('"));
-		sb.AppendOpt(tableName);
+		sb.Append(tableName);
 		sb.AppendC(UTF8STRC("'), IDENT_INCR('"));
-		sb.AppendOpt(tableName);
+		sb.Append(tableName);
 		sb.AppendC(UTF8STRC("') FROM sys.indexes i"));
 		sb.AppendC(UTF8STRC(" inner join sys.index_columns ic  ON i.object_id = ic.object_id AND i.index_id = ic.index_id"));
 		sb.AppendC(UTF8STRC(" inner join sys.columns c ON ic.object_id = c.object_id AND c.column_id = ic.column_id"));
 		sb.AppendC(UTF8STRC(" WHERE i.is_primary_key = 1"));
 		sb.AppendC(UTF8STRC(" and i.object_ID = OBJECT_ID('"));
-		sb.AppendOpt(tableName);
+		sb.Append(tableName);
 		sb.AppendC(UTF8STRC("')"));
 		tmpr = nullptr;
 		i = 4;

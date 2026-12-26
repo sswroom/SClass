@@ -11,8 +11,8 @@ namespace Math
 		private:
 			static Double MeridionalArc(Double a, Double e2, Double lat);
 		public:
-			PolyconicProjectedCoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNN projName, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, NN<GeographicCoordinateSystem> gcs, UnitType unit);
-			PolyconicProjectedCoordinateSystem(Text::CStringNN sourceName, UInt32 srid, Text::CStringNN projName, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, NN<GeographicCoordinateSystem> gcs, UnitType unit);
+			PolyconicProjectedCoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNZ projName, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, NN<GeographicCoordinateSystem> gcs, UnitType unit);
+			PolyconicProjectedCoordinateSystem(Text::CStringNZ sourceName, UInt32 srid, Text::CStringNZ projName, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, NN<GeographicCoordinateSystem> gcs, UnitType unit);
 			virtual ~PolyconicProjectedCoordinateSystem();
 
 			virtual NN<CoordinateSystem> Clone() const;

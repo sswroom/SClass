@@ -13,7 +13,7 @@ namespace IO
 			TK109ProtocolDecoder();
 			virtual ~TK109ProtocolDecoder();
 
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 			virtual UIntOS ParseProtocol(ProtocolInfo hdlr, AnyType userObj, UInt64 fileOfst, UnsafeArray<UInt8> buff, UIntOS buffSize);
 			virtual Bool GetProtocolDetail(UnsafeArray<UInt8> buff, UIntOS buffSize, NN<Text::StringBuilderUTF8> sb);
 			virtual Bool IsValid(UnsafeArray<UInt8> buff, UIntOS buffSize);

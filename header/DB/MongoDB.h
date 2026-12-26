@@ -18,12 +18,12 @@ namespace DB
 		Optional<IO::LogTool> log;
 		Optional<Text::String> errorMsg;
 	public:
-		MongoDB(Text::CStringNN url, Text::CString database, Optional<IO::LogTool> log);
+		MongoDB(Text::CStringNZ url, Text::CString database, Optional<IO::LogTool> log);
 		virtual ~MongoDB();
 		
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		virtual void CloseReader(NN<DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual void Reconnect();
@@ -33,7 +33,7 @@ namespace DB
 		UIntOS GetDatabaseNames(NN<Data::ArrayListStringNN> names);
 		void FreeDatabaseNames(NN<Data::ArrayListStringNN> names);
 
-		static void BuildURL(NN<Text::StringBuilderUTF8> out, Text::CString userName, Text::CString password, Text::CStringNN host, UInt16 port);
+		static void BuildURL(NN<Text::StringBuilderUTF8> out, Text::CString userName, Text::CString password, Text::CStringNZ host, UInt16 port);
 	};
 
 	class MongoDBReader : public DB::DBReader
@@ -49,7 +49,7 @@ namespace DB
 		MongoDBReader(NN<MongoDB> conn, void *coll);
 		virtual ~MongoDBReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

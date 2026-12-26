@@ -135,7 +135,7 @@ void Data::Conditions::BooleanAnd::GetFieldList(NN<Data::ArrayListStringNN> fiel
 	}
 }
 
-Bool Data::Conditions::BooleanAnd::HasField(Text::CStringNN fieldName) const
+Bool Data::Conditions::BooleanAnd::HasField(Text::CStringNZ fieldName) const
 {
 	UIntOS i = 0;
 	UIntOS j = this->andList.GetCount();
@@ -192,7 +192,7 @@ Bool Data::Conditions::BooleanAnd::Eval(NN<Data::ObjectGetter> getter, OutParam<
 	return true;
 }
 
-Optional<Data::Conditions::BooleanObject> Data::Conditions::BooleanAnd::CreateFieldCondition(Text::CStringNN fieldName) const
+Optional<Data::Conditions::BooleanObject> Data::Conditions::BooleanAnd::CreateFieldCondition(Text::CStringNZ fieldName) const
 {
 	Data::ArrayListNN<BooleanObject> fieldConds;
 	NN<BooleanObject> cond;
@@ -327,7 +327,7 @@ void Data::Conditions::BooleanOr::GetFieldList(NN<Data::ArrayListStringNN> field
 	}
 }
 
-Bool Data::Conditions::BooleanOr::HasField(Text::CStringNN fieldName) const
+Bool Data::Conditions::BooleanOr::HasField(Text::CStringNZ fieldName) const
 {
 	UIntOS i = this->orList.GetCount();
 	while (i-- > 0)
@@ -382,7 +382,7 @@ Bool Data::Conditions::BooleanOr::Eval(NN<Data::ObjectGetter> getter, OutParam<B
 	return true;
 }
 
-Optional<Data::Conditions::BooleanObject> Data::Conditions::BooleanOr::CreateFieldCondition(Text::CStringNN fieldName) const
+Optional<Data::Conditions::BooleanObject> Data::Conditions::BooleanOr::CreateFieldCondition(Text::CStringNZ fieldName) const
 {
 	NN<BooleanObject> cond;
 	Data::ArrayListNN<BooleanObject> fieldConds;
@@ -442,7 +442,7 @@ void Data::Conditions::BooleanOr::AddOr(NN<BooleanObject> obj)
 	this->orList.Add(obj);
 }
 
-Data::Conditions::NumberField::NumberField(Text::CStringNN fieldName)
+Data::Conditions::NumberField::NumberField(Text::CStringNZ fieldName)
 {
 	this->fieldName = Text::String::New(fieldName);
 }
@@ -578,7 +578,7 @@ Data::Conditions::NumberType Data::Conditions::NumberField::ToNumberType(NN<Data
 	}
 }
 
-Data::Conditions::TimeField::TimeField(Text::CStringNN fieldName)
+Data::Conditions::TimeField::TimeField(Text::CStringNZ fieldName)
 {
 	this->fieldName = Text::String::New(fieldName);
 }
@@ -712,7 +712,7 @@ void Data::Conditions::NumberCondition::GetFieldList(NN<Data::ArrayListStringNN>
 	this->right->GetFieldList(fieldList);
 }
 
-Bool Data::Conditions::NumberCondition::HasField(Text::CStringNN fieldName) const
+Bool Data::Conditions::NumberCondition::HasField(Text::CStringNZ fieldName) const
 {
 	return this->left->HasField(fieldName) || this->right->HasField(fieldName);
 }
@@ -761,7 +761,7 @@ Bool Data::Conditions::NumberCondition::Eval(NN<Data::ObjectGetter> getter, OutP
 	}
 }
 
-Optional<Data::Conditions::BooleanObject> Data::Conditions::NumberCondition::CreateFieldCondition(Text::CStringNN fieldName) const
+Optional<Data::Conditions::BooleanObject> Data::Conditions::NumberCondition::CreateFieldCondition(Text::CStringNZ fieldName) const
 {
 	if (this->left->HasField(fieldName))
 		return NN<BooleanObject>::ConvertFrom(this->Clone());
@@ -798,7 +798,7 @@ void Data::Conditions::NumberBetweenCondition::GetFieldList(NN<Data::ArrayListSt
 	this->right->GetFieldList(fieldList);
 }
 
-Bool Data::Conditions::NumberBetweenCondition::HasField(Text::CStringNN fieldName) const
+Bool Data::Conditions::NumberBetweenCondition::HasField(Text::CStringNZ fieldName) const
 {
 	return this->left->HasField(fieldName) || this->middle->HasField(fieldName) || this->right->HasField(fieldName);
 }
@@ -851,7 +851,7 @@ Bool Data::Conditions::NumberBetweenCondition::Eval(NN<Data::ObjectGetter> gette
 	}
 }
 
-Optional<Data::Conditions::BooleanObject> Data::Conditions::NumberBetweenCondition::CreateFieldCondition(Text::CStringNN fieldName) const
+Optional<Data::Conditions::BooleanObject> Data::Conditions::NumberBetweenCondition::CreateFieldCondition(Text::CStringNZ fieldName) const
 {
 	if (this->left->HasField(fieldName) || this->middle->HasField(fieldName) || this->right->HasField(fieldName))
 	{
@@ -931,7 +931,7 @@ void Data::Conditions::TimeCondition::GetFieldList(NN<Data::ArrayListStringNN> f
 	this->right->GetFieldList(fieldList);
 }
 
-Bool Data::Conditions::TimeCondition::HasField(Text::CStringNN fieldName) const
+Bool Data::Conditions::TimeCondition::HasField(Text::CStringNZ fieldName) const
 {
 	return this->left->HasField(fieldName) || this->right->HasField(fieldName);
 }
@@ -956,7 +956,7 @@ Bool Data::Conditions::TimeCondition::Eval(NN<Data::ObjectGetter> getter, OutPar
 	return true;
 }
 
-Optional<Data::Conditions::BooleanObject> Data::Conditions::TimeCondition::CreateFieldCondition(Text::CStringNN fieldName) const
+Optional<Data::Conditions::BooleanObject> Data::Conditions::TimeCondition::CreateFieldCondition(Text::CStringNZ fieldName) const
 {
 	if (this->left->HasField(fieldName) || this->right->HasField(fieldName))
 	{
@@ -1042,7 +1042,7 @@ Bool Data::Conditions::TimeCondition::DayAffected(Int32 year, UInt8 month, UInt8
 		return false;
 	}
 }
-Data::Conditions::FieldCondition::FieldCondition(Text::CStringNN fieldName)
+Data::Conditions::FieldCondition::FieldCondition(Text::CStringNZ fieldName)
 {
 	this->fieldName = Text::String::New(fieldName);
 }
@@ -1075,7 +1075,7 @@ Bool Data::Conditions::FieldCondition::Eval(NN<Data::ObjectGetter> getter, OutPa
 	return true;
 }
 
-Optional<Data::Conditions::BooleanObject> Data::Conditions::FieldCondition::CreateFieldCondition(Text::CStringNN fieldName) const
+Optional<Data::Conditions::BooleanObject> Data::Conditions::FieldCondition::CreateFieldCondition(Text::CStringNZ fieldName) const
 {
 	if (this->fieldName->Equals(fieldName))
 	{
@@ -1089,12 +1089,12 @@ void Data::Conditions::FieldCondition::GetFieldList(NN<Data::ArrayListStringNN> 
 	fieldList->Add(this->fieldName);
 }
 
-Bool Data::Conditions::FieldCondition::HasField(Text::CStringNN fieldName) const
+Bool Data::Conditions::FieldCondition::HasField(Text::CStringNZ fieldName) const
 {
 	return this->fieldName->Equals(fieldName);
 }
 
-Data::Conditions::TimeBetweenCondition::TimeBetweenCondition(Text::CStringNN fieldName, const Data::Timestamp &t1, const Data::Timestamp &t2) : FieldCondition(fieldName)
+Data::Conditions::TimeBetweenCondition::TimeBetweenCondition(Text::CStringNZ fieldName, const Data::Timestamp &t1, const Data::Timestamp &t2) : FieldCondition(fieldName)
 {
 	if (t1 > t2)
 	{
@@ -1199,7 +1199,7 @@ Bool Data::Conditions::TimeBetweenCondition::DayAffected(Int32 year, UInt8 month
 	return (day1 <= targetDay && targetDay <= day2);
 }
 
-Data::Conditions::Int32InCondition::Int32InCondition(Text::CStringNN fieldName, NN<const Data::ArrayListNative<Int32>> val) : FieldCondition(fieldName)
+Data::Conditions::Int32InCondition::Int32InCondition(Text::CStringNZ fieldName, NN<const Data::ArrayListNative<Int32>> val) : FieldCondition(fieldName)
 {
 	this->vals.AddAll(val);
 }
@@ -1307,7 +1307,7 @@ Bool Data::Conditions::Int32InCondition::DayAffected(Int32 year, UInt8 month, UI
 	return true;
 }
 
-Data::Conditions::StringInCondition::StringInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListStringNN> val) : FieldCondition(fieldName)
+Data::Conditions::StringInCondition::StringInCondition(Text::CStringNZ fieldName, NN<const Data::ArrayListStringNN> val) : FieldCondition(fieldName)
 {
 	UIntOS i = 0;
 	UIntOS j = val->GetCount();
@@ -1397,7 +1397,7 @@ Bool Data::Conditions::StringInCondition::CanWhereClause(UIntOS maxDBItem) const
 
 Bool Data::Conditions::StringInCondition::TestValid(NN<Data::VariItem> item) const
 {
-	Text::CStringNN csptr;
+	Text::CStringZ csptr;
 	UIntOS i;
 	switch (item->GetItemType())
 	{
@@ -1457,7 +1457,7 @@ Bool Data::Conditions::StringInCondition::DayAffected(Int32 year, UInt8 month, U
 	return true;
 }
 
-Data::Conditions::StringNotInCondition::StringNotInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListStringNN> val) : FieldCondition(fieldName)
+Data::Conditions::StringNotInCondition::StringNotInCondition(Text::CStringNZ fieldName, NN<const Data::ArrayListStringNN> val) : FieldCondition(fieldName)
 {
 	UIntOS i = 0;
 	UIntOS j = val->GetCount();
@@ -1547,7 +1547,7 @@ Bool Data::Conditions::StringNotInCondition::CanWhereClause(UIntOS maxDBItem) co
 
 Bool Data::Conditions::StringNotInCondition::TestValid(NN<Data::VariItem> item) const
 {
-	Text::CStringNN csptr;
+	Text::CStringZ csptr;
 	UIntOS i;
 	switch (item->GetItemType())
 	{
@@ -1607,7 +1607,7 @@ Bool Data::Conditions::StringNotInCondition::DayAffected(Int32 year, UInt8 month
 	return true;
 }
 
-Data::Conditions::StringContainsCondition::StringContainsCondition(Text::CStringNN fieldName, Text::CStringNN val) : FieldCondition(fieldName)
+Data::Conditions::StringContainsCondition::StringContainsCondition(Text::CStringNZ fieldName, Text::CStringNZ val) : FieldCondition(fieldName)
 {
 	this->val = Text::String::New(val);
 }
@@ -1699,7 +1699,7 @@ Bool Data::Conditions::StringContainsCondition::DayAffected(Int32 year, UInt8 mo
 	return true;
 }
 
-Data::Conditions::StringEqualsCondition::StringEqualsCondition(Text::CStringNN fieldName, Text::CStringNN val) : FieldCondition(fieldName)
+Data::Conditions::StringEqualsCondition::StringEqualsCondition(Text::CStringNZ fieldName, Text::CStringNZ val) : FieldCondition(fieldName)
 {
 	this->val = Text::String::New(val);
 }
@@ -1787,7 +1787,7 @@ Bool Data::Conditions::StringEqualsCondition::DayAffected(Int32 year, UInt8 mont
 	return true;
 }
 
-Data::Conditions::StringNotEqualsCondition::StringNotEqualsCondition(Text::CStringNN fieldName, Text::CStringNN val) : FieldCondition(fieldName)
+Data::Conditions::StringNotEqualsCondition::StringNotEqualsCondition(Text::CStringNZ fieldName, Text::CStringNZ val) : FieldCondition(fieldName)
 {
 	this->val = Text::String::New(val);
 }
@@ -1875,7 +1875,7 @@ Bool Data::Conditions::StringNotEqualsCondition::DayAffected(Int32 year, UInt8 m
 	return true;
 }
 
-Data::Conditions::StringLikeCondition::StringLikeCondition(Text::CStringNN fieldName, Text::CStringNN val) : FieldCondition(fieldName)
+Data::Conditions::StringLikeCondition::StringLikeCondition(Text::CStringNZ fieldName, Text::CStringNZ val) : FieldCondition(fieldName)
 {
 	this->val = Text::String::New(val);
 }
@@ -1963,7 +1963,7 @@ Bool Data::Conditions::StringLikeCondition::DayAffected(Int32 year, UInt8 month,
 	return true;
 }
 
-Data::Conditions::BooleanCondition::BooleanCondition(Text::CStringNN fieldName, Bool val) : FieldCondition(fieldName)
+Data::Conditions::BooleanCondition::BooleanCondition(Text::CStringNZ fieldName, Bool val) : FieldCondition(fieldName)
 {
 	this->val = val;
 }
@@ -2157,7 +2157,7 @@ Bool Data::Conditions::NullCondition::Eval(NN<Data::ObjectGetter> getter, OutPar
 	}
 }
 
-Optional<Data::Conditions::BooleanObject> Data::Conditions::NullCondition::CreateFieldCondition(Text::CStringNN fieldName) const
+Optional<Data::Conditions::BooleanObject> Data::Conditions::NullCondition::CreateFieldCondition(Text::CStringNZ fieldName) const
 {
 	if (this->fieldName->Equals(fieldName))
 	{
@@ -2171,7 +2171,7 @@ void Data::Conditions::NullCondition::GetFieldList(NN<Data::ArrayListStringNN> f
 	fieldList->Add(this->fieldName);
 }
 
-Bool Data::Conditions::NullCondition::HasField(Text::CStringNN fieldName) const
+Bool Data::Conditions::NullCondition::HasField(Text::CStringNZ fieldName) const
 {
 	return this->fieldName->Equals(fieldName);
 }
@@ -2251,13 +2251,13 @@ NN<Data::QueryConditions> Data::QueryConditions::Clone() const
 	return clone;
 }
 
-Optional<Data::Conditions::BooleanObject> Data::QueryConditions::CreateFieldCondition(Text::CStringNN fieldName) const
+Optional<Data::Conditions::BooleanObject> Data::QueryConditions::CreateFieldCondition(Text::CStringNZ fieldName) const
 {
 	return this->cond->CreateFieldCondition(fieldName);
 //	return nullptr;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::TimeBetween(Text::CStringNN fieldName, const Data::Timestamp &t1, const Data::Timestamp &t2)
+NN<Data::QueryConditions> Data::QueryConditions::TimeBetween(Text::CStringNZ fieldName, const Data::Timestamp &t1, const Data::Timestamp &t2)
 {
 	NN<Conditions::TimeBetweenCondition> cond;
 	NEW_CLASSNN(cond, Conditions::TimeBetweenCondition(fieldName, t1, t2));
@@ -2265,7 +2265,7 @@ NN<Data::QueryConditions> Data::QueryConditions::TimeBetween(Text::CStringNN fie
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::TimeBefore(Text::CStringNN fieldName, const Data::Timestamp &val)
+NN<Data::QueryConditions> Data::QueryConditions::TimeBefore(Text::CStringNZ fieldName, const Data::Timestamp &val)
 {
 	NN<Conditions::TimeCondition> cond;
 	NEW_CLASSNN(cond, Conditions::TimeCondition(TSField(fieldName), TimeObj(val), Data::CompareCondition::Less));
@@ -2273,7 +2273,7 @@ NN<Data::QueryConditions> Data::QueryConditions::TimeBefore(Text::CStringNN fiel
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::TimeOnOrBefore(Text::CStringNN fieldName, const Data::Timestamp &val)
+NN<Data::QueryConditions> Data::QueryConditions::TimeOnOrBefore(Text::CStringNZ fieldName, const Data::Timestamp &val)
 {
 	NN<Conditions::TimeCondition> cond;
 	NEW_CLASSNN(cond, Conditions::TimeCondition(TSField(fieldName), TimeObj(val), Data::CompareCondition::LessOrEqual));
@@ -2281,7 +2281,7 @@ NN<Data::QueryConditions> Data::QueryConditions::TimeOnOrBefore(Text::CStringNN 
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::TimeOnOrAfter(Text::CStringNN fieldName, const Data::Timestamp &val)
+NN<Data::QueryConditions> Data::QueryConditions::TimeOnOrAfter(Text::CStringNZ fieldName, const Data::Timestamp &val)
 {
 	NN<Conditions::TimeCondition> cond;
 	NEW_CLASSNN(cond, Conditions::TimeCondition(TSField(fieldName), TimeObj(val), Data::CompareCondition::GreaterOrEqual));
@@ -2289,7 +2289,7 @@ NN<Data::QueryConditions> Data::QueryConditions::TimeOnOrAfter(Text::CStringNN f
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::TimeAfter(Text::CStringNN fieldName, const Data::Timestamp &val)
+NN<Data::QueryConditions> Data::QueryConditions::TimeAfter(Text::CStringNZ fieldName, const Data::Timestamp &val)
 {
 	NN<Conditions::TimeCondition> cond;
 	NEW_CLASSNN(cond, Conditions::TimeCondition(TSField(fieldName), TimeObj(val), Data::CompareCondition::Greater));
@@ -2318,7 +2318,7 @@ NN<Data::QueryConditions> Data::QueryConditions::And(NN<Conditions::BooleanObjec
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int32Equals(Text::CStringNN fieldName, Int32 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int32Equals(Text::CStringNZ fieldName, Int32 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int32Obj(val), CompareCondition::Equal));
@@ -2326,7 +2326,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int32Equals(Text::CStringNN fie
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int32NotEquals(Text::CStringNN fieldName, Int32 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int32NotEquals(Text::CStringNZ fieldName, Int32 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int32Obj(val), CompareCondition::NotEqual));
@@ -2334,7 +2334,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int32NotEquals(Text::CStringNN 
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int32GE(Text::CStringNN fieldName, Int32 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int32GE(Text::CStringNZ fieldName, Int32 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int32Obj(val), CompareCondition::GreaterOrEqual));
@@ -2342,7 +2342,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int32GE(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int32LE(Text::CStringNN fieldName, Int32 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int32LE(Text::CStringNZ fieldName, Int32 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int32Obj(val), CompareCondition::LessOrEqual));
@@ -2350,7 +2350,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int32LE(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int32GT(Text::CStringNN fieldName, Int32 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int32GT(Text::CStringNZ fieldName, Int32 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int32Obj(val), CompareCondition::Greater));
@@ -2358,7 +2358,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int32GT(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int32LT(Text::CStringNN fieldName, Int32 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int32LT(Text::CStringNZ fieldName, Int32 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int32Obj(val), CompareCondition::Less));
@@ -2366,7 +2366,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int32LT(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int32In(Text::CStringNN fieldName, NN<Data::ArrayListNative<Int32>> vals)
+NN<Data::QueryConditions> Data::QueryConditions::Int32In(Text::CStringNZ fieldName, NN<Data::ArrayListNative<Int32>> vals)
 {
 	NN<Conditions::Int32InCondition> cond;
 	NEW_CLASSNN(cond, Conditions::Int32InCondition(fieldName, vals));
@@ -2374,7 +2374,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int32In(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int32Between(Text::CStringNN fieldName, Int32 val1, Int32 val2)
+NN<Data::QueryConditions> Data::QueryConditions::Int32Between(Text::CStringNZ fieldName, Int32 val1, Int32 val2)
 {
 	NN<Conditions::NumberBetweenCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberBetweenCondition(NumField(fieldName), Int32Obj(val1), Int32Obj(val2)));
@@ -2382,7 +2382,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int32Between(Text::CStringNN fi
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int64Equals(Text::CStringNN fieldName, Int64 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int64Equals(Text::CStringNZ fieldName, Int64 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int64Obj(val), CompareCondition::Equal));
@@ -2390,7 +2390,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int64Equals(Text::CStringNN fie
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int64NotEquals(Text::CStringNN fieldName, Int64 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int64NotEquals(Text::CStringNZ fieldName, Int64 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int64Obj(val), CompareCondition::NotEqual));
@@ -2398,7 +2398,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int64NotEquals(Text::CStringNN 
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int64GE(Text::CStringNN fieldName, Int64 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int64GE(Text::CStringNZ fieldName, Int64 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int64Obj(val), CompareCondition::GreaterOrEqual));
@@ -2406,7 +2406,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int64GE(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int64LE(Text::CStringNN fieldName, Int64 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int64LE(Text::CStringNZ fieldName, Int64 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int64Obj(val), CompareCondition::LessOrEqual));
@@ -2414,7 +2414,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int64LE(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int64GT(Text::CStringNN fieldName, Int64 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int64GT(Text::CStringNZ fieldName, Int64 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int64Obj(val), CompareCondition::Greater));
@@ -2422,7 +2422,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int64GT(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int64LT(Text::CStringNN fieldName, Int64 val)
+NN<Data::QueryConditions> Data::QueryConditions::Int64LT(Text::CStringNZ fieldName, Int64 val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), Int64Obj(val), CompareCondition::Less));
@@ -2430,7 +2430,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int64LT(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::Int64Between(Text::CStringNN fieldName, Int64 val1, Int64 val2)
+NN<Data::QueryConditions> Data::QueryConditions::Int64Between(Text::CStringNZ fieldName, Int64 val1, Int64 val2)
 {
 	NN<Conditions::NumberBetweenCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberBetweenCondition(NumField(fieldName), Int64Obj(val1), Int64Obj(val2)));
@@ -2438,7 +2438,7 @@ NN<Data::QueryConditions> Data::QueryConditions::Int64Between(Text::CStringNN fi
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::DoubleEquals(Text::CStringNN fieldName, Double val)
+NN<Data::QueryConditions> Data::QueryConditions::DoubleEquals(Text::CStringNZ fieldName, Double val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), DoubleObj(val), CompareCondition::Equal));
@@ -2446,7 +2446,7 @@ NN<Data::QueryConditions> Data::QueryConditions::DoubleEquals(Text::CStringNN fi
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::DoubleNotEquals(Text::CStringNN fieldName, Double val)
+NN<Data::QueryConditions> Data::QueryConditions::DoubleNotEquals(Text::CStringNZ fieldName, Double val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), DoubleObj(val), CompareCondition::NotEqual));
@@ -2454,7 +2454,7 @@ NN<Data::QueryConditions> Data::QueryConditions::DoubleNotEquals(Text::CStringNN
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::DoubleGE(Text::CStringNN fieldName, Double val)
+NN<Data::QueryConditions> Data::QueryConditions::DoubleGE(Text::CStringNZ fieldName, Double val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), DoubleObj(val), CompareCondition::GreaterOrEqual));
@@ -2462,7 +2462,7 @@ NN<Data::QueryConditions> Data::QueryConditions::DoubleGE(Text::CStringNN fieldN
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::DoubleLE(Text::CStringNN fieldName, Double val)
+NN<Data::QueryConditions> Data::QueryConditions::DoubleLE(Text::CStringNZ fieldName, Double val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), DoubleObj(val), CompareCondition::LessOrEqual));
@@ -2470,7 +2470,7 @@ NN<Data::QueryConditions> Data::QueryConditions::DoubleLE(Text::CStringNN fieldN
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::DoubleGT(Text::CStringNN fieldName, Double val)
+NN<Data::QueryConditions> Data::QueryConditions::DoubleGT(Text::CStringNZ fieldName, Double val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), DoubleObj(val), CompareCondition::Greater));
@@ -2478,7 +2478,7 @@ NN<Data::QueryConditions> Data::QueryConditions::DoubleGT(Text::CStringNN fieldN
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::DoubleLT(Text::CStringNN fieldName, Double val)
+NN<Data::QueryConditions> Data::QueryConditions::DoubleLT(Text::CStringNZ fieldName, Double val)
 {
 	NN<Conditions::NumberCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberCondition(NumField(fieldName), DoubleObj(val), CompareCondition::Less));
@@ -2486,7 +2486,7 @@ NN<Data::QueryConditions> Data::QueryConditions::DoubleLT(Text::CStringNN fieldN
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::DoubleBetween(Text::CStringNN fieldName, Double val1, Double val2)
+NN<Data::QueryConditions> Data::QueryConditions::DoubleBetween(Text::CStringNZ fieldName, Double val1, Double val2)
 {
 	NN<Conditions::NumberBetweenCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NumberBetweenCondition(NumField(fieldName), DoubleObj(val1), DoubleObj(val2)));
@@ -2494,7 +2494,7 @@ NN<Data::QueryConditions> Data::QueryConditions::DoubleBetween(Text::CStringNN f
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::StrIn(Text::CStringNN fieldName, NN<Data::ArrayListStringNN> vals)
+NN<Data::QueryConditions> Data::QueryConditions::StrIn(Text::CStringNZ fieldName, NN<Data::ArrayListStringNN> vals)
 {
 	NN<Conditions::StringInCondition> cond;
 	NEW_CLASSNN(cond, Conditions::StringInCondition(fieldName, vals));
@@ -2502,7 +2502,7 @@ NN<Data::QueryConditions> Data::QueryConditions::StrIn(Text::CStringNN fieldName
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::StrNotIn(Text::CStringNN fieldName, NN<Data::ArrayListStringNN> vals)
+NN<Data::QueryConditions> Data::QueryConditions::StrNotIn(Text::CStringNZ fieldName, NN<Data::ArrayListStringNN> vals)
 {
 	NN<Conditions::StringNotInCondition> cond;
 	NEW_CLASSNN(cond, Conditions::StringNotInCondition(fieldName, vals));
@@ -2510,7 +2510,7 @@ NN<Data::QueryConditions> Data::QueryConditions::StrNotIn(Text::CStringNN fieldN
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::StrContains(Text::CStringNN fieldName, Text::CStringNN val)
+NN<Data::QueryConditions> Data::QueryConditions::StrContains(Text::CStringNZ fieldName, Text::CStringNZ val)
 {
 	NN<Conditions::StringContainsCondition> cond;
 	NEW_CLASSNN(cond, Conditions::StringContainsCondition(fieldName, val));
@@ -2518,7 +2518,7 @@ NN<Data::QueryConditions> Data::QueryConditions::StrContains(Text::CStringNN fie
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::StrEquals(Text::CStringNN fieldName, Text::CStringNN val)
+NN<Data::QueryConditions> Data::QueryConditions::StrEquals(Text::CStringNZ fieldName, Text::CStringNZ val)
 {
 	NN<Conditions::StringEqualsCondition> cond;
 	NEW_CLASSNN(cond, Conditions::StringEqualsCondition(fieldName, val));
@@ -2526,7 +2526,7 @@ NN<Data::QueryConditions> Data::QueryConditions::StrEquals(Text::CStringNN field
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::StrNotEquals(Text::CStringNN fieldName, Text::CStringNN val)
+NN<Data::QueryConditions> Data::QueryConditions::StrNotEquals(Text::CStringNZ fieldName, Text::CStringNZ val)
 {
 	NN<Conditions::StringNotEqualsCondition> cond;
 	NEW_CLASSNN(cond, Conditions::StringNotEqualsCondition(fieldName, val));
@@ -2534,7 +2534,7 @@ NN<Data::QueryConditions> Data::QueryConditions::StrNotEquals(Text::CStringNN fi
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::StrLike(Text::CStringNN fieldName, Text::CStringNN val)
+NN<Data::QueryConditions> Data::QueryConditions::StrLike(Text::CStringNZ fieldName, Text::CStringNZ val)
 {
 	NN<Conditions::StringLikeCondition> cond;
 	NEW_CLASSNN(cond, Conditions::StringLikeCondition(fieldName, val));
@@ -2542,7 +2542,7 @@ NN<Data::QueryConditions> Data::QueryConditions::StrLike(Text::CStringNN fieldNa
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::BoolEquals(Text::CStringNN fieldName, Bool val)
+NN<Data::QueryConditions> Data::QueryConditions::BoolEquals(Text::CStringNZ fieldName, Bool val)
 {
 	NN<Conditions::BooleanCondition> cond;
 	NEW_CLASSNN(cond, Conditions::BooleanCondition(fieldName, val));
@@ -2550,7 +2550,7 @@ NN<Data::QueryConditions> Data::QueryConditions::BoolEquals(Text::CStringNN fiel
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::IsNull(Text::CStringNN fieldName)
+NN<Data::QueryConditions> Data::QueryConditions::IsNull(Text::CStringNZ fieldName)
 {
 	NN<Conditions::NullCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NullCondition(fieldName, false));
@@ -2558,7 +2558,7 @@ NN<Data::QueryConditions> Data::QueryConditions::IsNull(Text::CStringNN fieldNam
 	return *this;
 }
 
-NN<Data::QueryConditions> Data::QueryConditions::NotNull(Text::CStringNN fieldName)
+NN<Data::QueryConditions> Data::QueryConditions::NotNull(Text::CStringNZ fieldName)
 {
 	NN<Conditions::NullCondition> cond;
 	NEW_CLASSNN(cond, Conditions::NullCondition(fieldName, true));
@@ -2573,7 +2573,7 @@ NN<Data::QueryConditions> Data::QueryConditions::New()
 	return cond;
 }
 
-Text::CStringNN Data::QueryConditions::CompareConditionGetStr(CompareCondition cond)
+Text::CStringZ Data::QueryConditions::CompareConditionGetStr(CompareCondition cond)
 {
 	switch (cond)
 	{
@@ -2629,7 +2629,7 @@ Bool Data::QueryConditions::ObjectValid(NN<Data::ObjectGetter> getter, NN<Data::
 	return true;
 }
 
-Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN s, DB::SQLType sqlType, Int8 tzQhr)
+Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNZ s, DB::SQLType sqlType, Int8 tzQhr)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbField;
@@ -3265,14 +3265,14 @@ Optional<Data::QueryConditions> Data::QueryConditions::ParseStr(Text::CStringNN 
 	return nullptr;
 }
 
-NN<Data::Conditions::TimeObject> Data::QueryConditions::TSField(Text::CStringNN fieldName)
+NN<Data::Conditions::TimeObject> Data::QueryConditions::TSField(Text::CStringNZ fieldName)
 {
 	NN<Conditions::TimeField> cond;
 	NEW_CLASSNN(cond, Conditions::TimeField(fieldName));
 	return cond;
 }
 
-NN<Data::Conditions::NumberObject> Data::QueryConditions::NumField(Text::CStringNN fieldName)
+NN<Data::Conditions::NumberObject> Data::QueryConditions::NumField(Text::CStringNZ fieldName)
 {
 	NN<Conditions::NumberField> cond;
 	NEW_CLASSNN(cond, Conditions::NumberField(fieldName));

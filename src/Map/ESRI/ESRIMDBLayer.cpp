@@ -58,7 +58,7 @@ Optional<Data::FastMapObj<Int32, UnsafeArrayOpt<UnsafeArrayOpt<const UTF8Char>> 
 	}
 }
 
-void Map::ESRI::ESRIMDBLayer::Init(NN<DB::SharedReadingDB> conn, UInt32 srid, Text::CStringNN tableName)
+void Map::ESRI::ESRIMDBLayer::Init(NN<DB::SharedReadingDB> conn, UInt32 srid, Text::CStringNZ tableName)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -187,13 +187,13 @@ void Map::ESRI::ESRIMDBLayer::Init(NN<DB::SharedReadingDB> conn, UInt32 srid, Te
 	this->currDB = nullptr;
 }
 
-Map::ESRI::ESRIMDBLayer::ESRIMDBLayer(NN<DB::SharedReadingDB> conn, UInt32 srid, NN<Text::String> sourceName, Text::CStringNN tableName) : Map::MapDrawLayer(sourceName->ToCString(), 0, tableName, Math::CSys::CoordinateSystemManager::SRCreateCSysOrDef(srid))
+Map::ESRI::ESRIMDBLayer::ESRIMDBLayer(NN<DB::SharedReadingDB> conn, UInt32 srid, NN<Text::String> sourceName, Text::CStringNZ tableName) : Map::MapDrawLayer(sourceName->ToCString(), 0, tableName, Math::CSys::CoordinateSystemManager::SRCreateCSysOrDef(srid))
 {
 	OPTSTR_DEL(this->layerName);
 	this->Init(conn, srid, tableName);
 }
 
-Map::ESRI::ESRIMDBLayer::ESRIMDBLayer(NN<DB::SharedReadingDB> conn, UInt32 srid, Text::CStringNN sourceName, Text::CStringNN tableName) : Map::MapDrawLayer(sourceName, 0, tableName, Math::CSys::CoordinateSystemManager::SRCreateCSysOrDef(srid))
+Map::ESRI::ESRIMDBLayer::ESRIMDBLayer(NN<DB::SharedReadingDB> conn, UInt32 srid, Text::CStringNZ sourceName, Text::CStringNZ tableName) : Map::MapDrawLayer(sourceName, 0, tableName, Math::CSys::CoordinateSystemManager::SRCreateCSysOrDef(srid))
 {
 	this->Init(conn, srid, tableName);
 }
@@ -386,7 +386,7 @@ UIntOS Map::ESRI::ESRIMDBLayer::QueryTableNames(Text::CString schemaName, NN<Dat
 	return 1;
 }
 
-Optional<DB::DBReader> Map::ESRI::ESRIMDBLayer::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::ESRI::ESRIMDBLayer::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<Sync::MutexUsage> mutUsage;
 	NEW_CLASSNN(mutUsage, Sync::MutexUsage());
@@ -405,7 +405,7 @@ Optional<DB::DBReader> Map::ESRI::ESRIMDBLayer::QueryTableData(Text::CString sch
 	return nullptr;
 }
 
-Optional<DB::TableDef> Map::ESRI::ESRIMDBLayer::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::ESRI::ESRIMDBLayer::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	Sync::MutexUsage mutUsage;
 	NN<DB::ReadingDB> currDB;
@@ -460,7 +460,7 @@ Map::ESRI::ESRIMDBReader::~ESRIMDBReader()
 	this->mutUsage.Delete();
 }
 
-Text::CStringNN Map::ESRI::ESRIMDBReader::GetClassName() const
+Text::CStringZ Map::ESRI::ESRIMDBReader::GetClassName() const
 {
 	return CSTR("ESRIMDBReader");
 }

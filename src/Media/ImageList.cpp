@@ -18,7 +18,7 @@ Media::ImageList::ImageList(NN<Text::String> name) : IO::ParsedObject(name)
 	this->printCurrDoc = nullptr;
 }
 
-Media::ImageList::ImageList(Text::CStringNN fileName) : IO::ParsedObject(fileName)
+Media::ImageList::ImageList(Text::CStringNZ fileName) : IO::ParsedObject(fileName)
 {
 	this->thermoPtr = nullptr;
 	this->printCurrGraph = 0;
@@ -363,7 +363,7 @@ Int64 Media::ImageList::GetValueInt64(ValueType valType) const
 	return 0;
 }
 
-void Media::ImageList::SetValueStr(Media::ImageList::ValueType valType, Text::CStringNN val)
+void Media::ImageList::SetValueStr(Media::ImageList::ValueType valType, Text::CStringNZ val)
 {
 	this->valStr.Add(Text::String::New(val));
 	this->valTypeStr.Add(valType);
@@ -499,7 +499,7 @@ void Media::ImageList::ToString(NN<Text::StringBuilderUTF8> sb) const
 	}
 }
 
-Text::CStringNN Media::ImageList::ValueTypeGetName(Media::ImageList::ValueType valType)
+Text::CStringZ Media::ImageList::ValueTypeGetName(Media::ImageList::ValueType valType)
 {
 	switch (valType)
 	{

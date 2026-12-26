@@ -12,7 +12,7 @@ UInt32 __stdcall Sync::Thread::InnerThread(AnyType userObj)
 	return 0;
 }
 
-Sync::Thread::Thread(ThreadFunc func, AnyType userObj, Text::CStringNN name)
+Sync::Thread::Thread(ThreadFunc func, AnyType userObj, Text::CStringNZ name)
 {
 	this->running = 0;
 	this->stopping = 0;

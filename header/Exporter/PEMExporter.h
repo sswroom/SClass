@@ -14,10 +14,10 @@ namespace Exporter
 		virtual Int32 GetName();
 		virtual SupportType IsObjectSupported(NN<IO::ParsedObject> pobj);
 		virtual Bool GetOutputName(UIntOS index, UnsafeArray<UTF8Char> nameBuff, UnsafeArray<UTF8Char> fileNameBuff);
-		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
+		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
 
 		static Bool ExportStream(NN<IO::SeekableStream> stm, NN<Crypto::Cert::X509File> x509);
-		static Bool ExportFile(Text::CStringNN fileName, NN<Crypto::Cert::X509File> x509);
+		static Bool ExportFile(Text::CStringNZ fileName, NN<Crypto::Cert::X509File> x509);
 	};
 }
 #endif

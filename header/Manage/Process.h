@@ -129,12 +129,12 @@ namespace Manage
 		static UnsafeArrayOpt<UTF8Char> FindProcessNext(UnsafeArray<UTF8Char> processNameBuff, NN<FindProcSess> sess, NN<ProcessInfo> info);
 		static UnsafeArrayOpt<WChar> FindProcessNextW(UnsafeArray<WChar> processNameBuff, NN<FindProcSess> sess, NN<ProcessInfo> info);
 		static void FindProcessClose(NN<FindProcSess> sess);
-		static Int32 ExecuteProcess(Text::CStringNN cmdLine, NN<Text::StringBuilderUTF8> result);
+		static Int32 ExecuteProcess(Text::CStringNZ cmdLine, NN<Text::StringBuilderUTF8> result);
 		static Int32 ExecuteProcessW(UnsafeArray<const WChar> cmdLine, NN<Text::StringBuilderUTF8> result);
 		static Bool IsAlreadyStarted();
-		static Bool OpenPath(Text::CStringNN path);
+		static Bool OpenPath(Text::CStringNZ path);
 		static Bool OpenPathW(UnsafeArray<const WChar> path);
-		static Text::CStringNN GetPriorityName(ProcessPriority priority);
+		static Text::CStringZ GetPriorityName(ProcessPriority priority);
 	};
 }
 #endif

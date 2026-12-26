@@ -13,10 +13,10 @@ namespace IO
 		VirtualPackageFileICase(NN<const VirtualPackageFileICase> pkg);
 	public:
 		VirtualPackageFileICase(NN<Text::String> fileName);
-		VirtualPackageFileICase(Text::CStringNN fileName);
+		VirtualPackageFileICase(Text::CStringNZ fileName);
 		virtual ~VirtualPackageFileICase();
 
-		virtual Optional<const PackFileItem> GetItemByName(Text::CStringNN name) const;
+		virtual Optional<const PackFileItem> GetItemByName(Text::CStringNZ name) const;
 		virtual void PutItem(NN<Text::String> name, NN<PackFileItem> item);
 		virtual void RemoveItem(NN<Text::String> name);
 		virtual NN<PackageFile> Clone() const;

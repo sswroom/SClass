@@ -1323,7 +1323,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 	return cmd;
 }
 
-Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(Text::CStringNN sql, DB::SQLType sqlType)
+Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::Parse(Text::CStringNZ sql, DB::SQLType sqlType)
 {
 #if defined(VERBOSE)
 	printf("SQLCommand: Cmd: %s\r\n", sql.v.Ptr());

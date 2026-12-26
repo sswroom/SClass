@@ -55,7 +55,7 @@ Data::ByteArray IO::MemoryStream::GetArray() const
 	return this->buff.SubArray(0, currSize);
 }
 
-Text::CStringNN IO::MemoryStream::ToCString()
+Text::CStringZ IO::MemoryStream::ToCString()
 {
 	if (this->currSize < this->buff.GetSize())
 	{
@@ -73,7 +73,7 @@ Text::CStringNN IO::MemoryStream::ToCString()
 		this->buff.ReplaceBy(newBuff);
 		this->buff[this->currSize] = 0;
 	}
-	return Text::CStringNN(this->buff.Arr(), this->currSize);
+	return Text::CStringZ(this->buff.Arr(), this->currSize);
 }
 
 Bool IO::MemoryStream::IsDown() const

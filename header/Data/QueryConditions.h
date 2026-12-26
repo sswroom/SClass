@@ -67,7 +67,7 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const = 0;
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const = 0;
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const = 0;
-			virtual Bool HasField(Text::CStringNN fieldName) const = 0;
+			virtual Bool HasField(Text::CStringNZ fieldName) const = 0;
 		};
 
 		class BooleanObject : public ConditionObject
@@ -78,7 +78,7 @@ namespace Data
 			virtual DataType GetReturnType() const { return DataType::Boolean; };
 			virtual Bool Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const = 0;
 			virtual Bool Eval(NN<Data::ObjectGetter> getter, OutParam<Bool> outVal) const = 0;
-			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const = 0;
+			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const = 0;
 			virtual Bool MonthAffected(Int32 year, UInt8 month) const = 0;
 			virtual Bool DayAffected(Int32 year, UInt8 month, UInt8 day) const = 0;
 		};
@@ -132,10 +132,10 @@ namespace Data
 			Bool ToWhereClauseOrClient(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem, NN<Data::ArrayListNN<BooleanObject>> clientConditions) const;
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const;
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const;
-			virtual Bool HasField(Text::CStringNN fieldName) const;
+			virtual Bool HasField(Text::CStringNZ fieldName) const;
 			virtual Bool Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const;
 			virtual Bool Eval(NN<Data::ObjectGetter> getter, OutParam<Bool> outVal) const;
-			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const;
+			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const;
 			virtual Bool MonthAffected(Int32 year, UInt8 month) const;
 			virtual Bool DayAffected(Int32 year, UInt8 month, UInt8 day) const;
 
@@ -157,10 +157,10 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const;
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const;
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const;
-			virtual Bool HasField(Text::CStringNN fieldName) const;
+			virtual Bool HasField(Text::CStringNZ fieldName) const;
 			virtual Bool Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const;
 			virtual Bool Eval(NN<Data::ObjectGetter> getter, OutParam<Bool> outVal) const;
-			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const;
+			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const;
 			virtual Bool MonthAffected(Int32 year, UInt8 month) const;
 			virtual Bool DayAffected(Int32 year, UInt8 month, UInt8 day) const;
 
@@ -173,7 +173,7 @@ namespace Data
 		private:
 			NN<Text::String> fieldName;
 		public:
-			NumberField(Text::CStringNN fieldName);
+			NumberField(Text::CStringNZ fieldName);
 			NumberField(NN<Text::String> fieldName);
 			virtual ~NumberField();
 
@@ -182,7 +182,7 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const;
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return true; }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const { fieldList->Add(this->fieldName); }
-			virtual Bool HasField(Text::CStringNN fieldName) const { return this->fieldName->Equals(fieldName); }
+			virtual Bool HasField(Text::CStringNZ fieldName) const { return this->fieldName->Equals(fieldName); }
 			virtual NumberType GetNumberType(NN<Data::VariObject> obj) const;
 			virtual NumberType GetNumberType(NN<Data::ObjectGetter> getter) const;
 			virtual Bool EvalInt(NN<Data::VariObject> obj, OutParam<Int64> outVal) const;
@@ -198,7 +198,7 @@ namespace Data
 		private:
 			NN<Text::String> fieldName;
 		public:
-			TimeField(Text::CStringNN fieldName);
+			TimeField(Text::CStringNZ fieldName);
 			TimeField(NN<Text::String> fieldName);
 			virtual ~TimeField();
 
@@ -207,7 +207,7 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const;
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return true; }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const { fieldList->Add(this->fieldName); }
-			virtual Bool HasField(Text::CStringNN fieldName) const { return this->fieldName->Equals(fieldName); }
+			virtual Bool HasField(Text::CStringNZ fieldName) const { return this->fieldName->Equals(fieldName); }
 			virtual Data::Timestamp Eval(NN<Data::VariObject> obj) const;
 			virtual Data::Timestamp Eval(NN<Data::ObjectGetter> getter) const;
 		};
@@ -225,7 +225,7 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const { sb->AppendI32(this->val); return true; }
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return true; }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const {}
-			virtual Bool HasField(Text::CStringNN fieldName) const { return false; }
+			virtual Bool HasField(Text::CStringNZ fieldName) const { return false; }
 			virtual NumberType GetNumberType(NN<Data::VariObject> obj) const { return NumberType::I32; }
 			virtual NumberType GetNumberType(NN<Data::ObjectGetter> getter) const { return NumberType::I32; }
 			virtual Bool EvalInt(NN<Data::VariObject> obj, OutParam<Int64> outVal) const { outVal.Set(this->val); return true; }
@@ -247,7 +247,7 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const { sb->AppendI64(this->val); return true; }
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return true; }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const {}
-			virtual Bool HasField(Text::CStringNN fieldName) const { return false; }
+			virtual Bool HasField(Text::CStringNZ fieldName) const { return false; }
 			virtual NumberType GetNumberType(NN<Data::VariObject> obj) const { return NumberType::I64; }
 			virtual NumberType GetNumberType(NN<Data::ObjectGetter> getter) const { return NumberType::I64; }
 			virtual Bool EvalInt(NN<Data::VariObject> obj, OutParam<Int64> outVal) const { outVal.Set(this->val); return true; }
@@ -270,7 +270,7 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const { sb->AppendDouble(this->val); return true; }
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return true; }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const {}
-			virtual Bool HasField(Text::CStringNN fieldName) const { return false; }
+			virtual Bool HasField(Text::CStringNZ fieldName) const { return false; }
 			virtual NumberType GetNumberType(NN<Data::VariObject> obj) const { return NumberType::F64; }
 			virtual NumberType GetNumberType(NN<Data::ObjectGetter> getter) const { return NumberType::F64; }
 			virtual Bool EvalInt(NN<Data::VariObject> obj, OutParam<Int64> outVal) const { outVal.Set(Math_Round(this->val)); return true; }
@@ -292,7 +292,7 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const { UTF8Char sbuff[128]; UnsafeArray<UTF8Char> sptr = DB::DBUtil::SDBTS(sbuff, this->val, sqlType, tzQhr); sb->AppendP(sbuff, sptr); return true; }
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return true; }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const {}
-			virtual Bool HasField(Text::CStringNN fieldName) const { return false; }
+			virtual Bool HasField(Text::CStringNZ fieldName) const { return false; }
 			virtual Data::Timestamp Eval(NN<Data::VariObject> obj) const { return this->val; }
 			virtual Data::Timestamp Eval(NN<Data::ObjectGetter> getter) const { return this->val; }
 		};
@@ -315,10 +315,10 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const;
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return this->left->CanWhereClause(maxDBItem) && this->right->CanWhereClause(maxDBItem); }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const;
-			virtual Bool HasField(Text::CStringNN fieldName) const;
+			virtual Bool HasField(Text::CStringNZ fieldName) const;
 			virtual Bool Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const;
 			virtual Bool Eval(NN<Data::ObjectGetter> getter, OutParam<Bool> outVal) const;
-			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const;
+			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const;
 			virtual Bool MonthAffected(Int32 year, UInt8 month) const;
 			virtual Bool DayAffected(Int32 year, UInt8 month, UInt8 day) const;
 
@@ -343,10 +343,10 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const;
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return this->left->CanWhereClause(maxDBItem) && this->middle->CanWhereClause(maxDBItem) && this->right->CanWhereClause(maxDBItem); }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const;
-			virtual Bool HasField(Text::CStringNN fieldName) const;
+			virtual Bool HasField(Text::CStringNZ fieldName) const;
 			virtual Bool Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const;
 			virtual Bool Eval(NN<Data::ObjectGetter> getter, OutParam<Bool> outVal) const;
-			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const;
+			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const;
 			virtual Bool MonthAffected(Int32 year, UInt8 month) const;
 			virtual Bool DayAffected(Int32 year, UInt8 month, UInt8 day) const;
 
@@ -372,10 +372,10 @@ namespace Data
 			virtual Bool ToWhereClause(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType, Int8 tzQhr, UIntOS maxDBItem) const;
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const { return this->left->CanWhereClause(maxDBItem) && this->right->CanWhereClause(maxDBItem); }
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const;
-			virtual Bool HasField(Text::CStringNN fieldName) const;
+			virtual Bool HasField(Text::CStringNZ fieldName) const;
 			virtual Bool Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const;
 			virtual Bool Eval(NN<Data::ObjectGetter> getter, OutParam<Bool> outVal) const;
-			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const;
+			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const;
 			virtual Bool MonthAffected(Int32 year, UInt8 month) const;
 			virtual Bool DayAffected(Int32 year, UInt8 month, UInt8 day) const;
 
@@ -389,15 +389,15 @@ namespace Data
 		protected:
 			NN<Text::String> fieldName;
 		public:
-			FieldCondition(Text::CStringNN fieldName);
+			FieldCondition(Text::CStringNZ fieldName);
 			FieldCondition(NN<Text::String> fieldName);
 			virtual ~FieldCondition();
 
 			virtual Bool Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const;
 			virtual Bool Eval(NN<Data::ObjectGetter> getter, OutParam<Bool> outVal) const;
-			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const;
+			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const;
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const;
-			virtual Bool HasField(Text::CStringNN fieldName) const;
+			virtual Bool HasField(Text::CStringNZ fieldName) const;
 
 			virtual Bool TestValid(NN<Data::VariItem> item) const = 0;
 		};
@@ -409,7 +409,7 @@ namespace Data
 			Data::Timestamp t2;
 
 		public:
-			TimeBetweenCondition(Text::CStringNN fieldName, const Data::Timestamp &t1, const Data::Timestamp &t2);
+			TimeBetweenCondition(Text::CStringNZ fieldName, const Data::Timestamp &t1, const Data::Timestamp &t2);
 			virtual ~TimeBetweenCondition();
 
 			virtual ObjectType GetType() const;
@@ -427,7 +427,7 @@ namespace Data
 			Data::ArrayListNative<Int32> vals;
 
 		public:
-			Int32InCondition(Text::CStringNN fieldName, NN<const Data::ArrayListNative<Int32>> val);
+			Int32InCondition(Text::CStringNZ fieldName, NN<const Data::ArrayListNative<Int32>> val);
 			virtual ~Int32InCondition();
 
 			virtual ObjectType GetType() const;
@@ -445,7 +445,7 @@ namespace Data
 			Data::ArrayListStringNN vals;
 
 		public:
-			StringInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListStringNN> val);
+			StringInCondition(Text::CStringNZ fieldName, NN<const Data::ArrayListStringNN> val);
 			virtual ~StringInCondition();
 
 			virtual ObjectType GetType() const;
@@ -463,7 +463,7 @@ namespace Data
 			Data::ArrayListStringNN vals;
 
 		public:
-			StringNotInCondition(Text::CStringNN fieldName, NN<const Data::ArrayListStringNN> val);
+			StringNotInCondition(Text::CStringNZ fieldName, NN<const Data::ArrayListStringNN> val);
 			virtual ~StringNotInCondition();
 
 			virtual ObjectType GetType() const;
@@ -481,7 +481,7 @@ namespace Data
 			NN<Text::String> val;
 
 		public:
-			StringContainsCondition(Text::CStringNN fieldName, Text::CStringNN val);
+			StringContainsCondition(Text::CStringNZ fieldName, Text::CStringNZ val);
 			virtual ~StringContainsCondition();
 
 			virtual ObjectType GetType() const;
@@ -499,7 +499,7 @@ namespace Data
 			NN<Text::String> val;
 
 		public:
-			StringEqualsCondition(Text::CStringNN fieldName, Text::CStringNN val);
+			StringEqualsCondition(Text::CStringNZ fieldName, Text::CStringNZ val);
 			virtual ~StringEqualsCondition();
 
 			virtual ObjectType GetType() const;
@@ -517,7 +517,7 @@ namespace Data
 			NN<Text::String> val;
 
 		public:
-			StringNotEqualsCondition(Text::CStringNN fieldName, Text::CStringNN val);
+			StringNotEqualsCondition(Text::CStringNZ fieldName, Text::CStringNZ val);
 			virtual ~StringNotEqualsCondition();
 
 			virtual ObjectType GetType() const;
@@ -535,7 +535,7 @@ namespace Data
 			NN<Text::String> val;
 
 		public:
-			StringLikeCondition(Text::CStringNN fieldName, Text::CStringNN val);
+			StringLikeCondition(Text::CStringNZ fieldName, Text::CStringNZ val);
 			virtual ~StringLikeCondition();
 
 			virtual ObjectType GetType() const;
@@ -553,7 +553,7 @@ namespace Data
 			Bool val;
 
 		public:
-			BooleanCondition(Text::CStringNN fieldName, Bool val);
+			BooleanCondition(Text::CStringNZ fieldName, Bool val);
 			virtual ~BooleanCondition();
 
 			virtual ObjectType GetType() const;
@@ -571,7 +571,7 @@ namespace Data
 			NN<Text::String> fieldName;
 			Bool notNull;
 		public:
-			NullCondition(Text::CStringNN fieldName, Bool notNull) { this->fieldName = Text::String::New(fieldName); this->notNull = notNull; }
+			NullCondition(Text::CStringNZ fieldName, Bool notNull) { this->fieldName = Text::String::New(fieldName); this->notNull = notNull; }
 			virtual ~NullCondition() { this->fieldName->Release(); }
 
 			virtual ObjectType GetType() const { return ObjectType::NullCondition; }
@@ -580,9 +580,9 @@ namespace Data
 			virtual Bool CanWhereClause(UIntOS maxDBItem) const;
 			virtual Bool Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const;
 			virtual Bool Eval(NN<Data::ObjectGetter> getter, OutParam<Bool> outVal) const;
-			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const;
+			virtual Optional<BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const;
 			virtual void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const;
-			virtual Bool HasField(Text::CStringNN fieldName) const;
+			virtual Bool HasField(Text::CStringNZ fieldName) const;
 			virtual Bool MonthAffected(Int32 year, UInt8 month) const;
 			virtual Bool DayAffected(Int32 year, UInt8 month, UInt8 day) const;
 		};
@@ -605,55 +605,55 @@ namespace Data
 		void GetFieldList(NN<Data::ArrayListStringNN> fieldList) const;
 		NN<Conditions::BooleanObject> GetRootCond() const { return cond; }
 		NN<QueryConditions> Clone() const;
-		Optional<Conditions::BooleanObject> CreateFieldCondition(Text::CStringNN fieldName) const;
+		Optional<Conditions::BooleanObject> CreateFieldCondition(Text::CStringNZ fieldName) const;
 
-		NN<QueryConditions> TimeBetween(Text::CStringNN fieldName, const Data::Timestamp &t1, const Data::Timestamp &t2);
-		NN<QueryConditions> TimeBefore(Text::CStringNN fieldName, const Data::Timestamp &val);
-		NN<QueryConditions> TimeOnOrBefore(Text::CStringNN fieldName, const Data::Timestamp &val);
-		NN<QueryConditions> TimeOnOrAfter(Text::CStringNN fieldName, const Data::Timestamp &val);
-		NN<QueryConditions> TimeAfter(Text::CStringNN fieldName, const Data::Timestamp &val);
+		NN<QueryConditions> TimeBetween(Text::CStringNZ fieldName, const Data::Timestamp &t1, const Data::Timestamp &t2);
+		NN<QueryConditions> TimeBefore(Text::CStringNZ fieldName, const Data::Timestamp &val);
+		NN<QueryConditions> TimeOnOrBefore(Text::CStringNZ fieldName, const Data::Timestamp &val);
+		NN<QueryConditions> TimeOnOrAfter(Text::CStringNZ fieldName, const Data::Timestamp &val);
+		NN<QueryConditions> TimeAfter(Text::CStringNZ fieldName, const Data::Timestamp &val);
 		NN<QueryConditions> Or();
 		NN<QueryConditions> And(NN<Conditions::BooleanObject> innerCond);
-		NN<QueryConditions> Int32Equals(Text::CStringNN fieldName, Int32 val);
-		NN<QueryConditions> Int32NotEquals(Text::CStringNN fieldName, Int32 val);
-		NN<QueryConditions> Int32GE(Text::CStringNN fieldName, Int32 val);
-		NN<QueryConditions> Int32LE(Text::CStringNN fieldName, Int32 val);
-		NN<QueryConditions> Int32GT(Text::CStringNN fieldName, Int32 val);
-		NN<QueryConditions> Int32LT(Text::CStringNN fieldName, Int32 val);
-		NN<QueryConditions> Int32In(Text::CStringNN fieldName, NN<Data::ArrayListNative<Int32>> val);
-		NN<QueryConditions> Int32Between(Text::CStringNN fieldName, Int32 val1, Int32 val2);
-		NN<QueryConditions> Int64Equals(Text::CStringNN fieldName, Int64 val);
-		NN<QueryConditions> Int64NotEquals(Text::CStringNN fieldName, Int64 val);
-		NN<QueryConditions> Int64GE(Text::CStringNN fieldName, Int64 val);
-		NN<QueryConditions> Int64LE(Text::CStringNN fieldName, Int64 val);
-		NN<QueryConditions> Int64GT(Text::CStringNN fieldName, Int64 val);
-		NN<QueryConditions> Int64LT(Text::CStringNN fieldName, Int64 val);
-		NN<QueryConditions> Int64Between(Text::CStringNN fieldName, Int64 val1, Int64 val2);
-		NN<QueryConditions> DoubleEquals(Text::CStringNN fieldName, Double val);
-		NN<QueryConditions> DoubleNotEquals(Text::CStringNN fieldName, Double val);
-		NN<QueryConditions> DoubleGE(Text::CStringNN fieldName, Double val);
-		NN<QueryConditions> DoubleLE(Text::CStringNN fieldName, Double val);
-		NN<QueryConditions> DoubleGT(Text::CStringNN fieldName, Double val);
-		NN<QueryConditions> DoubleLT(Text::CStringNN fieldName, Double val);
-		NN<QueryConditions> DoubleBetween(Text::CStringNN fieldName, Double val1, Double val2);
-		NN<QueryConditions> StrIn(Text::CStringNN fieldName, NN<Data::ArrayListStringNN> vals);
-		NN<QueryConditions> StrNotIn(Text::CStringNN fieldName, NN<Data::ArrayListStringNN> vals);
-		NN<QueryConditions> StrContains(Text::CStringNN fieldName, Text::CStringNN val);
-		NN<QueryConditions> StrEquals(Text::CStringNN fieldName, Text::CStringNN val);
-		NN<QueryConditions> StrNotEquals(Text::CStringNN fieldName, Text::CStringNN val);
-		NN<QueryConditions> StrLike(Text::CStringNN fieldName, Text::CStringNN val);
-		NN<QueryConditions> BoolEquals(Text::CStringNN fieldName, Bool val);
-		NN<QueryConditions> IsNull(Text::CStringNN fieldName);
-		NN<QueryConditions> NotNull(Text::CStringNN fieldName);
+		NN<QueryConditions> Int32Equals(Text::CStringNZ fieldName, Int32 val);
+		NN<QueryConditions> Int32NotEquals(Text::CStringNZ fieldName, Int32 val);
+		NN<QueryConditions> Int32GE(Text::CStringNZ fieldName, Int32 val);
+		NN<QueryConditions> Int32LE(Text::CStringNZ fieldName, Int32 val);
+		NN<QueryConditions> Int32GT(Text::CStringNZ fieldName, Int32 val);
+		NN<QueryConditions> Int32LT(Text::CStringNZ fieldName, Int32 val);
+		NN<QueryConditions> Int32In(Text::CStringNZ fieldName, NN<Data::ArrayListNative<Int32>> val);
+		NN<QueryConditions> Int32Between(Text::CStringNZ fieldName, Int32 val1, Int32 val2);
+		NN<QueryConditions> Int64Equals(Text::CStringNZ fieldName, Int64 val);
+		NN<QueryConditions> Int64NotEquals(Text::CStringNZ fieldName, Int64 val);
+		NN<QueryConditions> Int64GE(Text::CStringNZ fieldName, Int64 val);
+		NN<QueryConditions> Int64LE(Text::CStringNZ fieldName, Int64 val);
+		NN<QueryConditions> Int64GT(Text::CStringNZ fieldName, Int64 val);
+		NN<QueryConditions> Int64LT(Text::CStringNZ fieldName, Int64 val);
+		NN<QueryConditions> Int64Between(Text::CStringNZ fieldName, Int64 val1, Int64 val2);
+		NN<QueryConditions> DoubleEquals(Text::CStringNZ fieldName, Double val);
+		NN<QueryConditions> DoubleNotEquals(Text::CStringNZ fieldName, Double val);
+		NN<QueryConditions> DoubleGE(Text::CStringNZ fieldName, Double val);
+		NN<QueryConditions> DoubleLE(Text::CStringNZ fieldName, Double val);
+		NN<QueryConditions> DoubleGT(Text::CStringNZ fieldName, Double val);
+		NN<QueryConditions> DoubleLT(Text::CStringNZ fieldName, Double val);
+		NN<QueryConditions> DoubleBetween(Text::CStringNZ fieldName, Double val1, Double val2);
+		NN<QueryConditions> StrIn(Text::CStringNZ fieldName, NN<Data::ArrayListStringNN> vals);
+		NN<QueryConditions> StrNotIn(Text::CStringNZ fieldName, NN<Data::ArrayListStringNN> vals);
+		NN<QueryConditions> StrContains(Text::CStringNZ fieldName, Text::CStringNZ val);
+		NN<QueryConditions> StrEquals(Text::CStringNZ fieldName, Text::CStringNZ val);
+		NN<QueryConditions> StrNotEquals(Text::CStringNZ fieldName, Text::CStringNZ val);
+		NN<QueryConditions> StrLike(Text::CStringNZ fieldName, Text::CStringNZ val);
+		NN<QueryConditions> BoolEquals(Text::CStringNZ fieldName, Bool val);
+		NN<QueryConditions> IsNull(Text::CStringNZ fieldName);
+		NN<QueryConditions> NotNull(Text::CStringNZ fieldName);
 
 		static NN<QueryConditions> New();
-		static Text::CStringNN CompareConditionGetStr(CompareCondition cond);
+		static Text::CStringZ CompareConditionGetStr(CompareCondition cond);
 		static Bool ObjectValid(NN<Data::VariObject> obj, NN<Data::ArrayListNN<Conditions::BooleanObject>> conditionList, OutParam<Bool> outVal);
 		static Bool ObjectValid(NN<Data::ObjectGetter> getter, NN<Data::ArrayListNN<Conditions::BooleanObject>> conditionList, OutParam<Bool> outVal);
-		static Optional<QueryConditions> ParseStr(Text::CStringNN s, DB::SQLType sqlType, Int8 tzQhr);
+		static Optional<QueryConditions> ParseStr(Text::CStringNZ s, DB::SQLType sqlType, Int8 tzQhr);
 	private:
-		static NN<Conditions::TimeObject> TSField(Text::CStringNN fieldName);
-		static NN<Conditions::NumberObject> NumField(Text::CStringNN fieldName);
+		static NN<Conditions::TimeObject> TSField(Text::CStringNZ fieldName);
+		static NN<Conditions::NumberObject> NumField(Text::CStringNZ fieldName);
 		static NN<Conditions::TimeObject> TimeObj(const Data::Timestamp& val);
 		static NN<Conditions::NumberObject> Int32Obj(Int32 val);
 		static NN<Conditions::NumberObject> Int64Obj(Int64 val);

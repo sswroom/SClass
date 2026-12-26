@@ -11,6 +11,8 @@ namespace Text
 		public:
 			static UnsafeArray<UTF8Char> URIEncode(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> uri);
 			static UnsafeArray<UTF8Char> URIDecode(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> uri);
+			static UnsafeArray<UTF8Char> URIEncode(UnsafeArray<UTF8Char> buff, Text::CStringNZ uri);
+			static UnsafeArray<UTF8Char> URIDecode(UnsafeArray<UTF8Char> buff, Text::CStringNZ uri);
 			
 			URIEncoding();
 			virtual ~URIEncoding();

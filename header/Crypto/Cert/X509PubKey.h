@@ -11,7 +11,7 @@ namespace Crypto
 		{
 		public:
 			X509PubKey(NN<Text::String> sourceName, Data::ByteArrayR buff);
-			X509PubKey(Text::CStringNN sourceName, Data::ByteArrayR buff);
+			X509PubKey(Text::CStringNZ sourceName, Data::ByteArrayR buff);
 			virtual ~X509PubKey();
 
 			virtual FileType GetFileType() const;

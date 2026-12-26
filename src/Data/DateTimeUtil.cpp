@@ -30,15 +30,15 @@ const Char *Data::DateTimeUtil::monthString[] = {"January", "February", "March",
 Int8 Data::DateTimeUtil::localTzQhr = 0;
 Bool Data::DateTimeUtil::localTzValid = false;
 
-Bool Data::DateTimeUtil::DateValueSetDate(NN<Data::DateTimeUtil::DateValue> t, UnsafeArray<Text::PString> dateStrs, DateOrder dateOrder)
+Bool Data::DateTimeUtil::DateValueSetDate(NN<Data::DateTimeUtil::DateValue> t, UnsafeArray<Text::CStringNZ> dateStrs, DateOrder dateOrder)
 {
 	UInt32 vals[3];
 	vals[0] = 0;
 	vals[1] = 0;
 	vals[2] = 0;
-	if (!Text::StrToUInt32(dateStrs[0].v, vals[0]) ||
-		!Text::StrToUInt32(dateStrs[1].v, vals[1]) ||
-		!Text::StrToUInt32(dateStrs[2].v, vals[2]))
+	if (!dateStrs[0].ToUInt32(vals[0]) ||
+		!dateStrs[1].ToUInt32(vals[1]) ||
+		!dateStrs[2].ToUInt32(vals[2]))
 	return false;
 	if (vals[0] > 100 || dateStrs[0].leng >= 4)
 	{
@@ -84,22 +84,22 @@ Bool Data::DateTimeUtil::DateValueSetDate(NN<Data::DateTimeUtil::DateValue> t, U
 	return true;
 }
 
-Bool Data::DateTimeUtil::TimeValueSetTime(NN<Data::DateTimeUtil::TimeValue> t, UnsafeArray<Text::PString> timeStrs, OutParam<UInt32> nanosec)
+Bool Data::DateTimeUtil::TimeValueSetTime(NN<Data::DateTimeUtil::TimeValue> t, UnsafeArray<Text::CStringNZ> timeStrs, OutParam<UInt32> nanosec)
 {
-	Text::PString strs[2];
+	Text::CStringNZ strs[2];
 	UIntOS valTmp;
 
-	t->hour = (UInt8)Text::StrToUInt32(timeStrs[0].v);
-	t->minute = (UInt8)Text::StrToUInt32(timeStrs[1].v);
-	valTmp = Text::StrSplitP(strs, 2, timeStrs[2], '.');
+	t->hour = (UInt8)timeStrs[0].ToUInt32();
+	t->minute = (UInt8)timeStrs[1].ToUInt32();
+	valTmp = timeStrs[2].Split(strs, 2, '.');
 	if (valTmp == 1)
 	{
-		t->second = (UInt8)Text::StrToUInt32(strs[0].v);
+		t->second = (UInt8)strs[0].ToUInt32();
 		nanosec.Set(0);
 	}
 	else
 	{
-		t->second = (UInt8)Text::StrToUInt32(strs[0].v);
+		t->second = (UInt8)strs[0].ToUInt32();
 		valTmp = strs[1].leng;
 		switch (strs[1].leng)
 		{
@@ -107,32 +107,31 @@ Bool Data::DateTimeUtil::TimeValueSetTime(NN<Data::DateTimeUtil::TimeValue> t, U
 			nanosec.Set(0);
 			break;
 		case 1:
-			nanosec.Set(Text::StrToUInt32(strs[1].v) * 100000000);
+			nanosec.Set(strs[1].ToUInt32() * 100000000);
 			break;
 		case 2:
-			nanosec.Set(Text::StrToUInt32(strs[1].v) * 10000000);
+			nanosec.Set(strs[1].ToUInt32() * 10000000);
 			break;
 		case 3:
-			nanosec.Set(Text::StrToUInt32(strs[1].v) * 1000000);
+			nanosec.Set(strs[1].ToUInt32() * 1000000);
 			break;
 		case 4:
-			nanosec.Set(Text::StrToUInt32(strs[1].v) * 100000);
+			nanosec.Set(strs[1].ToUInt32() * 100000);
 			break;
 		case 5:
-			nanosec.Set(Text::StrToUInt32(strs[1].v) * 10000);
+			nanosec.Set(strs[1].ToUInt32() * 10000);
 			break;
 		case 6:
-			nanosec.Set(Text::StrToUInt32(strs[1].v) * 1000);
+			nanosec.Set(strs[1].ToUInt32() * 1000);
 			break;
 		case 7:
-			nanosec.Set(Text::StrToUInt32(strs[1].v) * 100);
+			nanosec.Set(strs[1].ToUInt32() * 100);
 			break;
 		case 8:
-			nanosec.Set(Text::StrToUInt32(strs[1].v) * 10);
+			nanosec.Set(strs[1].ToUInt32() * 10);
 			break;
 		default:
-			strs[1].v[9] = 0;
-			nanosec.Set(Text::StrToUInt32(strs[1].v));
+			nanosec.Set(strs[1].Substring(0, 9).ToUInt32());
 			break;
 		}
 	}
@@ -1426,7 +1425,7 @@ UnsafeArray<UTF8Char> Data::DateTimeUtil::ToString(UnsafeArray<UTF8Char> sbuff, 
 	return sbuff;
 }
 
-Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue> tval, Int8 defTzQhr, OutParam<Int8> outTzQhr, OutParam<UInt32> nanosec)
+Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNZ dateStr, NN<TimeValue> tval, Int8 defTzQhr, OutParam<Int8> outTzQhr, OutParam<UInt32> nanosec)
 {
 	if (defTzQhr <= -16 || defTzQhr >= 40)
 	{
@@ -1437,21 +1436,19 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 		return String2TimeValue(dateStr, tval, defTzQhr, DateOrder::DMY, outTzQhr, nanosec);
 	}
 }
-Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue> tval, Int8 defTzQhr, DateOrder dateOrder, OutParam<Int8> outTzQhr, OutParam<UInt32> nanosec)
+Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNZ dateStr, NN<TimeValue> tval, Int8 defTzQhr, DateOrder dateOrder, OutParam<Int8> outTzQhr, OutParam<UInt32> nanosec)
 {
 	UTF8Char buff[64];
 	UnsafeArrayOpt<UTF8Char> longBuff = nullptr;
 	UnsafeArray<UTF8Char> nnlongBuff;
-	Text::PString strs2[5];
-	Text::PString strs[3];
+	Text::CStringNZ strs2[5];
+	Text::CStringNZ strs[3];
 	UIntOS nStrs;
 	Bool succ = true;
 	outTzQhr.Set(defTzQhr);
-	if (dateStr.v[3] == ',' && Text::StrIndexOfChar(&dateStr.v[4], ',') == INVALID_INDEX)
+	if (dateStr.leng > 4 && dateStr.v[3] == ',' && dateStr.IndexOf(',', 4) == INVALID_INDEX)
 	{
-		dateStr = dateStr.Substring(4);
-		while (dateStr.v[0] == ' ')
-			dateStr = dateStr.Substring(1);
+		dateStr = dateStr.Substring(4).LTrim();
 	}
 	if (dateStr.leng >= 62)
 	{
@@ -1464,15 +1461,15 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 		dateStr.ConcatTo(buff);
 		strs[0] = {buff, dateStr.leng};
 	}
-	nStrs = Text::StrSplitTrimP(strs2, 5, strs[0], ' ');
+	nStrs = dateStr.Split(strs2, 5, ' ');
 	if (nStrs == 1)
 	{
-		nStrs = Text::StrSplitP(strs2, 3, strs[0], 'T');
+		nStrs = dateStr.Split(strs2, 3, 'T');
 	}
 	if (nStrs == 2)
 	{
 		Bool dateSucc = true;
-		if (Text::StrSplitP(strs, 3, strs2[0], '-') == 3)
+		if (strs2[0].Split(strs, 3, '-') == 3)
 		{
 			if (!DateValueSetDate(tval, strs, dateOrder))
 			{
@@ -1480,7 +1477,7 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 				return false;
 			}
 		}
-		else if (Text::StrSplitP(strs, 3, strs2[0], '/') == 3)
+		else if (strs2[0].Split(strs, 3, '/') == 3)
 		{
 			if (!DateValueSetDate(tval, strs, dateOrder))
 			{
@@ -1488,7 +1485,7 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 				return false;
 			}
 		}
-		else if (Text::StrSplitP(strs, 3, strs2[0], ':') == 3)
+		else if (strs2[0].Split(strs, 3, ':') == 3)
 		{
 			if (!DateValueSetDate(tval, strs, dateOrder))
 			{
@@ -1508,22 +1505,21 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 		}
 		if (i != INVALID_INDEX)
 		{
-			UTF8Char c = strs2[1].v[i];
-			strs2[1].v[i] = 0;
-			UIntOS tzlen = strs2[1].leng - i - 1;
-			if (tzlen == 5)
+			Text::CStringNZ tzStr = strs2[1].Substring(i);
+			if (tzStr.leng == 6)
 			{
-				UInt32 min = Text::StrToUInt32(&strs2[1].v[i + 4]);
-				if (strs2[1].v[i + 3] == ':')
+				UInt32 min = tzStr.Substring(4).ToUInt32();
+				Text::CStringNZ hrStr;
+				if (tzStr.v[3] == ':')
 				{
-					strs2[1].v[i + 3] = 0;
+					hrStr = tzStr.Substring(1, 2);
 				}
 				else
 				{
-					strs2[1].v[i + 4] = 0;
+					hrStr = tzStr.Substring(1, 3);
 				}
-				min = min + Text::StrToUInt32(&strs2[1].v[i + 1]) * 60;
-				if (c == '-')
+				min = min + hrStr.ToUInt32() * 60;
+				if (tzStr.v[0] == '-')
 				{
 					outTzQhr.Set((Int8)(-(Int32)min / 15));
 				}
@@ -1532,24 +1528,23 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 					outTzQhr.Set((Int8)(min / 15));
 				}
 			}
-			else if (tzlen == 2)
+			else if (tzStr.leng == 3)
 			{
-				if (c == '-')
+				if (tzStr.v[0] == '-')
 				{
-					outTzQhr.Set((Int8)-(Text::StrToInt32(&strs2[1].v[i + 1]) * 4));
+					outTzQhr.Set((Int8)-(tzStr.Substring(1).ToInt32() * 4));
 				}
 				else
 				{
-					outTzQhr.Set((Int8)(Text::StrToUInt32(&strs2[1].v[i + 1]) * 4));
+					outTzQhr.Set((Int8)(tzStr.Substring(1).ToUInt32() * 4));
 				}
 			}
 			strs2[1].leng = i;
 		}
-		if ((i = Text::StrSplitP(strs, 3, strs2[1], ':')) == 3)
+		if ((i = strs2[1].Split(strs, 3, ':')) == 3)
 		{
 			if (strs[2].v[strs[2].leng - 1] == 'Z')
 			{
-				strs[2].v[strs[2].leng - 1] = 0;
 				strs[2].leng -= 1;
 				outTzQhr.Set(0);
 			}
@@ -1557,10 +1552,7 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 		}
 		else if (i == 2)
 		{
-			strs[2].v = &strs[1].v[strs[1].leng + 1];
-			strs[2].leng = 1;
-			strs[2].v[0] = '0';
-			strs[2].v[1] = 0;
+			strs[2] = CSTR("0");
 			TimeValueSetTime(tval, strs, nanosec);
 		}
 		else
@@ -1577,7 +1569,7 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 	}
 	else if (nStrs == 1)
 	{
-		if (Text::StrSplitP(strs, 3, strs2[0], '-') == 3)
+		if (strs2[0].Split(strs, 3, '-') == 3)
 		{
 			if (!DateValueSetDate(tval, strs, dateOrder))
 			{
@@ -1589,7 +1581,7 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 			tval->second = 0;
 			nanosec.Set(0);
 		}
-		else if (Text::StrSplitP(strs, 3, strs2[0], '/') == 3)
+		else if (strs2[0].Split(strs, 3, '/') == 3)
 		{
 			if (!DateValueSetDate(tval, strs, dateOrder))
 			{
@@ -1601,7 +1593,7 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 			tval->second = 0;
 			nanosec.Set(0);
 		}
-		else if ((nStrs = Text::StrSplitP(strs, 3, strs2[0], ':')) == 3)
+		else if ((nStrs = strs2[0].Split(strs, 3, ':')) == 3)
 		{
 			Secs2TimeValue(GetCurrTimeSecHighP(nanosec), tval, defTzQhr);
 //			else
@@ -1629,33 +1621,31 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 		UIntOS len2 = strs2[1].leng;
 		UIntOS len3 = strs2[2].leng;
 		UIntOS len4 = strs2[3].leng;
-		UnsafeArray<UTF8Char> timeStr = strs2[3].v;
-		UIntOS timeStrLen = strs2[3].leng;
+		Text::CStringNZ timeStr = strs2[3];
 		if (len1 == 3 && len2 <= 2 && len3 == 4)
 		{
-			tval->year = Data::DateTimeUtil::ParseYearStr(strs2[2].ToCString());
-			tval->month = Data::DateTimeUtil::ParseMonthStr(strs2[0].ToCString());
-			tval->day = Text::StrToUInt8(strs2[1].v);
+			tval->year = Data::DateTimeUtil::ParseYearStr(strs2[2]);
+			tval->month = Data::DateTimeUtil::ParseMonthStr(strs2[0]);
+			tval->day = (UInt8)strs2[1].ToUInt32();
 		}
 		else if (len1 <= 2 && len2 == 3 && len3 == 4)
 		{
-			tval->year = Data::DateTimeUtil::ParseYearStr(strs2[2].ToCString());
-			tval->month = Data::DateTimeUtil::ParseMonthStr(strs2[1].ToCString());
-			tval->day = Text::StrToUInt8(strs2[0].v);
+			tval->year = Data::DateTimeUtil::ParseYearStr(strs2[2]);
+			tval->month = Data::DateTimeUtil::ParseMonthStr(strs2[1]);
+			tval->day = (UInt8)strs2[0].ToUInt32();
 		}
 		else if (len1 == 3 && len2 <= 2 && len4 == 4)
 		{
-			tval->year = Data::DateTimeUtil::ParseYearStr(strs2[3].ToCString());
-			tval->month = Data::DateTimeUtil::ParseMonthStr(strs2[0].ToCString());
-			tval->day = Text::StrToUInt8(strs2[1].v);
-			timeStr = strs2[2].v;
-			timeStrLen = strs2[2].leng;
+			tval->year = Data::DateTimeUtil::ParseYearStr(strs2[3]);
+			tval->month = Data::DateTimeUtil::ParseMonthStr(strs2[0]);
+			tval->day = (UInt8)strs2[1].ToUInt32();
+			timeStr = strs2[2];
 		}
 		else
 		{
 			succ = false;
 		}
-		if (Text::StrSplitP(strs, 3, {timeStr, timeStrLen}, ':') == 3)
+		if (timeStr.Split(strs, 3, ':') == 3)
 		{
 			TimeValueSetTime(tval, strs, nanosec);
 		}
@@ -1672,16 +1662,17 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 			}
 			else if (strs2[4].leng == 5)
 			{
-				Int32 min = (Int32)Text::StrToUInt32(&strs2[4].v[3]);
+				Int32 min = (Int32)strs2[4].Substring(3).ToUInt32();
+				Text::CStringNZ hrStr;
 				if (strs2[4].v[2] == ':')
 				{
-					strs2[4].v[2] = 0;
+					hrStr = strs2[4].Substring(1, 1);
 				}
 				else
 				{
-					strs2[4].v[3] = 0;
+					hrStr = strs2[4].Substring(1, 2);
 				}
-				min = min + Text::StrToInt32(&strs2[4].v[1]) * 60;
+				min = min + hrStr.ToInt32() * 60;
 				if (strs2[4].v[0] == '-')
 				{
 					outTzQhr.Set((Int8)(-min / 15));
@@ -1708,48 +1699,42 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 		UIntOS splitCnt;
 		while (true)
 		{
-			if ((splitCnt = Text::StrSplitP(strs, 3, strs2[j], ':')) == 3)
+			if ((splitCnt = strs2[j].Split(strs, 3, ':')) == 3)
 			{
 				TimeValueSetTime(tval, strs, nanosec);
 			}
 			else
 			{
-				if (splitCnt == 2)
-				{
-					strs[1].v[-1] = ':';
-				}
 				if (strs2[j].v[0] == '-')
 				{
-					if (Text::StrSplitP(strs, 3, strs2[j], ':') == 2)
+					if (strs2[j].Split(strs, 3, ':') == 2)
 					{
-						outTzQhr.Set((Int8)(-(Int32)((Text::StrToUInt32(&strs[0].v[1]) << 2) + (Text::StrToUInt32(strs[1].v) / 15))));
+						outTzQhr.Set((Int8)(-(Int32)((strs[0].Substring(1).ToUInt32() << 2) + (strs[1].ToUInt32() / 15))));
 					}
 					else if (strs2[j].leng == 5)
 					{
-						Int8 tzQhr = (Int8)(Text::StrToUInt32(&strs2[j].v[3]) / 15);
-						strs2[j].v[3] = 0;
-						outTzQhr.Set((Int8)(-(tzQhr + (Int32)(Text::StrToUInt32(&strs2[j].v[1]) << 2))));
+						Int8 tzQhr = (Int8)(strs2[j].Substring(3).ToUInt32() / 15);
+						outTzQhr.Set((Int8)(-(tzQhr + (Int32)(strs2[j].Substring(1, 2).ToUInt32() << 2))));
 					}
 				}
 				else if (strs2[j].v[0] == '+')
 				{
-					if (Text::StrSplitP(strs, 3, strs2[j], ':') == 2)
+					if (strs2[j].Split(strs, 3, ':') == 2)
 					{
-						outTzQhr.Set((Int8)((Text::StrToUInt32(&strs[0].v[1]) << 2) + (Text::StrToUInt32(strs[1].v) / 15)));
+						outTzQhr.Set((Int8)((strs[0].Substring(1).ToUInt32() << 2) + (strs[1].ToUInt32() / 15)));
 					}
 					else if (strs2[j].leng == 5)
 					{
-						Int8 tzQhr = (Int8)(Text::StrToUInt32(&strs2[j].v[3]) / 15);
-						strs2[j].v[3] = 0;
-						outTzQhr.Set((Int8)(tzQhr + (Int32)(Text::StrToUInt32(&strs2[j].v[1]) << 2)));
+						Int8 tzQhr = (Int8)(strs2[j].Substring(3).ToUInt32() / 15);
+						outTzQhr.Set((Int8)(tzQhr + (Int32)(strs2[j].Substring(1, 2).ToUInt32() << 2)));
 					}
 				}
 				else
 				{
-					i = Text::StrIndexOfChar(strs2[j].v, '/');
+					i = strs2[j].IndexOf('/');
 					if (i != INVALID_INDEX && i > 0)
 					{
-						if (Text::StrSplitP(strs, 3, strs2[j], '/') == 3)
+						if (strs2[j].Split(strs, 3, '/') == 3)
 						{
 							if (!DateValueSetDate(tval, strs, dateOrder))
 							{
@@ -1758,7 +1743,7 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 							}
 						}
 					}
-					else if (Text::StrSplitP(strs, 3, strs2[j], '-') == 3)
+					else if (strs2[j].Split(strs, 3, '-') == 3)
 					{
 						if (!DateValueSetDate(tval, strs, dateOrder))
 						{
@@ -1772,10 +1757,10 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 					}
 					else
 					{
-						i = Text::StrToUInt32(strs2[j].v);
+						i = strs2[j].ToUInt32();
 						if (i <= 0)
 						{
-							i = Data::DateTimeUtil::ParseMonthStr(strs2[j].ToCString());
+							i = Data::DateTimeUtil::ParseMonthStr(strs2[j]);
 							if (i > 0)
 							{
 								tval->month = (UInt8)i;
@@ -1802,7 +1787,7 @@ Bool Data::DateTimeUtil::String2TimeValue(Text::CStringNN dateStr, NN<TimeValue>
 			}
 			else
 			{
-				nStrs = Text::StrSplitP(&strs2[1], 2, strs2[2], ' ');
+				nStrs = strs2[1].Split(&strs2[1], 2, ' ');
 			}
 		}
 	}
@@ -1847,7 +1832,7 @@ Bool Data::DateTimeUtil::IsYearLeap(IntOS year)
 	return ((year & 3) == 0) && ((year % 100) != 0 || (year % 400) == 0);
 }
 
-Int32 Data::DateTimeUtil::ParseYearStr(Text::CStringNN year)
+Int32 Data::DateTimeUtil::ParseYearStr(Text::CStringNZ year)
 {
 	Int32 y;
 	if (year.ToInt32(y))
@@ -1859,7 +1844,7 @@ Int32 Data::DateTimeUtil::ParseYearStr(Text::CStringNN year)
 	return 1970;
 }
 
-UInt8 Data::DateTimeUtil::ParseMonthStr(Text::CStringNN month)
+UInt8 Data::DateTimeUtil::ParseMonthStr(Text::CStringNZ month)
 {
 	if (month.leng < 3)
 		return 0;
@@ -2161,7 +2146,7 @@ Bool Data::DateTimeUtil::SetAsComputerTime(Int64 secs, UInt32 nanosec)
 #endif
 }
 
-Data::DateTimeUtil::Weekday Data::DateTimeUtil::WeekdayParse(Text::CStringNN weekday)
+Data::DateTimeUtil::Weekday Data::DateTimeUtil::WeekdayParse(Text::CStringNZ weekday)
 {
 	if (weekday.StartsWithICase(UTF8STRC("SUN")))
 	{
@@ -2264,7 +2249,7 @@ Data::DateTimeUtil::Weekday Data::DateTimeUtil::WeekdayParse(Text::CStringNN wee
 	return Weekday::Monday;
 }
 
-Text::CStringNN Data::DateTimeUtil::WeekdayGetName(Weekday wd)
+Text::CStringZ Data::DateTimeUtil::WeekdayGetName(Weekday wd)
 {
 	switch (wd)
 	{

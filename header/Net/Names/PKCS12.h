@@ -11,7 +11,7 @@ namespace Net
 		public:
 			static void __stdcall PFX(NN<ASN1Names> names);
 			static void __stdcall PFXCont(NN<ASN1Names> names);
-			static void __stdcall AddMacData(NN<ASN1Names> names, Text::CStringNN name);
+			static void __stdcall AddMacData(NN<ASN1Names> names, Text::CStringZ name);
 			static void __stdcall MacDataCont(NN<ASN1Names> names);
 			static void __stdcall AuthenticatedSafeContentInfoCont(NN<ASN1Names> names);
 			static void __stdcall AuthenticatedSafeData(NN<ASN1Names> names);

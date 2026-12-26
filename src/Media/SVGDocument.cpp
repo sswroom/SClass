@@ -105,7 +105,7 @@ Bool Media::SVGElement::IsSpacePreserve() const
 	return false;
 }
 
-void Media::SVGElement::SetAttr(Text::CStringNN name, Text::CStringNN value)
+void Media::SVGElement::SetAttr(Text::CStringNZ name, Text::CStringNZ value)
 {
 	NN<Text::String> s;
 	if (name.Equals(CSTR("style")))
@@ -152,7 +152,7 @@ void Media::SVGElement::SetAttr(Text::CStringNN name, Text::CStringNN value)
 	}
 }
 
-void Media::SVGElement::SetAttr(Text::CStringNN name, NN<Text::String> value)
+void Media::SVGElement::SetAttr(Text::CStringNZ name, NN<Text::String> value)
 {
 	if (name.Equals(CSTR("style")))
 	{
@@ -198,12 +198,12 @@ void Media::SVGElement::SetAttr(Text::CStringNN name, NN<Text::String> value)
 	}
 }
 
-Optional<Text::String> Media::SVGElement::GetAttr(Text::CStringNN name) const
+Optional<Text::String> Media::SVGElement::GetAttr(Text::CStringNZ name) const
 {
 	return this->attr.GetC(name);
 }
 
-void Media::SVGElement::SetStyle(Text::CStringNN name, Text::CStringNN value)
+void Media::SVGElement::SetStyle(Text::CStringNZ name, Text::CStringNZ value)
 {
 	NN<Text::String> s;
 	if (this->attr.GetC(CSTR("style")).IsNull())
@@ -613,7 +613,7 @@ NN<Media::SVGElement> Media::SVGEllipse::CloneElement(NN<const SVGContainer> new
 	return newEllipse;
 }
 
-Media::SVGStaticText::SVGStaticText(Text::CStringNN text) : SVGTextComponent()
+Media::SVGStaticText::SVGStaticText(Text::CStringNZ text) : SVGTextComponent()
 {
 	this->text = Text::String::New(text);
 }
@@ -637,7 +637,7 @@ NN<Media::SVGTextComponent> Media::SVGStaticText::Clone(NN<const SVGContainer> n
 	return newText;
 }
 
-Media::SVGTSpan::SVGTSpan(Text::CStringNN text) : SVGTextComponent()
+Media::SVGTSpan::SVGTSpan(Text::CStringNZ text) : SVGTextComponent()
 {
 	this->text = Text::String::New(text);
 	this->offset = Math::Coord2DDbl(NAN, NAN);
@@ -781,7 +781,7 @@ void Media::SVGText::AddTextComponent(NN<SVGTextComponent> component)
 	this->components.Add(component);
 }
 
-void Media::SVGText::SetText(Text::CStringNN text)
+void Media::SVGText::SetText(Text::CStringNZ text)
 {
 	if (this->components.GetCount() == 1)
 	{
@@ -849,7 +849,7 @@ NN<Media::SVGElement> Media::SVGText::CloneElement(NN<const SVGContainer> newPar
 	return newText;
 }
 
-Media::SVGImage::SVGImage(NN<const SVGContainer> parent, Math::Coord2DDbl tl, Math::Size2DDbl size, Text::CStringNN href, Bool createAttr) : SVGElement(parent)
+Media::SVGImage::SVGImage(NN<const SVGContainer> parent, Math::Coord2DDbl tl, Math::Size2DDbl size, Text::CStringNZ href, Bool createAttr) : SVGElement(parent)
 {
 	this->tl = tl;
 	this->size = size;
@@ -935,7 +935,7 @@ NN<Media::SVGElement> Media::SVGPath::CloneElement(NN<const SVGContainer> newPar
 	return newPath;
 }
 
-Media::SVGTitle::SVGTitle(NN<const SVGContainer> parent, Text::CStringNN eleName, Text::CStringNN title) : SVGElement(parent)
+Media::SVGTitle::SVGTitle(NN<const SVGContainer> parent, Text::CStringNZ eleName, Text::CStringNZ title) : SVGElement(parent)
 {
 	this->eleName = Text::String::New(eleName);
 	this->title = Text::String::New(title);
@@ -1354,7 +1354,7 @@ Bool Media::SVGContainer::DrawString(Math::Coord2DDbl tl, NN<Text::String> str, 
 	return this->DrawString(tl, str->ToCString(), f, b);
 }
 
-Bool Media::SVGContainer::DrawString(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b)
+Bool Media::SVGContainer::DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b)
 {
 	Math::Coord2DDbl scale = this->doc->GetDrawScale();
 	NN<SVGTextComponent> t;
@@ -1372,7 +1372,7 @@ Bool Media::SVGContainer::DrawStringRot(Math::Coord2DDbl center, NN<Text::String
 	return this->DrawStringRot(center, str->ToCString(), f, b, angleDegreeACW);
 }
 
-Bool Media::SVGContainer::DrawStringRot(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW)
+Bool Media::SVGContainer::DrawStringRot(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW)
 {
 	Math::Coord2DDbl scale = this->doc->GetDrawScale();
 	NN<SVGTextComponent> t;
@@ -1391,7 +1391,7 @@ Bool Media::SVGContainer::DrawStringB(Math::Coord2DDbl tl, NN<Text::String> str,
 	return this->DrawStringB(tl, str->ToCString(), f, b, buffSize);
 }
 
-Bool Media::SVGContainer::DrawStringB(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
+Bool Media::SVGContainer::DrawStringB(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
 {
 	Math::Coord2DDbl scale = this->doc->GetDrawScale();
 	return this->DrawString(tl / scale, str, f, b);
@@ -1402,7 +1402,7 @@ Bool Media::SVGContainer::DrawStringRotB(Math::Coord2DDbl center, NN<Text::Strin
 	return this->DrawStringRotB(center, str->ToCString(), f, b, angleDegreeACW, buffSize);
 }
 
-Bool Media::SVGContainer::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize)
+Bool Media::SVGContainer::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize)
 {
 	return this->DrawStringRot(center, str, f, b, angleDegreeACW);
 }
@@ -1482,12 +1482,12 @@ NN<Media::DrawBrush> Media::SVGContainer::NewBrushARGB(UInt32 color)
 	return this->doc->NewBrushARGB(color);
 }
 
-NN<Media::DrawFont> Media::SVGContainer::NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::SVGContainer::NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	return this->doc->NewFontPt(name, ptSize / this->doc->GetVDrawScale(), fontStyle, codePage);
 }
 
-NN<Media::DrawFont> Media::SVGContainer::NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::SVGContainer::NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	return this->doc->NewFontPx(name, pxSize / this->doc->GetVDrawScale(), fontStyle, codePage);
 }
@@ -1509,7 +1509,7 @@ void Media::SVGContainer::DelFont(NN<DrawFont> f)
 {
 }
 
-Math::Size2DDbl Media::SVGContainer::GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt)
+Math::Size2DDbl Media::SVGContainer::GetTextSize(NN<DrawFont> fnt, Text::CStringNZ txt)
 {
 	return SVGCore::GetTextSize(this->refEng, NN<Media::SVGFont>::ConvertFrom(fnt), txt);
 }
@@ -1593,7 +1593,7 @@ Optional<Media::SVGElement> Media::SVGContainer::GetElement(UIntOS index) const
 	return this->elements.GetItem(index);
 }
 
-UIntOS Media::SVGContainer::FindElementName(Text::CStringNN name, NN<Data::ArrayListNN<SVGElement>> results) const
+UIntOS Media::SVGContainer::FindElementName(Text::CStringNZ name, NN<Data::ArrayListNN<SVGElement>> results) const
 {
 	NN<SVGElement> ele;
 	UIntOS retCnt = 0;
@@ -1701,12 +1701,12 @@ NN<Media::SVGElement> Media::SVGGroup::CloneElement(NN<const SVGContainer> newPa
 	return newGroup;
 }
 
-void Media::SVGGroup::SetClipPath(Text::CStringNN clipPath)
+void Media::SVGGroup::SetClipPath(Text::CStringNZ clipPath)
 {
 	this->SetAttr(CSTR("clip-path"), clipPath);
 }
 
-Media::SVGUnknown::SVGUnknown(NN<const SVGContainer> parent, Text::CStringNN name) : SVGElement(parent)
+Media::SVGUnknown::SVGUnknown(NN<const SVGContainer> parent, Text::CStringNZ name) : SVGElement(parent)
 {
 	this->name = Text::String::New(name);
 }
@@ -1716,7 +1716,7 @@ Media::SVGUnknown::~SVGUnknown()
 	this->name->Release();
 }
 
-Text::CStringNN Media::SVGUnknown::GetElementName() const
+Text::CStringZ Media::SVGUnknown::GetElementName() const
 {
 	return this->name->ToCString();
 }
@@ -1745,7 +1745,7 @@ NN<Media::SVGElement> Media::SVGUnknown::CloneElement(NN<const SVGContainer> new
 	return newUnknown;
 }
 
-Media::SVGUnknownContainer::SVGUnknownContainer(NN<const SVGContainer> parent, NN<Media::DrawEngine> refEng, NN<SVGDocument> doc, Text::CStringNN name) : SVGContainer(parent, refEng, doc)
+Media::SVGUnknownContainer::SVGUnknownContainer(NN<const SVGContainer> parent, NN<Media::DrawEngine> refEng, NN<SVGDocument> doc, Text::CStringNZ name) : SVGContainer(parent, refEng, doc)
 {
 	this->name = Text::String::New(name);
 }
@@ -1755,7 +1755,7 @@ Media::SVGUnknownContainer::~SVGUnknownContainer()
 	this->name->Release();
 }
 
-Text::CStringNN Media::SVGUnknownContainer::GetElementName() const
+Text::CStringZ Media::SVGUnknownContainer::GetElementName() const
 {
 	return this->name->ToCString();
 }
@@ -1856,12 +1856,12 @@ NN<Media::DrawBrush> Media::SVGDocument::NewBrushARGB(UInt32 color)
 	return brush;
 }
 
-NN<Media::DrawFont> Media::SVGDocument::NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::SVGDocument::NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	return this->NewFontPx(name, ptSize * 96.0 / 72.0, fontStyle, codePage);
 }
 
-NN<Media::DrawFont> Media::SVGDocument::NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::SVGDocument::NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<SVGFont> font;
 	NN<Text::String> s;
@@ -2002,7 +2002,7 @@ void Media::SVGDocument::RegisterId(NN<Text::String> id, NN<SVGElement> ele)
 	this->idMap.Put(id, ele);
 }
 
-Optional<Media::SVGElement> Media::SVGDocument::GetElementById(Text::CStringNN id) const
+Optional<Media::SVGElement> Media::SVGDocument::GetElementById(Text::CStringNZ id) const
 {
 	return this->idMap.GetC(id);
 }
@@ -2061,7 +2061,7 @@ void Media::SVGDocument::DrawTo(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN
 	this->DrawElement(ofst, scale * drawScale, dimg);
 };
 
-Optional<Media::SVGDocument> Media::SVGDocument::ParseFile(Text::CStringNN fileName, NN<Text::EncodingFactory> encFact, NN<Media::DrawEngine> refEng)
+Optional<Media::SVGDocument> Media::SVGDocument::ParseFile(Text::CStringNZ fileName, NN<Text::EncodingFactory> encFact, NN<Media::DrawEngine> refEng)
 {
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	Text::XMLReader reader(encFact, fs, Text::XMLReader::PM_XML);
@@ -3044,7 +3044,7 @@ Bool Media::SVGDocument::ParseImage(NN<SVGContainer> container, NN<Text::XMLRead
 	return true;
 }
 
-Bool Media::SVGDocument::ParseTitle(NN<SVGContainer> container, NN<Text::XMLReader> reader, Text::CStringNN eleName)
+Bool Media::SVGDocument::ParseTitle(NN<SVGContainer> container, NN<Text::XMLReader> reader, Text::CStringNZ eleName)
 {
 	Optional<Text::String> id = nullptr;
 	UIntOS i = 0;

@@ -7,7 +7,7 @@ namespace DB
 	class PostgreSQLTCPConnTest
 	{
 	public:
-		static Bool Check(Text::CStringNN tag, IntOS expected)
+		static Bool Check(Text::CStringNZ tag, IntOS expected)
 		{
 			IntOS count;
 			return PostgreSQLTCPConn::ParseCommandTag(tag.v, tag.leng + 1, count) && count == expected;

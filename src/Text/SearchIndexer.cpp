@@ -22,7 +22,7 @@ Text::SearchIndexer::~SearchIndexer()
 	MemFreeArr(vals);
 }
 
-void Text::SearchIndexer::IndexString(UnsafeArray<const UTF8Char> str, Int64 key)
+void Text::SearchIndexer::IndexString(Text::CStringNZ str, Int64 key)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -45,7 +45,7 @@ void Text::SearchIndexer::IndexString(UnsafeArray<const UTF8Char> str, Int64 key
 	this->ta->EndAnalyze(sess);
 }
 
-UIntOS Text::SearchIndexer::SearchString(NN<Data::ArrayListInt64> outArr, UnsafeArray<const UTF8Char> searchStr, UIntOS maxResults)
+UIntOS Text::SearchIndexer::SearchString(NN<Data::ArrayListInt64> outArr, Text::CStringNZ searchStr, UIntOS maxResults)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;

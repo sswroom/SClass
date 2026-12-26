@@ -20,7 +20,7 @@ namespace IO
 		UnsafeArray<UInt8> GetBuff();
 		UnsafeArray<UInt8> GetBuff(OutParam<UIntOS> buffSize);
 		Data::ByteArray GetArray() const;
-		Text::CStringNN ToCString();
+		Text::CStringZ ToCString();
 
 		virtual Bool IsDown() const;
 		virtual UIntOS Read(const Data::ByteArray &buff);

@@ -35,7 +35,7 @@ namespace Manage
 			CB_APPLE
 		} CPU_BRAND;
 
-		static Text::CStringNN GetBrandName(CPU_BRAND brand);
+		static Text::CStringZ GetBrandName(CPU_BRAND brand);
 	};
 }
 

@@ -3,7 +3,7 @@
 #include "Net/Names/PKCS10.h"
 #include "Net/Names/PKIX1Explicit88.h"
 
-void Net::Names::PKCS10::AddCertificationRequestInfo(NN<Net::ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKCS10::AddCertificationRequestInfo(NN<Net::ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, CertificationRequestInfoCont);
 }

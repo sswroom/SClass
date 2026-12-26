@@ -7,11 +7,12 @@
 void __stdcall SSWR::AVIRead::AVIRGISSearchForm::OnTextChg(AnyType userObj)
 {
 	UTF8Char sbuff[512];
+	UnsafeArray<UTF8Char> sptr;
 	NN<SSWR::AVIRead::AVIRGISSearchForm> me = userObj.GetNN<SSWR::AVIRead::AVIRGISSearchForm>();
-	me->txtSearchStr->GetText(sbuff);
+	sptr = me->txtSearchStr->GetText(sbuff).Or(sptr);
 
 	me->layer->ReleaseSearchStr(me->dispList);
-	me->layer->SearchString(me->dispList, me->searching, me->nameArr, sbuff, 100, me->strIndex);
+	me->layer->SearchString(me->dispList, me->searching, me->nameArr, CSTRP(sbuff, sptr), 100, me->strIndex);
 
 	me->UpdateResults();
 }

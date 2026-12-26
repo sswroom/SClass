@@ -39,7 +39,7 @@ void __stdcall Net::SSHForwarder::OnClientConn(NN<Socket> s, AnyType userObj)
 	}
 }
 
-Net::SSHForwarder::SSHForwarder(NN<Net::SSHConn> conn, UInt16 localPort, Text::CStringNN remoteHost, UInt16 remotePort) : cliMgr(3600, OnClientEvent, OnClientData, this, 4, OnClientTimeout)
+Net::SSHForwarder::SSHForwarder(NN<Net::SSHConn> conn, UInt16 localPort, Text::CStringNZ remoteHost, UInt16 remotePort) : cliMgr(3600, OnClientEvent, OnClientData, this, 4, OnClientTimeout)
 {
 	this->conn = conn;
 	this->remoteHost = Text::String::New(remoteHost);

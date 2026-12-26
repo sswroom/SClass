@@ -75,7 +75,7 @@ namespace Media
 		Optional<Media::PrintDocument> printCurrDoc;
 
 		ImageList(NN<Text::String> name);
-		ImageList(Text::CStringNN name);
+		ImageList(Text::CStringNZ name);
 		virtual ~ImageList();
 
 		virtual Bool BeginPrint(NN<PrintDocument> doc);
@@ -102,12 +102,12 @@ namespace Media
 		void SetValueInt32(ValueType valType, Int32 val);
 		void SetValueInt64(ValueType valType, Int64 val);
 		Int64 GetValueInt64(ValueType valType) const;
-		void SetValueStr(ValueType valType, Text::CStringNN val);
+		void SetValueStr(ValueType valType, Text::CStringNZ val);
 		Optional<Text::String> GetValueStr(ValueType valType) const;
 		Bool ToValueString(NN<Text::StringBuilderUTF8> sb) const;
 
 		void ToString(NN<Text::StringBuilderUTF8> sb) const;
-		static Text::CStringNN ValueTypeGetName(ValueType valType);
+		static Text::CStringZ ValueTypeGetName(ValueType valType);
 	};
 }
 #endif

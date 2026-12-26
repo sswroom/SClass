@@ -90,8 +90,8 @@ namespace Net
 		virtual UIntOS QueryPortInfos2(NN<Data::ArrayListNN<PortInfo3>> portInfoList, ProtocolType protoType, UInt16 procId);
 		virtual void FreePortInfos2(NN<Data::ArrayListNN<PortInfo3>> portInfoList);
 
-		virtual Bool AdapterSetHWAddr(Text::CStringNN adapterName, UnsafeArray<const UInt8> hwAddr);
-		virtual Bool AdapterEnable(Text::CStringNN adapterName, Bool enable);
+		virtual Bool AdapterSetHWAddr(Text::CStringNZ adapterName, UnsafeArray<const UInt8> hwAddr);
+		virtual Bool AdapterEnable(Text::CStringNZ adapterName, Bool enable);
 
 		UIntOS GetBroadcastAddrs(NN<Data::ArrayListNative<UInt32>> addrs);
 

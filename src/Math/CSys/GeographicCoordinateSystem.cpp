@@ -15,7 +15,7 @@ Earth�fs gravitational constant: GM=3.986004418 * 10^14 m^3/s^2
 Angular velocity of the Earth: ��=7.292115 * 10^-5 rad/s
 */
 
-Math::CSys::GeographicCoordinateSystem::GeographicCoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNN csysName, NN<const DatumData1> datum, PrimemType primem, UnitType unit) : CoordinateSystem(sourceName, srid, csysName)
+Math::CSys::GeographicCoordinateSystem::GeographicCoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNZ csysName, NN<const DatumData1> datum, PrimemType primem, UnitType unit) : CoordinateSystem(sourceName, srid, csysName)
 {
 	this->datum.spheroid.srid = datum->spheroid.srid;
 	this->datum.spheroid.ellipsoid = datum->spheroid.ellipsoid->Clone();
@@ -40,7 +40,7 @@ Math::CSys::GeographicCoordinateSystem::GeographicCoordinateSystem(NN<Text::Stri
 	this->unit = unit;
 }
 
-Math::CSys::GeographicCoordinateSystem::GeographicCoordinateSystem(Text::CStringNN sourceName, UInt32 srid, Text::CStringNN csysName, NN<const DatumData1> datum, PrimemType primem, UnitType unit) : CoordinateSystem(sourceName, srid, csysName)
+Math::CSys::GeographicCoordinateSystem::GeographicCoordinateSystem(Text::CStringNZ sourceName, UInt32 srid, Text::CStringNZ csysName, NN<const DatumData1> datum, PrimemType primem, UnitType unit) : CoordinateSystem(sourceName, srid, csysName)
 {
 	this->datum.spheroid.srid = datum->spheroid.srid;
 	this->datum.spheroid.ellipsoid = datum->spheroid.ellipsoid->Clone();

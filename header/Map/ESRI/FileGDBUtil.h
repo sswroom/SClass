@@ -70,8 +70,8 @@ namespace Map
 			static UIntOS ReadVarInt(Data::ByteArrayR buff, UIntOS ofst, OutParam<Int64> val);
 			static Optional<Math::Geometry::Vector2D> ParseSDERecord(Data::ByteArrayR buff);
 
-			static Text::CStringNN GeometryTypeGetName(UInt8 t);
-			static Text::CStringNN FieldTypeGetName(UInt8 t);
+			static Text::CStringZ GeometryTypeGetName(UInt8 t);
+			static Text::CStringZ FieldTypeGetName(UInt8 t);
 		};
 	}
 }

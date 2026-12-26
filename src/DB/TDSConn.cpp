@@ -228,7 +228,7 @@ public:
 		}
 	}
 
-	virtual Text::CStringNN GetClassName() const
+	virtual Text::CStringZ GetClassName() const
 	{
 		return CSTR("TDSReader");
 	}
@@ -901,7 +901,7 @@ int TDSConnMsgHdlr(DBPROCESS * dbproc, DBINT msgno, int msgstate, int severity, 
 	return INT_CONTINUE;
 }
 
-DB::TDSConn::TDSConn(Text::CStringNN serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CStringNN userName, Text::CStringNN password, NN<IO::LogTool> log, Optional<Text::StringBuilderUTF8> errMsg) : DBConn(serverHost)
+DB::TDSConn::TDSConn(Text::CStringNZ serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CStringNZ userName, Text::CStringNZ password, NN<IO::LogTool> log, Optional<Text::StringBuilderUTF8> errMsg) : DBConn(serverHost)
 {
 	if (!inited)
 	{
@@ -1017,7 +1017,7 @@ void DB::TDSConn::Close()
 	}
 }
 
-IntOS DB::TDSConn::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::TDSConn::ExecuteNonQuery(Text::CStringZ sql)
 {
 	NN<DBReader> r;
 	if (!this->ExecuteReader(sql).SetTo(r))
@@ -1027,7 +1027,7 @@ IntOS DB::TDSConn::ExecuteNonQuery(Text::CStringNN sql)
 	return rows;
 }
 
-Optional<DB::DBReader> DB::TDSConn::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::TDSConn::ExecuteReader(Text::CStringZ sql)
 {
 	if (this->clsData->dbproc == 0)
 		return nullptr;
@@ -1170,7 +1170,7 @@ UIntOS DB::TDSConn::QueryTableNames(Text::CString schemaName, NN<Data::ArrayList
 	return 0;
 }
 
-Optional<DB::DBReader> DB::TDSConn::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::TDSConn::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -1204,7 +1204,7 @@ Optional<DB::DBReader> DB::TDSConn::QueryTableData(Text::CString schemaName, Tex
 		}
 	}
 	sb.AppendC(UTF8STRC(" from "));
-	Text::CStringNN nnschemaName;
+	Text::CStringZ nnschemaName;
 	if (schemaName.SetTo(nnschemaName) && schemaName.leng > 0 && DB::DBUtil::HasSchema(this->sqlType))
 	{
 		sptr = DB::DBUtil::SDBColUTF8(sbuff, nnschemaName.v, this->sqlType);

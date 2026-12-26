@@ -9,7 +9,7 @@ namespace Net
 	public:
 		static UnsafeArrayOpt<UTF8Char> GetName(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> nbName);
 		static UnsafeArray<UTF8Char> SetName(UnsafeArray<UTF8Char> nbBuff, UnsafeArray<const UTF8Char> name);
-		static Text::CStringNN NameTypeGetName(UInt8 nameType);
+		static Text::CStringZ NameTypeGetName(UInt8 nameType);
 	};
 }
 #endif

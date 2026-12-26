@@ -7,7 +7,7 @@ Crypto::Cert::X509FileList::X509FileList(NN<Text::String> sourceName, NN<Crypto:
 	this->fileList.Add(cert);
 }
 
-Crypto::Cert::X509FileList::X509FileList(Text::CStringNN sourceName, NN<Crypto::Cert::X509Cert> cert) : Crypto::Cert::X509File(sourceName, cert->GetASN1Array())
+Crypto::Cert::X509FileList::X509FileList(Text::CStringNZ sourceName, NN<Crypto::Cert::X509Cert> cert) : Crypto::Cert::X509File(sourceName, cert->GetASN1Array())
 {
 	this->fileList.Add(cert);
 }

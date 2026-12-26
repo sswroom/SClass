@@ -25,7 +25,7 @@ IO::ParserType IO::PackageFile::GetParserType() const
 }
 
 
-Optional<IO::StreamData> IO::PackageFile::GetItemStmDataNew(Text::CStringNN name) const
+Optional<IO::StreamData> IO::PackageFile::GetItemStmDataNew(Text::CStringNZ name) const
 {
 	UIntOS index = GetItemIndex(name);
 	if (index == INVALID_INDEX)
@@ -38,7 +38,7 @@ Optional<IO::StreamData> IO::PackageFile::GetItemStmDataNew(Text::CStringNN name
 	return this->GetItemStmDataNew(index);
 }
 
-Optional<IO::StreamData> IO::PackageFile::GetItemStmDataPathNew(Text::CStringNN path) const
+Optional<IO::StreamData> IO::PackageFile::GetItemStmDataPathNew(Text::CStringNZ path) const
 {
 	UIntOS i = path.IndexOf('\\');
 	UIntOS j = path.IndexOf('/');

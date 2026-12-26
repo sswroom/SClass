@@ -105,12 +105,12 @@ UIntOS Map::GeoPackage::QueryTableNames(Text::CString schemaName, NN<Data::Array
 	return this->allTables.GetCount();
 }
 
-Optional<DB::DBReader> Map::GeoPackage::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::GeoPackage::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	return this->conn->QueryTableData(schemaName, tableName, columnNames, ofst, maxCnt, ordering, condition);
 }
 
-Optional<DB::TableDef> Map::GeoPackage::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::GeoPackage::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::TableDef> tabDef;
 	if (this->conn->GetTableDef(schemaName, tableName).SetTo(tabDef))

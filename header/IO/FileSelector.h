@@ -7,7 +7,7 @@ namespace IO
 	class FileSelector
 	{
 	public:
-		virtual void AddFilter(Text::CStringNN pattern, Text::CStringNN name) = 0;
+		virtual void AddFilter(Text::CStringNZ pattern, Text::CStringNZ name) = 0;
 	};
 }
 #endif

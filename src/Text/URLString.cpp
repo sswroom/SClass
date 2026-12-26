@@ -22,7 +22,7 @@ UnsafeArrayOpt<UTF8Char> Text::URLString::GetURLFilePath(UnsafeArray<UTF8Char> s
 	}
 }
 
-UnsafeArray<UTF8Char> Text::URLString::GetURLDomain(UnsafeArray<UTF8Char> sbuff, Text::CStringNN url, OptOut<UInt16> port)
+UnsafeArray<UTF8Char> Text::URLString::GetURLDomain(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url, OptOut<UInt16> port)
 {
 	UIntOS i;
 	UIntOS j;
@@ -131,7 +131,7 @@ UnsafeArray<UTF8Char> Text::URLString::GetURLHost(UnsafeArray<UTF8Char> sbuff, U
 	}
 }
 
-UnsafeArray<UTF8Char> Text::URLString::GetURLPath(UnsafeArray<UTF8Char> sbuff, Text::CStringNN url)
+UnsafeArray<UTF8Char> Text::URLString::GetURLPath(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url)
 {
 	UIntOS i;
 	UnsafeArray<UTF8Char> tmpBuff;
@@ -144,7 +144,7 @@ UnsafeArray<UTF8Char> Text::URLString::GetURLPath(UnsafeArray<UTF8Char> sbuff, T
 	if (i != INVALID_INDEX)
 	{
 		tmpBuff = MemAllocArr(UTF8Char, url.leng + 1);
-		UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(tmpBuff, &url.v[i]);
+		UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(tmpBuff, url.Substring(i));
 		i = Text::StrIndexOfCharC(tmpBuff, (UIntOS)(sptr - tmpBuff), '?');
 		if (i != INVALID_INDEX)
 		{
@@ -181,7 +181,7 @@ UnsafeArray<UTF8Char> Text::URLString::GetURLPathSvr(UnsafeArray<UTF8Char> sbuff
 	{
 		if (urlLen < 256)
 		{
-			UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(sbuff, &url[i]);
+			UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(sbuff, Text::CStringNZ(&url[i], urlLen - i));
 			i = Text::StrIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '?');
 			if (i != INVALID_INDEX)
 			{
@@ -193,7 +193,7 @@ UnsafeArray<UTF8Char> Text::URLString::GetURLPathSvr(UnsafeArray<UTF8Char> sbuff
 		else
 		{
 			UnsafeArray<UTF8Char> tmpbuff = MemAllocArr(UTF8Char, urlLen - i + 1);
-			UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(tmpbuff, &url[i]);
+			UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(tmpbuff, Text::CStringNZ(&url[i], urlLen - i));
 			i = Text::StrIndexOfCharC(tmpbuff, (UIntOS)(sptr - tmpbuff), '?');
 			if (i != INVALID_INDEX)
 			{

@@ -133,7 +133,7 @@ Bool Media::TIFFTileMap::AddLayer(NN<Media::EXIFData> exif)
 	return true;
 }
 
-Text::CStringNN Media::TIFFTileMap::GetName() const { return this->data->GetFullName()->ToCString(); }
+Text::CStringZ Media::TIFFTileMap::GetName() const { return this->data->GetFullName()->ToCString(); }
 Bool Media::TIFFTileMap::IsError() const { return this->layers.GetCount() == 0; }
 Map::TileMap::TileType Media::TIFFTileMap::GetTileType() const { return Map::TileMap::TileType::TIFF; }
 UIntOS Media::TIFFTileMap::GetMinLevel() const { return 0; }

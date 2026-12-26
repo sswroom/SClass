@@ -331,7 +331,7 @@ Net::TCPClientMgr::~TCPClientMgr()
 	this->logWriter.Delete();
 }
 
-void Net::TCPClientMgr::SetLogFile(Text::CStringNN logFile)
+void Net::TCPClientMgr::SetLogFile(Text::CStringNZ logFile)
 {
 	this->logWriter.Delete();
 	NEW_CLASSOPT(this->logWriter, IO::SMTCWriter(logFile));

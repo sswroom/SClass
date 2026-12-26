@@ -18,7 +18,7 @@
 
 #define LINECHARCNT 77
 
-UIntOS Net::Email::EmailMessage::GetHeaderIndex(Text::CStringNN name)
+UIntOS Net::Email::EmailMessage::GetHeaderIndex(Text::CStringNZ name)
 {
 	NN<Text::String> header;
 	Data::ArrayIterator<NN<Text::String>> it = this->headerList.Iterator();
@@ -35,7 +35,7 @@ UIntOS Net::Email::EmailMessage::GetHeaderIndex(Text::CStringNN name)
 	return INVALID_INDEX;
 }
 
-Bool Net::Email::EmailMessage::SetHeader(Text::CStringNN name, Text::CStringNN val)
+Bool Net::Email::EmailMessage::SetHeader(Text::CStringNZ name, Text::CStringNZ val)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(name);
@@ -55,7 +55,7 @@ Bool Net::Email::EmailMessage::SetHeader(Text::CStringNN name, Text::CStringNN v
 	return true;
 }
 
-Bool Net::Email::EmailMessage::AppendUTF8Header(NN<Text::StringBuilderUTF8> sb, Text::CStringNN val)
+Bool Net::Email::EmailMessage::AppendUTF8Header(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ val)
 {
 	Text::TextBinEnc::Base64Enc b64;
 	sb->AppendC(UTF8STRC("=?UTF-8?B?"));
@@ -64,7 +64,7 @@ Bool Net::Email::EmailMessage::AppendUTF8Header(NN<Text::StringBuilderUTF8> sb, 
 	return true;
 }
 
-void Net::Email::EmailMessage::GenMultipart(NN<IO::Stream> stm, Text::CStringNN boundary)
+void Net::Email::EmailMessage::GenMultipart(NN<IO::Stream> stm, Text::CStringNZ boundary)
 {
 	UnsafeArray<UInt8> content;
 	if (!this->content.SetTo(content))
@@ -83,7 +83,7 @@ void Net::Email::EmailMessage::GenMultipart(NN<IO::Stream> stm, Text::CStringNN 
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	NN<Attachment> att;
-	Text::CStringNN mime;
+	Text::CStringZ mime;
 	UIntOS k;
 	Data::ArrayIterator<NN<Attachment>> it = this->attachments.Iterator();
 	while (it.HasNext())
@@ -322,9 +322,9 @@ Net::Email::EmailMessage::~EmailMessage()
 	this->signKey.Delete();
 }
 
-Bool Net::Email::EmailMessage::SetSubject(Text::CStringNN subject)
+Bool Net::Email::EmailMessage::SetSubject(Text::CStringNZ subject)
 {
-	if (Text::StringTool::IsNonASCII(subject.v))
+	if (Text::StringTool::IsNonASCII(subject))
 	{
 		Text::StringBuilderUTF8 sb;
 		this->AppendUTF8Header(sb, subject);
@@ -337,7 +337,7 @@ Bool Net::Email::EmailMessage::SetSubject(Text::CStringNN subject)
 	return true;
 }
 
-Bool Net::Email::EmailMessage::SetContent(Text::CStringNN content, Text::CStringNN contentType)
+Bool Net::Email::EmailMessage::SetContent(Text::CStringNZ content, Text::CStringNZ contentType)
 {
 	UnsafeArray<UInt8> contentBuff;
 	OPTSTR_DEL(this->contentType);
@@ -367,7 +367,7 @@ Bool Net::Email::EmailMessage::SetSentDate(Data::Timestamp ts)
 	return this->SetHeader(CSTR("Date"), CSTRZP(sbuff, sptr));
 }
 
-Bool Net::Email::EmailMessage::SetMessageId(Text::CStringNN msgId)
+Bool Net::Email::EmailMessage::SetMessageId(Text::CStringNZ msgId)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendUTF8Char('<');
@@ -376,7 +376,7 @@ Bool Net::Email::EmailMessage::SetMessageId(Text::CStringNN msgId)
 	return this->SetHeader(CSTR("Message-ID"), sb.ToCString());
 }
 
-void Net::Email::EmailMessage::AddCustomHeader(Text::CStringNN name, Text::CStringNN value)
+void Net::Email::EmailMessage::AddCustomHeader(Text::CStringNZ name, Text::CStringNZ value)
 {
 	if (Text::StringTool::IsNonASCII(value.v))
 	{
@@ -393,7 +393,7 @@ void Net::Email::EmailMessage::AddCustomHeader(Text::CStringNN name, Text::CStri
 Bool Net::Email::EmailMessage::SetFrom(Text::CString name, Text::CStringNZ addr)
 {
 	Text::StringBuilderUTF8 sb;
-	Text::CStringNN nnname;
+	Text::CStringZ nnname;
 	if (name.SetTo(nnname) && nnname.leng > 0)
 	{
 		if (Text::StringTool::IsNonASCII(nnname.v))
@@ -427,7 +427,7 @@ Bool Net::Email::EmailMessage::AddTo(Text::CString name, Text::CStringNZ addr)
 		sb.Append(s->ToCString().Substring(4));
 		sb.AppendC(UTF8STRC(", "));
 	}
-	Text::CStringNN nnname;
+	Text::CStringZ nnname;
 	if (name.SetTo(nnname) && nnname.leng > 0)
 	{
 		if (Text::StringTool::IsNonASCII(nnname.v))
@@ -450,7 +450,7 @@ Bool Net::Email::EmailMessage::AddTo(Text::CString name, Text::CStringNZ addr)
 	return true;
 }
 
-Bool Net::Email::EmailMessage::AddToList(Text::CStringNN addrs)
+Bool Net::Email::EmailMessage::AddToList(Text::CStringNZ addrs)
 {
 	Bool succ;
 	UIntOS i;
@@ -486,7 +486,7 @@ Bool Net::Email::EmailMessage::AddCc(Text::CString name, Text::CStringNZ addr)
 		sb.AppendC(s->v + 4, s->leng - 4);
 		sb.AppendC(UTF8STRC(", "));
 	}
-	Text::CStringNN nnname;
+	Text::CStringZ nnname;
 	if (name.SetTo(nnname) && nnname.leng > 0)
 	{
 		if (Text::StringTool::IsNonASCII(nnname.v))
@@ -509,7 +509,7 @@ Bool Net::Email::EmailMessage::AddCc(Text::CString name, Text::CStringNZ addr)
 	return true;
 }
 
-Bool Net::Email::EmailMessage::AddCcList(Text::CStringNN addrs)
+Bool Net::Email::EmailMessage::AddCcList(Text::CStringNZ addrs)
 {
 	Bool succ;
 	UIntOS i;
@@ -535,13 +535,13 @@ Bool Net::Email::EmailMessage::AddCcList(Text::CStringNN addrs)
 	return succ;
 }
 
-Bool Net::Email::EmailMessage::AddBcc(Text::CStringNN addr)
+Bool Net::Email::EmailMessage::AddBcc(Text::CStringNZ addr)
 {
 	this->recpList.Add(EmailAddressCreate(RecipientType::Bcc, nullptr, addr));
 	return true;
 }
 
-Bool Net::Email::EmailMessage::AddBccList(Text::CStringNN addrs)
+Bool Net::Email::EmailMessage::AddBccList(Text::CStringNZ addrs)
 {
 	Bool succ;
 	UIntOS i;
@@ -567,7 +567,7 @@ Bool Net::Email::EmailMessage::AddBccList(Text::CStringNN addrs)
 	return succ;
 }
 
-Optional<Net::Email::EmailMessage::Attachment> Net::Email::EmailMessage::AddAttachment(Text::CStringNN fileName)
+Optional<Net::Email::EmailMessage::Attachment> Net::Email::EmailMessage::AddAttachment(Text::CStringNZ fileName)
 {
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
@@ -601,7 +601,7 @@ Optional<Net::Email::EmailMessage::Attachment> Net::Email::EmailMessage::AddAtta
 	return attachment;
 }
 
-NN<Net::Email::EmailMessage::Attachment> Net::Email::EmailMessage::AddAttachment(UnsafeArray<const UInt8> content, UIntOS contentLen, Text::CStringNN fileName)
+NN<Net::Email::EmailMessage::Attachment> Net::Email::EmailMessage::AddAttachment(UnsafeArray<const UInt8> content, UIntOS contentLen, Text::CStringNZ fileName)
 {
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
@@ -860,7 +860,7 @@ Bool Net::Email::EmailMessage::WriteToStream(NN<IO::Stream> stm)
 	return true;
 }
 
-Bool Net::Email::EmailMessage::GenerateMessageID(NN<Text::StringBuilderUTF8> sb, Text::CStringNN mailFrom)
+Bool Net::Email::EmailMessage::GenerateMessageID(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ mailFrom)
 {
 	sb->AppendHex64((UInt64)Data::DateTimeUtil::GetCurrTimeMillis());
 	sb->AppendUTF8Char('.');

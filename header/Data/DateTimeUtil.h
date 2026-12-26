@@ -52,8 +52,8 @@ namespace Data
 		static Int8 localTzQhr;
 		static Bool localTzValid;
 
-		static Bool DateValueSetDate(NN<Data::DateTimeUtil::DateValue> t, UnsafeArray<Text::PString> dateStrs, DateOrder dateOrder);
-		static Bool TimeValueSetTime(NN<Data::DateTimeUtil::TimeValue> t, UnsafeArray<Text::PString> timeStrs, OutParam<UInt32> nanosec);
+		static Bool DateValueSetDate(NN<Data::DateTimeUtil::DateValue> t, UnsafeArray<Text::CStringNZ> dateStrs, DateOrder dateOrder);
+		static Bool TimeValueSetTime(NN<Data::DateTimeUtil::TimeValue> t, UnsafeArray<Text::CStringNZ> timeStrs, OutParam<UInt32> nanosec);
 	public:
 		static Int64 Date2TotalDays(Int32 year, Int32 month, Int32 day);
 		static Int64 DateValue2TotalDays(NN<const DateValue> d);
@@ -66,13 +66,13 @@ namespace Data
 		static Weekday Ticks2Weekday(Int64 ticks, Int8 tzQhr);
 		static Weekday Instant2Weekday(Data::TimeInstant inst, Int8 tzQhr);
 		static UnsafeArray<UTF8Char> ToString(UnsafeArray<UTF8Char> sbuff, NN<const TimeValue> tval, Int8 tzQhr, UInt32 nanosec, UnsafeArray<const UTF8Char> pattern);
-		static Bool String2TimeValue(Text::CStringNN dateStr, NN<TimeValue> tval, Int8 defTzQhr, OutParam<Int8> outTzQhr, OutParam<UInt32> nanosec);
-		static Bool String2TimeValue(Text::CStringNN dateStr, NN<TimeValue> tval, Int8 defTzQhr, DateOrder dateOrder, OutParam<Int8> outTzQhr, OutParam<UInt32> nanosec);
+		static Bool String2TimeValue(Text::CStringNZ dateStr, NN<TimeValue> tval, Int8 defTzQhr, OutParam<Int8> outTzQhr, OutParam<UInt32> nanosec);
+		static Bool String2TimeValue(Text::CStringNZ dateStr, NN<TimeValue> tval, Int8 defTzQhr, DateOrder dateOrder, OutParam<Int8> outTzQhr, OutParam<UInt32> nanosec);
 		static Bool TimeValueFromYMDHMS(Int64 ymdhms, NN<TimeValue> tval);
 
 		static Bool IsYearLeap(IntOS year);
-		static Int32 ParseYearStr(Text::CStringNN year);
-		static UInt8 ParseMonthStr(Text::CStringNN month);
+		static Int32 ParseYearStr(Text::CStringNZ year);
+		static UInt8 ParseMonthStr(Text::CStringNZ month);
 		static UnsafeArray<UTF8Char> DispYear(UnsafeArray<UTF8Char> buff, Int32 year);
 		static Int32 DispYearI32(Int32 year);
 		static Double MS2Days(Int64 ms);
@@ -88,8 +88,8 @@ namespace Data
 		static Int64 SYSTEMTIME2Ticks(const void *sysTime);
 		static void Ticks2SYSTEMTIME(void *sysTime, Int64 ticks);
 		static Bool SetAsComputerTime(Int64 secs, UInt32 nanosec);
-		static Weekday WeekdayParse(Text::CStringNN weekday);
-		static Text::CStringNN WeekdayGetName(Weekday wd);
+		static Weekday WeekdayParse(Text::CStringNZ weekday);
+		static Text::CStringZ WeekdayGetName(Weekday wd);
 	};
 }
 #endif

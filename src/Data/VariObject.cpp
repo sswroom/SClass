@@ -48,7 +48,7 @@ NN<Data::Class> Data::VariObject::CreateClass() const
 	UIntOS j = keys->GetCount();
 	while (i < j)
 	{
-		currPos += (IntOS)cls->AddField(Text::CStringNN::FromPtr(keys->GetItem(i).Or(U8STR(""))), currPos, values->GetItem(i)->GetItemType(), false);
+		currPos += (IntOS)cls->AddField(Text::CStringZ::FromPtr(keys->GetItem(i).Or(U8STR(""))), currPos, values->GetItem(i)->GetItemType(), false);
 		i++;
 	}
 	return cls;

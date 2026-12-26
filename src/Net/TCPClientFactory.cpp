@@ -48,7 +48,7 @@ Text::CString Net::TCPClientFactory::GetProxyPwd() const
 	return this->proxyPwd;
 }
 
-NN<Net::TCPClient> Net::TCPClientFactory::Create(Text::CStringNN name, UInt16 port, Data::Duration timeout)
+NN<Net::TCPClient> Net::TCPClientFactory::Create(Text::CStringNZ name, UInt16 port, Data::Duration timeout)
 {
 	NN<TCPClient> cli;
 	Text::CStringZ proxyHost;

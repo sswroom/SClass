@@ -15,7 +15,7 @@ Net::WebServer::WebServiceHandler::~WebServiceHandler()
 	}
 }
 
-Bool Net::WebServer::WebServiceHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::WebServiceHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	Optional<Net::WebServer::WebServiceHandler::ServiceInfo> service;
 	NN<Net::WebServer::WebServiceHandler::ServiceInfo> nnservice;
@@ -42,8 +42,8 @@ Bool Net::WebServer::WebServiceHandler::ProcessRequest(NN<Net::WebServer::WebReq
 				{
 					sb.AppendC(UTF8STRC(", "));
 				}
-				Text::CStringNN name = Net::WebUtil::RequestMethodGetName((Net::WebUtil::RequestMethod)nnservice->funcs.GetKey(i));
-				sb.AppendC(name.v, name.leng);
+				Text::CStringZ name = Net::WebUtil::RequestMethodGetName((Net::WebUtil::RequestMethod)nnservice->funcs.GetKey(i));
+				sb.Append(name);
 				i++;
 			}
 			return this->ResponseAllowOptions(req, resp, 86400, sb.ToCString());
@@ -65,7 +65,7 @@ Bool Net::WebServer::WebServiceHandler::ProcessRequest(NN<Net::WebServer::WebReq
 					sb.AppendC(UTF8STRC(", "));
 				}
 				Text::CStringZ name = Net::WebUtil::RequestMethodGetName((Net::WebUtil::RequestMethod)nnservice->funcs.GetKey(i));
-				sb.AppendC(name.v, name.leng);
+				sb.Append(name);
 				i++;
 			}
 			resp->AddHeader(CSTR("Allow"), sb.ToCString());

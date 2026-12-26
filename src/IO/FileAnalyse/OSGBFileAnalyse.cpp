@@ -35,7 +35,7 @@ namespace
 			return this->position;
 		}
 
-		Bool SkipBytes(UIntOS size, Text::CStringNN name, Text::CStringNN value)
+		Bool SkipBytes(UIntOS size, Text::CStringNZ name, Text::CStringNZ value)
 		{
 			if (this->position > this->end || size > this->end - this->position)
 				return false;
@@ -44,7 +44,7 @@ namespace
 			return true;
 		}
 
-		Bool ReadUInt32(Text::CStringNN name, UInt32 &value)
+		Bool ReadUInt32(Text::CStringNZ name, UInt32 &value)
 		{
 			UInt8 buff[4];
 			UInt64 fieldOfst = this->position;
@@ -55,19 +55,19 @@ namespace
 			return true;
 		}
 
-		Bool ReadEnum(Text::CStringNN name, const Text::CStringNN *valueNames, UIntOS valueNameCount, UInt32 &value, UInt32 firstValue = 0)
+		Bool ReadEnum(Text::CStringNZ name, const Text::CStringNZ *valueNames, UIntOS valueNameCount, UInt32 &value, UInt32 firstValue = 0)
 		{
 			UInt64 fieldOfst = this->position;
 			UInt8 buff[4];
 			if (!this->ReadBytes(4, buff))
 				return false;
 			value = ReadLUInt32(buff);
-			Text::CString valueName = value >= firstValue && (UInt64)value - firstValue < valueNameCount ? valueNames[value - firstValue] : CSTR("Unknown");
+			Text::CStringOptNZ valueName = value >= firstValue && (UInt64)value - firstValue < valueNameCount ? valueNames[value - firstValue] : CSTR("Unknown");
 			this->frame->AddUIntName((UIntOS)(fieldOfst - this->frameStart), 4, name, value, valueName);
 			return true;
 		}
 
-		Bool ReadBool(Text::CStringNN name, Bool &value)
+		Bool ReadBool(Text::CStringNZ name, Bool &value)
 		{
 			UInt8 buff[1];
 			UInt64 fieldOfst = this->position;
@@ -78,7 +78,7 @@ namespace
 			return true;
 		}
 
-		Bool ReadString(Text::CStringNN name)
+		Bool ReadString(Text::CStringNZ name)
 		{
 			UInt32 size;
 			UInt8 lengthBuff[4];
@@ -104,7 +104,7 @@ namespace
 			return true;
 		}
 
-		Bool ReadFloat(Text::CStringNN name, UIntOS size)
+		Bool ReadFloat(Text::CStringNZ name, UIntOS size)
 		{
 			UInt8 buff[8];
 			UInt64 fieldOfst = this->position;
@@ -119,7 +119,7 @@ namespace
 			return true;
 		}
 
-		Bool ReadObjectReference(Text::CStringNN name)
+		Bool ReadObjectReference(Text::CStringNZ name)
 		{
 			Bool hasObject;
 			if (!this->ReadBool(name, hasObject))
@@ -130,7 +130,7 @@ namespace
 
 	static Bool ReadObjectFields(OSGBSceneFieldReader &reader)
 	{
-		Text::CStringNN dataVarianceNames[3] = {CSTR("STATIC"), CSTR("DYNAMIC"), CSTR("UNSPECIFIED")};
+		Text::CStringNZ dataVarianceNames[3] = {CSTR("STATIC"), CSTR("DYNAMIC"), CSTR("UNSPECIFIED")};
 		UInt32 value;
 		if (!reader.ReadString(CSTR("Name")) ||
 			!reader.ReadEnum(CSTR("Data Variance"), dataVarianceNames, 3, value))
@@ -170,8 +170,8 @@ namespace
 
 	static Bool ReadPagedLODFields(OSGBSceneFieldReader &reader)
 	{
-		Text::CStringNN centerModeNames[3] = {CSTR("USE_BOUNDING_SPHERE_CENTER"), CSTR("USER_DEFINED_CENTER"), CSTR("UNION_OF_BOUNDING_SPHERE_AND_USER_DEFINED")};
-		Text::CStringNN rangeModeNames[2] = {CSTR("DISTANCE_FROM_EYE_POINT"), CSTR("PIXEL_SIZE_ON_SCREEN")};
+		Text::CStringNZ centerModeNames[3] = {CSTR("USE_BOUNDING_SPHERE_CENTER"), CSTR("USER_DEFINED_CENTER"), CSTR("UNION_OF_BOUNDING_SPHERE_AND_USER_DEFINED")};
+		Text::CStringNZ rangeModeNames[2] = {CSTR("DISTANCE_FROM_EYE_POINT"), CSTR("PIXEL_SIZE_ON_SCREEN")};
 		UInt32 value;
 		Bool present;
 		if (!reader.ReadEnum(CSTR("Center Mode"), centerModeNames, 3, value))
@@ -380,7 +380,7 @@ namespace
 			if (count > 0)
 				return true;
 		}
-		Text::CStringNN renderBinModeNames[5] = {CSTR("INHERIT_RENDERBIN_DETAILS"), CSTR("USE_RENDERBIN_DETAILS"), CSTR("OVERRIDE_RENDERBIN_DETAILS"), CSTR("PROTECTED_RENDERBIN_DETAILS"), CSTR("OVERRIDE_PROTECTED_RENDERBIN_DETAILS")};
+		Text::CStringNZ renderBinModeNames[5] = {CSTR("INHERIT_RENDERBIN_DETAILS"), CSTR("USE_RENDERBIN_DETAILS"), CSTR("OVERRIDE_RENDERBIN_DETAILS"), CSTR("PROTECTED_RENDERBIN_DETAILS"), CSTR("OVERRIDE_PROTECTED_RENDERBIN_DETAILS")};
 		UInt32 value;
 		if (!reader.ReadUInt32(CSTR("Rendering Hint"), value) ||
 			!reader.ReadEnum(CSTR("Render Bin Mode"), renderBinModeNames, 5, value) ||
@@ -393,7 +393,7 @@ namespace
 		return true;
 	}
 
-	static Bool ReadMaterialValues(OSGBSceneFieldReader &reader, Text::CStringNN name, UIntOS componentCount)
+	static Bool ReadMaterialValues(OSGBSceneFieldReader &reader, Text::CStringNZ name, UIntOS componentCount)
 	{
 		Bool present;
 		if (!reader.ReadBool(name, present))
@@ -421,7 +421,7 @@ namespace
 
 	static Bool ReadMaterialFields(OSGBSceneFieldReader &reader)
 	{
-		Text::CStringNN colorModeNames[6] = {CSTR("AMBIENT"), CSTR("DIFFUSE"), CSTR("SPECULAR"), CSTR("EMISSION"), CSTR("AMBIENT_AND_DIFFUSE"), CSTR("OFF")};
+		Text::CStringNZ colorModeNames[6] = {CSTR("AMBIENT"), CSTR("DIFFUSE"), CSTR("SPECULAR"), CSTR("EMISSION"), CSTR("AMBIENT_AND_DIFFUSE"), CSTR("OFF")};
 		UInt32 value;
 		if (!reader.ReadObjectReference(CSTR("Update Callback")) ||
 			!reader.ReadObjectReference(CSTR("Event Callback")) ||
@@ -538,8 +538,8 @@ namespace
 
 	static Bool ReadTexture2DFields(OSGBSceneFieldReader &reader)
 	{
-		Text::CStringNN writeHintNames[3] = {CSTR("NO_PREFERENCE"), CSTR("STORE_INLINE"), CSTR("EXTERNAL_FILE")};
-		Text::CStringNN imageDecisionNames[4] = {CSTR("INLINE_DATA"), CSTR("INLINE_FILE"), CSTR("EXTERNAL"), CSTR("WRITE_OUT")};
+		Text::CStringNZ writeHintNames[3] = {CSTR("NO_PREFERENCE"), CSTR("STORE_INLINE"), CSTR("EXTERNAL_FILE")};
+		Text::CStringNZ imageDecisionNames[4] = {CSTR("INLINE_DATA"), CSTR("INLINE_FILE"), CSTR("EXTERNAL"), CSTR("WRITE_OUT")};
 		Bool hasImage;
 		UInt32 value;
 		if (!reader.ReadObjectReference(CSTR("Update Callback")) ||
@@ -596,7 +596,7 @@ namespace
 			default:
 				return false;
 			}
-			Text::CStringNN imageDataVarianceNames[3] = {CSTR("STATIC"), CSTR("DYNAMIC"), CSTR("UNSPECIFIED")};
+			Text::CStringNZ imageDataVarianceNames[3] = {CSTR("STATIC"), CSTR("DYNAMIC"), CSTR("UNSPECIFIED")};
 			if (!reader.ReadString(CSTR("Image Name")) ||
 				!reader.ReadEnum(CSTR("Image Data Variance"), imageDataVarianceNames, 3, value) ||
 				!reader.ReadObjectReference(CSTR("Image User Data Container")))
@@ -610,7 +610,7 @@ namespace
 	{
 		Bool present;
 		UInt32 value;
-		Text::CStringNN renderBinModeNames[5] = {CSTR("INHERIT_RENDERBIN_DETAILS"), CSTR("USE_RENDERBIN_DETAILS"), CSTR("OVERRIDE_RENDERBIN_DETAILS"), CSTR("PROTECTED_RENDERBIN_DETAILS"), CSTR("OVERRIDE_PROTECTED_RENDERBIN_DETAILS")};
+		Text::CStringNZ renderBinModeNames[5] = {CSTR("INHERIT_RENDERBIN_DETAILS"), CSTR("USE_RENDERBIN_DETAILS"), CSTR("OVERRIDE_RENDERBIN_DETAILS"), CSTR("PROTECTED_RENDERBIN_DETAILS"), CSTR("OVERRIDE_PROTECTED_RENDERBIN_DETAILS")};
 		if (!reader.ReadUInt32(CSTR("Containing StateSet: Texture Attribute Value"), value) ||
 			!reader.ReadBool(CSTR("Containing StateSet: Uniform List Present"), present))
 			return false;
@@ -653,7 +653,7 @@ namespace
 			!reader.ReadObjectReference(CSTR("Containing Drawable: Draw Callback")))
 			return false;
 
-		Text::CStringNN primitiveTypeNames[5] = {CSTR("DrawArrays"), CSTR("DrawArrayLengths"), CSTR("DrawElementsUByte"), CSTR("DrawElementsUShort"), CSTR("DrawElementsUInt")};
+		Text::CStringNZ primitiveTypeNames[5] = {CSTR("DrawArrays"), CSTR("DrawArrayLengths"), CSTR("DrawElementsUByte"), CSTR("DrawElementsUShort"), CSTR("DrawElementsUInt")};
 		UInt32 primitiveCount;
 		if (!reader.ReadUInt32(CSTR("Containing Geometry: Primitive Set Count"), primitiveCount) || primitiveCount > 4096)
 			return false;
@@ -708,7 +708,7 @@ namespace
 
 		UInt32 seenArrayIDs[256];
 		UIntOS seenArrayCount = 0;
-		Text::CStringNN arrayTypeNames[32] = {
+		Text::CStringNZ arrayTypeNames[32] = {
 			CSTR("ByteArray"), CSTR("UByteArray"), CSTR("ShortArray"), CSTR("UShortArray"),
 			CSTR("IntArray"), CSTR("UIntArray"), CSTR("FloatArray"), CSTR("DoubleArray"),
 			CSTR("Vec2bArray"), CSTR("Vec3bArray"), CSTR("Vec4bArray"), CSTR("Vec4ubArray"),
@@ -719,7 +719,7 @@ namespace
 			CSTR("Vec4iArray"), CSTR("Vec2uiArray"), CSTR("Vec3uiArray"), CSTR("Vec4uiArray")
 		};
 		const UInt8 arrayItemSizes[32] = {1, 1, 2, 2, 4, 4, 4, 8, 2, 3, 4, 4, 4, 6, 8, 8, 12, 16, 16, 24, 32, 2, 3, 4, 6, 8, 8, 12, 16, 8, 12, 16};
-		auto readArray = [&](Text::CStringNN arrayName) -> Bool
+		auto readArray = [&](Text::CStringNZ arrayName) -> Bool
 		{
 			UInt32 arrayID;
 			if (!reader.ReadUInt32(CSTR("Containing Geometry: Array ID"), arrayID))
@@ -744,7 +744,7 @@ namespace
 				return false;
 			return true;
 		};
-		auto readArrayData = [&](Text::CStringNN name) -> Bool
+		auto readArrayData = [&](Text::CStringNZ name) -> Bool
 		{
 			Bool hasArray;
 			UInt32 value;
@@ -759,7 +759,7 @@ namespace
 			return reader.ReadUInt32(CSTR("Containing Geometry: Array Binding"), value) &&
 				reader.ReadUInt32(CSTR("Containing Geometry: Array Normalize"), value);
 		};
-		Text::CStringNN arrayFields[5] = {CSTR("Containing Geometry: Vertex Array Data"), CSTR("Containing Geometry: Normal Array Data"), CSTR("Containing Geometry: Color Array Data"), CSTR("Containing Geometry: Secondary Color Array Data"), CSTR("Containing Geometry: Fog Coordinate Array Data")};
+		Text::CStringNZ arrayFields[5] = {CSTR("Containing Geometry: Vertex Array Data"), CSTR("Containing Geometry: Normal Array Data"), CSTR("Containing Geometry: Color Array Data"), CSTR("Containing Geometry: Secondary Color Array Data"), CSTR("Containing Geometry: Fog Coordinate Array Data")};
 		i = 0;
 		while (i < 5)
 		{
@@ -793,7 +793,7 @@ namespace
 	}
 }
 
-Text::CStringNN IO::FileAnalyse::OSGBFileAnalyse::ContentTypeGetName(UInt32 contentType, Bool isWrappedHeader)
+Text::CStringZ IO::FileAnalyse::OSGBFileAnalyse::ContentTypeGetName(UInt32 contentType, Bool isWrappedHeader)
 {
 	if (isWrappedHeader)
 	{
@@ -1135,9 +1135,9 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::OSGBFileAnalyse::GetFram
 		{
 			NN<SceneObject> obj = this->sceneObjects.GetItemNoCheck(index - 1);
 			NEW_CLASSNN(frame, IO::FileAnalyse::FrameDetail(obj->fileOfst, obj->dataSize));
-			frame->AddHeader(Text::CStringNN(obj->className, obj->nameSize));
+			frame->AddHeader(Text::CStringZ(obj->className, obj->nameSize));
 			frame->AddUInt(0, 4, CSTR("Class Name Length"), obj->nameSize);
-			frame->AddField(4, obj->nameSize, CSTR("Class Name"), Text::CStringNN(obj->className, obj->nameSize));
+			frame->AddField(4, obj->nameSize, CSTR("Class Name"), Text::CStringZ(obj->className, obj->nameSize));
 			frame->AddUInt(4 + obj->nameSize, 4, CSTR("Object ID"), obj->objectId);
 			UIntOS dataOfst = 8 + obj->nameSize;
 			NN<IO::StreamData> fd;
@@ -1215,7 +1215,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::OSGBFileAnalyse::GetFram
 				}
 				else if (decodedEnd < dataEnd)
 				{
-					Text::CStringNN remainderName = Text::StrEqualsC(obj->className, obj->nameSize, UTF8STRC("osg::Texture2D")) ?
+					Text::CStringZ remainderName = Text::StrEqualsC(obj->className, obj->nameSize, UTF8STRC("osg::Texture2D")) ?
 						CSTR("Following serialized scene data") : CSTR("Undecoded serialized data");
 					Text::CString remainderValue = Text::StrEqualsC(obj->className, obj->nameSize, UTF8STRC("osg::Texture2D")) ?
 						CSTR("Geometry or containing-scene fields after the texture object") : CSTR("Additional class-specific or nested OSG data");

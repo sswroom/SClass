@@ -36,12 +36,12 @@ Net::SocketFactory::~SocketFactory()
 	OPTSTR_DEL(this->forceDNS);
 }
 
-Bool Net::SocketFactory::AdapterSetHWAddr(Text::CStringNN adapterName, UnsafeArray<const UInt8> hwAddr)
+Bool Net::SocketFactory::AdapterSetHWAddr(Text::CStringNZ adapterName, UnsafeArray<const UInt8> hwAddr)
 {
 	return false;
 }
 
-Bool Net::SocketFactory::AdapterEnable(Text::CStringNN adapterName, Bool enable)
+Bool Net::SocketFactory::AdapterEnable(Text::CStringNZ adapterName, Bool enable)
 {
 	return false;
 }
@@ -53,7 +53,7 @@ Bool Net::SocketFactory::ReloadDNS()
 	return true;
 }
 
-Bool Net::SocketFactory::ForceDNSServer(Text::CStringNN ip)
+Bool Net::SocketFactory::ForceDNSServer(Text::CStringNZ ip)
 {
 	Net::SocketUtil::AddressInfo dnsAddr;
 	if (Net::SocketUtil::SetAddrInfo(dnsAddr, ip))

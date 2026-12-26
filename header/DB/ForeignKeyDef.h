@@ -21,14 +21,14 @@ namespace DB
 
 		static void FreeColMap(NN<ColMap> colMap);
 	public:
-		ForeignKeyDef(Text::CString name, Text::CString foreignSchema, Text::CStringNN foreignTable);
+		ForeignKeyDef(Text::CString name, Text::CString foreignSchema, Text::CStringNZ foreignTable);
 		ForeignKeyDef(Optional<Text::String> name, Optional<Text::String> foreignSchema, NN<Text::String> foreignTable);
 		~ForeignKeyDef();
 
 		Optional<Text::String> GetName() const;
 		Optional<Text::String> GetForeignSchema() const;
 		NN<Text::String> GetForeignTable() const;
-		void AddCol(Text::CStringNN localCol, Text::CStringNN foreignCol);
+		void AddCol(Text::CStringNZ localCol, Text::CStringNZ foreignCol);
 		void AddCol(NN<Text::String> localCol, NN<Text::String> foreignCol);
 		UIntOS GetColCnt() const;
 		Optional<ColMap> GetCol(UIntOS index) const;

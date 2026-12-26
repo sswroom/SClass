@@ -82,10 +82,10 @@ namespace Net
 		static UnsafeArray<UInt8> AppendLenencStrC(UnsafeArray<UInt8> buff, UnsafeArrayOpt<const UTF8Char> s, UIntOS len);
 		static MySQLType ColType2MySQLType(DB::DBUtil::ColType colType);
 		static DB::DBUtil::ColType MySQLType2ColType(MySQLType mysqlType);
-		static AuthenType AuthenTypeParse(Text::CStringNN name);
-		static Text::CStringNN AuthenTypeGetName(AuthenType authType);
-		static UIntOS BuildAuthen(UnsafeArray<UInt8> buff, AuthenType authType, const UInt8 *nonce, UIntOS nonceSize, Text::CStringNN password);
-		static Bool IsAxisAware(Text::CStringNN svrVer);
+		static AuthenType AuthenTypeParse(Text::CStringNZ name);
+		static Text::CStringZ AuthenTypeGetName(AuthenType authType);
+		static UIntOS BuildAuthen(UnsafeArray<UInt8> buff, AuthenType authType, const UInt8 *nonce, UIntOS nonceSize, Text::CStringNZ password);
+		static Bool IsAxisAware(Text::CStringNZ svrVer);
 	};
 }
 #endif

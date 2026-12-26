@@ -37,7 +37,7 @@ DB::CSVFile::CSVFile(NN<Text::String> fileName, UInt32 codePage) : DB::ReadingDB
 	this->tzQhr = Data::DateTimeUtil::GetLocalTzQhr();
 }
 
-DB::CSVFile::CSVFile(Text::CStringNN fileName, UInt32 codePage) : DB::ReadingDB(fileName), timeCols(4)
+DB::CSVFile::CSVFile(Text::CStringNZ fileName, UInt32 codePage) : DB::ReadingDB(fileName), timeCols(4)
 {
 	this->fileName = Text::String::New(fileName);
 	this->stm = nullptr;
@@ -87,7 +87,7 @@ UIntOS DB::CSVFile::QueryTableNames(Text::CString schemaName, NN<Data::ArrayList
 	return 1;
 }
 
-Optional<DB::DBReader> DB::CSVFile::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnName, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::CSVFile::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnName, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<IO::StreamData> fd;
 	NN<IO::SeekableStream> stm;
@@ -146,7 +146,7 @@ Optional<DB::DBReader> DB::CSVFile::QueryTableData(Text::CString schemaName, Tex
 	}
 }
 
-Optional<DB::TableDef> DB::CSVFile::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::CSVFile::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::DBReader> r;
 	if (this->QueryTableData(schemaName, tableName, nullptr, 0, 0, nullptr, nullptr).SetTo(r))
@@ -220,7 +220,7 @@ void DB::CSVFile::SetTimeCols(Data::DataArray<UIntOS> timeCols)
 	}
 }
 
-Optional<Data::TableData> DB::CSVFile::LoadAsTableData(Text::CStringNN fileName, UInt32 codePage, UIntOS indexCol, Data::DataArray<UIntOS> timeCols)
+Optional<Data::TableData> DB::CSVFile::LoadAsTableData(Text::CStringZ fileName, UInt32 codePage, UIntOS indexCol, Data::DataArray<UIntOS> timeCols)
 {
 	if (IO::Path::GetPathType(fileName) != IO::Path::PathType::File)
 		return nullptr;
@@ -343,7 +343,7 @@ DB::CSVReader::~CSVReader()
 	MemFreeArr(this->hdrs);
 }
 
-Text::CStringNN DB::CSVReader::GetClassName() const
+Text::CStringZ DB::CSVReader::GetClassName() const
 {
 	return CSTR("CSVReader");
 }
@@ -1010,7 +1010,7 @@ Bool DB::CSVReader::GetVariItem(UIntOS colIndex, NN<Data::VariItem> item)
 	{
 		if (cols[colIndex].colType == DB::DBUtil::CT_DateTimeTZ)
 		{
-			item->SetDate(Data::Timestamp::FromStr(Text::CStringNN::FromPtr(ptr), Data::DateTimeUtil::GetLocalTzQhr()));
+			item->SetDate(Data::Timestamp::FromStr(Text::CStringZ::FromPtr(ptr), Data::DateTimeUtil::GetLocalTzQhr()));
 		}
 		else
 		{
@@ -1058,7 +1058,7 @@ Bool DB::CSVReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef)
 	return true;
 }
 
-NN<Data::VariItem> DB::CSVReader::GetNewItem(Text::CStringNN name)
+NN<Data::VariItem> DB::CSVReader::GetNewItem(Text::CStringNZ name)
 {
 	UIntOS i = this->nHdr;
 	while (i-- > 0)

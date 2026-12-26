@@ -32,7 +32,7 @@ namespace Net
 			static UInt32 __stdcall CheckThread(AnyType userObj);
 			Int64 GetSessId(NN<Net::WebServer::WebRequest> req);
 		public:
-			MemoryWebSessionManager(Text::CStringNN path, SessionHandler delHdlr, AnyType delHdlrObj, Int32 chkInterval, SessionHandler chkHdlr, AnyType chkHdlrObj, Text::CString cookieName);
+			MemoryWebSessionManager(Text::CStringNZ path, SessionHandler delHdlr, AnyType delHdlrObj, Int32 chkInterval, SessionHandler chkHdlr, AnyType chkHdlrObj, Text::CString cookieName);
 			virtual ~MemoryWebSessionManager();
 
 			virtual Optional<WebSession> GetSession(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp);

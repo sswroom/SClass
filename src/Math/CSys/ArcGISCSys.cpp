@@ -5664,16 +5664,16 @@ Math::CSys::ArcGISCSys::ArcGISCSys()
 	UIntOS j = sizeof(projList) / sizeof(projList[0]);
 	while (i < j)
 	{
-		if (this->projMap.GetC(Text::CStringNN(projList[i].name, projList[i].nameLen)).IsNull())
-			this->projMap.PutC(Text::CStringNN(projList[i].name, projList[i].nameLen), projList[i]);
+		if (this->projMap.GetC(Text::CStringZ(projList[i].name, projList[i].nameLen)).IsNull())
+			this->projMap.PutC(Text::CStringZ(projList[i].name, projList[i].nameLen), projList[i]);
 		i++;
 	}
 	i = 0;
 	j = sizeof(geogList) / sizeof(geogList[0]);
 	while (i < j)
 	{
-		if (this->geogMap.GetC(Text::CStringNN(geogList[i].name, geogList[i].nameLen)).IsNull())
-			this->geogMap.PutC(Text::CStringNN(geogList[i].name, geogList[i].nameLen), geogList[i]);
+		if (this->geogMap.GetC(Text::CStringZ(geogList[i].name, geogList[i].nameLen)).IsNull())
+			this->geogMap.PutC(Text::CStringZ(geogList[i].name, geogList[i].nameLen), geogList[i]);
 		i++;
 	}
 }
@@ -5682,7 +5682,7 @@ Math::CSys::ArcGISCSys::~ArcGISCSys()
 {
 }
 	
-UInt32 Math::CSys::ArcGISCSys::GuessSRIDGeog(Text::CStringNN name)
+UInt32 Math::CSys::ArcGISCSys::GuessSRIDGeog(Text::CStringNZ name)
 {
 	NN<CSysInfo> csys;
 	if (this->geogMap.GetC(name).SetTo(csys))
@@ -5690,7 +5690,7 @@ UInt32 Math::CSys::ArcGISCSys::GuessSRIDGeog(Text::CStringNN name)
 	return 0;
 }
 
-UInt32 Math::CSys::ArcGISCSys::GuessSRIDProj(Text::CStringNN name)
+UInt32 Math::CSys::ArcGISCSys::GuessSRIDProj(Text::CStringNZ name)
 {
 	NN<CSysInfo> csys;
 	if (this->projMap.GetC(name).SetTo(csys))

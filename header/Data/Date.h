@@ -33,7 +33,7 @@ namespace Data
 			this->dateVal = DateTimeUtil::Date2TotalDays(year, month, day);
 		}
 
-		Date(Text::CStringNN dateStr)
+		Date(Text::CStringNZ dateStr)
 		{
 			Data::DateTimeUtil::TimeValue tval;
 			UInt32 nanosec;

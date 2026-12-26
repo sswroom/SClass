@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Manage/HandleType.h"
 
-Text::CStringNN Manage::HandleTypeGetName(HandleType handleType)
+Text::CStringZ Manage::HandleTypeGetName(HandleType handleType)
 {
 	switch (handleType)
 	{

@@ -385,7 +385,7 @@ Bool DB::RedisClient::SetValue(Text::CStringNZ category, Text::CStringNZ name, T
 	return success;
 }
 
-Bool DB::RedisClient::RemoveValue(Text::CString category, Text::CStringNZ name)
+Bool DB::RedisClient::RemoveValue(Text::CStringOptNZ category, Text::CStringNZ name)
 {
 	return this->SetValue(category.OrEmpty(), name, nullptr);
 }
@@ -459,9 +459,9 @@ UIntOS DB::RedisClient::GetKeys(Text::CStringNZ category, NN<Data::ArrayListStri
 	return lastKeyList.GetCount();
 }
 
-UIntOS DB::RedisClient::GetCount(Text::CString category) const
+UIntOS DB::RedisClient::GetCount(Text::CStringOptNZ category) const
 {
-	Text::CStringNN categoryNN;
+	Text::CStringNZ categoryNN;
 	if (!category.SetTo(categoryNN) || category.leng == 0)
 	{
 		return this->keyList.GetCount();
@@ -474,9 +474,9 @@ UIntOS DB::RedisClient::GetCount(Text::CString category) const
 	return count;
 }
 
-Optional<Text::String> DB::RedisClient::GetKey(Text::CString category, UIntOS index) const
+Optional<Text::String> DB::RedisClient::GetKey(Text::CStringOptNZ category, UIntOS index) const
 {
-	Text::CStringNN categoryNN;
+	Text::CStringNZ categoryNN;
 	if (!category.SetTo(categoryNN) || category.leng == 0)
 	{
 		return this->keyList.GetItem(index);
@@ -498,9 +498,9 @@ Optional<Text::String> DB::RedisClient::GetKey(Text::CString category, UIntOS in
 	return ret;
 }
 
-Bool DB::RedisClient::HasCategory(Text::CString category) const
+Bool DB::RedisClient::HasCategory(Text::CStringOptNZ category) const
 {
-	Text::CStringNN categoryNN;
+	Text::CStringNZ categoryNN;
 	if (!category.SetTo(categoryNN))
 		return true;
 	if (categoryNN.leng == 0)

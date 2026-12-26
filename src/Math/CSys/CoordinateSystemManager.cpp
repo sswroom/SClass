@@ -165,49 +165,49 @@ Math::CSys::CoordinateSystemManager::DatumInfo Math::CSys::CoordinateSystemManag
 
 Math::CSys::CoordinateSystemManager::GeographicCSysInfo Math::CSys::CoordinateSystemManager::csysList[] = {
 //	{"srid","geoName", datumName, eet},
-	{4001, UTF8STRC("AIRY_1830"), "AIRY_1830", Math::EarthEllipsoid::EET_AIRY1830},
-	{4002, UTF8STRC("AIRY_1830M"), "AIRY_1830", Math::EarthEllipsoid::EET_AIRY1830M},
-	{4600, UTF8STRC("Anguilla 1957"), "Anguilla_1957", Math::EarthEllipsoid::EET_CLARKE1880R},
-	{4601, UTF8STRC("Antigua 1943"), "Antigua_1943", Math::EarthEllipsoid::EET_CLARKE1880R},
-	{4214, UTF8STRC("Beijing 1954"), "Beijing_1954", Math::EarthEllipsoid::EET_KRASSOVSKY1940},
-	{4490, UTF8STRC("CGCS2000"), "CGCS2000", Math::EarthEllipsoid::EET_INTL1924},
-	{4602, UTF8STRC("Dominica 1945"), "Dominica_1945", Math::EarthEllipsoid::EET_CLARKE1880R},
-	{4603, UTF8STRC("Grenada 1953"), "Grenada_1953", Math::EarthEllipsoid::EET_CLARKE1880R},
-	{4739, UTF8STRC("HONGKONG"), "D_HONGKONG", Math::EarthEllipsoid::EET_INTL1924},
-	{4611, UTF8STRC("Hong Kong 1980"), "Hong_Kong_1980", Math::EarthEllipsoid::EET_INTL1924},
-	{4236, UTF8STRC("Hu Tzu Shan 1950"), "Hu_Tzu_Shan_1950", Math::EarthEllipsoid::EET_INTL1924},
-	{8428, UTF8STRC("Macau_2009"), "Macau_2009", Math::EarthEllipsoid::EET_INTL1924},
-	{4604, UTF8STRC("Montserrat 1958"), "Montserrat_1958", Math::EarthEllipsoid::EET_CLARKE1880R},
-	{4605, UTF8STRC("St. Kitts 1955"), "St_Kitts_1955", Math::EarthEllipsoid::EET_CLARKE1880R},
-	{4606, UTF8STRC("St. Lucia 1955"), "St_Lucia_1955", Math::EarthEllipsoid::EET_CLARKE1880R},
-	{4607, UTF8STRC("St. Vincent 1945"), "St_Vincent_1945", Math::EarthEllipsoid::EET_CLARKE1880R},
-	{3821, UTF8STRC("Taiwan_1967"), "Taiwan_1967", Math::EarthEllipsoid::EET_SAM1969},
-	{3824, UTF8STRC("Taiwan_1997"), "Taiwan_1997", Math::EarthEllipsoid::EET_GRS80},
-	{4326, UTF8STRC("WGS 84"), "WGS_1984", Math::EarthEllipsoid::EET_WGS84},
-	{4326, UTF8STRC("WGS_1984"), "WGS_1984", Math::EarthEllipsoid::EET_WGS84}
+	{4001, UTF8STRC("AIRY_1830"), UTF8STRC("AIRY_1830"), Math::EarthEllipsoid::EET_AIRY1830},
+	{4002, UTF8STRC("AIRY_1830M"), UTF8STRC("AIRY_1830"), Math::EarthEllipsoid::EET_AIRY1830M},
+	{4600, UTF8STRC("Anguilla 1957"), UTF8STRC("Anguilla_1957"), Math::EarthEllipsoid::EET_CLARKE1880R},
+	{4601, UTF8STRC("Antigua 1943"), UTF8STRC("Antigua_1943"), Math::EarthEllipsoid::EET_CLARKE1880R},
+	{4214, UTF8STRC("Beijing 1954"), UTF8STRC("Beijing_1954"), Math::EarthEllipsoid::EET_KRASSOVSKY1940},
+	{4490, UTF8STRC("CGCS2000"), UTF8STRC("CGCS2000"), Math::EarthEllipsoid::EET_INTL1924},
+	{4602, UTF8STRC("Dominica 1945"), UTF8STRC("Dominica_1945"), Math::EarthEllipsoid::EET_CLARKE1880R},
+	{4603, UTF8STRC("Grenada 1953"), UTF8STRC("Grenada_1953"), Math::EarthEllipsoid::EET_CLARKE1880R},
+	{4739, UTF8STRC("HONGKONG"), UTF8STRC("D_HONGKONG"), Math::EarthEllipsoid::EET_INTL1924},
+	{4611, UTF8STRC("Hong Kong 1980"), UTF8STRC("Hong_Kong_1980"), Math::EarthEllipsoid::EET_INTL1924},
+	{4236, UTF8STRC("Hu Tzu Shan 1950"), UTF8STRC("Hu_Tzu_Shan_1950"), Math::EarthEllipsoid::EET_INTL1924},
+	{8428, UTF8STRC("Macau_2009"), UTF8STRC("Macau_2009"), Math::EarthEllipsoid::EET_INTL1924},
+	{4604, UTF8STRC("Montserrat 1958"), UTF8STRC("Montserrat_1958"), Math::EarthEllipsoid::EET_CLARKE1880R},
+	{4605, UTF8STRC("St. Kitts 1955"), UTF8STRC("St_Kitts_1955"), Math::EarthEllipsoid::EET_CLARKE1880R},
+	{4606, UTF8STRC("St. Lucia 1955"), UTF8STRC("St_Lucia_1955"), Math::EarthEllipsoid::EET_CLARKE1880R},
+	{4607, UTF8STRC("St. Vincent 1945"), UTF8STRC("St_Vincent_1945"), Math::EarthEllipsoid::EET_CLARKE1880R},
+	{3821, UTF8STRC("Taiwan_1967"), UTF8STRC("Taiwan_1967"), Math::EarthEllipsoid::EET_SAM1969},
+	{3824, UTF8STRC("Taiwan_1997"), UTF8STRC("Taiwan_1997"), Math::EarthEllipsoid::EET_GRS80},
+	{4326, UTF8STRC("WGS 84"), UTF8STRC("WGS_1984"), Math::EarthEllipsoid::EET_WGS84},
+	{4326, UTF8STRC("WGS_1984"), UTF8STRC("WGS_1984"), Math::EarthEllipsoid::EET_WGS84}
 };
 
 Math::CSys::CoordinateSystemManager::ProjectedCSysInfo Math::CSys::CoordinateSystemManager::pcsysList[] = {
 //	{srid, projName, falseEasting, falseNorthing, centralMeridian, latitudeOfOrigin, scaleFactor, geoName};
-	{2000, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Anguilla 1957 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, "Anguilla 1957"},
-	{2001, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Antigua 1943 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, "Antigua 1943"},
-	{2435, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Beijing 1954 / 3-degree Gauss-Kruger CM 114E"), 500000, 0, 114, 0, 1, CoordinateSystem::UT_METRE, "Beijing 1954"},
-	{2002, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Dominica 1945 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, "Dominica 1945"},
-	{2003, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Grenada 1953 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, "Grenada 1953"},
-	{3407, CoordinateSystem::CoordinateSystemType::CassiniSoldner,    UTF8STRC("Hong Kong 1963 Grid System"), 132033.92, 62565.96, 114.178555555556, 22.3121333333333, 1, CoordinateSystem::UT_CLARKE_FOOT, "Hong Kong 1963"},
-	{2326, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Hong Kong 1980 Grid System"), 836694.05, 819069.80, 114.17855555555555555555555555556, 22.312133333333333333333333333333, 1, CoordinateSystem::UT_METRE, "Hong Kong 1980"},
-	{29900, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Irish National Grid"), 200000, 250000, -8, 53.5, 1.000035, CoordinateSystem::UT_METRE, "AIRY_1830M"},
-	{8432, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Macau Grid"), 20000.00, 20000.00, 113.53646944444444444444444444444, 22.21239722222222222222222222222222, 1, CoordinateSystem::UT_METRE, "Macau_2009"},
-	{2004, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Montserrat 1958 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, "Montserrat 1958"},
-	{2005, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("St. Kitts 1955 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, "St. Kitts 1955"},
-	{2006, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("St. Lucia 1955 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, "St. Lucia 1955"},
-	{2006, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("St. Vincent 45 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, "St. Vincent 1945"},
-	{3827, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Taiwan 1967 Grid Zone 119"), 250000.00, 0.00, 119.0, 0, 0.9999, CoordinateSystem::UT_METRE, "Taiwan_1967"},
-	{3828, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Taiwan 1967 Grid Zone 121"), 250000.00, 0.00, 121.0, 0, 0.9999, CoordinateSystem::UT_METRE, "Taiwan_1967"},
-	{3825, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Taiwan 1997 Grid Zone 119"), 250000.00, 0.00, 119.0, 0, 0.9999, CoordinateSystem::UT_METRE, "Taiwan_1997"},
-	{3826, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Taiwan 1997 Grid Zone 121"), 250000.00, 0.00, 121.0, 0, 0.9999, CoordinateSystem::UT_METRE, "Taiwan_1997"},
-	{0,    CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("UK National Grid"), 400000, -100000, -2, 49, 0.9996012717, CoordinateSystem::UT_METRE, "AIRY_1830"},
-	{3857, CoordinateSystem::CoordinateSystemType::Mercator1SPProjected, UTF8STRC("WGS 84 / Pseudo-Mercator"), 0, 0, 0, 0, 1, CoordinateSystem::UT_METRE, "WGS 84"}
+	{2000, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Anguilla 1957 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, UTF8STRC("Anguilla 1957")},
+	{2001, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Antigua 1943 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, UTF8STRC("Antigua 1943")},
+	{2435, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Beijing 1954 / 3-degree Gauss-Kruger CM 114E"), 500000, 0, 114, 0, 1, CoordinateSystem::UT_METRE, UTF8STRC("Beijing 1954")},
+	{2002, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Dominica 1945 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, UTF8STRC("Dominica 1945")},
+	{2003, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Grenada 1953 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, UTF8STRC("Grenada 1953")},
+	{3407, CoordinateSystem::CoordinateSystemType::CassiniSoldner,    UTF8STRC("Hong Kong 1963 Grid System"), 132033.92, 62565.96, 114.178555555556, 22.3121333333333, 1, CoordinateSystem::UT_CLARKE_FOOT, UTF8STRC("Hong Kong 1963")},
+	{2326, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Hong Kong 1980 Grid System"), 836694.05, 819069.80, 114.17855555555555555555555555556, 22.312133333333333333333333333333, 1, CoordinateSystem::UT_METRE, UTF8STRC("Hong Kong 1980")},
+	{29900, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Irish National Grid"), 200000, 250000, -8, 53.5, 1.000035, CoordinateSystem::UT_METRE, UTF8STRC("AIRY_1830M")},
+	{8432, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Macau Grid"), 20000.00, 20000.00, 113.53646944444444444444444444444, 22.21239722222222222222222222222222, 1, CoordinateSystem::UT_METRE, UTF8STRC("Macau_2009")},
+	{2004, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Montserrat 1958 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, UTF8STRC("Montserrat 1958")},
+	{2005, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("St. Kitts 1955 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, UTF8STRC("St. Kitts 1955")},
+	{2006, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("St. Lucia 1955 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, UTF8STRC("St. Lucia 1955")},
+	{2006, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("St. Vincent 45 / British West Indies Grid"), 400000, 0, -62, 0, 0.9995, CoordinateSystem::UT_METRE, UTF8STRC("St. Vincent 1945")},
+	{3827, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Taiwan 1967 Grid Zone 119"), 250000.00, 0.00, 119.0, 0, 0.9999, CoordinateSystem::UT_METRE, UTF8STRC("Taiwan_1967")},
+	{3828, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Taiwan 1967 Grid Zone 121"), 250000.00, 0.00, 121.0, 0, 0.9999, CoordinateSystem::UT_METRE, UTF8STRC("Taiwan_1967")},
+	{3825, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Taiwan 1997 Grid Zone 119"), 250000.00, 0.00, 119.0, 0, 0.9999, CoordinateSystem::UT_METRE, UTF8STRC("Taiwan_1997")},
+	{3826, CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("Taiwan 1997 Grid Zone 121"), 250000.00, 0.00, 121.0, 0, 0.9999, CoordinateSystem::UT_METRE, UTF8STRC("Taiwan_1997")},
+	{0,    CoordinateSystem::CoordinateSystemType::MercatorProjected, UTF8STRC("UK National Grid"), 400000, -100000, -2, 49, 0.9996012717, CoordinateSystem::UT_METRE, UTF8STRC("AIRY_1830")},
+	{3857, CoordinateSystem::CoordinateSystemType::Mercator1SPProjected, UTF8STRC("WGS 84 / Pseudo-Mercator"), 0, 0, 0, 0, 1, CoordinateSystem::UT_METRE, UTF8STRC("WGS 84")}
 };
 
 Optional<const Math::CSys::CoordinateSystemManager::SpatialRefInfo> Math::CSys::CoordinateSystemManager::SRGetSpatialRef(UInt32 epsgId)
@@ -486,17 +486,17 @@ Optional<Math::CSys::ProjectedCoordinateSystem> Math::CSys::CoordinateSystemMana
 	sptr = Text::StrUInt32(Text::StrConcatC(sbuff, UTF8STRC("EPSG:")), epsgId);
 	if (projcs->csysType == CoordinateSystem::CoordinateSystemType::MercatorProjected || projcs->csysType == CoordinateSystem::CoordinateSystemType::GausskrugerProjected)
 	{
-		NEW_CLASSNN(csys, MercatorProjectedCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
+		NEW_CLASSNN(csys, MercatorProjectedCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringZ(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
 		return csys;
 	}
 	else if (projcs->csysType == CoordinateSystem::CoordinateSystemType::Mercator1SPProjected)
 	{
-		NEW_CLASSNN(csys, Mercator1SPProjectedCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
+		NEW_CLASSNN(csys, Mercator1SPProjectedCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringZ(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
 		return csys;
 	}
 	else if (projcs->csysType == CoordinateSystem::CoordinateSystemType::CassiniSoldner)
 	{
-		NEW_CLASSNN(csys, CassiniSoldnerCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringNN(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
+		NEW_CLASSNN(csys, CassiniSoldnerCoordinateSystem(CSTRZP(sbuff, sptr), projcs->srid, Text::CStringZ(projcs->projName, projcs->projNameLen), projcs->falseEasting, projcs->falseNorthing, projcs->centralMeridian, projcs->latitudeOfOrigin, projcs->scaleFactor, gcsys, projcs->unit));
 		return csys;
 	}
 	gcsys.Delete();
@@ -526,12 +526,12 @@ Optional<Math::CSys::GeographicCoordinateSystem> Math::CSys::CoordinateSystemMan
 	sptr = Text::StrUInt32(Text::StrConcatC(sbuff, UTF8STRC("EPSG:")), epsgId);
 	Math::EarthEllipsoid ellipsoid(spheroid->eet);
 	GeographicCoordinateSystem::DatumData1 data;
-	FillDatumData(data, datum, Text::CStringNN(datum->datumName, datum->datumNameLen), ellipsoid, spheroid);
-	NEW_CLASSNN(csys, GeographicCoordinateSystem(CSTRZP(sbuff, sptr), epsgId, Text::CStringNN(geogcs->name, geogcs->nameLen), data, geogcs->primem, geogcs->unit));
+	FillDatumData(data, datum, Text::CStringZ(datum->datumName, datum->datumNameLen), ellipsoid, spheroid);
+	NEW_CLASSNN(csys, GeographicCoordinateSystem(CSTRZP(sbuff, sptr), epsgId, Text::CStringZ(geogcs->name, geogcs->nameLen), data, geogcs->primem, geogcs->unit));
 	return csys;
 }
 
-Optional<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::CreateFromName(Text::CStringNN name, OptOut<Bool> axisInvertable)
+Optional<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::CreateFromName(Text::CStringNZ name, OptOut<Bool> axisInvertable)
 {
 	axisInvertable.Set(false);
 	if (name.StartsWith(UTF8STRC("EPSG:")))
@@ -558,16 +558,16 @@ Optional<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::Crea
 	}
 	else if (name.Equals(UTF8STRC("urn:ogc:def:crs:OGC:1.3:CRS84")))
 	{
-		return CreateGeogCoordinateSystem(name, CoordinateSystemManager::GeoCoordSysTypeGetName(CoordinateSystemManager::GCST_WGS84).v);
+		return CreateGeogCoordinateSystem(name, CoordinateSystemManager::GeoCoordSysTypeGetName(CoordinateSystemManager::GCST_WGS84));
 	}
 	else if (name.Equals(UTF8STRC("CRS:84")))
 	{
-		return CreateGeogCoordinateSystem(name, CoordinateSystemManager::GeoCoordSysTypeGetName(CoordinateSystemManager::GCST_WGS84).v);
+		return CreateGeogCoordinateSystem(name, CoordinateSystemManager::GeoCoordSysTypeGetName(CoordinateSystemManager::GCST_WGS84));
 	}
 	return nullptr;
 }
 
-NN<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::CreateFromNameOrDef(Text::CStringNN name)
+NN<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::CreateFromNameOrDef(Text::CStringNZ name)
 {
 	Bool axisInvertable;
 	NN<CoordinateSystem> csys;
@@ -577,11 +577,11 @@ NN<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::CreateFrom
 		return CreateWGS84Csys();
 }
 
-Optional<const Math::CSys::CoordinateSystemManager::DatumInfo> Math::CSys::CoordinateSystemManager::GetDatumInfoByName(UnsafeArray<const UTF8Char> name)
+Optional<const Math::CSys::CoordinateSystemManager::DatumInfo> Math::CSys::CoordinateSystemManager::GetDatumInfoByName(Text::CStringNZ name)
 {
-	if (name[0] == 'D' && name[1] == '_')
+	if (name.StartsWith(CSTR("D_")))
 	{
-		name = &name[2];
+		name = name.Substring(2);
 	}
 	IntOS i = 0;
 	IntOS j = (IntOS)(sizeof(datumList) / sizeof(datumList[0])) - 1;
@@ -590,7 +590,7 @@ Optional<const Math::CSys::CoordinateSystemManager::DatumInfo> Math::CSys::Coord
 	while (i <= j)
 	{
 		k = (i + j) >> 1;
-		l = Text::StrCompareICase(datumList[k].datumName, name);
+		l = Text::StrCompareICaseC(datumList[k].datumName, datumList[k].datumNameLen, name.v, name.leng);
 		if (l > 0)
 		{
 			j = k - 1;
@@ -607,7 +607,7 @@ Optional<const Math::CSys::CoordinateSystemManager::DatumInfo> Math::CSys::Coord
 	return nullptr;
 }
 
-void Math::CSys::CoordinateSystemManager::FillDatumData(NN<GeographicCoordinateSystem::DatumData1> data, Optional<const CoordinateSystemManager::DatumInfo> datum, Text::CStringNN name, NN<Math::EarthEllipsoid> ee, Optional<const SpheroidInfo> spheroid)
+void Math::CSys::CoordinateSystemManager::FillDatumData(NN<GeographicCoordinateSystem::DatumData1> data, Optional<const CoordinateSystemManager::DatumInfo> datum, Text::CStringNZ name, NN<Math::EarthEllipsoid> ee, Optional<const SpheroidInfo> spheroid)
 {
 	NN<const CoordinateSystemManager::DatumInfo> nndatum;
 	NN<const SpheroidInfo> nnspheroid;
@@ -665,10 +665,10 @@ void Math::CSys::CoordinateSystemManager::FillDatumData(NN<GeographicCoordinateS
 
 Optional<Math::CSys::ProjectedCoordinateSystem> Math::CSys::CoordinateSystemManager::CreateProjCoordinateSystemDefName(CoordinateSystemManager::ProjCoordSysType pcst)
 {
-	Text::CStringNN name;
+	Text::CStringZ name;
 	if (!CoordinateSystemManager::ProjCoordSysTypeGetName(pcst).SetTo(name))
 		return nullptr;
-	return CreateProjCoordinateSystem(name, name.v);
+	return CreateProjCoordinateSystem(name, name);
 }
 
 NN<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::CreateProjCoordinateSystemDefNameOrDef(ProjCoordSysType pcst)
@@ -679,7 +679,7 @@ NN<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::CreateProj
 	return csys;
 }
 
-Optional<Math::CSys::ProjectedCoordinateSystem> Math::CSys::CoordinateSystemManager::CreateProjCoordinateSystem(Text::CStringNN sourceName, UnsafeArray<const UTF8Char> projName)
+Optional<Math::CSys::ProjectedCoordinateSystem> Math::CSys::CoordinateSystemManager::CreateProjCoordinateSystem(Text::CStringNZ sourceName, Text::CStringNZ projName)
 {
 	NN<const CoordinateSystemManager::ProjectedCSysInfo> coord;
 	NN<GeographicCoordinateSystem> gcs;
@@ -688,28 +688,28 @@ Optional<Math::CSys::ProjectedCoordinateSystem> Math::CSys::CoordinateSystemMana
 	{
 		return nullptr;
 	}
-	if (!CoordinateSystemManager::CreateGeogCoordinateSystem(sourceName, (const UTF8Char*)coord->geoName).SetTo(gcs))
+	if (!CoordinateSystemManager::CreateGeogCoordinateSystem(sourceName, Text::CStringZ(coord->geoName, coord->geoNameLen)).SetTo(gcs))
 	{
 		return nullptr;
 	}
 	if (coord->csysType == CoordinateSystem::CoordinateSystemType::MercatorProjected)
 	{
-		NEW_CLASSNN(csys, MercatorProjectedCoordinateSystem(sourceName, coord->srid, Text::CStringNN(coord->projName, coord->projNameLen), coord->falseEasting, coord->falseNorthing, coord->centralMeridian, coord->latitudeOfOrigin, coord->scaleFactor, gcs, coord->unitType));
+		NEW_CLASSNN(csys, MercatorProjectedCoordinateSystem(sourceName, coord->srid, Text::CStringZ(coord->projName, coord->projNameLen), coord->falseEasting, coord->falseNorthing, coord->centralMeridian, coord->latitudeOfOrigin, coord->scaleFactor, gcs, coord->unitType));
 		return csys;
 	}
 	else if (coord->csysType == CoordinateSystem::CoordinateSystemType::Mercator1SPProjected)
 	{
-		NEW_CLASSNN(csys, Mercator1SPProjectedCoordinateSystem(sourceName, coord->srid, Text::CStringNN(coord->projName, coord->projNameLen), coord->falseEasting, coord->falseNorthing, coord->centralMeridian, coord->latitudeOfOrigin, coord->scaleFactor, gcs, coord->unitType));
+		NEW_CLASSNN(csys, Mercator1SPProjectedCoordinateSystem(sourceName, coord->srid, Text::CStringZ(coord->projName, coord->projNameLen), coord->falseEasting, coord->falseNorthing, coord->centralMeridian, coord->latitudeOfOrigin, coord->scaleFactor, gcs, coord->unitType));
 		return csys;
 	}
 	else if (coord->csysType == CoordinateSystem::CoordinateSystemType::PolyconicProjected)
 	{
-		NEW_CLASSNN(csys, PolyconicProjectedCoordinateSystem(sourceName, coord->srid, Text::CStringNN(coord->projName, coord->projNameLen), coord->falseEasting, coord->falseNorthing, coord->centralMeridian, coord->latitudeOfOrigin, coord->scaleFactor, gcs, coord->unitType));
+		NEW_CLASSNN(csys, PolyconicProjectedCoordinateSystem(sourceName, coord->srid, Text::CStringZ(coord->projName, coord->projNameLen), coord->falseEasting, coord->falseNorthing, coord->centralMeridian, coord->latitudeOfOrigin, coord->scaleFactor, gcs, coord->unitType));
 		return csys;
 	}
 	else if (coord->csysType == CoordinateSystem::CoordinateSystemType::CassiniSoldner)
 	{
-		NEW_CLASSNN(csys, CassiniSoldnerCoordinateSystem(sourceName, coord->srid, Text::CStringNN(coord->projName, coord->projNameLen), coord->falseEasting, coord->falseNorthing, coord->centralMeridian, coord->latitudeOfOrigin, coord->scaleFactor, gcs, coord->unitType));
+		NEW_CLASSNN(csys, CassiniSoldnerCoordinateSystem(sourceName, coord->srid, Text::CStringZ(coord->projName, coord->projNameLen), coord->falseEasting, coord->falseNorthing, coord->centralMeridian, coord->latitudeOfOrigin, coord->scaleFactor, gcs, coord->unitType));
 		return csys;
 	}
 	return nullptr;
@@ -739,7 +739,7 @@ UIntOS Math::CSys::CoordinateSystemManager::GetProjCoordinateSystemNames(NN<Data
 	return j;
 }
 
-Optional<const Math::CSys::CoordinateSystemManager::ProjectedCSysInfo> Math::CSys::CoordinateSystemManager::GetProjCoordinateSystemInfo(UnsafeArray<const UTF8Char> name)
+Optional<const Math::CSys::CoordinateSystemManager::ProjectedCSysInfo> Math::CSys::CoordinateSystemManager::GetProjCoordinateSystemInfo(Text::CStringNZ name)
 {
 	IntOS i = 0;
 	IntOS j = (IntOS)(sizeof(pcsysList) / sizeof(pcsysList[0])) - 1;
@@ -748,7 +748,7 @@ Optional<const Math::CSys::CoordinateSystemManager::ProjectedCSysInfo> Math::CSy
 	while (i <= j)
 	{
 		k = (i + j) >> 1;
-		l = Text::StrCompareICase(pcsysList[k].projName, name);
+		l = Text::StrCompareICaseC(pcsysList[k].projName, pcsysList[k].projNameLen, name.v, name.leng);
 		if (l > 0)
 		{
 			j = k - 1;
@@ -768,11 +768,11 @@ Optional<const Math::CSys::CoordinateSystemManager::ProjectedCSysInfo> Math::CSy
 
 Optional<Math::CSys::GeographicCoordinateSystem> Math::CSys::CoordinateSystemManager::CreateGeogCoordinateSystemDefName(GeoCoordSysType gcst)
 {
-	Text::CStringNN name = CoordinateSystemManager::GeoCoordSysTypeGetName(gcst);
-	return CreateGeogCoordinateSystem(name, name.v);
+	Text::CStringZ name = CoordinateSystemManager::GeoCoordSysTypeGetName(gcst);
+	return CreateGeogCoordinateSystem(name, name);
 }
 
-Optional<Math::CSys::GeographicCoordinateSystem> Math::CSys::CoordinateSystemManager::CreateGeogCoordinateSystem(Text::CStringNN sourceName, UnsafeArray<const UTF8Char> geoName)
+Optional<Math::CSys::GeographicCoordinateSystem> Math::CSys::CoordinateSystemManager::CreateGeogCoordinateSystem(Text::CStringNZ sourceName, Text::CStringNZ geoName)
 {
 	NN<GeographicCoordinateSystem> csys;
 	NN<const CoordinateSystemManager::GeographicCSysInfo> coord;
@@ -781,14 +781,14 @@ Optional<Math::CSys::GeographicCoordinateSystem> Math::CSys::CoordinateSystemMan
 		return nullptr;
 	}
 	NN<const CoordinateSystemManager::DatumInfo> datum;
-	if (!GetDatumInfoByName((const UTF8Char*)coord->datumName).SetTo(datum))
+	if (!GetDatumInfoByName(Text::CStringZ(coord->datumName, coord->datumNameLen)).SetTo(datum))
 	{
 		return nullptr;
 	}
 	Math::EarthEllipsoid ellipsoid(coord->eet);
 	GeographicCoordinateSystem::DatumData1 data;
-	FillDatumData(data, datum, Text::CStringNN::FromPtr((const UTF8Char*)coord->datumName), ellipsoid, SRGetSpheroid(datum->spheroid));
-	NEW_CLASSNN(csys, GeographicCoordinateSystem(sourceName, coord->srid, Text::CStringNN(coord->geoName, coord->geoNameLen), data, GeographicCoordinateSystem::PT_GREENWICH, GeographicCoordinateSystem::UT_DEGREE));
+	FillDatumData(data, datum, Text::CStringZ(coord->datumName, coord->datumNameLen), ellipsoid, SRGetSpheroid(datum->spheroid));
+	NEW_CLASSNN(csys, GeographicCoordinateSystem(sourceName, coord->srid, Text::CStringZ(coord->geoName, coord->geoNameLen), data, GeographicCoordinateSystem::PT_GREENWICH, GeographicCoordinateSystem::UT_DEGREE));
 	return csys;
 }
 
@@ -799,7 +799,7 @@ UIntOS Math::CSys::CoordinateSystemManager::GetGeogCoordinateSystems(NN<Data::Ar
 	return csysList->GetCount() - initCnt;
 }
 
-Optional<const Math::CSys::CoordinateSystemManager::GeographicCSysInfo> Math::CSys::CoordinateSystemManager::GetGeogCoordinateSystemInfo(UnsafeArray<const UTF8Char> name)
+Optional<const Math::CSys::CoordinateSystemManager::GeographicCSysInfo> Math::CSys::CoordinateSystemManager::GetGeogCoordinateSystemInfo(Text::CStringNZ name)
 {
 	IntOS i = 0;
 	IntOS j = (IntOS)(sizeof(csysList) / sizeof(csysList[0])) - 1;
@@ -808,7 +808,7 @@ Optional<const Math::CSys::CoordinateSystemManager::GeographicCSysInfo> Math::CS
 	while (i <= j)
 	{
 		k = (i + j) >> 1;
-		l = Text::StrCompareICase(csysList[k].geoName, name);
+		l = Text::StrCompareICaseC(csysList[k].geoName, csysList[k].geoNameLen, name.v, name.leng);
 		if (l > 0)
 		{
 			j = k - 1;
@@ -828,7 +828,7 @@ Optional<const Math::CSys::CoordinateSystemManager::GeographicCSysInfo> Math::CS
 NN<Math::CSys::GeographicCoordinateSystem> Math::CSys::CoordinateSystemManager::CreateWGS84Csys()
 {
 	NN<GeographicCoordinateSystem> csys;
-	NN<const CoordinateSystemManager::DatumInfo> datum = NN<const CoordinateSystemManager::DatumInfo>::FromPtr(GetDatumInfoByName((const UTF8Char*)"WGS_1984").OrNull());
+	NN<const CoordinateSystemManager::DatumInfo> datum = NN<const CoordinateSystemManager::DatumInfo>::FromPtr(GetDatumInfoByName(CSTR("WGS_1984")).OrNull());
 	Math::EarthEllipsoid ellipsoid(Math::EarthEllipsoid::EET_WGS84);
 	GeographicCoordinateSystem::DatumData1 data;
 	FillDatumData(data, datum, CSTR("WGS_1984"), ellipsoid, SRGetSpheroid(datum->spheroid));
@@ -854,7 +854,7 @@ NN<Math::CSys::CoordinateSystem> Math::CSys::CoordinateSystemManager::CreateCsys
 	}
 }
 
-Text::CStringNN Math::CSys::CoordinateSystemManager::GeoCoordSysTypeGetName(GeoCoordSysType gcst)
+Text::CStringZ Math::CSys::CoordinateSystemManager::GeoCoordSysTypeGetName(GeoCoordSysType gcst)
 {
 	switch (gcst)
 	{

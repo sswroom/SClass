@@ -4,7 +4,7 @@
 #include "Sync/ThreadUtil.h"
 #include "Text/MyString.h"
 
-Net::FTPClient::FTPClient(Text::CStringNN url, NN<Net::TCPClientFactory> clif, Bool passiveMode, UInt32 codePage, Data::Duration timeout) : IO::Stream(url)
+Net::FTPClient::FTPClient(Text::CStringNZ url, NN<Net::TCPClientFactory> clif, Bool passiveMode, UInt32 codePage, Data::Duration timeout) : IO::Stream(url)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

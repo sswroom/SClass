@@ -17,7 +17,7 @@ namespace DB
 		Optional<Text::String> lastError;
 
 	public:
-		TDSConn(Text::CStringNN serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CStringNN userName, Text::CStringNN password, NN<IO::LogTool> log, Optional<Text::StringBuilderUTF8> errMsg);
+		TDSConn(Text::CStringNZ serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CStringNZ userName, Text::CStringNZ password, NN<IO::LogTool> log, Optional<Text::StringBuilderUTF8> errMsg);
 		virtual ~TDSConn();
 
 		Bool IsConnected() const;
@@ -31,8 +31,8 @@ namespace DB
 		virtual ConnType GetConnType() const;
 		virtual void GetConnName(NN<Text::StringBuilderUTF8> sb);
 		virtual void Close();
-		virtual IntOS ExecuteNonQuery(Text::CStringNN sql);
-		virtual Optional<DBReader> ExecuteReader(Text::CStringNN sql);
+		virtual IntOS ExecuteNonQuery(Text::CStringZ sql);
+		virtual Optional<DBReader> ExecuteReader(Text::CStringZ sql);
 		virtual void CloseReader(NN<DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual Bool IsLastDataError();
@@ -45,7 +45,7 @@ namespace DB
 		virtual void Rollback(NN<DB::DBTransaction> tran);
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
 		static Bool IsSupported();
 	};
 }

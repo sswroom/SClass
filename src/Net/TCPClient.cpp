@@ -15,7 +15,7 @@
 #include "Text/StringBuilderUTF8.h"
 #endif
 
-Net::TCPClient::TCPClient(NN<Net::SocketFactory> sockf, Text::CStringNN name, UInt16 port, Data::Duration timeout) : IO::Stream(name)
+Net::TCPClient::TCPClient(NN<Net::SocketFactory> sockf, Text::CStringNZ name, UInt16 port, Data::Duration timeout) : IO::Stream(name)
 {
 	this->currCnt = 0;
 	this->flags = 0;

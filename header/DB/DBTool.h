@@ -30,16 +30,16 @@ namespace DB
 		void SetSSHTunnel(Optional<Net::SSHManager> ssh, Optional<Net::SSHClient> sshCli);
 		Optional<Net::SSHClient> GetSSHClient() const;
 
-		IntOS ExecuteNonQuery(Text::CStringNN sqlCmd);
+		IntOS ExecuteNonQuery(Text::CStringZ sqlCmd);
 		void BeginTrans();
 		void EndTrans(Bool toCommit);
 		Int32 GetLastIdentity32();
 		Int64 GetLastIdentity64();
-		Bool CreateDatabase(Text::CStringNN databaseName, const Collation *collation);
-		Bool DeleteDatabase(Text::CStringNN databaseName);
-		Bool CreateSchema(Text::CStringNN schemaName);
-		Bool DeleteSchema(Text::CStringNN schemaName);
-		Bool DeleteTableData(Text::CString schemaName, Text::CStringNN tableName);
+		Bool CreateDatabase(Text::CStringNZ databaseName, const Collation *collation);
+		Bool DeleteDatabase(Text::CStringNZ databaseName);
+		Bool CreateSchema(Text::CStringNZ schemaName);
+		Bool DeleteSchema(Text::CStringNZ schemaName);
+		Bool DeleteTableData(Text::CString schemaName, Text::CStringNZ tableName);
 	
 		Bool KillConnection(Int32 id);
 

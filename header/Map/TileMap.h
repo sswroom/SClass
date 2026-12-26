@@ -39,7 +39,7 @@ namespace Map
 	public:
 		virtual ~TileMap() {};
 
-		virtual Text::CStringNN GetName() const = 0;
+		virtual Text::CStringZ GetName() const = 0;
 		virtual Bool IsError() const = 0;
 		virtual TileType GetTileType() const = 0;
 		virtual UIntOS GetMinLevel() const = 0;

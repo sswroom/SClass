@@ -8,7 +8,7 @@
 #include "Text/MyString.h"
 #include "Text/StringBuilderUTF8.h"
 
-void IO::DirectoryPackage::AddFile(Text::CStringNN fileName)
+void IO::DirectoryPackage::AddFile(Text::CStringNZ fileName)
 {
 	UTF8Char sbuff[512];
 	NN<IO::Path::FindFileSession> sess;
@@ -25,8 +25,8 @@ void IO::DirectoryPackage::AddFile(Text::CStringNN fileName)
 			item.modTime = ts;
 			item.accTime = nullptr;
 			item.createTime = nullptr;
-			IO::Path::GetFileTime(fileName, item.modTime, item.accTime, item.createTime);
-			item.unixAttr = IO::Path::GetFileUnixAttr(fileName);
+			IO::Path::GetFileTime(item.fileName->ToCString(), item.modTime, item.accTime, item.createTime);
+			item.unixAttr = IO::Path::GetFileUnixAttr(item.fileName->ToCString());
 			this->files.Add(item);
 		}
 		IO::Path::FindFileClose(sess);
@@ -95,7 +95,7 @@ IO::DirectoryPackage::DirectoryPackage(NN<Text::String> dirName) : IO::PackageFi
 	this->Init();
 }
 
-IO::DirectoryPackage::DirectoryPackage(Text::CStringNN dirName) : IO::PackageFile(dirName)
+IO::DirectoryPackage::DirectoryPackage(Text::CStringNZ dirName) : IO::PackageFile(dirName)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -268,7 +268,7 @@ IO::PackageFileType IO::DirectoryPackage::GetFileType() const
 	return IO::PackageFileType::Directory;
 }
 
-Bool IO::DirectoryPackage::CopyFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::DirectoryPackage::CopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	IO::Path::PathType pt;
 	Bool ret;
@@ -312,7 +312,7 @@ Bool IO::DirectoryPackage::CopyFrom(Text::CStringNN fileName, Optional<IO::Progr
 	return false;
 }
 
-Bool IO::DirectoryPackage::MoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::DirectoryPackage::MoveFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	IO::Path::PathType pt;
 	Bool ret;
@@ -356,7 +356,7 @@ Bool IO::DirectoryPackage::MoveFrom(Text::CStringNN fileName, Optional<IO::Progr
 	return false;
 }
 
-Bool IO::DirectoryPackage::RetryCopyFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::DirectoryPackage::RetryCopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	IO::Path::PathType pt;
 	Bool ret;
@@ -400,7 +400,7 @@ Bool IO::DirectoryPackage::RetryCopyFrom(Text::CStringNN fileName, Optional<IO::
 	return false;
 }
 
-Bool IO::DirectoryPackage::RetryMoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::DirectoryPackage::RetryMoveFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	IO::Path::PathType pt;
 	Bool ret;
@@ -444,12 +444,12 @@ Bool IO::DirectoryPackage::RetryMoveFrom(Text::CStringNN fileName, Optional<IO::
 	return false;
 }
 
-Bool IO::DirectoryPackage::CopyTo(UIntOS index, Text::CStringNN destPath, Bool fullFileName)
+Bool IO::DirectoryPackage::CopyTo(UIntOS index, Text::CStringZ destPath, Bool fullFileName)
 {
 	return false;
 }
 
-Optional<IO::StreamData> IO::DirectoryPackage::OpenStreamData(Text::CStringNN fileName) const
+Optional<IO::StreamData> IO::DirectoryPackage::OpenStreamData(Text::CStringNZ fileName) const
 {
 	UIntOS index = this->GetItemIndex(fileName);
 	if (index != INVALID_INDEX)

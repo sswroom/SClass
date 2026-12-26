@@ -13,7 +13,7 @@ namespace IO
 		Sync::Mutex mut;
 
 	public:
-		SMTCWriter(Text::CStringNN fileName);
+		SMTCWriter(Text::CStringNZ fileName);
 		~SMTCWriter();
 
 		Bool IsError() const;

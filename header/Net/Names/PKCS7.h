@@ -9,7 +9,7 @@ namespace Net
 		class PKCS7
 		{
 		public:
-			static void __stdcall AddContentInfo(NN<ASN1Names> names, Text::CStringNN name);
+			static void __stdcall AddContentInfo(NN<ASN1Names> names, Text::CStringZ name);
 			static void __stdcall ContentInfo(NN<ASN1Names> names);
 			static void __stdcall ContentInfoCont(NN<ASN1Names> names);
 			static void __stdcall Data(NN<ASN1Names> names);
@@ -21,7 +21,7 @@ namespace Net
 			static void __stdcall SignerInfos(NN<ASN1Names> names);
 			static void __stdcall SignerInfoCont(NN<ASN1Names> names);
 			static void __stdcall IssuerAndSerialNumberCont(NN<ASN1Names> names);
-			static void __stdcall AddDigestInfo(NN<ASN1Names> names, Text::CStringNN name);
+			static void __stdcall AddDigestInfo(NN<ASN1Names> names, Text::CStringZ name);
 			static void __stdcall DigestInfoCont(NN<ASN1Names> names);
 			static void __stdcall EnvelopedData(NN<ASN1Names> names);
 			static void __stdcall EnvelopedDataCont(NN<ASN1Names> names);

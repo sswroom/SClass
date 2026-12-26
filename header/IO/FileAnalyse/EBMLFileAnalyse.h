@@ -40,7 +40,7 @@ namespace IO
 			{
 				UInt32 elementId;
 				ElementType type;
-				Text::CStringNN elementName;
+				Text::CStringZ elementName;
 			} ElementInfo;
 		private:
 			Optional<IO::StreamData> fd;

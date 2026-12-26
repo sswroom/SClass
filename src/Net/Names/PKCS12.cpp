@@ -18,7 +18,7 @@ void __stdcall Net::Names::PKCS12::PFXCont(NN<ASN1Names> names)
 	AddMacData(names, CSTR("macData"));
 }
 
-void __stdcall Net::Names::PKCS12::AddMacData(NN<Net::ASN1Names> names, Text::CStringNN name)
+void __stdcall Net::Names::PKCS12::AddMacData(NN<Net::ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, MacDataCont);
 }

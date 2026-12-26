@@ -20,7 +20,7 @@ namespace Net
 		Optional<Net::TCPClient> cli2;
 
 	public:
-		FTPClient(Text::CStringNN url, NN<Net::TCPClientFactory> clif, Bool passiveMode, UInt32 codePage, Data::Duration timeout);
+		FTPClient(Text::CStringNZ url, NN<Net::TCPClientFactory> clif, Bool passiveMode, UInt32 codePage, Data::Duration timeout);
 		~FTPClient();
 
 		virtual Bool IsDown() const;

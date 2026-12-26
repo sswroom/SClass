@@ -31,7 +31,7 @@ Bool Exporter::CJDExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char> na
 	return false;
 }
 
-Bool Exporter::CJDExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::CJDExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	NN<Text::CangjieData> cjd;
 	if (pobj->GetParserType() != IO::ParserType::CangjieData)

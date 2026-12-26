@@ -49,11 +49,11 @@ namespace IO
 		NN<Text::String> dirName;
 		Optional<IO::PackageFile> parent;
 
-		void AddFile(Text::CStringNN fileName);
+		void AddFile(Text::CStringNZ fileName);
 		void Init();
 	public:
 		DirectoryPackage(NN<Text::String> dirName);
-		DirectoryPackage(Text::CStringNN dirName);
+		DirectoryPackage(Text::CStringNZ dirName);
 		virtual ~DirectoryPackage();
 
 		virtual UIntOS GetCount() const;
@@ -73,12 +73,12 @@ namespace IO
 		virtual Data::Compress::Decompressor::CompressMethod GetItemComp(UIntOS index) const;
 		virtual NN<PackageFile> Clone() const;
 		virtual PackageFileType GetFileType() const;
-		virtual Bool CopyFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
-		virtual Bool MoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
-		virtual Bool RetryCopyFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
-		virtual Bool RetryMoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
-		virtual Bool CopyTo(UIntOS index, Text::CStringNN destPath, Bool fullFileName);
-		virtual Optional<IO::StreamData> OpenStreamData(Text::CStringNN fileName) const;
+		virtual Bool CopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
+		virtual Bool MoveFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
+		virtual Bool RetryCopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
+		virtual Bool RetryMoveFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
+		virtual Bool CopyTo(UIntOS index, Text::CStringZ destPath, Bool fullFileName);
+		virtual Optional<IO::StreamData> OpenStreamData(Text::CStringNZ fileName) const;
 		virtual Bool HasParent() const;
 		virtual Optional<IO::PackageFile> GetParent(OutParam<Bool> needRelease) const;
 		virtual Bool DeleteItem(UIntOS index);

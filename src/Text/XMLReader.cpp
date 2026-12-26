@@ -159,7 +159,7 @@ void Text::XMLReader::ParseElementNS()
 		}
 		else
 		{
-			this->ns = this->nsMap.GetC(Text::CStringNN(name->v, i));
+			this->ns = this->nsMap.GetC(Text::CStringNZ(name->v, i));
 		}
 	}
 	else
@@ -248,7 +248,7 @@ Optional<Text::String> Text::XMLReader::GetNamespace() const
 	return this->ns;
 }
 
-Text::CStringNN Text::XMLReader::GetElementName() const
+Text::CStringZ Text::XMLReader::GetElementName() const
 {
 	NN<Text::String> s;
 	if ((this->nt == Text::XMLNode::NodeType::Element || this->nt == Text::XMLNode::NodeType::ElementEnd) && this->nodeText.SetTo(s))
@@ -262,7 +262,7 @@ Text::CStringNN Text::XMLReader::GetElementName() const
 	}
 }
 
-Text::CStringNN Text::XMLReader::GetElementNameWithNS() const
+Text::CStringZ Text::XMLReader::GetElementNameWithNS() const
 {
 	NN<Text::String> s;
 	if ((this->nt == Text::XMLNode::NodeType::Element || this->nt == Text::XMLNode::NodeType::ElementEnd) && this->nodeText.SetTo(s))
@@ -290,7 +290,7 @@ Optional<Text::XMLAttrib> Text::XMLReader::GetAttrib(UIntOS index) const
 	return this->attrList.GetItem(index);
 }
 
-Optional<Text::XMLAttrib> Text::XMLReader::GetAttrib(Text::CStringNN name) const
+Optional<Text::XMLAttrib> Text::XMLReader::GetAttrib(Text::CStringNZ name) const
 {
 	UIntOS i = this->attrList.GetCount();
 	NN<Text::XMLAttrib> attr;
@@ -994,7 +994,7 @@ Bool Text::XMLReader::ReadNext()
 							}
 							else
 							{
-								this->ns = this->nsMap.GetC(Text::CStringNN(nodeText->v, i));
+								this->ns = this->nsMap.GetC(Text::CStringNZ(nodeText->v, i));
 							}
 						}
 						return true;
@@ -1733,7 +1733,7 @@ Text::CString Text::XMLReader::NextElementName2()
 			return nullptr;
 		if (this->nt == Text::XMLNode::NodeType::Element)
 		{
-			Text::CStringNN name = Text::String::OrEmpty(this->nodeText)->ToCString();
+			Text::CStringZ name = Text::String::OrEmpty(this->nodeText)->ToCString();
 			UIntOS i = name.IndexOf(':');
 			return name.Substring(i + 1);
 		}

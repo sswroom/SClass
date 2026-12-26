@@ -7,7 +7,7 @@ Crypto::Cert::X509PKCS12::X509PKCS12(NN<Text::String> sourceName, Data::ByteArra
 
 }
 
-Crypto::Cert::X509PKCS12::X509PKCS12(Text::CStringNN sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
+Crypto::Cert::X509PKCS12::X509PKCS12(Text::CStringNZ sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
 {
 
 }

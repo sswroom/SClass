@@ -2,7 +2,7 @@
 #include "Manage/CodeSymbol.h"
 #include "Text/Cpp/CppDemangler.h"
 
-Manage::CodeSymbol::CodeSymbol(Text::CStringNN moduleName, Text::CStringNN funcName, IntOS ofst, UInt64 funcAddr)
+Manage::CodeSymbol::CodeSymbol(Text::CStringNZ moduleName, Text::CStringNZ funcName, IntOS ofst, UInt64 funcAddr)
 {
 	this->moduleName = Text::String::New(moduleName);
 	this->funcName = Text::String::New(funcName);
@@ -38,17 +38,17 @@ UnsafeArray<UTF8Char> Manage::CodeSymbol::ToString(UnsafeArray<UTF8Char> buff) c
 
 Optional<Manage::CodeSymbol> Manage::CodeSymbol::ParseFromStr(UnsafeArray<const UTF8Char> buff, UInt64 funcAddr)
 {
-	Text::CStringNN moduleName;
-	Text::CStringNN funcName;
+	Text::CStringNZ moduleName;
+	Text::CStringNZ funcName;
 	UIntOS i = Text::StrIndexOfChar(buff, '(');
 	if (i == INVALID_INDEX)
 		return nullptr;
-	moduleName = Text::CStringNN(buff, i);
+	moduleName = Text::CStringNZ(buff, i);
 	buff = &buff[i + 1];
 	i = Text::StrIndexOfChar(buff, ')');
 	if (i == INVALID_INDEX)
 		return nullptr;
-	funcName = Text::CStringNN(buff, i);
+	funcName = Text::CStringNZ(buff, i);
 	;
 	IntOS ofst;
 	if ((i = funcName.IndexOf('+')) != INVALID_INDEX)

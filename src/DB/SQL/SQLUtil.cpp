@@ -226,7 +226,7 @@ void DB::SQL::SQLUtil::ParseNextWord(NN<ParseSession> sess, NN<Text::StringBuild
 	}
 }
 
-Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseNativeValue(Text::CStringNN val, DB::SQLType sqlType)
+Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseNativeValue(Text::CStringNZ val, DB::SQLType sqlType)
 {
 	NN<SQLValue> item;
 	Int32 i32;
@@ -234,7 +234,7 @@ Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseNativeValue(Text::CStringNN v
 	Double dblVal;
 	if (val.leng > 1 && val.v[0] == '\'' && val.v[val.leng - 1] == '\'')
 	{
-		NEW_CLASSNN(item, DB::SQL::SQLValueString(Text::CStringNN(val.v + 1, val.leng - 2)));
+		NEW_CLASSNN(item, DB::SQL::SQLValueString(Text::CStringNZ(val.v + 1, val.leng - 2)));
 		return item;
 	}
 	else if (val.ToInt32(i32))
@@ -387,14 +387,14 @@ void DB::SQL::SQLUtil::ParseColumnWord(NN<Text::StringBuilderUTF8> sb, DB::SQLTy
 	}
 }
 
-Bool DB::SQL::SQLUtil::IsReservedWord(Text::CStringNN word, DB::SQLType sqlType)
+Bool DB::SQL::SQLUtil::IsReservedWord(Text::CStringNZ word, DB::SQLType sqlType)
 {
-	UnsafeArray<Text::CStringNN> reservedWords;
+	UnsafeArray<Text::CStringZ> reservedWords;
 	UIntOS wordCount;
 	if (sqlType == DB::SQLType::MSSQL)
 	{
 		// SQL Server 17 (2025)
-		static Text::CStringNN mssqlReservedWords[] = {
+		static Text::CStringZ mssqlReservedWords[] = {
 			CSTR("ADD"), CSTR("ALL"), CSTR("ALTER"), CSTR("AND"), CSTR("ANY"),
 			CSTR("AS"), CSTR("ASC"), CSTR("AUTHORIZATION"), CSTR("BACKUP"), CSTR("BEGIN"),
 			CSTR("BETWEEN"), CSTR("BREAK"), CSTR("BROWSE"), CSTR("BULK"), CSTR("BY"),
@@ -439,7 +439,7 @@ Bool DB::SQL::SQLUtil::IsReservedWord(Text::CStringNN word, DB::SQLType sqlType)
 	else if (sqlType == DB::SQLType::MySQL)
 	{
 		// MySQL 9.7 reserved keywords: https://dev.mysql.com/doc/refman/9.7/en/keywords.html
-		static Text::CStringNN mysqlReservedWords[] = {
+		static Text::CStringZ mysqlReservedWords[] = {
 			CSTR("ACCESSIBLE"), CSTR("ADD"), CSTR("ALL"),
 			CSTR("ALTER"), CSTR("ANALYZE"), CSTR("AND"),
 			CSTR("AS"), CSTR("ASC"), CSTR("ASENSITIVE"),
@@ -536,7 +536,7 @@ Bool DB::SQL::SQLUtil::IsReservedWord(Text::CStringNN word, DB::SQLType sqlType)
 	else if (sqlType == DB::SQLType::PostgreSQL)
 	{
 		// PostgreSQL 19 keywords: https://www.postgresql.org/docs/current/sql-keywords-appendix.html
-		static Text::CStringNN postgresqlReservedWords[] = {
+		static Text::CStringZ postgresqlReservedWords[] = {
 			CSTR("ALL"), CSTR("ANALYSE"), CSTR("ANALYZE"),
 			CSTR("AND"), CSTR("ANY"), CSTR("ARRAY"),
 			CSTR("AS"), CSTR("ASC"), CSTR("ASYMMETRIC"),
@@ -577,7 +577,7 @@ Bool DB::SQL::SQLUtil::IsReservedWord(Text::CStringNN word, DB::SQLType sqlType)
 	}
 	else
 	{
-		static Text::CStringNN generalReservedWords[] = {
+		static Text::CStringZ generalReservedWords[] = {
 			CSTR("ALL"), CSTR("AND"), CSTR("AS"), CSTR("ASC"),
 			CSTR("CASE"), CSTR("CHECK"), CSTR("COLLATE"), CSTR("COLUMN"),
 			CSTR("CONSTRAINT"), CSTR("CREATE"), CSTR("CROSS"), CSTR("CURRENT_DATE"),

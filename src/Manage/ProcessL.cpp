@@ -421,7 +421,7 @@ Bool Manage::Process::GetTrueProgramPath(NN<Text::StringBuilderUTF8> sb)
 				IntOS dirSz = readlink((const Char*)sbuff2, (Char*)sbuff3, 511);
 				if (dirSz > 0)
 				{
-					sptr = IO::Path::AppendPath(UARR(sbuff3), UARR(sbuff3) + dirSz, Text::CStringNN(UARR(sbuff) + i, j));
+					sptr = IO::Path::AppendPath(UARR(sbuff3), UARR(sbuff3) + dirSz, Text::CStringNZ(UARR(sbuff) + i, j));
 					sb->AppendP(UARR(sbuff3), sptr);
 					return true;
 				}
@@ -1125,7 +1125,7 @@ void Manage::Process::FindProcessClose(NN<Manage::Process::FindProcSess> fpsess)
 	MemFreeNN(fpsess);
 }
 
-Int32 Manage::Process::ExecuteProcess(Text::CStringNN cmd, NN<Text::StringBuilderUTF8> result)
+Int32 Manage::Process::ExecuteProcess(Text::CStringNZ cmd, NN<Text::StringBuilderUTF8> result)
 {
 	UTF8Char progName[64];
 	UnsafeArrayOpt<UTF8Char> progBuff = nullptr;
@@ -1146,8 +1146,11 @@ Int32 Manage::Process::ExecuteProcess(Text::CStringNN cmd, NN<Text::StringBuilde
 	Bool isQuote = false;
 	UTF8Char c;
 	args.Add(pptr);
-	while ((c = *cptr++) != 0)
+	while (cmdLen-- > 0)
 	{
+		c = *cptr++;
+		if (c == 0)
+			c = ' ';
 		if (c == '"')
 			isQuote = !isQuote;
 		else if (!isQuote && c == ' ')
@@ -1242,7 +1245,7 @@ Bool Manage::Process::IsAlreadyStarted()
 	return false;
 }
 
-Bool Manage::Process::OpenPath(Text::CStringNN path)
+Bool Manage::Process::OpenPath(Text::CStringNZ path)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("xdg-open "));
@@ -1260,7 +1263,7 @@ Bool Manage::Process::OpenPathW(UnsafeArray<const WChar> path)
 	return ret == 0;
 }
 
-Text::CStringNN Manage::Process::GetPriorityName(ProcessPriority priority)
+Text::CStringZ Manage::Process::GetPriorityName(ProcessPriority priority)
 {
 	switch (priority)
 	{

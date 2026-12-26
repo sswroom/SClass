@@ -1321,15 +1321,15 @@ Bool Media::GDIImage::DrawEllipse(Math::Coord2DDbl tl, Math::Size2DDbl size, Opt
 
 Bool Media::GDIImage::DrawString(Math::Coord2DDbl tl, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b)
 {
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str->v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str->v, str->leng);
 	Bool ret = this->DrawStringW(tl, wptr, f, b);
 	Text::StrDelNew(wptr);
 	return ret;
 }
 
-Bool Media::GDIImage::DrawString(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b)
+Bool Media::GDIImage::DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b)
 {
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str.v, str.leng);
 	Bool ret = this->DrawStringW(tl, wptr, f, b);
 	Text::StrDelNew(wptr);
 	return ret;
@@ -1410,15 +1410,15 @@ Bool Media::GDIImage::DrawStringW(Math::Coord2DDbl tl, UnsafeArray<const WChar> 
 
 Bool Media::GDIImage::DrawStringRot(Math::Coord2DDbl center, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree)
 {
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str->v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str->v, str->leng);
 	Bool ret = this->DrawStringRotW(center, wptr, f, b, angleDegree);
 	Text::StrDelNew(wptr);
 	return ret;
 }
 
-Bool Media::GDIImage::DrawStringRot(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree)
+Bool Media::GDIImage::DrawStringRot(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree)
 {
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str.v, str.leng);
 	Bool ret = this->DrawStringRotW(center, wptr, f, b, angleDegree);
 	Text::StrDelNew(wptr);
 	return ret;
@@ -1471,15 +1471,15 @@ Bool Media::GDIImage::DrawStringRotW(Math::Coord2DDbl center, UnsafeArray<const 
 
 Bool Media::GDIImage::DrawStringB(Math::Coord2DDbl tl, NN<Text::String> str1, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
 {
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str1->v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str1->v, str1->leng);
 	Bool ret = DrawStringBW(tl, wptr, f, b, buffSize);
 	Text::StrDelNew(wptr);
 	return ret;
 }
 
-Bool Media::GDIImage::DrawStringB(Math::Coord2DDbl tl, Text::CStringNN str1, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
+Bool Media::GDIImage::DrawStringB(Math::Coord2DDbl tl, Text::CStringNZ str1, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
 {
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str1.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str1.v, str1.leng);
 	Bool ret = DrawStringBW(tl, wptr, f, b, buffSize);
 	Text::StrDelNew(wptr);
 	return ret;
@@ -1664,15 +1664,15 @@ Bool Media::GDIImage::DrawStringBW(Math::Coord2DDbl tl, UnsafeArray<const WChar>
 
 Bool Media::GDIImage::DrawStringRotB(Math::Coord2DDbl center, NN<Text::String> str1, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree, UIntOS buffSize)
 {
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str1->v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str1->v, str1->leng);
 	Bool ret = this->DrawStringRotBW(center, wptr, f, b, angleDegree, buffSize);
 	Text::StrDelNew(wptr);
 	return ret;
 }
 
-Bool Media::GDIImage::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNN str1, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree, UIntOS buffSize)
+Bool Media::GDIImage::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNZ str1, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree, UIntOS buffSize)
 {
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str1.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(str1.v, str1.leng);
 	Bool ret = this->DrawStringRotBW(center, wptr, f, b, angleDegree, buffSize);
 	Text::StrDelNew(wptr);
 	return ret;
@@ -2538,10 +2538,10 @@ NN<Media::DrawBrush> Media::GDIImage::NewBrushARGB(UInt32 color)
 	return brush;
 }
 
-NN<Media::DrawFont> Media::GDIImage::NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::GDIImage::NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<GDIFont> f;
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(name.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(name.v, name.leng);
 	NEW_CLASSNN(f, GDIFont(this->hdcBmp, wptr, ptSize, fontStyle, *this, codePage));
 	Text::StrDelNew(wptr);
 	return f;
@@ -2554,10 +2554,10 @@ NN<Media::DrawFont> Media::GDIImage::NewFontPtW(UnsafeArray<const WChar> name, D
 	return f;
 }
 
-NN<Media::DrawFont> Media::GDIImage::NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::GDIImage::NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<GDIFont> f;
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(name.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(name.v, name.leng);
 	NEW_CLASSNN(f, GDIFont(this->hdcBmp, wptr, pxSize * 72.0 / this->info.hdpi, fontStyle, *this, codePage));
 	Text::StrDelNew(wptr);
 	return f;
@@ -2605,7 +2605,7 @@ void Media::GDIImage::DelFont(NN<DrawFont> f)
 	font.Delete();
 }
 
-Math::Size2DDbl Media::GDIImage::GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt)
+Math::Size2DDbl Media::GDIImage::GetTextSize(NN<DrawFont> fnt, Text::CStringNZ txt)
 {
 	UIntOS strLen;
 	strLen = Text::StrUTF8_WCharCntC(txt.v, txt.leng);

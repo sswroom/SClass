@@ -133,10 +133,10 @@ namespace Media
 		void SetPAR(Double par);
 	};
 
-	Text::CStringNN FrameTypeGetName(FrameType frameType);
-	Text::CStringNN AlphaTypeGetName(AlphaType atype);
-	Text::CStringNN YCOffsetGetName(YCOffset ycOfst);
-	Text::CStringNN PixelFormatGetName(PixelFormat pf);
+	Text::CStringZ FrameTypeGetName(FrameType frameType);
+	Text::CStringZ AlphaTypeGetName(AlphaType atype);
+	Text::CStringZ YCOffsetGetName(YCOffset ycOfst);
+	Text::CStringZ PixelFormatGetName(PixelFormat pf);
 	Text::CString RotateTypeGetName(RotateType rotateType);
 	PixelFormat PixelFormatGetDef(UInt32 fourcc, UInt32 storeBPP);
 	RotateType RotateTypeCalc(RotateType srcType, RotateType destType);

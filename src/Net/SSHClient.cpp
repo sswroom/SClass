@@ -46,7 +46,7 @@ Net::SSHClient::~SSHClient()
 	this->conn.Delete();
 }
 
-Optional<Net::SSHForwarder> Net::SSHClient::CreateForward(UInt16 localPort, Text::CStringNN remoteHost, UInt16 remotePort)
+Optional<Net::SSHForwarder> Net::SSHClient::CreateForward(UInt16 localPort, Text::CStringNZ remoteHost, UInt16 remotePort)
 {
 	if (remotePort == 0)
 		return nullptr;

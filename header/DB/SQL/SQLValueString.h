@@ -12,7 +12,7 @@ namespace DB
 		private:
 			NN<Text::String> value;
 		public:
-			SQLValueString(Text::CStringNN value);
+			SQLValueString(Text::CStringNZ value);
 			virtual ~SQLValueString();
 
 			virtual ValueType GetValueType() const;

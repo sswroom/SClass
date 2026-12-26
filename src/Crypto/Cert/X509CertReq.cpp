@@ -9,7 +9,7 @@ Crypto::Cert::X509CertReq::X509CertReq(NN<Text::String> sourceName, Data::ByteAr
 
 }
 
-Crypto::Cert::X509CertReq::X509CertReq(Text::CStringNN sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
+Crypto::Cert::X509CertReq::X509CertReq(Text::CStringNZ sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
 {
 
 }

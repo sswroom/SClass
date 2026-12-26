@@ -87,7 +87,7 @@ public:
 		MemFreeArr(this->pageBuff);
 	}
 
-	virtual Text::CStringNN GetClassName() const
+	virtual Text::CStringZ GetClassName() const
 	{
 		return CSTR("MDBFileReader");
 	}
@@ -611,12 +611,12 @@ Bool DB::MDBFile::ReadCatalog()
 	return true;
 }
 
-Optional<DB::MDBFile::TableInfo> DB::MDBFile::FindTable(Text::CStringNN tableName)
+Optional<DB::MDBFile::TableInfo> DB::MDBFile::FindTable(Text::CStringNZ tableName)
 {
 	for (UIntOS i = 0; i < this->tables.GetCount(); ++i)
 	{
 		NN<TableInfo> table = this->tables.GetItemNoCheck(i);
-		if (Text::StrEqualsICase(table->name, tableName.v))
+		if (Text::StrEqualsICaseC(table->name, Text::StrCharCnt(table->name), tableName.v, tableName.leng))
 			return table;
 	}
 	return nullptr;
@@ -634,7 +634,7 @@ UIntOS DB::MDBFile::QueryTableNames(Text::CString schemaName, NN<Data::ArrayList
 	return this->tables.GetCount();
 }
 
-Optional<DB::DBReader> DB::MDBFile::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::MDBFile::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	if (this->error || schemaName.leng != 0)
 		return nullptr;
@@ -649,7 +649,7 @@ Optional<DB::DBReader> DB::MDBFile::QueryTableData(Text::CString schemaName, Tex
 	return reader;
 }
 
-Optional<DB::TableDef> DB::MDBFile::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::MDBFile::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<TableInfo> table;
 	if (!this->FindTable(tableName).SetTo(table))

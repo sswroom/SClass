@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Media/Image.h"
 
-Text::CStringNN Media::ImageTypeGetName(ImageType imgType)
+Text::CStringZ Media::ImageTypeGetName(ImageType imgType)
 {
 	switch (imgType)
 	{

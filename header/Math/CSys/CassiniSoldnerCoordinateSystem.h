@@ -9,8 +9,8 @@ namespace Math
 		class CassiniSoldnerCoordinateSystem : public ProjectedCoordinateSystem
 		{
 		public:
-			CassiniSoldnerCoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNN projName, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, NN<GeographicCoordinateSystem> gcs, UnitType unit);
-			CassiniSoldnerCoordinateSystem(Text::CStringNN sourceName, UInt32 srid, Text::CStringNN projName, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, NN<GeographicCoordinateSystem> gcs, UnitType unit);
+			CassiniSoldnerCoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNZ projName, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, NN<GeographicCoordinateSystem> gcs, UnitType unit);
+			CassiniSoldnerCoordinateSystem(Text::CStringNZ sourceName, UInt32 srid, Text::CStringNZ projName, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, NN<GeographicCoordinateSystem> gcs, UnitType unit);
 			virtual ~CassiniSoldnerCoordinateSystem();
 
 			virtual NN<CoordinateSystem> Clone() const;

@@ -93,7 +93,7 @@ namespace Net
 		TCPClientMgr(Int32 timeOutSeconds, TCPClientEvent evtHdlr, TCPClientData dataHdlr, AnyType userObj, UIntOS workerCnt, TCPClientTimeout toHdlr);
 		~TCPClientMgr();
 
-		void SetLogFile(Text::CStringNN logFile);
+		void SetLogFile(Text::CStringNZ logFile);
 		void AddClient(NN<TCPClient> cli, AnyType cliData);
 		Bool SendClientData(UInt64 cliId, UnsafeArray<const UInt8> buff, UIntOS buffSize);
 		Bool IsError();

@@ -123,7 +123,7 @@ namespace
 				if (name.v[i] == ':' || name.v[i] == 0) return false;
 				continue;
 			}
-			Text::CStringNZ part = name.SubstringNoZ(start, i - start);
+			Text::CStringNZ part = name.Substring(start, i - start);
 			if (part.Equals(CSTR(".."))) return false;
 			if (part.leng && !part.Equals(CSTR(".")))
 			{
@@ -203,7 +203,7 @@ namespace
 		{
 			if (data->GetDataSize() > 16777216) return false;
 			UIntOS sep = path.LastIndexOf('/');
-			Text::CStringNZ base = sep == INVALID_INDEX ? CSTR("") : path.SubstringNoZ(0, sep + 1);
+			Text::CStringNZ base = sep == INVALID_INDEX ? CSTR("") : path.Substring(0, sep + 1);
 			IO::StreamDataStream stream(data);
 			Text::UTF8Reader reader(stream);
 			Text::StringBuilderUTF8 line;
@@ -260,13 +260,13 @@ namespace
 				if (indices.GetCount() >= 2048) return false;
 				UIntOS slash = token.IndexOf('/');
 				UIntOS p, uv = INVALID_INDEX, normal;
-				if (!Index(slash == INVALID_INDEX ? token : token.SubstringNoZ(0, slash), this->positions.GetCount() / 3, p)) return false;
+				if (!Index(slash == INVALID_INDEX ? token : token.Substring(0, slash), this->positions.GetCount() / 3, p)) return false;
 				Bool thisUV = false, thisNormal = false;
 				if (slash != INVALID_INDEX)
 				{
 					Text::CStringNN rest = token.Substring(slash + 1);
 					UIntOS second = rest.IndexOf('/');
-					Text::CStringNZ uvText = second == INVALID_INDEX ? rest : rest.SubstringNoZ(0, second);
+					Text::CStringNZ uvText = second == INVALID_INDEX ? rest : rest.Substring(0, second);
 					if (uvText.leng)
 					{
 						if (!Index(uvText, this->uvs.GetCount() / 2, uv)) return false;

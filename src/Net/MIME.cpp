@@ -144,7 +144,7 @@ Net::MIME::MIMEEntry Net::MIME::mimeList[] = {
 	{UTF8STRC("zip"),  UTF8STRC("application/zip")}
 };
 
-Text::CStringNN Net::MIME::GetMIMEFromExt(Text::CStringNN ext)
+Text::CStringZ Net::MIME::GetMIMEFromExt(Text::CStringNZ ext)
 {
 	UTF8Char sbuff[8];
 	if (ext.leng > 7 || ext.leng < 2)
@@ -176,12 +176,12 @@ Text::CStringNN Net::MIME::GetMIMEFromExt(Text::CStringNN ext)
 	return CSTR("application/octet-stream");
 }
 
-Text::CStringNN Net::MIME::GetMIMEFromFileName(UnsafeArray<const UTF8Char> fileName, UIntOS nameLen)
+Text::CStringZ Net::MIME::GetMIMEFromFileName(UnsafeArray<const UTF8Char> fileName, UIntOS nameLen)
 {
 	UIntOS i = Text::StrLastIndexOfCharC(fileName, nameLen, '.');
 	if (i == INVALID_INDEX)
 	{
 		return CSTR("application/octet-stream");
 	}
-	return GetMIMEFromExt(Text::CStringNN(fileName + i + 1, nameLen - i - 1));
+	return GetMIMEFromExt(Text::CStringNZ(fileName + i + 1, nameLen - i - 1));
 }

@@ -60,7 +60,7 @@ Bool Exporter::PEMExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char> na
 	return false;
 }
 
-Bool Exporter::PEMExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::PEMExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::ASN1Data)
 	{
@@ -161,7 +161,7 @@ Bool Exporter::PEMExporter::ExportStream(NN<IO::SeekableStream> stm, NN<Crypto::
 	return false;
 }
 
-Bool Exporter::PEMExporter::ExportFile(Text::CStringNN fileName, NN<Crypto::Cert::X509File> x509)
+Bool Exporter::PEMExporter::ExportFile(Text::CStringNZ fileName, NN<Crypto::Cert::X509File> x509)
 {
 	IO::FileStream fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())

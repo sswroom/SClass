@@ -36,7 +36,7 @@ namespace IO
 			Bool isCompressed;
 			Bool isBigEndian;
 
-			static Text::CStringNN ContentTypeGetName(UInt32 contentType, Bool isWrappedHeader);
+			static Text::CStringZ ContentTypeGetName(UInt32 contentType, Bool isWrappedHeader);
 			static Bool IsClassName(UnsafeArray<const UInt8> className, UInt32 nameSize);
 			static void __stdcall FreeSceneObject(NN<SceneObject> obj);
 			void ParseSceneObjects(NN<IO::StreamData> fd);

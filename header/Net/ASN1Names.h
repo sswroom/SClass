@@ -30,9 +30,9 @@ namespace Net
 			RuleCond cond;
 			Net::ASN1Util::ItemType itemType;
 			Text::CString condParam;
-			Text::CStringNN name;
+			Text::CStringZ name;
 			ContentFunc contentFunc;
-			Text::CStringNN *enumVals;
+			UnsafeArrayOpt<Text::CStringZ> enumVals;
 			UIntOS enumCnt;
 		};
 
@@ -62,8 +62,8 @@ namespace Net
 		~ASN1Names();
 
 		void ReadBegin();
-		Text::CStringNN ReadName(Net::ASN1Util::ItemType itemType, UIntOS len, const UInt8 *buff);
-		Text::CString ReadNameNoDef(Net::ASN1Util::ItemType itemType, UIntOS len, const UInt8 *buff);
+		Text::CStringZ ReadName(Net::ASN1Util::ItemType itemType, UIntOS len, UnsafeArray<const UInt8> buff);
+		Text::CString ReadNameNoDef(Net::ASN1Util::ItemType itemType, UIntOS len, UnsafeArray<const UInt8> buff);
 		void ReadContainerBegin();
 		void ReadContainerEnd();
 
@@ -73,12 +73,12 @@ namespace Net
 		NN<ASN1Names> TypeIsString();
 		NN<ASN1Names> TypeIsOpt(UInt8 index);
 		NN<ASN1Names> RepeatIfTypeIs(Net::ASN1Util::ItemType itemType);
-		NN<ASN1Names> LastOIDAndTypeIs(Text::CStringNN oidText, Net::ASN1Util::ItemType itemType);
+		NN<ASN1Names> LastOIDAndTypeIs(Text::CStringZ oidText, Net::ASN1Util::ItemType itemType);
 		NN<ASN1Names> AllNotMatch();
 
-		NN<ASN1Names> Container(Text::CStringNN name, ContentFunc func);
-		NN<ASN1Names> NextValue(Text::CStringNN name);
-		NN<ASN1Names> Enum(Text::CStringNN name, Text::CStringNN *enumVals, UIntOS enumCnt);
+		NN<ASN1Names> Container(Text::CStringZ name, ContentFunc func);
+		NN<ASN1Names> NextValue(Text::CStringZ name);
+		NN<ASN1Names> Enum(Text::CStringZ name, UnsafeArray<Text::CStringZ> enumVals, UIntOS enumCnt);
 
 		NN<ASN1Names> SetCertificate(); //PKIX1Explicit88
 		NN<ASN1Names> SetRSAPublicKey(); //PKCS-1

@@ -15,8 +15,8 @@ namespace IO
 		SimpleFileWriter(UnsafeArray<const UTF8Char> fileName, IO::FileMode mode, IO::FileShare share);
 		virtual ~SimpleFileWriter();
 
-		virtual Bool Write(Text::CStringNN str);
-		virtual Bool WriteLine(Text::CStringNN str);
+		virtual Bool Write(Text::CStringZ str);
+		virtual Bool WriteLine(Text::CStringZ str);
 		virtual Bool WriteW(UnsafeArray<const WChar> str, UIntOS nChar);
 		virtual Bool WriteW(UnsafeArray<const WChar> str);
 		virtual Bool WriteLineW(UnsafeArray<const WChar> str, UIntOS nChar);

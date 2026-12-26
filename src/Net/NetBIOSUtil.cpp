@@ -37,7 +37,7 @@ UnsafeArray<UTF8Char> Net::NetBIOSUtil::SetName(UnsafeArray<UTF8Char> nbBuff, Un
 	return nbBuff;
 }
 
-Text::CStringNN Net::NetBIOSUtil::NameTypeGetName(UInt8 nameType)
+Text::CStringZ Net::NetBIOSUtil::NameTypeGetName(UInt8 nameType)
 {
 	switch (nameType)
 	{

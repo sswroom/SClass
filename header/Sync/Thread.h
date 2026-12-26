@@ -22,7 +22,7 @@ namespace Sync
 		static UInt32 __stdcall InnerThread(AnyType userObj);
 	public:
 		// name max 15 char + null terminator
-		Thread(ThreadFunc func, AnyType userObj, Text::CStringNN name);
+		Thread(ThreadFunc func, AnyType userObj, Text::CStringNZ name);
 		~Thread();
 
 		Bool Start();

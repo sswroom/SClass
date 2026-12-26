@@ -4,7 +4,7 @@
 #include "Math/Geometry/PointZ.h"
 #include "Text/JSONBuilder.h"
 
-static Bool SameJSON(Text::CStringNN actual, Text::CStringNN expected)
+static Bool SameJSON(Text::CStringZ actual, Text::CStringZ expected)
 {
 	NN<Text::JSONBase> actualJSON;
 	NN<Text::JSONBase> expectedJSON;
@@ -25,7 +25,7 @@ static Bool SameJSON(Text::CStringNN actual, Text::CStringNN expected)
 	return same;
 }
 
-static Bool CheckMultiPoint(NN<Math::Geometry::MultiPoint> points, Text::CStringNN geometry)
+static Bool CheckMultiPoint(NN<Math::Geometry::MultiPoint> points, Text::CStringNZ geometry)
 {
 	Text::JSONBuilder object(Text::JSONBuilder::OT_OBJECT);
 	Text::JSONBuilder array(Text::JSONBuilder::OT_ARRAY);

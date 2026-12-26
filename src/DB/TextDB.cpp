@@ -26,7 +26,7 @@ public:
 
 	}
 
-	virtual Text::CStringNN GetClassName() const
+	virtual Text::CStringZ GetClassName() const
 	{
 		return CSTR("TextDBReader");
 	}	
@@ -269,7 +269,7 @@ public:
 	}
 };
 
-DB::TextDB::TextDB(Text::CStringNN sourceName) : DB::ReadingDB(sourceName)
+DB::TextDB::TextDB(Text::CStringNZ sourceName) : DB::ReadingDB(sourceName)
 {
 	this->currDB = nullptr;
 	this->tzQhr = Data::DateTimeUtil::GetLocalTzQhr();
@@ -319,7 +319,7 @@ UIntOS DB::TextDB::QueryTableNames(Text::CString schemaName, NN<Data::ArrayListS
 	return j;
 }
 
-Optional<DB::DBReader> DB::TextDB::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::TextDB::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<DBData> data;
 	if (!this->dbMap.GetC(tableName).SetTo(data))
@@ -331,7 +331,7 @@ Optional<DB::DBReader> DB::TextDB::QueryTableData(Text::CString schemaName, Text
 	return reader;
 }
 
-Optional<DB::TableDef> DB::TextDB::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::TextDB::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DBData> data;
 	if (!this->dbMap.GetC(tableName).SetTo(data))
@@ -384,7 +384,7 @@ void DB::TextDB::ForceTzQhr(Int8 tzQhr)
 	this->tzQhr = tzQhr;
 }
 
-Bool DB::TextDB::AddTable(Text::CStringNN tableName, NN<Data::ArrayListStringNN> colList)
+Bool DB::TextDB::AddTable(Text::CStringNZ tableName, NN<Data::ArrayListStringNN> colList)
 {
 	NN<DBData> data;
 	if (this->dbMap.GetC(tableName).SetTo(data))
@@ -405,7 +405,7 @@ Bool DB::TextDB::AddTable(Text::CStringNN tableName, NN<Data::ArrayListStringNN>
 	return true;
 }
 
-Bool DB::TextDB::AddTable(Text::CStringNN tableName, UnsafeArray<Text::CStringNN> colArr, UIntOS colCount)
+Bool DB::TextDB::AddTable(Text::CStringNZ tableName, UnsafeArray<Text::CStringNZ> colArr, UIntOS colCount)
 {
 	NN<DBData> data;
 	if (this->dbMap.GetC(tableName).SetTo(data))

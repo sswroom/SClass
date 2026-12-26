@@ -42,7 +42,7 @@ Bool SSWR::AVIRead::AVIRWellFormatForm::ParseFile(Text::CStringNN fileName, NN<T
 		NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->core->GetTCPClientFactory(), ssl, fileName, Net::WebUtil::RequestMethod::HTTP_GET, true);
 		if (!cli->IsError() && cli->GetRespStatus() == Net::WebStatus::SC_OK)
 		{
-			Text::CStringNN contType;
+			Text::CStringNZ contType;
 			if (!cli->GetContentType().SetTo(contType) || contType.leng == 0)
 			{
 

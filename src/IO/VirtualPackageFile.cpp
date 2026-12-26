@@ -41,7 +41,7 @@ IO::VirtualPackageFile::VirtualPackageFile(NN<Text::String> fileName) : IO::Pack
 	this->parent = nullptr;
 }
 
-IO::VirtualPackageFile::VirtualPackageFile(Text::CStringNN fileName) : IO::PackageFile(fileName)
+IO::VirtualPackageFile::VirtualPackageFile(Text::CStringNZ fileName) : IO::PackageFile(fileName)
 {
 	this->parent = nullptr;
 }
@@ -80,7 +80,7 @@ IO::VirtualPackageFile::~VirtualPackageFile()
 	}
 }
 
-Bool IO::VirtualPackageFile::AddData(NN<IO::StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
+Bool IO::VirtualPackageFile::AddData(NN<IO::StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
 {
 	NN<PackFileItem> item;
 	item = MemAllocNN(PackFileItem);
@@ -102,7 +102,7 @@ Bool IO::VirtualPackageFile::AddData(NN<IO::StreamData> fd, UInt64 ofst, UInt64 
 	return true;
 }
 
-Bool IO::VirtualPackageFile::AddObject(NN<IO::ParsedObject> pobj, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
+Bool IO::VirtualPackageFile::AddObject(NN<IO::ParsedObject> pobj, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
 {
 	NN<PackFileItem> item;
 	item = MemAllocNN(PackFileItem);
@@ -131,7 +131,7 @@ Bool IO::VirtualPackageFile::AddObject(NN<IO::ParsedObject> pobj, Text::CStringN
 	return true;
 }
 
-Bool IO::VirtualPackageFile::AddCompData(NN<IO::StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, IO::PackFileItem::CompressInfo *compInfo, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
+Bool IO::VirtualPackageFile::AddCompData(NN<IO::StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, IO::PackFileItem::CompressInfo *compInfo, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
 {
 	NN<PackFileItem> item;
 	item = MemAllocNN(PackFileItem);
@@ -159,7 +159,7 @@ Bool IO::VirtualPackageFile::AddCompData(NN<IO::StreamData> fd, UInt64 ofst, UIn
 	return true;
 }
 
-Bool IO::VirtualPackageFile::AddPack(NN<IO::PackageFile> pkg, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
+Bool IO::VirtualPackageFile::AddPack(NN<IO::PackageFile> pkg, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
 {
 	NN<PackFileItem> item;
 	item = MemAllocNN(PackFileItem);
@@ -183,7 +183,7 @@ Bool IO::VirtualPackageFile::AddPack(NN<IO::PackageFile> pkg, Text::CStringNN na
 	return true;
 }
 
-Bool IO::VirtualPackageFile::AddOrReplaceData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
+Bool IO::VirtualPackageFile::AddOrReplaceData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
 {
 	NN<PackFileItem> item;
 	UIntOS i = GetItemIndex(name);
@@ -210,7 +210,7 @@ Bool IO::VirtualPackageFile::AddOrReplaceData(NN<StreamData> fd, UInt64 ofst, UI
 	return this->AddData(fd, ofst, dataLength, headerType, name, modTime, accTime, createTime, unixAttr);
 }
 
-Bool IO::VirtualPackageFile::AddOrReplaceObject(NN<IO::ParsedObject> pobj, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
+Bool IO::VirtualPackageFile::AddOrReplaceObject(NN<IO::ParsedObject> pobj, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
 {
 	NN<PackFileItem> item;
 	UIntOS i = GetItemIndex(name);
@@ -238,7 +238,7 @@ Bool IO::VirtualPackageFile::AddOrReplaceObject(NN<IO::ParsedObject> pobj, Text:
 	return this->AddObject(pobj, name, modTime, accTime, createTime, unixAttr);
 }
 
-Bool IO::VirtualPackageFile::AddOrReplaceCompData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, PackFileItem::CompressInfo *compInfo, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
+Bool IO::VirtualPackageFile::AddOrReplaceCompData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, PackFileItem::CompressInfo *compInfo, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
 {
 	NN<PackFileItem> item;
 	UIntOS i = GetItemIndex(name);
@@ -271,7 +271,7 @@ Bool IO::VirtualPackageFile::AddOrReplaceCompData(NN<StreamData> fd, UInt64 ofst
 	return this->AddCompData(fd, ofst, dataLength, headerType, compInfo, name, modTime, accTime, createTime, unixAttr);
 }
 
-Bool IO::VirtualPackageFile::AddOrReplacePack(NN<IO::PackageFile> pkg, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
+Bool IO::VirtualPackageFile::AddOrReplacePack(NN<IO::PackageFile> pkg, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr)
 {
 	NN<PackFileItem> item;
 	NN<IO::ParsedObject> pobj;
@@ -298,7 +298,7 @@ Bool IO::VirtualPackageFile::AddOrReplacePack(NN<IO::PackageFile> pkg, Text::CSt
 	return this->AddPack(pkg, name, modTime, accTime, createTime, unixAttr);
 }
 
-Optional<IO::PackageFile> IO::VirtualPackageFile::GetPackFile(Text::CStringNN name) const
+Optional<IO::PackageFile> IO::VirtualPackageFile::GetPackFile(Text::CStringNZ name) const
 {
 	NN<IO::PackFileItem> item;
 	if (this->pkgFiles.GetC(name).SetTo(item))
@@ -637,7 +637,7 @@ Optional<IO::StreamData> IO::VirtualPackageFile::GetItemStmDataNew(UIntOS index)
 	return nullptr;
 }
 
-Optional<IO::StreamData> IO::VirtualPackageFile::GetItemStmDataNew(Text::CStringNN name) const
+Optional<IO::StreamData> IO::VirtualPackageFile::GetItemStmDataNew(Text::CStringNZ name) const
 {
 	UIntOS index = GetItemIndex(name);
 	if (index == INVALID_INDEX)
@@ -764,7 +764,7 @@ UIntOS IO::VirtualPackageFile::GetItemIndex(Text::CStringNZ name) const
 			return i;
 		if (item->itemType == IO::PackFileItem::PackItemType::Compressed || item->itemType == IO::PackFileItem::PackItemType::Uncompressed)
 		{
-			Text::CStringNN shName = item->name->ToCString();
+			Text::CStringZ shName = item->name->ToCString();
 			if (shName.EqualsICase(name))
 				return i;
 #if defined(VERBOSE)
@@ -829,7 +829,7 @@ Bool IO::VirtualPackageFile::CopyFrom(Text::CStringZ fileName, Optional<IO::Prog
 	if (pt == IO::Path::PathType::File)
 	{
 		UIntOS i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
-		Text::CStringNN fName = fileName.Substring(i + 1);
+		Text::CStringZ fName = fileName.Substring(i + 1);
 		IO::StmData::FileData fd(fileName, false);
 		NN<IO::FileStream> fs;
 		if (fd.IsError() || !fd.GetFileStream().SetTo(fs))
@@ -846,7 +846,7 @@ Bool IO::VirtualPackageFile::CopyFrom(Text::CStringZ fileName, Optional<IO::Prog
 	else if (pt == IO::Path::PathType::Directory)
 	{
 		UIntOS i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
-		Text::CStringNN fName = fileName.Substring(i + 1);
+		Text::CStringZ fName = fileName.Substring(i + 1);
 		NN<IO::DirectoryPackage> dpkg;
 		NEW_CLASSNN(dpkg, IO::DirectoryPackage(fileName));
 		Data::Timestamp modTime = nullptr;
@@ -859,22 +859,22 @@ Bool IO::VirtualPackageFile::CopyFrom(Text::CStringZ fileName, Optional<IO::Prog
 	return false;
 }
 
-Bool IO::VirtualPackageFile::MoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::VirtualPackageFile::MoveFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	return false;
 }
 
-Bool IO::VirtualPackageFile::RetryCopyFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::VirtualPackageFile::RetryCopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	return this->CopyFrom(fileName, progHdlr, bnt);
 }
 
-Bool IO::VirtualPackageFile::RetryMoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
+Bool IO::VirtualPackageFile::RetryMoveFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt)
 {
 	return this->MoveFrom(fileName, progHdlr, bnt);
 }
 
-Bool IO::VirtualPackageFile::CopyTo(UIntOS index, Text::CStringNN destPath, Bool fullFileName)
+Bool IO::VirtualPackageFile::CopyTo(UIntOS index, Text::CStringZ destPath, Bool fullFileName)
 {
 	NN<IO::PackFileItem> item;
 	NN<IO::ParsedObject> pobj;
@@ -1028,7 +1028,7 @@ Bool IO::VirtualPackageFile::CopyTo(UIntOS index, Text::CStringNN destPath, Bool
 	return false;
 }
 
-Optional<IO::StreamData> IO::VirtualPackageFile::OpenStreamData(Text::CStringNN fileName) const
+Optional<IO::StreamData> IO::VirtualPackageFile::OpenStreamData(Text::CStringNZ fileName) const
 {
 	if (fileName.IndexOf(':') != INVALID_INDEX)
 	{
@@ -1192,7 +1192,7 @@ void IO::VirtualPackageFile::GetInfoText(NN<Text::StringBuilderUTF8> sb) const
 	}
 }
 
-Text::CStringNN IO::VirtualPackageFile::InfoTypeGetName(InfoType infoType)
+Text::CStringZ IO::VirtualPackageFile::InfoTypeGetName(InfoType infoType)
 {
 	switch(infoType)
 	{

@@ -155,7 +155,7 @@ namespace Text
 			}
 		}
 
-		CStringNZ SubstringNoZ(UIntOS index, UIntOS length) const
+		CStringNZ Substring(UIntOS index, UIntOS length) const
 		{
 			if (index >= this->leng)
 			{
@@ -251,6 +251,15 @@ namespace Text
 			if (index >= this->leng)
 				return CStringZ(this->v + this->leng, 0);
 			return CStringZ(this->v + index, this->leng - index);
+		}
+
+		CStringNZ Substring(UIntOS index, UIntOS leng) const
+		{
+			if (index >= this->leng)
+				return CStringNZ(this->v + this->leng, 0);
+			if (index + leng > this->leng)
+				leng = this->leng - index;
+			return CStringNZ(this->v + index, leng);
 		}
 
 		CStringZ LTrim() const

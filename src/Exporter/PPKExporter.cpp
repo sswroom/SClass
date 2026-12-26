@@ -56,7 +56,7 @@ Bool Exporter::PPKExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char> na
 	return false;
 }
 
-Bool Exporter::PPKExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::PPKExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::ASN1Data)
 	{
@@ -98,7 +98,7 @@ Bool Exporter::PPKExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 				Bool succ;
 				Text::StringBuilderUTF8 sb;
 				UIntOS i;
-				Text::CStringNN name;
+				Text::CStringNZ name;
 				sb.Append(CSTR("PuTTY-User-Key-File-3: ssh-rsa\n"));
 				sb.Append(CSTR("Encryption: none\n"));
 				sb.Append(CSTR("Comment: "));

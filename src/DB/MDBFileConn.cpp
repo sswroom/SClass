@@ -16,7 +16,7 @@
 #endif
 #include <odbcinst.h>
 
-DB::MDBFileConn::MDBFileConn(Text::CStringNN fileName, NN<IO::LogTool> log, UInt32 codePage, Text::CString uid, Text::CString pwd) : DB::ODBCConn(fileName, log)
+DB::MDBFileConn::MDBFileConn(Text::CStringNZ fileName, NN<IO::LogTool> log, UInt32 codePage, Text::CString uid, Text::CString pwd) : DB::ODBCConn(fileName, log)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("Driver={Microsoft Access Driver (*.mdb)};Dbq="));
@@ -131,7 +131,7 @@ DB::MDBFileConn::MDBFileConn(Text::CStringNN fileName, NN<IO::LogTool> log, UInt
 	}
 }
 
-Bool DB::MDBFileConn::CreateMDBFile(Text::CStringNN fileName)
+Bool DB::MDBFileConn::CreateMDBFile(Text::CStringNZ fileName)
 {
 #if _WCHAR_SIZE == 4
 	BOOL fCreated;
@@ -197,7 +197,7 @@ Optional<DB::DBTool> DB::MDBFileConn::CreateDBTool(NN<Text::String> fileName, NN
 	}
 }
 
-Optional<DB::DBTool> DB::MDBFileConn::CreateDBTool(Text::CStringNN fileName, NN<IO::LogTool> log, Text::CString logPrefix)
+Optional<DB::DBTool> DB::MDBFileConn::CreateDBTool(Text::CStringNZ fileName, NN<IO::LogTool> log, Text::CString logPrefix)
 {
 	NN<DB::MDBFileConn> conn;
 	NN<DB::DBTool> db;

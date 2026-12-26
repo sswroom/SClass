@@ -233,7 +233,7 @@ Net::RTSPClient::RTSPClient(NN<const Net::RTSPClient> cli)
 	this->cliData->useCnt++;
 }
 
-Net::RTSPClient::RTSPClient(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port, Data::Duration timeout)
+Net::RTSPClient::RTSPClient(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port, Data::Duration timeout)
 {
 	NEW_CLASSNN(this->cliData, ClientData());
 	this->cliData->useCnt = 1;
@@ -278,11 +278,10 @@ Net::RTSPClient::~RTSPClient()
 	}
 }
 
-Bool Net::RTSPClient::GetOptions(Text::CStringNN url, NN<Data::ArrayListArr<const UTF8Char>> options)
+Bool Net::RTSPClient::GetOptions(Text::CStringNZ url, NN<Data::ArrayListArr<const UTF8Char>> options)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	UnsafeArray<UInt8> buff;
 	Text::PString sarr[10];
 	UIntOS i;
 	UIntOS buffSize;
@@ -291,20 +290,16 @@ Bool Net::RTSPClient::GetOptions(Text::CStringNN url, NN<Data::ArrayListArr<cons
 	Int32 reqId = this->NextRequest();
 
 	{
-		IO::MemoryStream stm;
-		{
-			Text::UTF8Writer writer(stm);
-			writer.Write(CSTR("OPTIONS "));
-			writer.Write(url);
-			writer.WriteLine(CSTR(" RTSP/1.0"));
-			writer.Write(CSTR("CSeq: "));
-			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRZP(sbuff, sptr));
-			writer.WriteLine(CSTR("User-Agent: RTSPClient"));
-			writer.WriteLine();
-		}
-		buff = stm.GetBuff(buffSize);
-		this->SendData(buff, buffSize);
+		Text::StringBuilderUTF8 sb;
+		sb.Append(CSTR("OPTIONS "));
+		sb.Append(url);
+		sb.Append(CSTR(" RTSP/1.0\r\n"));
+		sb.Append(CSTR("CSeq: "));
+		sb.AppendI32(reqId);
+		sb.Append(CSTR("\r\n"));
+		sb.Append(CSTR("User-Agent: RTSPClient\r\n"));
+		sb.Append(CSTR("\r\n"));
+		this->SendData(sb.ToString(), sb.GetLength());
 	}
 
 	Bool succ = this->WaitForReply();
@@ -330,31 +325,21 @@ Bool Net::RTSPClient::GetOptions(Text::CStringNN url, NN<Data::ArrayListArr<cons
 	return ret;
 }
 
-Optional<Net::SDPFile> Net::RTSPClient::GetMediaInfo(Text::CStringNN url)
+Optional<Net::SDPFile> Net::RTSPClient::GetMediaInfo(Text::CStringNZ url)
 {
-	UTF8Char sbuff[16];
-	UnsafeArray<UTF8Char> sptr;
-	UnsafeArray<UInt8> buff;
-	UIntOS buffSize;
-
 	Sync::MutexUsage mutUsage(this->cliData->reqMut);
 	Int32 reqId = this->NextRequest();
 
 	{
-		IO::MemoryStream stm;
-		{
-			Text::UTF8Writer writer(stm);
-			writer.Write(CSTR("DESCRIBE "));
-			writer.Write(url);
-			writer.WriteLine(CSTR(" RTSP/1.0"));
-			writer.Write(CSTR("CSeq: "));
-			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRZP(sbuff, sptr));
-			writer.WriteLine(CSTR("Content-Type: application/sdp"));
-			writer.WriteLine();
-		}
-		buff = stm.GetBuff(buffSize);
-		this->SendData(buff, buffSize);
+		Text::StringBuilderUTF8 sb;
+		sb.Append(CSTR("DESCRIBE "));
+		sb.Append(url);
+		sb.Append(CSTR(" RTSP/1.0\r\n"));
+		sb.Append(CSTR("CSeq: "));
+		sb.AppendI32(reqId);
+		sb.Append(CSTR("\r\n"));
+		sb.Append(CSTR("Content-Type: application/sdp\r\n\r\n"));
+		this->SendData(sb.ToString(), sb.GetLength());
 	}
 
 	Bool succ = this->WaitForReply();
@@ -368,33 +353,27 @@ Optional<Net::SDPFile> Net::RTSPClient::GetMediaInfo(Text::CStringNN url)
 	return sdp;
 }
 
-UnsafeArrayOpt<UTF8Char> Net::RTSPClient::SetupRTP(UnsafeArray<UTF8Char> sessIdOut, Text::CStringNN url, NN<Net::RTPCliChannel> rtpChannel)
+UnsafeArrayOpt<UTF8Char> Net::RTSPClient::SetupRTP(UnsafeArray<UTF8Char> sessIdOut, Text::CStringNZ url, NN<Net::RTPCliChannel> rtpChannel)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	UnsafeArray<UInt8> buff;
-	UIntOS buffSize;
 
 	Sync::MutexUsage mutUsage(this->cliData->reqMut);
 	Int32 reqId = this->NextRequest();
 
 	{
-		IO::MemoryStream stm;
-		{
-			Text::UTF8Writer writer(stm);
-			writer.Write(CSTR("SETUP "));
-			writer.Write(url);
-			writer.WriteLine(CSTR(" RTSP/1.0"));
-			writer.Write(CSTR("CSeq: "));
-			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRZP(sbuff, sptr));
-			writer.Write(CSTR("Transport: "));
-			sptr = rtpChannel->GetTransportDesc(sbuff);
-			writer.WriteLine(CSTRZP(sbuff, sptr));
-			writer.WriteLine();
-		}
-		buff = stm.GetBuff(buffSize);
-		this->SendData(buff, buffSize);
+		Text::StringBuilderUTF8 sb;
+		sb.Append(CSTR("SETUP "));
+		sb.Append(url);
+		sb.Append(CSTR(" RTSP/1.0\r\n"));
+		sb.Append(CSTR("CSeq: "));
+		sb.AppendI32(reqId);
+		sb.Append(CSTR("\r\n"));
+		sb.Append(CSTR("Transport: "));
+		sptr = rtpChannel->GetTransportDesc(sbuff);
+		sb.Append(CSTRZP(sbuff, sptr));
+		sb.Append(CSTR("\r\n\r\n"));
+		this->SendData(sb.ToString(), sb.GetLength());
 	}
 
 	Bool succ = this->WaitForReply();
@@ -408,7 +387,7 @@ UnsafeArrayOpt<UTF8Char> Net::RTSPClient::SetupRTP(UnsafeArray<UTF8Char> sessIdO
 	return ret;
 }
 
-Optional<IO::ParsedObject> Net::RTSPClient::ParseURL(NN<Net::TCPClientFactory> clif, Text::CStringNN url, Data::Duration timeout, NN<IO::LogTool> log)
+Optional<IO::ParsedObject> Net::RTSPClient::ParseURL(NN<Net::TCPClientFactory> clif, Text::CStringNZ url, Data::Duration timeout, NN<IO::LogTool> log)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -484,34 +463,24 @@ Optional<IO::ParsedObject> Net::RTSPClient::ParseURL(NN<Net::TCPClientFactory> c
 	}
 }
 
-Bool Net::RTSPClient::Play(Text::CStringNN url, Text::CStringNN sessId)
+Bool Net::RTSPClient::Play(Text::CStringNZ url, Text::CStringNZ sessId)
 {
-	UTF8Char sbuff[256];
-	UnsafeArray<UTF8Char> sptr;
-	UnsafeArray<UInt8> buff;
-	UIntOS buffSize;
-
 	Sync::MutexUsage mutUsage(this->cliData->reqMut);
 	Int32 reqId = this->NextRequest();
 
 	{
-		IO::MemoryStream stm;
-		{
-			Text::UTF8Writer writer(stm);
-			writer.Write(CSTR("PLAY "));
-			writer.Write(url);
-			writer.WriteLine(CSTR(" RTSP/1.0"));
-			writer.Write(CSTR("CSeq: "));
-			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRZP(sbuff, sptr));
-			writer.Write(CSTR("Session: "));
-			writer.WriteLine(sessId);
-			writer.WriteLine();
-		}
-		buff = stm.GetBuff(buffSize);
-		this->SendData(buff, buffSize);
+		Text::StringBuilderUTF8 sb;
+		sb.Append(CSTR("PLAY "));
+		sb.Append(url);
+		sb.Append(CSTR(" RTSP/1.0\r\n"));
+		sb.Append(CSTR("CSeq: "));
+		sb.AppendI32(reqId);
+		sb.Append(CSTR("\r\n"));
+		sb.Append(CSTR("Session: "));
+		sb.Append(sessId);
+		sb.Append(CSTR("\r\n\r\n"));
+		this->SendData(sb.ToString(), sb.GetLength());
 	}
-
 	Bool succ = this->WaitForReply();
 	Bool ret = false;
 
@@ -523,32 +492,23 @@ Bool Net::RTSPClient::Play(Text::CStringNN url, Text::CStringNN sessId)
 	return ret;
 }
 
-Bool Net::RTSPClient::Close(Text::CStringNN url, Text::CStringNN sessId)
+Bool Net::RTSPClient::Close(Text::CStringNZ url, Text::CStringNZ sessId)
 {
-	UTF8Char sbuff[256];
-	UnsafeArray<UTF8Char> sptr;
-	UnsafeArray<UInt8> buff;
-	UIntOS buffSize;
-
 	Sync::MutexUsage mutUsage(this->cliData->reqMut);
 	Int32 reqId = this->NextRequest();
 
 	{
-		IO::MemoryStream stm;
-		{
-			Text::UTF8Writer writer(stm);
-			writer.Write(CSTR("TEARDOWN "));
-			writer.Write(url);
-			writer.WriteLine(CSTR(" RTSP/1.0"));
-			writer.Write(CSTR("CSeq: "));
-			sptr = Text::StrInt32(sbuff, reqId);
-			writer.WriteLine(CSTRZP(sbuff, sptr));
-			writer.Write(CSTR("Session: "));
-			writer.WriteLine(sessId);
-			writer.WriteLine();
-		}
-		buff = stm.GetBuff(buffSize);
-		this->SendData(buff, buffSize);
+		Text::StringBuilderUTF8 sb;
+		sb.Append(CSTR("TEARDOWN "));
+		sb.Append(url);
+		sb.Append(CSTR(" RTSP/1.0\r\n"));
+		sb.Append(CSTR("CSeq: "));
+		sb.AppendI32(reqId);
+		sb.Append(CSTR("\r\n"));
+		sb.Append(CSTR("Session: "));
+		sb.Append(sessId);
+		sb.Append(CSTR("\r\n\r\n"));
+		this->SendData(sb.ToString(), sb.GetLength());
 	}
 
 	Bool succ = this->WaitForReply();

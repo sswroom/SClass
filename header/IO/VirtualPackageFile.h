@@ -81,23 +81,23 @@ namespace IO
 
 		void ReusePackFileItem(NN<IO::PackFileItem> item);
 		VirtualPackageFile(NN<Text::String> fileName);
-		VirtualPackageFile(Text::CStringNN fileName);
+		VirtualPackageFile(Text::CStringNZ fileName);
 
-		virtual Optional<const PackFileItem> GetItemByName(Text::CStringNN name) const = 0;
+		virtual Optional<const PackFileItem> GetItemByName(Text::CStringNZ name) const = 0;
 		virtual void PutItem(NN<Text::String> name, NN<PackFileItem> item) = 0;
 		virtual void RemoveItem(NN<Text::String> name) = 0;
 	public:
 		virtual ~VirtualPackageFile();
 
-		Bool AddData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
-		Bool AddObject(NN<IO::ParsedObject> pobj, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
-		Bool AddCompData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, PackFileItem::CompressInfo *compInfo, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
-		Bool AddPack(NN<IO::PackageFile> pkg, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
-		Bool AddOrReplaceData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
-		Bool AddOrReplaceObject(NN<IO::ParsedObject> pobj, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
-		Bool AddOrReplaceCompData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, PackFileItem::CompressInfo *compInfo, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
-		Bool AddOrReplacePack(NN<IO::PackageFile> pkg, Text::CStringNN name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
-		Optional<IO::PackageFile> GetPackFile(Text::CStringNN name) const;
+		Bool AddData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
+		Bool AddObject(NN<IO::ParsedObject> pobj, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
+		Bool AddCompData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, PackFileItem::CompressInfo *compInfo, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
+		Bool AddPack(NN<IO::PackageFile> pkg, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
+		Bool AddOrReplaceData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
+		Bool AddOrReplaceObject(NN<IO::ParsedObject> pobj, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
+		Bool AddOrReplaceCompData(NN<StreamData> fd, UInt64 ofst, UInt64 dataLength, PackFileItem::HeaderType headerType, PackFileItem::CompressInfo *compInfo, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
+		Bool AddOrReplacePack(NN<IO::PackageFile> pkg, Text::CStringNZ name, const Data::Timestamp &modTime, const Data::Timestamp &accTime, const Data::Timestamp &createTime, UInt32 unixAttr);
+		Optional<IO::PackageFile> GetPackFile(Text::CStringNZ name) const;
 		Bool MergePackage(NN<IO::PackageFile> pkg);
 
 		Optional<const PackFileItem> GetPackFileItem(UnsafeArray<const UTF8Char> name) const;
@@ -112,7 +112,7 @@ namespace IO
 		virtual PackObjectType GetItemType(UIntOS index) const;
 		virtual UnsafeArrayOpt<UTF8Char> GetItemName(UnsafeArray<UTF8Char> sbuff, UIntOS index) const;
 		virtual Optional<IO::StreamData> GetItemStmDataNew(UIntOS index) const;
-		Optional<IO::StreamData> GetItemStmDataNew(Text::CStringNN name) const;
+		Optional<IO::StreamData> GetItemStmDataNew(Text::CStringNZ name) const;
 		virtual Optional<IO::PackageFile> GetItemPack(UIntOS index, OutParam<Bool> needRelease) const;
 		virtual Optional<IO::ParsedObject> GetItemPObj(UIntOS index, OutParam<Bool> needRelease) const;
 		virtual Data::Timestamp GetItemModTime(UIntOS index) const;
@@ -126,11 +126,11 @@ namespace IO
 		virtual Data::Compress::Decompressor::CompressMethod GetItemComp(UIntOS index) const;
 		virtual PackageFileType GetFileType() const;
 		virtual Bool CopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
-		virtual Bool MoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
+		virtual Bool MoveFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
 		virtual Bool RetryCopyFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
-		virtual Bool RetryMoveFrom(Text::CStringNN fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
-		virtual Bool CopyTo(UIntOS index, Text::CStringNN destPath, Bool fullFileName);
-		virtual Optional<IO::StreamData> OpenStreamData(Text::CStringNN fileName) const;
+		virtual Bool RetryMoveFrom(Text::CStringZ fileName, Optional<IO::ProgressHandler> progHdlr, OptOut<IO::ActiveStreamReader::BottleNeckType> bnt);
+		virtual Bool CopyTo(UIntOS index, Text::CStringZ destPath, Bool fullFileName);
+		virtual Optional<IO::StreamData> OpenStreamData(Text::CStringNZ fileName) const;
 		virtual Bool HasParent() const;
 		virtual Optional<IO::PackageFile> GetParent(OutParam<Bool> needRelease) const;
 		virtual Bool DeleteItem(UIntOS index);
@@ -139,7 +139,7 @@ namespace IO
 
 		void SetInfo(InfoType infoType, UnsafeArray<const UTF8Char> val);
 		void GetInfoText(NN<Text::StringBuilderUTF8> sb) const;
-		static Text::CStringNN InfoTypeGetName(InfoType infoType);
+		static Text::CStringZ InfoTypeGetName(InfoType infoType);
 	};
 }
 #endif

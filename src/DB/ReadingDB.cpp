@@ -30,7 +30,7 @@ void DB::ReadingDB::ReleaseDatabaseNames(NN<Data::ArrayListStringNN> arr)
 
 }
 
-Bool DB::ReadingDB::ChangeDatabase(Text::CStringNN databaseName)
+Bool DB::ReadingDB::ChangeDatabase(Text::CStringNZ databaseName)
 {
 	return false;
 }

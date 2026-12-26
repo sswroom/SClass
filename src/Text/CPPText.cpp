@@ -295,7 +295,7 @@ void Text::CPPText::FromCPPString(NN<Text::StringBuilderUTF8> sb, UnsafeArray<co
 	}
 }
 
-Bool Text::CPPText::ParseEnum(Data::ArrayListStringNN *enumEntries, Text::CStringNN cppEnumStr, NN<Text::StringBuilderUTF8> sbPrefix)
+Bool Text::CPPText::ParseEnum(Data::ArrayListStringNN *enumEntries, Text::CStringNZ cppEnumStr, NN<Text::StringBuilderUTF8> sbPrefix)
 {
 	IO::MemoryReadingStream mstm(cppEnumStr.v, cppEnumStr.leng);
 	Text::Cpp::CppReader reader(mstm);
@@ -399,7 +399,7 @@ Bool Text::CPPText::ParseEnum(Data::ArrayListStringNN *enumEntries, Text::CStrin
 	}
 }
 
-Text::CStringNN Text::CPPText::GetCppType(Data::VariItem::ItemType itemType, Bool notNull)
+Text::CStringZ Text::CPPText::GetCppType(Data::VariItem::ItemType itemType, Bool notNull)
 {
 	switch (itemType)
 	{

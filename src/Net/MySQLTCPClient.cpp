@@ -91,7 +91,7 @@ namespace Net
 			}
 		}
 
-		virtual Text::CStringNN GetClassName() const
+		virtual Text::CStringZ GetClassName() const
 		{
 			return CSTR("MySQLTCPReader");
 		}
@@ -598,7 +598,7 @@ namespace Net
 			}
 		}
 
-		virtual Text::CStringNN GetClassName() const
+		virtual Text::CStringZ GetClassName() const
 		{
 			return CSTR("MySQLTCPBinaryReader");
 		}
@@ -1872,7 +1872,7 @@ UInt32 __stdcall Net::MySQLTCPClient::RecvThread(AnyType userObj)
 							printf("MySQLTCP %d AuthSwitchRequest: plugin data = %s\r\n", cli->GetLocalPort(), sb.v.Ptr());
 	#endif
 							me->cmdSeqNum += 2;
-							me->authenType = Net::MySQLUtil::AuthenTypeParse(Text::CStringNN(&buff[5], nameLen));
+							me->authenType = Net::MySQLUtil::AuthenTypeParse(Text::CStringNZ(&buff[5], nameLen));
 							UInt8 packetBuff[64];
 							UIntOS authSize = Net::MySQLUtil::BuildAuthen(&packetBuff[4], me->authenType, &buff[6 + nameLen], readSize - 3 - nameLen, me->password->ToCString());
 							WriteLUInt32(packetBuff, (UInt32)authSize);
@@ -2275,7 +2275,7 @@ UInt32 __stdcall Net::MySQLTCPClient::RecvThread(AnyType userObj)
 	return 0;
 }
 
-void Net::MySQLTCPClient::SetLastError(Text::CStringNN errMsg)
+void Net::MySQLTCPClient::SetLastError(Text::CStringNZ errMsg)
 {
 	OPTSTR_DEL(this->lastError);
 	this->lastError = Text::String::New(errMsg);
@@ -2356,7 +2356,7 @@ Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net
 	this->Reconnect();
 }
 
-Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Text::CStringNN userName, Text::CStringNN password, Text::CString database, Bool utf8mb4) : DB::DBConn(CSTR("MySQLTCPClient"))
+Net::MySQLTCPClient::MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Text::CStringNZ userName, Text::CStringNZ password, Text::CString database, Bool utf8mb4) : DB::DBConn(CSTR("MySQLTCPClient"))
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -2458,7 +2458,7 @@ void Net::MySQLTCPClient::Dispose()
 	this->Close();
 }
 
-IntOS Net::MySQLTCPClient::ExecuteNonQuery(Text::CStringNN sql)
+IntOS Net::MySQLTCPClient::ExecuteNonQuery(Text::CStringZ sql)
 {
 	NN<DB::DBReader> reader;
 	if (!ExecuteReaderText(sql).SetTo(reader))
@@ -2473,7 +2473,7 @@ IntOS Net::MySQLTCPClient::ExecuteNonQuery(Text::CStringNN sql)
 	}
 }
 
-Optional<DB::DBReader> Net::MySQLTCPClient::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> Net::MySQLTCPClient::ExecuteReader(Text::CStringZ sql)
 {
 	if (sql.StartsWith(UTF8STRC("check table ")))
 	{
@@ -2489,7 +2489,7 @@ Optional<DB::DBReader> Net::MySQLTCPClient::ExecuteReader(Text::CStringNN sql)
 	}
 }
 
-Optional<DB::DBReader> Net::MySQLTCPClient::ExecuteReaderText(Text::CStringNN sql)
+Optional<DB::DBReader> Net::MySQLTCPClient::ExecuteReaderText(Text::CStringZ sql)
 {
 	NN<Net::TCPClient> cli;
 	if (this->cli.IsNull() || !this->recvRunning)
@@ -2560,7 +2560,7 @@ Optional<DB::DBReader> Net::MySQLTCPClient::ExecuteReaderText(Text::CStringNN sq
 	return reader;
 }
 
-Optional<DB::DBReader> Net::MySQLTCPClient::ExecuteReaderBinary(Text::CStringNN sql)
+Optional<DB::DBReader> Net::MySQLTCPClient::ExecuteReaderBinary(Text::CStringZ sql)
 {
 	NN<Net::TCPClient> cli;
 	if (this->cli.IsNull() || !this->recvRunning)
@@ -2757,12 +2757,12 @@ UIntOS Net::MySQLTCPClient::QueryTableNames(Text::CString schemaName, NN<Data::A
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> Net::MySQLTCPClient::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Net::MySQLTCPClient::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	Text::StringBuilderUTF8 sb;
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	NN<Data::ArrayListStringNN> nncolumnNames;
 	NN<Data::QueryConditions> nncondition;
 	sb.AppendC(UTF8STRC("select "));
@@ -2948,7 +2948,7 @@ Optional<DB::DBTool> Net::MySQLTCPClient::CreateDBTool(NN<Net::TCPClientFactory>
 	}
 }
 
-Optional<DB::DBTool> Net::MySQLTCPClient::CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN serverName, UInt16 port, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix)
+Optional<DB::DBTool> Net::MySQLTCPClient::CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ serverName, UInt16 port, Text::CString dbName, Text::CStringNZ uid, Text::CStringNZ pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix)
 {
 	NN<Net::MySQLTCPClient> conn;
 	NN<DB::DBTool> db;

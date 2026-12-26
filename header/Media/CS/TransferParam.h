@@ -65,7 +65,7 @@ namespace Media
 			Bool Equals(NN<const TransferParam> tran) const;
 		};
 
-		Text::CStringNN TransferTypeGetName(Media::CS::TransferType ttype);
+		Text::CStringZ TransferTypeGetName(Media::CS::TransferType ttype);
 	}
 }
 #endif

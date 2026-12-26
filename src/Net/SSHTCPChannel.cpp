@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/SSHTCPChannel.h"
 
-Net::SSHTCPChannel::SSHTCPChannel(NN<Net::SSHConn> conn, NN<SSHChannelHandle> channel, Text::CStringNN channelName) : IO::Stream(channelName)
+Net::SSHTCPChannel::SSHTCPChannel(NN<Net::SSHConn> conn, NN<SSHChannelHandle> channel, Text::CStringNZ channelName) : IO::Stream(channelName)
 {
 	this->conn = conn;
 	this->channel = channel;

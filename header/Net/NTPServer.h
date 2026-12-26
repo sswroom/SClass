@@ -25,7 +25,7 @@ namespace Net
 		static void __stdcall CheckThread(NN<Sync::Thread> thread);
 		void InitServer(NN<Net::SocketFactory> sockf, UInt16 port);
 	public:
-		NTPServer(NN<Net::SocketFactory> sockf, UInt16 port, NN<IO::LogTool> log, Text::CStringNN timeServerHost);
+		NTPServer(NN<Net::SocketFactory> sockf, UInt16 port, NN<IO::LogTool> log, Text::CStringNZ timeServerHost);
 		~NTPServer();
 
 		Bool IsError();

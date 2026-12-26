@@ -118,6 +118,110 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::URIEncoding::URIDecode(UnsafeArray<UTF8C
 	return dest;
 }
 
+
+UnsafeArray<UTF8Char> Text::TextBinEnc::URIEncoding::URIEncode(UnsafeArray<UTF8Char> buff, Text::CStringNZ uri)
+{
+	UIntOS b;
+	UnsafeArray<UTF8Char> dest;
+	UnsafeArray<const UTF8Char> u = uri.v;
+	UIntOS len = uri.leng;
+	dest = buff;
+	while (len-- > 0)
+	{
+		b = *u;
+		if (URIAllowRes[b])
+		{
+			*dest++ = (UTF8Char)b;
+		}
+		else
+		{
+			dest[0] = '%';
+			dest[1] = (UTF8Char)MyString_STRHEXARR[b >> 4];
+			dest[2] = (UTF8Char)MyString_STRHEXARR[b & 15];
+			dest += 3;
+		}
+		u++;
+	}
+	*dest = 0;
+	return dest;
+}
+
+UnsafeArray<UTF8Char> Text::TextBinEnc::URIEncoding::URIDecode(UnsafeArray<UTF8Char> buff, Text::CStringNZ uri)
+{
+	UnsafeArray<UTF8Char> dest;
+	UTF8Char v;
+	UTF8Char c;
+	UnsafeArray<const UTF8Char> u = uri.v;
+	UIntOS len = uri.leng;
+	dest = buff;
+
+	while (len-- > 0)
+	{
+		c = *u++;
+		if (c == '%')
+		{
+			if (len < 2)
+			{
+				*dest++ = (UInt8)c;
+			}
+			else
+			{
+				c = *u++;
+				if (c >= 0x30 && c <= 0x39)
+				{
+					v = (UTF8Char)(c - 0x30);
+				}
+				else if (c >= 0x41 && c <= 0x46)
+				{
+					v = (UTF8Char)(c - 0x37);
+				}
+				else if (c >= 0x61 && c <= 0x66)
+				{
+					v = (UTF8Char)(c - 0x57);
+				}
+				else
+				{
+					dest[0] = '%';
+					dest[1] = c;
+					c = 0;
+					dest += 2;
+				}
+				len -= 1;
+				if (c)
+				{
+					c = *u++;
+					if (c >= 0x30 && c <= 0x39)
+					{
+						*dest++ = (UTF8Char)((v << 4) + (c - 0x30));
+					}
+					else if (c >= 0x41 && c <= 0x46)
+					{
+						*dest++ = (UTF8Char)((v << 4) + (c - 0x37));
+					}
+					else if (c >= 0x61 && c <= 0x66)
+					{
+						*dest++ = (UTF8Char)((v << 4) + (c - 0x57));
+					}
+					else
+					{
+						dest[0] = '%';
+						dest[1] = u[-2];
+						dest[2] = c;
+						dest += 3;
+					}
+					len -= 1;
+				}
+			}
+		}
+		else
+		{
+			*dest++ = c;
+		}
+	}
+	*dest = 0;
+	return dest;
+}
+
 Text::TextBinEnc::URIEncoding::URIEncoding()
 {
 }

@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "DB/SQL/SQLValueString.h"
 
-DB::SQL::SQLValueString::SQLValueString(Text::CStringNN value)
+DB::SQL::SQLValueString::SQLValueString(Text::CStringNZ value)
 {
 	this->value = Text::String::New(value);
 }

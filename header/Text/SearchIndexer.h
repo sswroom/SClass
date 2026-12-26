@@ -17,8 +17,8 @@ namespace Text
 		SearchIndexer(NN<Text::TextAnalyzer> ta);
 		~SearchIndexer();
 
-		void IndexString(UnsafeArray<const UTF8Char> str, Int64 key);
-		UIntOS SearchString(NN<Data::ArrayListInt64> outArr, UnsafeArray<const UTF8Char> searchStr, UIntOS maxResults);
+		void IndexString(Text::CStringNZ str, Int64 key);
+		UIntOS SearchString(NN<Data::ArrayListInt64> outArr, Text::CStringNZ searchStr, UIntOS maxResults);
 	};
 }
 #endif

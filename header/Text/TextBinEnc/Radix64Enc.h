@@ -19,7 +19,7 @@ namespace Text
 			virtual UIntOS CalcBinSize(const WChar *sbuff) const;
 			virtual UIntOS DecodeBin(Text::CStringNZ str, UnsafeArray<UInt8> dataBuff) const;
 			virtual UIntOS DecodeBin(const WChar *sbuff, UnsafeArray<UInt8> dataBuff) const;
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 		};
 	}
 }

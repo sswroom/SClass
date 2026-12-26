@@ -17,7 +17,7 @@ void __stdcall DB::SQL::SQLFileDB::FreeSchemaInfo(NN<SchemaInfo> schemaInfo)
 	schemaInfo.Delete();
 }
 
-Optional<DB::SQL::SQLFileDB::TableInfo> DB::SQL::SQLFileDB::GetTableInfo(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::SQL::SQLFileDB::TableInfo> DB::SQL::SQLFileDB::GetTableInfo(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<SchemaInfo> schemaInfo;
 	if (!this->schemaMap.GetC(schemaName.OrEmpty()).SetTo(schemaInfo))
@@ -149,7 +149,7 @@ UIntOS DB::SQL::SQLFileDB::QueryTableNames(Text::CString schemaName, NN<Data::Ar
 	return 0;
 }
 
-Optional<DB::DBReader> DB::SQL::SQLFileDB::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::SQL::SQLFileDB::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<TableInfo> tableInfo;
 	if (!this->GetTableInfo(schemaName, tableName).SetTo(tableInfo))
@@ -161,7 +161,7 @@ Optional<DB::DBReader> DB::SQL::SQLFileDB::QueryTableData(Text::CString schemaNa
 	return r;
 }
 
-Optional<DB::TableDef> DB::SQL::SQLFileDB::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::SQL::SQLFileDB::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<TableInfo> tableInfo;
 	if (!this->GetTableInfo(schemaName, tableName).SetTo(tableInfo))
@@ -261,7 +261,7 @@ void DB::SQL::SQLFileDB::ReleaseDatabaseNames(NN<Data::ArrayListStringNN> arr)
 {
 }
 
-Bool DB::SQL::SQLFileDB::ChangeDatabase(Text::CStringNN databaseName)
+Bool DB::SQL::SQLFileDB::ChangeDatabase(Text::CStringNZ databaseName)
 {
 	return false;
 }

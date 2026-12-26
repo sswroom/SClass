@@ -37,6 +37,6 @@ namespace Manage
 		EtwRegistration
 	};
 
-	Text::CStringNN HandleTypeGetName(HandleType handleType);
+	Text::CStringZ HandleTypeGetName(HandleType handleType);
 }
 #endif

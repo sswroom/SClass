@@ -68,7 +68,7 @@ Map::DBMapLayer::DBMapLayer(NN<Text::String> layerName) : Map::MapDrawLayer(laye
 	this->objCondition = nullptr;
 }
 
-Map::DBMapLayer::DBMapLayer(Text::CStringNN layerName) : Map::MapDrawLayer(layerName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
+Map::DBMapLayer::DBMapLayer(Text::CStringNZ layerName) : Map::MapDrawLayer(layerName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	this->releaseDB = false;
 	this->db = nullptr;
@@ -464,7 +464,7 @@ UIntOS Map::DBMapLayer::QueryTableNames(Text::CString schemaName, NN<Data::Array
 	return db->QueryTableNames(schemaName, names);
 }
 
-Optional<DB::DBReader> Map::DBMapLayer::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::DBMapLayer::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<DB::ReadingDB> db;
 	if (this->db.SetTo(db))
@@ -474,7 +474,7 @@ Optional<DB::DBReader> Map::DBMapLayer::QueryTableData(Text::CString schemaName,
 	return nullptr;
 }
 
-Optional<DB::TableDef> Map::DBMapLayer::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::DBMapLayer::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::ReadingDB> db;
 	if (this->db.SetTo(db))
@@ -533,7 +533,7 @@ Map::MapDrawLayer::ObjectClass Map::DBMapLayer::GetObjectClass() const
 	return OC_DB_MAP_LAYER;
 }
 
-Bool Map::DBMapLayer::SetDatabase(NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNN tableName, Bool releaseDB)
+Bool Map::DBMapLayer::SetDatabase(NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNZ tableName, Bool releaseDB)
 {
 	this->ClearDB();
 	this->releaseDB = false;

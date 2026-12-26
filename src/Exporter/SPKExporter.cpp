@@ -63,7 +63,7 @@ void Exporter::SPKExporter::SetCodePage(UInt32 codePage)
 {
 }
 
-Bool Exporter::SPKExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::SPKExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() == IO::ParserType::PackageFile)
 	{

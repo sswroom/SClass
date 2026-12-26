@@ -22,7 +22,7 @@ IO::StreamWriter::~StreamWriter()
 	MemFreeArr(this->buff);
 }
 
-Bool IO::StreamWriter::Write(Text::CStringNN str)
+Bool IO::StreamWriter::Write(Text::CStringZ str)
 {
 	if (this->enc.GetEncCodePage() == 65001)
 	{
@@ -50,7 +50,7 @@ Bool IO::StreamWriter::Write(Text::CStringNN str)
 	}
 }
 
-Bool IO::StreamWriter::WriteLine(Text::CStringNN str)
+Bool IO::StreamWriter::WriteLine(Text::CStringZ str)
 {
 	if (this->enc.GetEncCodePage() == 65001)
 	{

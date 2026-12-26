@@ -158,7 +158,7 @@ Map::ESRI::FileGDBReader::~FileGDBReader()
 	this->columnIndices.Delete();
 }
 
-Text::CStringNN Map::ESRI::FileGDBReader::GetClassName() const
+Text::CStringZ Map::ESRI::FileGDBReader::GetClassName() const
 {
 	return CSTR("FileGDBReader");
 }
@@ -1535,7 +1535,7 @@ Bool Map::ESRI::FileGDBReader::GetVariItem(UIntOS colIndex, NN<Data::VariItem> i
 	return true;
 }
 
-NN<Data::VariItem> Map::ESRI::FileGDBReader::GetNewItem(Text::CStringNN name)
+NN<Data::VariItem> Map::ESRI::FileGDBReader::GetNewItem(Text::CStringNZ name)
 {
 	UIntOS colIndex = INVALID_INDEX;
 	UIntOS fieldIndex = INVALID_INDEX;
@@ -1593,7 +1593,7 @@ NN<Data::VariItem> Map::ESRI::FileGDBReader::GetNewItem(Text::CStringNN name)
 	case 4:
 		ofst = Map::ESRI::FileGDBUtil::ReadVarUInt(this->rowData, this->fieldOfst[fieldIndex], v);
 		{
-			return Data::VariItem::NewStr(Text::CStringNN(&this->rowData[ofst], (UIntOS)v));
+			return Data::VariItem::NewStr(Text::CStringZ(&this->rowData[ofst], (UIntOS)v));
 		}
 	case 5:
 		{

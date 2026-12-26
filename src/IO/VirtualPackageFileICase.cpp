@@ -21,7 +21,7 @@ IO::VirtualPackageFileICase::VirtualPackageFileICase(NN<Text::String> fileName) 
 {
 }
 
-IO::VirtualPackageFileICase::VirtualPackageFileICase(Text::CStringNN fileName) : VirtualPackageFile(fileName)
+IO::VirtualPackageFileICase::VirtualPackageFileICase(Text::CStringNZ fileName) : VirtualPackageFile(fileName)
 {
 }
 
@@ -29,7 +29,7 @@ IO::VirtualPackageFileICase::~VirtualPackageFileICase()
 {
 }
 
-Optional<const IO::PackFileItem> IO::VirtualPackageFileICase::GetItemByName(Text::CStringNN name) const
+Optional<const IO::PackFileItem> IO::VirtualPackageFileICase::GetItemByName(Text::CStringNZ name) const
 {
 	return this->namedItems.GetC(name);
 }

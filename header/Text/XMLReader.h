@@ -57,12 +57,12 @@ namespace Text
 		NN<Text::String> GetNodeTextNN() const; //TextNode = Value, ElementNode = Name
 		Optional<Text::String> GetNodeOriText() const;
 		Optional<Text::String> GetNamespace() const;
-		Text::CStringNN GetElementName() const;
-		Text::CStringNN GetElementNameWithNS() const;
+		Text::CStringZ GetElementName() const;
+		Text::CStringZ GetElementNameWithNS() const;
 		UIntOS GetAttribCount() const;
 		NN<Text::XMLAttrib> GetAttribNoCheck(UIntOS index) const;
 		Optional<Text::XMLAttrib> GetAttrib(UIntOS index) const;
-		Optional<Text::XMLAttrib> GetAttrib(Text::CStringNN name) const;
+		Optional<Text::XMLAttrib> GetAttrib(Text::CStringNZ name) const;
 
 		Bool ReadNext();
 		Bool ReadNodeText(NN<Text::StringBuilderUTF8> sb);

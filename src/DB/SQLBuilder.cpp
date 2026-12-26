@@ -30,7 +30,7 @@ void DB::SQLBuilder::AppendCmdSlow(UnsafeArrayOpt<const UTF8Char> val)
 	this->sb.AppendSlow(val);
 }
 
-void DB::SQLBuilder::AppendCmdC(Text::CStringNN val)
+void DB::SQLBuilder::AppendCmdC(Text::CStringNZ val)
 {
 	this->sb.Append(val);
 }
@@ -209,7 +209,7 @@ void DB::SQLBuilder::AppendCol(const WChar *val)
 	Text::StrDelNew(v);
 }
 
-void DB::SQLBuilder::AppendTrim(Text::CStringNN val)
+void DB::SQLBuilder::AppendTrim(Text::CStringNZ val)
 {
 	this->sb.AllocLeng(DB::DBUtil::SDBTrimLeng(val, this->sqlType));
 	this->sb.SetEndPtr(DB::DBUtil::SDBTrim(this->sb.GetEndPtr(), val, this->sqlType));
@@ -303,7 +303,7 @@ UIntOS DB::SQLBuilder::GetLength() const
 	return this->sb.GetLength();
 }
 
-Text::CStringNN DB::SQLBuilder::ToCString() const
+Text::CStringZ DB::SQLBuilder::ToCString() const
 {
 	return this->sb.ToCString();
 }

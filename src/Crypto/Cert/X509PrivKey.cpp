@@ -8,7 +8,7 @@ Crypto::Cert::X509PrivKey::X509PrivKey(NN<Text::String> sourceName, Data::ByteAr
 
 }
 
-Crypto::Cert::X509PrivKey::X509PrivKey(Text::CStringNN sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
+Crypto::Cert::X509PrivKey::X509PrivKey(Text::CStringNZ sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
 {
 
 }
@@ -125,7 +125,7 @@ NN<Crypto::Cert::X509PrivKey> Crypto::Cert::X509PrivKey::CreateFromKeyBuff(KeyTy
 	keyPDU.BeginSequence();
 	keyPDU.AppendInt32(0);
 	keyPDU.BeginSequence();
-	Text::CStringNN oidStr = KeyTypeGetOID(keyType);
+	Text::CStringZ oidStr = KeyTypeGetOID(keyType);
 	keyPDU.AppendOIDString(oidStr);
 	keyPDU.AppendNull();
 	keyPDU.EndLevel();
@@ -148,7 +148,7 @@ Optional<Crypto::Cert::X509PrivKey> Crypto::Cert::X509PrivKey::CreateFromKey(NN<
 		keyPDU.BeginSequence();
 		keyPDU.AppendInt32(0);
 		keyPDU.BeginSequence();
-		Text::CStringNN oidStr = KeyTypeGetOID(keyType);
+		Text::CStringZ oidStr = KeyTypeGetOID(keyType);
 		keyPDU.AppendOIDString(oidStr);
 		oidStr = ECNameGetOID(ecName);
 		keyPDU.AppendOIDString(oidStr);

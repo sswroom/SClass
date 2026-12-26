@@ -13,7 +13,7 @@ namespace DB
 			NN<Text::String> objectName;
 			Optional<SQLObjectPath> parentPath;
 		public:
-			SQLObjectPath(Text::CStringNN objName, Optional<SQLObjectPath> parentPath);
+			SQLObjectPath(Text::CStringNZ objName, Optional<SQLObjectPath> parentPath);
 			virtual ~SQLObjectPath();
 
 			virtual ValueType GetValueType() const;

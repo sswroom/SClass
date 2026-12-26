@@ -59,7 +59,7 @@ Bool Exporter::SSHPubExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char>
 	return false;
 }
 
-Bool Exporter::SSHPubExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::SSHPubExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::ASN1Data)
 	{
@@ -84,7 +84,7 @@ Bool Exporter::SSHPubExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStr
 			Bool succ;
 			Text::StringBuilderUTF8 sb;
 			UIntOS i;
-			Text::CStringNN name;
+			Text::CStringNZ name;
 			skey = Crypto::Cert::SSHPubKey::CreateRSAPublicKey(fileName, Data::ByteArrayR(modulus, modulusSize), Data::ByteArrayR(publicExponent, publicExponentSize));
 			sb.Append(CSTR("ssh-rsa "));
 			Text::TextBinEnc::Base64Enc b64;

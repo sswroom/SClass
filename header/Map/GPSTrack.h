@@ -112,8 +112,8 @@ namespace Map
 		virtual void WaitForLoad(Data::Duration maxWaitTime) {};
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names); // no need to release
-		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		virtual UIntOS GetGeomCol() const;
 		virtual ObjectClass GetObjectClass() const;
 		
@@ -152,7 +152,7 @@ namespace Map
 		GPSTrackReader(NN<Map::GPSTrack> gps);
 		virtual ~GPSTrackReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 	};
 
 	class GPSDataReader : public DB::DBReader

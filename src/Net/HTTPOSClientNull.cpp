@@ -57,7 +57,7 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 	return false;
 }
 
-void Net::HTTPOSClient::AddHeaderC(Text::CStringNN name, Text::CString value)
+void Net::HTTPOSClient::AddHeaderC(Text::CStringNN name, Text::CStringOptNZ value)
 {
 }
 

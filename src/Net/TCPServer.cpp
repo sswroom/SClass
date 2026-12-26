@@ -15,7 +15,7 @@
 #include "Text/MyString.h"
 #include "Text/UTF8Writer.h"
 
-void Net::TCPServer::AddLogMsgC(Text::CStringNN msg, IO::LogHandler::LogLevel logLev)
+void Net::TCPServer::AddLogMsgC(Text::CStringNZ msg, IO::LogHandler::LogLevel logLev)
 {
 	if (this->log->HasHandler())
 	{

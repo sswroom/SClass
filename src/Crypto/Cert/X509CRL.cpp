@@ -8,7 +8,7 @@ Crypto::Cert::X509CRL::X509CRL(NN<Text::String> sourceName, Data::ByteArrayR buf
 
 }
 
-Crypto::Cert::X509CRL::X509CRL(Text::CStringNN sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
+Crypto::Cert::X509CRL::X509CRL(Text::CStringNZ sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
 {
 
 }

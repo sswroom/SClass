@@ -98,7 +98,7 @@ namespace Map
 		typedef void (CALLBACKFUNC UpdatedHandler)(AnyType userObj);
 
 		MapDrawLayer(NN<Text::String> sourceName, UIntOS nameCol, Optional<Text::String> layerName, NN<Math::CSys::CoordinateSystem> csys);
-		MapDrawLayer(Text::CStringNN sourceName, UIntOS nameCol, Text::CString layerName, NN<Math::CSys::CoordinateSystem> csys);
+		MapDrawLayer(Text::CStringNZ sourceName, UIntOS nameCol, Text::CStringOptNZ layerName, NN<Math::CSys::CoordinateSystem> csys);
 		virtual ~MapDrawLayer();
 
 		virtual void SetCurrScale(Double scale);
@@ -135,8 +135,8 @@ namespace Map
 		virtual void WaitForLoad(Data::Duration maxWaitTime) = 0;
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		virtual void CloseReader(NN<DB::DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual void Reconnect();
@@ -169,9 +169,9 @@ namespace Map
 		NN<Map::VectorLayer> CreateEditableLayer();
 
 		Optional<Text::SearchIndexer> CreateSearchIndexer(NN<Text::TextAnalyzer> ta, UIntOS strIndex);
-		UIntOS SearchString(NN<Data::ArrayListString> outArr, NN<Text::SearchIndexer> srchInd, Optional<NameArray> nameArr, UnsafeArray<const UTF8Char> srchStr, UIntOS maxResult, UIntOS strIndex);
+		UIntOS SearchString(NN<Data::ArrayListString> outArr, NN<Text::SearchIndexer> srchInd, Optional<NameArray> nameArr, Text::CStringNZ srchStr, UIntOS maxResult, UIntOS strIndex);
 		void ReleaseSearchStr(NN<Data::ArrayListString> strArr);
-		Optional<Math::Geometry::Vector2D> GetVectorByStr(NN<Text::SearchIndexer> srchInd, Optional<NameArray> nameArr, NN<GetObjectSess> session, Text::CStringNN srchStr, UIntOS strIndex);
+		Optional<Math::Geometry::Vector2D> GetVectorByStr(NN<Text::SearchIndexer> srchInd, Optional<NameArray> nameArr, NN<GetObjectSess> session, Text::CStringNZ srchStr, UIntOS strIndex);
 
 		Bool HasLineStyle();
 		Bool HasPGStyle();
@@ -190,7 +190,7 @@ namespace Map
 
 		static Map::DrawLayerType VectorType2LayerType(Math::Geometry::Vector2D::VectorType vtype);
 		static NN<Text::String> ToNewTableName(NN<Text::String> sourceName);
-		static Bool IsTableName(NN<Text::String> sourceName, Text::CStringNN tableName);
+		static Bool IsTableName(NN<Text::String> sourceName, Text::CStringNZ tableName);
 	};
 
 	class MapLayerReader : public DB::DBReader
@@ -207,7 +207,7 @@ namespace Map
 		MapLayerReader(NN<MapDrawLayer> layer);
 		~MapLayerReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

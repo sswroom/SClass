@@ -45,7 +45,7 @@ namespace Media
 		typedef struct
 		{
 			UInt32 id;
-			Text::CStringNN name;
+			Text::CStringZ name;
 		} EXIFInfo;
 
 		typedef enum
@@ -146,8 +146,8 @@ namespace Media
 		Optional<EXIFData> ParseMakerNote(UnsafeArray<const UInt8> buff, UIntOS buffSize) const;
 
 		static Text::CString GetEXIFMakerName(EXIFMaker exifMaker);
-		static Text::CStringNN GetEXIFName(EXIFMaker exifMaker, UInt32 id);
-		static Text::CStringNN GetEXIFName(EXIFMaker exifMaker, UInt32 id, UInt32 subId);
+		static Text::CStringZ GetEXIFName(EXIFMaker exifMaker, UInt32 id);
+		static Text::CStringZ GetEXIFName(EXIFMaker exifMaker, UInt32 id, UInt32 subId);
 		static Text::CString GetEXIFTypeName(EXIFType type);
 		static Text::CString GetFieldTypeName(UInt32 ftype);
 		static Optional<EXIFData> ParseIFD(UnsafeArray<const UInt8> buff, UIntOS buffSize, NN<Data::ByteOrder> byteOrder, OptOut<UInt64> nextOfst, EXIFMaker exifMaker, UnsafeArrayOpt<const UInt8> basePtr);

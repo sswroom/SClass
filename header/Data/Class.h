@@ -10,7 +10,7 @@ namespace Data
 	class Class
 	{
 	public:
-		typedef IntOS (*ByNameFunc)(Text::CStringNN name);
+		typedef IntOS (*ByNameFunc)(Text::CStringZ name);
 		struct FieldInfo
 		{
 			NN<Text::String> name;
@@ -29,28 +29,28 @@ namespace Data
 		Class(const void *refObj);
 		virtual ~Class();
 
-		UIntOS AddField(Text::CStringNN name, IntOS ofst, Data::VariItem::ItemType itemType, Bool notNull); //return field size
-		UIntOS AddFieldEnum(Text::CStringNN name, IntOS ofst, Text::CStringNN typeName, UIntOS fieldSize, ByNameFunc byNameFunc);
-		Bool AddField(Text::CStringNN name, const UInt8 *val);
-		Bool AddField(Text::CStringNN name, const Int8 *val);
-		Bool AddField(Text::CStringNN name, const UInt16 *val);
-		Bool AddField(Text::CStringNN name, const Int16 *val);
-		Bool AddField(Text::CStringNN name, const UInt32 *val);
-		Bool AddField(Text::CStringNN name, const Int32 *val);
-		Bool AddField(Text::CStringNN name, const NInt32 *val);
-		Bool AddField(Text::CStringNN name, const UInt64 *val);
-		Bool AddField(Text::CStringNN name, const Int64 *val);
-		Bool AddField(Text::CStringNN name, const Single *val);
-		Bool AddField(Text::CStringNN name, const Double *val);
-		Bool AddField(Text::CStringNN name, Text::String *const *val);
-		Bool AddField(Text::CStringNN name, const Optional<Text::String> *val);
-		Bool AddField(Text::CStringNN name, const NN<Text::String> *val);
-		Bool AddField(Text::CStringNN name, const Data::Timestamp *val);
-		Bool AddField(Text::CStringNN name, const Data::Date *val);
-		Bool AddField(Text::CStringNN name, const Bool *val);
-		Bool AddField(Text::CStringNN name, Data::ReadonlyArray<UInt8> *const *val);
-		Bool AddField(Text::CStringNN name, const Optional<Math::Geometry::Vector2D> *val);
-		Bool AddField(Text::CStringNN name, Data::UUID *const *val);
+		UIntOS AddField(Text::CStringNZ name, IntOS ofst, Data::VariItem::ItemType itemType, Bool notNull); //return field size
+		UIntOS AddFieldEnum(Text::CStringNZ name, IntOS ofst, Text::CStringNZ typeName, UIntOS fieldSize, ByNameFunc byNameFunc);
+		Bool AddField(Text::CStringNZ name, const UInt8 *val);
+		Bool AddField(Text::CStringNZ name, const Int8 *val);
+		Bool AddField(Text::CStringNZ name, const UInt16 *val);
+		Bool AddField(Text::CStringNZ name, const Int16 *val);
+		Bool AddField(Text::CStringNZ name, const UInt32 *val);
+		Bool AddField(Text::CStringNZ name, const Int32 *val);
+		Bool AddField(Text::CStringNZ name, const NInt32 *val);
+		Bool AddField(Text::CStringNZ name, const UInt64 *val);
+		Bool AddField(Text::CStringNZ name, const Int64 *val);
+		Bool AddField(Text::CStringNZ name, const Single *val);
+		Bool AddField(Text::CStringNZ name, const Double *val);
+		Bool AddField(Text::CStringNZ name, Text::String *const *val);
+		Bool AddField(Text::CStringNZ name, const Optional<Text::String> *val);
+		Bool AddField(Text::CStringNZ name, const NN<Text::String> *val);
+		Bool AddField(Text::CStringNZ name, const Data::Timestamp *val);
+		Bool AddField(Text::CStringNZ name, const Data::Date *val);
+		Bool AddField(Text::CStringNZ name, const Bool *val);
+		Bool AddField(Text::CStringNZ name, Data::ReadonlyArray<UInt8> *const *val);
+		Bool AddField(Text::CStringNZ name, const Optional<Math::Geometry::Vector2D> *val);
+		Bool AddField(Text::CStringNZ name, Data::UUID *const *val);
 
 		UIntOS GetFieldCount();
 		Optional<Text::String> GetFieldName(UIntOS index);
@@ -68,8 +68,8 @@ namespace Data
 		void ToCppClassSource(Optional<Text::StringBase<UTF8Char>> clsPrefix, NN<Text::StringBase<UTF8Char>> clsName, UIntOS tabLev, NN<Text::StringBuilderUTF8> sb);
 		void ToJavaClass(NN<Text::StringBase<UTF8Char>> clsName, UIntOS tabLev, NN<Text::StringBuilderUTF8> sb);
 
-		static Optional<Data::Class> ParseFromStr(Text::CStringNN str);
-		static Optional<Data::Class> ParseFromCpp(Text::CStringNN str);
+		static Optional<Data::Class> ParseFromStr(Text::CStringNZ str);
+		static Optional<Data::Class> ParseFromCpp(Text::CStringNZ str);
 	};
 }
 

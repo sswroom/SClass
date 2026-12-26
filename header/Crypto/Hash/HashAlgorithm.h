@@ -39,7 +39,7 @@ namespace Crypto
 			Last = SHA1_SHA1
 		};
 
-		Text::CStringNN HashTypeGetName(HashType hashType);
+		Text::CStringZ HashTypeGetName(HashType hashType);
 
 		class HashAlgorithm
 		{

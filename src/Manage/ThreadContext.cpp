@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "Manage/ThreadContext.h"
 
-Text::CStringNN Manage::ThreadContext::ContextTypeGetName(ContextType contextType)
+Text::CStringZ Manage::ThreadContext::ContextTypeGetName(ContextType contextType)
 {
 	switch (contextType)
 	{

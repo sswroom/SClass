@@ -445,7 +445,7 @@ Net::SNMPUtil::ErrorStatus Net::SNMPUtil::PDUParseTrapMessage(Data::ByteArrayR p
 	}
 }
 
-Text::CStringNN Net::SNMPUtil::TypeGetName(UInt8 type)
+Text::CStringZ Net::SNMPUtil::TypeGetName(UInt8 type)
 {
 	switch (type)
 	{
@@ -585,7 +585,7 @@ void __stdcall Net::SNMPUtil::FreeBindingItem(NN<BindingItem> item)
 	MemFreeNN(item);
 }
 
-Text::CStringNN Net::SNMPUtil::ErrorStatusToString(ErrorStatus err)
+Text::CStringZ Net::SNMPUtil::ErrorStatusToString(ErrorStatus err)
 {
 	switch (err)
 	{

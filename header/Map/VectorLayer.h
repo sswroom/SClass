@@ -62,12 +62,12 @@ namespace Map
 		void UpdateMapRate();
 	public:
 		VectorLayer(Map::DrawLayerType layerType, NN<Text::String> sourceName, NN<Math::CSys::CoordinateSystem> csys, Optional<Text::String> layerName);
-		VectorLayer(Map::DrawLayerType layerType, Text::CStringNN sourceName, NN<Math::CSys::CoordinateSystem> csys, Text::CString layerName);
+		VectorLayer(Map::DrawLayerType layerType, Text::CStringNZ sourceName, NN<Math::CSys::CoordinateSystem> csys, Text::CString layerName);
 		VectorLayer(Map::DrawLayerType layerType, NN<Text::String> sourceName, UIntOS strCnt, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> colNames, NN<Math::CSys::CoordinateSystem> csys, UIntOS nameCol, Optional<Text::String> layerName);
-		VectorLayer(Map::DrawLayerType layerType, Text::CStringNN sourceName, UIntOS strCnt, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> colNames, NN<Math::CSys::CoordinateSystem> csys, UIntOS nameCol, Text::CString layerName);
+		VectorLayer(Map::DrawLayerType layerType, Text::CStringNZ sourceName, UIntOS strCnt, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> colNames, NN<Math::CSys::CoordinateSystem> csys, UIntOS nameCol, Text::CString layerName);
 		VectorLayer(Map::DrawLayerType layerType, NN<Text::String> sourceName, UIntOS strCnt, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> colNames, NN<Math::CSys::CoordinateSystem> csys, UnsafeArray<DB::DBUtil::ColType> colTypes, UnsafeArray<UIntOS> colSize, UnsafeArray<UIntOS> colDP, UIntOS nameCol, Optional<Text::String> layerName);
-		VectorLayer(Map::DrawLayerType layerType, Text::CStringNN sourceName, UIntOS strCnt, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> colNames, NN<Math::CSys::CoordinateSystem> csys, UnsafeArray<DB::DBUtil::ColType> colTypes, UnsafeArray<UIntOS> colSize, UnsafeArray<UIntOS> colDP, UIntOS nameCol, Text::CString layerName);
-		VectorLayer(Map::DrawLayerType layerType, Text::CStringNN sourceName, NN<Data::ArrayListStringNN> colNames, NN<Math::CSys::CoordinateSystem> csys, NN<Data::ArrayListT<ColInfo>> colInfos, UIntOS nameCol, Text::CString layerName);
+		VectorLayer(Map::DrawLayerType layerType, Text::CStringNZ sourceName, UIntOS strCnt, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> colNames, NN<Math::CSys::CoordinateSystem> csys, UnsafeArray<DB::DBUtil::ColType> colTypes, UnsafeArray<UIntOS> colSize, UnsafeArray<UIntOS> colDP, UIntOS nameCol, Text::CString layerName);
+		VectorLayer(Map::DrawLayerType layerType, Text::CStringNZ sourceName, NN<Data::ArrayListStringNN> colNames, NN<Math::CSys::CoordinateSystem> csys, NN<Data::ArrayListT<ColInfo>> colInfos, UIntOS nameCol, Text::CString layerName);
 		virtual ~VectorLayer();
 
 		virtual DrawLayerType GetLayerType() const;

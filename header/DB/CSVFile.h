@@ -27,14 +27,14 @@ namespace DB
 		void InitReader(NN<CSVReader> r);
 	public:
 		CSVFile(NN<Text::String> fileName, UInt32 codePage);
-		CSVFile(Text::CStringNN fileName, UInt32 codePage);
+		CSVFile(Text::CStringNZ fileName, UInt32 codePage);
 		CSVFile(NN<IO::SeekableStream> stm, UInt32 codePage);
 		CSVFile(NN<IO::StreamData> fd, UInt32 codePage);
 		virtual ~CSVFile();
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		virtual void CloseReader(NN<DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual void Reconnect();
@@ -45,7 +45,7 @@ namespace DB
 		void SetIndexCol(UIntOS indexCol);
 		void SetTimeCols(Data::DataArray<UIntOS> timeCols);
 
-		static Optional<Data::TableData> LoadAsTableData(Text::CStringNN fileName, UInt32 codePage, UIntOS indexCol, Data::DataArray<UIntOS> timeCols);
+		static Optional<Data::TableData> LoadAsTableData(Text::CStringZ fileName, UInt32 codePage, UIntOS indexCol, Data::DataArray<UIntOS> timeCols);
 	};
 
 	class CSVReader : public DB::DBReader, public Data::ObjectGetter
@@ -77,7 +77,7 @@ namespace DB
 		CSVReader(Optional<IO::Stream> stm, NN<IO::Reader> rdr, Bool noHeader, Bool nullIfEmpty, Optional<Data::QueryConditions> condition, Int8 tzQhr);
 		virtual ~CSVReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();
@@ -101,7 +101,7 @@ namespace DB
 		virtual DB::DBUtil::ColType GetColType(UIntOS colIndex, OptOut<UIntOS> colSize);
 		virtual Bool GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef);
 
-		virtual NN<Data::VariItem> GetNewItem(Text::CStringNN name);
+		virtual NN<Data::VariItem> GetNewItem(Text::CStringNZ name);
 		void SetIndexCol(UIntOS indexCol);
 		void AddTimeCol(UIntOS timeCol);
 	};

@@ -43,14 +43,14 @@ IO::SimpleFileWriter::~SimpleFileWriter()
 	}
 }
 
-Bool IO::SimpleFileWriter::Write(Text::CStringNN str)
+Bool IO::SimpleFileWriter::Write(Text::CStringZ str)
 {
 	UIntOS writeCnt;
 	writeCnt = WriteBuff(str.v, str.leng);
 	return writeCnt == str.leng;
 }
 
-Bool IO::SimpleFileWriter::WriteLine(Text::CStringNN str)
+Bool IO::SimpleFileWriter::WriteLine(Text::CStringZ str)
 {
 	UIntOS writeCnt;
 	UInt8 buff[2];

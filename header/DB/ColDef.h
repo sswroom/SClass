@@ -69,9 +69,9 @@ namespace DB
 		Optional<Text::String> comment;
 		Optional<Text::String> onUpdate;
 
-		static void AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UIntOS colSize);
+		static void AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNZ defVal, UIntOS colSize);
 	public:
-		ColDef(Text::CStringNN colName);
+		ColDef(Text::CStringNZ colName);
 		ColDef(NN<Text::String> colName);
 		~ColDef();
 
@@ -95,7 +95,7 @@ namespace DB
 		UInt32 GetGeometrySRID() const;
 
 		void SetColName(UnsafeArray<const UTF8Char> colName);
-		void SetColName(Text::CStringNN colName);
+		void SetColName(Text::CStringNZ colName);
 		void SetColName(NN<Text::String> colName);
 		void SetColType(DB::DBUtil::ColType colType);
 		void SetNativeType(Optional<Text::String> nativeType);
@@ -136,9 +136,9 @@ namespace DB
 		UnsafeArray<UTF8Char> ToColTypeStr(UnsafeArray<UTF8Char> sbuff) const;
 		NN<ColDef> Clone() const;
 
-		static NN<ColDef> Create(Text::CStringNN colName);
+		static NN<ColDef> Create(Text::CStringNZ colName);
 		static GeometryType GeometryTypeAdjust(GeometryType geomType, Bool hasZ, Bool hasM);
-		static Text::CStringNN GeometryTypeGetName(GeometryType geomType);
+		static Text::CStringZ GeometryTypeGetName(GeometryType geomType);
 		static GeometryType ToMulti(GeometryType geomType);
 	};
 }

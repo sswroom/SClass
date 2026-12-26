@@ -58,7 +58,7 @@ namespace IO
 
 		static Optional<IO::FileStream> CreateNamedPipe(UnsafeArray<const UTF8Char> pipeName, UInt32 buffSize);
 		static Optional<IO::FileStream> OpenNamedPipe(UnsafeArrayOpt<const UTF8Char> server, UnsafeArray<const UTF8Char> pipeName);
-		static UIntOS LoadFile(Text::CStringZ fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize);
+		static UIntOS LoadFile(Text::CStringNZ fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize);
 	};
 }
 #endif

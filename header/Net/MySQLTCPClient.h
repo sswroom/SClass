@@ -78,13 +78,13 @@ namespace Net
 		Bool utf8mb4;
 
 		static UInt32 __stdcall RecvThread(AnyType userObj);
-		void SetLastError(Text::CStringNN errMsg);
+		void SetLastError(Text::CStringNZ errMsg);
 
 		void SendExecuteStmt(UInt32 stmtId);
 		void SendStmtClose(UInt32 stmtId);
 	public:
 		MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, NN<Text::String> userName, NN<Text::String> password, Optional<Text::String> database, Bool utf8mb4);
-		MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Text::CStringNN userName, Text::CStringNN password, Text::CString database, Bool utf8mb4);
+		MySQLTCPClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Text::CStringNZ userName, Text::CStringNZ password, Text::CString database, Bool utf8mb4);
 		virtual ~MySQLTCPClient();
 
 		virtual DB::SQLType GetSQLType() const;
@@ -93,10 +93,10 @@ namespace Net
 		virtual void GetConnName(NN<Text::StringBuilderUTF8> sb);
 		virtual void Close();
 		virtual void Dispose();
-		virtual IntOS ExecuteNonQuery(Text::CStringNN sql);
-		virtual Optional<DB::DBReader> ExecuteReader(Text::CStringNN sql);
-		Optional<DB::DBReader> ExecuteReaderText(Text::CStringNN sql);
-		Optional<DB::DBReader> ExecuteReaderBinary(Text::CStringNN sql);
+		virtual IntOS ExecuteNonQuery(Text::CStringZ sql);
+		virtual Optional<DB::DBReader> ExecuteReader(Text::CStringZ sql);
+		Optional<DB::DBReader> ExecuteReaderText(Text::CStringZ sql);
+		Optional<DB::DBReader> ExecuteReaderBinary(Text::CStringZ sql);
 		virtual void CloseReader(NN<DB::DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual Bool IsLastDataError();
@@ -109,7 +109,7 @@ namespace Net
 		virtual void Rollback(NN<DB::DBTransaction> tran);
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
 		Bool ChangeSchema(UnsafeArray<const UTF8Char> schemaName);
 
 		Bool IsError();
@@ -131,7 +131,7 @@ namespace Net
 
 		static UInt16 GetDefaultPort();
 		static Optional<DB::DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::String> serverName, UInt16 port, Optional<Text::String> dbName, NN<Text::String> uid, NN<Text::String> pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix);
-		static Optional<DB::DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN serverName, UInt16 port, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix);
+		static Optional<DB::DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ serverName, UInt16 port, Text::CString dbName, Text::CStringNZ uid, Text::CStringNZ pwd, NN<IO::LogTool> log, Bool utf8mb4, Text::CString logPrefix);
 	};
 }
 #endif

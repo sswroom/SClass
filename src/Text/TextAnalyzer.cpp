@@ -7,6 +7,7 @@
 struct Text::TextAnalyzer::TextSession
 {
 	UnsafeArray<const UTF8Char> currPos;
+	UnsafeArray<const UTF8Char> endPos;
 };
 
 Text::TextAnalyzer::TextAnalyzer()
@@ -17,11 +18,12 @@ Text::TextAnalyzer::~TextAnalyzer()
 {
 }
 
-NN<Text::TextAnalyzer::TextSession> Text::TextAnalyzer::BeginAnalyze(UnsafeArray<const UTF8Char> s)
+NN<Text::TextAnalyzer::TextSession> Text::TextAnalyzer::BeginAnalyze(Text::CStringNZ s)
 {
 	NN<TextSession> tsess;
 	tsess = MemAllocNN(TextSession);
-	tsess->currPos = s;
+	tsess->currPos = s.v;
+	tsess->endPos = s.GetEndPtr();
 	return tsess;
 }
 
@@ -32,14 +34,13 @@ UnsafeArrayOpt<UTF8Char> Text::TextAnalyzer::NextWord(UnsafeArray<UTF8Char> sbuf
 	UnsafeArray<UTF8Char> sptr = sbuff;
 	while (true)
 	{
-		tsess->currPos = Text::StrReadChar(tsess->currPos, c);
-		if (c == 0)
+		if (!Text::StrReadChar(tsess->currPos, tsess->endPos, c).SetTo(tsess->currPos))
 		{
 			break;
 		}
 		else if (c < 256)
 		{
-			if (c == ' ' || c == '\t' || c == '!' || c == '\"' || c == '.')
+			if (c == ' ' || c == '\t' || c == '!' || c == '\"' || c == '.' || c == 0)
 			{
 				if (sptr != sbuff)
 					break;

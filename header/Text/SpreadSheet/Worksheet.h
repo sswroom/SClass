@@ -94,11 +94,11 @@ namespace Text
 			NN<CellData> CloneCell(NN<CellData> cell, NN<const SpreadSheetStyleCtrl> srcCtrl, NN<SpreadSheetStyleCtrl> newCtrl);
 			static void __stdcall FreeDrawing(NN<WorksheetDrawing> drawing);
 		public:
-			Worksheet(NotNullPtr<Text::String> name);
-			Worksheet(Text::CStringNN name);
+			Worksheet(NN<Text::String> name);
+			Worksheet(Text::CStringNZ name);
 			~Worksheet();
 
-			NotNullPtr<Worksheet> Clone(NN<const SpreadSheetStyleCtrl> srcCtrl, NN<SpreadSheetStyleCtrl> newCtrl);
+			NN<Worksheet> Clone(NN<const SpreadSheetStyleCtrl> srcCtrl, NN<SpreadSheetStyleCtrl> newCtrl);
 
 			void SetOptions(UInt16 options);
 			UInt16 GetOptions();
@@ -126,11 +126,11 @@ namespace Text
 			void SetDefRowHeightPt(Double defRowHeightPt);
 			Double GetDefRowHeightPt();
 
-			NotNullPtr<Text::String> GetName() const;
-			Bool SetCellString(UIntOS row, UIntOS col, NotNullPtr<Text::String> val);
-			Bool SetCellString(UIntOS row, UIntOS col, Text::CStringNN val);
+			NN<Text::String> GetName() const;
+			Bool SetCellString(UIntOS row, UIntOS col, NN<Text::String> val);
+			Bool SetCellString(UIntOS row, UIntOS col, Text::CStringNZ val);
 			Bool SetCellTS(UIntOS row, UIntOS col, Data::Timestamp val);
-			Bool SetCellDateTime(UIntOS row, UIntOS col, NotNullPtr<Data::DateTime> val);
+			Bool SetCellDateTime(UIntOS row, UIntOS col, NN<Data::DateTime> val);
 			Bool SetCellDouble(UIntOS row, UIntOS col, Double val);
 			Bool SetCellInt32(UIntOS row, UIntOS col, Int32 val);
 			Bool SetCellInt64(UIntOS row, UIntOS col, Int64 val);
@@ -140,10 +140,10 @@ namespace Text
 			Bool SetCellStyleBorderBottom(UIntOS row, UIntOS col, NN<SpreadSheetStyleCtrl> wb, UInt32 color, BorderType borderType);
 			Bool SetCellURL(UIntOS row, UIntOS col, Optional<Text::String> url);
 			Bool SetCellURL(UIntOS row, UIntOS col, Text::CString url);
-			Bool SetCellString(UIntOS row, UIntOS col, Optional<CellStyle> style, NotNullPtr<Text::String> val);
-			Bool SetCellString(UIntOS row, UIntOS col, Optional<CellStyle> style, Text::CStringNN val);
+			Bool SetCellString(UIntOS row, UIntOS col, Optional<CellStyle> style, NN<Text::String> val);
+			Bool SetCellString(UIntOS row, UIntOS col, Optional<CellStyle> style, Text::CStringNZ val);
 			Bool SetCellTS(UIntOS row, UIntOS col, Optional<CellStyle> style, Data::Timestamp val);
-			Bool SetCellDateTime(UIntOS row, UIntOS col, Optional<CellStyle> style, NotNullPtr<Data::DateTime> val);
+			Bool SetCellDateTime(UIntOS row, UIntOS col, Optional<CellStyle> style, NN<Data::DateTime> val);
 			Bool SetCellDouble(UIntOS row, UIntOS col, Optional<CellStyle> style, Double val);
 			Bool SetCellInt32(UIntOS row, UIntOS col, Optional<CellStyle> style, Int32 val);
 			Bool SetCellInt64(UIntOS row, UIntOS col, Optional<CellStyle> style, Int64 val);
@@ -166,7 +166,7 @@ namespace Text
 			Double GetColWidth(UIntOS col, Math::Unit::Distance::DistanceUnit unit);
 
 			Optional<const CellData> GetCellDataRead(UIntOS row, UIntOS col) const;
-			Bool GetCellString(const CellData *cell, NotNullPtr<Text::StringBuilderUTF8> sb);
+			Bool GetCellString(const CellData *cell, NN<Text::StringBuilderUTF8> sb);
 
 			UIntOS GetDrawingCount();
 			Optional<WorksheetDrawing> GetDrawing(UIntOS index);

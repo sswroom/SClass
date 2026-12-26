@@ -48,7 +48,7 @@ void Exporter::DBExcelXMLExporter::SetCodePage(UInt32 codePage)
 //	this->codePage = codePage;
 }
 
-Bool Exporter::DBExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::DBExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (!DB::ReadingDB::IsDBObj(pobj))
 	{

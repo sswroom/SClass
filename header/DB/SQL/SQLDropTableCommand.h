@@ -12,7 +12,7 @@ namespace DB
 			NN<Text::String> tableName;
 			Bool ifExists;
 		public:
-			SQLDropTableCommand(Text::CStringNN tableName, Bool ifExists);
+			SQLDropTableCommand(Text::CStringNZ tableName, Bool ifExists);
 			virtual ~SQLDropTableCommand();
 
 			virtual CommandType GetCommandType() const;

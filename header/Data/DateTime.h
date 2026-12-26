@@ -43,7 +43,7 @@ namespace Data
 		DateTime(const Data::TimeInstant &instant, Int8 tzQhr);
 		DateTime(Int32 year, UInt8 month, UInt8 day, UInt8 hour, UInt8 minute, UInt8 second);
 		DateTime(Int32 year, UInt8 month, UInt8 day, UInt8 hour, UInt8 minute, UInt8 second, UInt16 ms);
-		DateTime(Text::CStringNN dateStr);
+		DateTime(Text::CStringNZ dateStr);
 		DateTime(NN<Data::DateTime> dt);
 		~DateTime();
 
@@ -57,7 +57,7 @@ namespace Data
 		void SetValue(const Data::TimeInstant &instant, Int8 tzQhr);
 		void SetValueNoFix(Int32 year, UInt8 month, UInt8 day, UInt8 hour, UInt8 minute, UInt8 second, UInt16 ms, Int8 tzQhr);
 		Bool SetValueSlow(UnsafeArray<const Char> dateStr);
-		Bool SetValue(Text::CStringNN dateStr);
+		Bool SetValue(Text::CStringNZ dateStr);
 		void SetValueSYSTEMTIME(const void *sysTime);
 		void SetValueFILETIME(const void *fileTime);
 		void SetValueVariTime(Double variTime);

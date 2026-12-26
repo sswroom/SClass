@@ -12,7 +12,7 @@
 #include "Math/Geometry/VectorImage.h"
 #include "Media/SharedImage.h"
 
-Map::OruxDBLayer::OruxDBLayer(Text::CStringNN sourceName, Text::CString layerName, NN<Parser::ParserList> parsers) : Map::MapDrawLayer(sourceName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
+Map::OruxDBLayer::OruxDBLayer(Text::CStringNZ sourceName, Text::CString layerName, NN<Parser::ParserList> parsers) : Map::MapDrawLayer(sourceName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	this->parsers = parsers;
 	this->currLayer = (UInt32)-1;
@@ -364,7 +364,7 @@ UIntOS Map::OruxDBLayer::QueryTableNames(Text::CString schemaName, NN<Data::Arra
 	return 0;
 }
 
-Optional<DB::DBReader> Map::OruxDBLayer::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::OruxDBLayer::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<DB::DBConn> db;
 	if (this->db.SetTo(db))
@@ -374,7 +374,7 @@ Optional<DB::DBReader> Map::OruxDBLayer::QueryTableData(Text::CString schemaName
 	return nullptr;
 }
 
-Optional<DB::TableDef> Map::OruxDBLayer::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::OruxDBLayer::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::DBConn> db;
 	if (this->db.SetTo(db))

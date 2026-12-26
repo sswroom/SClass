@@ -28,7 +28,7 @@ struct Registry_File
 struct Registry_Param
 {
 	NN<Registry_File> reg;
-	Text::CStringNN currCate;
+	Text::CStringZ currCate;
 };
 
 struct IO::Registry::ClassData
@@ -137,7 +137,7 @@ Optional<IO::Registry> IO::Registry::OpenSoftware(IO::Registry::RegistryUser usr
 	s = Text::String::NewNotNull(appName);
 	sb.Append(s);
 	s->Release();
-	param.currCate = {sb.ToString(), sb.GetLength()};
+	param.currCate = sb.ToCString();
 	NN<IO::Registry> reg;
 	NEW_CLASSNN(reg, IO::Registry(&param));
 	return reg;
@@ -155,7 +155,7 @@ Optional<IO::Registry> IO::Registry::OpenSoftware(IO::Registry::RegistryUser usr
 	NN<Text::String> s = Text::String::NewNotNull(compName);
 	sb.Append(s);
 	s->Release();
-	param.currCate = {sb.ToString(), sb.GetLength()};
+	param.currCate = sb.ToCString();
 	NN<IO::Registry> reg;
 	NEW_CLASSNN(reg, IO::Registry(&param));
 	return reg;
@@ -219,7 +219,7 @@ Optional<IO::Registry> IO::Registry::OpenSubReg(UnsafeArray<const WChar> name)
 	NN<Text::String> s = Text::String::NewNotNull(name);
 	sb.Append(s);
 	s->Release();
-	param.currCate = {sb.ToString(), sb.GetLength()};
+	param.currCate = sb.ToCString();
 	Sync::Interlocked::IncrementU32(param.reg->useCnt);
 	NN<IO::Registry> reg;
 	NEW_CLASSNN(reg, IO::Registry(&param));

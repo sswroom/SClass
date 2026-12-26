@@ -28,10 +28,10 @@ namespace Map
 		private:
 			Optional<Data::FastMapObj<Int32, UnsafeArrayOpt<UnsafeArrayOpt<const UTF8Char>>>> ReadNameArr();
 
-			void Init(NN<DB::SharedReadingDB> conn, UInt32 srid, Text::CStringNN tableName);
+			void Init(NN<DB::SharedReadingDB> conn, UInt32 srid, Text::CStringNZ tableName);
 		public:
-			ESRIMDBLayer(NN<DB::SharedReadingDB> conn, UInt32 srid, NN<Text::String> sourceName, Text::CStringNN tableName);
-			ESRIMDBLayer(NN<DB::SharedReadingDB> conn, UInt32 srid, Text::CStringNN sourceName, Text::CStringNN tableName);
+			ESRIMDBLayer(NN<DB::SharedReadingDB> conn, UInt32 srid, NN<Text::String> sourceName, Text::CStringNZ tableName);
+			ESRIMDBLayer(NN<DB::SharedReadingDB> conn, UInt32 srid, Text::CStringNZ sourceName, Text::CStringNZ tableName);
 			virtual ~ESRIMDBLayer();
 
 			virtual DrawLayerType GetLayerType() const;
@@ -58,8 +58,8 @@ namespace Map
 			virtual void WaitForLoad(Data::Duration maxWaitTime) {};
 
 			virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-			virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-			virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+			virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+			virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 			virtual void CloseReader(NN<DB::DBReader> r);
 			virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 			virtual void Reconnect();
@@ -78,7 +78,7 @@ namespace Map
 			ESRIMDBReader(NN<DB::ReadingDB> conn, NN<DB::DBReader> r, NN<Sync::MutexUsage> mutUsage);
 			virtual ~ESRIMDBReader();
 
-			virtual Text::CStringNN GetClassName() const;
+			virtual Text::CStringZ GetClassName() const;
 			virtual Bool ReadNext();
 			virtual UIntOS ColCount();
 			virtual IntOS GetRowChanged();

@@ -18,7 +18,7 @@ namespace Data
 		UIntOS IndexOfC(Text::CStringNZ val) const;
 
 		NN<Text::String> JoinString() const;
-		NN<Text::String> JoinString(Text::CStringNN s) const;
+		NN<Text::String> JoinString(Text::CStringNZ s) const;
 		void FreeAll();
 		void ValueCounts(NN<Data::FastStringMapNative<UInt32>> counts) const;
 		void RemoveDuplicates(); //Assume sorted

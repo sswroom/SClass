@@ -44,7 +44,7 @@ namespace Map
 
 		Sync::Mutex mut;
 	public:
-		CIPLayer2(Text::CStringNN layerName);
+		CIPLayer2(Text::CStringNZ layerName);
 		virtual ~CIPLayer2();
 
 		virtual Bool IsError() const;

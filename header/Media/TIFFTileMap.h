@@ -33,7 +33,7 @@ namespace Media
 		TIFFTileMap(NN<IO::StreamData> data, Math::RectAreaDbl bounds, NN<Math::CSys::CoordinateSystem> csys, Bool bigEndian);
 		virtual ~TIFFTileMap();
 
-		virtual Text::CStringNN GetName() const;
+		virtual Text::CStringZ GetName() const;
 		virtual Bool IsError() const;
 		virtual TileType GetTileType() const;
 		virtual UIntOS GetMinLevel() const;

@@ -11,7 +11,7 @@ namespace Crypto
 		{
 		public:
 			X509EPrivKey(NN<Text::String> sourceName, Data::ByteArrayR buff);
-			X509EPrivKey(Text::CStringNN sourceName, Data::ByteArrayR buff);
+			X509EPrivKey(Text::CStringNZ sourceName, Data::ByteArrayR buff);
 			virtual ~X509EPrivKey();
 
 			virtual FileType GetFileType() const;

@@ -16,12 +16,12 @@ void __stdcall Map::MapLayerCollection::InnerUpdated(AnyType userObj)
 	}
 }
 
-Map::MapLayerCollection::MapLayerCollection(NN<Text::String> sourceName, Text::String *layerName) : Map::MapDrawLayer(sourceName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
+Map::MapLayerCollection::MapLayerCollection(NN<Text::String> sourceName, Optional<Text::String> layerName) : Map::MapDrawLayer(sourceName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	this->failReason = Map::MapDrawLayer::FailReason::IdNotFound;
 }
 
-Map::MapLayerCollection::MapLayerCollection(Text::CStringNN sourceName, Text::CString layerName) : Map::MapDrawLayer(sourceName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
+Map::MapLayerCollection::MapLayerCollection(Text::CStringNZ sourceName, Text::CString layerName) : Map::MapDrawLayer(sourceName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	this->failReason = Map::MapDrawLayer::FailReason::IdNotFound;
 }
@@ -472,7 +472,7 @@ UIntOS Map::MapLayerCollection::QueryTableNames(Text::CString schemaName, NN<Dat
 	return totalCnt;
 }
 
-Optional<DB::DBReader> Map::MapLayerCollection::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::MapLayerCollection::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	if (schemaName.leng != 0)
 		return nullptr;
@@ -490,7 +490,7 @@ Optional<DB::DBReader> Map::MapLayerCollection::QueryTableData(Text::CString sch
 	return nullptr;
 }
 
-Optional<DB::TableDef> Map::MapLayerCollection::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::MapLayerCollection::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	if (schemaName.leng != 0)
 		return nullptr;

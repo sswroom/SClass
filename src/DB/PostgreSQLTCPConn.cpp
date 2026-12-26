@@ -48,7 +48,7 @@ Bool DB::PostgreSQLTCPConn::SendPacket(NN<Net::TCPClient> cli, UInt8 msgType, Un
 	return written == dataLen + 5;
 }
 
-Bool DB::PostgreSQLTCPConn::SendStartupPacket(NN<Net::TCPClient> cli, Text::CString user, Text::CStringNN database)
+Bool DB::PostgreSQLTCPConn::SendStartupPacket(NN<Net::TCPClient> cli, Text::CString user, Text::CStringNZ database)
 {
 	UInt8 packet[1024];
 	UnsafeArray<UInt8> p = packet + 4;
@@ -56,7 +56,7 @@ Bool DB::PostgreSQLTCPConn::SendStartupPacket(NN<Net::TCPClient> cli, Text::CStr
 	WriteMInt32(&p[0], 196608); // Protocol version 3.0
 	p += 4;
 	
-	Text::CStringNN nnuser;
+	Text::CStringZ nnuser;
 	if (user.SetTo(nnuser))
 	{
 		p = CSTR("user").ConcatTo(p) + 1;
@@ -328,7 +328,7 @@ Bool DB::PostgreSQLTCPConn::ParseSCRAMSHA256(NN<Net::TCPClient> cli, UIntOS mech
 	}
 
 	UnsafeArray<UInt8> salt = MemAllocArr(UInt8, saltTextLen * 3 / 4);
-	UIntOS saltLen = base64.DecodeBin(Text::CStringNN(nnSaltText, saltTextLen), salt);
+	UIntOS saltLen = base64.DecodeBin(Text::CStringNZ(nnSaltText, saltTextLen), salt);
 	UInt8 saltedPassword[32];
 	Crypto::Hash::SHA256 sha256;
 	Crypto::Hash::HMAC hmacPassword(sha256, nnpwd->v, nnpwd->leng);
@@ -415,7 +415,7 @@ Bool DB::PostgreSQLTCPConn::ParseSCRAMSHA256(NN<Net::TCPClient> cli, UIntOS mech
 		this->log->LogMessage(CSTR("PostgreSQL SASL authentication failed"), IO::LogHandler::LogLevel::Error);
 		return false;
 	}
-	UIntOS serverSignatureLen = base64.CalcBinSize(Text::CStringNN(serverFinal + 2, serverFinalLen - 2));
+	UIntOS serverSignatureLen = base64.CalcBinSize(Text::CStringNZ(serverFinal + 2, serverFinalLen - 2));
 	UInt8 serverSignature[32];
 	if (serverSignatureLen != sizeof(serverSignature))
 	{
@@ -423,7 +423,7 @@ Bool DB::PostgreSQLTCPConn::ParseSCRAMSHA256(NN<Net::TCPClient> cli, UIntOS mech
 		this->log->LogMessage(CSTR("Invalid SASL server signature"), IO::LogHandler::LogLevel::Error);
 		return false;
 	}
-	base64.DecodeBin(Text::CStringNN(serverFinal + 2, serverFinalLen - 2), serverSignature);
+	base64.DecodeBin(Text::CStringNZ(serverFinal + 2, serverFinalLen - 2), serverSignature);
 	MemFreeArr(serverFinal);
 	UInt8 signatureDiff = 0;
 	for (UIntOS i = 0; i < sizeof(serverSignature); i++)
@@ -800,7 +800,7 @@ DB::PostgreSQLTCPConn::PostgreSQLTCPConn(NN<Net::TCPClientFactory> clif, NN<Text
 	}
 }
 
-DB::PostgreSQLTCPConn::PostgreSQLTCPConn(NN<Net::TCPClientFactory> clif, Text::CStringNN server, UInt16 port, Text::CString uid, Text::CString pwd, Text::CStringNN database, NN<IO::LogTool> log) : DBConn(CSTR("PostgreSQL"))
+DB::PostgreSQLTCPConn::PostgreSQLTCPConn(NN<Net::TCPClientFactory> clif, Text::CStringNZ server, UInt16 port, Text::CString uid, Text::CString pwd, Text::CStringNZ database, NN<IO::LogTool> log) : DBConn(CSTR("PostgreSQL"))
 {
 	this->clif = clif;
 	this->server = Text::String::New(server);
@@ -864,7 +864,7 @@ void DB::PostgreSQLTCPConn::Dispose()
 	DEL_CLASS(this);
 }
 
-IntOS DB::PostgreSQLTCPConn::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::PostgreSQLTCPConn::ExecuteNonQuery(Text::CStringZ sql)
 {
 	this->lastDataError = DataError::NoError;
 	this->lastErrorMsg.ClearStr();
@@ -963,7 +963,7 @@ IntOS DB::PostgreSQLTCPConn::ExecuteNonQuery(Text::CStringNN sql)
 	}
 }
 
-Optional<DB::DBReader> DB::PostgreSQLTCPConn::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::PostgreSQLTCPConn::ExecuteReader(Text::CStringZ sql)
 {
 	this->lastDataError = DataError::NoError;
 	this->lastErrorMsg.ClearStr();
@@ -1162,7 +1162,7 @@ UIntOS DB::PostgreSQLTCPConn::QuerySchemaNames(NN<Data::ArrayListStringNN> names
 
 UIntOS DB::PostgreSQLTCPConn::QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names)
 {
-	Text::CStringNN nnschemaName;
+	Text::CStringZ nnschemaName;
 	if (!schemaName.SetTo(nnschemaName) || nnschemaName.leng == 0)
 	{
 		nnschemaName = CSTR("public");
@@ -1200,12 +1200,12 @@ UIntOS DB::PostgreSQLTCPConn::QueryTableNames(Text::CString schemaName, NN<Data:
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> DB::PostgreSQLTCPConn::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::PostgreSQLTCPConn::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	DB::SQLBuilder sql(DB::SQLType::PostgreSQL, false, this->tzQhr);
 	sql.AppendCmdC(CSTR("select "));
 	
-	Text::CStringNN s;
+	Text::CStringZ s;
 	NN<Data::ArrayListStringNN> nncolumnNames;
 	if (!columnNames.SetTo(nncolumnNames) || nncolumnNames->GetCount() == 0)
 	{
@@ -1293,7 +1293,7 @@ Optional<Text::String> DB::PostgreSQLTCPConn::GetConnPWD() const
 	return this->pwd;
 }
 
-Bool DB::PostgreSQLTCPConn::ChangeDatabase(Text::CStringNN databaseName)
+Bool DB::PostgreSQLTCPConn::ChangeDatabase(Text::CStringNZ databaseName)
 {
 	NN<Text::String> oldDB = this->database;
 	this->database = Text::String::New(databaseName);
@@ -1343,7 +1343,7 @@ Optional<DB::DBTool> DB::PostgreSQLTCPConn::CreateDBTool(NN<Net::TCPClientFactor
 	return db;
 }
 
-Optional<DB::DBTool> DB::PostgreSQLTCPConn::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNN serverName, UInt16 port, Text::CStringNN dbName, Text::CString uid, Text::CString pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool continueOnConnError)
+Optional<DB::DBTool> DB::PostgreSQLTCPConn::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverName, UInt16 port, Text::CStringNZ dbName, Text::CString uid, Text::CString pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool continueOnConnError)
 {
 	NN<PostgreSQLTCPConn> conn;
 	NEW_CLASSNN(conn, PostgreSQLTCPConn(clif, serverName, port, uid, pwd, dbName, log));
@@ -1416,7 +1416,7 @@ void DB::PostgreSQLTCPReader::ClearCurrentRow()
 	this->hasCurrentRow = false;
 }
 
-Text::CStringNN DB::PostgreSQLTCPReader::GetClassName() const
+Text::CStringZ DB::PostgreSQLTCPReader::GetClassName() const
 {
 	return CSTR("PostgreSQLTCPReader");
 }
@@ -2057,7 +2057,7 @@ Bool DB::PostgreSQLTCPReader::GetVariItem(UIntOS colIndex, NN<Data::VariItem> it
 	case 2950:
 		{
 			NN<Data::UUID> uuid;
-			NEW_CLASSNN(uuid, Data::UUID(Text::CStringNN(val, len)));
+			NEW_CLASSNN(uuid, Data::UUID(Text::CStringNZ(val, len)));
 			item->SetUUIDDirect(uuid);
 		}
 		break;

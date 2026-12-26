@@ -80,7 +80,7 @@ UIntOS DB::DBFFile::QueryTableNames(Text::CString schemaName, NN<Data::ArrayList
 	return 1;
 }
 
-Optional<DB::DBReader> DB::DBFFile::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::DBFFile::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	if (this->colCnt > 0)
 	{
@@ -94,7 +94,7 @@ Optional<DB::DBReader> DB::DBFFile::QueryTableData(Text::CString schemaName, Tex
 	}
 }
 
-Optional<DB::TableDef> DB::DBFFile::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::DBFFile::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::ColDef> col;
 	NN<DB::TableDef> tab;
@@ -554,7 +554,7 @@ DB::DBFReader::~DBFReader()
 	MemFreeArr(this->recordData);
 }
 
-Text::CStringNN DB::DBFReader::GetClassName() const
+Text::CStringZ DB::DBFReader::GetClassName() const
 {
 	return CSTR("DBFReader");
 }

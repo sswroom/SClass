@@ -27,7 +27,7 @@ namespace UI
 		GUIFileDialog(UnsafeArray<const WChar> compName, UnsafeArray<const WChar> appName, UnsafeArray<const WChar> dialogName, Bool isSave);
 		virtual ~GUIFileDialog();
 
-		void AddFilter(Text::CStringNN pattern, Text::CStringNN name);
+		void AddFilter(Text::CStringNZ pattern, Text::CStringNZ name);
 		UIntOS GetFilterIndex();
 		void SetFileName(Text::CString fileName);
 		NN<Text::String> GetFileName() const;

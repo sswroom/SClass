@@ -93,7 +93,7 @@ NN<Media::VectorGraph::VectorPenStyle> Media::VectorGraph::VectorPenStyle::Clone
 	return newStyle;
 }
 
-Media::VectorGraph::VectorFontStyle::VectorFontStyle(UIntOS index, Text::CStringNN name, Double heightPt, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+Media::VectorGraph::VectorFontStyle::VectorFontStyle(UIntOS index, Text::CStringNZ name, Double heightPt, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	this->index = index;
 	this->name = Text::String::New(name);
@@ -107,7 +107,7 @@ Media::VectorGraph::VectorFontStyle::~VectorFontStyle()
 	this->name->Release();
 }
 
-Bool Media::VectorGraph::VectorFontStyle::IsSame(Text::CStringNN name, Double heightPt, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+Bool Media::VectorGraph::VectorFontStyle::IsSame(Text::CStringNZ name, Double heightPt, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	if (!this->name->Equals(name.v, name.leng))
 		return false;
@@ -426,7 +426,7 @@ Bool Media::VectorGraph::DrawString(Math::Coord2DDbl tl, NN<Text::String> str, N
 	return true;
 }
 
-Bool Media::VectorGraph::DrawString(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b)
+Bool Media::VectorGraph::DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b)
 {
 	NN<VectorStyles> style;
 	NN<Math::Geometry::VectorString> vstr;
@@ -454,7 +454,7 @@ Bool Media::VectorGraph::DrawStringRot(Math::Coord2DDbl center, NN<Text::String>
 	return true;
 }
 
-Bool Media::VectorGraph::DrawStringRot(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree)
+Bool Media::VectorGraph::DrawStringRot(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree)
 {
 	NN<VectorStyles> style;
 	NN<Math::Geometry::VectorString> vstr;
@@ -482,7 +482,7 @@ Bool Media::VectorGraph::DrawStringB(Math::Coord2DDbl tl, NN<Text::String> str, 
 	return true;
 }
 
-Bool Media::VectorGraph::DrawStringB(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
+Bool Media::VectorGraph::DrawStringB(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
 {
 	NN<VectorStyles> style;
 	NN<Math::Geometry::VectorString> vstr;
@@ -510,7 +510,7 @@ Bool Media::VectorGraph::DrawStringRotB(Math::Coord2DDbl center, NN<Text::String
 	return true;
 }
 
-Bool Media::VectorGraph::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree, UIntOS buffSize)
+Bool Media::VectorGraph::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree, UIntOS buffSize)
 {
 	NN<VectorStyles> style;
 	NN<Math::Geometry::VectorString> vstr;
@@ -645,7 +645,7 @@ NN<Media::DrawBrush> Media::VectorGraph::NewBrushARGB(UInt32 color)
 	return brush;
 }
 
-NN<Media::DrawFont> Media::VectorGraph::NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::VectorGraph::NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<Media::VectorGraph::VectorFontStyle> font;
 	Data::ArrayIterator<NN<VectorFontStyle>> it = this->fontStyles.Iterator();
@@ -660,7 +660,7 @@ NN<Media::DrawFont> Media::VectorGraph::NewFontPt(Text::CStringNN name, Double p
 	return font;
 }
 
-NN<Media::DrawFont> Media::VectorGraph::NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::VectorGraph::NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<Media::VectorGraph::VectorFontStyle> font;
 	Double ptSize = pxSize * 96.0 / 72.0;
@@ -697,7 +697,7 @@ void Media::VectorGraph::DelFont(NN<DrawFont> f)
 {
 }
 
-Math::Size2DDbl Media::VectorGraph::GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt)
+Math::Size2DDbl Media::VectorGraph::GetTextSize(NN<DrawFont> fnt, Text::CStringNZ txt)
 {
 	NN<Media::DrawImage> tmpImg;
 	if (this->refEng->CreateImage32(Math::Size2D<UIntOS>(16, 16), Media::AT_ALPHA_ALL_FF).SetTo(tmpImg))

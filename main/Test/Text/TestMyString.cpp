@@ -11,7 +11,7 @@ static_assert(std::is_base_of<Text::CStringNZ, Text::CStringZ>::value, "CStringZ
 static_assert(!std::is_convertible<Text::CStringNZ, Text::CStringZ>::value, "A bounded string is not necessarily terminated");
 static_assert(std::is_same<decltype(CSTR("x")), Text::CStringZ>::value, "String literals are terminated");
 static_assert(std::is_same<decltype(CSTR("x").Substring(0)), Text::CStringZ>::value, "A suffix remains terminated");
-static_assert(std::is_same<decltype(CSTR("x").SubstringNoZ(0, 1)), Text::CStringNZ>::value, "A bounded substring is not necessarily terminated");
+static_assert(std::is_same<decltype(CSTR("x").Substring(0, 1)), Text::CStringNZ>::value, "A bounded substring is not necessarily terminated");
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
@@ -169,7 +169,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Text::CStringNZ trimmed = bounded.TrimNZ();
 	if (trimmed.leng != 2 || trimmed.v[0] != 'a' || trimmed.v[1] != 'b')
 		return 1;
-	Text::CStringNZ tail = bounded.SubstringNoZ(1, (UIntOS)-1);
+	Text::CStringNZ tail = bounded.Substring(1, (UIntOS)-1);
 	if (tail.leng != 3 || tail.v[0] != 'a' || tail.v[2] != ' ')
 		return 1;
 

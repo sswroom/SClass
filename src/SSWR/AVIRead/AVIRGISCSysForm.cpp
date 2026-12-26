@@ -23,7 +23,8 @@ void __stdcall SSWR::AVIRead::AVIRGISCSysForm::OnOKClicked(AnyType userObj)
 		UnsafeArray<const UTF8Char> projName;
 		if (i != INVALID_INDEX && me->cboProj->GetItem(i).GetArrayOpt<const UTF8Char>().SetTo(projName))
 		{
-			me->outCSys = Math::CSys::CoordinateSystemManager::CreateProjCoordinateSystem({projName, Text::StrCharCnt(projName)}, projName);
+			UIntOS len = Text::StrCharCnt(projName);
+			me->outCSys = Math::CSys::CoordinateSystemManager::CreateProjCoordinateSystem(Text::CStringZ(projName, len), Text::CStringZ(projName, len));
 			if (me->outCSys.NotNull())
 			{
 				me->SetDialogResult(UI::GUIForm::DR_OK);

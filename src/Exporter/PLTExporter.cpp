@@ -47,7 +47,7 @@ Bool Exporter::PLTExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char> na
 	return false;
 }
 
-Bool Exporter::PLTExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::PLTExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::MapLayer)
 	{

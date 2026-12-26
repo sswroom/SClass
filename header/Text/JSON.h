@@ -37,27 +37,27 @@ namespace Text
 		virtual JSONType GetType() = 0;
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb) = 0;
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level) = 0;
-		virtual Bool Equals(Text::CStringNN s) = 0;
+		virtual Bool Equals(Text::CStringNZ s) = 0;
 		virtual Bool Identical(NN<JSONBase> obj) = 0;
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb) = 0;
 		void BeginUse();
 		void EndUse();
 		Bool IsString();
 
-		Optional<JSONBase> GetValue(Text::CStringNN path);
-		Optional<Text::String> GetValueString(Text::CStringNN path);
-		Optional<Text::String> GetValueNewString(Text::CStringNN path);
-		Int32 GetValueAsInt32(Text::CStringNN path);
-		Bool GetValueAsInt32(Text::CStringNN path, OutParam<Int32> val);
-		Int64 GetValueAsInt64(Text::CStringNN path);
-		Bool GetValueAsInt64(Text::CStringNN path, OutParam<Int64> val);
-		Double GetValueAsDoubleOrNAN(Text::CStringNN path) { NN<Text::JSONBase> json; return this->GetValue(path).SetTo(json)?json->GetAsDoubleOrNAN():NAN; }
-		Double GetValueAsDoubleOr(Text::CStringNN path, Double v) { NN<Text::JSONBase> json; return this->GetValue(path).SetTo(json)?json->GetAsDoubleOrNAN():v; }
-		Bool GetValueAsDouble(Text::CStringNN path, OutParam<Double> val);
-		Bool GetValueAsBool(Text::CStringNN path);
-		Optional<Text::JSONArray> GetValueArray(Text::CStringNN path);
-		Optional<Text::JSONObject> GetValueObject(Text::CStringNN path);
-		JSONType GetValueType(Text::CStringNN path);
+		Optional<JSONBase> GetValue(Text::CStringNZ path);
+		Optional<Text::String> GetValueString(Text::CStringNZ path);
+		Optional<Text::String> GetValueNewString(Text::CStringNZ path);
+		Int32 GetValueAsInt32(Text::CStringNZ path);
+		Bool GetValueAsInt32(Text::CStringNZ path, OutParam<Int32> val);
+		Int64 GetValueAsInt64(Text::CStringNZ path);
+		Bool GetValueAsInt64(Text::CStringNZ path, OutParam<Int64> val);
+		Double GetValueAsDoubleOrNAN(Text::CStringNZ path) { NN<Text::JSONBase> json; return this->GetValue(path).SetTo(json)?json->GetAsDoubleOrNAN():NAN; }
+		Double GetValueAsDoubleOr(Text::CStringNZ path, Double v) { NN<Text::JSONBase> json; return this->GetValue(path).SetTo(json)?json->GetAsDoubleOrNAN():v; }
+		Bool GetValueAsDouble(Text::CStringNZ path, OutParam<Double> val);
+		Bool GetValueAsBool(Text::CStringNZ path);
+		Optional<Text::JSONArray> GetValueArray(Text::CStringNZ path);
+		Optional<Text::JSONObject> GetValueObject(Text::CStringNZ path);
+		JSONType GetValueType(Text::CStringNZ path);
 		Int32 GetAsInt32();
 		Bool GetAsInt32(OutParam<Int32> val);
 		Int64 GetAsInt64();
@@ -67,7 +67,7 @@ namespace Text
 		Bool GetAsDouble(OutParam<Double> val);
 		Bool GetAsBool();
 
-		static Optional<JSONBase> ParseJSONStr(Text::CStringNN jsonStr);
+		static Optional<JSONBase> ParseJSONStr(Text::CStringZ jsonStr);
 		static Optional<JSONBase> ParseJSONBytes(UnsafeArray<const UInt8> jsonBytes, UIntOS len);
 		static Optional<JSONBase> ParseJSONBytes(const Data::ByteArrayR &jsonBytes);
 		// Reject trailing non-whitespace after the parsed JSON value.
@@ -95,7 +95,7 @@ namespace Text
 		virtual JSONType GetType();
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb);
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level);
-		virtual Bool Equals(Text::CStringNN s);
+		virtual Bool Equals(Text::CStringNZ s);
 		virtual Bool Identical(NN<JSONBase> obj);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb);
 		Double GetValue();
@@ -115,7 +115,7 @@ namespace Text
 		virtual JSONType GetType();
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb);
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level);
-		virtual Bool Equals(Text::CStringNN s);
+		virtual Bool Equals(Text::CStringNZ s);
 		virtual Bool Identical(NN<JSONBase> obj);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb);
 		Int32 GetValue();
@@ -135,7 +135,7 @@ namespace Text
 		virtual JSONType GetType();
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb);
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level);
-		virtual Bool Equals(Text::CStringNN s);
+		virtual Bool Equals(Text::CStringNZ s);
 		virtual Bool Identical(NN<JSONBase> obj);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb);
 		Int64 GetValue();
@@ -148,7 +148,7 @@ namespace Text
 
 	public:
 		JSONString(NN<Text::String> val);
-		JSONString(Text::CStringNN val);
+		JSONString(Text::CStringNZ val);
 	private:
 		virtual ~JSONString();
 
@@ -156,7 +156,7 @@ namespace Text
 		virtual JSONType GetType();
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb);
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level);
-		virtual Bool Equals(Text::CStringNN s);
+		virtual Bool Equals(Text::CStringNZ s);
 		virtual Bool Identical(NN<JSONBase> obj);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb);
 		NN<Text::String> GetValue();
@@ -176,7 +176,7 @@ namespace Text
 		virtual JSONType GetType();
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb);
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level);
-		virtual Bool Equals(Text::CStringNN s);
+		virtual Bool Equals(Text::CStringNZ s);
 		virtual Bool Identical(NN<JSONBase> obj);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb);
 		Bool GetValue();
@@ -195,32 +195,32 @@ namespace Text
 		virtual JSONType GetType();
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb);
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level);
-		virtual Bool Equals(Text::CStringNN s);
+		virtual Bool Equals(Text::CStringNZ s);
 		virtual Bool Identical(NN<JSONBase> obj);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb);
-		NN<JSONObject> SetObjectValue(Text::CStringNN name, Optional<JSONBase> val);
-		NN<JSONObject> SetObjectValueAndRelease(Text::CStringNN name, NN<JSONBase> val);
-		NN<JSONObject> SetObjectInt32(Text::CStringNN name, Int32 val);
-		NN<JSONObject> SetObjectInt64(Text::CStringNN name, Int64 val);
-		NN<JSONObject> SetObjectDouble(Text::CStringNN name, Double val);
-		NN<JSONObject> SetObjectString(Text::CStringNN name, Text::CStringNN val);
-		NN<JSONObject> SetObjectString(Text::CStringNN name, Optional<Text::String> val);
-		NN<JSONObject> SetObjectString(Text::CStringNN name, NN<Text::String> val);
-		NN<JSONObject> SetObjectBool(Text::CStringNN name, Bool val);
-		Optional<JSONBase> GetObjectValue(Text::CStringNN name);
-		Optional<JSONArray> GetObjectArray(Text::CStringNN name);
-		Optional<JSONObject> GetObjectObject(Text::CStringNN name);
+		NN<JSONObject> SetObjectValue(Text::CStringNZ name, Optional<JSONBase> val);
+		NN<JSONObject> SetObjectValueAndRelease(Text::CStringNZ name, NN<JSONBase> val);
+		NN<JSONObject> SetObjectInt32(Text::CStringNZ name, Int32 val);
+		NN<JSONObject> SetObjectInt64(Text::CStringNZ name, Int64 val);
+		NN<JSONObject> SetObjectDouble(Text::CStringNZ name, Double val);
+		NN<JSONObject> SetObjectString(Text::CStringNZ name, Text::CStringNZ val);
+		NN<JSONObject> SetObjectString(Text::CStringNZ name, Optional<Text::String> val);
+		NN<JSONObject> SetObjectString(Text::CStringNZ name, NN<Text::String> val);
+		NN<JSONObject> SetObjectBool(Text::CStringNZ name, Bool val);
+		Optional<JSONBase> GetObjectValue(Text::CStringNZ name);
+		Optional<JSONArray> GetObjectArray(Text::CStringNZ name);
+		Optional<JSONObject> GetObjectObject(Text::CStringNZ name);
 		void GetObjectNames(NN<Data::ArrayListNN<Text::String>> names);
-		Optional<Text::String> GetObjectString(Text::CStringNN name);
-		Optional<Text::String> GetObjectNewString(Text::CStringNN name);
-		Double GetObjectDoubleOrNAN(Text::CStringNN name);
-		Double GetObjectDoubleOr(Text::CStringNN name, Double v);
-		Int32 GetObjectInt32(Text::CStringNN name);
-		Int64 GetObjectInt64(Text::CStringNN name);
-		Bool GetObjectInt64(Text::CStringNN name, OutParam<Int64> v);
-		Bool GetObjectBool(Text::CStringNN name);
-		Bool GetObjectBool(Text::CStringNN name, OutParam<Bool> v);
-		void RemoveObject(Text::CStringNN name);
+		Optional<Text::String> GetObjectString(Text::CStringNZ name);
+		Optional<Text::String> GetObjectNewString(Text::CStringNZ name);
+		Double GetObjectDoubleOrNAN(Text::CStringNZ name);
+		Double GetObjectDoubleOr(Text::CStringNZ name, Double v);
+		Int32 GetObjectInt32(Text::CStringNZ name);
+		Int64 GetObjectInt64(Text::CStringNZ name);
+		Bool GetObjectInt64(Text::CStringNZ name, OutParam<Int64> v);
+		Bool GetObjectBool(Text::CStringNZ name);
+		Bool GetObjectBool(Text::CStringNZ name, OutParam<Bool> v);
+		void RemoveObject(Text::CStringNZ name);
 		static NN<Text::JSONObject> New();
 	};
 
@@ -237,12 +237,12 @@ namespace Text
 		virtual JSONType GetType();
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb);
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level);
-		virtual Bool Equals(Text::CStringNN s);
+		virtual Bool Equals(Text::CStringNZ s);
 		virtual Bool Identical(NN<JSONBase> obj);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb);
 		void SetArrayValue(UIntOS index, Optional<Text::JSONBase> val);
 		void AddArrayValue(Optional<Text::JSONBase> val);
-		NN<JSONArray> AddArrayString(Text::CStringNN val);
+		NN<JSONArray> AddArrayString(Text::CStringNZ val);
 		JSONType GetArrayType(UIntOS index);
 		Optional<JSONBase> GetArrayValue(UIntOS index);
 		Optional<JSONObject> GetArrayObject(UIntOS index);
@@ -267,11 +267,11 @@ namespace Text
 		virtual JSONType GetType();
 		virtual void ToJSONString(NN<Text::StringBuilderUTF8> sb);
 		virtual void ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level);
-		virtual Bool Equals(Text::CStringNN s);
+		virtual Bool Equals(Text::CStringNZ s);
 		virtual Bool Identical(NN<JSONBase> obj);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb);
 	};
 
-	Text::CStringNN JSONTypeGetName(JSONType t);
+	Text::CStringZ JSONTypeGetName(JSONType t);
 }
 #endif

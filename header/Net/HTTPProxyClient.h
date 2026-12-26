@@ -18,8 +18,8 @@ namespace Net
 		HTTPProxyClient(NN<Net::TCPClientFactory> clif, Text::CString userAgent, UInt32 proxyIP, UInt16 proxyPort);
 		virtual ~HTTPProxyClient();
 
-		virtual Bool Connect(Text::CStringNN url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders);
-		Bool SetAuthen(Net::HTTPProxyTCPClient::PasswordType pwdType, Text::CStringNN userName, Text::CStringNN password);
+		virtual Bool Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders);
+		Bool SetAuthen(Net::HTTPProxyTCPClient::PasswordType pwdType, Text::CStringNZ userName, Text::CStringNZ password);
 	};
 }
 #endif

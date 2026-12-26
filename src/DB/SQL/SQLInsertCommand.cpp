@@ -24,7 +24,7 @@ DB::SQL::CommandType DB::SQL::SQLInsertCommand::GetCommandType() const
 	return CommandType::Insert;
 }
 
-void DB::SQL::SQLInsertCommand::AddColumn(Text::CStringNN columnName)
+void DB::SQL::SQLInsertCommand::AddColumn(Text::CStringNZ columnName)
 {
 	printf("SQLInsertCommand: Adding column %s\n", columnName.v.Ptr());
 	this->columnList.Add(Text::String::New(columnName));

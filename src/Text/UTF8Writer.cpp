@@ -15,12 +15,12 @@ Text::UTF8Writer::~UTF8Writer()
 {
 }
 
-Bool Text::UTF8Writer::Write(Text::CStringNN str)
+Bool Text::UTF8Writer::Write(Text::CStringZ str)
 {
 	return this->stm->Write(str.ToByteArray()) == str.leng;
 }
 
-Bool Text::UTF8Writer::WriteLine(Text::CStringNN str)
+Bool Text::UTF8Writer::WriteLine(Text::CStringZ str)
 {
 	const UTF8Char crlf[2] = {13, 10};
 	UIntOS ret = this->stm->Write(str.ToByteArray());

@@ -55,7 +55,7 @@ void Win32::WMIQuery::Close()
 {
 }
 
-IntOS Win32::WMIQuery::ExecuteNonQuery(Text::CStringNN sql)
+IntOS Win32::WMIQuery::ExecuteNonQuery(Text::CStringZ sql)
 {
 	this->lastDataError = DB::DBConn::DataError::ConnError;
 	return -2;
@@ -67,7 +67,7 @@ IntOS Win32::WMIQuery::ExecuteNonQueryW(UnsafeArray<const WChar> sql)
 	return -2;
 }
 
-Optional<DB::DBReader> Win32::WMIQuery::ExecuteReader(Text::CStringNN sqlCmd)
+Optional<DB::DBReader> Win32::WMIQuery::ExecuteReader(Text::CStringZ sqlCmd)
 {
 	this->lastDataError = DB::DBConn::DataError::ConnError;
 	return nullptr;
@@ -107,7 +107,7 @@ UIntOS Win32::WMIQuery::QueryTableNames(Text::CString schemaName, NN<Data::Array
 	return 0;
 }
 
-Optional<DB::DBReader> Win32::WMIQuery::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Win32::WMIQuery::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	WChar wbuff[256];
 	Text::StrUTF8_WChar(Text::StrConcat(wbuff, L"SELECT * FROM "), tableName.v, 0);

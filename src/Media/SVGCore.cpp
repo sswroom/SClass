@@ -275,7 +275,7 @@ Bool Media::SVGCore::WriteStyleFont(NN<Text::StringBuilderUTF8> sb, NN<SVGFont> 
 
 NN<Media::DrawFont> Media::SVGCore::CreateDrawFont(NN<Media::DrawImage> img, NN<SVGFont> font)
 {
-	Text::CStringNN fontName;
+	Text::CStringZ fontName;
 	NN<Text::String> s;
 	if (!font->GetFontName().SetTo(s))
 	{
@@ -289,7 +289,7 @@ NN<Media::DrawFont> Media::SVGCore::CreateDrawFont(NN<Media::DrawImage> img, NN<
 	return dfont;
 }
 
-Math::Size2DDbl Media::SVGCore::GetTextSize(NN<Media::DrawEngine> deng, NN<SVGFont> font, Text::CStringNN txt)
+Math::Size2DDbl Media::SVGCore::GetTextSize(NN<Media::DrawEngine> deng, NN<SVGFont> font, Text::CStringNZ txt)
 {
 	NN<Media::DrawImage> refImg;
 	Math::Size2DDbl size;

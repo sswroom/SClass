@@ -44,7 +44,7 @@ Media::LUT::LUT(UIntOS inputCh, UIntOS inputLev, UIntOS outputCh, DataFormat fmt
 	this->Init(inputCh, inputLev, outputCh, fmt);
 }
 
-Media::LUT::LUT(UIntOS inputCh, UIntOS inputLev, UIntOS outputCh, DataFormat fmt, Text::CStringNN sourceName) : IO::ParsedObject(sourceName)
+Media::LUT::LUT(UIntOS inputCh, UIntOS inputLev, UIntOS outputCh, DataFormat fmt, Text::CStringNZ sourceName) : IO::ParsedObject(sourceName)
 {
 	this->Init(inputCh, inputLev, outputCh, fmt);
 }

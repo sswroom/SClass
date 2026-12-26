@@ -15,8 +15,8 @@ namespace Math
 		ArcGISPRJParser();
 		~ArcGISPRJParser();
 
-		Optional<Math::CSys::CoordinateSystem> ParsePRJFile(Text::CStringNN fileName);
-		Optional<Math::CSys::CoordinateSystem> ParsePRJBuff(Text::CStringNN sourceName, UnsafeArray<UTF8Char> prjBuff, UIntOS buffSize, OptOut<UIntOS> parsedSize);
+		Optional<Math::CSys::CoordinateSystem> ParsePRJFile(Text::CStringNZ fileName);
+		Optional<Math::CSys::CoordinateSystem> ParsePRJBuff(Text::CStringNZ sourceName, UnsafeArray<UTF8Char> prjBuff, UIntOS buffSize, OptOut<UIntOS> parsedSize);
 	};
 }
 #endif

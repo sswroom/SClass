@@ -51,7 +51,7 @@ UIntOS Net::SNMPInfo::PDUGetDetail(Text::CString name, Data::ByteArrayR pdu, UIn
 	{
 		sb->AppendChar('\t', level);
 	}
-	Text::CStringNN nnname;
+	Text::CStringZ nnname;
 	if (name.SetTo(nnname) && nnname.leng > 0)
 	{
 		sb->Append(nnname);

@@ -45,7 +45,7 @@ namespace IO
 			Optional<IO::FileAnalyse::FileAnalyserCreator> devrivedAnalyse;
 			
 			static void __stdcall FreeFieldInfo(NN<FieldInfo> field);
-			void AddFieldInfo(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value, FieldType fieldType);
+			void AddFieldInfo(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value, FieldType fieldType);
 		public:
 			FrameDetail(UInt64 ofst, UInt64 size);
 			virtual ~FrameDetail();
@@ -57,13 +57,13 @@ namespace IO
 			Optional<Data::ByteBuffer> GetDevrivedBuff() const;
 			Optional<IO::FileAnalyse::FileAnalyser> CreateDevrivedAnaylse() const;
 
-			virtual void AddHeader(Text::CStringNN header);
-			virtual void AddField(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value);
-			virtual void AddSubfield(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value);
-			virtual void AddFieldSeperstor(UInt64 ofst, Text::CStringNN name);
-			virtual void AddText(UInt64 ofst, Text::CStringNN name);
+			virtual void AddHeader(Text::CStringNZ header);
+			virtual void AddField(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value);
+			virtual void AddSubfield(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value);
+			virtual void AddFieldSeperstor(UInt64 ofst, Text::CStringNZ name);
+			virtual void AddText(UInt64 ofst, Text::CStringNZ name);
 			virtual void AddSubframe(UInt64 ofst, UInt64 size);
-			void AddArea(UInt64 ofst, UIntOS size, Text::CStringNN name);
+			void AddArea(UInt64 ofst, UIntOS size, Text::CStringNZ name);
 			void SetDevrivedBuff(Data::ByteArrayR buff);
 			void SetDevrivedAnaylse(NN<IO::FileAnalyse::FileAnalyserCreator> analyseCreator);
 

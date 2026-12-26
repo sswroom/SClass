@@ -21,7 +21,7 @@ namespace Net
 		static void __stdcall OnClientTimeout(NN<TCPClient> cli, AnyType userObj, AnyType cliData);
 		static void __stdcall OnClientConn(NN<Socket> s, AnyType userObj);
 	public:
-		SSHForwarder(NN<Net::SSHConn> conn, UInt16 localPort, Text::CStringNN remoteHost, UInt16 remotePort);
+		SSHForwarder(NN<Net::SSHConn> conn, UInt16 localPort, Text::CStringNZ remoteHost, UInt16 remotePort);
 		~SSHForwarder();
 		
 		Bool IsError() const;

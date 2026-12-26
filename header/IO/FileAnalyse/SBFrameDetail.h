@@ -15,11 +15,11 @@ namespace IO
 			SBFrameDetail(NN<Text::StringBuilderUTF8> sb);
 			virtual ~SBFrameDetail();
 
-			virtual void AddHeader(Text::CStringNN header);
-			virtual void AddField(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value);
-			virtual void AddSubfield(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value);
-			virtual void AddFieldSeperstor(UInt64 ofst, Text::CStringNN name);
-			virtual void AddText(UInt64 ofst, Text::CStringNN name);
+			virtual void AddHeader(Text::CStringNZ header);
+			virtual void AddField(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value);
+			virtual void AddSubfield(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value);
+			virtual void AddFieldSeperstor(UInt64 ofst, Text::CStringNZ name);
+			virtual void AddText(UInt64 ofst, Text::CStringNZ name);
 			virtual void AddSubframe(UInt64 ofst, UInt64 size);
 		};
 	}

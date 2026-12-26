@@ -320,7 +320,7 @@ UIntOS Net::SSLEngine::GetRSAKeyLength()
 	return 3072;
 }
 
-Text::CStringNN Net::SSLEngine::ErrorTypeGetName(ErrorType err)
+Text::CStringZ Net::SSLEngine::ErrorTypeGetName(ErrorType err)
 {
 	switch (err)
 	{

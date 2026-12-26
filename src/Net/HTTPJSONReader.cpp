@@ -20,7 +20,7 @@ Optional<Text::JSONBase> Net::HTTPJSONReader::Read(NN<Net::TCPClientFactory> cli
 	}
 	if (cli->GetRespStatus() == Net::WebStatus::SC_MOVED_PERMANENTLY)
 	{
-		Text::CStringNN newUrl = cli->GetRespHeader(CSTR("Location")).OrEmpty();
+		Text::CStringNZ newUrl = cli->GetRespHeader(CSTR("Location")).OrEmpty();
 		if (newUrl.leng > 0)
 		{
 #if defined(VERBOSE)

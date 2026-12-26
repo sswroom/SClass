@@ -178,7 +178,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MDBParser::ParseFileHdr(NN<IO::St
 			}
 		}
 		NEW_CLASSNN(conn, DB::SharedReadingDB(mdb));
-		NEW_CLASSNN(lyrColl, Map::MapLayerCollection(fd->GetFullName(), 0));
+		NEW_CLASSNN(lyrColl, Map::MapLayerCollection(fd->GetFullName(), nullptr));
 
 		UIntOS i;
 		i = shpTables.GetCount();

@@ -61,7 +61,7 @@ Bool Net::HTTPClient::FormBegin()
 	return false;
 }
 
-Bool Net::HTTPClient::FormAdd(Text::CStringNN name, Text::CString value)
+Bool Net::HTTPClient::FormAdd(Text::CStringNZ name, Text::CString value)
 {
 	NN<Text::StringBuilderUTF8> sbForm;
 	if (!this->sbForm.SetTo(sbForm))
@@ -77,7 +77,7 @@ Bool Net::HTTPClient::FormAdd(Text::CStringNN name, Text::CString value)
 	}
 	sbForm->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	sbForm->AppendUTF8Char('=');
-	Text::CStringNN nnval;
+	Text::CStringZ nnval;
 	if (value.SetTo(nnval))
 	{
 		sptr = Text::TextBinEnc::URIEncoding::URIEncode(sbuff, nnval.v);
@@ -86,7 +86,7 @@ Bool Net::HTTPClient::FormAdd(Text::CStringNN name, Text::CString value)
 	return true;
 }
 
-void Net::HTTPClient::AddTimeHeader(Text::CStringNN name, NN<Data::DateTime> dt)
+void Net::HTTPClient::AddTimeHeader(Text::CStringNZ name, NN<Data::DateTime> dt)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -94,7 +94,7 @@ void Net::HTTPClient::AddTimeHeader(Text::CStringNN name, NN<Data::DateTime> dt)
 	this->AddHeaderC(name, CSTRZP(sbuff, sptr));
 }
 
-void Net::HTTPClient::AddTimeHeader(Text::CStringNN name, Data::Timestamp ts)
+void Net::HTTPClient::AddTimeHeader(Text::CStringNZ name, Data::Timestamp ts)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -102,7 +102,7 @@ void Net::HTTPClient::AddTimeHeader(Text::CStringNN name, Data::Timestamp ts)
 	this->AddHeaderC(name, CSTRZP(sbuff, sptr));
 }
 
-void Net::HTTPClient::AddContentType(Text::CStringNN contType)
+void Net::HTTPClient::AddContentType(Text::CStringNZ contType)
 {
 	this->AddHeaderC(CSTR("Content-Type"), contType);
 }
@@ -115,14 +115,14 @@ void Net::HTTPClient::AddContentLength(UInt64 leng)
 	this->AddHeaderC(CSTR("Content-Length"), CSTRZP(sbuff, sptr));
 }
 
-Bool Net::HTTPClient::WriteContent(Text::CStringNN contType, Text::CStringNN content)
+Bool Net::HTTPClient::WriteContent(Text::CStringNZ contType, Text::CStringNZ content)
 {
 	this->AddContentType(contType);
 	this->AddContentLength(content.leng);
 	return this->Write(content.ToByteArray()) == content.leng;
 }
 
-void Net::HTTPClient::ForceHostName(Text::CStringNN hostName)
+void Net::HTTPClient::ForceHostName(Text::CStringNZ hostName)
 {
 	OPTSTR_DEL(this->forceHost);
 	if (hostName.leng > 0)
@@ -143,9 +143,9 @@ UnsafeArrayOpt<UTF8Char> Net::HTTPClient::GetRespHeader(UIntOS index, UnsafeArra
 		return nullptr;
 }
 
-UnsafeArrayOpt<UTF8Char> Net::HTTPClient::GetRespHeader(Text::CStringNN name, UnsafeArray<UTF8Char> valueBuff)
+UnsafeArrayOpt<UTF8Char> Net::HTTPClient::GetRespHeader(Text::CStringNZ name, UnsafeArray<UTF8Char> valueBuff)
 {
-	Text::CStringNN v;
+	Text::CStringNZ v;
 	if (GetRespHeader(name).SetTo(v))
 	{
 		return v.ConcatTo(valueBuff);
@@ -153,9 +153,9 @@ UnsafeArrayOpt<UTF8Char> Net::HTTPClient::GetRespHeader(Text::CStringNN name, Un
 	return nullptr;
 }
 
-Bool Net::HTTPClient::GetRespHeader(Text::CStringNN name, NN<Text::StringBuilderUTF8> sb)
+Bool Net::HTTPClient::GetRespHeader(Text::CStringNZ name, NN<Text::StringBuilderUTF8> sb)
 {
-	Text::CStringNN v;
+	Text::CStringNZ v;
 	if (GetRespHeader(name).SetTo(v))
 	{
 		sb->Append(v);
@@ -164,7 +164,7 @@ Bool Net::HTTPClient::GetRespHeader(Text::CStringNN name, NN<Text::StringBuilder
 	return false;
 }
 
-Text::CString Net::HTTPClient::GetRespHeader(Text::CStringNN name)
+Text::CStringOptNZ Net::HTTPClient::GetRespHeader(Text::CStringNZ name)
 {
 	UTF8Char buff[256];
 	UnsafeArray<UTF8Char> s2;
@@ -176,7 +176,7 @@ Text::CString Net::HTTPClient::GetRespHeader(Text::CStringNN name)
 		s = it.Next();
 		if (s->StartsWithICase(buff, (UIntOS)(s2 - buff)))
 		{
-			return Text::CStringNN(&s->v[s2-buff], s->leng - (UIntOS)(s2 - buff)).LTrim();
+			return Text::CStringNZ(&s->v[s2-buff], s->leng - (UIntOS)(s2 - buff)).LTrim();
 		}
 	}
 	return nullptr;
@@ -227,7 +227,7 @@ void Net::HTTPClient::GetContentFileName(NN<Text::StringBuilderUTF8> sb)
 {
 	this->EndRequest(0, 0);
 	UIntOS i;
-	Text::CStringNN hdr;
+	Text::CStringNZ hdr;
 	if (this->GetRespHeader(CSTR("Content-Disposition")).SetTo(hdr))
 	{
 		i = hdr.IndexOf(CSTR("filename=\""));
@@ -237,7 +237,7 @@ void Net::HTTPClient::GetContentFileName(NN<Text::StringBuilderUTF8> sb)
 			i = hdr.IndexOf('\"');
 			if (i != INVALID_INDEX)
 			{
-				Text::TextBinEnc::FormEncoding::FormDecode(sb, Text::CStringNN(hdr.v, i));
+				Text::TextBinEnc::FormEncoding::FormDecode(sb, Text::CStringNZ(hdr.v, i));
 			}
 			else
 			{
@@ -253,7 +253,7 @@ void Net::HTTPClient::GetContentFileName(NN<Text::StringBuilderUTF8> sb)
 	}
 	else
 	{
-		Text::CStringNN url = this->url->ToCString().Substring(i + 1);
+		Text::CStringZ url = this->url->ToCString().Substring(i + 1);
 		i = url.IndexOf('?');
 		if (i == INVALID_INDEX)
 		{
@@ -261,7 +261,7 @@ void Net::HTTPClient::GetContentFileName(NN<Text::StringBuilderUTF8> sb)
 		}
 		else
 		{
-			Text::TextBinEnc::FormEncoding::FormDecode(sb, Text::CStringNN(url.v, i));
+			Text::TextBinEnc::FormEncoding::FormDecode(sb, Text::CStringNZ(url.v, i));
 		}
 	}
 }
@@ -305,12 +305,12 @@ Bool Net::HTTPClient::GetServerDate(NN<Data::DateTime> dt)
 	return false;
 }
 
-Text::CString Net::HTTPClient::GetTransferEncoding()
+Text::CStringOptNZ Net::HTTPClient::GetTransferEncoding()
 {
 	return this->GetRespHeader(CSTR("Transfer-Encoding"));
 }
 
-Text::CString Net::HTTPClient::GetContentType()
+Text::CStringOptNZ Net::HTTPClient::GetContentType()
 {
 	return this->GetRespHeader(CSTR("Content-Type"));
 }
@@ -371,7 +371,7 @@ Bool Net::HTTPClient::ReadAllContent(NN<IO::Stream> outStm, UIntOS buffSize, UIn
 	}
 	else
 	{
-		Text::CStringNN tranEnc;
+		Text::CStringNZ tranEnc;
 		if (this->GetTransferEncoding().SetTo(tranEnc) && tranEnc.Equals(UTF8STRC("chunked")))
 		{
 			UnsafeArray<UInt8> readBuff = MemAllocArr(UInt8, buffSize);
@@ -415,7 +415,7 @@ Bool Net::HTTPClient::ReadAllContent(NN<Text::StringBuilderUTF8> sb, UIntOS buff
 	}
 	else
 	{
-		Text::CStringNN tranEnc;
+		Text::CStringNZ tranEnc;
 		if (this->GetTransferEncoding().SetTo(tranEnc) && tranEnc.Equals(UTF8STRC("chunked")))
 		{
 			UnsafeArray<UInt8> readBuff = MemAllocArr(UInt8, buffSize);
@@ -442,7 +442,7 @@ NN<const Net::SocketUtil::AddressInfo> Net::HTTPClient::GetSvrAddr()
 	return this->svrAddr;
 }
 
-void Net::HTTPClient::ParseDateStr(NN<Data::DateTime> dt, Text::CStringNN dateStr)
+void Net::HTTPClient::ParseDateStr(NN<Data::DateTime> dt, Text::CStringNZ dateStr)
 {
 	UnsafeArray<UTF8Char> tmps;
 	Text::PString ptrs[6];
@@ -494,7 +494,7 @@ void Net::HTTPClient::ParseDateStr(NN<Data::DateTime> dt, Text::CStringNN dateSt
 	}
 }
 
-Data::Timestamp Net::HTTPClient::ParseDateStr(Text::CStringNN dateStr)
+Data::Timestamp Net::HTTPClient::ParseDateStr(Text::CStringNZ dateStr)
 {
 	UnsafeArray<UTF8Char> tmps;
 	Text::PString ptrs[6];
@@ -555,9 +555,9 @@ Data::Timestamp Net::HTTPClient::ParseDateStr(Text::CStringNN dateStr)
 NN<Net::HTTPClient> Net::HTTPClient::CreateClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CString userAgent, Bool kaConn, Bool isSecure)
 {
 	NN<Net::HTTPClient> cli;
-	Text::CStringNN host;
-	Text::CStringNN userName;
-	Text::CStringNN password;
+	Text::CStringZ host;
+	Text::CStringZ userName;
+	Text::CStringZ password;
 	if (isSecure && ssl.IsNull())
 	{
 		NEW_CLASSNN(cli, Net::HTTPOSClient(clif, userAgent, kaConn));
@@ -577,14 +577,14 @@ NN<Net::HTTPClient> Net::HTTPClient::CreateClient(NN<Net::TCPClientFactory> clif
 	return cli;
 }
 
-NN<Net::HTTPClient> Net::HTTPClient::CreateConnect(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Net::WebUtil::RequestMethod method, Bool kaConn)
+NN<Net::HTTPClient> Net::HTTPClient::CreateConnect(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, Net::WebUtil::RequestMethod method, Bool kaConn)
 {
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateClient(clif, ssl, nullptr, kaConn, url.StartsWithICase(UTF8STRC("HTTPS://")));
 	cli->Connect(url, method, 0, 0, true);
 	return cli;
 }
 
-NN<Net::HTTPClient> Net::HTTPClient::CreateGet(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Bool kaConn)
+NN<Net::HTTPClient> Net::HTTPClient::CreateGet(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, Bool kaConn)
 {
 	Data::ArrayListStringNN urlList;
 	while (true)
@@ -597,7 +597,7 @@ NN<Net::HTTPClient> Net::HTTPClient::CreateGet(NN<Net::TCPClientFactory> clif, O
 			urlList.FreeAll();
 			return cli;
 		}
-		Text::CStringNN newUrl = cli->GetRespHeader(CSTR("Location")).OrEmpty();
+		Text::CStringNZ newUrl = cli->GetRespHeader(CSTR("Location")).OrEmpty();
 		if (newUrl.leng == 0 || urlList.IndexOfC(newUrl) >= 0 || urlList.GetCount() >= 20)
 		{
 			urlList.FreeAll();
@@ -608,7 +608,7 @@ NN<Net::HTTPClient> Net::HTTPClient::CreateGet(NN<Net::TCPClientFactory> clif, O
 	}
 }
 
-Bool Net::HTTPClient::IsHTTPURL(Text::CStringNN url)
+Bool Net::HTTPClient::IsHTTPURL(Text::CStringNZ url)
 {
 	return url.StartsWith(UTF8STRC("http://")) || url.StartsWith(UTF8STRC("https://"));
 }
@@ -617,7 +617,7 @@ void Net::HTTPClient::PrepareSSL(Optional<Net::SSLEngine> ssl)
 {
 }
 
-Bool Net::HTTPClient::LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, NN<IO::Stream> stm, UInt64 maxSize)
+Bool Net::HTTPClient::LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, NN<IO::Stream> stm, UInt64 maxSize)
 {
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(clif, ssl, url, Net::WebUtil::RequestMethod::HTTP_GET, true);
 	if (cli->GetRespStatus() != Net::WebStatus::SC_OK)
@@ -641,7 +641,7 @@ Bool Net::HTTPClient::LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::
 	return true;
 }
 
-Bool Net::HTTPClient::LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, NN<Text::StringBuilderUTF8> sb, UInt64 maxSize)
+Bool Net::HTTPClient::LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, NN<Text::StringBuilderUTF8> sb, UInt64 maxSize)
 {
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(clif, ssl, url, Net::WebUtil::RequestMethod::HTTP_GET, true);
 	if (cli->GetRespStatus() != Net::WebStatus::SC_OK)

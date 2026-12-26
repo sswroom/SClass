@@ -3,7 +3,7 @@
 #include "Crypto/Hash/Bcrypt.h"
 #include "Text/StringBuilderUTF8.h"
 
-Bool BCryptTest(NN<Crypto::Hash::Bcrypt> bcrypt, Text::CStringNN hash, Text::CStringNN password)
+Bool BCryptTest(NN<Crypto::Hash::Bcrypt> bcrypt, Text::CStringNZ hash, Text::CStringNZ password)
 {
 	return bcrypt->Matches(hash, password);
 }

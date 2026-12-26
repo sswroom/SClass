@@ -223,11 +223,11 @@ namespace Net
 		virtual UIntOS QueryPortInfos2(NN<Data::ArrayListNN<PortInfo3>> portInfoList, ProtocolType protoType, UInt16 procId) = 0;
 		virtual void FreePortInfos2(NN<Data::ArrayListNN<PortInfo3>> portInfoList) = 0;
 
-		virtual Bool AdapterSetHWAddr(Text::CStringNN adapterName, UnsafeArray<const UInt8> hwAddr);
-		virtual Bool AdapterEnable(Text::CStringNN adapterName, Bool enable);
+		virtual Bool AdapterSetHWAddr(Text::CStringNZ adapterName, UnsafeArray<const UInt8> hwAddr);
+		virtual Bool AdapterEnable(Text::CStringNZ adapterName, Bool enable);
 
 		Bool ReloadDNS();
-		Bool ForceDNSServer(Text::CStringNN ip);
+		Bool ForceDNSServer(Text::CStringNZ ip);
 		Bool DNSResolveIP(Text::CStringNZ host, NN<Net::SocketUtil::AddressInfo> addr);
 		UIntOS DNSResolveIPs(Text::CStringNZ host, Data::DataArray<Net::SocketUtil::AddressInfo> addrs);
 		UInt32 DNSResolveIPv4(Text::CStringNZ host);

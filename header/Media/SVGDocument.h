@@ -27,18 +27,18 @@ namespace Media
 		SVGElement(Optional<const SVGContainer> parent) { this->parent = parent; }
 		virtual ~SVGElement() { NNLIST_FREE_STRING(&this->attr); this->attrNames.FreeAll(); NNLIST_FREE_STRING(&this->style); }
 
-		virtual Text::CStringNN GetElementName() const = 0;
+		virtual Text::CStringZ GetElementName() const = 0;
 		Optional<const SVGContainer> GetParent() const { return this->parent; }
 		Bool IsSpacePreserve() const;
-		void SetAttr(Text::CStringNN name, Text::CStringNN value);
-		void SetAttr(Text::CStringNN name, NN<Text::String> value);
-		Optional<Text::String> GetAttr(Text::CStringNN name) const;
-		void SetStyle(Text::CStringNN name, Text::CStringNN value);
+		void SetAttr(Text::CStringNZ name, Text::CStringNZ value);
+		void SetAttr(Text::CStringNZ name, NN<Text::String> value);
+		Optional<Text::String> GetAttr(Text::CStringNZ name) const;
+		void SetStyle(Text::CStringNZ name, Text::CStringNZ value);
 		void SetPenStyle(NN<Media::DrawPen> pen);
 		void SetBrushStyle(NN<Media::DrawBrush> brush);
 		void SetFontStyle(NN<Media::DrawFont> font);
 
-		void SetID(Text::CStringNN id)
+		void SetID(Text::CStringNZ id)
 		{
 			this->SetAttr(CSTR("id"), id);
 		}
@@ -82,7 +82,7 @@ namespace Media
 		SVGLine(NN<const SVGContainer> parent, Math::Coord2DDbl pt1, Math::Coord2DDbl pt2, Bool createAttr);
 		virtual ~SVGLine();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("line"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("line"); }
 
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -97,7 +97,7 @@ namespace Media
 		SVGPolyline(NN<const SVGContainer> parent);
 		virtual ~SVGPolyline();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("polyline"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("polyline"); }
 
 		void AddPoint(Math::Coord2DDbl pt);
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
@@ -113,7 +113,7 @@ namespace Media
 		SVGPolygon(NN<const SVGContainer> parent);
 		virtual ~SVGPolygon();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("polygon"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("polygon"); }
 
 		void AddPoint(Math::Coord2DDbl pt);
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
@@ -130,7 +130,7 @@ namespace Media
 		SVGRect(NN<const SVGContainer> parent, Math::Coord2DDbl tl, Math::Size2DDbl size, Bool createAttr);
 		virtual ~SVGRect();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("rect"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("rect"); }
 
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -151,7 +151,7 @@ namespace Media
 		SVGEllipse(NN<const SVGContainer> parent, Math::Coord2DDbl center, Math::Size2DDbl radius, Bool createAttr);
 		virtual ~SVGEllipse();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("ellipse"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("ellipse"); }
 
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -166,7 +166,7 @@ namespace Media
 		virtual ~SVGTextComponent() {}
 
 		NN<Text::String> GetText() const { return this->text; }
-		void SetText(Text::CStringNN text) { this->text->Release(); this->text = Text::String::New(text); }
+		void SetText(Text::CStringNZ text) { this->text->Release(); this->text = Text::String::New(text); }
 
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const = 0;
 		virtual NN<SVGTextComponent> Clone(NN<const SVGContainer> newParent) const = 0;
@@ -175,7 +175,7 @@ namespace Media
 	class SVGStaticText : public SVGTextComponent
 	{
 	public:
-		SVGStaticText(Text::CStringNN text);
+		SVGStaticText(Text::CStringNZ text);
 		virtual ~SVGStaticText();
 
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -195,15 +195,15 @@ namespace Media
 		Optional<Text::String> id;
 		Optional<Text::String> sodipodiRole;
 	public:
-		SVGTSpan(Text::CStringNN text);
+		SVGTSpan(Text::CStringNZ text);
 		virtual ~SVGTSpan();
 
 		void SetOffset(Math::Coord2DDbl offset) { this->offset = offset; }
 		void SetPen(Bool inStyle, Optional<DrawPen> pen) { this->stylePen = inStyle; this->pen = pen; }
 		void SetBrush(Bool inStyle, Optional<DrawBrush> brush) { this->styleBrush = inStyle; this->brush = brush; }
 		void SetFont(Bool inStyle, Optional<SVGFont> font) { this->styleFont = inStyle; this->font = font; }
-		void SetID(Text::CStringNN id) { OPTSTR_DEL(this->id); this->id = Text::String::New(id); }
-		void SetSodipodiRole(Text::CStringNN sodipodiRole) { OPTSTR_DEL(this->sodipodiRole); this->sodipodiRole = Text::String::New(sodipodiRole); }
+		void SetID(Text::CStringNZ id) { OPTSTR_DEL(this->id); this->id = Text::String::New(id); }
+		void SetSodipodiRole(Text::CStringNZ sodipodiRole) { OPTSTR_DEL(this->sodipodiRole); this->sodipodiRole = Text::String::New(sodipodiRole); }
 
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
 		virtual NN<SVGTextComponent> Clone(NN<const SVGContainer> newParent) const;
@@ -219,10 +219,10 @@ namespace Media
 		SVGText(NN<const SVGContainer> parent, NN<SVGTextComponent> component, Math::Coord2DDbl tl, Bool createAttr);
 		virtual ~SVGText();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("text"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("text"); }
 		void AddTextComponent(NN<SVGTextComponent> component);
 		void SetRotate(Double angleDegreeACW, Math::Coord2DDbl rotateCenter);
-		void SetText(Text::CStringNN text);
+		void SetText(Text::CStringNZ text);
 
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -235,10 +235,10 @@ namespace Media
 		Math::Coord2DDbl tl;
 		Math::Size2DDbl size;
 	public:
-		SVGImage(NN<const SVGContainer> parent, Math::Coord2DDbl tl, Math::Size2DDbl size, Text::CStringNN href, Bool createAttr);
+		SVGImage(NN<const SVGContainer> parent, Math::Coord2DDbl tl, Math::Size2DDbl size, Text::CStringNZ href, Bool createAttr);
 		virtual ~SVGImage();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("image"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("image"); }
 
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -251,7 +251,7 @@ namespace Media
 		SVGPath(NN<const SVGContainer> parent);
 		virtual ~SVGPath();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("path"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("path"); }
 
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -264,10 +264,10 @@ namespace Media
 		NN<Text::String> eleName;
 		NN<Text::String> title;
 	public:
-		SVGTitle(NN<const SVGContainer> parent, Text::CStringNN eleName, Text::CStringNN title);
+		SVGTitle(NN<const SVGContainer> parent, Text::CStringNZ eleName, Text::CStringNZ title);
 		virtual ~SVGTitle();
 
-		virtual Text::CStringNN GetElementName() const { return this->eleName->ToCString(); }
+		virtual Text::CStringZ GetElementName() const { return this->eleName->ToCString(); }
 
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -319,13 +319,13 @@ namespace Media
 		virtual Bool DrawRect(Math::Coord2DDbl tl, Math::Size2DDbl size, Optional<DrawPen> p, Optional<DrawBrush> b);
 		virtual Bool DrawEllipse(Math::Coord2DDbl tl, Math::Size2DDbl size, Optional<DrawPen> p, Optional<DrawBrush> b);
 		virtual Bool DrawString(Math::Coord2DDbl tl, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b);
-		virtual Bool DrawString(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b);
+		virtual Bool DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b);
 		virtual Bool DrawStringRot(Math::Coord2DDbl center, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW);
-		virtual Bool DrawStringRot(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW);
+		virtual Bool DrawStringRot(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW);
 		virtual Bool DrawStringB(Math::Coord2DDbl tl, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize);
-		virtual Bool DrawStringB(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize);
+		virtual Bool DrawStringB(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize);
 		virtual Bool DrawStringRotB(Math::Coord2DDbl center, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize);
-		virtual Bool DrawStringRotB(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize);
+		virtual Bool DrawStringRotB(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize);
 		virtual Bool DrawImagePt(NN<DrawImage> img, Math::Coord2DDbl tl);
 		virtual Bool DrawImagePt2(NN<DrawImage> img, Math::Coord2DDbl destTL, Math::Coord2DDbl srcTL, Math::Size2DDbl srcSize);
 		virtual Bool DrawSImagePt(NN<Media::StaticImage> img, Math::Coord2DDbl tl);
@@ -334,14 +334,14 @@ namespace Media
 
 		virtual NN<DrawPen> NewPenARGB(UInt32 color, Double thick, UnsafeArrayOpt<UInt8> pattern, UIntOS nPattern);
 		virtual NN<DrawBrush> NewBrushARGB(UInt32 color);
-		virtual NN<DrawFont> NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage); // 72 dpi size
-		virtual NN<DrawFont> NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage); // Actual size
+		virtual NN<DrawFont> NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage); // 72 dpi size
+		virtual NN<DrawFont> NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage); // Actual size
 		virtual NN<DrawFont> CloneFont(NN<DrawFont> f);
 		virtual void DelPen(NN<DrawPen> p);
 		virtual void DelBrush(NN<DrawBrush> b);
 		virtual void DelFont(NN<DrawFont> f);
 
-		virtual Math::Size2DDbl GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt);
+		virtual Math::Size2DDbl GetTextSize(NN<DrawFont> fnt, Text::CStringNZ txt);
 		virtual void SetTextAlign(Media::DrawEngine::DrawPos pos);
 		virtual void GetStringBound(UnsafeArray<Int32> pos, IntOS centX, IntOS centY, UnsafeArray<const UTF8Char> str, NN<DrawFont> f, OutParam<IntOS> drawX, OutParam<IntOS> drawY);
 		virtual void GetStringBoundRot(UnsafeArray<Int32> pos, Double centX, Double centY, UnsafeArray<const UTF8Char> str, NN<DrawFont> f, Double angleDegree, OutParam<IntOS> drawX, OutParam<IntOS> drawY);
@@ -370,7 +370,7 @@ namespace Media
 		void AddElement(NN<SVGElement> ele);
 		UIntOS GetElementCount() const;
 		Optional<SVGElement> GetElement(UIntOS index) const;
-		UIntOS FindElementName(Text::CStringNN name, NN<Data::ArrayListNN<SVGElement>> results) const;
+		UIntOS FindElementName(Text::CStringNZ name, NN<Data::ArrayListNN<SVGElement>> results) const;
 		void ClearElements();
 		NN<Media::DrawEngine> GetDrawEngine() const { return this->refEng; }
 		NN<SVGDocument> GetDoc() const { return this->doc; }
@@ -383,7 +383,7 @@ namespace Media
 		SVGDefs(NN<const SVGContainer> parent, NN<Media::DrawEngine> refEng, NN<SVGDocument> doc);
 		virtual ~SVGDefs();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("defs"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("defs"); }
 
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
 		virtual NN<SVGElement> CloneElement(NN<const SVGContainer> newParent) const;
@@ -395,11 +395,11 @@ namespace Media
 		SVGGroup(NN<const SVGContainer> parent, NN<Media::DrawEngine> refEng, NN<SVGDocument> doc);
 		virtual ~SVGGroup();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("g"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("g"); }
 
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
 		virtual NN<SVGElement> CloneElement(NN<const SVGContainer> newParent) const;
-		void SetClipPath(Text::CStringNN clipPath);
+		void SetClipPath(Text::CStringNZ clipPath);
 	};
 
 	class SVGUnknown : public SVGElement
@@ -407,10 +407,10 @@ namespace Media
 	private:
 		NN<Text::String> name;
 	public:
-		SVGUnknown(NN<const SVGContainer> parent, Text::CStringNN name);
+		SVGUnknown(NN<const SVGContainer> parent, Text::CStringNZ name);
 		virtual ~SVGUnknown();
 
-		virtual Text::CStringNN GetElementName() const;
+		virtual Text::CStringZ GetElementName() const;
 
 		virtual void DrawElement(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
@@ -423,10 +423,10 @@ namespace Media
 		NN<Text::String> name;
 
 	public:
-		SVGUnknownContainer(NN<const SVGContainer> parent, NN<Media::DrawEngine> refEng, NN<SVGDocument> doc, Text::CStringNN name);
+		SVGUnknownContainer(NN<const SVGContainer> parent, NN<Media::DrawEngine> refEng, NN<SVGDocument> doc, Text::CStringNZ name);
 		virtual ~SVGUnknownContainer();
 
-		virtual Text::CStringNN GetElementName() const;
+		virtual Text::CStringZ GetElementName() const;
 
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const;
 		virtual NN<SVGElement> CloneElement(NN<const SVGContainer> newParent) const;
@@ -450,14 +450,14 @@ namespace Media
 		SVGDocument(NN<Media::DrawEngine> refEng, Bool createXmlns);
 		virtual ~SVGDocument();
 
-		virtual Text::CStringNN GetElementName() const { return CSTR("svg"); }
+		virtual Text::CStringZ GetElementName() const { return CSTR("svg"); }
 		virtual Double GetWidth() const;
 		virtual Double GetHeight() const;
 
 		virtual NN<DrawPen> NewPenARGB(UInt32 color, Double thick, UnsafeArrayOpt<UInt8> pattern, UIntOS nPattern);
 		virtual NN<DrawBrush> NewBrushARGB(UInt32 color);
-		virtual NN<DrawFont> NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage); // 72 dpi size
-		virtual NN<DrawFont> NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage); // Actual size
+		virtual NN<DrawFont> NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage); // 72 dpi size
+		virtual NN<DrawFont> NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage); // Actual size
 		NN<DrawPen> ClonePen(NN<DrawPen> p);
 		NN<DrawBrush> CloneBrush(NN<DrawBrush> b);
 		virtual NN<DrawFont> CloneFont(NN<DrawFont> f);
@@ -474,7 +474,7 @@ namespace Media
 		virtual NN<SVGElement> CloneElement(NN<const SVGContainer> newParent) const;
 
 		void RegisterId(NN<Text::String> id, NN<SVGElement> ele);
-		Optional<SVGElement> GetElementById(Text::CStringNN id) const;
+		Optional<SVGElement> GetElementById(Text::CStringNZ id) const;
 
 		virtual NN<Media::Image> Clone() const;
 		virtual ImageType GetImageType() const;
@@ -485,7 +485,7 @@ namespace Media
 
 		void DrawTo(Math::Coord2DDbl ofst, Math::Size2DDbl scale, NN<Media::DrawImage> dimg);
 
-		static Optional<SVGDocument> ParseFile(Text::CStringNN fileName, NN<Text::EncodingFactory> encFact, NN<Media::DrawEngine> refEng);
+		static Optional<SVGDocument> ParseFile(Text::CStringNZ fileName, NN<Text::EncodingFactory> encFact, NN<Media::DrawEngine> refEng);
 		static Optional<SVGDocument> ParseReader(NN<Text::XMLReader> reader, NN<Media::DrawEngine> refEng);
 		static Bool ParseContainer(NN<SVGContainer> container, NN<Text::XMLReader> reader);
 		static Bool ParseContainerAttr(NN<SVGContainer> container, NN<Text::XMLReader> reader, Bool allowAnyAttr);
@@ -498,7 +498,7 @@ namespace Media
 		static Bool ParseText(NN<SVGContainer> container, NN<Text::XMLReader> reader);
 		static Optional<SVGTSpan> ParseTSpan(NN<SVGContainer> container, NN<Text::XMLReader> reader, Double parentFontSize);
 		static Bool ParseImage(NN<SVGContainer> container, NN<Text::XMLReader> reader);
-		static Bool ParseTitle(NN<SVGContainer> container, NN<Text::XMLReader> reader, Text::CStringNN eleName);
+		static Bool ParseTitle(NN<SVGContainer> container, NN<Text::XMLReader> reader, Text::CStringNZ eleName);
 		static Bool ParseUnknown(NN<SVGContainer> container, NN<Text::XMLReader> reader);
 		static Bool ParseUnknownContainer(NN<SVGContainer> container, NN<Text::XMLReader> reader);
 	};

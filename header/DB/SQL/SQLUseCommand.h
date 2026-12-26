@@ -11,7 +11,7 @@ namespace DB
 		private:
 			NN<Text::String> dbName;
 		public:
-			SQLUseCommand(Text::CStringNN dbName);
+			SQLUseCommand(Text::CStringNZ dbName);
 			virtual ~SQLUseCommand();
 
 			virtual CommandType GetCommandType() const;

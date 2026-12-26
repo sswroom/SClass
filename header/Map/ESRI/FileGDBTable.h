@@ -21,7 +21,7 @@ namespace Map
 			Optional<FileGDBTableInfo> tableInfo;
 			NN<Math::ArcGISPRJParser> prjParser;
 		public:
-			FileGDBTable(Text::CStringNN tableName, NN<IO::StreamData> gdbtableFD, Optional<IO::StreamData> gdbtablxFD, NN<Math::ArcGISPRJParser> prjParser);
+			FileGDBTable(Text::CStringNZ tableName, NN<IO::StreamData> gdbtableFD, Optional<IO::StreamData> gdbtablxFD, NN<Math::ArcGISPRJParser> prjParser);
 			~FileGDBTable();
 
 			Bool IsError();

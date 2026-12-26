@@ -35,7 +35,7 @@ Bool Text::JSONBase::IsString()
 	return this->GetType() == JSONType::String;
 }
 
-Optional<Text::JSONBase> Text::JSONBase::GetValue(Text::CStringNN path)
+Optional<Text::JSONBase> Text::JSONBase::GetValue(Text::CStringNZ path)
 {
 	if (path.Equals(UTF8STRC("this")))
 	{
@@ -91,7 +91,7 @@ Optional<Text::JSONBase> Text::JSONBase::GetValue(Text::CStringNN path)
 			sptr[dotIndex] = 0;
 			if (json->GetType() == JSONType::Object)
 			{
-				json = ((Text::JSONObject*)json)->GetObjectValue(Text::CStringNN(sptr, dotIndex)).OrNull();
+				json = ((Text::JSONObject*)json)->GetObjectValue(Text::CStringNZ(sptr, dotIndex)).OrNull();
 			}
 			else if (json->GetType() == JSONType::Array)
 			{
@@ -153,7 +153,7 @@ Optional<Text::JSONBase> Text::JSONBase::GetValue(Text::CStringNN path)
 	return nullptr;
 }
 
-Optional<Text::String> Text::JSONBase::GetValueString(Text::CStringNN path)
+Optional<Text::String> Text::JSONBase::GetValueString(Text::CStringNZ path)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json) && json->IsString())
@@ -163,7 +163,7 @@ Optional<Text::String> Text::JSONBase::GetValueString(Text::CStringNN path)
 	return nullptr;
 }
 
-Optional<Text::String> Text::JSONBase::GetValueNewString(Text::CStringNN path)
+Optional<Text::String> Text::JSONBase::GetValueNewString(Text::CStringNZ path)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json) && json->IsString())
@@ -173,7 +173,7 @@ Optional<Text::String> Text::JSONBase::GetValueNewString(Text::CStringNN path)
 	return nullptr;
 }
 
-Int32 Text::JSONBase::GetValueAsInt32(Text::CStringNN path)
+Int32 Text::JSONBase::GetValueAsInt32(Text::CStringNZ path)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json))
@@ -183,7 +183,7 @@ Int32 Text::JSONBase::GetValueAsInt32(Text::CStringNN path)
 	return 0;
 }
 
-Bool Text::JSONBase::GetValueAsInt32(Text::CStringNN path, OutParam<Int32> val)
+Bool Text::JSONBase::GetValueAsInt32(Text::CStringNZ path, OutParam<Int32> val)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json))
@@ -193,7 +193,7 @@ Bool Text::JSONBase::GetValueAsInt32(Text::CStringNN path, OutParam<Int32> val)
 	return false;
 }
 
-Int64 Text::JSONBase::GetValueAsInt64(Text::CStringNN path)
+Int64 Text::JSONBase::GetValueAsInt64(Text::CStringNZ path)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json))
@@ -203,7 +203,7 @@ Int64 Text::JSONBase::GetValueAsInt64(Text::CStringNN path)
 	return 0;
 }
 
-Bool Text::JSONBase::GetValueAsInt64(Text::CStringNN path, OutParam<Int64> val)
+Bool Text::JSONBase::GetValueAsInt64(Text::CStringNZ path, OutParam<Int64> val)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json))
@@ -213,7 +213,7 @@ Bool Text::JSONBase::GetValueAsInt64(Text::CStringNN path, OutParam<Int64> val)
 	return false;
 }
 
-Bool Text::JSONBase::GetValueAsDouble(Text::CStringNN path, OutParam<Double> val)
+Bool Text::JSONBase::GetValueAsDouble(Text::CStringNZ path, OutParam<Double> val)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json))
@@ -223,7 +223,7 @@ Bool Text::JSONBase::GetValueAsDouble(Text::CStringNN path, OutParam<Double> val
 	return false;
 }
 
-Bool Text::JSONBase::GetValueAsBool(Text::CStringNN path)
+Bool Text::JSONBase::GetValueAsBool(Text::CStringNZ path)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json))
@@ -233,7 +233,7 @@ Bool Text::JSONBase::GetValueAsBool(Text::CStringNN path)
 	return false;
 }
 
-Optional<Text::JSONArray> Text::JSONBase::GetValueArray(Text::CStringNN path)
+Optional<Text::JSONArray> Text::JSONBase::GetValueArray(Text::CStringNZ path)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json) && json->GetType() == Text::JSONType::Array)
@@ -243,7 +243,7 @@ Optional<Text::JSONArray> Text::JSONBase::GetValueArray(Text::CStringNN path)
 	return nullptr;
 }
 
-Optional<Text::JSONObject> Text::JSONBase::GetValueObject(Text::CStringNN path)
+Optional<Text::JSONObject> Text::JSONBase::GetValueObject(Text::CStringNZ path)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json) && json->GetType() == Text::JSONType::Object)
@@ -253,7 +253,7 @@ Optional<Text::JSONObject> Text::JSONBase::GetValueObject(Text::CStringNN path)
 	return nullptr;
 }
 
-Text::JSONType Text::JSONBase::GetValueType(Text::CStringNN path)
+Text::JSONType Text::JSONBase::GetValueType(Text::CStringNZ path)
 {
 	NN<Text::JSONBase> json;
 	if (this->GetValue(path).SetTo(json))
@@ -444,7 +444,7 @@ Bool Text::JSONBase::GetAsBool()
 	return 0;
 }
 
-Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr(Text::CStringNN jsonStr)
+Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr(Text::CStringZ jsonStr)
 {
 	UnsafeArrayOpt<const UTF8Char> endPtr;
 	Text::StringBuilderUTF8 sbEnv;
@@ -1088,7 +1088,7 @@ void Text::JSONNumber::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS lev
 	Text::SBAppendF64(sb, this->val);
 }
 
-Bool Text::JSONNumber::Equals(Text::CStringNN s)
+Bool Text::JSONNumber::Equals(Text::CStringNZ s)
 {
 	return false;
 }
@@ -1134,7 +1134,7 @@ void Text::JSONInt32::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS leve
 	sb->AppendI32(this->val);
 }
 
-Bool Text::JSONInt32::Equals(Text::CStringNN s)
+Bool Text::JSONInt32::Equals(Text::CStringNZ s)
 {
 	return false;
 }
@@ -1180,7 +1180,7 @@ void Text::JSONInt64::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS leve
 	sb->AppendI64(this->val);
 }
 
-Bool Text::JSONInt64::Equals(Text::CStringNN s)
+Bool Text::JSONInt64::Equals(Text::CStringNZ s)
 {
 	return false;
 }
@@ -1207,7 +1207,7 @@ Text::JSONString::JSONString(NN<Text::String> val)
 	this->val = val->Clone();
 }
 
-Text::JSONString::JSONString(Text::CStringNN val)
+Text::JSONString::JSONString(Text::CStringNZ val)
 {
 	this->val = Text::String::New(val);
 }
@@ -1275,7 +1275,7 @@ void Text::JSONString::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS lev
 	this->ToJSONString(sb);
 }
 
-Bool Text::JSONString::Equals(Text::CStringNN s)
+Bool Text::JSONString::Equals(Text::CStringNZ s)
 {
 	return this->val->Equals(s.v, s.leng);
 }
@@ -1328,7 +1328,7 @@ void Text::JSONBool::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level
 	this->ToJSONString(sb);
 }
 
-Bool Text::JSONBool::Equals(Text::CStringNN s)
+Bool Text::JSONBool::Equals(Text::CStringNZ s)
 {
 	if  (this->val)
 		return s.EqualsICase(UTF8STRC("true"));
@@ -1437,7 +1437,7 @@ void Text::JSONObject::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS lev
 	sb->AppendUTF8Char('}');
 }
 
-Bool Text::JSONObject::Equals(Text::CStringNN s)
+Bool Text::JSONObject::Equals(Text::CStringNZ s)
 {
 	///////////////////////////////
 	return false;
@@ -1453,7 +1453,7 @@ void Text::JSONObject::ToString(NN<Text::StringBuilderUTF8> sb)
 	this->ToJSONString(sb);
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectValue(Text::CStringNN name, Optional<Text::JSONBase> val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectValue(Text::CStringNZ name, Optional<Text::JSONBase> val)
 {
 	NN<Text::JSONBase> nnobj;
 	if (val.SetTo(nnobj))
@@ -1469,7 +1469,7 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectValue(Text::CStringNN name, Opti
 	return *this;
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectValueAndRelease(Text::CStringNN name, NN<Text::JSONBase> val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectValueAndRelease(Text::CStringNZ name, NN<Text::JSONBase> val)
 {
 	NN<Text::JSONBase> nnobj;
 	if (this->objVals.PutC(name, val).SetTo(nnobj))
@@ -1479,7 +1479,7 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectValueAndRelease(Text::CStringNN 
 	return *this;
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectInt32(Text::CStringNN name, Int32 val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectInt32(Text::CStringNZ name, Int32 val)
 {
 	NN<Text::JSONBase> obj;
 	if (this->objVals.GetC(name).SetTo(obj))
@@ -1492,7 +1492,7 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectInt32(Text::CStringNN name, Int3
 	return *this;
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectInt64(Text::CStringNN name, Int64 val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectInt64(Text::CStringNZ name, Int64 val)
 {
 	NN<Text::JSONBase> obj;
 	if (this->objVals.GetC(name).SetTo(obj))
@@ -1505,7 +1505,7 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectInt64(Text::CStringNN name, Int6
 	return *this;
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectDouble(Text::CStringNN name, Double val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectDouble(Text::CStringNZ name, Double val)
 {
 	NN<Text::JSONBase> obj;
 	if (this->objVals.GetC(name).SetTo(obj))
@@ -1518,7 +1518,7 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectDouble(Text::CStringNN name, Dou
 	return *this;
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNN name, Text::CStringNN val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNZ name, Text::CStringNZ val)
 {
 	NN<Text::JSONBase> obj;
 	if (this->objVals.GetC(name).SetTo(obj))
@@ -1531,7 +1531,7 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNN name, Tex
 	return *this;
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNN name, Optional<Text::String> val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNZ name, Optional<Text::String> val)
 {
 	NN<Text::JSONBase> obj;
 	if (this->objVals.GetC(name).SetTo(obj))
@@ -1554,7 +1554,7 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNN name, Opt
 	return *this;
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNN name, NN<Text::String> val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNZ name, NN<Text::String> val)
 {
 	NN<Text::JSONBase> obj;
 	if (this->objVals.GetC(name).SetTo(obj))
@@ -1567,7 +1567,7 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectString(Text::CStringNN name, NN<
 	return *this;
 }
 
-NN<Text::JSONObject> Text::JSONObject::SetObjectBool(Text::CStringNN name, Bool val)
+NN<Text::JSONObject> Text::JSONObject::SetObjectBool(Text::CStringNZ name, Bool val)
 {
 	NN<Text::JSONBase> obj;
 	if (this->objVals.GetC(name).SetTo(obj))
@@ -1580,12 +1580,12 @@ NN<Text::JSONObject> Text::JSONObject::SetObjectBool(Text::CStringNN name, Bool 
 	return *this;
 }
 
-Optional<Text::JSONBase> Text::JSONObject::GetObjectValue(Text::CStringNN name)
+Optional<Text::JSONBase> Text::JSONObject::GetObjectValue(Text::CStringNZ name)
 {
 	return this->objVals.GetC(name);
 }
 
-Optional<Text::JSONArray> Text::JSONObject::GetObjectArray(Text::CStringNN name)
+Optional<Text::JSONArray> Text::JSONObject::GetObjectArray(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> o;
 	if (this->GetObjectValue(name).SetTo(o) && o->GetType() == Text::JSONType::Array)
@@ -1593,7 +1593,7 @@ Optional<Text::JSONArray> Text::JSONObject::GetObjectArray(Text::CStringNN name)
 	return nullptr;
 }
 
-Optional<Text::JSONObject> Text::JSONObject::GetObjectObject(Text::CStringNN name)
+Optional<Text::JSONObject> Text::JSONObject::GetObjectObject(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> o;
 	if (this->GetObjectValue(name).SetTo(o) && o->GetType() == Text::JSONType::Object)
@@ -1610,7 +1610,7 @@ void Text::JSONObject::GetObjectNames(NN<Data::ArrayListNN<Text::String>> names)
 	}
 }
 
-Optional<Text::String> Text::JSONObject::GetObjectString(Text::CStringNN name)
+Optional<Text::String> Text::JSONObject::GetObjectString(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj) || baseObj->GetType() != Text::JSONType::String)
@@ -1620,7 +1620,7 @@ Optional<Text::String> Text::JSONObject::GetObjectString(Text::CStringNN name)
 	return NN<Text::JSONString>::ConvertFrom(baseObj)->GetValue();
 }
 
-Optional<Text::String> Text::JSONObject::GetObjectNewString(Text::CStringNN name)
+Optional<Text::String> Text::JSONObject::GetObjectNewString(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj) || baseObj->GetType() != Text::JSONType::String)
@@ -1630,7 +1630,7 @@ Optional<Text::String> Text::JSONObject::GetObjectNewString(Text::CStringNN name
 	return NN<Text::JSONString>::ConvertFrom(baseObj)->GetValue()->Clone();
 }
 
-Double Text::JSONObject::GetObjectDoubleOrNAN(Text::CStringNN name)
+Double Text::JSONObject::GetObjectDoubleOrNAN(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj))
@@ -1640,7 +1640,7 @@ Double Text::JSONObject::GetObjectDoubleOrNAN(Text::CStringNN name)
 	return baseObj->GetAsDoubleOrNAN();
 }
 
-Double Text::JSONObject::GetObjectDoubleOr(Text::CStringNN name, Double v)
+Double Text::JSONObject::GetObjectDoubleOr(Text::CStringNZ name, Double v)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj))
@@ -1650,7 +1650,7 @@ Double Text::JSONObject::GetObjectDoubleOr(Text::CStringNN name, Double v)
 	return baseObj->GetAsDoubleOr(v);
 }
 
-Int32 Text::JSONObject::GetObjectInt32(Text::CStringNN name)
+Int32 Text::JSONObject::GetObjectInt32(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj))
@@ -1660,7 +1660,7 @@ Int32 Text::JSONObject::GetObjectInt32(Text::CStringNN name)
 	return baseObj->GetAsInt32();
 }
 
-Int64 Text::JSONObject::GetObjectInt64(Text::CStringNN name)
+Int64 Text::JSONObject::GetObjectInt64(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj))
@@ -1670,7 +1670,7 @@ Int64 Text::JSONObject::GetObjectInt64(Text::CStringNN name)
 	return baseObj->GetAsInt64();
 }
 
-Bool Text::JSONObject::GetObjectInt64(Text::CStringNN name, OutParam<Int64> v)
+Bool Text::JSONObject::GetObjectInt64(Text::CStringNZ name, OutParam<Int64> v)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj))
@@ -1680,7 +1680,7 @@ Bool Text::JSONObject::GetObjectInt64(Text::CStringNN name, OutParam<Int64> v)
 	return baseObj->GetAsInt64(v);
 }
 
-Bool Text::JSONObject::GetObjectBool(Text::CStringNN name)
+Bool Text::JSONObject::GetObjectBool(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj))
@@ -1690,7 +1690,7 @@ Bool Text::JSONObject::GetObjectBool(Text::CStringNN name)
 	return baseObj->GetAsBool();
 }
 
-Bool Text::JSONObject::GetObjectBool(Text::CStringNN name, OutParam<Bool> v)
+Bool Text::JSONObject::GetObjectBool(Text::CStringNZ name, OutParam<Bool> v)
 {
 	NN<Text::JSONBase> baseObj;
 	if (!this->objVals.GetC(name).SetTo(baseObj))
@@ -1701,7 +1701,7 @@ Bool Text::JSONObject::GetObjectBool(Text::CStringNN name, OutParam<Bool> v)
 	return true;
 }
 
-void Text::JSONObject::RemoveObject(Text::CStringNN name)
+void Text::JSONObject::RemoveObject(Text::CStringNZ name)
 {
 	NN<Text::JSONBase> baseObj;
 	if (this->objVals.RemoveC(name).SetTo(baseObj))
@@ -1794,7 +1794,7 @@ void Text::JSONArray::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS leve
 	sb->AppendUTF8Char(']');
 }
 
-Bool Text::JSONArray::Equals(Text::CStringNN s)
+Bool Text::JSONArray::Equals(Text::CStringNZ s)
 {
 	///////////////////////////////
 	return false;
@@ -1835,7 +1835,7 @@ void Text::JSONArray::AddArrayValue(Optional<Text::JSONBase> val)
 	this->arrVals.Add(val);
 }
 
-NN<Text::JSONArray> Text::JSONArray::AddArrayString(Text::CStringNN val)
+NN<Text::JSONArray> Text::JSONArray::AddArrayString(Text::CStringNZ val)
 {
 	NN<Text::JSONString> str;
 	NEW_CLASSNN(str, Text::JSONString(val));
@@ -1946,7 +1946,7 @@ void Text::JSONNull::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS level
 	sb->AppendC(UTF8STRC("null"));
 }
 
-Bool Text::JSONNull::Equals(Text::CStringNN s)
+Bool Text::JSONNull::Equals(Text::CStringNZ s)
 {
 	return s.Equals(UTF8STRC("null"));
 }
@@ -1961,7 +1961,7 @@ void Text::JSONNull::ToString(NN<Text::StringBuilderUTF8> sb)
 	sb->AppendC(UTF8STRC("null"));
 }
 
-Text::CStringNN Text::JSONTypeGetName(JSONType t)
+Text::CStringZ Text::JSONTypeGetName(JSONType t)
 {
 	switch (t)
 	{

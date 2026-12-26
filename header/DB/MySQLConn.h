@@ -28,7 +28,7 @@ namespace DB
 
 	public:
 		MySQLConn(NN<Text::String> server, NN<Text::String> uid, NN<Text::String> pwd, Optional<Text::String> database, NN<IO::LogTool> log);
-		MySQLConn(Text::CStringNN server, Text::CStringNN uid, Text::CStringNN pwd, Text::CString database, NN<IO::LogTool> log);
+		MySQLConn(Text::CStringNZ server, Text::CStringNZ uid, Text::CStringNZ pwd, Text::CString database, NN<IO::LogTool> log);
 		MySQLConn(const WChar *server, const WChar *uid, const WChar *pwd, const WChar *database, NN<IO::LogTool> log);
 		virtual ~MySQLConn();
 		virtual DB::SQLType GetSQLType() const;
@@ -39,8 +39,8 @@ namespace DB
 		virtual void GetConnName(NN<Text::StringBuilderUTF8> sb);
 		virtual void Close();
 		virtual void Dispose();
-		virtual IntOS ExecuteNonQuery(Text::CStringNN sql);
-		virtual Optional<DBReader> ExecuteReader(Text::CStringNN sql);
+		virtual IntOS ExecuteNonQuery(Text::CStringZ sql);
+		virtual Optional<DBReader> ExecuteReader(Text::CStringZ sql);
 		virtual void CloseReader(NN<DB::DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual Bool IsLastDataError();
@@ -51,7 +51,7 @@ namespace DB
 		virtual void Rollback(NN<DB::DBTransaction> tran);
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
 
 		Bool IsConnError();
 		NN<Text::String> GetConnServer();
@@ -61,7 +61,7 @@ namespace DB
 
 //		static Optional<DBTool> CreateDBTool(const WChar *serverName, const WChar *dbName, const WChar *uid, const WChar *pwd, NN<IO::LogTool> log);
 		static Optional<DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, NN<Text::String> serverName, Optional<Text::String> dbName, NN<Text::String> uid, NN<Text::String> pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4);
-		static Optional<DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNN serverName, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4);
+		static Optional<DBTool> CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverName, Text::CString dbName, Text::CStringNZ uid, Text::CStringNZ pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4);
 //		static Optional<DBTool> CreateDBTool(const WChar *serverName, const WChar *dbName, const WChar *uid, const WChar *pwd, NN<IO::LogTool> log, Text::CString logPrefix);
 	};
 
@@ -80,7 +80,7 @@ namespace DB
 		MySQLReader(IntOS rowChanged, void *result, Int8 tzQhr);
 		virtual ~MySQLReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

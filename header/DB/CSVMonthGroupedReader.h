@@ -15,7 +15,7 @@ namespace DB
 		NN<Text::String> filePart2;
 		NN<Text::String> filePart3;
 		Data::Date currDate;
-		Data::DataArray<Text::CStringNN> tableColNames;
+		Data::DataArray<Text::CStringNZ> tableColNames;
 		UIntOS dateCol;
 		UIntOS dataOfst;
 		UIntOS countLeft;
@@ -32,12 +32,12 @@ namespace DB
 
 		Optional<DB::CSVReader> NextReader();
 	public:
-		CSVMonthGroupedReader(Text::CStringNN filePart1, Text::CStringNN filePart2, Text::CStringNN filePart3, Data::DataArray<Text::CStringNN> tableColNames,
+		CSVMonthGroupedReader(Text::CStringNZ filePart1, Text::CStringNZ filePart2, Text::CStringNZ filePart3, Data::DataArray<Text::CStringNZ> tableColNames,
 			UIntOS dateCol, UIntOS dataOfst, UIntOS maxCount, Optional<Data::QueryConditions> condition, NN<Data::ArrayListNative<UIntOS>> colIndex,
 			Bool noHeader, Int8 tzQhr);
 		virtual ~CSVMonthGroupedReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();
@@ -61,7 +61,7 @@ namespace DB
 		virtual DB::DBUtil::ColType GetColType(UIntOS colIndex, OptOut<UIntOS> colSize);
 		virtual Bool GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef);
 
-		virtual NN<Data::VariItem> GetNewItem(Text::CStringNN name);
+		virtual NN<Data::VariItem> GetNewItem(Text::CStringNZ name);
 	};
 }
 #endif

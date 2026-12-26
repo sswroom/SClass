@@ -84,7 +84,7 @@ namespace Math
 			Math::Coord2DDbl GetDistanceCenter() const;
 
 			static Bool VectorTypeIsPoint(VectorType vecType) { return vecType == VectorType::Point || vecType == VectorType::MultiPoint; }
-			static Text::CStringNN VectorTypeGetName(VectorType vecType);
+			static Text::CStringZ VectorTypeGetName(VectorType vecType);
 		};
 	}
 }

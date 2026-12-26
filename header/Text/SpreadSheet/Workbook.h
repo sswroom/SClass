@@ -84,13 +84,13 @@ namespace Text
 
 			NN<Worksheet> AddWorksheet();
 			NN<Worksheet> AddWorksheet(NN<Text::String> name);
-			NN<Worksheet> AddWorksheet(Text::CStringNN name);
-			NN<Worksheet> InsertWorksheet(UIntOS index, Text::CStringNN name);
+			NN<Worksheet> AddWorksheet(Text::CStringNZ name);
+			NN<Worksheet> InsertWorksheet(UIntOS index, Text::CStringNZ name);
 			UIntOS GetCount() const;
 			Optional<Worksheet> GetItem(UIntOS index) const;
 			Data::ArrayIterator<NN<Worksheet>> Iterator() const;
 			void RemoveAt(UIntOS index);
-			Optional<Worksheet> GetWorksheetByName(Text::CStringNN name);
+			Optional<Worksheet> GetWorksheetByName(Text::CStringNZ name);
 
 			UIntOS GetFontCount() const;
 			NN<WorkbookFont> GetFontNoCheckc(UIntOS index) const;

@@ -20,7 +20,7 @@ namespace Math
 		Bool reverseAxis;
 		Bool no3D;
 
-		void SetLastError(Text::CStringNN lastError);
+		void SetLastError(Text::CStringNZ lastError);
 		static void AppendPoint(NN<Text::StringBuilderUTF8> sb, NN<Math::Geometry::Point> pt, Bool reverseAxis, Bool no3D);
 		static void AppendLineString(NN<Text::StringBuilderUTF8> sb, NN<Math::Geometry::LineString> pl, Bool reverseAxis, Bool no3D);
 		static void AppendPolygon(NN<Text::StringBuilderUTF8> sb, NN<Math::Geometry::Polygon> pg, Bool reverseAxis, Bool no3D);
@@ -36,7 +36,7 @@ namespace Math
 		WKTWriter();
 		virtual ~WKTWriter();
 
-		virtual Text::CStringNN GetWriterName() const;
+		virtual Text::CStringZ GetWriterName() const;
 		virtual Bool ToText(NN<Text::StringBuilderUTF8> sb, NN<const Math::Geometry::Vector2D> vec);
 		virtual Optional<Text::String> GetLastError();
 

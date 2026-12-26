@@ -34,7 +34,7 @@ namespace Net
 		Sync::Mutex mut;
 		Int32 lastError;
 	public:
-		SSHConn(NN<Net::SocketFactory> sockf, Text::CStringNN host, UInt16 port, Data::Duration timeout);
+		SSHConn(NN<Net::SocketFactory> sockf, Text::CStringNZ host, UInt16 port, Data::Duration timeout);
 		~SSHConn();
 
 		Bool IsError() const;
@@ -45,9 +45,9 @@ namespace Net
 		Bool GetHostKeySHA1(UnsafeArray<UInt8> buff); //20 bytes
 		UnsafeArrayOpt<const UTF8Char> GetBanner();
 		UnsafeArrayOpt<const UTF8Char> GetActiveAlgorithm(SSHMethodType method);
-		Bool GetAuthMethods(Text::CStringNN userName, NN<Data::ArrayListStringNN> authMeth);
-		Bool AuthPassword(Text::CStringNN userName, Text::CStringNN password);
-		Optional<SSHTCPChannel> RemoteConnect(Optional<Socket> sourceSoc, Text::CStringNN remoteHost, UInt16 remotePort);
+		Bool GetAuthMethods(Text::CStringNZ userName, NN<Data::ArrayListStringNN> authMeth);
+		Bool AuthPassword(Text::CStringNZ userName, Text::CStringNZ password);
+		Optional<SSHTCPChannel> RemoteConnect(Optional<Socket> sourceSoc, Text::CStringZ remoteHost, UInt16 remotePort);
 		Bool ChannelTryRead(NN<SSHChannelHandle> channel, UnsafeArray<UInt8> buff, UIntOS maxSize, OutParam<UIntOS> size);
 		UIntOS ChannelWrite(NN<SSHChannelHandle> channel, UnsafeArray<const UInt8> buff, UIntOS size);
 		void ChannelClose(NN<SSHChannelHandle> channel);

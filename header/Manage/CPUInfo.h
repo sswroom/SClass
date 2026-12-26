@@ -40,10 +40,10 @@ namespace Manage
 		Bool GetCPUTurboRatio(OutParam<Int32> ratio);
 		Bool GetCPUTCC(OutParam<Double> temp);
 
-		static Text::CStringNN GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand, UInt8 descType);
-		static Text::CStringNN GetFeatureShortName(UIntOS index);
-		static Text::CStringNN GetFeatureName(UIntOS index);
-		static Text::CStringNN GetFeatureDesc(UIntOS index);
+		static Text::CStringZ GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand, UInt8 descType);
+		static Text::CStringZ GetFeatureShortName(UIntOS index);
+		static Text::CStringZ GetFeatureName(UIntOS index);
+		static Text::CStringZ GetFeatureDesc(UIntOS index);
 		static void AppendNameInfo10(UInt32 ecxv, UInt32 edxv, NN<Text::StringBuilderUTF8> sb);
 		static void AppendNameInfo11(UInt32 ecxv, UInt32 edxv, NN<Text::StringBuilderUTF8> sb);
 	};

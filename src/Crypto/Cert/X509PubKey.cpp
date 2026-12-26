@@ -8,7 +8,7 @@ Crypto::Cert::X509PubKey::X509PubKey(NN<Text::String> sourceName, Data::ByteArra
 
 }
 
-Crypto::Cert::X509PubKey::X509PubKey(Text::CStringNN sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
+Crypto::Cert::X509PubKey::X509PubKey(Text::CStringNZ sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
 {
 
 }
@@ -122,7 +122,7 @@ NN<Crypto::Cert::X509PubKey> Crypto::Cert::X509PubKey::CreateFromKeyBuff(KeyType
 	Net::ASN1PDUBuilder keyPDU;
 	keyPDU.BeginSequence();
 	keyPDU.BeginSequence();
-	Text::CStringNN oidStr = KeyTypeGetOID(keyType);
+	Text::CStringZ oidStr = KeyTypeGetOID(keyType);
 	keyPDU.AppendOIDString(oidStr);
 	if (keyType == KeyType::RSAPublic)
 	{

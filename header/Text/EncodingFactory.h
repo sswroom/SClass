@@ -23,7 +23,7 @@ namespace Text
 		EncodingFactory();
 		~EncodingFactory();
 		
-		UInt32 GetCodePage(Text::CStringNN shortName);
+		UInt32 GetCodePage(Text::CStringNZ shortName);
 
 		static UnsafeArray<UTF8Char> GetName(UnsafeArray<UTF8Char> buff, UInt32 codePage);
 		static UnsafeArray<UTF8Char> GetInternetName(UnsafeArray<UTF8Char> buff, UInt32 codePage);

@@ -27,6 +27,6 @@ namespace Media
 		virtual NN<Media::StaticImage> CreateSubImage(Math::RectArea<IntOS> area) const = 0;
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb) const = 0;
 	};
-	Text::CStringNN ImageTypeGetName(ImageType imgType);
+	Text::CStringZ ImageTypeGetName(ImageType imgType);
 }
 #endif

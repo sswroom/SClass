@@ -44,8 +44,8 @@ namespace Net
 		virtual Bool IsError() const = 0;
 
 		virtual Bool IsDown() const;
-		virtual Bool Connect(Text::CStringNN url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders) = 0;
-		virtual void AddHeaderC(Text::CStringNN name, Text::CString value) = 0;
+		virtual Bool Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders) = 0;
+		virtual void AddHeaderC(Text::CStringNZ name, Text::CStringOptNZ value) = 0;
 		virtual void EndRequest(OptOut<Double> timeReq, OptOut<Double> timeResp) = 0;
 		virtual void SetTimeout(Data::Duration timeout) = 0;
 		virtual IO::StreamType GetStreamType() const;
@@ -55,19 +55,19 @@ namespace Net
 		virtual Optional<const Data::ReadingListNN<Crypto::Cert::Certificate>> GetServerCerts() = 0;
 
 		Bool FormBegin();
-		Bool FormAdd(Text::CStringNN name, Text::CString value);
-		void AddTimeHeader(Text::CStringNN name, NN<Data::DateTime> dt);
-		void AddTimeHeader(Text::CStringNN name, Data::Timestamp ts);
-		void AddContentType(Text::CStringNN contType);
+		Bool FormAdd(Text::CStringNZ name, Text::CString value);
+		void AddTimeHeader(Text::CStringNZ name, NN<Data::DateTime> dt);
+		void AddTimeHeader(Text::CStringNZ name, Data::Timestamp ts);
+		void AddContentType(Text::CStringNZ contType);
 		void AddContentLength(UInt64 leng);
-		Bool WriteContent(Text::CStringNN contType, Text::CStringNN content);
+		Bool WriteContent(Text::CStringNZ contType, Text::CStringNZ content);
 
-		void ForceHostName(Text::CStringNN hostName);
+		void ForceHostName(Text::CStringNZ hostName);
 		UIntOS GetRespHeaderCnt() const;
 		UnsafeArrayOpt<UTF8Char> GetRespHeader(UIntOS index, UnsafeArray<UTF8Char> buff);
-		UnsafeArrayOpt<UTF8Char> GetRespHeader(Text::CStringNN name, UnsafeArray<UTF8Char> valueBuff);
-		Bool GetRespHeader(Text::CStringNN name, NN<Text::StringBuilderUTF8> sb);
-		Text::CString GetRespHeader(Text::CStringNN name);
+		UnsafeArrayOpt<UTF8Char> GetRespHeader(Text::CStringNZ name, UnsafeArray<UTF8Char> valueBuff);
+		Bool GetRespHeader(Text::CStringNZ name, NN<Text::StringBuilderUTF8> sb);
+		Text::CStringOptNZ GetRespHeader(Text::CStringNZ name);
 		Optional<Text::String> GetRespHeader(UIntOS index) const;
 		Data::ArrayIterator<NN<Text::String>> RespHeaderIterator() const;
 		UInt64 GetContentLength();
@@ -76,8 +76,8 @@ namespace Net
 		Bool GetLastModified(NN<Data::DateTime> dt);
 		Bool GetLastModified(OutParam<Data::Timestamp> ts);
 		Bool GetServerDate(NN<Data::DateTime> dt);
-		Text::CString GetTransferEncoding();
-		Text::CString GetContentType();
+		Text::CStringOptNZ GetTransferEncoding();
+		Text::CStringOptNZ GetContentType();
 
 		Optional<Text::String> GetURL();
 		Net::WebStatus::StatusCode GetRespStatus();
@@ -89,15 +89,15 @@ namespace Net
 		Bool ReadAllContent(NN<IO::Stream> outStm, UIntOS buffSize, UInt64 maxSize);
 		Bool ReadAllContent(NN<Text::StringBuilderUTF8> sb, UIntOS buffSize, UInt64 maxSize);
 
-		static void ParseDateStr(NN<Data::DateTime> dt, Text::CStringNN dateStr);
-		static Data::Timestamp ParseDateStr(Text::CStringNN dateStr);
+		static void ParseDateStr(NN<Data::DateTime> dt, Text::CStringNZ dateStr);
+		static Data::Timestamp ParseDateStr(Text::CStringNZ dateStr);
 		static NN<Net::HTTPClient> CreateClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CString userAgent, Bool kaConn, Bool isSecure);
-		static NN<Net::HTTPClient> CreateConnect(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Net::WebUtil::RequestMethod method, Bool kaConn);
-		static NN<Net::HTTPClient> CreateGet(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Bool kaConn);
-		static Bool IsHTTPURL(Text::CStringNN url);
+		static NN<Net::HTTPClient> CreateConnect(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, Net::WebUtil::RequestMethod method, Bool kaConn);
+		static NN<Net::HTTPClient> CreateGet(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, Bool kaConn);
+		static Bool IsHTTPURL(Text::CStringNZ url);
 		static void PrepareSSL(Optional<Net::SSLEngine> ssl);
-		static Bool LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, NN<IO::Stream> stm, UInt64 maxSize);
-		static Bool LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, NN<Text::StringBuilderUTF8> sb, UInt64 maxSize);
+		static Bool LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, NN<IO::Stream> stm, UInt64 maxSize);
+		static Bool LoadContent(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, NN<Text::StringBuilderUTF8> sb, UInt64 maxSize);
 	};
 }
 #endif

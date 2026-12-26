@@ -16,15 +16,15 @@ namespace Data
 
 		virtual T Put(Optional<Text::String> key, T val);
 		T PutNN(NN<Text::String> key, T val);
-		T Put(Text::CStringNN key, T val);
+		T Put(Text::CStringNZ key, T val);
 		virtual T Get(Optional<Text::String> key) const;
 		T GetNN(NN<Text::String> key) const;
-		T Get(Text::CStringNN key) const;
+		T Get(Text::CStringNZ key) const;
 		virtual T Remove(Optional<Text::String> key);
 		T RemoveNN(NN<Text::String> key);
-		T Remove(Text::CStringNN key);
-		IntOS GetIndexC(Text::CStringNN key) const;
-		Bool ContainsKeyC(Text::CStringNN key) const;
+		T Remove(Text::CStringNZ key);
+		IntOS GetIndexC(Text::CStringNZ key) const;
+		Bool ContainsKeyC(Text::CStringNZ key) const;
 		virtual Optional<Text::String> GetKey(UIntOS index) const;
 		virtual void Clear();
 		virtual NN<StringMapNative<T>> Clone() const;
@@ -95,7 +95,7 @@ namespace Data
 		}
 	}
 
-	template <class T> T StringMapNative<T>::Put(Text::CStringNN key, T val)
+	template <class T> T StringMapNative<T>::Put(Text::CStringNZ key, T val)
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
@@ -141,7 +141,7 @@ namespace Data
 		}
 	}
 
-	template <class T> T StringMapNative<T>::Get(Text::CStringNN key) const
+	template <class T> T StringMapNative<T>::Get(Text::CStringNZ key) const
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
@@ -189,7 +189,7 @@ namespace Data
 		}
 	}
 
-	template <class T> T StringMapNative<T>::Remove(Text::CStringNN key)
+	template <class T> T StringMapNative<T>::Remove(Text::CStringNZ key)
 	{
 		NN<Text::String> s;
 		IntOS i;
@@ -211,14 +211,14 @@ namespace Data
 		return this->keys->GetItem(index);
 	}
 
-	template <class T> IntOS StringMapNative<T>::GetIndexC(Text::CStringNN key) const
+	template <class T> IntOS StringMapNative<T>::GetIndexC(Text::CStringNZ key) const
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
 		return i;
 	}
 	
-	template <class T> Bool StringMapNative<T>::ContainsKeyC(Text::CStringNN key) const
+	template <class T> Bool StringMapNative<T>::ContainsKeyC(Text::CStringNZ key) const
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);

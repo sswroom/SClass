@@ -59,7 +59,7 @@ namespace Math
 		typedef struct
 		{
 			EarthEllipsoidType eet;
-			Text::CStringNN name;
+			Text::CStringZ name;
 			Int32 year;
 			Double semiMajorAxis;
 			Double inverseFlattening;
@@ -92,7 +92,7 @@ namespace Math
 		Double CalRadiusAtLat(Double lat) const { return CalRadiusAtRLat(lat * Math::PI / 180.0); }
 		Double CalRadiusAtRLat(Double rlat) const { Double ec = Math_Cos(rlat) * this->eccentricity; return this->semiMajorAxis / Math_Sqrt(1.0 - ec * ec); }
 		Bool Equals(NN<const EarthEllipsoid> ellipsoid) const { return ellipsoid->semiMajorAxis == this->semiMajorAxis && ellipsoid->inverseFlattening == this->inverseFlattening; }
-		Text::CStringNN GetName() const;
+		Text::CStringZ GetName() const;
 		void ToString(NN<Text::StringBuilderUTF8> sb) const;
 
 		void operator=(const EarthEllipsoid &ellipsoid);

@@ -913,7 +913,7 @@ UInt8x16 Crypto::Encrypt::BlockCipher::GhashUpdateSIMD(UInt8x16 hash, UInt8x16 h
 	return hash;
 }
 
-Text::CStringNN Crypto::Encrypt::ChainModeGetName(ChainMode cm)
+Text::CStringZ Crypto::Encrypt::ChainModeGetName(ChainMode cm)
 {
 	switch (cm)
 	{
@@ -936,7 +936,7 @@ Text::CStringNN Crypto::Encrypt::ChainModeGetName(ChainMode cm)
 	}
 }
 
-Text::CStringNN Crypto::Encrypt::PaddingModeGetName(PaddingMode pad)
+Text::CStringZ Crypto::Encrypt::PaddingModeGetName(PaddingMode pad)
 {
 	switch (pad)
 	{

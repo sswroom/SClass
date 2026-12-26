@@ -8,7 +8,7 @@ UTF32Char Text::CangjieData::cangjieCodeMap[27] = {
 	0x5C71, 0x5973, 0x7530, 0x96E3, 0x535C, 0x005A, 0
 };
 
-Text::CangjieData::CangjieData(Text::CStringNN sourceName) : IO::ParsedObject(sourceName)
+Text::CangjieData::CangjieData(Text::CStringNZ sourceName) : IO::ParsedObject(sourceName)
 {
 	this->usedCharCount = 0;
 	this->cangjieData = MemAllocArr(UInt8, 0x110000 * 5);

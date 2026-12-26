@@ -22,7 +22,7 @@ namespace DB
 			virtual ~SQLInsertCommand();
 
 			virtual CommandType GetCommandType() const;
-			void AddColumn(Text::CStringNN columnName);
+			void AddColumn(Text::CStringNZ columnName);
 			void AddRow(NN<Data::ArrayListNN<SQLValue>> row);
 			NN<SQLObjectPath> GetObjectPath() const;
 			UIntOS GetColumnCount() const;

@@ -19,7 +19,7 @@ struct Net::SSHConn::ClassData
 	Bool blocking;
 };
 
-Net::SSHConn::SSHConn(NN<Net::SocketFactory> sockf, Text::CStringNN host, UInt16 port, Data::Duration timeout)
+Net::SSHConn::SSHConn(NN<Net::SocketFactory> sockf, Text::CStringNZ host, UInt16 port, Data::Duration timeout)
 {
 	this->sockf = sockf;
 	this->clsData = MemAllocNN(ClassData);
@@ -114,7 +114,7 @@ UnsafeArrayOpt<const UTF8Char> Net::SSHConn::GetActiveAlgorithm(SSHMethodType me
 	return (const UTF8Char*)libssh2_session_methods(this->clsData->session, (int)method);
 }
 
-Bool Net::SSHConn::GetAuthMethods(Text::CStringNN userName, NN<Data::ArrayListStringNN> authMeth)
+Bool Net::SSHConn::GetAuthMethods(Text::CStringNZ userName, NN<Data::ArrayListStringNN> authMeth)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	const Char *userauthlist = libssh2_userauth_list(this->clsData->session, (const Char*)userName.v.Ptr(), (unsigned int)userName.leng);
@@ -123,7 +123,7 @@ Bool Net::SSHConn::GetAuthMethods(Text::CStringNN userName, NN<Data::ArrayListSt
 #if defined(VERBOSE)
 		printf("SSHConn: User auth list for %s = %s\r\n", userName.v, userauthlist);
 #endif
-		Text::StringTool::SplitAsNewString(Text::CStringNN::FromPtr((const UTF8Char*)userauthlist), ',', authMeth);
+		Text::StringTool::SplitAsNewString(Text::CStringZ::FromPtr((const UTF8Char*)userauthlist), ',', authMeth);
 		return true;
 	}
 	this->lastError = libssh2_session_last_errno(this->clsData->session);
@@ -133,7 +133,7 @@ Bool Net::SSHConn::GetAuthMethods(Text::CStringNN userName, NN<Data::ArrayListSt
 	return false;
 }
 
-Bool Net::SSHConn::AuthPassword(Text::CStringNN userName, Text::CStringNN password)
+Bool Net::SSHConn::AuthPassword(Text::CStringNZ userName, Text::CStringNZ password)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	int err = libssh2_userauth_password_ex(this->clsData->session, (const Char*)userName.v.Ptr(), (unsigned int)userName.leng, (const Char*)password.v.Ptr(), (unsigned int)password.leng, 0);
@@ -149,7 +149,7 @@ Bool Net::SSHConn::AuthPassword(Text::CStringNN userName, Text::CStringNN passwo
 	return false;
 }
 
-Optional<Net::SSHTCPChannel> Net::SSHConn::RemoteConnect(Optional<Socket> sourceSoc, Text::CStringNN remoteHost, UInt16 remotePort)
+Optional<Net::SSHTCPChannel> Net::SSHConn::RemoteConnect(Optional<Socket> sourceSoc, Text::CStringZ remoteHost, UInt16 remotePort)
 {
 	LIBSSH2_CHANNEL *channel;
 	Sync::MutexUsage mutUsage(this->mut);

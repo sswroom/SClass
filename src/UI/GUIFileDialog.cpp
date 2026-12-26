@@ -45,7 +45,7 @@ UI::GUIFileDialog::~GUIFileDialog()
 	this->ClearFileNames();
 }
 
-void UI::GUIFileDialog::AddFilter(Text::CStringNN pattern, Text::CStringNN name)
+void UI::GUIFileDialog::AddFilter(Text::CStringNZ pattern, Text::CStringNZ name)
 {
 	this->patterns.Add(Text::String::New(pattern));
 	this->names.Add(Text::String::New(name));

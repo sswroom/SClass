@@ -528,7 +528,7 @@ void DB::ODBCConn::Dispose()
 	delete this;
 }
 
-IntOS DB::ODBCConn::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::ODBCConn::ExecuteNonQuery(Text::CStringZ sql)
 {
 	if (this->connHand == 0)
 	{
@@ -639,7 +639,7 @@ IntOS DB::ODBCConn::ExecuteNonQuery(Text::CStringNN sql)
 	return rowCnt;
 }*/
 
-Optional<DB::DBReader> DB::ODBCConn::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::ODBCConn::ExecuteReader(Text::CStringZ sql)
 {
 	if (this->connHand == 0)
 	{
@@ -1075,7 +1075,7 @@ UIntOS DB::ODBCConn::QueryTableNames(Text::CString schemaName, NN<Data::ArrayLis
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> DB::ODBCConn::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::ODBCConn::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -1111,14 +1111,14 @@ Optional<DB::DBReader> DB::ODBCConn::QueryTableData(Text::CString schemaName, Te
 		}
 	}
 	sb.AppendC(UTF8STRC(" from "));
-	Text::CStringNN nnschemaName;
+	Text::CStringZ nnschemaName;
 	if (schemaName.SetTo(nnschemaName) && schemaName.leng > 0 && DB::DBUtil::HasSchema(this->sqlType))
 	{
 		sptr = DB::DBUtil::SDBColUTF8(sbuff, nnschemaName.v, this->sqlType);
 		sb.AppendP(sbuff, sptr);
 		sb.AppendUTF8Char('.');
 	}
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, tableName.v, this->sqlType);
+	sptr = DB::DBUtil::SDBCol(sbuff, tableName, this->sqlType);
 	sb.AppendP(sbuff, sptr);
 	NN<Data::QueryConditions> nncondition;
 	if (condition.SetTo(nncondition))
@@ -1422,7 +1422,7 @@ DB::ODBCReader::~ODBCReader()
 	MemFreeArr(this->colDatas);
 }
 
-Text::CStringNN DB::ODBCReader::GetClassName() const
+Text::CStringZ DB::ODBCReader::GetClassName() const
 {
 	return CSTR("ODBCReader");
 }

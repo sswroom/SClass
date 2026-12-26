@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "Manage/CPUVendor.h"
 
-Text::CStringNN Manage::CPUVendor::GetBrandName(CPU_BRAND brand)
+Text::CStringZ Manage::CPUVendor::GetBrandName(CPU_BRAND brand)
 {
 	switch (brand)
 	{

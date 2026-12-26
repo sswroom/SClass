@@ -434,7 +434,7 @@ NN<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::AddWorksheet(NN<Te
 	return ws;
 }
 
-NN<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::AddWorksheet(Text::CStringNN name)
+NN<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::AddWorksheet(Text::CStringNZ name)
 {
 	NN<Text::SpreadSheet::Worksheet> ws;
 	NEW_CLASSNN(ws, Text::SpreadSheet::Worksheet(name));
@@ -442,7 +442,7 @@ NN<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::AddWorksheet(Text:
 	return ws;
 }
 
-NN<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::InsertWorksheet(UIntOS index, Text::CStringNN name)
+NN<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::InsertWorksheet(UIntOS index, Text::CStringNZ name)
 {
 	NN<Text::SpreadSheet::Worksheet> ws;
 	NEW_CLASSNN(ws, Text::SpreadSheet::Worksheet(name));
@@ -470,7 +470,7 @@ void Text::SpreadSheet::Workbook::RemoveAt(UIntOS index)
 	this->sheets.RemoveAt(index).Delete();
 }
 
-Optional<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::GetWorksheetByName(Text::CStringNN name)
+Optional<Text::SpreadSheet::Worksheet> Text::SpreadSheet::Workbook::GetWorksheetByName(Text::CStringNZ name)
 {
 	Data::ArrayIterator<NN<Worksheet>> it = this->sheets.Iterator();
 	NN<Worksheet> sheet;

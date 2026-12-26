@@ -763,12 +763,12 @@ UIntOS Map::SHPData::QueryTableNames(Text::CString schemaName, NN<Data::ArrayLis
 	return dbf->QueryTableNames(schemaName, names);
 }
 
-//Optional<DB::DBReader> Map::SHPData::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+//Optional<DB::DBReader> Map::SHPData::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 //{
 //	return this->dbf->QueryTableData(schemaName, tableName, columNames, ofst, maxCnt, ordering, condition);
 //}
 
-Optional<DB::TableDef> Map::SHPData::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::SHPData::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::TableDef> tab;
 	NEW_CLASSNN(tab, DB::TableDef(schemaName, tableName));

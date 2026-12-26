@@ -25,7 +25,7 @@ namespace Media
 		void Init(UIntOS inputCh, UIntOS inputLev, UIntOS outputCh, DataFormat fmt);
 	public:
 		LUT(UIntOS inputCh, UIntOS inputLev, UIntOS outputCh, DataFormat fmt, NN<Text::String> sourceName);
-		LUT(UIntOS inputCh, UIntOS inputLev, UIntOS outputCh, DataFormat fmt, Text::CStringNN sourceName);
+		LUT(UIntOS inputCh, UIntOS inputLev, UIntOS outputCh, DataFormat fmt, Text::CStringNZ sourceName);
 		virtual ~LUT();
 
 		virtual IO::ParserType GetParserType() const;

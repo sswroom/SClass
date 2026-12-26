@@ -117,7 +117,7 @@ namespace Net
 
 		NN<Crypto::Cert::CertStore> GetTrustStore();
 		static UIntOS GetRSAKeyLength();
-		static Text::CStringNN ErrorTypeGetName(ErrorType err);
+		static Text::CStringZ ErrorTypeGetName(ErrorType err);
 	};
 }
 #endif

@@ -23,7 +23,7 @@
 #include <stdio.h>
 //#define VERBOSE
 
-static PangoLayout *GTKDrawEngine_CreateTextLayout(cairo_t *cr, NN<Media::GTKDrawFont> font, Text::CStringNN str)
+static PangoLayout *GTKDrawEngine_CreateTextLayout(cairo_t *cr, NN<Media::GTKDrawFont> font, Text::CStringNZ str)
 {
 	if (str.leng > G_MAXINT || !g_utf8_validate((const Char*)str.v.Ptr(), (gssize)str.leng, 0))
 	{
@@ -316,7 +316,7 @@ void Media::GTKDrawEngine::EndColorSess(NN<Media::ColorSess> colorSess)
 	this->iab.EndColorSess(colorSess);
 }
 
-Media::GTKDrawFont::GTKDrawFont(Text::CStringNN fontName, Double fontHeight, Media::DrawEngine::DrawFontStyle drawFontStyle)
+Media::GTKDrawFont::GTKDrawFont(Text::CStringNZ fontName, Double fontHeight, Media::DrawEngine::DrawFontStyle drawFontStyle)
 {
 	if (fontName.leng == 0)
 	{
@@ -747,7 +747,7 @@ Bool Media::GTKDrawImage::DrawString(Math::Coord2DDbl tl, NN<Text::String> str, 
 	return DrawString(tl, str->ToCString(), f, b);
 }
 
-Bool Media::GTKDrawImage::DrawString(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b)
+Bool Media::GTKDrawImage::DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b)
 {
 	NN<GTKDrawFont> font = NN<GTKDrawFont>::ConvertFrom(f);
 	NN<GTKDrawBrush> brush = NN<GTKDrawBrush>::ConvertFrom(b);
@@ -766,7 +766,7 @@ Bool Media::GTKDrawImage::DrawStringRot(Math::Coord2DDbl center, NN<Text::String
 	return DrawStringRot(center, str->ToCString(), f, b, angleDegree);
 }
 
-Bool Media::GTKDrawImage::DrawStringRot(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree)
+Bool Media::GTKDrawImage::DrawStringRot(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree)
 {
 	NN<GTKDrawFont> font = NN<GTKDrawFont>::ConvertFrom(f);
 	NN<GTKDrawBrush> brush = NN<GTKDrawBrush>::ConvertFrom(b);
@@ -790,7 +790,7 @@ Bool Media::GTKDrawImage::DrawStringB(Math::Coord2DDbl tl, NN<Text::String> str,
 	return DrawStringB(tl, str->ToCString(), f, b, buffSize);
 }
 
-Bool Media::GTKDrawImage::DrawStringB(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
+Bool Media::GTKDrawImage::DrawStringB(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
 {
 	IntOS px = Double2IntOS(tl.x);
 	IntOS py = Double2IntOS(tl.y);
@@ -934,7 +934,7 @@ Bool Media::GTKDrawImage::DrawStringRotB(Math::Coord2DDbl center, NN<Text::Strin
 	return DrawStringRotB(center, str->ToCString(), f, b, angleDegree, buffSize);
 }
 
-Bool Media::GTKDrawImage::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree, UIntOS buffSize)
+Bool Media::GTKDrawImage::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegree, UIntOS buffSize)
 {
 	printf("GTK: Draw StringRotBUTF8 (Not support)\r\n");
 	return false;
@@ -1400,14 +1400,14 @@ NN<Media::DrawBrush> Media::GTKDrawImage::NewBrushARGB(UInt32 color)
 	return b;
 }
 
-NN<Media::DrawFont> Media::GTKDrawImage::NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::GTKDrawImage::NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<Media::GTKDrawFont> f;
 	NEW_CLASSNN(f, Media::GTKDrawFont(name, ptSize * this->info.hdpi / 72.0, fontStyle));
 	return f;
 }
 
-NN<Media::DrawFont> Media::GTKDrawImage::NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::GTKDrawImage::NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<Media::GTKDrawFont> f;
 	NEW_CLASSNN(f, Media::GTKDrawFont(name, pxSize, fontStyle));
@@ -1443,7 +1443,7 @@ void Media::GTKDrawImage::DelFont(NN<DrawFont> f)
 	font.Delete();
 }
 
-Math::Size2DDbl Media::GTKDrawImage::GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt)
+Math::Size2DDbl Media::GTKDrawImage::GetTextSize(NN<DrawFont> fnt, Text::CStringNZ txt)
 {
 	NN<GTKDrawFont> font = NN<GTKDrawFont>::ConvertFrom(fnt);
 	PangoLayout *layout = GTKDrawEngine_CreateTextLayout((cairo_t*)this->cr, font, txt);

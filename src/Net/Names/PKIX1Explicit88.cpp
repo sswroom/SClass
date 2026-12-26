@@ -6,7 +6,7 @@
 #include "Net/Names/PKIX1Implicit88.h"
 #include "Net/Names/RFC2459.h"
 
-void Net::Names::PKIX1Explicit88::AddAttributeTypeAndValue(NN<ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKIX1Explicit88::AddAttributeTypeAndValue(NN<ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, AttributeTypeAndValueCont);
 }
@@ -17,7 +17,7 @@ void Net::Names::PKIX1Explicit88::AttributeTypeAndValueCont(NN<ASN1Names> names)
 	names->NextValue(CSTR("value"));
 }
 
-void Net::Names::PKIX1Explicit88::AddName(NN<ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKIX1Explicit88::AddName(NN<ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, RDNSequenceCont);
 }
@@ -54,7 +54,7 @@ void Net::Names::PKIX1Explicit88::CertificateCont(NN<ASN1Names> names)
 	names->TypeIs(Net::ASN1Util::IT_BIT_STRING)->NextValue(CSTR("signature"));
 }
 
-void Net::Names::PKIX1Explicit88::AddTBSCertificate(NN<ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKIX1Explicit88::AddTBSCertificate(NN<ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, TBSCertificateCont);
 }
@@ -75,11 +75,11 @@ void Net::Names::PKIX1Explicit88::TBSCertificateCont(NN<ASN1Names> names)
 
 void Net::Names::PKIX1Explicit88::Version(NN<ASN1Names> names)
 {
-	static Text::CStringNN Version[] = {CSTR("v1"), CSTR("v2"), CSTR("v3")};
+	static Text::CStringZ Version[] = {CSTR("v1"), CSTR("v2"), CSTR("v3")};
 	names->TypeIs(Net::ASN1Util::IT_INTEGER)->Enum(CSTR("Version"), Version, 3);
 }
 
-void Net::Names::PKIX1Explicit88::AddValidity(NN<ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKIX1Explicit88::AddValidity(NN<ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, ValidityCont);
 }
@@ -90,7 +90,7 @@ void Net::Names::PKIX1Explicit88::ValidityCont(NN<ASN1Names> names)
 	names->TypeIsTime()->NextValue(CSTR("notAfter"));
 }
 
-void Net::Names::PKIX1Explicit88::AddSubjectPublicKeyInfo(NN<ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKIX1Explicit88::AddSubjectPublicKeyInfo(NN<ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, SubjectPublicKeyInfoCont);
 }
@@ -102,7 +102,7 @@ void Net::Names::PKIX1Explicit88::SubjectPublicKeyInfoCont(NN<ASN1Names> names)
 	names->TypeIs(Net::ASN1Util::IT_BIT_STRING)->NextValue(CSTR("subjectPublicKey"));
 }
 
-void Net::Names::PKIX1Explicit88::AddExtensions(NN<ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKIX1Explicit88::AddExtensions(NN<ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, ExtensionsCont);
 }
@@ -146,7 +146,7 @@ void Net::Names::PKIX1Explicit88::CertificateListCont(NN<ASN1Names> names)
 	names->TypeIs(Net::ASN1Util::IT_BIT_STRING)->NextValue(CSTR("signature"));
 }
 
-void Net::Names::PKIX1Explicit88::AddTBSCertList(NN<ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKIX1Explicit88::AddTBSCertList(NN<ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, TBSCertListCont);
 }
@@ -174,7 +174,7 @@ void Net::Names::PKIX1Explicit88::RevokedCertificateCont(NN<ASN1Names> names)
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(CSTR("crlEntryExtensions"), ExtensionsCont);
 }
 
-void Net::Names::PKIX1Explicit88::AddAlgorithmIdentifier(NN<ASN1Names> names, Text::CStringNN name)
+void Net::Names::PKIX1Explicit88::AddAlgorithmIdentifier(NN<ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, AlgorithmIdentifierCont);
 }

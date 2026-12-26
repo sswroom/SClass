@@ -361,7 +361,7 @@ Bool Manage::CPUInfo::GetInfoValue(UIntOS index, NN<Text::StringBuilderUTF8> sb)
 			UInt8 buff[16];
 			IntOS i;
 			Bool firstFound;
-			Text::CStringNN cstr;
+			Text::CStringZ cstr;
 			X86Util_cpuid(cpuInfo, 2);
 			*(Int32*)&buff[0] = cpuInfo[0];
 			*(Int32*)&buff[4] = cpuInfo[3];
@@ -398,7 +398,7 @@ UIntOS Manage::CPUInfo::GetCacheInfoList(NN<Data::ArrayListArr<const UTF8Char>> 
 	UInt8 buff[16];
 	IntOS i;
 	UIntOS retCnt = 0;
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	Int32 cpuInfo[4];
 	X86Util_cpuid(cpuInfo, 2);
 	*(Int32*)&buff[0] = cpuInfo[0];
@@ -609,7 +609,7 @@ Bool Manage::CPUInfo::GetCPUTCC(OutParam<Double> temp)
 }
 #endif
 
-Text::CStringNN Manage::CPUInfo::GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand, UInt8 descType)
+Text::CStringZ Manage::CPUInfo::GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand, UInt8 descType)
 {
 	if (brand == Manage::CPUVendor::CB_INTEL)
 	{
@@ -828,9 +828,9 @@ Text::CStringNN Manage::CPUInfo::GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureShortName(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureShortName(UIntOS index)
 {
-	static Text::CStringNN shortNames[64] = {
+	static Text::CStringZ shortNames[64] = {
 		CSTR("FPU"),
 		CSTR("VME"),
 		CSTR("DE"),
@@ -908,9 +908,9 @@ Text::CStringNN Manage::CPUInfo::GetFeatureShortName(UIntOS index)
 	return shortNames[index];
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureName(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureName(UIntOS index)
 {
-	static Text::CStringNN names[64] = {
+	static Text::CStringZ names[64] = {
 		CSTR("Floating Point Unit On-Chip"),
 		CSTR("Virtual 8086 Mode Enhancements"),
 		CSTR("Debugging Extensions"),
@@ -988,9 +988,9 @@ Text::CStringNN Manage::CPUInfo::GetFeatureName(UIntOS index)
 	return names[index];
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureDesc(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureDesc(UIntOS index)
 {
-	static Text::CStringNN desc[64] = {
+	static Text::CStringZ desc[64] = {
 		CSTR("The processor contains an x87 FPU"),
 		CSTR("Virtual 8086 mode enhancements, including CR4.VME for controlling the feature, CR4.PVI for protected mode virtual interrupts, software interrupt indirection, expansion of the TSS with the software indirection bitmap, and EFLAGS.VIF and EFLAGS.VIP flags"),
 		CSTR("Support for I/O breakpoints, including CR4.DE for controlling the feature, and optional trapping of accesses to DR4 and DR5"),

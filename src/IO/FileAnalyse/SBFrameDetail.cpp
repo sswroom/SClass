@@ -11,15 +11,15 @@ IO::FileAnalyse::SBFrameDetail::~SBFrameDetail()
 
 }
 
-void IO::FileAnalyse::SBFrameDetail::AddHeader(Text::CStringNN header)
+void IO::FileAnalyse::SBFrameDetail::AddHeader(Text::CStringNZ header)
 {
 	sb->AppendC(UTF8STRC("\r\n"));
 	sb->Append(header);
 }
 
-void IO::FileAnalyse::SBFrameDetail::AddField(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value)
+void IO::FileAnalyse::SBFrameDetail::AddField(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value)
 {
-	Text::CStringNN nnvalue;
+	Text::CStringNZ nnvalue;
 	sb->AppendC(UTF8STRC("\r\n"));
 	sb->Append(name);
 	if (value.SetTo(nnvalue))
@@ -29,9 +29,9 @@ void IO::FileAnalyse::SBFrameDetail::AddField(UInt64 ofst, UInt64 size, Text::CS
 	}
 }
 
-void IO::FileAnalyse::SBFrameDetail::AddSubfield(UInt64 ofst, UInt64 size, Text::CStringNN name, Text::CString value)
+void IO::FileAnalyse::SBFrameDetail::AddSubfield(UInt64 ofst, UInt64 size, Text::CStringNZ name, Text::CStringOptNZ value)
 {
-	Text::CStringNN nnvalue;
+	Text::CStringNZ nnvalue;
 	sb->AppendC(UTF8STRC("\r\n-"));
 	sb->Append(name);
 	if (value.SetTo(nnvalue))
@@ -41,13 +41,13 @@ void IO::FileAnalyse::SBFrameDetail::AddSubfield(UInt64 ofst, UInt64 size, Text:
 	}
 }
 
-void IO::FileAnalyse::SBFrameDetail::AddFieldSeperstor(UInt64 ofst, Text::CStringNN name)
+void IO::FileAnalyse::SBFrameDetail::AddFieldSeperstor(UInt64 ofst, Text::CStringNZ name)
 {
 	sb->AppendC(UTF8STRC("\r\n\r\n"));
 	sb->Append(name);
 }
 
-void IO::FileAnalyse::SBFrameDetail::AddText(UInt64 ofst, Text::CStringNN name)
+void IO::FileAnalyse::SBFrameDetail::AddText(UInt64 ofst, Text::CStringNZ name)
 {
 	sb->AppendC(UTF8STRC("\r\n"));
 	sb->Append(name);

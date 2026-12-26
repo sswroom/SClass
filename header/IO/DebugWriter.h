@@ -15,8 +15,8 @@ namespace IO
 
 		void Flush();
 
-		virtual Bool Write(Text::CStringNN str);
-		virtual Bool WriteLine(Text::CStringNN str);
+		virtual Bool Write(Text::CStringZ str);
+		virtual Bool WriteLine(Text::CStringZ str);
 		virtual Bool WriteLine();
 	};
 }

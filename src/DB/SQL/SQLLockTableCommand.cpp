@@ -22,7 +22,7 @@ DB::SQL::CommandType DB::SQL::SQLLockTableCommand::GetCommandType() const
 	return CommandType::LockTable;
 }
 
-void DB::SQL::SQLLockTableCommand::AddTable(Text::CStringNN tableName, LockType lockType)
+void DB::SQL::SQLLockTableCommand::AddTable(Text::CStringNZ tableName, LockType lockType)
 {
 	NN<LockInfo> lockInfo = MemAllocNN(LockInfo);
 	lockInfo->tableName = Text::String::New(tableName);

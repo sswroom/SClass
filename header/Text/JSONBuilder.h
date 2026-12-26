@@ -34,7 +34,7 @@ namespace Text
 		ObjectType currType;
 		Bool isFirst;
 
-		void AppendStr(Text::CStringNN val);
+		void AppendStr(Text::CStringNZ val);
 		void AppendStrW(UnsafeArray<const WChar> val);
 		void AppendDouble(Double val);
 		void AppendTSStr(Data::Timestamp ts);
@@ -53,7 +53,7 @@ namespace Text
 		Bool ArrayAddInt64(Int64 val);
 		Bool ArrayAddFloat64(Double val);
 		Bool ArrayAddBool(Bool val);
-		Bool ArrayAddStr(Text::CStringNN val);
+		Bool ArrayAddStr(Text::CStringNZ val);
 		Bool ArrayAddStr(NN<Text::String> val);
 		Bool ArrayAddStrOptC(Text::CString val);
 		Bool ArrayAddStrOpt(Optional<Text::PString> val);
@@ -70,38 +70,38 @@ namespace Text
 		Bool ArrayBeginArray();
 		Bool ArrayEnd();
 
-		Bool ObjectAddFloat64(Text::CStringNN name, Double val);
-		Bool ObjectAddInt32(Text::CStringNN name, Int32 val);
-		Bool ObjectAddNInt32(Text::CStringNN name, NInt32 val);
-		Bool ObjectAddInt64(Text::CStringNN name, Int64 val);
-		Bool ObjectAddUInt64(Text::CStringNN name, UInt64 val);
-		Bool ObjectAddUInt64Str(Text::CStringNN name, UInt64 val);
-		Bool ObjectAddBool(Text::CStringNN name, Bool val);
-		Bool ObjectAddStr(Text::CStringNN name, NN<const Text::String> val);
-		Bool ObjectAddStr(Text::CStringNN name, Text::CStringNN val);
-		Bool ObjectAddStrOpt(Text::CStringNN name, Optional<Text::PString> val);
-		Bool ObjectAddStrOptC(Text::CStringNN name, Text::CString val);
-		Bool ObjectAddStrW(Text::CStringNN name, UnsafeArrayOpt<const WChar> val);
-		Bool ObjectAddArrayStr(Text::CStringNN name, Text::CStringNN value, UTF8Char splitChar);
-		Bool ObjectAddChar(Text::CStringNN name, UTF8Char val);
-		Bool ObjectAddTSStr(Text::CStringNN name, Data::Timestamp ts);
-		Bool ObjectAddDateStr(Text::CStringNN name, Data::Date dat);
-		Bool ObjectAddNull(Text::CStringNN name);
-		Bool ObjectAddArrayInt32(Text::CStringNN name, Optional<Data::ArrayListNative<Int32>> i32Arr);
-		Bool ObjectAddCoord2D(Text::CStringNN name, Math::Coord2DDbl coord);
-		Bool ObjectAddArrayCoord2D(Text::CStringNN name, Optional<Data::ArrayListA<Math::Coord2DDbl>> coordArr);
-		Bool ObjectAddVector3D(Text::CStringNN name, Math::Vector3D vec3);
-		Bool ObjectAddGeometry(Text::CStringNN name, NN<Math::Geometry::Vector2D> vec);
-		Bool ObjectAddGeometryOpt(Text::CStringNN name, Optional<Math::Geometry::Vector2D> vec);
-		Bool ObjectAddVarItem(Text::CStringNN name, NN<Data::VariItem> item);
+		Bool ObjectAddFloat64(Text::CStringNZ name, Double val);
+		Bool ObjectAddInt32(Text::CStringNZ name, Int32 val);
+		Bool ObjectAddNInt32(Text::CStringNZ name, NInt32 val);
+		Bool ObjectAddInt64(Text::CStringNZ name, Int64 val);
+		Bool ObjectAddUInt64(Text::CStringNZ name, UInt64 val);
+		Bool ObjectAddUInt64Str(Text::CStringNZ name, UInt64 val);
+		Bool ObjectAddBool(Text::CStringNZ name, Bool val);
+		Bool ObjectAddStr(Text::CStringNZ name, NN<const Text::String> val);
+		Bool ObjectAddStr(Text::CStringNZ name, Text::CStringNZ val);
+		Bool ObjectAddStrOpt(Text::CStringNZ name, Optional<Text::PString> val);
+		Bool ObjectAddStrOptC(Text::CStringNZ name, Text::CString val);
+		Bool ObjectAddStrW(Text::CStringNZ name, UnsafeArrayOpt<const WChar> val);
+		Bool ObjectAddArrayStr(Text::CStringNZ name, Text::CStringNZ value, UTF8Char splitChar);
+		Bool ObjectAddChar(Text::CStringNZ name, UTF8Char val);
+		Bool ObjectAddTSStr(Text::CStringNZ name, Data::Timestamp ts);
+		Bool ObjectAddDateStr(Text::CStringNZ name, Data::Date dat);
+		Bool ObjectAddNull(Text::CStringNZ name);
+		Bool ObjectAddArrayInt32(Text::CStringNZ name, Optional<Data::ArrayListNative<Int32>> i32Arr);
+		Bool ObjectAddCoord2D(Text::CStringNZ name, Math::Coord2DDbl coord);
+		Bool ObjectAddArrayCoord2D(Text::CStringNZ name, Optional<Data::ArrayListA<Math::Coord2DDbl>> coordArr);
+		Bool ObjectAddVector3D(Text::CStringNZ name, Math::Vector3D vec3);
+		Bool ObjectAddGeometry(Text::CStringNZ name, NN<Math::Geometry::Vector2D> vec);
+		Bool ObjectAddGeometryOpt(Text::CStringNZ name, Optional<Math::Geometry::Vector2D> vec);
+		Bool ObjectAddVarItem(Text::CStringNZ name, NN<Data::VariItem> item);
 		Bool ObjectAdd(NN<Text::JSONObject> obj);
-		Bool ObjectBeginArray(Text::CStringNN name);
-		Bool ObjectBeginObject(Text::CStringNN name);
+		Bool ObjectBeginArray(Text::CStringNZ name);
+		Bool ObjectBeginObject(Text::CStringNZ name);
 		Bool ObjectBeginFeatureCollection();
 		Bool ObjectEnd();
 
 		UIntOS GetLength() const;
-		Text::CStringNN Build();
+		Text::CStringZ Build();
 	};
 }
 #endif

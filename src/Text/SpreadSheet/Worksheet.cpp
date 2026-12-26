@@ -188,7 +188,7 @@ Text::SpreadSheet::Worksheet::Worksheet(NN<Text::String> name)
 	this->defRowHeightPt = 13.5;
 }
 
-Text::SpreadSheet::Worksheet::Worksheet(Text::CStringNN name)
+Text::SpreadSheet::Worksheet::Worksheet(Text::CStringNZ name)
 {
 	this->name = Text::String::New(name);
 	this->freezeHori = 0;
@@ -401,7 +401,7 @@ Bool Text::SpreadSheet::Worksheet::SetCellString(UIntOS row, UIntOS col, NN<Text
 	return this->SetCellString(row, col, nullptr, val);
 }
 
-Bool Text::SpreadSheet::Worksheet::SetCellString(UIntOS row, UIntOS col, Text::CStringNN val)
+Bool Text::SpreadSheet::Worksheet::SetCellString(UIntOS row, UIntOS col, Text::CStringNZ val)
 {
 	return this->SetCellString(row, col, nullptr, val);
 }
@@ -520,7 +520,7 @@ Bool Text::SpreadSheet::Worksheet::SetCellURL(UIntOS row, UIntOS col, Text::CStr
 	if (!GetCellData(row, col, false).SetTo(cell))
 		return false;
 	OPTSTR_DEL(cell->cellURL);
-	Text::CStringNN nnurl;
+	Text::CStringZ nnurl;
 	if (url.SetTo(nnurl) && nnurl.leng > 0)
 	{
 		cell->cellURL = Text::String::New(nnurl);
@@ -540,7 +540,7 @@ Bool Text::SpreadSheet::Worksheet::SetCellString(UIntOS row, UIntOS col, Optiona
 	return true;
 }
 
-Bool Text::SpreadSheet::Worksheet::SetCellString(UIntOS row, UIntOS col, Optional<CellStyle> style, Text::CStringNN val)
+Bool Text::SpreadSheet::Worksheet::SetCellString(UIntOS row, UIntOS col, Optional<CellStyle> style, Text::CStringNZ val)
 {
 	NN<CellData> cell;
 	if (!GetCellData(row, col, false).SetTo(cell))

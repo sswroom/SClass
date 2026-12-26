@@ -48,7 +48,7 @@ Bool Exporter::MDBExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char> na
 	return false;
 }
 
-Bool Exporter::MDBExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::MDBExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 #if defined(_WIN32_WCE)
 	return false;

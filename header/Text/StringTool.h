@@ -21,8 +21,9 @@ namespace Text
 		static void BuildJSONString(NN<Text::StringBuilderUTF8> sb, Data::ReadingList<Text::String*> *list);
 		template <class T> static void BuildJSONString(NN<Text::StringBuilderUTF8> sb, T *obj, NN<Data::NamedClass<T>> cls);
 		template <class T> static void BuildJSONString(NN<Text::StringBuilderUTF8> sb, Data::List<T*> *list, NN<Data::NamedClass<T>> cls, UnsafeArray<const UTF8Char> clsName, UIntOS nameLen);
-		static void Int32Join(NN<Text::StringBuilderUTF8> sb, NN<const Data::List<Int32>> list, Text::CStringNN seperator);
+		static void Int32Join(NN<Text::StringBuilderUTF8> sb, NN<const Data::List<Int32>> list, Text::CStringNZ seperator);
 		static Bool IsNonASCII(UnsafeArray<const UTF8Char> s);
+		static Bool IsNonASCII(Text::CStringNZ s);
 		static Bool IsTextASCII(const Data::ByteArrayR &buff);
 		static Bool IsTextUTF8(const Data::ByteArrayR &buff);
 		static Bool IsEmailAddress(UnsafeArray<const UTF8Char> s);
@@ -30,8 +31,8 @@ namespace Text
 		static Bool IsInteger(UnsafeArray<const UTF8Char> s);
 		static Bool IsHKID(Text::CStringNZ hkid);
 		static UnsafeArray<const UTF8Char> Null2Empty(UnsafeArrayOpt<const UTF8Char> s);
-		static Bool SplitAsDouble(Text::CStringNN str, UTF8Char splitChar, NN<Data::ArrayListNative<Double>> outArr);
-		static UIntOS SplitAsNewString(Text::CStringNN str, UTF8Char splitChar, NN<Data::ArrayListStringNN> outArr);
+		static Bool SplitAsDouble(Text::CStringNZ str, UTF8Char splitChar, NN<Data::ArrayListNative<Double>> outArr);
+		static UIntOS SplitAsNewString(Text::CStringNZ str, UTF8Char splitChar, NN<Data::ArrayListStringNN> outArr);
 		static Bool Equals(Optional<Text::String> s1, Optional<Text::String> s2);
 		static IntOS Compare(Optional<Text::String> s1, Optional<Text::String> s2);
 		static IntOS CompareICase(Optional<Text::String> s1, Optional<Text::String> s2);

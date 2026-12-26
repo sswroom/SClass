@@ -24,7 +24,7 @@ namespace Net
 		Text::CString GetProxyUser() const;
 		Text::CString GetProxyPwd() const;
 
-		NN<TCPClient> Create(Text::CStringNN name, UInt16 port, Data::Duration timeout);
+		NN<TCPClient> Create(Text::CStringNZ name, UInt16 port, Data::Duration timeout);
 		NN<TCPClient> Create(UInt32 ip, UInt16 port, Data::Duration timeout);
 		NN<TCPClient> Create(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Data::Duration timeout);
 	};

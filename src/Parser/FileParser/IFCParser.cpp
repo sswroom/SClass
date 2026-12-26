@@ -40,7 +40,7 @@ void Parser::FileParser::IFCParser::SplitArgs(NN<Data::ArrayListObj<Text::CStrin
 			else if (c == ')') depth--;
 			else if (c == ',' && depth == 0)
 			{
-				args->Add(s.SubstringNoZ(start, i - start));
+				args->Add(s.Substring(start, i - start));
 				start = i + 1;
 			}
 		}
@@ -179,7 +179,7 @@ Data::ArrayListNative<UInt32> Parser::FileParser::IFCParser::Refs(Text::CStringO
 		{
 			UIntOS start = ++i;
 			while (i < j && nns.v[i] >= '0' && nns.v[i] <= '9') i++;
-			if (i > start) refs.Add(ParseUInt(nns.SubstringNoZ(start, i - start)));
+			if (i > start) refs.Add(ParseUInt(nns.Substring(start, i - start)));
 		}
 		else i++;
 	}

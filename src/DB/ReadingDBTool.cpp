@@ -26,7 +26,7 @@
 
 #include <stdio.h>
 
-void DB::ReadingDBTool::AddLogMsgC(Text::CStringNN msg, IO::LogHandler::LogLevel logLev)
+void DB::ReadingDBTool::AddLogMsgC(Text::CStringNZ msg, IO::LogHandler::LogLevel logLev)
 {
 	NN<Text::String> s;
 	if (log->HasHandler())
@@ -370,7 +370,7 @@ void DB::ReadingDBTool::SetFailTrigger(DB::ReadingDBTool::SQLFailedFunc trig)
 	this->trig = trig;
 }
 
-Optional<DB::DBReader> DB::ReadingDBTool::ExecuteReader(Text::CStringNN sqlCmd)
+Optional<DB::DBReader> DB::ReadingDBTool::ExecuteReader(Text::CStringZ sqlCmd)
 {
 	if (this->log->HasHandler())
 	{
@@ -525,12 +525,12 @@ UnsafeArray<UTF8Char> DB::ReadingDBTool::DBColW(UnsafeArray<UTF8Char> sqlstr, Un
 	return DB::DBUtil::SDBColW(sqlstr, colName, this->sqlType);
 }
 
-UnsafeArray<UTF8Char> DB::ReadingDBTool::DBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNN val)
+UnsafeArray<UTF8Char> DB::ReadingDBTool::DBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ val)
 {
 	return DB::DBUtil::SDBTrim(sqlstr, val, this->sqlType);
 }
-
-UnsafeArray<UTF8Char> DB::ReadingDBTool::DBStr(UnsafeArray<UTF8Char> sqlStr, Text::CStringNN val)
+	
+UnsafeArray<UTF8Char> DB::ReadingDBTool::DBStr(UnsafeArray<UTF8Char> sqlStr, Text::CStringNZ val)
 {
 	return DB::DBUtil::SDBStr(sqlStr, val, this->sqlType);
 }
@@ -580,9 +580,9 @@ UInt32 DB::ReadingDBTool::GetDataCnt()
 	return this->dataCnt;
 }
 
-Optional<DB::DBReader> DB::ReadingDBTool::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::ReadingDBTool::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
-	Text::CStringNN nnschemaName;
+	Text::CStringZ nnschemaName;
 	{
 		Text::StringBuilderUTF8 logMsg;
 		logMsg.AppendC(UTF8STRC("QueryTableData: "));
@@ -591,7 +591,7 @@ Optional<DB::DBReader> DB::ReadingDBTool::QueryTableData(Text::CString schemaNam
 			logMsg.Append(nnschemaName);
 			logMsg.AppendUTF8Char('.');
 		}
-		logMsg.AppendOpt(tableName);
+		logMsg.Append(tableName);
 		AddLogMsgC(logMsg.ToCString(), IO::LogHandler::LogLevel::Raw);
 	}
 
@@ -623,7 +623,7 @@ Optional<DB::DBReader> DB::ReadingDBTool::QueryTableData(Text::CString schemaNam
 		{
 			Text::StringBuilderUTF8 logMsg;
 			logMsg.AppendC(UTF8STRC("Cannot get table data: "));
-			logMsg.AppendOpt(tableName);
+			logMsg.Append(tableName);
 			AddLogMsgC(logMsg.ToCString(), IO::LogHandler::LogLevel::Error);
 		}
 
@@ -833,7 +833,7 @@ UIntOS DB::ReadingDBTool::QuerySchemaNames(NN<Data::ArrayListStringNN> arr)
 	}
 }
 
-Optional<DB::TableDef> DB::ReadingDBTool::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::ReadingDBTool::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	return this->db->GetTableDef(schemaName, tableName);
 }
@@ -936,7 +936,7 @@ void DB::ReadingDBTool::ReleaseDatabaseNames(NN<Data::ArrayListStringNN> arr)
 	arr->FreeAll();
 }
 
-Bool DB::ReadingDBTool::ChangeDatabase(Text::CStringNN databaseName)
+Bool DB::ReadingDBTool::ChangeDatabase(Text::CStringNZ databaseName)
 {
 	UTF8Char sbuff[256];
 	if (this->sqlType == DB::SQLType::MSSQL)
@@ -1016,7 +1016,7 @@ Optional<Text::String> DB::ReadingDBTool::GetCurrDBName()
 	return this->currDBName;
 }
 
-Bool DB::ReadingDBTool::GetDBCollation(Text::CStringNN databaseName, NN<Collation> collation)
+Bool DB::ReadingDBTool::GetDBCollation(Text::CStringNZ databaseName, NN<Collation> collation)
 {
 	NN<DB::DBReader> r;
 	if (this->sqlType == DB::SQLType::MySQL)

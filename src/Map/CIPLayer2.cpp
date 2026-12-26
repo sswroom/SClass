@@ -21,7 +21,7 @@
 #include "Text/MyString.h"
 #include "Text/MyStringW.h"
 
-Map::CIPLayer2::CIPLayer2(Text::CStringNN layerName) : Map::MapDrawLayer(layerName, 0, nullptr, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
+Map::CIPLayer2::CIPLayer2(Text::CStringNZ layerName) : Map::MapDrawLayer(layerName, 0, nullptr, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	UTF8Char fname[256];
 	UnsafeArray<UTF8Char> sptr;

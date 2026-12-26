@@ -3,12 +3,12 @@
 #include "Text/StandardColor.h"
 #include "Text/StringBuilderUTF8.h"
 
-UInt32 Text::CSSCore::ParseColor(Text::CStringNN colorStr)
+UInt32 Text::CSSCore::ParseColor(Text::CStringNZ colorStr)
 {
 	if (colorStr.StartsWith('#'))
 	{
 		UInt32 v;
-		if (!Text::StrHex2UInt32V(&colorStr.v[1], v))
+		if (!colorStr.Substring(1).Hex2UInt32(v))
 		{
 			printf("CSSColor: Invalid hex color: %s\r\n", colorStr.v.Ptr());
 			return 0;
@@ -52,12 +52,12 @@ UInt32 Text::CSSCore::ParseColor(Text::CStringNN colorStr)
 	if (colorStr.StartsWith(UTF8STRC("rgb(")) && colorStr.EndsWith(')'))
 	{
 		Text::StringBuilderUTF8 sb;
-		sb.AppendC(&colorStr.v[4], colorStr.leng - 5);
-		Text::PString sarr[4];
+		Text::CStringNZ s = colorStr.Substring(4, colorStr.leng - 5);
+		Text::CStringNZ sarr[4];
 		UInt32 r = 0;
 		UInt32 g = 0;
 		UInt32 b = 0;
-		if (Text::StrSplitTrimP(sarr, 4, sb, ',') == 3 && sarr[0].ToUInt32(r) && sarr[1].ToUInt32(g) && sarr[2].ToUInt32(b))
+		if (s.SplitTrim(sarr, 4, ',') == 3 && sarr[0].ToUInt32(r) && sarr[1].ToUInt32(g) && sarr[2].ToUInt32(b))
 		{
 			return 0xff000000 | (r << 16) | (g << 8) | b;
 		}
@@ -69,14 +69,13 @@ UInt32 Text::CSSCore::ParseColor(Text::CStringNN colorStr)
 	}
 	if (colorStr.StartsWith(UTF8STRC("rgba(")) && colorStr.EndsWith(')'))
 	{
-		Text::StringBuilderUTF8 sb;
-		sb.AppendC(&colorStr.v[5], colorStr.leng - 6);
-		Text::PString sarr[5];
+		Text::CStringNZ s = colorStr.Substring(5, colorStr.leng - 6);
+		Text::CStringNZ sarr[5];
 		UInt32 r = 0;
 		UInt32 g = 0;
 		UInt32 b = 0;
 		Double a = 0;
-		if (Text::StrSplitTrimP(sarr, 5, sb, ',') == 4 && sarr[0].ToUInt32(r) && sarr[1].ToUInt32(g) && sarr[2].ToUInt32(b) && sarr[3].ToDouble(a))
+		if (s.SplitTrim(sarr, 5, ',') == 4 && sarr[0].ToUInt32(r) && sarr[1].ToUInt32(g) && sarr[2].ToUInt32(b) && sarr[3].ToDouble(a))
 		{
 			return ((UInt32)Double2Int32(a * 255) << 24) | (r << 16) | (g << 8) | b;
 		}
@@ -683,7 +682,7 @@ UInt32 Text::CSSCore::ParseColor(Text::CStringNN colorStr)
 	}
 }
 
-UInt32 Text::CSSCore::ParseColor(Text::CStringNN colorStr, Double opacity)
+UInt32 Text::CSSCore::ParseColor(Text::CStringNZ colorStr, Double opacity)
 {
 	UInt32 v = ParseColor(colorStr);
 	if (opacity < 0)
@@ -697,7 +696,7 @@ UInt32 Text::CSSCore::ParseColor(Text::CStringNN colorStr, Double opacity)
 	return ((UInt32)Double2Int32(opacity * 255) << 24) | (v & 0x00ffffff);
 }
 
-Double Text::CSSCore::FontSizeToPx(Text::CStringNN fontSizeStr, Double parentFontSizePx)
+Double Text::CSSCore::FontSizeToPx(Text::CStringNZ fontSizeStr, Double parentFontSizePx)
 {
 	if (Math::IsNAN(parentFontSizePx) || parentFontSizePx <= 0)
 	{

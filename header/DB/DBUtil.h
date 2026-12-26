@@ -115,16 +115,18 @@ namespace DB
 		static UIntOS SDBNullLeng(SQLType sqlType);
 		static UnsafeArray<UTF8Char> SDBColUTF8(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const UTF8Char> colName, SQLType sqlType);
 		static UIntOS SDBColUTF8Leng(UnsafeArray<const UTF8Char> colName, SQLType sqlType);
+		static UnsafeArray<UTF8Char> SDBCol(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ colName, SQLType sqlType);
+		static UIntOS SDBColLeng(Text::CStringNZ colName, SQLType sqlType);
 		static UnsafeArray<UTF8Char> SDBColW(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const WChar> colName, SQLType sqlType);
 		static UIntOS SDBColWLeng(UnsafeArray<const WChar> colName, SQLType sqlType);
-		static UnsafeArray<UTF8Char> SDBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNN val, SQLType sqlType);
-		static UIntOS SDBTrimLeng(Text::CStringNN val, SQLType sqlType);
+		static UnsafeArray<UTF8Char> SDBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ val, SQLType sqlType);
+		static UIntOS SDBTrimLeng(Text::CStringNZ val, SQLType sqlType);
 		static DB::DBUtil::ColType ParseColType(SQLType sqlType, UnsafeArray<const UTF8Char> typeName, InOutParam<UIntOS> colSize, InOutParam<UIntOS> colDP);
 		static UnsafeArray<UTF8Char> ColTypeGetString(UnsafeArray<UTF8Char> sbuff, DB::DBUtil::ColType colType, UIntOS colSize, UIntOS colDP);
 		static UnsafeArray<UTF8Char> SDBCharset(UnsafeArray<UTF8Char> sqlstr, Charset charset, SQLType sqlType);
 		static UnsafeArray<UTF8Char> SDBCollationName(UnsafeArray<UTF8Char> sqlstr, Charset charset, Language lang, SQLType sqlType, OutParam<Bool> requireAS);
 		static UnsafeArray<UTF8Char> SDBCollation(UnsafeArray<UTF8Char> sqlstr, NN<const Collation> collation, SQLType sqlType);
-		static Bool CollationParseMySQL(Text::CStringNN collName, NN<Collation> collation);
+		static Bool CollationParseMySQL(Text::CStringNZ collName, NN<Collation> collation);
 
 		static UnsafeArray<UTF8Char> DB2FieldName(UnsafeArray<UTF8Char> fieldNameBuff, UnsafeArray<const UTF8Char> dbName);
 		static UnsafeArray<UTF8Char> Field2DBName(UnsafeArray<UTF8Char> dbNameBuff, Optional<Text::String> fieldName);
@@ -135,7 +137,7 @@ namespace DB
 		template <typename T> static Bool Model2JSON(NN<Text::JSONBuilder> json, NN<T> obj);
 	};
 
-	Text::CStringNN SQLTypeGetName(SQLType val);
+	Text::CStringZ SQLTypeGetName(SQLType val);
 }
 
 template <class T> Bool DB::DBUtil::SaveCSV(NN<IO::Stream> stm, NN<Data::ArrayListNN<T>> list, NN<Data::Class> cls)

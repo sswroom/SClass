@@ -362,7 +362,7 @@ Bool Media::SVGWriter::DrawString(Math::Coord2DDbl tl, NN<Text::String> str, NN<
 	return true;
 }
 
-Bool Media::SVGWriter::DrawString(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b)
+Bool Media::SVGWriter::DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b)
 {
 	this->sb.AppendC(UTF8STRC("<text x=\""));
 	this->sb.AppendDouble(tl.x);
@@ -385,7 +385,7 @@ Bool Media::SVGWriter::DrawStringRot(Math::Coord2DDbl center, NN<Text::String> s
 	return this->DrawStringRot(center, str->ToCString(), f, b, angleDegreeACW);
 }
 
-Bool Media::SVGWriter::DrawStringRot(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW)
+Bool Media::SVGWriter::DrawStringRot(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW)
 {
 	NN<SVGFont> font = NN<SVGFont>::ConvertFrom(f);
 	this->sb.AppendC(UTF8STRC("<text x=\""));
@@ -416,7 +416,7 @@ Bool Media::SVGWriter::DrawStringB(Math::Coord2DDbl tl, NN<Text::String> str, NN
 	return this->DrawStringB(tl, str->ToCString(), f, b, buffSize);
 }
 
-Bool Media::SVGWriter::DrawStringB(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
+Bool Media::SVGWriter::DrawStringB(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize)
 {
 	return this->DrawString(tl, str, f, b);
 }
@@ -426,7 +426,7 @@ Bool Media::SVGWriter::DrawStringRotB(Math::Coord2DDbl center, NN<Text::String> 
 	return this->DrawStringRotB(center, str->ToCString(), f, b, angleDegreeACW, buffSize);
 }
 
-Bool Media::SVGWriter::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize)
+Bool Media::SVGWriter::DrawStringRotB(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize)
 {
 	return this->DrawStringRot(center, str, f, b, angleDegreeACW);
 }
@@ -513,14 +513,14 @@ NN<Media::DrawBrush> Media::SVGWriter::NewBrushARGB(UInt32 color)
 	return brush;
 }
 
-NN<Media::DrawFont> Media::SVGWriter::NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::SVGWriter::NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<Media::SVGFont> font;
 	NEW_CLASSNN(font, Media::SVGFont(name, ptSize * 96.0 / 72.0, fontStyle));
 	return font;
 }
 
-NN<Media::DrawFont> Media::SVGWriter::NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::SVGWriter::NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<Media::SVGFont> font;
 	NEW_CLASSNN(font, Media::SVGFont(name, pxSize, fontStyle));
@@ -554,7 +554,7 @@ void Media::SVGWriter::DelFont(NN<DrawFont> f)
 	font.Delete();
 }
 
-Math::Size2DDbl Media::SVGWriter::GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt)
+Math::Size2DDbl Media::SVGWriter::GetTextSize(NN<DrawFont> fnt, Text::CStringNZ txt)
 {
 	return SVGCore::GetTextSize(this->refEng, NN<Media::SVGFont>::ConvertFrom(fnt), txt);
 }

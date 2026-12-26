@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "DB/SQL/SQLObjectPath.h"
 
-DB::SQL::SQLObjectPath::SQLObjectPath(Text::CStringNN objName, Optional<SQLObjectPath> parentPath)
+DB::SQL::SQLObjectPath::SQLObjectPath(Text::CStringNZ objName, Optional<SQLObjectPath> parentPath)
 {
 	this->objectName = Text::String::New(objName);
 	this->parentPath = parentPath;

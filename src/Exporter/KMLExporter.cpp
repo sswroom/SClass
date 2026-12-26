@@ -89,7 +89,7 @@ void Exporter::KMLExporter::SetEncFactory(Optional<Text::EncodingFactory> encFac
 	this->encFact = encFact;
 }
 
-Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::MapLayer)
 	{

@@ -20,7 +20,7 @@ void __stdcall Net::Names::PKCS1::RSAPrivateKey(NN<ASN1Names> names)
 
 void __stdcall Net::Names::PKCS1::RSAPrivateKeyCont(NN<ASN1Names> names)
 {
-	static Text::CStringNN Version[] = {CSTR("two-prime"), CSTR("multi")};
+	static Text::CStringZ Version[] = {CSTR("two-prime"), CSTR("multi")};
 	names->TypeIs(Net::ASN1Util::IT_INTEGER)->Enum(CSTR("Version"), Version, 2);
 	names->TypeIs(Net::ASN1Util::IT_INTEGER)->NextValue(CSTR("modulus"));
 	names->TypeIs(Net::ASN1Util::IT_INTEGER)->NextValue(CSTR("publicExponent"));
@@ -40,7 +40,7 @@ void __stdcall Net::Names::PKCS1::OtherPrimeInfos(NN<ASN1Names> names)
 	names->TypeIs(Net::ASN1Util::IT_INTEGER)->NextValue(CSTR("coefficient"));
 }
 
-void __stdcall Net::Names::PKCS1::AddDigestInfo(NN<Net::ASN1Names> names, Text::CStringNN name)
+void __stdcall Net::Names::PKCS1::AddDigestInfo(NN<Net::ASN1Names> names, Text::CStringZ name)
 {
 	names->TypeIs(Net::ASN1Util::IT_SEQUENCE)->Container(name, DigestInfoCont);
 }

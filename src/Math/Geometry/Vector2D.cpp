@@ -60,7 +60,7 @@ Math::Coord2DDbl Math::Geometry::Vector2D::GetDistanceCenter() const
 	return GetCentroid();
 }
 
-Text::CStringNN Math::Geometry::Vector2D::VectorTypeGetName(VectorType vecType)
+Text::CStringZ Math::Geometry::Vector2D::VectorTypeGetName(VectorType vecType)
 {
 	switch (vecType)
 	{

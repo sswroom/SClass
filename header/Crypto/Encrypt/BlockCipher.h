@@ -66,8 +66,8 @@ namespace Crypto
 			static UInt8x16 GhashUpdateSIMD(UInt8x16 hash, UInt8x16 hKey, UnsafeArray<const UInt8> inBuff, UIntOS inSize);
 		};
 
-		Text::CStringNN ChainModeGetName(ChainMode cm);
-		Text::CStringNN PaddingModeGetName(PaddingMode pad);
+		Text::CStringZ ChainModeGetName(ChainMode cm);
+		Text::CStringZ PaddingModeGetName(PaddingMode pad);
 	}
 }
 #endif

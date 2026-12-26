@@ -77,8 +77,8 @@ namespace Math
 			NN<Text::String> csysName;
 			UInt32 srid;
 
-			CoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNN csysName);
-			CoordinateSystem(Text::CStringNN sourceName, UInt32 srid, Text::CStringNN csysName);
+			CoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNZ csysName);
+			CoordinateSystem(Text::CStringNZ sourceName, UInt32 srid, Text::CStringNZ csysName);
 		public:
 			virtual ~CoordinateSystem();
 
@@ -102,8 +102,8 @@ namespace Math
 			static void ConvertArray(NN<const CoordinateSystem> srcCoord, NN<const CoordinateSystem> destCoord, UnsafeArray<const Math::Coord2DDbl> srcArr, UnsafeArray<Math::Coord2DDbl> destArr, UIntOS nPoints);
 			static Math::Vector3D ConvertToCartesianCoord(NN<const CoordinateSystem> srcCoord, Math::Vector3D srcPos);
 			static void DatumData1ToString(NN<const DatumData1> datum, NN<Text::StringBuilderUTF8> sb);
-			static Text::CStringNN CoordinateSystemTypeGetName(CoordinateSystemType csysType);
-			static Text::CStringNN CoordinateSystemTypeGetOGCName(CoordinateSystemType csysType);
+			static Text::CStringZ CoordinateSystemTypeGetName(CoordinateSystemType csysType);
+			static Text::CStringZ CoordinateSystemTypeGetOGCName(CoordinateSystemType csysType);
 		};
 	}
 }

@@ -12,12 +12,12 @@ namespace DB
 		NN<Text::JSONArray> data;
 		Int8 tzQhr;
 	public:
-		JSONDB(NN<Text::String> sourceName, Text::CStringNN layerName, NN<Text::JSONArray> data);
+		JSONDB(NN<Text::String> sourceName, Text::CStringNZ layerName, NN<Text::JSONArray> data);
 		virtual ~JSONDB();
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		virtual void CloseReader(NN<DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual void Reconnect();

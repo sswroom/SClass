@@ -11,7 +11,7 @@
 
 #define DOUBLESIGFIG 17
 
-void Math::WKTWriter::SetLastError(Text::CStringNN lastError)
+void Math::WKTWriter::SetLastError(Text::CStringNZ lastError)
 {
 	OPTSTR_DEL(this->lastError);
 	this->lastError = Text::String::New(lastError);
@@ -384,7 +384,7 @@ Math::WKTWriter::~WKTWriter()
 	OPTSTR_DEL(this->lastError);
 }
 
-Text::CStringNN Math::WKTWriter::GetWriterName() const
+Text::CStringZ Math::WKTWriter::GetWriterName() const
 {
 	return CSTR("Well Known Text (WKT)");
 }

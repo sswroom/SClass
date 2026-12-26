@@ -50,7 +50,7 @@ void Text::JavaText::ToDBName(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const 
 	}
 }
 
-Text::CStringNN Text::JavaText::GetJavaTypeName(DB::DBUtil::ColType colType, Bool notNull)
+Text::CStringZ Text::JavaText::GetJavaTypeName(DB::DBUtil::ColType colType, Bool notNull)
 {
 	switch (colType)
 	{
@@ -136,7 +136,7 @@ Text::CStringNN Text::JavaText::GetJavaTypeName(DB::DBUtil::ColType colType, Boo
 	}
 }
 
-Text::CStringNN Text::JavaText::GetJavaTypeName(Data::VariItem::ItemType itemType, Bool notNull)
+Text::CStringZ Text::JavaText::GetJavaTypeName(Data::VariItem::ItemType itemType, Bool notNull)
 {
 	switch (itemType)
 	{

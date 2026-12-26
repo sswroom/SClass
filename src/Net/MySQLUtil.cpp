@@ -210,7 +210,7 @@ DB::DBUtil::ColType Net::MySQLUtil::MySQLType2ColType(Net::MySQLUtil::MySQLType 
 	}
 }
 
-Net::MySQLUtil::AuthenType Net::MySQLUtil::AuthenTypeParse(Text::CStringNN name)
+Net::MySQLUtil::AuthenType Net::MySQLUtil::AuthenTypeParse(Text::CStringNZ name)
 {
 	if (name.Equals(UTF8STRC("caching_sha2_password")))
 		return AuthenType::CachingSHA2Password;
@@ -222,7 +222,7 @@ Net::MySQLUtil::AuthenType Net::MySQLUtil::AuthenTypeParse(Text::CStringNN name)
 	}
 }
 
-Text::CStringNN Net::MySQLUtil::AuthenTypeGetName(AuthenType authType)
+Text::CStringZ Net::MySQLUtil::AuthenTypeGetName(AuthenType authType)
 {
 	switch (authType)
 	{
@@ -234,7 +234,7 @@ Text::CStringNN Net::MySQLUtil::AuthenTypeGetName(AuthenType authType)
 	}
 }
 
-UIntOS Net::MySQLUtil::BuildAuthen(UnsafeArray<UInt8> buff, AuthenType authType, const UInt8 *nonce, UIntOS nonceSize, Text::CStringNN password)
+UIntOS Net::MySQLUtil::BuildAuthen(UnsafeArray<UInt8> buff, AuthenType authType, const UInt8 *nonce, UIntOS nonceSize, Text::CStringNZ password)
 {
 	UInt8 tmpBuff[32];
 	UIntOS i;
@@ -284,16 +284,14 @@ UIntOS Net::MySQLUtil::BuildAuthen(UnsafeArray<UInt8> buff, AuthenType authType,
 	}
 }
 
-Bool Net::MySQLUtil::IsAxisAware(Text::CStringNN svrVer)
+Bool Net::MySQLUtil::IsAxisAware(Text::CStringNZ svrVer)
 {
-	UTF8Char sbuff[32];
 	if (svrVer.IndexOf(UTF8STRC("-MariaDB")) != INVALID_INDEX)
 		return false;
 	UIntOS i = svrVer.IndexOf('.');
 	if (i != INVALID_INDEX && i < 10)
 	{
-		Text::StrConcatC(sbuff, svrVer.v, i);
-		return Text::StrToInt32(sbuff) >= 8;
+		return svrVer.Substring(0, i).ToInt32() >= 8;
 	}
 	return false;
 }

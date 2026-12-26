@@ -64,7 +64,7 @@ Optional<DB::DBReader> DB::SQL::SQLEngine::EmptyStringReader(NN<Data::ArrayListS
 	}
 }
 
-DB::SQL::SQLEngine::SQLEngine(DB::SQLType sqlType, Text::CStringNN sourceName) : DBConn(sourceName)
+DB::SQL::SQLEngine::SQLEngine(DB::SQLType sqlType, Text::CStringNZ sourceName) : DBConn(sourceName)
 {
 	this->sqlType = sqlType;
 	if (sqlType == DB::SQLType::MySQL)
@@ -142,7 +142,7 @@ UIntOS DB::SQL::SQLEngine::QueryTableNamesCurrDB(Text::CString schemaName, NN<Da
 	return 0;
 }
 
-UIntOS DB::SQL::SQLEngine::QueryTableNamesMySQL(Text::CStringNN dbName, Text::CString schemaName, NN<Data::ArrayListStringNN> names)
+UIntOS DB::SQL::SQLEngine::QueryTableNamesMySQL(Text::CStringNZ dbName, Text::CString schemaName, NN<Data::ArrayListStringNN> names)
 {
 	if (this->dbName->Equals(dbName))
 	{
@@ -353,7 +353,7 @@ UIntOS DB::SQL::SQLEngine::QueryTableNames(Text::CString schemaName, NN<Data::Ar
 	return 0;
 }
 
-Optional<DB::DBReader> DB::SQL::SQLEngine::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::SQL::SQLEngine::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<SQLEngineTable> table;
 	NN<Data::FastStringMapNN<SQLEngineTable>> tableMap;
@@ -889,7 +889,7 @@ Optional<DB::DBReader> DB::SQL::SQLEngine::QueryTableData(Text::CString schemaNa
 	return nullptr;
 }
 
-Optional<DB::TableDef> DB::SQL::SQLEngine::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::SQL::SQLEngine::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<SQLEngineTable> table;
 	NN<Data::FastStringMapNN<SQLEngineTable>> tableMap;
@@ -938,7 +938,7 @@ void DB::SQL::SQLEngine::ReleaseDatabaseNames(NN<Data::ArrayListStringNN> arr)
 	arr->FreeAll();
 }
 
-Bool DB::SQL::SQLEngine::ChangeDatabase(Text::CStringNN databaseName)
+Bool DB::SQL::SQLEngine::ChangeDatabase(Text::CStringNZ databaseName)
 {
 	if (databaseName.Equals(this->dbName))
 	{
@@ -985,7 +985,7 @@ void DB::SQL::SQLEngine::Close()
 {
 }
 
-IntOS DB::SQL::SQLEngine::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::SQL::SQLEngine::ExecuteNonQuery(Text::CStringZ sql)
 {
 	NN<DB::DBReader> r;
 	if (this->ExecuteReader(sql).SetTo(r))
@@ -997,7 +997,7 @@ IntOS DB::SQL::SQLEngine::ExecuteNonQuery(Text::CStringNN sql)
 	return -1;
 }
 
-Optional<DB::DBReader> DB::SQL::SQLEngine::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::SQL::SQLEngine::ExecuteReader(Text::CStringZ sql)
 {
 	NN<DB::SQL::SQLCommand> cmd;
 	if (!DB::SQL::SQLCommand::Parse(sql, this->sqlType).SetTo(cmd))

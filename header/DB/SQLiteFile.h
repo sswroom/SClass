@@ -20,7 +20,7 @@ namespace DB
 		void Init();
 	public:
 		SQLiteFile(NN<Text::String> fileName);
-		SQLiteFile(Text::CStringNN fileName);
+		SQLiteFile(Text::CStringNZ fileName);
 		virtual ~SQLiteFile();
 
 		virtual DB::SQLType GetSQLType() const;
@@ -29,8 +29,8 @@ namespace DB
 		virtual void ForceTzQhr(Int8 tzQhr);
 		virtual void GetConnName(NN<Text::StringBuilderUTF8> sb);
 		virtual void Close();
-		virtual IntOS ExecuteNonQuery(Text::CStringNN sql);
-		virtual Optional<DBReader> ExecuteReader(Text::CStringNN sql);
+		virtual IntOS ExecuteNonQuery(Text::CStringZ sql);
+		virtual Optional<DBReader> ExecuteReader(Text::CStringZ sql);
 		virtual void CloseReader(NN<DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual Bool IsLastDataError();
@@ -41,7 +41,7 @@ namespace DB
 		virtual void Rollback(NN<DB::DBTransaction> tran);
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
 
 		void SetDeleteOnClose(Bool delOnClose);
 		Bool IsError();
@@ -50,7 +50,7 @@ namespace DB
 		static Optional<Math::Geometry::Vector2D> GPGeometryParse(UnsafeArray<const UInt8> buff, UIntOS buffSize);
 		
 		static Optional<DBTool> CreateDBTool(NN<Text::String> fileName, NN<IO::LogTool> log, Text::CString logPrefix);
-		static Optional<DBTool> CreateDBTool(Text::CStringNN fileName, NN<IO::LogTool> log, Text::CString logPrefix);
+		static Optional<DBTool> CreateDBTool(Text::CStringNZ fileName, NN<IO::LogTool> log, Text::CString logPrefix);
 	};
 
 	class SQLiteReader : public DB::DBReader
@@ -76,7 +76,7 @@ namespace DB
 		SQLiteReader(NN<SQLiteFile> conn, AnyType hStmt);
 		~SQLiteReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

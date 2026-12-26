@@ -3,7 +3,7 @@
 #include "Math/BigFloat.h"
 #include <string.h>
 
-static Bool CheckLn(Text::CStringNN input, const Char *expected)
+static Bool CheckLn(Text::CStringNZ input, const Char *expected)
 {
 	UTF8Char buff[1024];
 	Math::BigFloat val(64, input);
@@ -13,7 +13,7 @@ static Bool CheckLn(Text::CStringNN input, const Char *expected)
 	return strncmp((const Char*)buff, expected, strlen(expected)) == 0;
 }
 
-static Bool CheckLnExponent(Text::CStringNN input, const Char *expected, const Char *exponent)
+static Bool CheckLnExponent(Text::CStringNZ input, const Char *expected, const Char *exponent)
 {
 	UTF8Char buff[1024];
 	Math::BigFloat val(64, input);

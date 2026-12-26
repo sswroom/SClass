@@ -22,20 +22,20 @@ namespace DB
 		Optional<DBData> currDB;
 		Int8 tzQhr;
 	public:
-		TextDB(Text::CStringNN sourceName);
+		TextDB(Text::CStringNZ sourceName);
 		virtual ~TextDB();
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		virtual void CloseReader(NN<DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual void Reconnect();
 		virtual Int8 GetTzQhr() const;
 		virtual void ForceTzQhr(Int8 tzQhr);
 
-		Bool AddTable(Text::CStringNN tableName, NN<Data::ArrayListStringNN> colList);
-		Bool AddTable(Text::CStringNN tableName, UnsafeArray<Text::CStringNN> colArr, UIntOS colCount);
+		Bool AddTable(Text::CStringNZ tableName, NN<Data::ArrayListStringNN> colList);
+		Bool AddTable(Text::CStringNZ tableName, UnsafeArray<Text::CStringNZ> colArr, UIntOS colCount);
 		Bool AddTableData(NN<Data::ArrayListObj<Optional<Text::String>>> valList);
 		Bool AddTableData(UnsafeArray<Text::CString> valArr, UIntOS colCount);
 	};

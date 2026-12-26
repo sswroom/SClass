@@ -8,7 +8,7 @@ Crypto::Cert::X509EPrivKey::X509EPrivKey(NN<Text::String> sourceName, Data::Byte
 
 }
 
-Crypto::Cert::X509EPrivKey::X509EPrivKey(Text::CStringNN sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
+Crypto::Cert::X509EPrivKey::X509EPrivKey(Text::CStringNZ sourceName, Data::ByteArrayR buff) : Crypto::Cert::X509File(sourceName, buff)
 {
 
 }

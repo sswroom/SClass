@@ -24,7 +24,7 @@ public:
 	{
 	}
 
-	virtual Text::CStringNN GetClassName() const
+	virtual Text::CStringZ GetClassName() const
 	{
 		return CSTR("JSONDB2Reader");
 	}
@@ -424,7 +424,7 @@ public:
 Bool DB::JSONDB2::IsSchema(Text::CString schemaName)
 {
 	NN<Text::String> sname;
-	Text::CStringNN scName;
+	Text::CStringZ scName;
 	if (this->schemaName.SetTo(sname) && schemaName.SetTo(scName) && sname->Equals(scName))
 	{
 		return true;
@@ -439,7 +439,7 @@ Bool DB::JSONDB2::IsSchema(Text::CString schemaName)
 	}
 }
 
-DB::JSONDB2::JSONDB2(Text::CString schemaName, Text::CStringNN tableName, NN<Text::JSONArray> headers, NN<Text::JSONArray> types, NN<Text::JSONArray> rows) : DB::ReadingDB(tableName), tableDef(schemaName, tableName)
+DB::JSONDB2::JSONDB2(Text::CString schemaName, Text::CStringNZ tableName, NN<Text::JSONArray> headers, NN<Text::JSONArray> types, NN<Text::JSONArray> rows) : DB::ReadingDB(tableName), tableDef(schemaName, tableName)
 {
 	this->schemaName = Text::String::NewOrNull(schemaName);
 	this->tzQhr = Data::DateTimeUtil::GetLocalTzQhr();
@@ -569,7 +569,7 @@ UIntOS DB::JSONDB2::QueryTableNames(Text::CString schemaName, NN<Data::ArrayList
 	}
 }
 
-Optional<DB::DBReader> DB::JSONDB2::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::JSONDB2::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	if (this->IsSchema(schemaName) && this->GetSourceNameObj()->Equals(tableName))
 	{
@@ -584,7 +584,7 @@ Optional<DB::DBReader> DB::JSONDB2::QueryTableData(Text::CString schemaName, Tex
 
 }
 
-Optional<DB::TableDef> DB::JSONDB2::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::JSONDB2::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	if (this->IsSchema(schemaName) && this->GetSourceNameObj()->Equals(tableName))
 	{
@@ -759,7 +759,7 @@ Bool DB::JSONDB2::BuildJSON(NN<Text::JSONBuilder> builder, NN<DB::DBReader> r, N
 	return true;
 }
 
-Text::CStringNN DB::JSONDB2::ColType2Str(DB::DBUtil::ColType colType)
+Text::CStringZ DB::JSONDB2::ColType2Str(DB::DBUtil::ColType colType)
 {
 	switch (colType)
 	{
@@ -808,7 +808,7 @@ Text::CStringNN DB::JSONDB2::ColType2Str(DB::DBUtil::ColType colType)
 	}
 }
 
-DB::DBUtil::ColType DB::JSONDB2::Str2ColType(Text::CStringNN colType)
+DB::DBUtil::ColType DB::JSONDB2::Str2ColType(Text::CStringNZ colType)
 {
 	if (colType.Equals(CSTR("I32")))
 	{

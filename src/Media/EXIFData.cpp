@@ -1998,7 +1998,7 @@ Bool Media::EXIFData::GetPhotoDate(NN<Data::DateTime> dt) const
 		{
 			if (item->type == ET_STRING)
 			{
-				dt->SetValue(Text::CStringNN(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1));
+				dt->SetValue(Text::CStringNZ(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1));
 				return true;
 			}
 		}
@@ -2006,7 +2006,7 @@ Bool Media::EXIFData::GetPhotoDate(NN<Data::DateTime> dt) const
 		{
 			if (item->type == ET_STRING)
 			{
-				dt->SetValue(Text::CStringNN(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1));
+				dt->SetValue(Text::CStringNZ(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1));
 				return true;
 			}
 		}
@@ -2023,7 +2023,7 @@ Bool Media::EXIFData::GetPhotoDate(NN<Data::DateTime> dt) const
 		{
 			if (item->type == ET_STRING)
 			{
-				dt->SetValue(Text::CStringNN(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1));
+				dt->SetValue(Text::CStringNZ(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1));
 				return true;
 			}
 		}
@@ -2040,7 +2040,7 @@ Bool Media::EXIFData::GetPhotoDate(OutParam<Data::Timestamp> ts) const
 		{
 			if (item->type == ET_STRING)
 			{
-				ts.Set(Data::Timestamp::FromStr(Text::CStringNN(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1), Data::DateTimeUtil::GetLocalTzQhr()));
+				ts.Set(Data::Timestamp::FromStr(Text::CStringNZ(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1), Data::DateTimeUtil::GetLocalTzQhr()));
 				return true;
 			}
 		}
@@ -2048,7 +2048,7 @@ Bool Media::EXIFData::GetPhotoDate(OutParam<Data::Timestamp> ts) const
 		{
 			if (item->type == ET_STRING)
 			{
-				ts.Set(Data::Timestamp::FromStr(Text::CStringNN(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1), Data::DateTimeUtil::GetLocalTzQhr()));
+				ts.Set(Data::Timestamp::FromStr(Text::CStringNZ(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1), Data::DateTimeUtil::GetLocalTzQhr()));
 				return true;
 			}
 		}
@@ -2065,7 +2065,7 @@ Bool Media::EXIFData::GetPhotoDate(OutParam<Data::Timestamp> ts) const
 		{
 			if (item->type == ET_STRING)
 			{
-				ts.Set(Data::Timestamp::FromStr(Text::CStringNN(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1), Data::DateTimeUtil::GetLocalTzQhr()));
+				ts.Set(Data::Timestamp::FromStr(Text::CStringNZ(item->dataBuff.GetOpt<const UTF8Char>().OrNull(), item->cnt - 1), Data::DateTimeUtil::GetLocalTzQhr()));
 				return true;
 			}
 		}
@@ -2905,7 +2905,7 @@ Bool Media::EXIFData::ToString(NN<Text::StringBuilderUTF8> sb, Text::CString lin
 								valBuff = subExItem->dataBuff.GetOpt<UInt8>().OrNull();
 							}
 							NN<Media::EXIFData> innerExif;
-							Text::CStringNN nnlinePrefix;
+							Text::CStringZ nnlinePrefix;
 							if (ParseMakerNote(valBuff, subExItem->cnt).SetTo(innerExif))
 							{
 								UTF8Char sbuff[32];
@@ -4623,7 +4623,7 @@ Optional<Media::EXIFData> Media::EXIFData::ParseMakerNote(UnsafeArray<const UInt
 	}
 	else
 	{
-		Text::CStringNN maker;
+		Text::CStringZ maker;
 		if (this->GetPhotoMake().SetTo(maker))
 		{
 			if (maker.Equals(UTF8STRC("Canon")))
@@ -4677,12 +4677,12 @@ Text::CString Media::EXIFData::GetEXIFMakerName(EXIFMaker exifMaker)
 	}
 }
 
-Text::CStringNN Media::EXIFData::GetEXIFName(EXIFMaker exifMaker, UInt32 id)
+Text::CStringZ Media::EXIFData::GetEXIFName(EXIFMaker exifMaker, UInt32 id)
 {
 	return GetEXIFName(exifMaker, 0, id);
 }
 
-Text::CStringNN Media::EXIFData::GetEXIFName(EXIFMaker exifMaker, UInt32 id, UInt32 subId)
+Text::CStringZ Media::EXIFData::GetEXIFName(EXIFMaker exifMaker, UInt32 id, UInt32 subId)
 {
 	EXIFInfo *infos;
 	UIntOS cnt;

@@ -47,20 +47,20 @@ namespace Net
 
 		RTSPClient(NN<const RTSPClient> cli);
 	public:
-		RTSPClient(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port, Data::Duration timeout);
+		RTSPClient(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port, Data::Duration timeout);
 		~RTSPClient();
 
 
-		Bool GetOptions(Text::CStringNN url, NN<Data::ArrayListArr<const UTF8Char>> options);
-		Optional<Net::SDPFile> GetMediaInfo(Text::CStringNN url);
+		Bool GetOptions(Text::CStringNZ url, NN<Data::ArrayListArr<const UTF8Char>> options);
+		Optional<Net::SDPFile> GetMediaInfo(Text::CStringNZ url);
 
-		static Optional<IO::ParsedObject> ParseURL(NN<Net::TCPClientFactory> clif, Text::CStringNN url, Data::Duration timeout, NN<IO::LogTool> log);
+		static Optional<IO::ParsedObject> ParseURL(NN<Net::TCPClientFactory> clif, Text::CStringNZ url, Data::Duration timeout, NN<IO::LogTool> log);
 
 	private:
-		UnsafeArrayOpt<UTF8Char> SetupRTP(UnsafeArray<UTF8Char> sessIdOut, Text::CStringNN url, NN<Net::RTPCliChannel> rtpChannel);
+		UnsafeArrayOpt<UTF8Char> SetupRTP(UnsafeArray<UTF8Char> sessIdOut, Text::CStringNZ url, NN<Net::RTPCliChannel> rtpChannel);
 
-		Bool Play(Text::CStringNN url, Text::CStringNN sessId);
-		Bool Close(Text::CStringNN url, Text::CStringNN sessId);
+		Bool Play(Text::CStringNZ url, Text::CStringNZ sessId);
+		Bool Close(Text::CStringNZ url, Text::CStringNZ sessId);
 
 	public:
 		virtual Bool Init(NN<Net::RTPCliChannel> rtpChannel);

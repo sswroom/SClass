@@ -229,7 +229,7 @@ Text::EncodingFactory::~EncodingFactory()
 {
 }
 
-UInt32 Text::EncodingFactory::GetCodePage(Text::CStringNN shortName)
+UInt32 Text::EncodingFactory::GetCodePage(Text::CStringNZ shortName)
 {
 	if (shortName.leng > MAX_SHORT_LEN)
 	{

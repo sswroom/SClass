@@ -14,8 +14,8 @@ namespace Text
 		static void ToCPPString(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> str, UIntOS leng);
 		static void FromCPPString(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> str);
 
-		static Bool ParseEnum(Data::ArrayListStringNN *enumEntries, Text::CStringNN cppEnumStr, NN<Text::StringBuilderUTF8> sbPrefix);
-		static Text::CStringNN GetCppType(Data::VariItem::ItemType itemType, Bool notNull);
+		static Bool ParseEnum(Data::ArrayListStringNN *enumEntries, Text::CStringNZ cppEnumStr, NN<Text::StringBuilderUTF8> sbPrefix);
+		static Text::CStringZ GetCppType(Data::VariItem::ItemType itemType, Bool notNull);
 	};
 }
 #endif

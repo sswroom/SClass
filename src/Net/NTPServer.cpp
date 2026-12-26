@@ -131,7 +131,7 @@ void Net::NTPServer::InitServer(NN<Net::SocketFactory> sockf, UInt16 port)
 	}
 }
 
-Net::NTPServer::NTPServer(NN<Net::SocketFactory> sockf, UInt16 port, NN<IO::LogTool> log, Text::CStringNN timeServerHost) : thread(CheckThread, this, CSTR("NTPServer"))
+Net::NTPServer::NTPServer(NN<Net::SocketFactory> sockf, UInt16 port, NN<IO::LogTool> log, Text::CStringNZ timeServerHost) : thread(CheckThread, this, CSTR("NTPServer"))
 {
 	this->sockf = sockf;
 	this->svr = nullptr;

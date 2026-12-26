@@ -328,12 +328,12 @@ UIntOS Map::GeoPackageLayer::QueryTableNames(Text::CString schemaName, NN<Data::
 	return this->gpkg->QueryTableNames(schemaName, names);
 }
 
-Optional<DB::DBReader> Map::GeoPackageLayer::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::GeoPackageLayer::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	return this->gpkg->QueryTableData(schemaName, tableName, columnNames, ofst, maxCnt, ordering, condition);
 }
 
-Optional<DB::TableDef> Map::GeoPackageLayer::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::GeoPackageLayer::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	return this->gpkg->GetTableDef(schemaName, tableName);
 }

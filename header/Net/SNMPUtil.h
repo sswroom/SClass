@@ -44,10 +44,10 @@ namespace Net
 		static ErrorStatus PDUParseMessage(Data::ByteArrayR pdu, OutParam<Int32> reqId, NN<Data::ArrayListNN<BindingItem>> itemList);
 		static ErrorStatus PDUParseTrapMessage(Data::ByteArrayR pdu, NN<TrapInfo> trap, NN<Data::ArrayListNN<BindingItem>> itemList);
 
-		static Text::CStringNN TypeGetName(UInt8 type);
+		static Text::CStringZ TypeGetName(UInt8 type);
 		static Bool ValueToInt32(UInt8 type, const UInt8 *pduBuff, UIntOS valLen, OutParam<Int32> outVal);
 		static void __stdcall FreeBindingItem(NN<BindingItem> item);
-		static Text::CStringNN ErrorStatusToString(ErrorStatus err);
+		static Text::CStringZ ErrorStatusToString(ErrorStatus err);
 	};
 }
 #endif

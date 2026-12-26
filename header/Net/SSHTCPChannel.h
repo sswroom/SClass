@@ -10,7 +10,7 @@ namespace Net
 		NN<Net::SSHConn> conn;
 		Optional<SSHChannelHandle> channel;
 	public:
-		SSHTCPChannel(NN<Net::SSHConn> conn, NN<SSHChannelHandle> channel, Text::CStringNN channelName);
+		SSHTCPChannel(NN<Net::SSHConn> conn, NN<SSHChannelHandle> channel, Text::CStringNZ channelName);
 		virtual ~SSHTCPChannel();
 
 		virtual Bool IsDown() const;

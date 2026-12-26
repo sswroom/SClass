@@ -22,7 +22,7 @@ UInt8 Text::TextBinEnc::FormEncoding::URIAllow[] = {
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
-void Text::TextBinEnc::FormEncoding::FormEncode(NN<Text::StringBuilderUTF8> sb, Text::CStringNN uri)
+void Text::TextBinEnc::FormEncoding::FormEncode(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ uri)
 {
 	UInt8 b;
 	UIntOS uriLen = uri.leng;
@@ -49,7 +49,7 @@ void Text::TextBinEnc::FormEncoding::FormEncode(NN<Text::StringBuilderUTF8> sb, 
 	}
 }
 
-void Text::TextBinEnc::FormEncoding::FormDecode(NN<Text::StringBuilderUTF8> sb, Text::CStringNN uri)
+void Text::TextBinEnc::FormEncoding::FormDecode(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ uri)
 {
 	UInt8 v;
 	UIntOS uriLen = uri.leng;

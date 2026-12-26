@@ -143,7 +143,7 @@ static Bool AVIFExporter_CopyMetadata(NN<Media::RasterImage> img, avifImage *avi
 	return true;
 }
 
-Bool Exporter::AVIFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::AVIFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::ImageList)
 		return false;

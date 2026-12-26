@@ -30,7 +30,7 @@ namespace Map
 		UnsafeArray<const UTF8Char> layerName;
 
 	public:
-		SPDLayer(Text::CStringNN layerName);
+		SPDLayer(Text::CStringNZ layerName);
 		virtual ~SPDLayer();
 
 		Bool IsError() const;

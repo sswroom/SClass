@@ -185,7 +185,7 @@ NN<Net::OpenAIResult> Net::OpenAIClient::SendResponses(NN<OpenAIResponse> resp)
 		return ret;
 	}
 	cli->EndRequest(nullptr, nullptr);
-	Text::CStringNN contentType;
+	Text::CStringNZ contentType;
 #if defined(VERBOSE)
 	if (cli->GetRespHeader(CSTR("Content-Type")).SetTo(contentType))
 	{

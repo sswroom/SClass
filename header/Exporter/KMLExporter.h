@@ -18,7 +18,7 @@ namespace Exporter
 		virtual Bool GetOutputName(UIntOS index, UnsafeArray<UTF8Char> nameBuff, UnsafeArray<UTF8Char> fileNameBuff);
 		virtual void SetCodePage(UInt32 codePage);
 		virtual void SetEncFactory(Optional<Text::EncodingFactory> encFact);
-		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
+		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
 
 		virtual UIntOS GetParamCnt();
 		virtual Optional<ParamData> CreateParam(NN<IO::ParsedObject> pobj);

@@ -59,7 +59,7 @@ Map::MapDrawLayer::MapDrawLayer(NN<Text::String> sourceName, UIntOS nameCol, Opt
 	this->tzQhr = Data::DateTimeUtil::GetLocalTzQhr();
 }
 
-Map::MapDrawLayer::MapDrawLayer(Text::CStringNN sourceName, UIntOS nameCol, Text::CString layerName, NN<Math::CSys::CoordinateSystem> csys) : DB::ReadingDB(sourceName)//IO::ParsedObject(sourceName)
+Map::MapDrawLayer::MapDrawLayer(Text::CStringNZ sourceName, UIntOS nameCol, Text::CStringOptNZ layerName, NN<Math::CSys::CoordinateSystem> csys) : DB::ReadingDB(sourceName)//IO::ParsedObject(sourceName)
 {
 	this->nameCol = nameCol;
 	this->layerName = Text::String::NewOrNull(layerName);
@@ -163,7 +163,7 @@ UIntOS Map::MapDrawLayer::QueryTableNames(Text::CString schemaName, NN<Data::Arr
 	return 1;
 }
 
-Optional<DB::DBReader> Map::MapDrawLayer::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::MapDrawLayer::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	if (schemaName.leng != 0)
 		return nullptr;
@@ -174,7 +174,7 @@ Optional<DB::DBReader> Map::MapDrawLayer::QueryTableData(Text::CString schemaNam
 	return r;
 }
 
-Optional<DB::TableDef> Map::MapDrawLayer::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::MapDrawLayer::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	if (schemaName.leng != 0)
 		return nullptr;
@@ -764,14 +764,14 @@ Optional<Text::SearchIndexer> Map::MapDrawLayer::CreateSearchIndexer(NN<Text::Te
 		sb.ClearStr();
 		if (this->GetString(sb, nameArr, objIds.GetItem(i), strIndex))
 		{
-			searching->IndexString(sb.v, objIds.GetItem(i));
+			searching->IndexString(sb.ToCString(), objIds.GetItem(i));
 		}
 	}
 	this->ReleaseNameArr(nameArr);
 	return searching;
 }
 
-UIntOS Map::MapDrawLayer::SearchString(NN<Data::ArrayListString> outArr, NN<Text::SearchIndexer> srchInd, Optional<NameArray> nameArr, UnsafeArray<const UTF8Char> srchStr, UIntOS maxResult, UIntOS strIndex)
+UIntOS Map::MapDrawLayer::SearchString(NN<Data::ArrayListString> outArr, NN<Text::SearchIndexer> srchInd, Optional<NameArray> nameArr, Text::CStringNZ srchStr, UIntOS maxResult, UIntOS strIndex)
 {
 	Text::PString s;
 
@@ -815,12 +815,12 @@ void Map::MapDrawLayer::ReleaseSearchStr(NN<Data::ArrayListString> strArr)
 	strArr->FreeAll();
 }
 
-Optional<Math::Geometry::Vector2D> Map::MapDrawLayer::GetVectorByStr(NN<Text::SearchIndexer> srchInd, Optional<Map::NameArray> nameArr, NN<Map::GetObjectSess> session, Text::CStringNN srchStr, UIntOS strIndex)
+Optional<Math::Geometry::Vector2D> Map::MapDrawLayer::GetVectorByStr(NN<Text::SearchIndexer> srchInd, Optional<Map::NameArray> nameArr, NN<Map::GetObjectSess> session, Text::CStringNZ srchStr, UIntOS strIndex)
 {
 	Optional<Math::Geometry::Vector2D> vec = nullptr;
 	NN<Math::Geometry::Vector2D> nnvec;
 	Data::ArrayListInt64 objIds;
-	srchInd->SearchString(objIds, srchStr.v, 10000);
+	srchInd->SearchString(objIds, srchStr, 10000);
 
 	Text::StringBuilderUTF8 sb;
 	UIntOS i = 0;
@@ -988,7 +988,7 @@ NN<Text::String> Map::MapDrawLayer::ToNewTableName(NN<Text::String> sourceName)
 	return Text::String::New(&sourceName->v[i + 1], j - i - 1);
 }
 
-Bool Map::MapDrawLayer::IsTableName(NN<Text::String> sourceName, Text::CStringNN tableName)
+Bool Map::MapDrawLayer::IsTableName(NN<Text::String> sourceName, Text::CStringNZ tableName)
 {
 	UIntOS i = sourceName->LastIndexOf('/');
 	UIntOS j = sourceName->LastIndexOf('\\');
@@ -1005,7 +1005,7 @@ Bool Map::MapDrawLayer::IsTableName(NN<Text::String> sourceName, Text::CStringNN
 	{
 		return sourceName->Equals(tableName);
 	}
-	Text::CStringNN tn(&sourceName->v[i + 1], j - i - 1);
+	Text::CStringNZ tn(&sourceName->v[i + 1], j - i - 1);
 	return tn.Equals(tableName);
 }
 
@@ -1026,7 +1026,7 @@ Map::MapLayerReader::~MapLayerReader()
 	this->layer->ReleaseNameArr(this->nameArr);
 }
 
-Text::CStringNN Map::MapLayerReader::GetClassName() const
+Text::CStringZ Map::MapLayerReader::GetClassName() const
 {
 	return CSTR("MapLayerReader");
 }

@@ -305,53 +305,44 @@ namespace Data
 			return Data::Duration(secs, (UInt32)(bytes * 1000000000 / divider));
 		}
 
-		static Data::Duration FromStr(Text::CStringNN s)
+		static Data::Duration FromStr(Text::CStringNZ s)
 		{
-			UTF8Char sbuff[64];
-			UnsafeArray<UTF8Char> sptr;
 			if (s.leng >= 64 || s.leng == 0)
 			{
 				return 0;
 			}
 			Double timeMul = 0.001;
-			sptr = s.ConcatTo(sbuff);
-			if (Text::StrEndsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("ms")))
+			if (s.EndsWith(UTF8STRC("ms")))
 			{
-				sptr -= 2;
-				sptr[0] = 0;
+				s = s.Substring(0, s.leng - 2);
 			}
-			else if (Text::StrEndsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("us")))
+			else if (s.EndsWith(UTF8STRC("us")))
 			{
 				timeMul = 0.000001;
-				sptr -= 2;
-				sptr[0] = 0;
+				s = s.Substring(0, s.leng - 2);
 			}
-			else if (Text::StrEndsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("ns")))
+			else if (s.EndsWith(UTF8STRC("ns")))
 			{
 				timeMul = 0.000000001;
-				sptr -= 2;
-				sptr[0] = 0;
+				s = s.Substring(0, s.leng - 2);
 			}
-			else if (Text::StrEndsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("min")))
+			else if (s.EndsWith(UTF8STRC("min")))
 			{
 				timeMul = 60;
-				sptr -= 3;
-				sptr[0] = 0;
+				s = s.Substring(0, s.leng - 3);
 			}
-			else if (Text::StrEndsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("h")))
+			else if (s.EndsWith(UTF8STRC("h")))
 			{
 				timeMul = 3600;
-				sptr -= 1;
-				sptr[0] = 0;
+				s = s.Substring(0, s.leng - 1);
 			}
-			else if (Text::StrEndsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("s")))
+			else if (s.EndsWith(UTF8STRC("s")))
 			{
 				timeMul = 1;
-				sptr -= 1;
-				sptr[0] = 0;
+				s = s.Substring(0, s.leng - 1);
 			}
 			Double val;
-			if (!Text::StrToDouble(sbuff, val))
+			if (!s.ToDouble(val))
 			{
 				return 0;
 			}

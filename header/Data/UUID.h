@@ -12,12 +12,12 @@ namespace Data
 	public:
 		UUID();
 		UUID(UnsafeArray<const UInt8> buff);
-		UUID(Text::CStringNN str);
+		UUID(Text::CStringNZ str);
 		~UUID();
 
 		void SetValue(UnsafeArray<const UInt8> buff);
 		void SetValue(NN<UUID> uuid);
-		void SetValue(Text::CStringNN str);
+		void SetValue(Text::CStringNZ str);
 		UIntOS GetValue(UnsafeArray<UInt8> buff) const;
 		IntOS CompareTo(NN<UUID> uuid) const;
 

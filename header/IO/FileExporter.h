@@ -27,7 +27,7 @@ namespace IO
 
 		struct ParamInfo
 		{
-			Text::CStringNN name;
+			Text::CStringZ name;
 			ParamType paramType;
 			Bool allowNull;
 		};
@@ -40,8 +40,8 @@ namespace IO
 		virtual Int32 GetName() = 0;
 		virtual SupportType IsObjectSupported(NN<IO::ParsedObject> pobj) = 0;
 		virtual Bool GetOutputName(UIntOS index, UnsafeArray<UTF8Char> nameBuff, UnsafeArray<UTF8Char> fileNameBuff) = 0;
-		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param) = 0;
-		Bool ExportNewFile(Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
+		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param) = 0;
+		Bool ExportNewFile(Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
 
 		virtual void SetCodePage(UInt32 codePage);
 		virtual void SetEncFactory(Optional<Text::EncodingFactory> encFact);

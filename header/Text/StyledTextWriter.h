@@ -10,7 +10,7 @@ namespace Text
 	public:
 		virtual ~StyledTextWriter() {};
 
-		virtual Bool Write(Text::CStringNN str)
+		virtual Bool Write(Text::CStringZ str)
 		{
 			UIntOS i = 0;
 			while (i < str.leng)
@@ -21,7 +21,7 @@ namespace Text
 			return true;
 		}
 
-		virtual Bool WriteLine(Text::CStringNN str)
+		virtual Bool WriteLine(Text::CStringZ str)
 		{
 			return Write(str) && WriteChar('\r') && WriteChar('\n');
 		}

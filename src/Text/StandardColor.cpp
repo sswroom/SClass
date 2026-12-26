@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Text/StandardColor.h"
 
-Text::CStringNN Text::StandardColorGetName(StandardColor c)
+Text::CStringZ Text::StandardColorGetName(StandardColor c)
 {
 	switch (c)
 	{

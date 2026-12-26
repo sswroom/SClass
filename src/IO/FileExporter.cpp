@@ -2,7 +2,7 @@
 #include "IO/FileExporter.h"
 #include "IO/FileStream.h"
 
-Bool IO::FileExporter::ExportNewFile(Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool IO::FileExporter::ExportNewFile(Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	IO::FileStream fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())

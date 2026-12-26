@@ -23,7 +23,7 @@ Media::HTRecFile::HTRecReader::~HTRecReader()
 {
 }
 
-Text::CStringNN Media::HTRecFile::HTRecReader::GetClassName() const
+Text::CStringZ Media::HTRecFile::HTRecReader::GetClassName() const
 {
 	return CSTR("HTRecReader");
 }
@@ -439,7 +439,7 @@ Bool Media::HTRecFile::HTRecReader::GetUUID(UIntOS colIndex, NN<Data::UUID> uuid
 
 UnsafeArrayOpt<UTF8Char> Media::HTRecFile::HTRecReader::GetName(UIntOS colIndex, UnsafeArray<UTF8Char> buff)
 {
-	Text::CStringNN s;
+	Text::CStringZ s;
 	if (!GetName(colIndex, this->setting).SetTo(s))
 		return nullptr;
 	return s.ConcatTo(buff);
@@ -671,7 +671,7 @@ UIntOS Media::HTRecFile::QueryTableNames(Text::CString schemaName, NN<Data::Arra
 	}
 }
 
-Optional<DB::DBReader> Media::HTRecFile::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Media::HTRecFile::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	if (tableName.Equals(UTF8STRC("Setting")))
 	{
@@ -688,7 +688,7 @@ Optional<DB::DBReader> Media::HTRecFile::QueryTableData(Text::CString schemaName
 	return nullptr;
 }
 
-Optional<DB::TableDef> Media::HTRecFile::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Media::HTRecFile::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	UIntOS i = 0;
 	UIntOS j;

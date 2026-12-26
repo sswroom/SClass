@@ -18,7 +18,7 @@ Optional<Data::VariItem> DB::SortableDBReader::GetItem(UIntOS colIndex)
 	return obj->GetItem(col->GetColName()->v);
 }
 
-DB::SortableDBReader::SortableDBReader(NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+DB::SortableDBReader::SortableDBReader(NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	this->currIndex = INVALID_INDEX;
 	UIntOS i;
@@ -195,7 +195,7 @@ DB::SortableDBReader::~SortableDBReader()
 	}
 }
 
-Text::CStringNN DB::SortableDBReader::GetClassName() const
+Text::CStringZ DB::SortableDBReader::GetClassName() const
 {
 	return CSTR("SortableDBReader");
 }

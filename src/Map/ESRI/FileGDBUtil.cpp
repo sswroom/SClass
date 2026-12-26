@@ -442,7 +442,7 @@ Optional<Math::Geometry::Vector2D> Map::ESRI::FileGDBUtil::ParseSDERecord(Data::
 	}
 }
 
-Text::CStringNN Map::ESRI::FileGDBUtil::GeometryTypeGetName(UInt8 t)
+Text::CStringZ Map::ESRI::FileGDBUtil::GeometryTypeGetName(UInt8 t)
 {
 	switch (t)
 	{
@@ -491,7 +491,7 @@ Text::CStringNN Map::ESRI::FileGDBUtil::GeometryTypeGetName(UInt8 t)
 	}
 }
 
-Text::CStringNN Map::ESRI::FileGDBUtil::FieldTypeGetName(UInt8 t)
+Text::CStringZ Map::ESRI::FileGDBUtil::FieldTypeGetName(UInt8 t)
 {
 	switch (t)
 	{

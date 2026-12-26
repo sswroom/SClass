@@ -99,10 +99,10 @@ Int64 Net::WebServer::MemoryWebSessionManager::GetSessId(NN<Net::WebServer::WebR
 	return sessId;
 }
 
-Net::WebServer::MemoryWebSessionManager::MemoryWebSessionManager(Text::CStringNN path, SessionHandler delHdlr, AnyType delHdlrObj, Int32 chkInterval, SessionHandler chkHdlr, AnyType chkHdlrObj, Text::CString cookieName) : Net::WebServer::WebSessionManager(delHdlr, delHdlrObj)
+Net::WebServer::MemoryWebSessionManager::MemoryWebSessionManager(Text::CStringNZ path, SessionHandler delHdlr, AnyType delHdlrObj, Int32 chkInterval, SessionHandler chkHdlr, AnyType chkHdlrObj, Text::CString cookieName) : Net::WebServer::WebSessionManager(delHdlr, delHdlrObj)
 {
 	this->path = Text::String::New(path);
-	Text::CStringNN nncookieName;
+	Text::CStringZ nncookieName;
 	if (!cookieName.SetTo(nncookieName) || nncookieName.leng == 0)
 		this->cookieName = Text::String::New(UTF8STRC("WebSessId"));
 	else

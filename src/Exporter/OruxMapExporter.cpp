@@ -70,7 +70,7 @@ Bool Exporter::OruxMapExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char
 	return false;
 }
 
-Bool Exporter::OruxMapExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::OruxMapExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	UTF8Char fileName2[512];
 	UTF8Char u8fileName[512];

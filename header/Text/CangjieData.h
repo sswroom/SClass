@@ -13,7 +13,7 @@ namespace Text
 
 		static UTF32Char cangjieCodeMap[27];
 	public:
-		CangjieData(Text::CStringNN sourceName);
+		CangjieData(Text::CStringNZ sourceName);
 		CangjieData(NN<Text::String> sourceName);
 		virtual ~CangjieData();
 

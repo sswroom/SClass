@@ -64,7 +64,7 @@ namespace Net
 		static UInt32 __stdcall PlayThread(AnyType userObj);
 
 	private:
-		void SetControlURL(Text::CStringNN url);
+		void SetControlURL(Text::CStringNZ url);
 		void SetPlayControl(NN<Net::RTPController> playCtrl);
 
 		RTPCliChannel(NN<Net::SocketFactory> sockf, UInt16 port, NN<IO::LogTool> log);
@@ -89,10 +89,10 @@ namespace Net
 		Bool StopPlay();
 		Bool IsRunning();
 
-		Bool MapPayloadType(Int32 payloadType, Text::CStringNN typ, UInt32 freq, UInt32 nChannel);
+		Bool MapPayloadType(Int32 payloadType, Text::CStringNZ typ, UInt32 freq, UInt32 nChannel);
 		Bool SetPayloadFormat(Int32 paylodType, UnsafeArray<const UTF8Char> format);
 
-		static NN<RTPCliChannel> CreateChannel(NN<Net::SocketFactory> sockf, NN<Data::ArrayListStringNN> sdpDesc, Text::CStringNN ctrlURL, NN<Net::RTPController> playCtrl, NN<IO::LogTool> log);
+		static NN<RTPCliChannel> CreateChannel(NN<Net::SocketFactory> sockf, NN<Data::ArrayListStringNN> sdpDesc, Text::CStringNZ ctrlURL, NN<Net::RTPController> playCtrl, NN<IO::LogTool> log);
 	};
 }
 #endif

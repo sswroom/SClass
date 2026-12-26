@@ -218,7 +218,7 @@ Double Math::EarthEllipsoid::CalLatByDist(Double lat, Double distM) const
 	return 180.0 / Math::PI * (rlat + (distM / ((r + r2) * 0.5)));
 }
 
-Text::CStringNN Math::EarthEllipsoid::GetName() const
+Text::CStringZ Math::EarthEllipsoid::GetName() const
 {
 	return GetEarthInfo(this->eet)->name;
 }

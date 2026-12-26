@@ -21,7 +21,7 @@ namespace Net
 		SSHClient(NN<Net::SSHConn> conn);
 		virtual ~SSHClient();
 
-		Optional<Net::SSHForwarder> CreateForward(UInt16 localPort, Text::CStringNN remoteHost, UInt16 remotePort);
+		Optional<Net::SSHForwarder> CreateForward(UInt16 localPort, Text::CStringNZ remoteHost, UInt16 remotePort);
 		Bool IsError() const;
 		Bool HasChannels() const;
 	};

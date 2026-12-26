@@ -3,7 +3,7 @@
 #include "Text/MyString.h"
 #include "DB/ColDef.h"
 
-void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UIntOS colSize)
+void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNZ defVal, UIntOS colSize)
 {
 	if (defVal.StartsWith(UTF8STRC("b'")))
 	{
@@ -67,7 +67,7 @@ void DB::ColDef::AppendDefVal(NN<DB::SQLBuilder> sql, Text::CStringNN defVal, UI
 	}
 }
 
-DB::ColDef::ColDef(Text::CStringNN colName)
+DB::ColDef::ColDef(Text::CStringNZ colName)
 {
 	this->colName = Text::String::New(colName);
 	this->colType = DB::DBUtil::CT_Unknown;
@@ -224,7 +224,7 @@ void DB::ColDef::SetColName(UnsafeArray<const UTF8Char> colName)
 	this->colName = Text::String::NewNotNullSlow(colName);
 }
 
-void DB::ColDef::SetColName(Text::CStringNN colName)
+void DB::ColDef::SetColName(Text::CStringNZ colName)
 {
 	this->colName->Release();
 	this->colName = Text::String::New(colName);
@@ -460,7 +460,7 @@ NN<DB::ColDef> DB::ColDef::Clone() const
 	return newObj;
 }
 
-NN<DB::ColDef> DB::ColDef::Create(Text::CStringNN colName)
+NN<DB::ColDef> DB::ColDef::Create(Text::CStringNZ colName)
 {
 	NN<DB::ColDef> newObj;
 	NEW_CLASSNN(newObj, DB::ColDef(colName));
@@ -588,7 +588,7 @@ DB::ColDef::GeometryType DB::ColDef::GeometryTypeAdjust(GeometryType geomType, B
 	}
 }
 
-Text::CStringNN DB::ColDef::GeometryTypeGetName(GeometryType geomType)
+Text::CStringZ DB::ColDef::GeometryTypeGetName(GeometryType geomType)
 {
 	switch (geomType)
 	{

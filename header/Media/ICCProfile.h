@@ -68,15 +68,15 @@ namespace Media
 		static Double ReadU16Fixed16Number(UnsafeArray<const UInt8> buff);
 		static Double ReadU8Fixed8Number(UnsafeArray<const UInt8> buff);
 
-		static Text::CStringNN GetNameCMMType(Int32 val);
-		static Text::CStringNN GetNameProfileClass(Int32 val);
-		static Text::CStringNN GetNameDataColorspace(Int32 val);
-		static Text::CStringNN GetNamePrimaryPlatform(Int32 val);
-		static Text::CStringNN GetNameDeviceManufacturer(Int32 val);
-		static Text::CStringNN GetNameDeviceModel(Int32 val);
-		static Text::CStringNN GetNameTag(Int32 val);
-		static Text::CStringNN GetNameStandardObserver(Int32 val);
-		static Text::CStringNN GetNameStandardIlluminent(Int32 val);
+		static Text::CStringZ GetNameCMMType(Int32 val);
+		static Text::CStringZ GetNameProfileClass(Int32 val);
+		static Text::CStringZ GetNameDataColorspace(Int32 val);
+		static Text::CStringZ GetNamePrimaryPlatform(Int32 val);
+		static Text::CStringZ GetNameDeviceManufacturer(Int32 val);
+		static Text::CStringZ GetNameDeviceModel(Int32 val);
+		static Text::CStringZ GetNameTag(Int32 val);
+		static Text::CStringZ GetNameStandardObserver(Int32 val);
+		static Text::CStringZ GetNameStandardIlluminent(Int32 val);
 
 		static void GetDispCIEXYZ(NN<Text::StringBuilderUTF8> sb, const CIEXYZ &xyz);
 		static void GetDispTagType(NN<Text::StringBuilderUTF8> sb, UnsafeArray<UInt8> buff, UInt32 leng);
@@ -87,8 +87,8 @@ namespace Media
 		static Optional<ICCProfile> NewSRGBProfile();
 		static UnsafeArray<const UInt8> GetSRGBICCData();
 
-		static void FrameAddXYZNumber(NN<IO::FileAnalyse::FrameDetailHandler> frame, UIntOS ofst, Text::CStringNN fieldName, UnsafeArray<const UInt8> xyzBuff);
-		static void FrameDispTagType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UIntOS ofst, Text::CStringNN fieldName, UnsafeArray<const UInt8> buff, UInt32 leng);
+		static void FrameAddXYZNumber(NN<IO::FileAnalyse::FrameDetailHandler> frame, UIntOS ofst, Text::CStringNZ fieldName, UnsafeArray<const UInt8> xyzBuff);
+		static void FrameDispTagType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UIntOS ofst, Text::CStringNZ fieldName, UnsafeArray<const UInt8> buff, UInt32 leng);
 	};
 }
 #endif

@@ -1308,12 +1308,12 @@ UInt32 Net::SocketFactory::GetLocalIPByDest(UInt32 ip)
 	}
 }*/
 
-Bool Net::OSSocketFactory::AdapterSetHWAddr(Text::CStringNN adapterName, UnsafeArray<const UInt8> hwAddr)
+Bool Net::OSSocketFactory::AdapterSetHWAddr(Text::CStringNZ adapterName, UnsafeArray<const UInt8> hwAddr)
 {
 	return false;
 }
 
-Bool Net::OSSocketFactory::AdapterEnable(Text::CStringNN adapterName, Bool enable)
+Bool Net::OSSocketFactory::AdapterEnable(Text::CStringNZ adapterName, Bool enable)
 {
 	Text::StringBuilderUTF8 sbCmd;
 	Text::StringBuilderUTF8 sb;

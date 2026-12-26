@@ -29,7 +29,7 @@ public:
 		this->tab.Delete();
 	}
 
-	virtual Text::CStringNN GetClassName() const
+	virtual Text::CStringZ GetClassName() const
 	{
 		return CSTR("JSONDBReader");
 	}
@@ -255,7 +255,7 @@ public:
 	}
 };
 
-DB::JSONDB::JSONDB(NN<Text::String> sourceName, Text::CStringNN layerName, NN<Text::JSONArray> data) : DB::ReadingDB(sourceName)
+DB::JSONDB::JSONDB(NN<Text::String> sourceName, Text::CStringNZ layerName, NN<Text::JSONArray> data) : DB::ReadingDB(sourceName)
 {
 	this->layerName = Text::String::New(layerName);
 	this->tzQhr = Data::DateTimeUtil::GetLocalTzQhr();
@@ -275,7 +275,7 @@ UIntOS DB::JSONDB::QueryTableNames(Text::CString schemaName, NN<Data::ArrayListS
 	return 1;
 }
 
-Optional<DB::DBReader> DB::JSONDB::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::JSONDB::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<DB::TableDef> tabDef;
 	if (tableName.Equals(this->layerName->ToCString()) && this->GetTableDef(schemaName, tableName).SetTo(tabDef))
@@ -292,7 +292,7 @@ Optional<DB::DBReader> DB::JSONDB::QueryTableData(Text::CString schemaName, Text
 	return nullptr;
 }
 
-Optional<DB::TableDef> DB::JSONDB::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::JSONDB::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::TableDef> tab;
 	if (!tableName.Equals(this->layerName->ToCString()))

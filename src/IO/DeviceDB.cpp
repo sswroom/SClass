@@ -2421,7 +2421,7 @@ Optional<const IO::DeviceDB::DeviceInfo> IO::DeviceDB::GetPCIInfo(UInt16 vendorI
 	return nullptr;
 }
 
-Text::CStringNN IO::DeviceDB::GetUSBVendorName(UInt16 vendorId)
+Text::CStringZ IO::DeviceDB::GetUSBVendorName(UInt16 vendorId)
 {
 	IntOS i = 0;
 	IntOS j = (sizeof(usbVendors) / sizeof(usbVendors[0])) - 1;
@@ -2448,7 +2448,7 @@ Text::CStringNN IO::DeviceDB::GetUSBVendorName(UInt16 vendorId)
 	return CSTR("Unknown");
 }
 
-Text::CStringNN IO::DeviceDB::GetPCIVendorName(UInt16 vendorId)
+Text::CStringZ IO::DeviceDB::GetPCIVendorName(UInt16 vendorId)
 {
 	IntOS i = 0;
 	IntOS j = (sizeof(pciVendors) / sizeof(pciVendors[0])) - 1;

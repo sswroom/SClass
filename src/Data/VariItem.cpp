@@ -82,7 +82,7 @@ Double Data::VariItem::GetAsF64() const
 	case ItemType::Str:
 		return Text::StrToDoubleOrNAN(this->val.str->v);
 	case ItemType::CStr:
-		return Text::CStringNN(this->val.cstr.v, this->val.cstr.leng).ToDoubleOrNAN();
+		return Text::CStringZ(this->val.cstr.v, this->val.cstr.leng).ToDoubleOrNAN();
 	case ItemType::Timestamp:
 	case ItemType::Date:
 	case ItemType::ByteArr:
@@ -791,7 +791,7 @@ Optional<Data::DateTime> Data::VariItem::GetAsNewDateTime() const
 	{
 		NEW_CLASSNN(date, Data::DateTime());
 		date->ToLocalTime();
-		if (date->SetValue(Text::CStringNN(this->val.cstr.v, this->val.cstr.leng)))
+		if (date->SetValue(Text::CStringZ(this->val.cstr.v, this->val.cstr.leng)))
 		{
 			return date;
 		}
@@ -844,12 +844,12 @@ Data::Timestamp Data::VariItem::GetAsTimestamp() const
 			}
 			else
 			{
-				return Data::Timestamp::FromStr(Text::CStringNN(this->val.cstr.v, this->val.cstr.leng), Data::DateTimeUtil::GetLocalTzQhr());
+				return Data::Timestamp::FromStr(Text::CStringZ(this->val.cstr.v, this->val.cstr.leng), Data::DateTimeUtil::GetLocalTzQhr());
 			}
 		}
 		else
 		{
-			return Data::Timestamp::FromStr(Text::CStringNN(this->val.cstr.v, this->val.cstr.leng), Data::DateTimeUtil::GetLocalTzQhr());
+			return Data::Timestamp::FromStr(Text::CStringZ(this->val.cstr.v, this->val.cstr.leng), Data::DateTimeUtil::GetLocalTzQhr());
 		}
 	}
 	else if (this->itemType == ItemType::Str)
@@ -897,7 +897,7 @@ Data::Date Data::VariItem::GetAsDate() const
 	}
 	else if (this->itemType == ItemType::CStr)
 	{
-		return Data::Timestamp::FromStr(Text::CStringNN(this->val.cstr.v, this->val.cstr.leng), Data::DateTimeUtil::GetLocalTzQhr()).ToDate();
+		return Data::Timestamp::FromStr(Text::CStringZ(this->val.cstr.v, this->val.cstr.leng), Data::DateTimeUtil::GetLocalTzQhr()).ToDate();
 	}
 	else if (this->itemType == ItemType::Str)
 	{
@@ -1514,9 +1514,9 @@ Bool Data::VariItem::Equals(NN<const VariItem> item) const
 		return false;
 	case ItemType::CStr:
 		if (item->itemType == ItemType::Str)
-			return Text::CStringNN(this->val.cstr.v, this->val.cstr.leng).Equals(item->val.str->ToCString());
+			return Text::CStringZ(this->val.cstr.v, this->val.cstr.leng).Equals(item->val.str->ToCString());
 		if (item->itemType == ItemType::CStr)
-			return Text::CStringNN(this->val.cstr.v, this->val.cstr.leng).Equals(item->val.cstr.v, item->val.cstr.leng);
+			return Text::CStringZ(this->val.cstr.v, this->val.cstr.leng).Equals(item->val.cstr.v, item->val.cstr.leng);
 		return false;
 	case ItemType::Timestamp:
 		return item->itemType == ItemType::Timestamp && this->val.ts == item->val.ts;
@@ -1561,7 +1561,7 @@ NN<Data::VariItem> Data::VariItem::NewStrSlow(UnsafeArrayOpt<const UTF8Char> str
 
 NN<Data::VariItem> Data::VariItem::NewStr(Text::CString str)
 {
-	Text::CStringNN nnstr;
+	Text::CStringZ nnstr;
 	if (!str.SetTo(nnstr)) return NewNull();
 	ItemValue ival;
 	ival.cstr.v = nnstr.v.Ptr();
@@ -2225,8 +2225,8 @@ Bool Data::VariItem::PtrEquals(void *ptr1, void *ptr2, ItemType itemType)
 		break;
 	case ItemType::CStr:
 		{
-			Text::CStringNN val1 = *(Text::CStringNN*)ptr1;
-			Text::CStringNN val2 = *(Text::CStringNN*)ptr2;
+			Text::CStringZ val1 = *(Text::CStringZ*)ptr1;
+			Text::CStringZ val2 = *(Text::CStringZ*)ptr2;
 			return val1.Equals(val2.v, val2.leng);
 		}
 		break;

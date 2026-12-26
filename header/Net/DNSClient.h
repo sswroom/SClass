@@ -48,13 +48,13 @@ namespace Net
 		DNSClient(NN<Net::SocketFactory> sockf, NN<const Net::SocketUtil::AddressInfo> serverAddr, NN<IO::LogTool> log);
 		~DNSClient();
 
-		UIntOS GetByEmailDomainName(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNN domain);
-		UIntOS GetByDomainName(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNN domain);
-		UIntOS GetByType(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNN domain, UInt16 type);
+		UIntOS GetByEmailDomainName(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNZ domain);
+		UIntOS GetByDomainName(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNZ domain);
+		UIntOS GetByType(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNZ domain, UInt16 type);
 		UIntOS GetByIPv4Name(NN<Data::ArrayListNN<RequestAnswer>> answers, UInt32 ip);
 		UIntOS GetByAddrName(NN<Data::ArrayListNN<RequestAnswer>> answers, NN<const Net::SocketUtil::AddressInfo> addr);
 		UIntOS GetServerName(NN<Data::ArrayListNN<RequestAnswer>> answers);
-		UIntOS GetCAARecord(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNN domain);
+		UIntOS GetCAARecord(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNZ domain);
 
 		void UpdateDNSAddr(NN<const Net::SocketUtil::AddressInfo> serverAddr);
 

@@ -67,24 +67,24 @@ Net::DNSClient::~DNSClient()
 	this->svr.Delete();
 }
 
-UIntOS Net::DNSClient::GetByEmailDomainName(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNN domain)
+UIntOS Net::DNSClient::GetByEmailDomainName(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNZ domain)
 {
 	return GetByType(answers, domain, 15);
 }
 
-UIntOS Net::DNSClient::GetByDomainName(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNN domain)
+UIntOS Net::DNSClient::GetByDomainName(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNZ domain)
 {
 	return GetByType(answers, domain, 1);
 }
 
-UIntOS Net::DNSClient::GetByType(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNN domain, UInt16 reqType)
+UIntOS Net::DNSClient::GetByType(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNZ domain, UInt16 reqType)
 {
 	UIntOS ret = 0;
 	UInt8 buff[512];
 	UTF8Char sbuff[256];
 	Char *ptr1;
 	Char *ptr2;
-	UnsafeArray<const UTF8Char> cptr1;
+	Text::CStringNZ cptr1;
 	UnsafeArray<const UTF8Char> cptr2;
 	UTF8Char c;
 	UInt32 currId = NextId();
@@ -112,7 +112,7 @@ UIntOS Net::DNSClient::GetByType(NN<Data::ArrayListNN<RequestAnswer>> answers, T
 				*sptr++ = '.';
 				sptr = Text::StrUInt16(sptr, addr.addr[0]);
 				sptr = Text::StrConcatC(sptr, UTF8STRC(".in-addr.arpa"));
-				cptr1 = sbuff;
+				cptr1 = CSTRZP(sbuff, sptr);
 			}
 			else if (addr.addrType == Net::AddrType::IPv6)
 			{
@@ -126,44 +126,48 @@ UIntOS Net::DNSClient::GetByType(NN<Data::ArrayListNN<RequestAnswer>> answers, T
 					*sptr++ = '.';
 				}
 				sptr = Text::StrConcatC(sptr, UTF8STRC("ip6.arpa"));
-				cptr1 = sbuff;
+				cptr1 = CSTRZP(sbuff, sptr);
 			}
 			else
 			{
-				cptr1 = domain.v;
+				cptr1 = domain;
 			}
 		}
 		else
 		{
-			cptr1 = domain.v;
+			cptr1 = domain;
 		}
 	}
 	else
 	{
-		cptr1 = domain.v;
+		cptr1 = domain;
 	}
 	while (true)
 	{
-		cptr2 = cptr1;
-		while ((c = *cptr2) != 0)
+		cptr2 = cptr1.v;
+		UIntOS len = cptr1.leng;
+		while (len > 0 && (c = *cptr2) != 0)
 		{
 			if (c == '.')
 				break;
 			cptr2++;
+			len--;
 		}
-		*ptr1++ = (Char)(cptr2 - cptr1);
-		while (cptr1 < cptr2)
+		*ptr1++ = (Char)(cptr2 - cptr1.v);
+		while (cptr1.v < cptr2)
 		{
-			*ptr1++ = (Char)*cptr1++;
+			*ptr1++ = (Char)*cptr1.v++;
+			cptr1.leng--;
 		}
-		if (*cptr1 == 0)
+		if (cptr1.leng == 0)
 		{
 			*ptr1++ = 0;
 			break;
 		}
 		else
 		{
-			cptr1++;
+			cptr1.v++;
+			cptr1.leng--;
 		}
 	}
 	WriteMInt16((UInt8*)&ptr1[0], reqType);
@@ -372,7 +376,7 @@ UIntOS Net::DNSClient::GetServerName(NN<Data::ArrayListNN<RequestAnswer>> answer
 	return GetByAddrName(answers, this->serverAddr);
 }
 
-UIntOS Net::DNSClient::GetCAARecord(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNN domain)
+UIntOS Net::DNSClient::GetCAARecord(NN<Data::ArrayListNN<RequestAnswer>> answers, Text::CStringNZ domain)
 {
 	return GetByType(answers, domain, 257);
 }

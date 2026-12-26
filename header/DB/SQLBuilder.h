@@ -26,7 +26,7 @@ namespace DB
 		~SQLBuilder();
 
 		void AppendCmdSlow(UnsafeArrayOpt<const UTF8Char> val);
-		void AppendCmdC(Text::CStringNN val);
+		void AppendCmdC(Text::CStringNZ val);
 		void AppendInt32(Int32 val);
 		void AppendNInt32(NInt32 val);
 		void AppendInt64(Int64 val);
@@ -50,13 +50,13 @@ namespace DB
 		void AppendTableName(NN<DB::TableDef> table);
 		void AppendCol(UnsafeArray<const UTF8Char> val);
 		void AppendCol(const WChar *val);
-		void AppendTrim(Text::CStringNN val);
+		void AppendTrim(Text::CStringNZ val);
 		void AppendSQLCommand(NN<SQL::SQLCommand> cmd);
 
 		void Clear();
 		UnsafeArray<const UTF8Char> ToString() const;
 		UIntOS GetLength() const;
-		Text::CStringNN ToCString() const;
+		Text::CStringZ ToCString() const;
 		NN<Text::String> ToNewString() const;
 		Data::ByteArrayR ToByteArray() const;
 		DB::SQLType GetSQLType() const;

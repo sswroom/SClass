@@ -178,7 +178,7 @@ Bool Media::CS::TransferParam::Equals(NN<const TransferParam> tran) const
 }
 
 
-Text::CStringNN Media::CS::TransferTypeGetName(Media::CS::TransferType ttype)
+Text::CStringZ Media::CS::TransferTypeGetName(Media::CS::TransferType ttype)
 {
 	switch (ttype)
 	{

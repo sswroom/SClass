@@ -12,7 +12,7 @@ Media::MediaFile::MediaFile(NN<Text::String> name) : IO::ParsedObject(name)
 	this->releaseChapter = false;
 }
 
-Media::MediaFile::MediaFile(Text::CStringNN name) : IO::ParsedObject(name)
+Media::MediaFile::MediaFile(Text::CStringNZ name) : IO::ParsedObject(name)
 {
 	this->chapters = nullptr;
 	this->releaseChapter = false;

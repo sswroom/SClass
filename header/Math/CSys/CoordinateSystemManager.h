@@ -145,7 +145,8 @@ namespace Math
 				Double latitudeOfOrigin;
 				Double scaleFactor;
 				CoordinateSystem::UnitType unitType;
-				const Char *geoName;
+				UnsafeArray<const UTF8Char> geoName;
+				UIntOS geoNameLen;
 			} ProjectedCSysInfo;
 
 			typedef struct
@@ -153,7 +154,8 @@ namespace Math
 				UInt32 srid;
 				UnsafeArray<const UTF8Char> geoName;
 				UIntOS geoNameLen;
-				const Char *datumName;
+				UnsafeArray<const UTF8Char> datumName;
+				UIntOS datumNameLen;
 				Math::EarthEllipsoid::EarthEllipsoidType eet;
 			} GeographicCSysInfo;
 
@@ -183,27 +185,27 @@ namespace Math
 			static Optional<ProjectedCoordinateSystem> SRCreateProjCSys(UInt32 epsgId);
 			static Optional<GeographicCoordinateSystem> SRCreateGeogCSys(UInt32 epsgId);
 			
-			static Optional<CoordinateSystem> CreateFromName(Text::CStringNN name, OptOut<Bool> axisInvertable);
-			static NN<CoordinateSystem> CreateFromNameOrDef(Text::CStringNN name);
+			static Optional<CoordinateSystem> CreateFromName(Text::CStringNZ name, OptOut<Bool> axisInvertable);
+			static NN<CoordinateSystem> CreateFromNameOrDef(Text::CStringNZ name);
 
-			static Optional<const CoordinateSystemManager::DatumInfo> GetDatumInfoByName(UnsafeArray<const UTF8Char> name);
-			static void FillDatumData(NN<GeographicCoordinateSystem::DatumData1> data, Optional<const DatumInfo> datum, Text::CStringNN name, NN<Math::EarthEllipsoid> ee, Optional<const SpheroidInfo> spheroid);
+			static Optional<const CoordinateSystemManager::DatumInfo> GetDatumInfoByName(Text::CStringNZ name);
+			static void FillDatumData(NN<GeographicCoordinateSystem::DatumData1> data, Optional<const DatumInfo> datum, Text::CStringNZ name, NN<Math::EarthEllipsoid> ee, Optional<const SpheroidInfo> spheroid);
 
 			static Optional<ProjectedCoordinateSystem> CreateProjCoordinateSystemDefName(ProjCoordSysType pcst);
 			static NN<CoordinateSystem> CreateProjCoordinateSystemDefNameOrDef(ProjCoordSysType pcst);
-			static Optional<ProjectedCoordinateSystem> CreateProjCoordinateSystem(Text::CStringNN sourceName, UnsafeArray<const UTF8Char> projName);
+			static Optional<ProjectedCoordinateSystem> CreateProjCoordinateSystem(Text::CStringNZ sourceName, Text::CStringNZ projName);
 			static UIntOS GetProjCoordinateSystems(NN<Data::ArrayListNative<ProjCoordSysType>> csysList);
 			static UIntOS GetProjCoordinateSystemNames(NN<Data::ArrayListArr<const UTF8Char>> nameList);
-			static Optional<const ProjectedCSysInfo> GetProjCoordinateSystemInfo(UnsafeArray<const UTF8Char> projName);
+			static Optional<const ProjectedCSysInfo> GetProjCoordinateSystemInfo(Text::CStringNZ projName);
 
 			static Optional<GeographicCoordinateSystem> CreateGeogCoordinateSystemDefName(GeoCoordSysType gcst);
-			static Optional<GeographicCoordinateSystem> CreateGeogCoordinateSystem(Text::CStringNN sourceName, UnsafeArray<const UTF8Char> geoName);
+			static Optional<GeographicCoordinateSystem> CreateGeogCoordinateSystem(Text::CStringNZ sourceName, Text::CStringNZ geoName);
 			static UIntOS GetGeogCoordinateSystems(NN<Data::ArrayListNative<GeoCoordSysType>> csysList);
-			static Optional<const GeographicCSysInfo> GetGeogCoordinateSystemInfo(UnsafeArray<const UTF8Char> geoName);
+			static Optional<const GeographicCSysInfo> GetGeogCoordinateSystemInfo(Text::CStringNZ geoName);
 			static NN<GeographicCoordinateSystem> CreateWGS84Csys();
 			static NN<CoordinateSystem> CreateCsysByCoord(Math::Coord2DDbl coord);
 
-			static Text::CStringNN GeoCoordSysTypeGetName(GeoCoordSysType gcst);
+			static Text::CStringZ GeoCoordSysTypeGetName(GeoCoordSysType gcst);
 			static Text::CString ProjCoordSysTypeGetName(ProjCoordSysType pcst);
 		};
 	}

@@ -3,7 +3,7 @@
 #include "Text/CharUtil.h"
 #include "Text/MyStringW.h"
 
-static Bool RIMEMarker(Text::CStringNN line, Text::CStringNN marker)
+static Bool RIMEMarker(Text::CStringNZ line, Text::CStringNZ marker)
 {
 	line = line.LTrim();
 	if (!line.StartsWith(marker))
@@ -13,7 +13,7 @@ static Bool RIMEMarker(Text::CStringNN line, Text::CStringNN marker)
 	return i == line.leng || line.v[i] == '#';
 }
 
-static Bool RIMEColumn(Text::CStringNN name, UIntOS index, OutParam<UIntOS> textColumn, OutParam<UIntOS> codeColumn, Bool &hasText, Bool &hasCode)
+static Bool RIMEColumn(Text::CStringNZ name, UIntOS index, OutParam<UIntOS> textColumn, OutParam<UIntOS> codeColumn, Bool &hasText, Bool &hasCode)
 {
 	while (name.leng && (name.v[0] == ' ' || name.v[0] == '\t'))
 	{
@@ -70,7 +70,7 @@ Bool Text::RIMEDictImporter::MergeCangjie(NN<Text::CangjieData> data, Data::Byte
 		UIntOS start = pos;
 		while (pos < size && bytes[pos] != '\r' && bytes[pos] != '\n')
 			pos++;
-		Text::CStringNN line(bytes + start, pos - start);
+		Text::CStringNZ line(bytes + start, pos - start);
 		if (pos < size && bytes[pos++] == '\r' && pos < size && bytes[pos] == '\n')
 			pos++;
 		if (!body)
@@ -93,7 +93,7 @@ Bool Text::RIMEDictImporter::MergeCangjie(NN<Text::CangjieData> data, Data::Byte
 			{
 				if (columnsDeclared) return false;
 				columnsDeclared = true;
-				Text::CStringNN value = line.Substring(8).LTrim();
+				Text::CStringNZ value = line.Substring(8).LTrim();
 				if (value.leng == 0 || value.v[0] == '#')
 				{
 					inColumns = true;
@@ -110,7 +110,7 @@ Bool Text::RIMEDictImporter::MergeCangjie(NN<Text::CangjieData> data, Data::Byte
 					{
 						if (value.v[i] == ',' || i == end - 1)
 						{
-							if (!RIMEColumn(Text::CStringNN(value.v + itemStart, i - itemStart), columnCount++, textColumn, codeColumn, hasText, hasCode)) return false;
+							if (!RIMEColumn(Text::CStringNZ(value.v + itemStart, i - itemStart), columnCount++, textColumn, codeColumn, hasText, hasCode)) return false;
 							itemStart = i + 1;
 						}
 						i++;
@@ -119,7 +119,7 @@ Bool Text::RIMEDictImporter::MergeCangjie(NN<Text::CangjieData> data, Data::Byte
 			}
 			else if (inColumns)
 			{
-				Text::CStringNN item = line.LTrim();
+				Text::CStringNZ item = line.LTrim();
 				if (item.leng == 0 || item.v[0] == '#')
 					continue;
 				if (line.leng == item.leng)
@@ -131,7 +131,7 @@ Bool Text::RIMEDictImporter::MergeCangjie(NN<Text::CangjieData> data, Data::Byte
 					item = item.Substring(2);
 					UIntOS i = 0;
 					while (i < item.leng && item.v[i] != '#') i++;
-					if (!RIMEColumn(Text::CStringNN(item.v, i), columnCount++, textColumn, codeColumn, hasText, hasCode)) return false;
+					if (!RIMEColumn(Text::CStringNZ(item.v, i), columnCount++, textColumn, codeColumn, hasText, hasCode)) return false;
 				}
 				else
 				{
@@ -140,11 +140,11 @@ Bool Text::RIMEDictImporter::MergeCangjie(NN<Text::CangjieData> data, Data::Byte
 			}
 			continue;
 		}
-		Text::CStringNN trimmed = line.LTrim();
+		Text::CStringNZ trimmed = line.LTrim();
 		if (trimmed.leng == 0 || trimmed.v[0] == '#')
 			continue;
-		Text::CStringNN text = CSTR("");
-		Text::CStringNN code = CSTR("");
+		Text::CStringNZ text = CSTR("");
+		Text::CStringNZ code = CSTR("");
 		UIntOS fieldStart = 0;
 		UIntOS fieldIndex = 0;
 		UIntOS i = 0;
@@ -152,8 +152,8 @@ Bool Text::RIMEDictImporter::MergeCangjie(NN<Text::CangjieData> data, Data::Byte
 		{
 			if (i == line.leng || line.v[i] == '\t')
 			{
-				if (fieldIndex == textColumn) text = Text::CStringNN(line.v + fieldStart, i - fieldStart);
-				if (fieldIndex == codeColumn) code = Text::CStringNN(line.v + fieldStart, i - fieldStart);
+				if (fieldIndex == textColumn) text = Text::CStringNZ(line.v + fieldStart, i - fieldStart);
+				if (fieldIndex == codeColumn) code = Text::CStringNZ(line.v + fieldStart, i - fieldStart);
 				fieldStart = i + 1;
 				fieldIndex++;
 			}

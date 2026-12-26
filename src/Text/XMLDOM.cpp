@@ -8,7 +8,7 @@
 #include "Text/XML.h"
 #include "Text/XMLDOM.h"
 
-Text::XMLAttrib::XMLAttrib(Text::CStringNN name, Text::CString value) : XMLNode(Text::XMLNode::NodeType::Attribute)
+Text::XMLAttrib::XMLAttrib(Text::CStringNZ name, Text::CString value) : XMLNode(Text::XMLNode::NodeType::Attribute)
 {
 	NN<Text::String> nns;
 	this->name = nullptr;
@@ -19,7 +19,7 @@ Text::XMLAttrib::XMLAttrib(Text::CStringNN name, Text::CString value) : XMLNode(
 		this->name = nns = Text::String::New(name.leng);
 		Text::XML::ParseStr(nns, name.v, name.GetEndPtr());
 	}
-	Text::CStringNN nnvalue;
+	Text::CStringZ nnvalue;
 	if (value.SetTo(nnvalue) && nnvalue.leng > 0)
 	{
 		this->value = nns = Text::String::New(nnvalue.leng);
@@ -141,7 +141,7 @@ Optional<Text::XMLAttrib> Text::XMLNode::GetAttrib(UIntOS index)
 	return attribArr->GetItem(index);
 }
 
-Optional<Text::XMLAttrib> Text::XMLNode::GetFirstAttrib(Text::CStringNN attrName)
+Optional<Text::XMLAttrib> Text::XMLNode::GetFirstAttrib(Text::CStringNZ attrName)
 {
 	NN<Data::ArrayListNN<XMLAttrib>> attribArr;
 	if (!this->attribArr.SetTo(attribArr))
@@ -290,7 +290,7 @@ void Text::XMLNode::GetInnerText(NN<Text::StringBuilderUTF8> sb)
 	}
 }
 
-UnsafeArray<NN<Text::XMLNode>> Text::XMLNode::SearchNode(Text::CStringNN path, OutParam<UIntOS> cnt)
+UnsafeArray<NN<Text::XMLNode>> Text::XMLNode::SearchNode(Text::CStringNZ path, OutParam<UIntOS> cnt)
 {
 	Data::ArrayListNN<XMLNode> outArr;
 	UnsafeArray<NN<Text::XMLNode>> outs;
@@ -306,7 +306,7 @@ UnsafeArray<NN<Text::XMLNode>> Text::XMLNode::SearchNode(Text::CStringNN path, O
 	return outs;
 }
 
-Optional<Text::XMLNode> Text::XMLNode::SearchFirstNode(Text::CStringNN path)
+Optional<Text::XMLNode> Text::XMLNode::SearchFirstNode(Text::CStringNZ path)
 {
 	Data::ArrayListNN<XMLNode> outArr;
 	SearchNodeBegin(path, outArr, true);
@@ -318,7 +318,7 @@ void Text::XMLNode::ReleaseSearch(UnsafeArray<NN<XMLNode>> searchResult)
 	MemFreeArr(searchResult);
 }					
 
-void Text::XMLNode::SearchNodeBegin(Text::CStringNN path, NN<Data::ArrayListNN<XMLNode>> outArr, Bool singleResult)
+void Text::XMLNode::SearchNodeBegin(Text::CStringNZ path, NN<Data::ArrayListNN<XMLNode>> outArr, Bool singleResult)
 {
 	UTF8Char myPath[256];
 	UIntOS i;
@@ -689,7 +689,7 @@ Bool Text::XMLNode::SearchEval(UIntOS level, NN<Data::ArrayListArr<UTF8Char>> re
 	}
 }
 
-Text::CStringNN Text::XMLNode::NodeTypeGetName(NodeType ntype)
+Text::CStringZ Text::XMLNode::NodeTypeGetName(NodeType ntype)
 {
 	switch (ntype)
 	{

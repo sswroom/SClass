@@ -24,7 +24,7 @@ Data::Class::~Class()
 	this->fields.FreeAll(FreeFieldInfo);
 }
 
-UIntOS Data::Class::AddField(Text::CStringNN name, IntOS ofst, Data::VariItem::ItemType itemType, Bool notNull)
+UIntOS Data::Class::AddField(Text::CStringNZ name, IntOS ofst, Data::VariItem::ItemType itemType, Bool notNull)
 {
 	NN<FieldInfo> field = MemAllocNN(FieldInfo);
 	field->name = Text::String::New(name);
@@ -37,7 +37,7 @@ UIntOS Data::Class::AddField(Text::CStringNN name, IntOS ofst, Data::VariItem::I
 	return Data::VariItem::GetItemSize(itemType);
 }
 
-UIntOS Data::Class::AddFieldEnum(Text::CStringNN name, IntOS ofst, Text::CStringNN typeName, UIntOS fieldSize, ByNameFunc byNameFunc)
+UIntOS Data::Class::AddFieldEnum(Text::CStringNZ name, IntOS ofst, Text::CStringNZ typeName, UIntOS fieldSize, ByNameFunc byNameFunc)
 {
 	NN<FieldInfo> field = MemAllocNN(FieldInfo);
 	field->name = Text::String::New(name);
@@ -61,102 +61,102 @@ UIntOS Data::Class::AddFieldEnum(Text::CStringNN name, IntOS ofst, Text::CString
 	return Data::VariItem::GetItemSize(field->itemType);
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const UInt8 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const UInt8 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::U8, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Int8 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Int8 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::I8, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const UInt16 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const UInt16 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::U16, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Int16 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Int16 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::I16, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const UInt32 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const UInt32 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::U32, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Int32 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Int32 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::I32, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const NInt32 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const NInt32 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::NI32, false) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const UInt64 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const UInt64 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::U64, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Int64 *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Int64 *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::I64, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Single *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Single *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::F32, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Double *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Double *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::F64, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, Text::String *const *val)
+Bool Data::Class::AddField(Text::CStringNZ name, Text::String *const *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::Str, false) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Optional<Text::String> *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Optional<Text::String> *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::Str, false) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const NN<Text::String> *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const NN<Text::String> *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::Str, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Data::Timestamp *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Data::Timestamp *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::Timestamp, false) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Data::Date *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Data::Date *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::Date, false) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Bool *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Bool *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::BOOL, true) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, Data::ReadonlyArray<UInt8> *const *val)
+Bool Data::Class::AddField(Text::CStringNZ name, Data::ReadonlyArray<UInt8> *const *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::ByteArr, false) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, const Optional<Math::Geometry::Vector2D> *val)
+Bool Data::Class::AddField(Text::CStringNZ name, const Optional<Math::Geometry::Vector2D> *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::Vector, false) != 0;
 }
 
-Bool Data::Class::AddField(Text::CStringNN name, Data::UUID *const *val)
+Bool Data::Class::AddField(Text::CStringNZ name, Data::UUID *const *val)
 {
 	return this->AddField(name, ((UInt8*)val) - (UInt8*)this->refObj, Data::VariItem::ItemType::UUID, false) != 0;
 }
@@ -346,7 +346,7 @@ void Data::Class::ToCppClassHeader(NN<Text::StringBase<UTF8Char>> clsName, UIntO
 			sb->AppendC(UTF8STRC("void Set"));
 			sb->AppendChar(Text::CharUtil::ToUpper(field->name->v[0]), 1);
 			sb->AppendC(field->name->v + 1, field->name->leng - 1);
-			sb->AppendC(UTF8STRC("FromName(Text::CStringNN "));
+			sb->AppendC(UTF8STRC("FromName(Text::CStringNZ "));
 			sb->Append(field->name);
 			sb->AppendC(UTF8STRC(");\r\n"));
 
@@ -360,7 +360,7 @@ void Data::Class::ToCppClassHeader(NN<Text::StringBase<UTF8Char>> clsName, UIntO
 		}
 		else
 		{
-			Text::CStringNN cppType = Text::CPPText::GetCppType(field->itemType, field->notNull);
+			Text::CStringZ cppType = Text::CPPText::GetCppType(field->itemType, field->notNull);
 			sb->AppendChar('\t', tabLev + 1);
 			sb->Append(cppType);
 			sb->AppendUTF8Char(' ');
@@ -387,7 +387,7 @@ void Data::Class::ToCppClassHeader(NN<Text::StringBase<UTF8Char>> clsName, UIntO
 				sb->AppendC(field->name->v + 1, field->name->leng - 1);
 				if (field->notNull)
 				{
-					sb->AppendC(UTF8STRC("(Text::CStringNN "));
+					sb->AppendC(UTF8STRC("(Text::CStringNZ "));
 				}
 				else
 				{
@@ -605,7 +605,7 @@ void Data::Class::ToCppClassSource(Optional<Text::StringBase<UTF8Char>> clsPrefi
 			sb->AppendC(UTF8STRC("::Set"));
 			sb->AppendChar(Text::CharUtil::ToUpper(field->name->v[0]), 1);
 			sb->AppendC(field->name->v + 1, field->name->leng - 1);
-			sb->AppendC(UTF8STRC("FromName(Text::CStringNN "));
+			sb->AppendC(UTF8STRC("FromName(Text::CStringNZ "));
 			sb->Append(field->name);
 			sb->AppendC(UTF8STRC(")\r\n"));
 			sb->AppendChar('\t', tabLev);
@@ -648,7 +648,7 @@ void Data::Class::ToCppClassSource(Optional<Text::StringBase<UTF8Char>> clsPrefi
 		}
 		else
 		{
-			Text::CStringNN cppType = Text::CPPText::GetCppType(field->itemType, field->notNull);
+			Text::CStringZ cppType = Text::CPPText::GetCppType(field->itemType, field->notNull);
 			sb->AppendChar('\t', tabLev);
 			sb->Append(cppType);
 			sb->AppendUTF8Char(' ');
@@ -708,7 +708,7 @@ void Data::Class::ToCppClassSource(Optional<Text::StringBase<UTF8Char>> clsPrefi
 					sb->AppendC(UTF8STRC("::Set"));
 					sb->AppendChar(Text::CharUtil::ToUpper(field->name->v[0]), 1);
 					sb->AppendC(field->name->v + 1, field->name->leng - 1);
-					sb->AppendC(UTF8STRC("(Text::CStringNN "));
+					sb->AppendC(UTF8STRC("(Text::CStringNZ "));
 					sb->Append(field->name);
 					sb->AppendC(UTF8STRC(")\r\n"));
 					sb->AppendChar('\t', tabLev);
@@ -1008,7 +1008,7 @@ void Data::Class::ToJavaClass(NN<Text::StringBase<UTF8Char>> clsName, UIntOS tab
 	sbCode.AppendC(UTF8STRC("{\r\n"));
 	NN<FieldInfo> field;
 	NN<Text::String> typeName;
-	Text::CStringNN javaType;
+	Text::CStringZ javaType;
 	UIntOS i = 0;
 	UIntOS j = this->fields.GetCount();
 	while (i < j)
@@ -1204,7 +1204,7 @@ void Data::Class::ToJavaClass(NN<Text::StringBase<UTF8Char>> clsName, UIntOS tab
 	sb->AppendC(UTF8STRC("}\r\n"));
 }
 
-Optional<Data::Class> Data::Class::ParseFromStr(Text::CStringNN str)
+Optional<Data::Class> Data::Class::ParseFromStr(Text::CStringNZ str)
 {
 	Optional<Data::Class> cls = ParseFromCpp(str);
 	if (cls.NotNull())
@@ -1212,7 +1212,7 @@ Optional<Data::Class> Data::Class::ParseFromStr(Text::CStringNN str)
 	return nullptr;
 }
 
-Optional<Data::Class> Data::Class::ParseFromCpp(Text::CStringNN str)
+Optional<Data::Class> Data::Class::ParseFromCpp(Text::CStringNZ str)
 {
 	NN<Data::Class> cls;
 	IntOS ofst = 0;

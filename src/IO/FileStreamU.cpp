@@ -502,7 +502,7 @@ void IO::FileStream::SetFileTimes(const Data::Timestamp &creationTime, const Dat
 	utime((const Char*)this->sourceName->v.Ptr(), &t);
 }
 
-UIntOS IO::FileStream::LoadFile(Text::CStringNN fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize)
+UIntOS IO::FileStream::LoadFile(Text::CStringNZ fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize)
 {
 	IO::FileStream fs(fileName, FileMode::ReadOnly, FileShare::DenyNone, BufferType::Normal);
 	if (fs.IsError())

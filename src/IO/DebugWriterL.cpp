@@ -40,7 +40,7 @@ void IO::DebugWriter::Flush()
 	}
 }
 
-Bool IO::DebugWriter::Write(Text::CStringNN str)
+Bool IO::DebugWriter::Write(Text::CStringZ str)
 {
 	str.ConcatTo(&this->clsData->buff[this->clsData->buffSize]);
 	this->clsData->buffSize += str.leng;
@@ -48,7 +48,7 @@ Bool IO::DebugWriter::Write(Text::CStringNN str)
 	return true;
 }
 
-Bool IO::DebugWriter::WriteLine(Text::CStringNN str)
+Bool IO::DebugWriter::WriteLine(Text::CStringZ str)
 {
 	str.ConcatTo(&this->clsData->buff[this->clsData->buffSize]);
 	this->clsData->buffSize += str.leng;

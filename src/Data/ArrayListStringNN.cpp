@@ -92,7 +92,7 @@ NN<Text::String> Data::ArrayListStringNN::JoinString() const
 	return newStr;
 }
 
-NN<Text::String> Data::ArrayListStringNN::JoinString(Text::CStringNN s) const
+NN<Text::String> Data::ArrayListStringNN::JoinString(Text::CStringNZ s) const
 {
 	NN<Text::String> newStr;
 	UIntOS newStrLeng = 0;

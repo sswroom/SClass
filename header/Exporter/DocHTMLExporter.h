@@ -19,11 +19,11 @@ namespace Exporter
 		virtual SupportType IsObjectSupported(NN<IO::ParsedObject> pobj);
 		virtual Bool GetOutputName(UIntOS index, UnsafeArray<UTF8Char> nameBuff, UnsafeArray<UTF8Char> fileNameBuff);
 		virtual void SetCodePage(UInt32 codePage);
-		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
+		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
 
 	private:
 		static void WriteColor(NN<IO::Writer> writer, UInt32 color);
-		static void WriteItems(NN<IO::Writer> writer, NN<Data::ReadingListNN<Text::Doc::DocItem>> items, Text::CStringNN parentNodeName);
+		static void WriteItems(NN<IO::Writer> writer, NN<Data::ReadingListNN<Text::Doc::DocItem>> items, Text::CStringNZ parentNodeName);
 	};
 }
 #endif

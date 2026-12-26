@@ -26,15 +26,15 @@ namespace IO
 		virtual Optional<Text::String> GetCateValue(Text::CStringNZ category, Text::CStringNZ name);
 		virtual Bool SetValue(NN<Text::String> category, NN<Text::String> name, Optional<Text::String> value);
 		virtual Bool SetValue(Text::CStringNZ category, Text::CStringNZ name, Text::CString value);
-		virtual Bool RemoveValue(Text::CString category, Text::CStringNZ name);
+		virtual Bool RemoveValue(Text::CStringOptNZ category, Text::CStringNZ name);
 		virtual UIntOS GetCateCount() const;
 		virtual UIntOS GetCateList(NN<Data::ArrayListStringNN> cateList, Bool withEmpty);
 		virtual UIntOS GetKeys(NN<Text::String> category, NN<Data::ArrayListStringNN> keyList);
 		virtual UIntOS GetKeys(Text::CStringNZ category, NN<Data::ArrayListStringNN> keyList);
-		virtual UIntOS GetCount(Text::CString category) const;
-		virtual Optional<Text::String> GetKey(Text::CString category, UIntOS index) const;
-		virtual Bool HasCategory(Text::CString category) const;
-		Optional<IO::ConfigFile> CloneCate(Text::CString category);
+		virtual UIntOS GetCount(Text::CStringOptNZ category) const;
+		virtual Optional<Text::String> GetKey(Text::CStringOptNZ category, UIntOS index) const;
+		virtual Bool HasCategory(Text::CStringOptNZ category) const;
+		Optional<IO::ConfigFile> CloneCate(Text::CStringOptNZ category);
 
 		void MergeConfig(NN<IO::ConfigFile> cfg);
 	};

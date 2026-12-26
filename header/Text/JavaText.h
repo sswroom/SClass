@@ -11,8 +11,8 @@ namespace Text
 	public:
 		static void ToJavaName(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> usName, Bool isClass);
 		static void ToDBName(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> name);
-		static Text::CStringNN GetJavaTypeName(DB::DBUtil::ColType colType, Bool notNull);
-		static Text::CStringNN GetJavaTypeName(Data::VariItem::ItemType itemType, Bool notNull);
+		static Text::CStringZ GetJavaTypeName(DB::DBUtil::ColType colType, Bool notNull);
+		static Text::CStringZ GetJavaTypeName(Data::VariItem::ItemType itemType, Bool notNull);
 	};
 }
 #endif

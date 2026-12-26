@@ -61,7 +61,7 @@ namespace DB
 		static ReadingDBTool *MongoDBSource(UnsafeArray<const UTF8Char> url, NN<IO::LogTool> log, Text::CString logPrefix);
 
 	protected:
-		void AddLogMsgC(Text::CStringNN msg, IO::LogHandler::LogLevel logLev);
+		void AddLogMsgC(Text::CStringNZ msg, IO::LogHandler::LogLevel logLev);
 
 		UIntOS SplitMySQL(UnsafeArray<UnsafeArray<UTF8Char>> outStrs, UIntOS maxCnt, UnsafeArray<UTF8Char> oriStr);
 		UIntOS SplitMSSQL(UnsafeArray<UnsafeArray<UTF8Char>> outStrs, UIntOS maxCnt, UnsafeArray<UTF8Char> oriStr);
@@ -71,7 +71,7 @@ namespace DB
 		virtual ~ReadingDBTool();
 
 		void SetFailTrigger(SQLFailedFunc trig);
-		Optional<DB::DBReader> ExecuteReader(Text::CStringNN sqlCmd);
+		Optional<DB::DBReader> ExecuteReader(Text::CStringZ sqlCmd);
 		virtual void CloseReader(NN<DB::DBReader> r);
 		DB::SQLType GetSQLType() const;
 		Bool IsAxisAware() const;
@@ -87,8 +87,8 @@ namespace DB
 		
 		UnsafeArray<UTF8Char> DBColUTF8(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const UTF8Char> colName);
 		UnsafeArray<UTF8Char> DBColW(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const WChar> colName);
-		UnsafeArray<UTF8Char> DBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNN val);
-		UnsafeArray<UTF8Char> DBStr(UnsafeArray<UTF8Char> sqlstr, Text::CStringNN str);
+		UnsafeArray<UTF8Char> DBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ val);
+		UnsafeArray<UTF8Char> DBStr(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ str);
 		UnsafeArray<UTF8Char> DBStrOpt(UnsafeArray<UTF8Char> sqlstr, Text::CString str);
 		UnsafeArray<UTF8Char> DBStrW(UnsafeArray<UTF8Char> sqlstr, UnsafeArrayOpt<const WChar> str);
 		UnsafeArray<UTF8Char> DBInt32(UnsafeArray<UTF8Char> sqlstr, Int32 val);
@@ -101,16 +101,16 @@ namespace DB
 
 		UInt32 GetDataCnt();
 
-		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> arr);
 		virtual UIntOS QuerySchemaNames(NN<Data::ArrayListStringNN> arr);
-		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 
 		virtual UIntOS GetDatabaseNames(NN<Data::ArrayListStringNN> arr);
 		virtual void ReleaseDatabaseNames(NN<Data::ArrayListStringNN> arr);
-		virtual Bool ChangeDatabase(Text::CStringNN databaseName);
+		virtual Bool ChangeDatabase(Text::CStringNZ databaseName);
 		virtual Optional<Text::String> GetCurrDBName();
-		Bool GetDBCollation(Text::CStringNN databaseName, NN<Collation> collation);
+		Bool GetDBCollation(Text::CStringNZ databaseName, NN<Collation> collation);
 
 		UIntOS GetVariables(NN<Data::ArrayListObj<Data::TwinItemObj<Optional<Text::String>, Optional<Text::String>>>> vars);
 		void FreeVariables(NN<Data::ArrayListObj<Data::TwinItemObj<Optional<Text::String>, Optional<Text::String>>>> vars);

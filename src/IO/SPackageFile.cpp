@@ -431,7 +431,7 @@ IO::SPackageFile::~SPackageFile()
 	}
 }
 
-Bool IO::SPackageFile::AddFile(NN<IO::StreamData> fd, Text::CStringNN fileName, const Data::Timestamp &modTime)
+Bool IO::SPackageFile::AddFile(NN<IO::StreamData> fd, Text::CStringNZ fileName, const Data::Timestamp &modTime)
 {
 	UInt8 dataBuff[512];
 	UInt64 dataSize = fd->GetDataSize();
@@ -516,7 +516,7 @@ Bool IO::SPackageFile::AddFile(NN<IO::StreamData> fd, Text::CStringNN fileName, 
 	return succ;
 }
 
-Bool IO::SPackageFile::AddFile(UnsafeArray<const UInt8> fileBuff, UIntOS fileSize, Text::CStringNN fileName, const Data::Timestamp &modTime)
+Bool IO::SPackageFile::AddFile(UnsafeArray<const UInt8> fileBuff, UIntOS fileSize, Text::CStringNZ fileName, const Data::Timestamp &modTime)
 {
 	UInt8 dataBuff[512];
 	Bool needCommit = false;
@@ -668,7 +668,7 @@ void IO::SPackageFile::PauseCommit(Bool pauseCommit)
 	this->pauseCommit = pauseCommit;
 }
 
-Optional<IO::StreamData> IO::SPackageFile::CreateStreamData(Text::CStringNN fileName)
+Optional<IO::StreamData> IO::SPackageFile::CreateStreamData(Text::CStringNZ fileName)
 {
 	NN<IO::StreamData> fd;
 	Sync::MutexUsage mutUsage(this->mut);

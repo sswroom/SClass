@@ -16,13 +16,13 @@ namespace Data
 
 		virtual T Put(Optional<Text::String> key, T val);
 		T PutNN(NN<Text::String> key, T val);
-		T Put(Text::CStringNN key, T val);
+		T Put(Text::CStringNZ key, T val);
 		virtual T Get(Optional<Text::String> key) const;
 		T GetNN(NN<Text::String> key) const;
-		T Get(Text::CStringNN key) const;
+		T Get(Text::CStringNZ key) const;
 		virtual T Remove(Optional<Text::String> key);
 		T RemoveNN(NN<Text::String> key);
-		T Remove(Text::CStringNN key);
+		T Remove(Text::CStringNZ key);
 		virtual Optional<Text::String> GetKey(UIntOS index) const;
 		virtual void Clear();
 		virtual NN<StringMapObj<T>> Clone() const;
@@ -93,7 +93,7 @@ namespace Data
 		}
 	}
 
-	template <class T> T StringMapObj<T>::Put(Text::CStringNN key, T val)
+	template <class T> T StringMapObj<T>::Put(Text::CStringNZ key, T val)
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
@@ -139,7 +139,7 @@ namespace Data
 		}
 	}
 
-	template <class T> T StringMapObj<T>::Get(Text::CStringNN key) const
+	template <class T> T StringMapObj<T>::Get(Text::CStringNZ key) const
 	{
 		IntOS i;
 		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
@@ -187,7 +187,7 @@ namespace Data
 		}
 	}
 
-	template <class T> T StringMapObj<T>::Remove(Text::CStringNN key)
+	template <class T> T StringMapObj<T>::Remove(Text::CStringNZ key)
 	{
 		NN<Text::String> s;
 		IntOS i;

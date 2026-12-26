@@ -32,7 +32,7 @@ namespace DB
 			virtual ~SQLLockTableCommand();
 
 			virtual CommandType GetCommandType() const;
-			void AddTable(Text::CStringNN tableName, LockType lockType);
+			void AddTable(Text::CStringNZ tableName, LockType lockType);
 			Bool IsMultiple() const;
 			UIntOS GetTableCount() const;
 			Optional<LockInfo> GetTable(UIntOS index) const;

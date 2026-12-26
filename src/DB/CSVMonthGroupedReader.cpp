@@ -89,7 +89,7 @@ Optional<DB::CSVReader> DB::CSVMonthGroupedReader::NextReader()
 	}
 }
 
-DB::CSVMonthGroupedReader::CSVMonthGroupedReader(Text::CStringNN filePart1, Text::CStringNN filePart2, Text::CStringNN filePart3, Data::DataArray<Text::CStringNN> tableColNames, UIntOS dateCol, UIntOS dataOfst, UIntOS maxCount, Optional<Data::QueryConditions> condition, NN<Data::ArrayListNative<UIntOS>> colIndex, Bool noHeader, Int8 tzQhr)
+DB::CSVMonthGroupedReader::CSVMonthGroupedReader(Text::CStringNZ filePart1, Text::CStringNZ filePart2, Text::CStringNZ filePart3, Data::DataArray<Text::CStringNZ> tableColNames, UIntOS dateCol, UIntOS dataOfst, UIntOS maxCount, Optional<Data::QueryConditions> condition, NN<Data::ArrayListNative<UIntOS>> colIndex, Bool noHeader, Int8 tzQhr)
 {
 	this->filePart1 = Text::String::New(filePart1);
 	this->filePart2 = Text::String::New(filePart2);
@@ -167,7 +167,7 @@ DB::CSVMonthGroupedReader::~CSVMonthGroupedReader()
 	this->monthFiles.FreeAll();
 }
 
-Text::CStringNN DB::CSVMonthGroupedReader::GetClassName() const
+Text::CStringZ DB::CSVMonthGroupedReader::GetClassName() const
 {
 	return CSTR("CSVMonthGroupedReader");
 }
@@ -366,7 +366,7 @@ Bool DB::CSVMonthGroupedReader::GetColDef(UIntOS colIndex, NN<DB::ColDef> colDef
 	return false;
 }
 
-NN<Data::VariItem> DB::CSVMonthGroupedReader::GetNewItem(Text::CStringNN name)
+NN<Data::VariItem> DB::CSVMonthGroupedReader::GetNewItem(Text::CStringNZ name)
 {
 	NN<DB::CSVReader> reader;
 	if (this->currReader.SetTo(reader))

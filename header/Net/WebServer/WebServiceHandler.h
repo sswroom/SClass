@@ -22,7 +22,7 @@ namespace Net
 			Data::FastStringMapNN<ServiceInfo> services;
 
 		protected:
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 		public:
 			WebServiceHandler();
 			WebServiceHandler(Text::CStringNZ rootDir);

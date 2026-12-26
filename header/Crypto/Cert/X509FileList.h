@@ -15,7 +15,7 @@ namespace Crypto
 
 		public:
 			X509FileList(NN<Text::String> sourceName, NN<Crypto::Cert::X509Cert> cert);
-			X509FileList(Text::CStringNN sourceName, NN<Crypto::Cert::X509Cert> cert);
+			X509FileList(Text::CStringNZ sourceName, NN<Crypto::Cert::X509Cert> cert);
 			virtual ~X509FileList();
 
 			virtual FileType GetFileType() const;

@@ -230,7 +230,7 @@ void Manage::Process::FindProcessClose(NN<FindProcSess> sess)
 {
 }
 
-Int32 Manage::Process::ExecuteProcess(Text::CStringNN cmd, NN<Text::StringBuilderUTF8> result)
+Int32 Manage::Process::ExecuteProcess(Text::CStringNZ cmd, NN<Text::StringBuilderUTF8> result)
 {
 	return -1;
 }
@@ -245,12 +245,12 @@ Bool Manage::Process::IsAlreadyStarted()
 	return false;
 }
 
-Bool Manage::Process::OpenPath(Text::CStringNN path)
+Bool Manage::Process::OpenPath(Text::CStringNZ path)
 {
 	return false;
 }
 
-Text::CStringNN Manage::Process::GetPriorityName(ProcessPriority priority)
+Text::CStringZ Manage::Process::GetPriorityName(ProcessPriority priority)
 {
 	switch (priority)
 	{

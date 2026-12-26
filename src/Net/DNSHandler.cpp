@@ -55,7 +55,7 @@ Net::DNSHandler::~DNSHandler()
 	MemFreeArr(arr);
 }
 
-Bool Net::DNSHandler::GetByDomainNamev4(NN<Net::SocketUtil::AddressInfo> addr, Text::CStringNN domain)
+Bool Net::DNSHandler::GetByDomainNamev4(NN<Net::SocketUtil::AddressInfo> addr, Text::CStringNZ domain)
 {
 	NN<DomainStatus> dnsStat;
 	NN<DomainStatus> newDnsStat;
@@ -141,7 +141,7 @@ Bool Net::DNSHandler::GetByDomainNamev4(NN<Net::SocketUtil::AddressInfo> addr, T
 	return succ;
 }
 
-Bool Net::DNSHandler::GetByDomainNamev6(NN<Net::SocketUtil::AddressInfo> addr, Text::CStringNN domain)
+Bool Net::DNSHandler::GetByDomainNamev6(NN<Net::SocketUtil::AddressInfo> addr, Text::CStringNZ domain)
 {
 	NN<DomainStatus> newDnsStat;
 	NN<DomainStatus> dnsStat;
@@ -197,7 +197,7 @@ Bool Net::DNSHandler::GetByDomainNamev6(NN<Net::SocketUtil::AddressInfo> addr, T
 	NEW_CLASSNN(dnsStat, DomainStatus());
 	dnsStat->domain = Text::String::New(domain);
 	dnsStat->timeout = currTime;
-	j = this->dnsCli.GetByType(dnsStat->answers, domain, 1);
+	j = this->dnsCli.GetByType(dnsStat->answers, domain, 28);
 
 	Bool succ = false;
 	i = 0;
@@ -228,7 +228,7 @@ Bool Net::DNSHandler::GetByDomainNamev6(NN<Net::SocketUtil::AddressInfo> addr, T
 	return succ;
 }
 
-UIntOS Net::DNSHandler::GetByDomainNamesv4(Data::DataArray<Net::SocketUtil::AddressInfo> addrs, Text::CStringNN domain)
+UIntOS Net::DNSHandler::GetByDomainNamesv4(Data::DataArray<Net::SocketUtil::AddressInfo> addrs, Text::CStringNZ domain)
 {
 	if (addrs.GetCount() == 0)
 		return 0;
@@ -325,7 +325,7 @@ UIntOS Net::DNSHandler::GetByDomainNamesv4(Data::DataArray<Net::SocketUtil::Addr
 	return ret;
 }
 
-UIntOS Net::DNSHandler::GetByDomainNamesv6(Data::DataArray<Net::SocketUtil::AddressInfo> addrs, Text::CStringNN domain)
+UIntOS Net::DNSHandler::GetByDomainNamesv6(Data::DataArray<Net::SocketUtil::AddressInfo> addrs, Text::CStringNZ domain)
 {
 	if (addrs.GetCount() == 0)
 		return 0;
@@ -418,7 +418,7 @@ UIntOS Net::DNSHandler::GetByDomainNamesv6(Data::DataArray<Net::SocketUtil::Addr
 	return ret;
 }
 
-Bool Net::DNSHandler::AddHost(NN<const Net::SocketUtil::AddressInfo> addr, Text::CStringNN domain)
+Bool Net::DNSHandler::AddHost(NN<const Net::SocketUtil::AddressInfo> addr, Text::CStringNZ domain)
 {
 	NN<DomainStatus> dnsStat;
 	if (addr->addrType == Net::AddrType::IPv4)

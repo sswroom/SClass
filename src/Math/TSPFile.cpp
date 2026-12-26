@@ -80,7 +80,7 @@ UIntOS Math::TSPFile::QueryTableNames(Text::CString schemaName, NN<Data::ArrayLi
 	}
 }
 
-Optional<DB::DBReader> Math::TSPFile::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Math::TSPFile::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<DB::DBReader> reader;
 	if (tableName.Equals(UTF8STRC("StationSetup")))
@@ -94,7 +94,7 @@ Optional<DB::DBReader> Math::TSPFile::QueryTableData(Text::CString schemaName, T
 	return reader;
 }
 
-Optional<DB::TableDef> Math::TSPFile::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Math::TSPFile::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	UIntOS i;
 	UIntOS j;
@@ -193,7 +193,7 @@ Math::TSPReader::~TSPReader()
 {
 }
 
-Text::CStringNN Math::TSPReader::GetClassName() const
+Text::CStringZ Math::TSPReader::GetClassName() const
 {
 	return CSTR("TSPReader");
 }
@@ -501,7 +501,7 @@ Bool Math::TSPReader::GetUUID(UIntOS colIndex, NN<Data::UUID> uuid)
 
 UnsafeArrayOpt<UTF8Char> Math::TSPReader::GetName(UIntOS colIndex, UnsafeArray<UTF8Char> buff)
 {
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	if (this->GetName(colIndex, this->rowSize).SetTo(cstr))
 		return cstr.ConcatTo(buff);
 	return nullptr;
@@ -638,7 +638,7 @@ Math::TSPHReader::~TSPHReader()
 {
 }
 
-Text::CStringNN Math::TSPHReader::GetClassName() const
+Text::CStringZ Math::TSPHReader::GetClassName() const
 {
 	return CSTR("TSPHReader");
 }
@@ -755,7 +755,7 @@ Bool Math::TSPHReader::GetUUID(UIntOS colIndex, NN<Data::UUID> uuid)
 
 UnsafeArrayOpt<UTF8Char> Math::TSPHReader::GetName(UIntOS colIndex, UnsafeArray<UTF8Char> buff)
 {
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	if (GetName(colIndex).SetTo(cstr))
 		return cstr.ConcatTo(buff);
 	return nullptr;

@@ -11,7 +11,7 @@ namespace Crypto
 		{
 		public:
 			X509PKCS7(NN<Text::String> sourceName, Data::ByteArrayR buff);
-			X509PKCS7(Text::CStringNN sourceName, Data::ByteArrayR buff);
+			X509PKCS7(Text::CStringNZ sourceName, Data::ByteArrayR buff);
 			virtual ~X509PKCS7();
 
 			virtual FileType GetFileType() const;

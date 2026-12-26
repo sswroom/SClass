@@ -886,7 +886,7 @@ void DB::SQLGenerator::AppendColType(DB::SQLType sqlType, NN<DB::SQLBuilder> sql
 	}
 }
 
-Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNN tableName, NN<DB::TableDef> tabDef, Bool multiline)
+Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNZ tableName, NN<DB::TableDef> tabDef, Bool multiline)
 {
 	DB::SQLType sqlType = sql->GetSQLType();
 	Data::ArrayIterator<NN<DB::ColDef>> it;
@@ -897,7 +897,7 @@ Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString s
 //	Int64 autoIncStep = 1;
 	NN<DB::ColDef> col;
 	sql->AppendCmdC(CSTR("create table "));
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
 		sql->AppendCol(nns.v);
@@ -1076,7 +1076,7 @@ Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString s
 	return true;
 }
 
-Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNN tableName, NN<DB::DBReader> r)
+Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNZ tableName, NN<DB::DBReader> r)
 {
 	return GenInsertCmd(sql, schemaName, tableName, nullptr, r);
 }
@@ -1086,7 +1086,7 @@ Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, NN<DB::TableDef> tab
 	return GenInsertCmd(sql, OPTSTR_CSTR(tabDef->GetSchemaName()), tabDef->GetTableName()->ToCString(), tabDef, r);
 }
 
-Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNN tableName, Optional<DB::TableDef> tabDef, NN<DB::DBReader> r)
+Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNZ tableName, Optional<DB::TableDef> tabDef, NN<DB::DBReader> r)
 {
 	UTF8Char tmpBuff[256];
 	NN<DB::TableDef> nntabDef;
@@ -1098,7 +1098,7 @@ Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schema
 	Data::DateTime dt;
 
 	sql->AppendCmdC(CSTR("insert into "));
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
 		sql->AppendCol(nns.v);
@@ -1236,7 +1236,7 @@ Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schema
 	return true;
 }
 
-Bool DB::SQLGenerator::GenCreateDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStringNN databaseName, Optional<const Collation> collation)
+Bool DB::SQLGenerator::GenCreateDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStringNZ databaseName, Optional<const Collation> collation)
 {
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
@@ -1258,31 +1258,31 @@ Bool DB::SQLGenerator::GenCreateDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStrin
 	return true;
 }
 
-Bool DB::SQLGenerator::GenDeleteDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStringNN databaseName)
+Bool DB::SQLGenerator::GenDeleteDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStringNZ databaseName)
 {
 	sql->AppendCmdC(CSTR("DROP DATABASE "));
 	sql->AppendCol(databaseName.v);
 	return true;
 }
 
-Bool DB::SQLGenerator::GenCreateSchemaCmd(NN<DB::SQLBuilder> sql, Text::CStringNN schemaName)
+Bool DB::SQLGenerator::GenCreateSchemaCmd(NN<DB::SQLBuilder> sql, Text::CStringNZ schemaName)
 {
 	sql->AppendCmdC(CSTR("CREATE SCHEMA "));
 	sql->AppendCol(schemaName.v);
 	return true;
 }
 
-Bool DB::SQLGenerator::GenDeleteSchemaCmd(NN<DB::SQLBuilder> sql, Text::CStringNN schemaName)
+Bool DB::SQLGenerator::GenDeleteSchemaCmd(NN<DB::SQLBuilder> sql, Text::CStringNZ schemaName)
 {
 	sql->AppendCmdC(CSTR("DROP SCHEMA "));
 	sql->AppendCol(schemaName.v);
 	return true;
 }
 
-Bool DB::SQLGenerator::GenDropTableCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNN tableName)
+Bool DB::SQLGenerator::GenDropTableCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNZ tableName)
 {
 	sql->AppendCmdC(CSTR("drop table "));
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
 		sql->AppendCol(nns.v);
@@ -1292,10 +1292,10 @@ Bool DB::SQLGenerator::GenDropTableCmd(NN<DB::SQLBuilder> sql, Text::CString sch
 	return true;
 }
 
-Bool DB::SQLGenerator::GenDeleteTableDataCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNN tableName)
+Bool DB::SQLGenerator::GenDeleteTableDataCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNZ tableName)
 {
 	sql->AppendCmdC(CSTR("delete from "));
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
 		sql->AppendCol(nns.v);
@@ -1305,10 +1305,10 @@ Bool DB::SQLGenerator::GenDeleteTableDataCmd(NN<DB::SQLBuilder> sql, Text::CStri
 	return true;
 }
 
-Bool DB::SQLGenerator::GenTruncateTableCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNN tableName)
+Bool DB::SQLGenerator::GenTruncateTableCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNZ tableName)
 {
 	sql->AppendCmdC(CSTR("truncate table "));
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
 		sql->AppendCol(nns.v);
@@ -1434,14 +1434,14 @@ DB::SQLGenerator::PageStatus DB::SQLGenerator::GenSelectCmdPage(NN<DB::SQLBuilde
 	return status;
 }
 
-UnsafeArray<UTF8Char> DB::SQLGenerator::GenInsertCmd(UnsafeArray<UTF8Char> sqlstr, DB::SQLType sqlType, Text::CString schemaName, Text::CStringNN tableName, NN<DB::DBReader> r)
+UnsafeArray<UTF8Char> DB::SQLGenerator::GenInsertCmd(UnsafeArray<UTF8Char> sqlstr, DB::SQLType sqlType, Text::CString schemaName, Text::CStringNZ tableName, NN<DB::DBReader> r)
 {
 	UnsafeArray<UTF8Char> currPtr;
 	UTF8Char tmpBuff[256];
 	UnsafeArray<UTF8Char> tmpPtr;
 	UIntOS i;
 	UIntOS j;
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 
 	currPtr = Text::StrConcatC(sqlstr, UTF8STRC("insert into "));
 	if (schemaName.SetTo(cstr) && schemaName.leng > 0)

@@ -306,7 +306,7 @@ UInt32 __stdcall Net::RTPCliChannel::PlayThread(AnyType userObj)
 	return 0;
 }
 
-void Net::RTPCliChannel::SetControlURL(Text::CStringNN url)
+void Net::RTPCliChannel::SetControlURL(Text::CStringNZ url)
 {
 	OPTSTR_DEL(this->chData->controlURL);
 	this->chData->controlURL = Text::String::New(url);
@@ -515,7 +515,7 @@ Bool Net::RTPCliChannel::IsRunning()
 	return this->chData->playing;
 }
 
-Bool Net::RTPCliChannel::MapPayloadType(Int32 payloadType, Text::CStringNN typ, UInt32 freq, UInt32 nChannel)
+Bool Net::RTPCliChannel::MapPayloadType(Int32 payloadType, Text::CStringNZ typ, UInt32 freq, UInt32 nChannel)
 {
 	NN<Net::RTPPayloadHandler> hdlr;
 	if (this->chData->payloadMap.Get(payloadType).NotNull())
@@ -564,7 +564,7 @@ Bool Net::RTPCliChannel::SetPayloadFormat(Int32 payloadType, UnsafeArray<const U
 	return false;
 }
 
-NN<Net::RTPCliChannel> Net::RTPCliChannel::CreateChannel(NN<Net::SocketFactory> sockf, NN<Data::ArrayListStringNN> sdpDesc, Text::CStringNN ctrlURL, NN<Net::RTPController> playCtrl, NN<IO::LogTool> log)
+NN<Net::RTPCliChannel> Net::RTPCliChannel::CreateChannel(NN<Net::SocketFactory> sockf, NN<Data::ArrayListStringNN> sdpDesc, Text::CStringNZ ctrlURL, NN<Net::RTPController> playCtrl, NN<IO::LogTool> log)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

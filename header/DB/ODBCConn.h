@@ -66,8 +66,8 @@ namespace DB
 		virtual void GetConnName(NN<Text::StringBuilderUTF8> sb);
 		virtual void Close();
 		void Dispose();
-		virtual IntOS ExecuteNonQuery(Text::CStringNN sql);
-		virtual Optional<DB::DBReader> ExecuteReader(Text::CStringNN sql);
+		virtual IntOS ExecuteNonQuery(Text::CStringZ sql);
+		virtual Optional<DB::DBReader> ExecuteReader(Text::CStringZ sql);
 		virtual void CloseReader(NN<DB::DBReader> r);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual Bool IsLastDataError();
@@ -85,7 +85,7 @@ namespace DB
 		Optional<DBReader> GetTablesInfo(Text::CString schemaName);
 		virtual UIntOS QuerySchemaNames(NN<Data::ArrayListStringNN> names);
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
 
 	public:
 		void ShowSQLError(const UTF16Char *state, const UTF16Char *errMsg);
@@ -128,7 +128,7 @@ namespace DB
 		ODBCReader(ODBCConn *conn, void *hStmt, Bool enableDebug, Int8 tzQhr);
 		~ODBCReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

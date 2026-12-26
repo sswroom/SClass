@@ -2422,6 +2422,213 @@ UIntOS DB::DBUtil::SDBColUTF8Leng(UnsafeArray<const UTF8Char> colName, DB::SQLTy
 	}
 }
 
+UnsafeArray<UTF8Char> DB::DBUtil::SDBCol(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ colName, DB::SQLType sqlType)
+{
+	UnsafeArray<UTF8Char> sptr;
+	UnsafeArray<const UTF8Char> colNamePtr = colName.v;
+	UIntOS colNameLen = colName.leng;
+	UTF8Char c;
+	switch (sqlType)
+	{
+	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
+		sptr = sqlstr;
+		*sptr++ = '`';
+		while (colNameLen-- > 0)
+		{
+			c = *colNamePtr++;
+			if (c == '`')
+			{
+				*sptr++ = '`';
+				*sptr++ = '`';
+			}
+			else
+			{
+				*sptr++ = c;
+			}
+		}
+		*sptr++ = '`';
+		*sptr = 0;
+		return sptr;
+	case DB::SQLType::MSSQL:
+	case DB::SQLType::Access:
+		sptr = sqlstr;
+		*sptr++ = '[';
+		while (colNameLen-- > 0)
+		{
+			c = *colNamePtr++;
+			if (c == ']')
+			{
+				*sptr++ = ']';
+				*sptr++ = ']';
+			}
+			else if (c == '.')
+			{
+				*sptr++ = ']';
+				*sptr++ = '.';
+				*sptr++ = '[';
+			}
+			else
+			{
+				*sptr++ = c;
+			}
+		}
+		*sptr++ = ']';
+		*sptr = 0;
+		return sptr;
+	case DB::SQLType::MDBTools:
+		sptr = sqlstr;
+		*sptr++ = '"';
+		while (colNameLen-- > 0)
+		{
+			c = *colNamePtr++;
+			if (c == '"')
+			{
+				*sptr++ = '"';
+				*sptr++ = '"';
+			}
+			else
+			{
+				*sptr++ = c;
+			}
+		}
+		*sptr++ = '"';
+		*sptr = 0;
+		return sptr;
+	case DB::SQLType::PostgreSQL:
+		sptr = sqlstr;
+		if (Text::StringTool::IsNonASCII(colName))
+		{
+			UTF32Char c;
+			*sptr++ = 'U';
+			*sptr++ = '&';
+			*sptr++ = '\"';
+			while (true)
+			{
+				if (!Text::StrReadChar(colNamePtr, colName.GetEndPtr(), c).SetTo(colNamePtr))
+					break;
+				else if (c < 0x80)
+					*sptr++ = (UTF8Char)c;
+				else
+				{
+					*sptr++ = '\\';
+					sptr = Text::StrHexVal16(sptr, (UInt16)c);
+				}
+			}
+			*sptr++ = '\"';
+			*sptr = 0;
+		}
+		else
+		{
+			*sptr++ = '\"';
+			sptr = colName.ConcatTo(sptr);
+			*sptr++ = '\"';
+			*sptr = 0;
+		}
+		return sptr;
+	case DB::SQLType::SQLite:
+		sptr = sqlstr;
+		*sptr++ = '\"';
+		sptr = colName.ConcatTo(sptr);
+		*sptr++ = '\"';
+		*sptr = 0;
+		return sptr;
+	case DB::SQLType::Oracle:
+	case DB::SQLType::Unknown:
+	case DB::SQLType::WBEM:
+	default:
+		return colName.ConcatTo(sqlstr);
+	}
+}
+
+UIntOS DB::DBUtil::SDBColLeng(Text::CStringNZ colName, DB::SQLType sqlType)
+{
+	UIntOS leng = 0;
+	UnsafeArray<const UTF8Char> colNamePtr = colName.v;
+	UIntOS colNameLen = colName.leng;
+	UTF8Char c;
+	switch (sqlType)
+	{
+	case DB::SQLType::MySQL:
+	case DB::SQLType::MySQLU8MB4:
+		while (colNameLen-- > 0)
+		{
+			c = *colNamePtr++;
+			if (c == '`')
+			{
+				leng += 2;
+			}
+			else
+			{
+				leng += 1;
+			}
+		}
+		leng += 2;
+		return leng;
+	case DB::SQLType::MSSQL:
+	case DB::SQLType::Access:
+		while (colNameLen-- > 0)
+		{
+			c = *colNamePtr++;
+			if (c == ']')
+			{
+				leng += 2;
+			}
+			else
+			{
+				leng += 1;
+			}
+		}
+		leng += 2;
+		return leng;
+	case DB::SQLType::MDBTools:
+		while (colNameLen-- > 0)
+		{
+			c = *colNamePtr++;
+			if (c == '\"')
+			{
+				leng += 2;
+			}
+			else
+			{
+				leng += 1;
+			}
+		}
+		leng += 2;
+		return leng;
+	case DB::SQLType::PostgreSQL:
+		if (Text::StringTool::IsNonASCII(colName))
+		{
+			UTF32Char c;
+			leng += 4;
+			while (true)
+			{
+				if (!Text::StrReadChar(colNamePtr, colName.GetEndPtr(), c).SetTo(colNamePtr))
+					break;
+				else if (c < 0x80)
+					leng++;
+				else
+				{
+					leng += 5;
+				}
+			}
+			return leng;
+		}
+		else
+		{
+			leng += 2;
+			leng += colNameLen;
+			return leng;
+		}
+	case DB::SQLType::Oracle:
+	case DB::SQLType::SQLite:
+	case DB::SQLType::Unknown:
+	case DB::SQLType::WBEM:
+	default:
+		return colName.leng;
+	}
+}
+
 UnsafeArray<UTF8Char> DB::DBUtil::SDBColW(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const WChar> colName, DB::SQLType sqlType)
 {
 	UnsafeArray<const UTF8Char> sptr = Text::StrToUTF8New(colName);
@@ -2438,7 +2645,7 @@ UIntOS DB::DBUtil::SDBColWLeng(UnsafeArray<const WChar> colName, DB::SQLType sql
 	return ret;
 }
 
-UnsafeArray<UTF8Char> DB::DBUtil::SDBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNN val, DB::SQLType sqlType)
+UnsafeArray<UTF8Char> DB::DBUtil::SDBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ val, DB::SQLType sqlType)
 {
 	if (sqlType == DB::SQLType::MSSQL)
 	{
@@ -2450,7 +2657,7 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CS
 	}
 }
 
-UIntOS DB::DBUtil::SDBTrimLeng(Text::CStringNN val, DB::SQLType sqlType)
+UIntOS DB::DBUtil::SDBTrimLeng(Text::CStringNZ val, DB::SQLType sqlType)
 {
 	if (sqlType == DB::SQLType::MSSQL)
 	{
@@ -3212,7 +3419,7 @@ UnsafeArray<UTF8Char> DB::DBUtil::SDBCollation(UnsafeArray<UTF8Char> sqlstr, NN<
 	}
 }
 
-Bool DB::DBUtil::CollationParseMySQL(Text::CStringNN collName, NN<Collation> collation)
+Bool DB::DBUtil::CollationParseMySQL(Text::CStringNZ collName, NN<Collation> collation)
 {
 	UIntOS i;
 	UTF8Char sbuff[128];
@@ -3397,7 +3604,7 @@ Bool DB::DBUtil::IsNo3DGeometry(SQLType sqlType)
 	return sqlType == SQLType::MySQL;
 }
 
-Text::CStringNN DB::SQLTypeGetName(SQLType val)
+Text::CStringZ DB::SQLTypeGetName(SQLType val)
 {
 	switch (val)
 	{

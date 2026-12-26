@@ -17,10 +17,10 @@ public:
 	}
 };
 
-static Bool CheckCode(NN<Text::CangjieData> data, UInt32 ch, Text::CStringNN expected)
+static Bool CheckCode(NN<Text::CangjieData> data, UInt32 ch, Text::CStringNZ expected)
 {
 	UInt8 code[6] = {0, 0, 0, 0, 0, 0};
-	return data->GetChar(ch, code) && Text::CStringNN::FromPtr(code).Equals(expected);
+	return data->GetChar(ch, code) && Text::CStringZ::FromPtr(code).Equals(expected);
 }
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
@@ -42,7 +42,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	if (exporter.ExportFile(readOnly, CSTR("test.cjd"), data, nullptr) ||
 		exporter.ExportFile(failingPayload, CSTR("test.cjd"), data, nullptr))
 		return 1;
-	Text::CStringNN sample = CSTR(
+	Text::CStringZ sample = CSTR(
 		"\xef\xbb\xbf# dictionary\r\n---\r\n"
 		"columns:\r\n  - text\r\n  - code\r\n  - stem\r\n...\r\n"
 		"  # comment\r\n"
@@ -62,13 +62,13 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		!CheckCode(data, 0x20000, CSTR("Z")))
 		return 1;
 
-	Text::CStringNN reordered = CSTR("--- # header\ncolumns: [code, text, weight] # fields\n... # entries\nq\t\xe4\xb8\x81\t10");
+	Text::CStringZ reordered = CSTR("--- # header\ncolumns: [code, text, weight] # fields\n... # entries\nq\t\xe4\xb8\x81\t10");
 	if (!Text::RIMEDictImporter::MergeCangjie(data, Data::ByteArrayR(reordered.v, reordered.leng), imported, skipped) ||
 		imported != 1 || skipped != 0 || !CheckCode(data, 0x4e01, CSTR("Q")))
 		return 1;
 
 	data.SetChar(0x4e14, existing);
-	Text::CStringNN duplicates = CSTR("---\n...\n"
+	Text::CStringZ duplicates = CSTR("---\n...\n"
 		"\xe4\xb8\x90\ta\n\xe4\xb8\x90\txb\n"
 		"\xe4\xb8\x91\txa\n\xe4\xb8\x91\tb\n"
 		"\xe4\xb8\x92\txa\n\xe4\xb8\x92\tXB\n"
@@ -85,15 +85,15 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		!CheckCode(data, 0x4e15, CSTR("X")))
 		return 1;
 
-	Text::CStringNN invalid = CSTR("---\ncolumns:\n  - text\n...\n\xe4\xb8\x80\tx\n");
+	Text::CStringZ invalid = CSTR("---\ncolumns:\n  - text\n...\n\xe4\xb8\x80\tx\n");
 	if (Text::RIMEDictImporter::MergeCangjie(data, Data::ByteArrayR(invalid.v, invalid.leng), imported, skipped) ||
 		!CheckCode(data, 0x4e00, CSTR("BCDEF")))
 		return 1;
-	Text::CStringNN noHeader = CSTR("\xe4\xb8\x80\tx\n");
+	Text::CStringZ noHeader = CSTR("\xe4\xb8\x80\tx\n");
 	if (Text::RIMEDictImporter::MergeCangjie(data, Data::ByteArrayR(noHeader.v, noHeader.leng), imported, skipped) ||
 		!CheckCode(data, 0x4e00, CSTR("BCDEF")))
 		return 1;
-	Text::CStringNN noUsable = CSTR("---\n...\n\xe4\xb8\x80\t123\n");
+	Text::CStringZ noUsable = CSTR("---\n...\n\xe4\xb8\x80\t123\n");
 	if (Text::RIMEDictImporter::MergeCangjie(data, Data::ByteArrayR(noUsable.v, noUsable.leng), imported, skipped) ||
 		!CheckCode(data, 0x4e00, CSTR("BCDEF")))
 		return 1;

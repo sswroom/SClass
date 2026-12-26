@@ -130,11 +130,11 @@ Bool IO::ConfigFile::SetValue(Text::CStringNZ category, Text::CStringNZ name, Te
 }
 
 
-Bool IO::ConfigFile::RemoveValue(Text::CString category, Text::CStringNZ name)
+Bool IO::ConfigFile::RemoveValue(Text::CStringOptNZ category, Text::CStringNZ name)
 {
 	NN<Data::FastStringMapNN<Text::String>> cate;
 	NN<Text::String> s;
-	Text::CStringNN categoryNN = category.OrEmpty();
+	Text::CStringNZ categoryNN = category.OrEmpty();
 	if (!this->cfgVals.GetC(categoryNN).SetTo(cate))
 	{
 		NEW_CLASSNN(cate, Data::FastStringMapNN<Text::String>());
@@ -197,7 +197,7 @@ UIntOS IO::ConfigFile::GetKeys(Text::CStringNZ category, NN<Data::ArrayListStrin
 	return cnt;
 }
 
-UIntOS IO::ConfigFile::GetCount(Text::CString category) const
+UIntOS IO::ConfigFile::GetCount(Text::CStringOptNZ category) const
 {
 	NN<Data::FastStringMapNN<Text::String>> cate;
 	if (!this->cfgVals.GetC(category.OrEmpty()).SetTo(cate))
@@ -206,7 +206,7 @@ UIntOS IO::ConfigFile::GetCount(Text::CString category) const
 		return cate->GetCount();
 }
 
-Optional<Text::String> IO::ConfigFile::GetKey(Text::CString category, UIntOS index) const
+Optional<Text::String> IO::ConfigFile::GetKey(Text::CStringOptNZ category, UIntOS index) const
 {
 	NN<Data::FastStringMapNN<Text::String>> cate;
 	if (!this->cfgVals.GetC(category.OrEmpty()).SetTo(cate))
@@ -215,12 +215,12 @@ Optional<Text::String> IO::ConfigFile::GetKey(Text::CString category, UIntOS ind
 		return cate->GetKey(index);
 }
 
-Bool IO::ConfigFile::HasCategory(Text::CString category) const
+Bool IO::ConfigFile::HasCategory(Text::CStringOptNZ category) const
 {
 	return this->cfgVals.GetC(category.OrEmpty()).NotNull();
 }
 
-Optional<IO::ConfigFile> IO::ConfigFile::CloneCate(Text::CString category)
+Optional<IO::ConfigFile> IO::ConfigFile::CloneCate(Text::CStringOptNZ category)
 {
 	NN<Data::FastStringMapNN<Text::String>> cate;
 	if (!this->cfgVals.GetC(category.OrEmpty()).SetTo(cate))

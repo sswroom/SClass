@@ -42,14 +42,14 @@ namespace IO
 		SPackageFile(Text::CStringNZ fileName);
 		~SPackageFile();
 
-		Bool AddFile(NN<IO::StreamData> fd, Text::CStringNN fileName, const Data::Timestamp &modTime);
-		Bool AddFile(UnsafeArray<const UInt8> fileBuff, UIntOS fileSize, Text::CStringNN fileName, const Data::Timestamp &modTime);
+		Bool AddFile(NN<IO::StreamData> fd, Text::CStringNZ fileName, const Data::Timestamp &modTime);
+		Bool AddFile(UnsafeArray<const UInt8> fileBuff, UIntOS fileSize, Text::CStringNZ fileName, const Data::Timestamp &modTime);
 		Bool AddPackage(NN<IO::PackageFile> pkg, UTF8Char pathSeperator);
 		Bool Commit();
 		Bool OptimizeFile(Text::CStringNZ newFile);
 		void PauseCommit(Bool pauseCommit);
 
-		Optional<IO::StreamData> CreateStreamData(Text::CStringNN fileName);
+		Optional<IO::StreamData> CreateStreamData(Text::CStringNZ fileName);
 	};
 }
 #endif

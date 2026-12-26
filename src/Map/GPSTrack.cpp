@@ -533,7 +533,7 @@ UIntOS Map::GPSTrack::QueryTableNames(Text::CString schemaName, NN<Data::ArrayLi
 	return 2;
 }
 
-Optional<DB::DBReader> Map::GPSTrack::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnName, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Map::GPSTrack::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnName, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<DB::DBReader> r;
 	if (tableName.Equals(UTF8STRC("GPSData")))
@@ -547,7 +547,7 @@ Optional<DB::DBReader> Map::GPSTrack::QueryTableData(Text::CString schemaName, T
 	return r;
 }
 
-Optional<DB::TableDef> Map::GPSTrack::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> Map::GPSTrack::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	UIntOS i = 0;
 	UIntOS j;
@@ -1112,7 +1112,7 @@ Map::GPSTrackReader::~GPSTrackReader()
 {
 }
 
-Text::CStringNN Map::GPSTrackReader::GetClassName() const
+Text::CStringZ Map::GPSTrackReader::GetClassName() const
 {
 	return CSTR("GPSTrackReader");
 }

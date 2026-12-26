@@ -8,7 +8,7 @@ void DB::ForeignKeyDef::FreeColMap(NN<ColMap> colMap)
 	MemFreeNN(colMap);
 }
 
-DB::ForeignKeyDef::ForeignKeyDef(Text::CString name, Text::CString foreignSchema, Text::CStringNN foreignTable)
+DB::ForeignKeyDef::ForeignKeyDef(Text::CString name, Text::CString foreignSchema, Text::CStringNZ foreignTable)
 {
 	this->name = Text::String::NewOrNull(name);
 	this->foreignSchema = Text::String::NewOrNull(foreignSchema);
@@ -45,7 +45,7 @@ NN<Text::String> DB::ForeignKeyDef::GetForeignTable() const
 	return this->foreignTable;
 }
 
-void DB::ForeignKeyDef::AddCol(Text::CStringNN localCol, Text::CStringNN foreignCol)
+void DB::ForeignKeyDef::AddCol(Text::CStringNZ localCol, Text::CStringNZ foreignCol)
 {
 	NN<ColMap> colMap = MemAllocNN(ColMap);
 	colMap->localCol = Text::String::New(localCol);

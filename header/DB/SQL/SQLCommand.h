@@ -34,7 +34,7 @@ namespace DB
 
 			virtual CommandType GetCommandType() const = 0;
 
-			static Optional<SQLCommand> Parse(Text::CStringNN sql, DB::SQLType sqlType);
+			static Optional<SQLCommand> Parse(Text::CStringNZ sql, DB::SQLType sqlType);
 		};
 	}
 }

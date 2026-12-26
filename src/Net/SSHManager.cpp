@@ -36,7 +36,7 @@ Int32 Net::SSHManager::GetError() const
 	return this->error;
 }
 
-Optional<Net::SSHClient> Net::SSHManager::CreateClient(Text::CStringNN host, UInt16 port, Text::CStringNN userName, Text::CStringNN password)
+Optional<Net::SSHClient> Net::SSHManager::CreateClient(Text::CStringNZ host, UInt16 port, Text::CStringNZ userName, Text::CStringNZ password)
 {
 	if (this->error != 0)
 		return nullptr;
@@ -76,7 +76,7 @@ Optional<Net::SSHClient> Net::SSHManager::CreateClient(Text::CStringNN host, UIn
 	return cli;
 }
 
-Optional<Net::SSHConn> Net::SSHManager::CreateConn(Text::CStringNN host, UInt16 port, Data::Duration timeout)
+Optional<Net::SSHConn> Net::SSHManager::CreateConn(Text::CStringNZ host, UInt16 port, Data::Duration timeout)
 {
 	if (this->error != 0)
 		return nullptr;
@@ -85,7 +85,7 @@ Optional<Net::SSHConn> Net::SSHManager::CreateConn(Text::CStringNN host, UInt16 
 	return conn;
 }
 
-Text::CStringNN Net::SSHManager::ErrorGetName(Int32 errorCode)
+Text::CStringZ Net::SSHManager::ErrorGetName(Int32 errorCode)
 {
 	switch (errorCode)
 	{

@@ -18,8 +18,8 @@ namespace Map
 
 		static void __stdcall InnerUpdated(AnyType userObj);
 	public:
-		MapLayerCollection(NN<Text::String> sourceName, Text::String *layerName);
-		MapLayerCollection(Text::CStringNN sourceName, Text::CString layerName);
+		MapLayerCollection(NN<Text::String> sourceName, Optional<Text::String> layerName);
+		MapLayerCollection(Text::CStringNZ sourceName, Text::CString layerName);
 		virtual ~MapLayerCollection();
 
 		virtual UIntOS Add(NN<Map::MapDrawLayer> val);
@@ -60,8 +60,8 @@ namespace Map
 		virtual UIntOS GetGeomCol() const;
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNN tableName);
+		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DB::TableDef> GetTableDef(Text::CString schemaName, Text::CStringNZ tableName);
 
 		virtual ObjectClass GetObjectClass() const;
 		virtual NN<Math::CSys::CoordinateSystem> GetCoordinateSystem() const;

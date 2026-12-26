@@ -42,7 +42,7 @@ namespace DB
 		virtual ConnType GetConnType() const;
 		virtual void GetConnName(NN<Text::StringBuilderUTF8> sb);
 		virtual void Close();
-		virtual IntOS ExecuteNonQuery(Text::CStringNN sql);
+		virtual IntOS ExecuteNonQuery(Text::CStringZ sql);
 //		virtual IntOS ExecuteNonQuery(const WChar *sql);
 		virtual void GetLastErrorMsg(NN<Text::StringBuilderUTF8> str);
 		virtual Bool IsLastDataError();
@@ -51,8 +51,8 @@ namespace DB
 		virtual void ForceTzQhr(Int8 tzQhr);
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
-		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		virtual Optional<DBReader> ExecuteReader(Text::CStringNN sql);
+		virtual Optional<DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
+		virtual Optional<DBReader> ExecuteReader(Text::CStringZ sql);
 //		virtual DBReader *ExecuteReader(const WChar *sql);
 		virtual void CloseReader(NN<DBReader> r);
 
@@ -76,7 +76,7 @@ namespace DB
 		OLEDBReader(void *pIRowset, IntOS rowChanged, Int8 tzQhr);
 		virtual ~OLEDBReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

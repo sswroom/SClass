@@ -78,27 +78,27 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	}
 	Text::CStringNZ binary = CSTR("A\0B");
 	if (enc->GetCount() != 17 ||
-		!CheckDecode(enc->GetItemNoCheck(0), CSTR("QQ!").SubstringNoZ(0, 2), CSTR("A")) ||
+		!CheckDecode(enc->GetItemNoCheck(0), CSTR("QQ!").Substring(0, 2), CSTR("A")) ||
 		!CheckDecode(enc->GetItemNoCheck(1), binary, binary) ||
 		!CheckDecode(enc->GetItemNoCheck(2), binary, binary) ||
 		!CheckDecode(enc->GetItemNoCheck(3), binary, binary) ||
 		!CheckDecode(enc->GetItemNoCheck(4), binary, binary) ||
-		!CheckDecode(enc->GetItemNoCheck(5), CSTR("0x41,66!").SubstringNoZ(0, 7), CSTR("AB")) ||
-		!CheckDecode(enc->GetItemNoCheck(6), CSTR("\"A\\0B\"!").SubstringNoZ(0, 6), binary) ||
-		!CheckDecode(enc->GetItemNoCheck(7), CSTR("410042!").SubstringNoZ(0, 6), binary) ||
-		!CheckDecode(enc->GetItemNoCheck(8), CSTR("A=00B!").SubstringNoZ(0, 5), binary) ||
-		!CheckDecode(enc->GetItemNoCheck(9), CSTR("A!").SubstringNoZ(0, 1), CSTR("A\0")) ||
-		!CheckDecode(enc->GetItemNoCheck(10), CSTR("A!").SubstringNoZ(0, 1), CSTR("\0A")) ||
-		!CheckDecode(enc->GetItemNoCheck(11), CSTR("1.2!").SubstringNoZ(0, 3), CSTR("*")) ||
-		!CheckDecode(enc->GetItemNoCheck(12), CSTR("A%00B!").SubstringNoZ(0, 5), binary) ||
-		!CheckDecode(enc->GetItemNoCheck(13), CSTR("A%00B!").SubstringNoZ(0, 5), binary) ||
+		!CheckDecode(enc->GetItemNoCheck(5), CSTR("0x41,66!").Substring(0, 7), CSTR("AB")) ||
+		!CheckDecode(enc->GetItemNoCheck(6), CSTR("\"A\\0B\"!").Substring(0, 6), binary) ||
+		!CheckDecode(enc->GetItemNoCheck(7), CSTR("410042!").Substring(0, 6), binary) ||
+		!CheckDecode(enc->GetItemNoCheck(8), CSTR("A=00B!").Substring(0, 5), binary) ||
+		!CheckDecode(enc->GetItemNoCheck(9), CSTR("A!").Substring(0, 1), CSTR("A\0")) ||
+		!CheckDecode(enc->GetItemNoCheck(10), CSTR("A!").Substring(0, 1), CSTR("\0A")) ||
+		!CheckDecode(enc->GetItemNoCheck(11), CSTR("1.2!").Substring(0, 3), CSTR("*")) ||
+		!CheckDecode(enc->GetItemNoCheck(12), CSTR("A%00B!").Substring(0, 5), binary) ||
+		!CheckDecode(enc->GetItemNoCheck(13), CSTR("A%00B!").Substring(0, 5), binary) ||
 		!CheckDecode(enc->GetItemNoCheck(14), binary, binary) ||
-		!CheckDecode(enc->GetItemNoCheck(15), CSTR("65!").SubstringNoZ(0, 2), CSTR("A")) ||
-		!CheckDecode(enc->GetItemNoCheck(16), CSTR("z!").SubstringNoZ(0, 1), CSTR("\0\0\0\0")))
+		!CheckDecode(enc->GetItemNoCheck(15), CSTR("65!").Substring(0, 2), CSTR("A")) ||
+		!CheckDecode(enc->GetItemNoCheck(16), CSTR("z!").Substring(0, 1), CSTR("\0\0\0\0")))
 		return 2;
-	if (!CheckDecode(enc->GetItemNoCheck(5), CSTR("123!").SubstringNoZ(0, 3), CSTR("{")) ||
+	if (!CheckDecode(enc->GetItemNoCheck(5), CSTR("123!").Substring(0, 3), CSTR("{")) ||
 		!CheckDecode(enc->GetItemNoCheck(6), CSTR(""), CSTR("")) ||
-		!CheckDecode(enc->GetItemNoCheck(8), CSTR("=X").SubstringNoZ(0, 1), CSTR("")) ||
+		!CheckDecode(enc->GetItemNoCheck(8), CSTR("=X").Substring(0, 1), CSTR("")) ||
 		!CheckDecode(enc->GetItemNoCheck(9), CSTR("\xf0\x9f\x98\x80"), CSTR("\x3d\xd8\x00\xde")) ||
 		!CheckDecode(enc->GetItemNoCheck(10), CSTR("\xf0\x9f\x98\x80"), CSTR("\xd8\x3d\xde\x00")) ||
 		!CheckDecode(enc->GetItemNoCheck(9), CSTR("\xe4"), CSTR("")) ||
@@ -106,7 +106,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		!CheckDecode(enc->GetItemNoCheck(11), CSTR("1\0.2"), CSTR("")) ||
 		!CheckDecode(enc->GetItemNoCheck(11), CSTR("1.2.a"), CSTR("")) ||
 		!CheckDecode(enc->GetItemNoCheck(11), CSTR("1.2.840.113549"), CSTR("\x2a\x86\x48\x86\xf7\x0d")) ||
-		!CheckDecode(enc->GetItemNoCheck(14), CSTR("xn--bcher-kva!").SubstringNoZ(0, 13), CSTR("bücher")) ||
+		!CheckDecode(enc->GetItemNoCheck(14), CSTR("xn--bcher-kva!").Substring(0, 13), CSTR("bücher")) ||
 		!CheckDecode(enc->GetItemNoCheck(14), CSTR("xn--z"), CSTR("\xc2\x99")) ||
 		!CheckDecode(enc->GetItemNoCheck(16), CSTR("87uuu"), CSTR("H")) ||
 		!CheckDecode(enc->GetItemNoCheck(16), CSTR("!u!!!"), CSTR("\x03\x13\x25\xc4")))

@@ -13,13 +13,13 @@
 #include "Math/Geometry/Polyline.h"
 #include "Text/MyString.h"
 
-Math::CSys::CoordinateSystem::CoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNN csysName) : IO::ParsedObject(sourceName)
+Math::CSys::CoordinateSystem::CoordinateSystem(NN<Text::String> sourceName, UInt32 srid, Text::CStringNZ csysName) : IO::ParsedObject(sourceName)
 {
 	this->csysName = Text::String::New(csysName);
 	this->srid = srid;
 }
 
-Math::CSys::CoordinateSystem::CoordinateSystem(Text::CStringNN sourceName, UInt32 srid, Text::CStringNN csysName) : IO::ParsedObject(sourceName)
+Math::CSys::CoordinateSystem::CoordinateSystem(Text::CStringNZ sourceName, UInt32 srid, Text::CStringNZ csysName) : IO::ParsedObject(sourceName)
 {
 	this->csysName = Text::String::New(csysName);
 	this->srid = srid;
@@ -302,7 +302,7 @@ void Math::CSys::CoordinateSystem::DatumData1ToString(NN<const DatumData1> datum
 	datum->spheroid.ellipsoid->ToString(sb);
 }
 
-Text::CStringNN Math::CSys::CoordinateSystem::CoordinateSystemTypeGetName(CoordinateSystemType csysType)
+Text::CStringZ Math::CSys::CoordinateSystem::CoordinateSystemTypeGetName(CoordinateSystemType csysType)
 {
 	switch (csysType)
 	{
@@ -323,7 +323,7 @@ Text::CStringNN Math::CSys::CoordinateSystem::CoordinateSystemTypeGetName(Coordi
 	}
 }
 
-Text::CStringNN Math::CSys::CoordinateSystem::CoordinateSystemTypeGetOGCName(CoordinateSystemType csysType)
+Text::CStringZ Math::CSys::CoordinateSystem::CoordinateSystemTypeGetOGCName(CoordinateSystemType csysType)
 {
 	switch (csysType)
 	{

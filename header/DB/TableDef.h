@@ -26,7 +26,7 @@ namespace DB
 		Data::ArrayListNN<ForeignKeyDef> fkeys;
 
 	public:
-		TableDef(Text::CString schemaName, Text::CStringNN tableName);
+		TableDef(Text::CString schemaName, Text::CStringNZ tableName);
 		~TableDef();
 
 		Optional<Text::String> GetDatabaseName() const;
@@ -47,7 +47,7 @@ namespace DB
 		NN<TableDef> AddCol(NN<DB::ColDef> col);
 		NN<TableDef> SetDatabaseName(Text::CString databaseName);
 		NN<TableDef> SetSchemaName(Text::CString schemaName);
-		NN<TableDef> SetTableName(Text::CStringNN tableName);
+		NN<TableDef> SetTableName(Text::CStringNZ tableName);
 		NN<TableDef> SetEngine(Text::CString engine);
 		NN<TableDef> SetCharset(Text::CString charset);
 		NN<TableDef> SetAttr(UnsafeArrayOpt<const UTF8Char> attr);

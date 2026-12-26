@@ -70,7 +70,7 @@ void Text::StringTool::BuildJSONString(NN<Text::StringBuilderUTF8> sb, Data::Rea
 	sb->AppendUTF8Char(']');
 }
 
-void Text::StringTool::Int32Join(NN<Text::StringBuilderUTF8> sb, NN<const Data::List<Int32>> list, Text::CStringNN seperator)
+void Text::StringTool::Int32Join(NN<Text::StringBuilderUTF8> sb, NN<const Data::List<Int32>> list, Text::CStringNZ seperator)
 {
 	UIntOS i = 0;
 	UIntOS j = list->GetCount();
@@ -91,6 +91,22 @@ Bool Text::StringTool::IsNonASCII(UnsafeArray<const UTF8Char> s)
 	while ((c = *s++) != 0)
 	{
 		if (c >= 0x80)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+Bool Text::StringTool::IsNonASCII(Text::CStringNZ s)
+{
+	UIntOS len = s.leng;
+	UnsafeArray<const UTF8Char> arr = s.v;
+	UTF8Char c;
+	while (len-- > 0)
+	{
+		c = *arr++;
+		if (c == 0 || c >= 0x80)
 		{
 			return true;
 		}
@@ -371,9 +387,8 @@ UnsafeArray<const UTF8Char> Text::StringTool::Null2Empty(UnsafeArrayOpt<const UT
 	return U8STR("");
 }
 
-Bool Text::StringTool::SplitAsDouble(Text::CStringNN str, UTF8Char splitChar, NN<Data::ArrayListNative<Double>> outArr)
+Bool Text::StringTool::SplitAsDouble(Text::CStringNZ str, UTF8Char splitChar, NN<Data::ArrayListNative<Double>> outArr)
 {
-	UTF8Char sbuff[128];
 	Double v;
 	UIntOS i = 0;
 	UIntOS j;
@@ -382,24 +397,19 @@ Bool Text::StringTool::SplitAsDouble(Text::CStringNN str, UTF8Char splitChar, NN
 		j = str.IndexOf(splitChar, i);
 		if (j == INVALID_INDEX)
 		{
-			if (!Text::StrToDouble(&str.v[i], v))
+			if (!str.Substring(i).ToDouble(v))
 				return false;
 			outArr->Add(v);
 			return true;
 		}
-		if (j - i >= sizeof(sbuff))
-		{
-			return false;
-		}
-		Text::StrConcatC(sbuff, &str.v[i], j - i);
-		if (!Text::StrToDouble(sbuff, v))
+		if (!str.Substring(i, j - i).ToDouble(v))
 			return false;
 		outArr->Add(v);
 		i = j + 1;
 	}
 }
 
-UIntOS Text::StringTool::SplitAsNewString(Text::CStringNN str, UTF8Char splitChar, NN<Data::ArrayListStringNN> outArr)
+UIntOS Text::StringTool::SplitAsNewString(Text::CStringNZ str, UTF8Char splitChar, NN<Data::ArrayListStringNN> outArr)
 {
 	UIntOS initCnt = outArr->GetCount();
 	UIntOS i = 0;

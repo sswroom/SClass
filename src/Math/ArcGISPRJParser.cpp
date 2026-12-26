@@ -43,7 +43,7 @@ Math::ArcGISPRJParser::~ArcGISPRJParser()
 
 }
 
-Optional<Math::CSys::CoordinateSystem> Math::ArcGISPRJParser::ParsePRJFile(Text::CStringNN fileName)
+Optional<Math::CSys::CoordinateSystem> Math::ArcGISPRJParser::ParsePRJFile(Text::CStringNZ fileName)
 {
 	UInt8 buff[1024];
 	UIntOS buffSize;
@@ -70,7 +70,7 @@ Optional<Math::CSys::CoordinateSystem> Math::ArcGISPRJParser::ParsePRJFile(Text:
 	return ParsePRJBuff(fileName, UARR(buff), buffSize, buffSize);
 }
 
-Optional<Math::CSys::CoordinateSystem> Math::ArcGISPRJParser::ParsePRJBuff(Text::CStringNN sourceName, UnsafeArray<UTF8Char> prjBuff, UIntOS buffSize, OptOut<UIntOS> parsedSize)
+Optional<Math::CSys::CoordinateSystem> Math::ArcGISPRJParser::ParsePRJBuff(Text::CStringNZ sourceName, UnsafeArray<UTF8Char> prjBuff, UIntOS buffSize, OptOut<UIntOS> parsedSize)
 {
 	UIntOS i;
 	UIntOS j;
@@ -384,11 +384,11 @@ Optional<Math::CSys::CoordinateSystem> Math::ArcGISPRJParser::ParsePRJBuff(Text:
 		{
 			eet = Math::EarthEllipsoid::EET_INTL1924;
 		}
-		srid = this->csys.GuessSRIDGeog(Text::CStringNN(&prjBuff[nameOfst], nameLen - 2));
+		srid = this->csys.GuessSRIDGeog(Text::CStringNZ(&prjBuff[nameOfst], nameLen - 2));
 		if (eet != Math::EarthEllipsoid::EET_OTHER)
 		{
 			Math::EarthEllipsoid ellipsoid(eet);
-			Optional<const Math::CSys::CoordinateSystemManager::DatumInfo> datum = Math::CSys::CoordinateSystemManager::GetDatumInfoByName((const UTF8Char*)&prjBuff[datumOfst]);
+			Optional<const Math::CSys::CoordinateSystemManager::DatumInfo> datum = Math::CSys::CoordinateSystemManager::GetDatumInfoByName(Text::CStringNZ(&prjBuff[datumOfst], datumLen - 2));
 
 			Math::CSys::GeographicCoordinateSystem::DatumData1 data;
 			Math::CSys::CoordinateSystemManager::FillDatumData(data, datum, {&prjBuff[datumOfst], datumLen - 2}, ellipsoid, nullptr);
@@ -409,7 +409,7 @@ Optional<Math::CSys::CoordinateSystem> Math::ArcGISPRJParser::ParsePRJBuff(Text:
 		else
 		{
 			Math::EarthEllipsoid ellipsoid(a, f_1, eet);
-			Optional<const Math::CSys::CoordinateSystemManager::DatumInfo> datum = Math::CSys::CoordinateSystemManager::GetDatumInfoByName((const UTF8Char*)&prjBuff[datumOfst]);
+			Optional<const Math::CSys::CoordinateSystemManager::DatumInfo> datum = Math::CSys::CoordinateSystemManager::GetDatumInfoByName(Text::CStringNZ(&prjBuff[datumOfst], datumLen - 2));
 			Math::CSys::GeographicCoordinateSystem::DatumData1 data;
 			Math::CSys::CoordinateSystemManager::FillDatumData(data, datum, {&prjBuff[datumOfst], datumLen - 2}, ellipsoid, nullptr);
 			if (hasToWGS84)
@@ -717,7 +717,7 @@ Optional<Math::CSys::CoordinateSystem> Math::ArcGISPRJParser::ParsePRJBuff(Text:
 		parsedSize.Set(i);
 		if (srid == 0)
 		{
-			srid = this->csys.GuessSRIDProj(Text::CStringNN(&prjBuff[nameOfst], nameLen - 2));
+			srid = this->csys.GuessSRIDProj(Text::CStringNZ(&prjBuff[nameOfst], nameLen - 2));
 		}
 		if (cst == Math::CSys::CoordinateSystem::CoordinateSystemType::MercatorProjected || cst == Math::CSys::CoordinateSystem::CoordinateSystemType::GausskrugerProjected)
 		{

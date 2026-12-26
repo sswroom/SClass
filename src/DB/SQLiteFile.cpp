@@ -47,7 +47,7 @@ DB::SQLiteFile::SQLiteFile(NN<Text::String> fileName) : DB::DBConn(fileName)
 	this->Init();
 }
 
-DB::SQLiteFile::SQLiteFile(Text::CStringNN fileName) : DB::DBConn(fileName)
+DB::SQLiteFile::SQLiteFile(Text::CStringNZ fileName) : DB::DBConn(fileName)
 {
 	this->fileName = Text::String::New(fileName);
 	this->Init();
@@ -104,7 +104,7 @@ void DB::SQLiteFile::Close()
 	}
 }
 
-IntOS DB::SQLiteFile::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::SQLiteFile::ExecuteNonQuery(Text::CStringZ sql)
 {
 	IntOS chg = -2;
 	if (this->db.NotNull())
@@ -143,7 +143,7 @@ IntOS DB::SQLiteFile::ExecuteNonQuery(Text::CStringNN sql)
 	}
 }
 
-Optional<DB::DBReader> DB::SQLiteFile::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::SQLiteFile::ExecuteReader(Text::CStringZ sql)
 {
 	if (this->db.NotNull())
 	{
@@ -247,7 +247,7 @@ UIntOS DB::SQLiteFile::QueryTableNames(Text::CString schemaName, NN<Data::ArrayL
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> DB::SQLiteFile::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::SQLiteFile::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	Text::StringBuilderUTF8 sb;
 	UTF8Char sbuff[512];
@@ -393,7 +393,7 @@ Optional<DB::DBTool> DB::SQLiteFile::CreateDBTool(NN<Text::String> fileName, NN<
 	return db;
 }
 
-Optional<DB::DBTool> DB::SQLiteFile::CreateDBTool(Text::CStringNN fileName, NN<IO::LogTool> log, Text::CString logPrefix)
+Optional<DB::DBTool> DB::SQLiteFile::CreateDBTool(Text::CStringNZ fileName, NN<IO::LogTool> log, Text::CString logPrefix)
 {
 	NN<DB::SQLiteFile> conn;
 	NEW_CLASSNN(conn, DB::SQLiteFile(fileName));
@@ -430,7 +430,7 @@ DB::SQLiteReader::~SQLiteReader()
 	MemFreeArr(this->colTypes);
 }
 
-Text::CStringNN DB::SQLiteReader::GetClassName() const
+Text::CStringZ DB::SQLiteReader::GetClassName() const
 {
 	return CSTR("SQLiteReader");
 }

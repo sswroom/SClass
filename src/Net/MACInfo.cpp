@@ -50947,7 +50947,7 @@ Net::MACInfo::AddressType Net::MACInfo::GetAddressType(UnsafeArray<const UInt8> 
 	return (AddressType)(mac[0] & 3);
 }
 
-Text::CStringNN Net::MACInfo::AddressTypeGetName(AddressType addrType)
+Text::CStringZ Net::MACInfo::AddressTypeGetName(AddressType addrType)
 {
 	switch (addrType)
 	{

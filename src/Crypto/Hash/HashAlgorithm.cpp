@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Crypto/Hash/HashAlgorithm.h"
 
-Text::CStringNN Crypto::Hash::HashTypeGetName(HashType hashType)
+Text::CStringZ Crypto::Hash::HashTypeGetName(HashType hashType)
 {
 	switch (hashType)
 	{

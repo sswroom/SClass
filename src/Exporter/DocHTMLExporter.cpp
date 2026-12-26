@@ -48,7 +48,7 @@ void Exporter::DocHTMLExporter::SetCodePage(UInt32 codePage)
 	this->codePage = codePage;
 }
 
-Bool Exporter::DocHTMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::DocHTMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::TextDocument)
 	{
@@ -149,7 +149,7 @@ void Exporter::DocHTMLExporter::WriteColor(NN<IO::Writer> writer, UInt32 color)
 	writer->Write(CSTRZP(sbuff, sptr)); 
 }
 
-void Exporter::DocHTMLExporter::WriteItems(NN<IO::Writer> writer, NN<Data::ReadingListNN<Text::Doc::DocItem>> items, Text::CStringNN parentNodeName)
+void Exporter::DocHTMLExporter::WriteItems(NN<IO::Writer> writer, NN<Data::ReadingListNN<Text::Doc::DocItem>> items, Text::CStringNZ parentNodeName)
 {
 	NN<Text::Doc::DocItem> item;
 	UIntOS i = 0;

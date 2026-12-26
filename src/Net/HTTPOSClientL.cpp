@@ -85,7 +85,7 @@ Net::HTTPOSClient::HTTPOSClient(NN<Net::TCPClientFactory> clif, Text::CString us
 //	this->timeOutMS = 5000;
 	this->dataBuff = MemAllocArr(UInt8, BUFFSIZE);
 	NEW_CLASSNN(this->reqMstm, IO::MemoryStream(1024));
-	Text::CStringNN nnuserAgent;
+	Text::CStringZ nnuserAgent;
 	if (!userAgent.SetTo(nnuserAgent))
 	{
 		nnuserAgent = CSTR("sswr/1.0");
@@ -204,14 +204,14 @@ Bool Net::HTTPOSClient::Recover()
 	return false;
 }
 
-Bool Net::HTTPOSClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders)
+Bool Net::HTTPOSClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders)
 {
 	UTF8Char urltmp[256];
 	UTF8Char svrname[256];
 	UnsafeArray<UTF8Char> svrnameEnd;
 
 	UIntOS i;
-	UnsafeArray<const UTF8Char> ptr1;
+	Text::CStringNZ ptr1;
 	UnsafeArray<UTF8Char> ptrs[2];
 	UInt16 port;
 	UInt16 defPort;
@@ -228,17 +228,17 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 	this->SetSourceName(this->url);
 	if (url.StartsWith(UTF8STRC("http://")))
 	{
-		ptr1 = &url.v[7];
-		i = Text::StrIndexOfChar(ptr1, '/');
+		ptr1 = url.Substring(7);
+		i = ptr1.IndexOf('/');
 		if (i != INVALID_INDEX)
 		{
-			MemCopyNO(urltmp, ptr1.Ptr(), i * sizeof(UTF8Char));
+			MemCopyNO(urltmp, ptr1.v.Ptr(), i * sizeof(UTF8Char));
 			urltmp[i] = 0;
 		}
 		else
 		{
 			i = url.leng - 7;
-			MemCopyNO(urltmp, ptr1.Ptr(), i * sizeof(UTF8Char));
+			MemCopyNO(urltmp, ptr1.v.Ptr(), i * sizeof(UTF8Char));
 			urltmp[i] = 0;
 		}
 		Text::TextBinEnc::URIEncoding::URIDecode(urltmp, urltmp);
@@ -246,17 +246,17 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 	}
 	else if (url.StartsWith(UTF8STRC("https://")))
 	{
-		ptr1 = &url.v[8];
-		i = Text::StrIndexOfChar(ptr1, '/');
+		ptr1 = url.Substring(8);
+		i = ptr1.IndexOf('/');
 		if (i != INVALID_INDEX)
 		{
-			MemCopyNO(urltmp, ptr1.Ptr(), i * sizeof(UTF8Char));
+			MemCopyNO(urltmp, ptr1.v.Ptr(), i * sizeof(UTF8Char));
 			urltmp[i] = 0;
 		}
 		else
 		{
 			i = url.leng - 8;
-			MemCopyNO(urltmp, ptr1.Ptr(), i * sizeof(UTF8Char));
+			MemCopyNO(urltmp, ptr1.v.Ptr(), i * sizeof(UTF8Char));
 			urltmp[i] = 0;
 		}
 		Text::TextBinEnc::URIEncoding::URIDecode(urltmp, urltmp);
@@ -424,7 +424,7 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 	return true;
 }
 
-void Net::HTTPOSClient::AddHeaderC(Text::CStringNN name, Text::CString value)
+void Net::HTTPOSClient::AddHeaderC(Text::CStringNZ name, Text::CStringOptNZ value)
 {
 	NN<ClassData> data = this->clsData;
 	if (data->curl && !writing)

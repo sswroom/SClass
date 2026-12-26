@@ -8,7 +8,7 @@
 #include "Text/String.h"
 #include "Text/StringBuilderUTF8.h"
 
-void IO::FileAnalyse::FrameDetailHandler::AddBool(UIntOS frameOfst, Text::CStringNN name, UInt8 v)
+void IO::FileAnalyse::FrameDetailHandler::AddBool(UIntOS frameOfst, Text::CStringNZ name, UInt8 v)
 {
 	if (v == 0)
 	{
@@ -27,7 +27,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddBool(UIntOS frameOfst, Text::CStrin
 	}
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddInt64(UIntOS frameOfst, Text::CStringNN name, Int64 v)
+void IO::FileAnalyse::FrameDetailHandler::AddInt64(UIntOS frameOfst, Text::CStringNZ name, Int64 v)
 {
 	UTF8Char sbuff[24];
 	UnsafeArray<UTF8Char> sptr;
@@ -35,7 +35,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddInt64(UIntOS frameOfst, Text::CStri
 	this->AddField(frameOfst, 8, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddInt64V(UIntOS frameOfst, UIntOS size, Text::CStringNN name, Int64 v)
+void IO::FileAnalyse::FrameDetailHandler::AddInt64V(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, Int64 v)
 {
 	UTF8Char sbuff[24];
 	UnsafeArray<UTF8Char> sptr;
@@ -43,7 +43,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddInt64V(UIntOS frameOfst, UIntOS siz
 	this->AddField(frameOfst, size, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddUInt64(UIntOS frameOfst, Text::CStringNN name, UInt64 v)
+void IO::FileAnalyse::FrameDetailHandler::AddUInt64(UIntOS frameOfst, Text::CStringNZ name, UInt64 v)
 {
 	UTF8Char sbuff[24];
 	UnsafeArray<UTF8Char> sptr;
@@ -51,7 +51,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddUInt64(UIntOS frameOfst, Text::CStr
 	this->AddField(frameOfst, 8, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddUInt64V(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UInt64 v)
+void IO::FileAnalyse::FrameDetailHandler::AddUInt64V(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UInt64 v)
 {
 	UTF8Char sbuff[24];
 	UnsafeArray<UTF8Char> sptr;
@@ -59,7 +59,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddUInt64V(UIntOS frameOfst, UIntOS si
 	this->AddField(frameOfst, size, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddInt(UIntOS frameOfst, UIntOS size, Text::CStringNN name, IntOS v)
+void IO::FileAnalyse::FrameDetailHandler::AddInt(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, IntOS v)
 {
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
@@ -67,7 +67,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddInt(UIntOS frameOfst, UIntOS size, 
 	this->AddField(frameOfst, size, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddUInt(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UIntOS v)
+void IO::FileAnalyse::FrameDetailHandler::AddUInt(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UIntOS v)
 {
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
@@ -75,7 +75,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddUInt(UIntOS frameOfst, UIntOS size,
 	this->AddField(frameOfst, size, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddBit(UIntOS frameOfst, Text::CStringNN name, UInt8 v, UIntOS bitNum)
+void IO::FileAnalyse::FrameDetailHandler::AddBit(UIntOS frameOfst, Text::CStringNZ name, UInt8 v, UIntOS bitNum)
 {
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
@@ -83,11 +83,11 @@ void IO::FileAnalyse::FrameDetailHandler::AddBit(UIntOS frameOfst, Text::CString
 	this->AddField(frameOfst, 1, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddUIntName(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UIntOS v, Text::CString vName)
+void IO::FileAnalyse::FrameDetailHandler::AddUIntName(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UIntOS v, Text::CStringOptNZ vName)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendUIntOS(v);
-	Text::CStringNN nns;
+	Text::CStringNZ nns;
 	if (vName.SetTo(nns))
 	{
 		sb.AppendC(UTF8STRC(" ("));
@@ -101,11 +101,11 @@ void IO::FileAnalyse::FrameDetailHandler::AddUIntName(UIntOS frameOfst, UIntOS s
 	this->AddField(frameOfst, size, name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddUInt64Name(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UInt64 v, Text::CString vName)
+void IO::FileAnalyse::FrameDetailHandler::AddUInt64Name(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UInt64 v, Text::CStringOptNZ vName)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendU64(v);
-	Text::CStringNN nns;
+	Text::CStringNZ nns;
 	if (vName.SetTo(nns))
 	{
 		sb.AppendC(UTF8STRC(" ("));
@@ -119,7 +119,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddUInt64Name(UIntOS frameOfst, UIntOS
 	this->AddField(frameOfst, size, name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddFloat(UIntOS frameOfst, UIntOS size, Text::CStringNN name, Double v)
+void IO::FileAnalyse::FrameDetailHandler::AddFloat(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, Double v)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -127,7 +127,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddFloat(UIntOS frameOfst, UIntOS size
 	this->AddField(frameOfst, size, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex8(UIntOS frameOfst, Text::CStringNN name, UInt8 v)
+void IO::FileAnalyse::FrameDetailHandler::AddHex8(UIntOS frameOfst, Text::CStringNZ name, UInt8 v)
 {
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
@@ -135,7 +135,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex8(UIntOS frameOfst, Text::CStrin
 	this->AddField(frameOfst, 1, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex16(UIntOS frameOfst, Text::CStringNN name, UInt16 v)
+void IO::FileAnalyse::FrameDetailHandler::AddHex16(UIntOS frameOfst, Text::CStringNZ name, UInt16 v)
 {
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
@@ -143,7 +143,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex16(UIntOS frameOfst, Text::CStri
 	this->AddField(frameOfst, 2, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex24(UIntOS frameOfst, Text::CStringNN name, UInt32 v)
+void IO::FileAnalyse::FrameDetailHandler::AddHex24(UIntOS frameOfst, Text::CStringNZ name, UInt32 v)
 {
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
@@ -151,7 +151,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex24(UIntOS frameOfst, Text::CStri
 	this->AddField(frameOfst, 3, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex32(UIntOS frameOfst, Text::CStringNN name, UInt32 v)
+void IO::FileAnalyse::FrameDetailHandler::AddHex32(UIntOS frameOfst, Text::CStringNZ name, UInt32 v)
 {
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr;
@@ -159,7 +159,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex32(UIntOS frameOfst, Text::CStri
 	this->AddField(frameOfst, 4, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex64(UIntOS frameOfst, Text::CStringNN name, UInt64 v)
+void IO::FileAnalyse::FrameDetailHandler::AddHex64(UIntOS frameOfst, Text::CStringNZ name, UInt64 v)
 {
 	UTF8Char sbuff[19];
 	UnsafeArray<UTF8Char> sptr;
@@ -167,7 +167,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex64(UIntOS frameOfst, Text::CStri
 	this->AddField(frameOfst, 8, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex64V(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UInt64 v)
+void IO::FileAnalyse::FrameDetailHandler::AddHex64V(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UInt64 v)
 {
 	UTF8Char sbuff[19];
 	UnsafeArray<UTF8Char> sptr;
@@ -175,12 +175,12 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex64V(UIntOS frameOfst, UIntOS siz
 	this->AddField(frameOfst, size, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex8Name(UIntOS frameOfst, Text::CStringNN name, UInt8 v, Text::CString vName)
+void IO::FileAnalyse::FrameDetailHandler::AddHex8Name(UIntOS frameOfst, Text::CStringNZ name, UInt8 v, Text::CString vName)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("0x"));
 	sb.AppendHex8(v);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (vName.SetTo(nns))
 	{
 		sb.AppendC(UTF8STRC(" ("));
@@ -194,12 +194,12 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex8Name(UIntOS frameOfst, Text::CS
 	this->AddField(frameOfst, 1, name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex16Name(UIntOS frameOfst, Text::CStringNN name, UInt16 v, Text::CString vName)
+void IO::FileAnalyse::FrameDetailHandler::AddHex16Name(UIntOS frameOfst, Text::CStringNZ name, UInt16 v, Text::CString vName)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("0x"));
 	sb.AppendHex16(v);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (vName.SetTo(nns))
 	{
 		sb.AppendC(UTF8STRC(" ("));
@@ -213,12 +213,12 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex16Name(UIntOS frameOfst, Text::C
 	this->AddField(frameOfst, 2, name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex32Name(UIntOS frameOfst, Text::CStringNN name, UInt32 v, Text::CString vName)
+void IO::FileAnalyse::FrameDetailHandler::AddHex32Name(UIntOS frameOfst, Text::CStringNZ name, UInt32 v, Text::CString vName)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("0x"));
 	sb.AppendHex32(v);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (vName.SetTo(nns))
 	{
 		sb.AppendC(UTF8STRC(" ("));
@@ -232,12 +232,12 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex32Name(UIntOS frameOfst, Text::C
 	this->AddField(frameOfst, 4, name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHex64Name(UIntOS frameOfst, Text::CStringNN name, UInt64 v, Text::CString vName)
+void IO::FileAnalyse::FrameDetailHandler::AddHex64Name(UIntOS frameOfst, Text::CStringNZ name, UInt64 v, Text::CString vName)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("0x"));
 	sb.AppendHex64(v);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (vName.SetTo(nns))
 	{
 		sb.AppendC(UTF8STRC(" ("));
@@ -251,14 +251,14 @@ void IO::FileAnalyse::FrameDetailHandler::AddHex64Name(UIntOS frameOfst, Text::C
 	this->AddField(frameOfst, 8, name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddStrC(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UnsafeArray<const UTF8Char> vBuff)
+void IO::FileAnalyse::FrameDetailHandler::AddStrC(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UnsafeArray<const UTF8Char> vBuff)
 {
 	NN<Text::String> s = Text::String::New(vBuff, size);
 	this->AddField(frameOfst, size, name, s->ToCString());
 	s->Release();
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddStrS(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UnsafeArray<const UTF8Char> vBuff)
+void IO::FileAnalyse::FrameDetailHandler::AddStrS(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UnsafeArray<const UTF8Char> vBuff)
 {
 	UnsafeArray<UTF8Char> sbuff = MemAllocArr(UTF8Char, size + 1);
 	UnsafeArray<UTF8Char> sptr;
@@ -267,37 +267,37 @@ void IO::FileAnalyse::FrameDetailHandler::AddStrS(UIntOS frameOfst, UIntOS size,
 	MemFreeArr(sbuff);
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddStrZ(UIntOS frameOfst, Text::CStringNN name, UnsafeArray<const UTF8Char> vBuff)
+void IO::FileAnalyse::FrameDetailHandler::AddStrZ(UIntOS frameOfst, Text::CStringNZ name, UnsafeArray<const UTF8Char> vBuff)
 {
 	UIntOS strlen = Text::StrCharCnt(vBuff);
-	this->AddField(frameOfst, strlen + 1, name, Text::CStringNN(vBuff, strlen));
+	this->AddField(frameOfst, strlen + 1, name, Text::CStringZ(vBuff, strlen));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHexBuff(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UnsafeArray<const UInt8> vBuff, Bool multiLine)
+void IO::FileAnalyse::FrameDetailHandler::AddHexBuff(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UnsafeArray<const UInt8> vBuff, Bool multiLine)
 {
 	this->AddHexBuff(frameOfst, size, name, vBuff, ' ', multiLine);
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHexBuff(UIntOS frameOfst, UIntOS size, Text::CStringNN name, UnsafeArray<const UTF8Char> vBuff, UTF8Char seperator, Bool multiLine)
+void IO::FileAnalyse::FrameDetailHandler::AddHexBuff(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, UnsafeArray<const UTF8Char> vBuff, UTF8Char seperator, Bool multiLine)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendHexBuff(vBuff, size, seperator, multiLine?Text::LineBreakType::CRLF:Text::LineBreakType::None);
 	this->AddField(frameOfst, size, name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHexBuff(UIntOS frameOfst, Text::CStringNN name, Data::ByteArrayR vBuff, Bool multiLine)
+void IO::FileAnalyse::FrameDetailHandler::AddHexBuff(UIntOS frameOfst, Text::CStringNZ name, Data::ByteArrayR vBuff, Bool multiLine)
 {
 	this->AddHexBuff(frameOfst, name, vBuff, ' ', multiLine);
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddHexBuff(UIntOS frameOfst, Text::CStringNN name, Data::ByteArrayR vBuff, UTF8Char seperator, Bool multiLine)
+void IO::FileAnalyse::FrameDetailHandler::AddHexBuff(UIntOS frameOfst, Text::CStringNZ name, Data::ByteArrayR vBuff, UTF8Char seperator, Bool multiLine)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendHexBuff(vBuff, seperator, multiLine?Text::LineBreakType::CRLF:Text::LineBreakType::None);
 	this->AddField(frameOfst, vBuff.GetSize(), name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddIPv4(UIntOS frameOfst, Text::CStringNN name, UnsafeArray<const UInt8> vBuff)
+void IO::FileAnalyse::FrameDetailHandler::AddIPv4(UIntOS frameOfst, Text::CStringNZ name, UnsafeArray<const UInt8> vBuff)
 {
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
@@ -305,7 +305,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddIPv4(UIntOS frameOfst, Text::CStrin
 	this->AddField(frameOfst, 4, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddIPv6(UIntOS frameOfst, Text::CStringNN name, UnsafeArray<const UInt8> vBuff)
+void IO::FileAnalyse::FrameDetailHandler::AddIPv6(UIntOS frameOfst, Text::CStringNZ name, UnsafeArray<const UInt8> vBuff)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -315,7 +315,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddIPv6(UIntOS frameOfst, Text::CStrin
 	this->AddField(frameOfst, 16, name, CSTRZP(sbuff, sptr));
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddMACAddr(UIntOS frameOfst, Text::CStringNN name, UnsafeArray<const UInt8> macBuff, Bool showVendor)
+void IO::FileAnalyse::FrameDetailHandler::AddMACAddr(UIntOS frameOfst, Text::CStringNZ name, UnsafeArray<const UInt8> macBuff, Bool showVendor)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendHexBuff(macBuff, 6, ':', Text::LineBreakType::None);
@@ -337,7 +337,7 @@ void IO::FileAnalyse::FrameDetailHandler::AddMACAddr(UIntOS frameOfst, Text::CSt
 	this->AddField(frameOfst, 6, name, sb.ToCString());
 }
 
-void IO::FileAnalyse::FrameDetailHandler::AddNetBIOSName(UIntOS frameOfst, UIntOS size, Text::CStringNN name, Text::CStringNN nbName)
+void IO::FileAnalyse::FrameDetailHandler::AddNetBIOSName(UIntOS frameOfst, UIntOS size, Text::CStringNZ name, Text::CStringNZ nbName)
 {
 	UTF8Char sbuff2[17];
 	UnsafeArray<UTF8Char> sptr;

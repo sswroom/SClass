@@ -7,9 +7,9 @@ namespace Text
 	class CSSCore
 	{
 	public:
-		static UInt32 ParseColor(Text::CStringNN colorStr);
-		static UInt32 ParseColor(Text::CStringNN colorStr, Double opacity);
-		static Double FontSizeToPx(Text::CStringNN fontSizeStr, Double parentFontSizePx);
+		static UInt32 ParseColor(Text::CStringNZ colorStr);
+		static UInt32 ParseColor(Text::CStringNZ colorStr, Double opacity);
+		static Double FontSizeToPx(Text::CStringNZ fontSizeStr, Double parentFontSizePx);
 	};
 }
 #endif

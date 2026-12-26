@@ -53,7 +53,7 @@ Net::HTTPProxyClient::~HTTPProxyClient()
 	OPTSTR_DEL(this->proxyPwd);
 }
 
-Bool Net::HTTPProxyClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders)
+Bool Net::HTTPProxyClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders)
 {
 	UTF8Char urltmp[256];
 	UTF8Char svrname[256];
@@ -61,24 +61,24 @@ Bool Net::HTTPProxyClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMet
 	UnsafeArray<UTF8Char> hostEnd;
 
 	UIntOS i;
-	UnsafeArray<const UTF8Char> ptr1;
+	Text::CStringNZ ptr1;
 	Text::PString ptrs[2];
 	UnsafeArray<UTF8Char> cptr;
 	NN<Net::TCPClient> cli;
 
 	if (url.StartsWith(UTF8STRC("http://")))
 	{
-		ptr1 = &url.v[7];
-		i = Text::StrIndexOfCharC(ptr1, url.leng - 7, '/');
+		ptr1 = url.Substring(7);
+		i = ptr1.IndexOf('/');
 		if (i != INVALID_INDEX)
 		{
-			MemCopyNO(urltmp, &ptr1[0], i * sizeof(UTF8Char));
+			MemCopyNO(urltmp, &ptr1.v[0], i * sizeof(UTF8Char));
 			urltmp[i] = 0;
 		}
 		else
 		{
 			i = url.leng - 7;
-			MemCopyNO(urltmp, &ptr1[0], i * sizeof(UTF8Char));
+			MemCopyNO(urltmp, &ptr1.v[0], i * sizeof(UTF8Char));
 			urltmp[i] = 0;
 		}
 		cptr = Text::StrConcatC(host, UTF8STRC("Host: "));
@@ -172,7 +172,7 @@ Bool Net::HTTPProxyClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMet
 	}
 }
 
-Bool Net::HTTPProxyClient::SetAuthen(Net::HTTPProxyTCPClient::PasswordType pwdType, Text::CStringNN userName, Text::CStringNN password)
+Bool Net::HTTPProxyClient::SetAuthen(Net::HTTPProxyTCPClient::PasswordType pwdType, Text::CStringNZ userName, Text::CStringNZ password)
 {
 	if (pwdType == Net::HTTPProxyTCPClient::PWDT_BASIC)
 	{

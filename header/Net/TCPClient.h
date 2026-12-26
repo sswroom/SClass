@@ -22,7 +22,7 @@ namespace Net
 		Sync::Event *writeEvent;
 
 	public:
-		TCPClient(NN<Net::SocketFactory> sockf, Text::CStringNN name, UInt16 port, Data::Duration timeout);
+		TCPClient(NN<Net::SocketFactory> sockf, Text::CStringNZ name, UInt16 port, Data::Duration timeout);
 		TCPClient(NN<Net::SocketFactory> sockf, UInt32 ip, UInt16 port, Data::Duration timeout);
 		TCPClient(NN<Net::SocketFactory> sockf, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Data::Duration timeout);
 		TCPClient(NN<Net::SocketFactory> sockf, Optional<Socket> s);

@@ -12,7 +12,7 @@ namespace Manage
 		IntOS ofst;
 		UInt64 funcAddr;
 	public:
-		CodeSymbol(Text::CStringNN moduleName, Text::CStringNN funcName, IntOS ofst, UInt64 funcAddr);
+		CodeSymbol(Text::CStringNZ moduleName, Text::CStringNZ funcName, IntOS ofst, UInt64 funcAddr);
 		~CodeSymbol();
 
 		UnsafeArray<UTF8Char> ToString(UnsafeArray<UTF8Char> buff) const;

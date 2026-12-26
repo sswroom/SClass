@@ -20,10 +20,10 @@ namespace DB
 		{
 		public:
 			static void ParseNextWord(NN<ParseSession> sess, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
-			static Optional<SQLValue> ParseNativeValue(Text::CStringNN val, DB::SQLType sqlType);
+			static Optional<SQLValue> ParseNativeValue(Text::CStringNZ val, DB::SQLType sqlType);
 			static Optional<SQLValue> ParseValueAndNext(NN<ParseSession> sess, NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
 			static void ParseColumnWord(NN<Text::StringBuilderUTF8> sb, DB::SQLType sqlType);
-			static Bool IsReservedWord(Text::CStringNN word, DB::SQLType sqlType);
+			static Bool IsReservedWord(Text::CStringNZ word, DB::SQLType sqlType);
 		};
 	}
 }

@@ -13,10 +13,10 @@ namespace IO
 		VirtualPackageFileFast(NN<const VirtualPackageFileFast> pkg);
 	public:
 		VirtualPackageFileFast(NN<Text::String> fileName);
-		VirtualPackageFileFast(Text::CStringNN fileName);
+		VirtualPackageFileFast(Text::CStringNZ fileName);
 		virtual ~VirtualPackageFileFast();
 
-		virtual Optional<const PackFileItem> GetItemByName(Text::CStringNN name) const;
+		virtual Optional<const PackFileItem> GetItemByName(Text::CStringNZ name) const;
 		virtual void PutItem(NN<Text::String> name, NN<PackFileItem> item);
 		virtual void RemoveItem(NN<Text::String> name);
 		virtual NN<PackageFile> Clone() const;

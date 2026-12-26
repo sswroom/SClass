@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "DB/SQL/SQLUseCommand.h"
 
-DB::SQL::SQLUseCommand::SQLUseCommand(Text::CStringNN dbName)
+DB::SQL::SQLUseCommand::SQLUseCommand(Text::CStringNZ dbName)
 {
 	this->dbName = Text::String::New(dbName);
 }

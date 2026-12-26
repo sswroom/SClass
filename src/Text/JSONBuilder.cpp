@@ -11,7 +11,7 @@
 #include "Text/MyStringW.h"
 #include "Text/StringTool.h"
 
-void Text::JSONBuilder::AppendStr(Text::CStringNN val)
+void Text::JSONBuilder::AppendStr(Text::CStringNZ val)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -410,7 +410,7 @@ Bool Text::JSONBuilder::ArrayAddBool(Bool val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ArrayAddStr(Text::CStringNN val)
+Bool Text::JSONBuilder::ArrayAddStr(Text::CStringNZ val)
 {
 	if (this->currType != OT_ARRAY)
 		return false;
@@ -449,7 +449,7 @@ Bool Text::JSONBuilder::ArrayAddStrOptC(Text::CString val)
 	{
 		this->sb.AppendUTF8Char(',');
 	}
-	Text::CStringNN nnval;
+	Text::CStringZ nnval;
 	if (!val.SetTo(nnval))
 	{
 		this->sb.AppendC(UTF8STRC("null"));
@@ -753,7 +753,7 @@ Bool Text::JSONBuilder::ArrayEnd()
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddFloat64(Text::CStringNN name, Double val)
+Bool Text::JSONBuilder::ObjectAddFloat64(Text::CStringNZ name, Double val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -769,7 +769,7 @@ Bool Text::JSONBuilder::ObjectAddFloat64(Text::CStringNN name, Double val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddInt32(Text::CStringNN name, Int32 val)
+Bool Text::JSONBuilder::ObjectAddInt32(Text::CStringNZ name, Int32 val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -785,7 +785,7 @@ Bool Text::JSONBuilder::ObjectAddInt32(Text::CStringNN name, Int32 val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddNInt32(Text::CStringNN name, NInt32 val)
+Bool Text::JSONBuilder::ObjectAddNInt32(Text::CStringNZ name, NInt32 val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -804,7 +804,7 @@ Bool Text::JSONBuilder::ObjectAddNInt32(Text::CStringNN name, NInt32 val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddInt64(Text::CStringNN name, Int64 val)
+Bool Text::JSONBuilder::ObjectAddInt64(Text::CStringNZ name, Int64 val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -820,7 +820,7 @@ Bool Text::JSONBuilder::ObjectAddInt64(Text::CStringNN name, Int64 val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddUInt64(Text::CStringNN name, UInt64 val)
+Bool Text::JSONBuilder::ObjectAddUInt64(Text::CStringNZ name, UInt64 val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -836,7 +836,7 @@ Bool Text::JSONBuilder::ObjectAddUInt64(Text::CStringNN name, UInt64 val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddUInt64Str(Text::CStringNN name, UInt64 val)
+Bool Text::JSONBuilder::ObjectAddUInt64Str(Text::CStringNZ name, UInt64 val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -853,7 +853,7 @@ Bool Text::JSONBuilder::ObjectAddUInt64Str(Text::CStringNN name, UInt64 val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddBool(Text::CStringNN name, Bool val)
+Bool Text::JSONBuilder::ObjectAddBool(Text::CStringNZ name, Bool val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -869,7 +869,7 @@ Bool Text::JSONBuilder::ObjectAddBool(Text::CStringNN name, Bool val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNN name, NN<const Text::String> val)
+Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNZ name, NN<const Text::String> val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -885,7 +885,7 @@ Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNN name, NN<const Text::String
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNN name, Text::CStringNN val)
+Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNZ name, Text::CStringNZ val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -901,7 +901,7 @@ Bool Text::JSONBuilder::ObjectAddStr(Text::CStringNN name, Text::CStringNN val)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddStrOpt(Text::CStringNN name, Optional<Text::PString> val)
+Bool Text::JSONBuilder::ObjectAddStrOpt(Text::CStringNZ name, Optional<Text::PString> val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -925,7 +925,7 @@ Bool Text::JSONBuilder::ObjectAddStrOpt(Text::CStringNN name, Optional<Text::PSt
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddStrOptC(Text::CStringNN name, Text::CString val)
+Bool Text::JSONBuilder::ObjectAddStrOptC(Text::CStringNZ name, Text::CString val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -948,7 +948,7 @@ Bool Text::JSONBuilder::ObjectAddStrOptC(Text::CStringNN name, Text::CString val
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddStrW(Text::CStringNN name, UnsafeArrayOpt<const WChar> val)
+Bool Text::JSONBuilder::ObjectAddStrW(Text::CStringNZ name, UnsafeArrayOpt<const WChar> val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -972,7 +972,7 @@ Bool Text::JSONBuilder::ObjectAddStrW(Text::CStringNN name, UnsafeArrayOpt<const
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddArrayStr(Text::CStringNN name, Text::CStringNN value, UTF8Char splitChar)
+Bool Text::JSONBuilder::ObjectAddArrayStr(Text::CStringNZ name, Text::CStringNZ value, UTF8Char splitChar)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1004,7 +1004,7 @@ Bool Text::JSONBuilder::ObjectAddArrayStr(Text::CStringNN name, Text::CStringNN 
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddChar(Text::CStringNN name, UTF8Char val)
+Bool Text::JSONBuilder::ObjectAddChar(Text::CStringNZ name, UTF8Char val)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1031,7 +1031,7 @@ Bool Text::JSONBuilder::ObjectAddChar(Text::CStringNN name, UTF8Char val)
 }
 
 
-Bool Text::JSONBuilder::ObjectAddTSStr(Text::CStringNN name, Data::Timestamp ts)
+Bool Text::JSONBuilder::ObjectAddTSStr(Text::CStringNZ name, Data::Timestamp ts)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1047,7 +1047,7 @@ Bool Text::JSONBuilder::ObjectAddTSStr(Text::CStringNN name, Data::Timestamp ts)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddDateStr(Text::CStringNN name, Data::Date dat)
+Bool Text::JSONBuilder::ObjectAddDateStr(Text::CStringNZ name, Data::Date dat)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1063,7 +1063,7 @@ Bool Text::JSONBuilder::ObjectAddDateStr(Text::CStringNN name, Data::Date dat)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddNull(Text::CStringNN name)
+Bool Text::JSONBuilder::ObjectAddNull(Text::CStringNZ name)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1078,7 +1078,7 @@ Bool Text::JSONBuilder::ObjectAddNull(Text::CStringNN name)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddArrayInt32(Text::CStringNN name, Optional<Data::ArrayListNative<Int32>> i32Arr)
+Bool Text::JSONBuilder::ObjectAddArrayInt32(Text::CStringNZ name, Optional<Data::ArrayListNative<Int32>> i32Arr)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1111,7 +1111,7 @@ Bool Text::JSONBuilder::ObjectAddArrayInt32(Text::CStringNN name, Optional<Data:
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddCoord2D(Text::CStringNN name, Math::Coord2DDbl coord)
+Bool Text::JSONBuilder::ObjectAddCoord2D(Text::CStringNZ name, Math::Coord2DDbl coord)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1127,7 +1127,7 @@ Bool Text::JSONBuilder::ObjectAddCoord2D(Text::CStringNN name, Math::Coord2DDbl 
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddArrayCoord2D(Text::CStringNN name, Optional<Data::ArrayListA<Math::Coord2DDbl>> coordArr)
+Bool Text::JSONBuilder::ObjectAddArrayCoord2D(Text::CStringNZ name, Optional<Data::ArrayListA<Math::Coord2DDbl>> coordArr)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1162,7 +1162,7 @@ Bool Text::JSONBuilder::ObjectAddArrayCoord2D(Text::CStringNN name, Optional<Dat
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddVector3D(Text::CStringNN name, Math::Vector3D vec3)
+Bool Text::JSONBuilder::ObjectAddVector3D(Text::CStringNZ name, Math::Vector3D vec3)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1183,7 +1183,7 @@ Bool Text::JSONBuilder::ObjectAddVector3D(Text::CStringNN name, Math::Vector3D v
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectAddGeometry(Text::CStringNN name, NN<Math::Geometry::Vector2D> vec)
+Bool Text::JSONBuilder::ObjectAddGeometry(Text::CStringNZ name, NN<Math::Geometry::Vector2D> vec)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1198,7 +1198,7 @@ Bool Text::JSONBuilder::ObjectAddGeometry(Text::CStringNN name, NN<Math::Geometr
 	return this->AppendGeometry(vec);
 }
 
-Bool Text::JSONBuilder::ObjectAddGeometryOpt(Text::CStringNN name, Optional<Math::Geometry::Vector2D> vec)
+Bool Text::JSONBuilder::ObjectAddGeometryOpt(Text::CStringNZ name, Optional<Math::Geometry::Vector2D> vec)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1222,7 +1222,7 @@ Bool Text::JSONBuilder::ObjectAddGeometryOpt(Text::CStringNN name, Optional<Math
 	}
 }
 
-Bool Text::JSONBuilder::ObjectAddVarItem(Text::CStringNN name, NN<Data::VariItem> item)
+Bool Text::JSONBuilder::ObjectAddVarItem(Text::CStringNZ name, NN<Data::VariItem> item)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1258,7 +1258,7 @@ Bool Text::JSONBuilder::ObjectAddVarItem(Text::CStringNN name, NN<Data::VariItem
 	case Data::VariItem::ItemType::CStr:
 	{
 		Data::VariItem::ItemValue v = item->GetItemValue();
-		return ObjectAddStr(name, Text::CStringNN(v.cstr.v, v.cstr.leng));
+		return ObjectAddStr(name, Text::CStringZ(v.cstr.v, v.cstr.leng));
 	}
 	case Data::VariItem::ItemType::Date:
 		return ObjectAddDateStr(name, item->GetAsDate());
@@ -1319,7 +1319,7 @@ Bool Text::JSONBuilder::ObjectAdd(NN<Text::JSONObject> obj)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectBeginArray(Text::CStringNN name)
+Bool Text::JSONBuilder::ObjectBeginArray(Text::CStringNZ name)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1337,7 +1337,7 @@ Bool Text::JSONBuilder::ObjectBeginArray(Text::CStringNN name)
 	return true;
 }
 
-Bool Text::JSONBuilder::ObjectBeginObject(Text::CStringNN name)
+Bool Text::JSONBuilder::ObjectBeginObject(Text::CStringNZ name)
 {
 	if (this->currType != OT_OBJECT)
 		return false;
@@ -1386,7 +1386,7 @@ Bool Text::JSONBuilder::ObjectEnd()
 	return true;
 }
 
-Text::CStringNN Text::JSONBuilder::Build()
+Text::CStringZ Text::JSONBuilder::Build()
 {
 	UIntOS i;
 	if (this->currType == OT_ARRAY)

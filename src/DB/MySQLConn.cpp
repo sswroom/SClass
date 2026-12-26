@@ -69,7 +69,7 @@ DB::MySQLConn::MySQLConn(NN<Text::String> server, NN<Text::String> uid, NN<Text:
 	Connect();
 }
 
-DB::MySQLConn::MySQLConn(Text::CStringNN server, Text::CStringNN uid, Text::CStringNN pwd, Text::CString database, NN<IO::LogTool> log) : DB::DBConn(CSTR("MySQLConn"))
+DB::MySQLConn::MySQLConn(Text::CStringNZ server, Text::CStringNZ uid, Text::CStringNZ pwd, Text::CString database, NN<IO::LogTool> log) : DB::DBConn(CSTR("MySQLConn"))
 {
 	if (Sync::Interlocked::IncrementI32(useCnt) == 1)
 	{
@@ -167,7 +167,7 @@ void DB::MySQLConn::Dispose()
 	DEL_CLASS(this);
 }
 
-IntOS DB::MySQLConn::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::MySQLConn::ExecuteNonQuery(Text::CStringZ sql)
 {
 	if (this->mysql == 0)
 	{
@@ -321,7 +321,7 @@ UIntOS DB::MySQLConn::QueryTableNames(Text::CString schemaName, NN<Data::ArrayLi
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> DB::MySQLConn::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::MySQLConn::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -346,7 +346,7 @@ Optional<DB::DBReader> DB::MySQLConn::QueryTableData(Text::CString schemaName, T
 		sb.AppendUTF8Char('*');
 	}
 	sb.AppendC(UTF8STRC(" from "));
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && nns.leng > 0)
 	{
 		sptr = DB::DBUtil::SDBColUTF8(sbuff, nns.v, DB::SQLType::MySQL);
@@ -433,7 +433,7 @@ Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif,
 	}
 }
 
-Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNN serverName, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4)
+Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverName, Text::CString dbName, Text::CStringNZ uid, Text::CStringNZ pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4)
 {
 	NN<DB::MySQLConn> conn;
 	NN<DB::DBTool> db;
@@ -500,7 +500,7 @@ DB::MySQLReader::~MySQLReader()
 
 }
 
-Text::CStringNN DB::MySQLReader::GetClassName() const
+Text::CStringZ DB::MySQLReader::GetClassName() const
 {
 	return CSTR("MySQLReader");
 }
@@ -627,7 +627,7 @@ Data::Timestamp DB::MySQLReader::GetTimestamp(UIntOS colIndex)
 	UnsafeArray<const Char> s;
 	if (s.Set(((MYSQL_ROW)this->row)[colIndex]))
 	{
-		return Data::Timestamp(Text::CStringNN::FromPtr(UnsafeArray<const UTF8Char>::ConvertFrom(s)), 0).ConvertTimeZoneQHR(this->tzQhr);
+		return Data::Timestamp(Text::CStringZ::FromPtr(UnsafeArray<const UTF8Char>::ConvertFrom(s)), 0).ConvertTimeZoneQHR(this->tzQhr);
 	}
 	else
 	{

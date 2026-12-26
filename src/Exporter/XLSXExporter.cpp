@@ -52,7 +52,7 @@ Bool Exporter::XLSXExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char> n
 	return false;
 }
 
-Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::Workbook)
 	{
@@ -71,7 +71,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 	NN<Text::String> s;
 	NN<Text::String> s2;
 	Text::CString csptr;
-	Text::CStringNN nncsptr;
+	Text::CStringZ nncsptr;
 	UnsafeArray<const UTF8Char> u8ptr;
 	NN<IO::ZIPBuilder> zip;
 	UIntOS i;
@@ -1271,7 +1271,7 @@ void Exporter::XLSXExporter::AppendFill(NN<Text::StringBuilderUTF8> sb, Optional
 			if (color->GetColorType() == ColorType::Preset)
 			{
 				sb->AppendC(UTF8STRC("<a:prstClr val=\""));
-				Text::CStringNN col = PresetColorCode(color->GetPresetColor());
+				Text::CStringZ col = PresetColorCode(color->GetPresetColor());
 				sb->AppendC(col.v, col.leng);
 				sb->AppendC(UTF8STRC("\"/>"));
 			}
@@ -1589,7 +1589,7 @@ void Exporter::XLSXExporter::AppendSeries(NN<Text::StringBuilderUTF8> sb, NN<Tex
 	sb->AppendC(UTF8STRC("</c:ser>"));
 }
 
-void Exporter::XLSXExporter::AppendBorder(NN<Text::StringBuilderUTF8> sb, Text::SpreadSheet::CellStyle::BorderStyle border, Text::CStringNN name)
+void Exporter::XLSXExporter::AppendBorder(NN<Text::StringBuilderUTF8> sb, Text::SpreadSheet::CellStyle::BorderStyle border, Text::CStringNZ name)
 {
 	sb->AppendUTF8Char('<');
 	sb->Append(name);
@@ -1655,7 +1655,7 @@ void Exporter::XLSXExporter::AppendBorder(NN<Text::StringBuilderUTF8> sb, Text::
 void Exporter::XLSXExporter::AppendXF(NN<Text::StringBuilderUTF8> sb, NN<Text::SpreadSheet::CellStyle> style, NN<Data::ArrayListNN<BorderInfo>> borders, NN<Text::SpreadSheet::Workbook> workbook, NN<Data::StringMapNative<UIntOS>> numFmtMap)
 {
 	UIntOS k;
-	Text::CStringNN csptr;
+	Text::CStringZ csptr;
 	NN<BorderInfo> border;
 	Optional<Text::SpreadSheet::WorkbookFont> font = style->GetFont();
 	NN<Text::SpreadSheet::WorkbookFont> nnfont;
@@ -1760,7 +1760,7 @@ void Exporter::XLSXExporter::AppendXF(NN<Text::StringBuilderUTF8> sb, NN<Text::S
 	sb->AppendC(UTF8STRC("</xf>"));
 }
 
-Text::CStringNN Exporter::XLSXExporter::PresetColorCode(PresetColor color)
+Text::CStringZ Exporter::XLSXExporter::PresetColorCode(PresetColor color)
 {
 	switch (color)
 	{

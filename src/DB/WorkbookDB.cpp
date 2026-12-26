@@ -29,7 +29,7 @@ public:
 		this->tabDef.Delete();
 	}
 
-	virtual Text::CStringNN GetClassName() const
+	virtual Text::CStringZ GetClassName() const
 	{
 		return CSTR("WorkbookReader");
 	}
@@ -271,7 +271,7 @@ UIntOS DB::WorkbookDB::QueryTableNames(Text::CString schemaName, NN<Data::ArrayL
 	return this->wb->GetCount();
 }
 
-Optional<DB::DBReader> DB::WorkbookDB::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::WorkbookDB::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<Text::SpreadSheet::Worksheet> sheet;
 	NN<DB::TableDef> tabDef;
@@ -301,7 +301,7 @@ Optional<DB::DBReader> DB::WorkbookDB::QueryTableData(Text::CString schemaName, 
 	return r;
 }
 
-Optional<DB::TableDef> DB::WorkbookDB::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::WorkbookDB::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<Text::SpreadSheet::Worksheet> sheet;
 	if (!this->wb->GetWorksheetByName(tableName).SetTo(sheet))

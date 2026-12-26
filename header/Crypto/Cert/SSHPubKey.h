@@ -15,7 +15,7 @@ namespace Crypto
 			NN<Text::String> sourceNameObj;
 			Data::ByteBuffer buff;
 		public:
-			SSHPubKey(Text::CStringNN sourceName, Data::ByteArrayR buff);
+			SSHPubKey(Text::CStringNZ sourceName, Data::ByteArrayR buff);
 			~SSHPubKey();
 
 			UnsafeArray<const UInt8> GetArr() const;
@@ -24,7 +24,7 @@ namespace Crypto
 			UnsafeArrayOpt<const UInt8> GetRSAPublicExponent(OptOut<UIntOS> size) const;
 
 			Optional<Crypto::Cert::X509Key> CreateKey() const;
-			static NN<SSHPubKey> CreateRSAPublicKey(Text::CStringNN name, Data::ByteArrayR modulus, Data::ByteArrayR publicExponent);
+			static NN<SSHPubKey> CreateRSAPublicKey(Text::CStringNZ name, Data::ByteArrayR modulus, Data::ByteArrayR publicExponent);
 			static Bool IsValid(Data::ByteArrayR buff);
 		};
 	}

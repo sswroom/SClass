@@ -40,8 +40,8 @@ namespace Net
 		virtual void Close();
 		virtual Bool Recover();
 
-		virtual Bool Connect(Text::CStringNN url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders);
-		virtual void AddHeaderC(Text::CStringNN name, Text::CString value);
+		virtual Bool Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders);
+		virtual void AddHeaderC(Text::CStringNZ name, Text::CStringOptNZ value);
 		virtual void EndRequest(OptOut<Double> timeReq, OptOut<Double> timeResp);
 		virtual void SetTimeout(Data::Duration timeout);
 

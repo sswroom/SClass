@@ -120,7 +120,7 @@ void Media::FrameInfo::SetPAR(Double par)
 	this->vdpi = this->hdpi * par;
 }
 
-Text::CStringNN Media::FrameTypeGetName(FrameType frameType)
+Text::CStringZ Media::FrameTypeGetName(FrameType frameType)
 {
 	switch (frameType)
 	{
@@ -147,7 +147,7 @@ Text::CStringNN Media::FrameTypeGetName(FrameType frameType)
 	}
 }
 
-Text::CStringNN Media::AlphaTypeGetName(AlphaType atype)
+Text::CStringZ Media::AlphaTypeGetName(AlphaType atype)
 {
 	switch (atype)
 	{
@@ -164,7 +164,7 @@ Text::CStringNN Media::AlphaTypeGetName(AlphaType atype)
 	}
 }
 
-Text::CStringNN Media::YCOffsetGetName(YCOffset ycOfst)
+Text::CStringZ Media::YCOffsetGetName(YCOffset ycOfst)
 {
 	switch (ycOfst)
 	{
@@ -181,7 +181,7 @@ Text::CStringNN Media::YCOffsetGetName(YCOffset ycOfst)
 	}
 }
 
-Text::CStringNN Media::PixelFormatGetName(PixelFormat pf)
+Text::CStringZ Media::PixelFormatGetName(PixelFormat pf)
 {
 	switch (pf)
 	{

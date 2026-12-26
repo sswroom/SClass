@@ -5,7 +5,7 @@
 #include "DB/TableDef.h"
 #include "Text/MyString.h"
 
-DB::TableDef::TableDef(Text::CString schemaName, Text::CStringNN tableName)
+DB::TableDef::TableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	this->databaseName = nullptr;
 	this->schemaName = Text::String::NewOrNull(schemaName);
@@ -142,7 +142,7 @@ NN<DB::TableDef> DB::TableDef::SetSchemaName(Text::CString schemaName)
 	return *this;
 }
 
-NN<DB::TableDef> DB::TableDef::SetTableName(Text::CStringNN tableName)
+NN<DB::TableDef> DB::TableDef::SetTableName(Text::CStringNZ tableName)
 {
 	this->tableName->Release();
 	this->tableName = Text::String::New(tableName);

@@ -36,7 +36,7 @@ namespace Data
 			this->tzQhr = tzQhr;
 		};
 
-		Timestamp(Text::CStringNN dateStr, Int8 defTzQhr)
+		Timestamp(Text::CStringNZ dateStr, Int8 defTzQhr)
 		{
 			Data::DateTimeUtil::TimeValue tval;
 			this->tzQhr = defTzQhr;
@@ -515,7 +515,7 @@ namespace Data
 			return Data::Timestamp(TimeInstant::FromVariTime(variTime), tzQhr);
 		}
 
-		static Timestamp FromStr(Text::CStringNN s, Int8 defTZQhr)
+		static Timestamp FromStr(Text::CStringNZ s, Int8 defTZQhr)
 		{
 			Data::DateTimeUtil::TimeValue tv;
 			Int8 tzQhr = defTZQhr;

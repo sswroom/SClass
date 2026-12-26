@@ -1435,13 +1435,13 @@ void Manage::Process::FindProcessClose(NN<Manage::Process::FindProcSess> pfsess)
 	MemFreeNN(pfsess);
 }
 
-Int32 Manage::Process::ExecuteProcess(Text::CStringNN cmd, NN<Text::StringBuilderUTF8> result)
+Int32 Manage::Process::ExecuteProcess(Text::CStringNZ cmd, NN<Text::StringBuilderUTF8> result)
 {
 	if (cmd.leng > 32767)
 	{
 		return -1;
 	}
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(cmd.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(cmd.v, cmd.leng);
 	Int32 ret = ExecuteProcessW(wptr.Ptr(), result);
 	Text::StrDelNew(wptr);
 	return ret;
@@ -1591,14 +1591,14 @@ Bool Manage::Process::IsAlreadyStarted()
 	return found;
 }
 
-Bool Manage::Process::OpenPath(Text::CStringNN path)
+Bool Manage::Process::OpenPath(Text::CStringNZ path)
 {
 #ifdef _WIN32_WCE
 	return false;
 #else
-	UIntOS strLen = Text::StrUTF8_WCharCnt(path.v);
+	UIntOS strLen = Text::StrUTF8_WCharCntC(path.v, path.leng);
 	UnsafeArray<WChar> s = MemAllocArr(WChar, strLen + 1);
-	Text::StrUTF8_WChar(s, path.v, 0);
+	Text::StrUTF8_WCharC(s, path.v, path.leng, 0);
 	Bool succ = 32 < (IntOS)ShellExecuteW(0, L"open", s.Ptr(), 0, 0, SW_SHOW);
 	MemFreeArr(s);
 	return succ;
@@ -1615,7 +1615,7 @@ Bool Manage::Process::OpenPathW(UnsafeArray<const WChar> path)
 #endif
 }
 
-Text::CStringNN Manage::Process::GetPriorityName(ProcessPriority priority)
+Text::CStringZ Manage::Process::GetPriorityName(ProcessPriority priority)
 {
 	switch (priority)
 	{

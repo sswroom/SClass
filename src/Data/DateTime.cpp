@@ -145,7 +145,7 @@ Data::DateTime::DateTime(Int32 year, UInt8 month, UInt8 day, UInt8 hour, UInt8 m
 	this->ns = (UInt32)ms * 1000000;
 }
 
-Data::DateTime::DateTime(Text::CStringNN dateStr)
+Data::DateTime::DateTime(Text::CStringNZ dateStr)
 {
 	this->timeType = TimeType::None;
 	this->ns = 0;
@@ -309,10 +309,10 @@ void Data::DateTime::SetValueNoFix(Int32 year, UInt8 month, UInt8 day, UInt8 hou
 
 Bool Data::DateTime::SetValueSlow(UnsafeArray<const Char> dateStr)
 {
-	return this->SetValue(Text::CStringNN(UnsafeArray<const UTF8Char>::ConvertFrom(dateStr), Text::StrCharCntCh(dateStr)));
+	return this->SetValue(Text::CStringZ::FromPtr(UnsafeArray<const UTF8Char>::ConvertFrom(dateStr)));
 }
 
-Bool Data::DateTime::SetValue(Text::CStringNN dateStr)
+Bool Data::DateTime::SetValue(Text::CStringNZ dateStr)
 {
 	NN<Data::DateTimeUtil::TimeValue> tval = this->GetTimeValue();
 	return Data::DateTimeUtil::String2TimeValue(dateStr, tval, this->tzQhr, this->tzQhr, this->ns);

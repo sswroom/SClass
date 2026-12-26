@@ -29,12 +29,12 @@ namespace Net
 		DNSHandler(NN<Net::SocketFactory> sockf, NN<const Net::SocketUtil::AddressInfo> serverAddr, NN<IO::LogTool> log);
 		~DNSHandler();
 	
-		Bool GetByDomainNamev4(NN<Net::SocketUtil::AddressInfo> addr, Text::CStringNN domain);
-		Bool GetByDomainNamev6(NN<Net::SocketUtil::AddressInfo> addr, Text::CStringNN domain);
-		UIntOS GetByDomainNamesv4(Data::DataArray<Net::SocketUtil::AddressInfo> addrs, Text::CStringNN domain);
-		UIntOS GetByDomainNamesv6(Data::DataArray<Net::SocketUtil::AddressInfo> addrs, Text::CStringNN domain);
+		Bool GetByDomainNamev4(NN<Net::SocketUtil::AddressInfo> addr, Text::CStringNZ domain);
+		Bool GetByDomainNamev6(NN<Net::SocketUtil::AddressInfo> addr, Text::CStringNZ domain);
+		UIntOS GetByDomainNamesv4(Data::DataArray<Net::SocketUtil::AddressInfo> addrs, Text::CStringNZ domain);
+		UIntOS GetByDomainNamesv6(Data::DataArray<Net::SocketUtil::AddressInfo> addrs, Text::CStringNZ domain);
 
-		Bool AddHost(NN<const Net::SocketUtil::AddressInfo> addr, Text::CStringNN domain);
+		Bool AddHost(NN<const Net::SocketUtil::AddressInfo> addr, Text::CStringNZ domain);
 		void UpdateDNSAddr(NN<const Net::SocketUtil::AddressInfo> serverAddr);
 	};
 }

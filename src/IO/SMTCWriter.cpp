@@ -2,7 +2,7 @@
 #include "IO/SMTCWriter.h"
 #include "Sync/MutexUsage.h"
 
-IO::SMTCWriter::SMTCWriter(Text::CStringNN fileName) : fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal)
+IO::SMTCWriter::SMTCWriter(Text::CStringNZ fileName) : fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal)
 {
 	this->fs.Write(CSTR("SmTC").ToByteArray());
 }

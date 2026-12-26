@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "DB/SQL/SQLDropTableCommand.h"
 
-DB::SQL::SQLDropTableCommand::SQLDropTableCommand(Text::CStringNN tableName, Bool ifExists)
+DB::SQL::SQLDropTableCommand::SQLDropTableCommand(Text::CStringNZ tableName, Bool ifExists)
 {
 	this->tableName = Text::String::New(tableName);
 	this->ifExists = ifExists;

@@ -861,7 +861,7 @@ UnsafeArrayOpt<const UInt8> Media::ColorProfile::GetRAWICC() const
 	return this->rawICC;
 }
 
-Text::CStringNN Media::ColorProfile::YUVTypeGetName(Media::ColorProfile::YUVType yuvType)
+Text::CStringZ Media::ColorProfile::YUVTypeGetName(Media::ColorProfile::YUVType yuvType)
 {
 	if (yuvType & Media::ColorProfile::YUVT_FLAG_YUV_0_255)
 	{
@@ -911,7 +911,7 @@ Text::CStringNN Media::ColorProfile::YUVTypeGetName(Media::ColorProfile::YUVType
 	}
 }
 
-Text::CStringNN Media::ColorProfile::ColorTypeGetName(ColorType colorType)
+Text::CStringZ Media::ColorProfile::ColorTypeGetName(ColorType colorType)
 {
 	switch (colorType)
 	{
@@ -971,7 +971,7 @@ Text::CStringNN Media::ColorProfile::ColorTypeGetName(ColorType colorType)
 	}
 }
 
-Text::CStringNN Media::ColorProfile::CommonProfileTypeGetName(CommonProfileType cpt)
+Text::CStringZ Media::ColorProfile::CommonProfileTypeGetName(CommonProfileType cpt)
 {
 	switch (cpt)
 	{

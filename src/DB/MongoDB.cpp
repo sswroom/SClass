@@ -28,7 +28,7 @@
 
 Int32 DB::MongoDB::initCnt = 0;
 
-DB::MongoDB::MongoDB(Text::CStringNN url, Text::CString database, Optional<IO::LogTool> log) : DB::ReadingDB(url)
+DB::MongoDB::MongoDB(Text::CStringNZ url, Text::CString database, Optional<IO::LogTool> log) : DB::ReadingDB(url)
 {
 	mongoc_client_t *client;
 	this->log = log;
@@ -37,7 +37,7 @@ DB::MongoDB::MongoDB(Text::CStringNN url, Text::CString database, Optional<IO::L
 	{
 		mongoc_init();
 	}
-	client = mongoc_client_new((const Char*)url.v.Ptr());
+	client = mongoc_client_new((const Char*)this->sourceName->v.Ptr());
 	this->client = client;
 	this->database = Text::String::NewOrNull(database);
 }
@@ -85,12 +85,13 @@ UIntOS DB::MongoDB::QueryTableNames(Text::CString schemaName, NN<Data::ArrayList
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> DB::MongoDB::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::MongoDB::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<Text::String> database;
 	if (this->database.SetTo(database) && this->client)
 	{
-		mongoc_collection_t *coll = mongoc_client_get_collection((mongoc_client_t*)this->client, (const Char*)database->v.Ptr(), (const Char*)tableName.v.Ptr());
+		Text::StringBuilderUTF8 sb(tableName);
+		mongoc_collection_t *coll = mongoc_client_get_collection((mongoc_client_t*)this->client, (const Char*)database->v.Ptr(), (const Char*)sb.v.Ptr());
 		if (coll)
 		{
 			NN<DB::MongoDBReader> reader;
@@ -101,7 +102,7 @@ Optional<DB::DBReader> DB::MongoDB::QueryTableData(Text::CString schemaName, Tex
 	return nullptr;
 }
 
-Optional<DB::TableDef> DB::MongoDB::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::MongoDB::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::ColDef> colDef;
 	NN<DB::TableDef> tab;
@@ -179,20 +180,20 @@ void DB::MongoDB::FreeDatabaseNames(NN<Data::ArrayListStringNN> names)
 	names->Clear();
 }
 
-void DB::MongoDB::BuildURL(NN<Text::StringBuilderUTF8> out, Text::CString userName, Text::CString password, Text::CStringNN host, UInt16 port)
+void DB::MongoDB::BuildURL(NN<Text::StringBuilderUTF8> out, Text::CString userName, Text::CString password, Text::CStringNZ host, UInt16 port)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
 	out->AppendC(UTF8STRC("mongodb://"));
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (userName.SetTo(nns))
 	{
-		sptr = Text::TextBinEnc::URIEncoding::URIEncode(sbuff, nns.v);
+		sptr = Text::TextBinEnc::URIEncoding::URIEncode(sbuff, nns);
 		out->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		if (password.SetTo(nns))
 		{
 			out->AppendUTF8Char(':');
-			sptr = Text::TextBinEnc::URIEncoding::URIEncode(sbuff, nns.v);
+			sptr = Text::TextBinEnc::URIEncoding::URIEncode(sbuff, nns);
 			out->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		}
 		out->AppendUTF8Char('@');
@@ -227,7 +228,7 @@ DB::MongoDBReader::~MongoDBReader()
 	}
 }
 
-Text::CStringNN DB::MongoDBReader::GetClassName() const
+Text::CStringZ DB::MongoDBReader::GetClassName() const
 {
 	return CSTR("MongoDBReader");
 }

@@ -13,8 +13,8 @@ namespace Text
 		UTF8Writer(NN<IO::Stream> stm);
 		virtual ~UTF8Writer();
 
-		virtual Bool Write(Text::CStringNN str);
-		virtual Bool WriteLine(Text::CStringNN str);
+		virtual Bool Write(Text::CStringZ str);
+		virtual Bool WriteLine(Text::CStringZ str);
 		virtual Bool WriteW(UnsafeArray<const UTF16Char> str, UIntOS nChar);
 		virtual Bool WriteW(UnsafeArray<const UTF16Char> str);
 		virtual Bool WriteLineW(UnsafeArray<const UTF16Char> str, UIntOS nChar);

@@ -62,20 +62,20 @@ void Net::ASN1Names::ReadBegin()
 	this->readLastOIDLen = 0;
 }
 
-Text::CStringNN Net::ASN1Names::ReadName(Net::ASN1Util::ItemType itemType, UIntOS len, const UInt8 *buff)
+Text::CStringZ Net::ASN1Names::ReadName(Net::ASN1Util::ItemType itemType, UIntOS len, UnsafeArray<const UInt8> buff)
 {
-	Text::CStringNN name;
+	Text::CStringZ name;
 	if (ReadNameNoDef(itemType, len, buff).SetTo(name))
-		return Text::CStringNN(name.v, name.leng);
+		return name;
 	return Net::ASN1Util::ItemTypeGetName(itemType);
 }
 
-Text::CString Net::ASN1Names::ReadNameNoDef(Net::ASN1Util::ItemType itemType, UIntOS len, const UInt8 *buff)
+Text::CString Net::ASN1Names::ReadNameNoDef(Net::ASN1Util::ItemType itemType, UIntOS len, UnsafeArray<const UInt8> buff)
 {
 	Bool anyMatch = false;
 	if (itemType == Net::ASN1Util::IT_OID)
 	{
-		MemCopyNO(this->readLastOID, buff, len);
+		MemCopyNO(this->readLastOID, buff.Ptr(), len);
 		this->readLastOIDLen = len;
 	}
 	if (this->readIndex == INVALID_INDEX)
@@ -259,7 +259,7 @@ NN<Net::ASN1Names> Net::ASN1Names::RepeatIfTypeIs(Net::ASN1Util::ItemType itemTy
 	return *this;
 }
 
-NN<Net::ASN1Names> Net::ASN1Names::LastOIDAndTypeIs(Text::CStringNN oidText, Net::ASN1Util::ItemType itemType)
+NN<Net::ASN1Names> Net::ASN1Names::LastOIDAndTypeIs(Text::CStringZ oidText, Net::ASN1Util::ItemType itemType)
 {
 	this->currCond = RuleCond::LastOIDAndTypeIs;
 	this->currItemType = itemType;
@@ -275,7 +275,7 @@ NN<Net::ASN1Names> Net::ASN1Names::AllNotMatch()
 	return *this;
 }
 
-NN<Net::ASN1Names> Net::ASN1Names::Container(Text::CStringNN name, ContentFunc func)
+NN<Net::ASN1Names> Net::ASN1Names::Container(Text::CStringZ name, ContentFunc func)
 {
 	NN<NameRule> rule = MemAllocNN(NameRule);
 	rule->cond = this->currCond;
@@ -284,12 +284,12 @@ NN<Net::ASN1Names> Net::ASN1Names::Container(Text::CStringNN name, ContentFunc f
 	rule->name = name;
 	rule->contentFunc = func;
 	rule->enumCnt = 0;
-	rule->enumVals = 0;
+	rule->enumVals = nullptr;
 	this->AddRule(rule);
 	return *this;
 }
 
-NN<Net::ASN1Names> Net::ASN1Names::NextValue(Text::CStringNN name)
+NN<Net::ASN1Names> Net::ASN1Names::NextValue(Text::CStringZ name)
 {
 	NN<NameRule> rule = MemAllocNN(NameRule);
 	rule->cond = this->currCond;
@@ -298,12 +298,12 @@ NN<Net::ASN1Names> Net::ASN1Names::NextValue(Text::CStringNN name)
 	rule->name = name;
 	rule->contentFunc = 0;
 	rule->enumCnt = 0;
-	rule->enumVals = 0;
+	rule->enumVals = nullptr;
 	this->AddRule(rule);
 	return *this;
 }
 
-NN<Net::ASN1Names> Net::ASN1Names::Enum(Text::CStringNN name, Text::CStringNN *enumVals, UIntOS enumCnt)
+NN<Net::ASN1Names> Net::ASN1Names::Enum(Text::CStringZ name, UnsafeArray<Text::CStringZ> enumVals, UIntOS enumCnt)
 {
 	NN<NameRule> rule = MemAllocNN(NameRule);
 	rule->cond = this->currCond;

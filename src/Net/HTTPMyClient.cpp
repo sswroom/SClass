@@ -425,7 +425,7 @@ UIntOS Net::HTTPMyClient::ReadRAWInternal(Data::ByteArray buff)
 
 Net::HTTPMyClient::HTTPMyClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CString userAgent, Bool kaConn) : Net::HTTPClient(clif, kaConn), reqMstm(1024)
 {
-	Text::CStringNN nnuserAgent;
+	Text::CStringZ nnuserAgent;
 	if (!userAgent.SetTo(nnuserAgent))
 	{
 		nnuserAgent = CSTR("sswr/1.0");
@@ -537,7 +537,7 @@ Bool Net::HTTPMyClient::Recover()
 	return false;
 }
 
-Bool Net::HTTPMyClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders)
+Bool Net::HTTPMyClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders)
 {
 	UTF8Char urltmp[256];
 	UIntOS urltmpLen;
@@ -548,8 +548,8 @@ Bool Net::HTTPMyClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 
 	UIntOS i;
 	UIntOS hostLen;
-	Text::CStringNN ptr1;
-	Text::CString optptr2;
+	Text::CStringNZ ptr1;
+	Text::CStringOptNZ optptr2;
 	Text::PString ptrs[2];
 	UnsafeArray<UTF8Char> cptr;
 	UInt16 port;
@@ -804,7 +804,7 @@ Bool Net::HTTPMyClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 		return false;
 	}
 
-	Text::CStringNN ptr2;
+	Text::CStringNZ ptr2;
 	if (!optptr2.SetTo(ptr2))
 	{
 		ptr2 = CSTR("/");
@@ -918,7 +918,7 @@ Bool Net::HTTPMyClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod
 	return true;
 }
 
-void Net::HTTPMyClient::AddHeaderC(Text::CStringNN name, Text::CString value)
+void Net::HTTPMyClient::AddHeaderC(Text::CStringNZ name, Text::CStringOptNZ value)
 {
 	UInt8 buff[512];
 	NN<Net::TCPClient> cli;

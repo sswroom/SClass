@@ -21,8 +21,8 @@ namespace IO
 		StreamWriter(NN<IO::Stream> stm, UInt32 codePage);
 		virtual ~StreamWriter();
 
-		virtual Bool Write(Text::CStringNN str);
-		virtual Bool WriteLine(Text::CStringNN str);
+		virtual Bool Write(Text::CStringZ str);
+		virtual Bool WriteLine(Text::CStringZ str);
 		virtual Bool WriteW(UnsafeArray<const WChar> str, UIntOS nChar);
 		virtual Bool WriteW(UnsafeArray<const WChar> str);
 		virtual Bool WriteLineW(UnsafeArray<const WChar> str, UIntOS nChar);

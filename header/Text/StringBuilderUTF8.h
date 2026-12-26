@@ -63,7 +63,7 @@ namespace Text
 		NN<StringBuilderUTF8> Append(const Text::CStringZ &s);
 		NN<StringBuilderUTF8> Append(const Text::CStringNZ &s);
 		NN<StringBuilderUTF8> AppendOpt(Optional<Text::String> s);
-		NN<StringBuilderUTF8> AppendOpt(Text::CString s);
+		NN<StringBuilderUTF8> AppendOpt(Text::CStringOptNZ s);
 		NN<StringBuilderUTF8> AppendW(UnsafeArray<const WChar> s);
 		NN<StringBuilderUTF8> AppendW(UnsafeArray<const WChar> s, UIntOS len);
 		NN<StringBuilderUTF8> AppendUTF16(UnsafeArray<const UTF16Char> s);

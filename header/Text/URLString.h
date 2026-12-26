@@ -8,11 +8,11 @@ namespace Text
 	{
 	public:
 		static UnsafeArrayOpt<UTF8Char> GetURLFilePath(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen);
-		static UnsafeArray<UTF8Char> GetURLDomain(UnsafeArray<UTF8Char> sbuff, Text::CStringNN url, OptOut<UInt16> port);
+		static UnsafeArray<UTF8Char> GetURLDomain(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url, OptOut<UInt16> port);
 
 		static UnsafeArrayOpt<UTF8Char> GetURIScheme(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen);
 		static UnsafeArray<UTF8Char> GetURLHost(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen);
-		static UnsafeArray<UTF8Char> GetURLPath(UnsafeArray<UTF8Char> sbuff, Text::CStringNN url);
+		static UnsafeArray<UTF8Char> GetURLPath(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url);
 		static UnsafeArray<UTF8Char> GetURLPathSvr(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen);
 		static UnsafeArray<UTF8Char> GetURLQueryString(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen);
 		static Text::CStringNN GetURLPathQuery(Text::CStringNN url);

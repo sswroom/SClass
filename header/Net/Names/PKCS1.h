@@ -14,7 +14,7 @@ namespace Net
 			static void __stdcall RSAPrivateKey(NN<ASN1Names> names);
 			static void __stdcall RSAPrivateKeyCont(NN<ASN1Names> names);
 			static void __stdcall OtherPrimeInfos(NN<ASN1Names> names);
-			static void __stdcall AddDigestInfo(NN<ASN1Names> names, Text::CStringNN name);
+			static void __stdcall AddDigestInfo(NN<ASN1Names> names, Text::CStringZ name);
 			static void __stdcall DigestInfoCont(NN<ASN1Names> names);
 		};
 	}
