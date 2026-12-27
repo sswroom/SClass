@@ -304,6 +304,7 @@ namespace Text
 	UIntOS StrReplace(UnsafeArray<UTF8Char> str1, UnsafeArray<const UTF8Char> replaceFrom, UnsafeArray<const UTF8Char> replaceTo);
 	UnsafeArray<UTF8Char> StrReplaceC(UnsafeArray<UTF8Char> str1, UnsafeArray<UTF8Char> sptrEnd, UnsafeArray<const UTF8Char> replaceFrom, UIntOS replaceFromLen, UnsafeArray<const UTF8Char> replaceTo, UIntOS replaceToLen);
 	UIntOS StrReplaceICase(UnsafeArray<UTF8Char> str1, UnsafeArray<const UTF8Char> replaceFrom, UnsafeArray<const UTF8Char> replaceTo);
+	UIntOS StrReplaceICaseC(UnsafeArray<UTF8Char> str1, UIntOS strLen, UnsafeArray<const UTF8Char> replaceFrom, UIntOS replaceFromLen, UnsafeArray<const UTF8Char> replaceTo, UIntOS replaceToLen);
 	UnsafeArray<UTF8Char> StrToCSVRec(UnsafeArray<UTF8Char> oriStr, UnsafeArray<const UTF8Char> str1);
 	UnsafeArray<const UTF8Char> StrToNewCSVRec(UnsafeArray<const UTF8Char> str1);
 	UIntOS StrCSVSplit(UnsafeArray<UnsafeArray<UTF8Char>> strs, UIntOS maxStrs, UnsafeArray<UTF8Char> strToSplit);

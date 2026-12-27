@@ -135,7 +135,7 @@ namespace Text
 			dptr += len1;
 			MemCopyNOShort(dptr.Ptr(), str2.Ptr(), len2);
 			dptr += len2;
-			*dptr = 0;
+			dptr[0] = 0;
 			this->leng += tlen;
 			return NNTHIS;
 		}
@@ -433,8 +433,8 @@ namespace Text
 				this->leng += (buffSize << 1) + lbCnt;
 				while (buffSize-- > 0)
 				{
-					buffEnd[0] = (UTF8Char)MyString_STRHEXARR[*buff >> 4];
-					buffEnd[1] = (UTF8Char)MyString_STRHEXARR[*buff & 15];
+					buffEnd[0] = (UTF8Char)MyString_STRHEXARR[buff[0] >> 4];
+					buffEnd[1] = (UTF8Char)MyString_STRHEXARR[buff[0] & 15];
 					buffEnd += 2;
 					buff++;
 					i++;
@@ -577,7 +577,7 @@ namespace Text
 		#endif
 		}
 
-		NN<StringBuilderUTF8> AppendHexBuffLC(const UInt8 *buff, UIntOS buffSize, UTF8Char seperator, Text::LineBreakType lineBreak)
+		NN<StringBuilderUTF8> AppendHexBuffLC(UnsafeArray<const UInt8> buff, UIntOS buffSize, UTF8Char seperator, Text::LineBreakType lineBreak)
 		{
 			if (buffSize == 0)
 				return NNTHIS;
@@ -754,8 +754,7 @@ namespace Text
 			UIntOS changeCnt;
 			if (fromLen >= toLen)
 			{
-				changeCnt = Text::StrReplace(this->v, fromStr, toStr);
-				this->leng += (UIntOS)((IntOS)changeCnt * (IntOS)(toLen - fromLen));
+				this->leng = (UIntOS)(Text::StrReplaceC(this->v, &this->v[this->leng], fromStr, fromLen, toStr, toLen) - this->v);
 			}
 			else
 			{
@@ -774,8 +773,7 @@ namespace Text
 				if (changeCnt > 0)
 				{
 					this->AllocLeng(this->leng + (toLen - fromLen) * changeCnt);
-					changeCnt = Text::StrReplace(this->v, fromStr, toStr);
-					this->leng += changeCnt * (toLen - fromLen);
+					this->leng = (UIntOS)(Text::StrReplaceC(this->v, &this->v[this->leng], fromStr, fromLen, toStr, toLen) - this->v);
 				}
 			}
 			return changeCnt;
@@ -791,7 +789,7 @@ namespace Text
 			UIntOS changeCnt;
 			if (fromLen >= toLen)
 			{
-				changeCnt = Text::StrReplaceICase(this->v, fromStr, toStr);
+				changeCnt = Text::StrReplaceICaseC(this->v, this->leng, fromStr, fromLen, toStr, toLen);
 				this->leng += (UIntOS)((IntOS)changeCnt * (IntOS)(toLen - fromLen));
 			}
 			else
@@ -802,7 +800,7 @@ namespace Text
 				i = 0;
 				while (true)
 				{
-					j = Text::StrIndexOfICase(this->v + i, fromStr);
+					j = Text::StrIndexOfICaseC(this->v + i, this->leng - i, fromStr, fromLen);
 					if (j == INVALID_INDEX)
 						break;
 					i += j + fromLen;
@@ -811,7 +809,7 @@ namespace Text
 				if (changeCnt > 0)
 				{
 					this->AllocLeng(this->leng + (toLen - fromLen) * changeCnt);
-					changeCnt = Text::StrReplaceICase(this->v, fromStr, toStr);
+					changeCnt = Text::StrReplaceICaseC(this->v, this->leng, fromStr, fromLen, toStr, toLen);
 					this->leng += changeCnt * (toLen - fromLen);
 				}
 			}

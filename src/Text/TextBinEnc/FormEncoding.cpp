@@ -122,23 +122,23 @@ void Text::TextBinEnc::FormEncoding::FormDecode(NN<Text::StringBuilderUTF8> sb, 
 	}
 }
 
-UnsafeArray<UTF8Char> Text::TextBinEnc::FormEncoding::FormEncode(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> uri)
+UnsafeArray<UTF8Char> Text::TextBinEnc::FormEncoding::FormEncode(UnsafeArray<UTF8Char> buff, Text::CStringNZ uri)
 {
-	UnsafeArray<const UTF8Char> src;
+	UnsafeArray<const UTF8Char> src = uri.v;
+	UIntOS srcLen = uri.leng;
 	UInt8 b;
 	UnsafeArray<UTF8Char> dest;
 
-	src = uri;
 	dest = buff;
-	while (*src)
+	while (srcLen-- > 0)
 	{
-		if (URIAllow[*src])
+		b = *src++;
+		if (URIAllow[b])
 		{
-			*dest++ = *src++;
+			*dest++ = b;
 		}
 		else
 		{
-			b = *src++;
 			if (b == ' ')
 			{
 				*dest++ = '+';
@@ -155,28 +155,31 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::FormEncoding::FormEncode(UnsafeArray<UTF
 	return dest;
 }
 
-UnsafeArray<UTF8Char> Text::TextBinEnc::FormEncoding::FormDecode(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> uri)
+UnsafeArray<UTF8Char> Text::TextBinEnc::FormEncoding::FormDecode(UnsafeArray<UTF8Char> buff, Text::CStringNZ uri)
 {
 	UnsafeArray<UInt8> dest;
+	UIntOS srcLen = uri.leng;
+	UnsafeArray<const UTF8Char> src = uri.v;
 	UInt8 v;
 	UTF8Char c;
 	dest = buff;
 
-	while ((c = *uri++) != 0)
+	while (srcLen-- > 0)
 	{
+		c = *src++;
 		if (c == '+')
 		{
 			*dest++ = ' ';
 		}
 		else if (c == '%')
 		{
-			if (uri[0] == 0 || uri[1] == 0)
+			if (srcLen < 2)
 			{
 				*dest++ = (UInt8)c;
 			}
 			else
 			{
-				c = *uri++;
+				c = *src++;
 				if (c >= 0x30 && c <= 0x39)
 				{
 					v = (UInt8)(c - 0x30);
@@ -192,12 +195,13 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::FormEncoding::FormDecode(UnsafeArray<UTF
 				else
 				{
 					*dest++ = '%';
-					*dest++ = (UInt8)c;
+					src--;
 					c = 0;
 				}
 				if (c)
 				{
-					c = *uri++;
+					c = *src++;
+					srcLen -= 2;
 					if (c >= 0x30 && c <= 0x39)
 					{
 						*dest++ = (UInt8)((v << 4) + (c - 0x30));
@@ -213,8 +217,9 @@ UnsafeArray<UTF8Char> Text::TextBinEnc::FormEncoding::FormDecode(UnsafeArray<UTF
 					else
 					{
 						*dest++ = '%';
-						*dest++ = (UInt8)uri[-2];
-						*dest++ = (UInt8)c;
+						*dest++ = (UInt8)src[-2];
+						src--;
+						srcLen++;
 					}
 				}
 			}

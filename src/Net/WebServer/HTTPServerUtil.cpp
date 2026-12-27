@@ -13,11 +13,11 @@
 
 Data::Compress::Deflater::CompLevel Net::WebServer::HTTPServerUtil::compLevel = Data::Compress::Deflater::CompLevel::BestSpeed;
 
-Bool Net::WebServer::HTTPServerUtil::MIMEToCompress(Text::CStringNN umime)
+Bool Net::WebServer::HTTPServerUtil::MIMEToCompress(Text::CStringNZ umime)
 {
 	if (umime.StartsWith(UTF8STRC("application/")))
 	{
-		Text::CStringNN mine2 = umime.Substring(12);
+		Text::CStringNZ mine2 = umime.Substring(12);
 		if (mine2.Equals(UTF8STRC("javascript")))
 		{
 			return true;
@@ -57,7 +57,7 @@ Bool Net::WebServer::HTTPServerUtil::MIMEToCompress(Text::CStringNN umime)
 	}
 	else if (umime.StartsWith(UTF8STRC("text/")))
 	{
-		Text::CStringNN mine2 = umime.Substring(5);
+		Text::CStringNZ mine2 = umime.Substring(5);
 		if (mine2.Equals(UTF8STRC("javascript")))
 		{
 			return true;
@@ -82,7 +82,7 @@ Bool Net::WebServer::HTTPServerUtil::MIMEToCompress(Text::CStringNN umime)
 	return false;
 }
 
-Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN mime, UInt64 contLeng, NN<IO::Stream> fs)
+Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ mime, UInt64 contLeng, NN<IO::Stream> fs)
 {
 	UIntOS i;
 	UIntOS j;
@@ -189,7 +189,7 @@ Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> 
 	return succ;
 }
 
-Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN mime, UInt64 contLeng, UnsafeArray<const UInt8> buff)
+Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ mime, UInt64 contLeng, UnsafeArray<const UInt8> buff)
 {
 	UIntOS i;
 	UIntOS j;
@@ -272,7 +272,7 @@ Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> 
 	return succ;
 }
 
-Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN mime, Text::CStringNN cont)
+Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ mime, Text::CStringNZ cont)
 {
 	return SendContent(req, resp, mime, cont.leng, cont.v);
 }

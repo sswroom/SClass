@@ -97,7 +97,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 				{
 					sb2.AppendUTF8Char('&');
 				}
-				sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->name->v);
+				sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->name->ToCString());
 				sb2.AppendP(sbuff, sptr);
 				sb2.AppendUTF8Char('=');
 				if (param->value->leng * 3 + 1 > sbuffLen)
@@ -107,7 +107,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 					sbuff = MemAllocArr(UTF8Char, sbuffLen);
 					sbuffPtr = sbuff;
 				}
-				sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->value->v);
+				sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->value->ToCString());
 				sb2.AppendP(sbuff, sptr);
 				i++;
 			}
@@ -161,7 +161,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 			mstm.Write(CSTR("--").ToByteArray());
 			mstm.Write(sbBoundary.ToByteArray());
 			mstm.Write(CSTR("\r\nContent-Disposition: form-data; name=\"").ToByteArray());
-			sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->name->v);
+			sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->name->ToCString());
 			mstm.Write(CSTRZP(sbuff, sptr).ToByteArray());
 			mstm.Write(CSTR("\"\r\n\r\n").ToByteArray());
 			mstm.Write(param->value->ToByteArray());
@@ -189,13 +189,13 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 				if (sb.GetCharCnt() > 0)
 				{
 					mstm.Write(CSTR("name=\"").ToByteArray());
-					sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, sb2.ToString());
+					sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, sb2.ToCString());
 					mstm.Write(CSTRZP(sbuff, sptr).ToByteArray());
 					mstm.Write(CSTR("\"; ").ToByteArray());
 				}
 				k = s->LastIndexOf(IO::Path::PATH_SEPERATOR);
 				mstm.Write(CSTR("filename=\"").ToByteArray());
-				sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, &s->v[k + 1]);
+				sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, s->ToCString().Substring(k + 1));
 				mstm.Write(CSTRZP(sbuff, sptr).ToByteArray());
 				mstm.Write(CSTR("\"\r\n").ToByteArray());
 
@@ -280,7 +280,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 			{
 				sb2.AppendUTF8Char('&');
 			}
-			sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->name->v);
+			sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->name->ToCString());
 			sb2.AppendP(sbuff, sptr);
 			sb2.AppendUTF8Char('=');
 			if (param->value->leng * 3 + 1 > sbuffLen)
@@ -290,7 +290,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 				sbuff = MemAlloc(UTF8Char, sbuffLen);
 				sbuffPtr = sbuff;
 			}
-			sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->value->v);
+			sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, param->value->ToCString());
 			sb2.AppendP(sbuff, sptr);
 			i++;
 		}
@@ -431,30 +431,32 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnDataStrClicked(AnyType userO
 			sbuff = sbuffLocal;
 		}
 		UnsafeArray<UTF8Char> sptr = sb.v;
+		UnsafeArray<UTF8Char> sptrEnd = sb.GetEndPtr();
 		UnsafeArray<UTF8Char> sbuffEnd;
 		UIntOS spInd;
 		UIntOS eqInd;
 		UIntOS i;
 		while (true)
 		{
-			spInd = Text::StrIndexOfChar(sptr, '&');
+			spInd = Text::StrIndexOfCharC(sptr, (UIntOS)(sptrEnd - sptr), '&');
 			if (spInd != INVALID_INDEX)
 			{
 				sptr[spInd] = 0;
+				sptrEnd = &sptr[spInd];
 			}
-			eqInd = Text::StrIndexOfChar(sptr, '=');
+			eqInd = Text::StrIndexOfCharC(sptr, (UIntOS)(sptrEnd - sptr), '=');
 			param = MemAllocNN(SSWR::AVIRead::AVIRHTTPClientForm::ParamValue);
 			if (eqInd != INVALID_INDEX)
 			{
 				sptr[eqInd] = 0;
-				sbuffEnd = Text::TextBinEnc::FormEncoding::FormDecode(sbuff, sptr);
+				sbuffEnd = Text::TextBinEnc::FormEncoding::FormDecode(sbuff, Text::CStringZ(sptr, eqInd));
 				param->name = Text::String::NewP(sbuff, sbuffEnd);
-				sbuffEnd = Text::TextBinEnc::FormEncoding::FormDecode(sbuff, &sptr[eqInd + 1]);
+				sbuffEnd = Text::TextBinEnc::FormEncoding::FormDecode(sbuff, CSTRZP(&sptr[eqInd + 1], sptrEnd));
 				param->value = Text::String::NewP(sbuff, sbuffEnd);
 			}
 			else
 			{
-				sbuffEnd = Text::TextBinEnc::FormEncoding::FormDecode(sbuff, sptr);
+				sbuffEnd = Text::TextBinEnc::FormEncoding::FormDecode(sbuff, CSTRZP(sptr, sptrEnd)	);
 				param->name = Text::String::NewP(sbuff, sbuffEnd);
 				param->value = Text::String::NewEmpty();
 			}
@@ -467,6 +469,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnDataStrClicked(AnyType userO
 				break;
 			}
 			sptr = &sptr[spInd + 1];
+			sptrEnd = sb.GetEndPtr();
 		}
 		if (sbuffPtr.SetTo(sbuff)) MemFreeArr(sbuff);
 	}

@@ -4343,14 +4343,12 @@ UIntOS Text::StrReplace(UnsafeArray<UTF8Char> str1, UnsafeArray<const UTF8Char> 
 
 UnsafeArray<UTF8Char> Text::StrReplaceC(UnsafeArray<UTF8Char> str1, UnsafeArray<UTF8Char> strEnd, UnsafeArray<const UTF8Char> replaceFrom, UIntOS replaceFromLen, UnsafeArray<const UTF8Char> replaceTo, UIntOS replaceToLen)
 {
-//	UIntOS cnt;
 	UIntOS charLen = (UIntOS)(strEnd - str1);
 	UnsafeArray<UTF8Char> sptr;
 	sptr = strEnd;
 	if (replaceFromLen == 0)
 		return str1;
 
-//	cnt = 0;
 	sptr -= replaceFromLen;
 	while (sptr >= str1)
 	{
@@ -4363,7 +4361,6 @@ UnsafeArray<UTF8Char> Text::StrReplaceC(UnsafeArray<UTF8Char> str1, UnsafeArray<
 			}
 			MemCopyNO(sptr.Ptr(), replaceTo.Ptr(), replaceToLen * sizeof(UTF8Char));
 			sptr -= replaceFromLen;
-//			cnt++;
 			charLen = charLen + replaceToLen - replaceFromLen;
 		}
 		else
@@ -4401,6 +4398,37 @@ UIntOS Text::StrReplaceICase(UnsafeArray<UTF8Char> str1, UnsafeArray<const UTF8C
 			sptr -= fromCharCnt;
 			cnt++;
 			charCnt = charCnt + toCharCnt - fromCharCnt;
+		}
+		else
+		{
+			sptr -= 1;
+		}
+	}
+	return cnt;
+}
+
+UIntOS Text::StrReplaceICaseC(UnsafeArray<UTF8Char> str1, UIntOS strLen, UnsafeArray<const UTF8Char> replaceFrom, UIntOS replaceFromLen, UnsafeArray<const UTF8Char> replaceTo, UIntOS replaceToLen)
+{
+	UIntOS cnt;
+	UnsafeArray<UTF8Char> sptr;
+	sptr = str1 + strLen;
+	if (replaceFromLen == 0)
+		return 0;
+
+	cnt = 0;
+	sptr -= replaceFromLen;
+	while (sptr >= str1)
+	{
+		if (Text::StrStartsWithICaseC(sptr, (UIntOS)(str1 + strLen - sptr), replaceFrom, replaceFromLen))
+		{
+			if (replaceFromLen != replaceToLen)
+			{
+				MemCopyO(&sptr[replaceToLen], &sptr[replaceFromLen], (strLen - (UIntOS)(sptr - str1) - replaceFromLen + 1) * sizeof(Char));
+			}
+			MemCopyNO(sptr.Ptr(), replaceTo.Ptr(), replaceToLen * sizeof(Char));
+			sptr -= replaceFromLen;
+			cnt++;
+			strLen = strLen + replaceToLen - replaceFromLen;
 		}
 		else
 		{
