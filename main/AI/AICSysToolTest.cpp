@@ -14,7 +14,7 @@ static Optional<Text::JSONBase> GetResult(NN<AI::AISession> session)
 	NN<Text::String> data;
 	if (!session->GetDataText().SetTo(data))
 		return nullptr;
-	return Text::JSONBase::ParseJSONStr(data->ToCString());
+	return Text::JSONBase::ParseJSON(data->ToCString());
 }
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)

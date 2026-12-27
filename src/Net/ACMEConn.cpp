@@ -172,7 +172,7 @@ Optional<Net::HTTPClient> Net::ACMEConn::ACMEPost(NN<Text::String> url, Text::CS
 Optional<Net::ACMEConn::Order> Net::ACMEConn::OrderParse(UnsafeArray<const UInt8> buff, UIntOS buffSize)
 {
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONBytes(buff, buffSize).SetTo(json))
+	if (Text::JSONBase::ParseJSON(Text::CStringNZ(buff, buffSize)).SetTo(json))
 	{
 		NN<Text::String> s;
 		Optional<Order> optOrder = nullptr;
@@ -241,7 +241,7 @@ Optional<Net::ACMEConn::Challenge> Net::ACMEConn::ChallengeParse(UnsafeArray<con
 {
 	Optional<Challenge> chall = nullptr;
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONBytes(buff, buffSize).SetTo(json))
+	if (Text::JSONBase::ParseJSON(Text::CStringNZ(buff, buffSize)).SetTo(json))
 	{
 		chall = ChallengeJSON(json);
 		json->EndUse();
@@ -292,10 +292,9 @@ Net::ACMEConn::ACMEConn(NN<Net::TCPClientFactory> clif, Text::CStringNN serverHo
 		}
 		if (mstm.GetLength() > 32)
 		{
-			UnsafeArray<UInt8> jsonBuff = mstm.GetBuff(recvSize);
 			NN<Text::String> s;
 			NN<Text::JSONBase> json;
-			if (Text::JSONBase::ParseJSONBytes(jsonBuff, recvSize).SetTo(json))
+			if (Text::JSONBase::ParseJSON(mstm.ToCString()).SetTo(json))
 			{
 				if (json->GetType() == Text::JSONType::Object)
 				{
@@ -436,10 +435,8 @@ Bool Net::ACMEConn::AccountNew()
 		IO::MemoryStream mstm;
 		cli->ReadToEnd(mstm, 4096);
 		cli.Delete();
-		UIntOS buffSize;
-		UnsafeArray<UInt8> buff = mstm.GetBuff(buffSize);
 		NN<Text::JSONBase> base;
-		if (Text::JSONBase::ParseJSONBytes(buff, buffSize).SetTo(base))
+		if (Text::JSONBase::ParseJSON(mstm.ToCString()).SetTo(base))
 		{
 			if (base->GetType() == Text::JSONType::Object)
 			{
@@ -596,7 +593,7 @@ Optional<Net::ACMEConn::Challenge> Net::ACMEConn::OrderAuthorize(NN<Text::String
 		NN<Text::String> s;
 		UnsafeArray<const UInt8> authBuff = mstm.GetBuff(i);
 		NN<Text::JSONBase> json;
-		if (!Text::JSONBase::ParseJSONBytes(authBuff, i).SetTo(json))
+		if (!Text::JSONBase::ParseJSON(Text::CStringNZ(authBuff, i)).SetTo(json))
 		{
 			return nullptr;
 		}

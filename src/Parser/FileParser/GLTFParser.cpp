@@ -708,7 +708,7 @@ Optional<IO::ParsedObject> Parser::FileParser::GLTFParser::ParseFileHdr(NN<IO::S
 	}
 	IO::StmData::MemoryDataRef binary(data.SubArray(binOffset, binLength));
 	NN<Text::JSONBase> json;
-	if (!Text::JSONBase::ParseJSONBytesComplete(data.SubArray(jsonOffset, jsonLength)).SetTo(json)) return nullptr;
+	if (!Text::JSONBase::ParseJSONComplete(data.SubArray(jsonOffset, jsonLength)).SetTo(json)) return nullptr;
 	if (json->GetType() != Text::JSONType::Object)
 	{
 		json->EndUse();

@@ -37,7 +37,7 @@ Net::OpenAIClient::OpenAIClient(NN<Net::TCPClientFactory> clif, Optional<Net::SS
 		if (cli->ReadAllContent(sb, 8192, 1048576))
 		{
 			NN<Text::JSONBase> jsonObj;
-			if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jsonObj))
+			if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jsonObj))
 			{
 				NN<Text::JSONArray> arr;
 				if (jsonObj->GetValueArray(CSTR("data")).SetTo(arr))
@@ -947,11 +947,11 @@ Double Net::OpenAIResult::GetJSONDoubleOrNAN(Text::CStringNN name) const
 	return NAN;
 }
 
-Net::OpenAIResult::OpenAIResult(UInt32 statusCode, Text::CStringNN responseText)
+Net::OpenAIResult::OpenAIResult(UInt32 statusCode, Text::CStringNZ responseText)
 {
 	this->statusCode = statusCode;
 	this->responseText = Text::String::New(responseText);
-	this->responseJSON = Text::JSONBase::ParseJSONStr(responseText);
+	this->responseJSON = Text::JSONBase::ParseJSON(responseText);
 }
 
 Net::OpenAIResult::~OpenAIResult()
@@ -1288,7 +1288,7 @@ Optional<Text::String> Net::OpenAIStreamResult::NextEvent()
 				NN<Text::JSONObject> jsonObj;
 				NN<Text::JSONArray> jsonArr;
 				NN<Text::String> s;
-				if (Text::JSONBase::ParseJSONStr(sb.ToCString().Substring(5).LTrim()).SetTo(json))
+				if (Text::JSONBase::ParseJSON(sb.ToCString().Substring(5).LTrim()).SetTo(json))
 				{
 					if (evt->Equals(CSTR("response.created")))
 					{

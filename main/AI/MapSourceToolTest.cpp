@@ -19,7 +19,7 @@ static Optional<Text::JSONBase> SessionLayers(NN<AI::AISession> session)
 {
 	Text::JSONBuilder json(Text::JSONBuilder::OT_OBJECT);
 	session->AppendMapLayers(json);
-	return Text::JSONBase::ParseJSONStr(json.Build());
+	return Text::JSONBase::ParseJSON(json.Build());
 }
 
 static Bool TestTool(Text::CStringNN path)
@@ -35,11 +35,11 @@ static Bool TestTool(Text::CStringNN path)
 	NN<Text::JSONBase> json;
 	NN<Text::JSONArray> array;
 	NN<Text::JSONObject> obj;
-	CHECK(tool.Invoke(input, session) && session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json));
+	CHECK(tool.Invoke(input, session) && session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueArray(CSTR("sources")).SetTo(array) && array->GetArrayLength() == 1 && json->GetValueAsInt64(CSTR("nextOffset")) == 1);
 	json->EndUse();
 	input.SetItemU32(U8STR("offset"), 1);
-	CHECK(tool.Invoke(input, session) && session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json));
+	CHECK(tool.Invoke(input, session) && session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueArray(CSTR("sources")).SetTo(array) && array->GetArrayLength() == 1 && json->GetValueType(CSTR("nextOffset")) == Text::JSONType::Null);
 	json->EndUse();
 	input.SetItemStr(U8STR("action"), U8STR("show"));
@@ -98,7 +98,7 @@ static Bool TestConfiguredFile(Text::CStringNN path)
 	NN<Text::JSONObject> first;
 	NN<Text::String> name;
 	CHECK(tool.Invoke(input, session) && session.GetDataText().SetTo(text) &&
-		Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json));
+		Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueArray(CSTR("sources")).SetTo(sources) && sources->GetArrayLength() > 0 &&
 		sources->GetArrayObject(0).SetTo(first) && first->GetObjectString(CSTR("name")).SetTo(name));
 	input.SetItemStr(U8STR("name"), name);

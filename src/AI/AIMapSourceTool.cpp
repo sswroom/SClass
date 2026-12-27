@@ -25,7 +25,7 @@ AI::AIMapSourceTool::AIMapSourceTool(Text::CStringNN fileName) : sources(nullptr
 	if (file.IsError() || readSize != size || file.GetLength() != size)
 		return;
 	NN<Text::JSONBase> root;
-	if (!Text::JSONBase::ParseJSONBytesComplete(data.AsByteArray()).SetTo(root))
+	if (!Text::JSONBase::ParseJSONComplete(data.AsByteArray()).SetTo(root))
 		return;
 	if (root->GetType() != Text::JSONType::Array)
 	{

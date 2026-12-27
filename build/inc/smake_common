@@ -69,6 +69,7 @@ test:
 @TestSQLParser
 @TestOrganWebPhoto
 @TestPathW
+@TestJSONParse
 @TestJSONBuilder
 @TestMDTableBuilder
 @TestMyString
@@ -1311,6 +1312,9 @@ TestOrganWebPhoto:
 TestPathW:
 @TestPathW.o
 @ConsoleStartup.o
+TestJSONParse:
+@TestJSONParse.o
+@ConsoleStartup.o
 TestJSONBuilder:
 @TestJSONBuilder.o
 @ConsoleStartup.o
@@ -1789,6 +1793,7 @@ TestPathW.o: ../../main/Test/IO/TestPathW.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
 TestStrToUInt32Speed.o: ../../main/Test/Text/TestStrToUInt32Speed.cpp
 TestStrToDoubleSpeed.o: ../../main/Test/Text/TestStrToDoubleSpeed.cpp
+TestJSONParse.o: ../../main/Test/Text/TestJSONParse.cpp
 TestJSONBuilder.o: ../../main/Test/Text/TestJSONBuilder.cpp
 TestMDTableBuilder.o: ../../main/Test/Text/TestMDTableBuilder.cpp
 TestPunycode.o: ../../main/Test/Text/TestPunycode.cpp

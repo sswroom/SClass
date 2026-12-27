@@ -200,7 +200,7 @@ static Bool CheckGeoJSON(NN<AI::AIReadDBTool> tool, Text::CStringNN path, Text::
 	IO::Path::DeleteFile(filePath.ToString());
 	NN<Text::JSONBase> actual;
 	NN<Text::JSONBase> wanted;
-	if (!Text::JSONBase::ParseJSONBytes(bytes, length).SetTo(actual))
+	if (!Text::JSONBase::ParseJSON(Text::CStringNZ(bytes, length)).SetTo(actual))
 		return false;
 	if (projected)
 	{
@@ -216,7 +216,7 @@ static Bool CheckGeoJSON(NN<AI::AIReadDBTool> tool, Text::CStringNN path, Text::
 		actual->EndUse();
 		return valid;
 	}
-	if (!Text::JSONBase::ParseJSONStr(expected).SetTo(wanted))
+	if (!Text::JSONBase::ParseJSON(expected).SetTo(wanted))
 	{
 		actual->EndUse();
 		return false;

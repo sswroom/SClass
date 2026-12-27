@@ -38,8 +38,8 @@ namespace Net
 			NN<Text::String> GetUniverseDomain() const { return this->universeDomain; }
 			Optional<Crypto::Token::JWToken> ToJWT(Optional<Net::SSLEngine> ssl, Text::CStringNN scope) const;
 
-			static Optional<GoogleServiceAccount> FromFile(Text::CStringNN filePath);
-			static Optional<GoogleServiceAccount> FromData(Text::CStringNN fileData);
+			static Optional<GoogleServiceAccount> FromFile(Text::CStringNZ filePath);
+			static Optional<GoogleServiceAccount> FromData(Text::CStringNZ fileData);
 		};
 	}
 }

@@ -45,7 +45,7 @@ Optional<Crypto::Token::JWToken> Net::Google::GoogleServiceAccount::ToJWT(Option
 	return Crypto::Token::JWToken::GenerateRSA(Crypto::Token::JWSignature::Algorithm::RS256, claim.Build(), ssl, this->privateKeyId->ToCString(), this->privateKey);
 }
 
-Optional<Net::Google::GoogleServiceAccount> Net::Google::GoogleServiceAccount::FromFile(Text::CStringNN filePath)
+Optional<Net::Google::GoogleServiceAccount> Net::Google::GoogleServiceAccount::FromFile(Text::CStringNZ filePath)
 {
 	IO::FileStream fs(filePath, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
@@ -60,10 +60,10 @@ Optional<Net::Google::GoogleServiceAccount> Net::Google::GoogleServiceAccount::F
 	return FromData(sb.ToCString());
 }
 
-Optional<Net::Google::GoogleServiceAccount> Net::Google::GoogleServiceAccount::FromData(Text::CStringNN fileData)
+Optional<Net::Google::GoogleServiceAccount> Net::Google::GoogleServiceAccount::FromData(Text::CStringNZ fileData)
 {
 	NN<Text::JSONBase> json;
-	if (!Text::JSONBase::ParseJSONStr(fileData).SetTo(json))
+	if (!Text::JSONBase::ParseJSON(fileData).SetTo(json))
 		return nullptr;
 	Optional<GoogleServiceAccount> ret = nullptr;
 	NN<Text::String> type;

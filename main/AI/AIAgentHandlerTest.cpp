@@ -98,7 +98,7 @@ static Optional<Text::JSONBase> Request(NN<Net::TCPClientFactory> clif, NN<Net::
 	UIntOS index = Text::StrIndexOf(output.v, U8STR("\r\n\r\n"));
 	if (index == INVALID_INDEX || !output.ToCString().StartsWith(UTF8STRC("HTTP/1.1 200")))
 		return nullptr;
-	return Text::JSONBase::ParseJSONStr(output.ToCString().Substring(index + 4));
+	return Text::JSONBase::ParseJSON(output.ToCString().Substring(index + 4));
 }
 
 static Bool RequestHasStatus(NN<Net::TCPClientFactory> clif, NN<Net::SocketFactory> sockf, NN<Net::WebServer::WebListener> listener, NN<AI::AIAgentHandler> handler, Text::CStringNN request, Text::CStringNN status)

@@ -1084,7 +1084,7 @@ Optional<Net::WebDriverSession> Net::WebDriver::NewSession(NN<WebDriverStartSess
 Optional<Text::JSONObject> Net::WebDriver::ParseJSON(NN<IO::MemoryStream> mstm)
 {
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONStr(mstm->ToCString()).SetTo(json))
+	if (Text::JSONBase::ParseJSON(mstm->ToCString()).SetTo(json))
 	{
 		if (json->GetType() == Text::JSONType::Object)
 		{

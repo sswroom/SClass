@@ -9,7 +9,7 @@ Bool __stdcall Net::PushServerHandler::SendHandler(NN<Net::WebServer::WebRequest
 	UIntOS dataLen;
 	UnsafeArray<const UInt8> data = req->GetReqData(dataLen).Or((const UInt8*)&dataLen);
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONBytes(data, dataLen).SetTo(json))
+	if (Text::JSONBase::ParseJSON(Text::CStringNZ(data, dataLen)).SetTo(json))
 	{
 		me->ParseJSONSend(json);
 		json->EndUse();
@@ -27,7 +27,7 @@ Bool __stdcall Net::PushServerHandler::SendBatchHandler(NN<Net::WebServer::WebRe
 	UIntOS dataLen;
 	UnsafeArray<const UInt8> data = req->GetReqData(dataLen).Or((const UInt8*)&dataLen);
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONBytes(data, dataLen).SetTo(json))
+	if (Text::JSONBase::ParseJSON(Text::CStringNZ(data, dataLen)).SetTo(json))
 	{
 		NN<Text::JSONBase> notifBase;
 		if (json->GetValue(CSTR("notifications")).SetTo(notifBase) && notifBase->GetType() == Text::JSONType::Array)
@@ -58,7 +58,7 @@ Bool __stdcall Net::PushServerHandler::SubscribeHandler(NN<Net::WebServer::WebRe
 	UIntOS dataLen;
 	UnsafeArray<const UInt8> data = req->GetReqData(dataLen).Or((const UInt8*)&dataLen);
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONBytes(data, dataLen).SetTo(json))
+	if (Text::JSONBase::ParseJSON(Text::CStringNZ(data, dataLen)).SetTo(json))
 	{
 		NN<Text::String> sToken;
 		NN<Text::String> sType;
@@ -120,7 +120,7 @@ Bool __stdcall Net::PushServerHandler::UnsubscribeHandler(NN<Net::WebServer::Web
 	UIntOS dataLen;
 	UnsafeArray<const UInt8> data = req->GetReqData(dataLen).Or((const UInt8*)&dataLen);
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONBytes(data, dataLen).SetTo(json))
+	if (Text::JSONBase::ParseJSON(Text::CStringNZ(data, dataLen)).SetTo(json))
 	{
 		NN<Text::String> token;
 	//	Bool succ = false;

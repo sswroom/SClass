@@ -43,7 +43,7 @@ Map::BingMapsTile::BingMapsTile(ImagerySet is, Text::CString key, Text::CString 
 	}
 	NN<Text::JSONBase> json;
 	NN<Text::String> s;
-	if (Text::JSONBase::ParseJSONStr(sb2.ToCString()).SetTo(json))
+	if (Text::JSONBase::ParseJSON(sb2.ToCString()).SetTo(json))
 	{
 		this->brandLogoUri = Text::String::CopyOrNull(json->GetValueString(CSTR("brandLogoUri")));
 		NN<Text::JSONBase> resourceBase;

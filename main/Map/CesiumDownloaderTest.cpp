@@ -96,11 +96,8 @@ private:
 
 	static void ParseJSON(NN<ThreadStatus> stat, NN<Text::String> url, NN<IO::MemoryStream> mstm, NN<Text::StringBuilderUTF8> tmpSb)
 	{
-		mstm->Write(Data::ByteArrayR(U8STR(""), 1));
-		UIntOS i;
-		UnsafeArray<const UInt8> buff = mstm->GetBuff(i);
 		NN<Text::JSONBase> json;
-		if (Text::JSONBase::ParseJSONStr(Text::CStringNN(buff, i - 1)).SetTo(json))
+		if (Text::JSONBase::ParseJSON(mstm->ToCString()).SetTo(json))
 		{
 			ParseJSONObj(stat, url, json->GetValue(CSTR("root")), tmpSb);
 			json->EndUse();

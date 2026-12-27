@@ -170,7 +170,7 @@ UnsafeArrayOpt<UTF8Char> Map::GoogleMap::GoogleWSSearcherJSON::SearchName(Unsafe
 		if (status == 200)
 		{
 			NN<Text::JSONBase> obj;
-			if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(obj))
+			if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(obj))
 			{
 				if (obj->GetType() == Text::JSONType::Object)
 				{

@@ -4,13 +4,13 @@
 #include "Math/Geometry/PointZ.h"
 #include "Text/JSONBuilder.h"
 
-static Bool SameJSON(Text::CStringZ actual, Text::CStringZ expected)
+static Bool SameJSON(Text::CStringNZ actual, Text::CStringNZ expected)
 {
 	NN<Text::JSONBase> actualJSON;
 	NN<Text::JSONBase> expectedJSON;
-	if (!Text::JSONBase::ParseJSONStr(actual).SetTo(actualJSON))
+	if (!Text::JSONBase::ParseJSON(actual).SetTo(actualJSON))
 		return false;
-	if (!Text::JSONBase::ParseJSONStr(expected).SetTo(expectedJSON))
+	if (!Text::JSONBase::ParseJSON(expected).SetTo(expectedJSON))
 	{
 		actualJSON->EndUse();
 		return false;

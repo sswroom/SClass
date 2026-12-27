@@ -24,7 +24,7 @@ void __stdcall SSWR::AVIRead::AVIREWDTU01Form::OnMQTTMessage(AnyType userObj, Te
 	UInt64 macInt;
 	UIntOS i;
 	UIntOS j;
-	if (!Text::JSONBase::ParseJSONBytes(buff.Arr(), buff.GetSize()).SetTo(jsonObj))
+	if (!Text::JSONBase::ParseJSON(buff).SetTo(jsonObj))
 	{
 		return;
 	}

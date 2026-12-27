@@ -36,7 +36,7 @@ Bool Net::Google::GoogleFCMv1::SendMessage(Text::CStringNN accessToken, Text::CS
 		sb.ClearStr();
 		cli->ReadAllContent(sb, 2048, 1048576);
 		NN<Text::JSONBase> jobj;
-		if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jobj))
+		if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jobj))
 		{
 			NN<Text::String> name;
 			if (jobj->GetValueString(CSTR("name")).SetTo(name))

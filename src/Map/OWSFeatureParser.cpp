@@ -81,10 +81,10 @@ Bool Map::OWSFeatureParser::ParseText(Text::PString txt, UInt32 srid, Math::Coor
 	}
 }
 
-Bool Map::OWSFeatureParser::ParseJSON(Text::CStringNN txt, UInt32 srid, NN<Data::ArrayListNN<Math::Geometry::Vector2D>> vecList, NN<Data::ArrayListNative<UIntOS>> valueOfstList, NN<Data::ArrayListStringNN> nameList, NN<Data::ArrayListNN<Text::String>> valueList, Math::Coord2DDbl coord)
+Bool Map::OWSFeatureParser::ParseJSON(Text::CStringNZ txt, UInt32 srid, NN<Data::ArrayListNN<Math::Geometry::Vector2D>> vecList, NN<Data::ArrayListNative<UIntOS>> valueOfstList, NN<Data::ArrayListStringNN> nameList, NN<Data::ArrayListNN<Text::String>> valueList, Math::Coord2DDbl coord)
 {
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONStr(txt).SetTo(json))
+	if (Text::JSONBase::ParseJSON(txt).SetTo(json))
 	{
 		if (json->GetType() == Text::JSONType::Object)
 		{

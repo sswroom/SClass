@@ -19,12 +19,12 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		fs.Read(Data::ByteArray(buff, (UIntOS)flen));
 		buff[(UIntOS)flen] = 0;
 		NN<Text::JSONBase> obj;
-		if (Text::JSONBase::ParseJSONStr(Text::CStringNN(buff, (UIntOS)flen)).SetTo(obj))
+		if (Text::JSONBase::ParseJSON(Text::CStringZ(buff, (UIntOS)flen)).SetTo(obj))
 		{
 			IO::ConsoleWriter console;
 			Text::StringBuilderUTF8 sb;
 			console.WriteLine(CSTR("Original:"));
-			console.WriteLine(Text::CStringNN(buff, (UIntOS)flen));
+			console.WriteLine(Text::CStringZ(buff, (UIntOS)flen));
 			console.WriteLine();
 			console.WriteLine(CSTR("Parsed:"));
 			obj->ToJSONString(sb);

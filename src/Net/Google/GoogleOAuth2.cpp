@@ -27,7 +27,7 @@ Optional<Net::Google::AccessTokenResponse> Net::Google::GoogleOAuth2::GetService
 	NN<Text::String> tokenType;
 	Int32 expiresIn;
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(json))
+	if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(json))
 	{
 		if (json->GetValueString(CSTR("access_token")).SetTo(accessToken) &&
 			json->GetValueString(CSTR("token_type")).SetTo(tokenType) &&

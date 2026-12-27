@@ -249,7 +249,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				console.Write(CSTR("Error in reading side file: "));
 				console.WriteLine(s);
 			}
-			else if (!Text::JSONBase::ParseJSONStr(Text::CStringNN(fileBuff, (UIntOS)fileLen)).SetTo(json))
+			else if (!Text::JSONBase::ParseJSON(Text::CStringZ(fileBuff, (UIntOS)fileLen)).SetTo(json))
 			{
 				console.WriteLine(CSTR("Error in parsing side file, not json file"));
 			}

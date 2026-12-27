@@ -54,7 +54,7 @@ Optional<Text::JSONBase> Net::HTTPJSONReader::Read(NN<Net::TCPClientFactory> cli
 		return nullptr;
 	}
 	cli.Delete();
-	Optional<Text::JSONBase> json = Text::JSONBase::ParseJSONStr(sb.ToCString());
+	Optional<Text::JSONBase> json = Text::JSONBase::ParseJSON(sb.ToCString());
 #if defined(VERBOSE)
 	if (json.IsNull())
 	{

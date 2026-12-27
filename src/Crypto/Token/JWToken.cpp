@@ -195,7 +195,7 @@ Optional<Data::StringMapObj<Optional<Text::String>>> Crypto::Token::JWToken::Par
 	NN<Text::JSONBase> payloadJson;
 	NN<Text::String> nnpayload;
 	NN<Text::StringBuilderUTF8> nnsb;
-	if (!this->payload.SetTo(nnpayload) || !Text::JSONBase::ParseJSONStr(nnpayload->ToCString()).SetTo(payloadJson))
+	if (!this->payload.SetTo(nnpayload) || !Text::JSONBase::ParseJSON(nnpayload->ToCString()).SetTo(payloadJson))
 	{
 		if (sbErr.SetTo(nnsb)) nnsb->AppendC(UTF8STRC("Payload cannot be parsed with JSON"));
 		return nullptr;
@@ -431,14 +431,14 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Parse(Text::CStringNN t
 	UIntOS payloadSize;
 	UnsafeArray<UInt8> signBuff = MemAllocArr(UInt8, (token.leng - i2));
 	UIntOS signSize;
-	headerSize = b64url.DecodeBin(Text::CStringNN(token.v, i1), headerBuff);
-	payloadSize = b64url.DecodeBin(Text::CStringNN(token.v + i1 + 1, i2 - i1 - 1), payloadBuff);
-	signSize = b64url.DecodeBin(Text::CStringNN(token.v + i2 + 1, token.leng - i2 - 1), signBuff);
+	headerSize = b64url.DecodeBin(Text::CStringNZ(token.v, i1), headerBuff);
+	payloadSize = b64url.DecodeBin(Text::CStringNZ(token.v + i1 + 1, i2 - i1 - 1), payloadBuff);
+	signSize = b64url.DecodeBin(Text::CStringNZ(token.v + i2 + 1, token.leng - i2 - 1), signBuff);
 	headerBuff[headerSize] = 0;
 	payloadBuff[payloadSize] = 0;
 	Crypto::Token::JWSignature::Algorithm alg;
 	NN<Text::JSONBase> json;
-	if (!Text::JSONBase::ParseJSONStr(Text::CStringNN(headerBuff, headerSize)).SetTo(json))
+	if (!Text::JSONBase::ParseJSON(Text::CStringZ(headerBuff, headerSize)).SetTo(json))
 	{
 		if (sbErr.SetTo(nnsb)) nnsb->AppendC(UTF8STRC("Token format error: header is not JSON"));
 		MemFreeArr(headerBuff);
@@ -476,7 +476,7 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Parse(Text::CStringNN t
 		return nullptr;
 	}
 	json->EndUse();
-	if (!Text::JSONBase::ParseJSONStr(Text::CStringNN(payloadBuff, payloadSize)).SetTo(json))
+	if (!Text::JSONBase::ParseJSON(Text::CStringNN(payloadBuff, payloadSize)).SetTo(json))
 	{
 		if (sbErr.SetTo(nnsb)) nnsb->AppendC(UTF8STRC("Token format error: payload is not JSON"));
 		MemFreeArr(headerBuff);

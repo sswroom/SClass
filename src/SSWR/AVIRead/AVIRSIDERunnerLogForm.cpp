@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRSIDERunnerLogForm::OnFiles(AnyType userObj, Da
 				if (fs.Read(Data::ByteArray(buff, buffSize)) == buffSize)
 				{
 					buff[buffSize] = 0;
-					if (Text::JSONBase::ParseJSONStr(Text::CStringNN(buff, buffSize)).SetTo(json))
+					if (Text::JSONBase::ParseJSON(Text::CStringZ(buff, buffSize)).SetTo(json))
 					{
 						if (json->GetType() == Text::JSONType::Object)
 						{

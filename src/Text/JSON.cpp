@@ -444,42 +444,27 @@ Bool Text::JSONBase::GetAsBool()
 	return 0;
 }
 
-Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr(Text::CStringZ jsonStr)
+Optional<Text::JSONBase> Text::JSONBase::ParseJSON(Text::CStringNZ jsonStr)
 {
 	UnsafeArrayOpt<const UTF8Char> endPtr;
 	Text::StringBuilderUTF8 sbEnv;
 	return ParseJSONStr2(jsonStr.v, jsonStr.GetEndPtr(), endPtr, sbEnv);
 }
 
-Optional<Text::JSONBase> Text::JSONBase::ParseJSONBytes(UnsafeArray<const UInt8> jsonBytes, UIntOS len)
+Optional<Text::JSONBase> Text::JSONBase::ParseJSON(const Data::ByteArrayR &jsonBytes)
 {
-	UnsafeArray<UTF8Char> s = MemAllocArr(UTF8Char, len + 1);
 	UnsafeArrayOpt<const UTF8Char> endPtr;
 	Text::StringBuilderUTF8 sbEnv;
-	Optional<Text::JSONBase> ret = ParseJSONStr2(s, Text::StrConcatC(s, jsonBytes, len), endPtr, sbEnv);
-	MemFreeArr(s);
-	return ret;
+	return ParseJSONStr2(jsonBytes.Arr(), jsonBytes.Arr() + jsonBytes.GetSize(), endPtr, sbEnv);
 }
 
-Optional<Text::JSONBase> Text::JSONBase::ParseJSONBytes(const Data::ByteArrayR &jsonBytes)
+Optional<Text::JSONBase> Text::JSONBase::ParseJSONComplete(Text::CStringNZ jsonStr)
 {
-	UnsafeArray<UTF8Char> s = MemAllocArr(UTF8Char, jsonBytes.GetSize() + 1);
-	UnsafeArrayOpt<const UTF8Char> endPtr;
-	Text::StringBuilderUTF8 sbEnv;
-	Optional<Text::JSONBase> ret = ParseJSONStr2(s, Text::StrConcatC(s, jsonBytes.Arr(), jsonBytes.GetSize()), endPtr, sbEnv);
-	MemFreeArr(s);
-	return ret;
-}
-
-Optional<Text::JSONBase> Text::JSONBase::ParseJSONBytesComplete(const Data::ByteArrayR &jsonBytes)
-{
-	UnsafeArray<UTF8Char> s = MemAllocArr(UTF8Char, jsonBytes.GetSize() + 1);
-	UnsafeArray<UTF8Char> end = Text::StrConcatC(s, jsonBytes.Arr(), jsonBytes.GetSize());
 	UnsafeArrayOpt<const UTF8Char> optEnd;
 	UnsafeArray<const UTF8Char> parsedEnd;
 	Text::StringBuilderUTF8 sbEnv;
 	NN<Text::JSONBase> result;
-	Optional<Text::JSONBase> ret = ParseJSONStr2(s, end, optEnd, sbEnv);
+	Optional<Text::JSONBase> ret = ParseJSONStr2(jsonStr.v, jsonStr.GetEndPtr(), optEnd, sbEnv);
 	if (ret.SetTo(result))
 	{
 		if (!optEnd.SetTo(parsedEnd))
@@ -489,6 +474,7 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONBytesComplete(const Data::Byte
 		}
 		else
 		{
+			UnsafeArray<const UTF8Char> end = jsonStr.GetEndPtr();
 			while (parsedEnd < end && (*parsedEnd == ' ' || *parsedEnd == '\t' || *parsedEnd == '\r' || *parsedEnd == '\n'))
 				parsedEnd++;
 			if (parsedEnd != end)
@@ -498,14 +484,18 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONBytesComplete(const Data::Byte
 			}
 		}
 	}
-	MemFreeArr(s);
 	return ret;
 }
 
-UnsafeArray<const UTF8Char> Text::JSONBase::ClearWS(UnsafeArray<const UTF8Char> jsonStr)
+Optional<Text::JSONBase> Text::JSONBase::ParseJSONComplete(const Data::ByteArrayR &jsonBytes)
+{
+	return ParseJSONComplete(Text::CStringNZ(jsonBytes.Arr(), jsonBytes.GetSize()));
+}
+
+UnsafeArray<const UTF8Char> Text::JSONBase::ClearWS(UnsafeArray<const UTF8Char> jsonStr, UnsafeArray<const UTF8Char> jsonStrEnd)
 {
 	UTF8Char c;
-	while (true)
+	while (jsonStr < jsonStrEnd)
 	{
 		c = *jsonStr;
 		if (c == ' ' || c == '\r' || c == '\n' || c == '\t')
@@ -520,16 +510,15 @@ UnsafeArray<const UTF8Char> Text::JSONBase::ClearWS(UnsafeArray<const UTF8Char> 
 	return jsonStr;
 }
 
-UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSString(UnsafeArray<const UTF8Char> jsonStr, NN<Text::StringBuilderUTF8> sb)
+UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSString(UnsafeArray<const UTF8Char> jsonStr, UnsafeArray<const UTF8Char> jsonStrEnd, NN<Text::StringBuilderUTF8> sb)
 {
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
 	UTF8Char c;
-	c = *jsonStr++;
-	if (c != '\"')
+	if (jsonStr >= jsonStrEnd || (c = *jsonStr++) != '\"')
 		return nullptr;
 	sptr = sbuff;
-	while (true)
+	while (jsonStr < jsonStrEnd)
 	{
 		c = *jsonStr++;
 		if (c == '\"')
@@ -543,6 +532,8 @@ UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSString(UnsafeArray<const U
 		}
 		else if (c == '\\')
 		{
+			if (jsonStr >= jsonStrEnd)
+				return nullptr;
 			c = *jsonStr++;
 			if (c == '\"')
 			{
@@ -576,7 +567,7 @@ UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSString(UnsafeArray<const U
 			{
 				*sptr++ = '\t';
 			}
-			else if (c == 'u')
+			else if (c == 'u' && jsonStr + 3 < jsonStrEnd)
 			{
 				UInt32 v = 0;
 				c = *jsonStr++;
@@ -627,7 +618,7 @@ UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSString(UnsafeArray<const U
 				}
 				else if (v >= 0xd800 && v < 0xdc00)
 				{
-					if (jsonStr[0] == '\\' && jsonStr[1] == 'u')
+					if (jsonStr + 5 < jsonStrEnd && jsonStr[0] == '\\' && jsonStr[1] == 'u')
 					{
 						UInt32 v2 = 0;
 						jsonStr += 2;
@@ -743,7 +734,7 @@ UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSString(UnsafeArray<const U
 	return nullptr;
 }
 
-UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSNumber(UnsafeArray<const UTF8Char> jsonStr, OutParam<Double> val, OptOut<Bool> noDecimal)
+UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSNumber(UnsafeArray<const UTF8Char> jsonStr, UnsafeArray<const UTF8Char> jsonStrEnd, OutParam<Double> val, OptOut<Bool> noDecimal)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> dptr = sbuff;
@@ -751,7 +742,7 @@ UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSNumber(UnsafeArray<const U
 	Bool hasDot = false;
 	Bool hasE = false;
 	Bool numStart = true;
-	while (true)
+	while (jsonStr < jsonStrEnd)
 	{
 		c = *jsonStr;
 		if (c >= '0' && c <= '9')
@@ -797,6 +788,14 @@ UnsafeArrayOpt<const UTF8Char> Text::JSONBase::ParseJSNumber(UnsafeArray<const U
 		}
 		jsonStr++;
 	}
+	if (dptr != sbuff)
+	{
+		*dptr = 0;
+		val.Set(Text::StrToDoubleOrNAN(sbuff));
+		noDecimal.Set(!hasDot);
+		return jsonStr;
+	}
+	return nullptr;
 }
 
 
@@ -804,9 +803,8 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 {
 	UTF8Char c;
 	UnsafeArrayOpt<const UTF8Char> optStr;
-	jsonStr = ClearWS(jsonStr);
-	c = *jsonStr;
-	if (c == 0)
+	jsonStr = ClearWS(jsonStr, jsonStrEnd);
+	if (jsonStr >= jsonStrEnd || (c = *jsonStr) == 0)
 	{
 		jsonStrEndOut.Set(nullptr);
 		return nullptr;
@@ -818,7 +816,7 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 		jsonStr++;
 		NEW_CLASSNN(jobj, Text::JSONObject());
 
-		jsonStr = ClearWS(jsonStr);
+		jsonStr = ClearWS(jsonStr, jsonStrEnd);
 		c = *jsonStr;
 		if (c == '}')
 		{
@@ -829,20 +827,20 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 		Text::StringBuilderUTF8 sb;
 		while (true)
 		{
-			jsonStr = ClearWS(jsonStr);
+			jsonStr = ClearWS(jsonStr, jsonStrEnd);
 			c = *jsonStr;
 			if (c == '\"')
 			{
 				Optional<Text::JSONBase> obj;
 				NN<Text::JSONBase> nnobj;
 				sb.ClearStr();
-				if (!ParseJSString(jsonStr, sb).SetTo(jsonStr))
+				if (!ParseJSString(jsonStr, jsonStrEnd, sb).SetTo(jsonStr))
 				{
 					jsonStrEndOut.Set(nullptr);
 					jobj->EndUse();
 					return nullptr;
 				}
-				jsonStr = ClearWS(jsonStr);
+				jsonStr = ClearWS(jsonStr, jsonStrEnd);
 				c = *jsonStr;
 				if (c != ':')
 				{
@@ -851,7 +849,7 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 					return nullptr;
 				}
 				jsonStr++;
-				jsonStr = ClearWS(jsonStr);
+				jsonStr = ClearWS(jsonStr, jsonStrEnd);
 
 				obj = ParseJSONStr2(jsonStr, jsonStrEnd, optStr, sbEnv);
 				if (!optStr.SetTo(jsonStr))
@@ -865,7 +863,7 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 				{
 					nnobj->EndUse();
 				}
-				jsonStr = ClearWS(jsonStr);
+				jsonStr = ClearWS(jsonStr, jsonStrEnd);
 				c = *jsonStr;
 				if (c == '}')
 				{
@@ -900,7 +898,7 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 
 		jsonStr++;
 		NEW_CLASSNN(arr, Text::JSONArray());
-		jsonStr = ClearWS(jsonStr);
+		jsonStr = ClearWS(jsonStr, jsonStrEnd);
 		if (*jsonStr == ']')
 		{
 			jsonStr++;
@@ -930,7 +928,7 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 				{
 					nnobj->EndUse();
 				}
-				jsonStr = ClearWS(jsonStr);
+				jsonStr = ClearWS(jsonStr, jsonStrEnd);
 				c = *jsonStr;
 				if (c == ']')
 				{
@@ -956,7 +954,7 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 	{
 		UnsafeArray<const UTF8Char> endPtr;
 		sbEnv->ClearStr();
-		if (!ParseJSString(jsonStr, sbEnv).SetTo(endPtr))
+		if (!ParseJSString(jsonStr, jsonStrEnd, sbEnv).SetTo(endPtr))
 		{
 			jsonStrEndOut.Set(nullptr);
 			return nullptr;
@@ -970,7 +968,7 @@ Optional<Text::JSONBase> Text::JSONBase::ParseJSONStr2(UnsafeArray<const UTF8Cha
 	{
 		Double val;
 		Bool noDecimal;
-		if (!ParseJSNumber(jsonStr, val, noDecimal).SetTo(jsonStr))
+		if (!ParseJSNumber(jsonStr, jsonStrEnd, val, noDecimal).SetTo(jsonStr))
 		{
 			jsonStrEndOut.Set(nullptr);
 			return nullptr;

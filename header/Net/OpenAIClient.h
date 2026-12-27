@@ -206,7 +206,7 @@ namespace Net
 		Bool GetJSONBool(Text::CStringNN name) const;
 		Double GetJSONDoubleOrNAN(Text::CStringNN name) const;
 	public:
-		OpenAIResult(UInt32 statusCode, Text::CStringNN responseText);
+		OpenAIResult(UInt32 statusCode, Text::CStringNZ responseText);
 		virtual ~OpenAIResult();
 
 		virtual Optional<Text::String> GetID() const;

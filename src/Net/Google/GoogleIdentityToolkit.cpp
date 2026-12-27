@@ -24,7 +24,7 @@ Optional<Net::Google::TokenResponse> Net::Google::GoogleIdentityToolkit::SignInW
 	NN<TokenResponse> res;
 	NN<Text::JSONBase> jret;
 	printf("%s\r\n", sb.v.Ptr());
-	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jret))
+	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jret))
 	{
 		NN<Text::String> idToken;
 		NN<Text::String> refreshToken;
@@ -61,7 +61,7 @@ Optional<Net::Google::RefreshTokenResponse> Net::Google::GoogleIdentityToolkit::
 	NN<RefreshTokenResponse> res;
 	NN<Text::JSONBase> jret;
 	printf("%s\r\n", sb.v.Ptr());
-	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jret))
+	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jret))
 	{
 		NN<Text::String> tokenType;
 		NN<Text::String> userId;
@@ -105,7 +105,7 @@ Optional<Net::Google::SignUpResponse> Net::Google::GoogleIdentityToolkit::SignUp
 	NN<SignUpResponse> res;
 	NN<Text::JSONBase> jret;
 	printf("%s\r\n", sb.v.Ptr());
-	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jret))
+	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jret))
 	{
 		NN<Text::String> localId;
 		NN<Text::String> email;
@@ -146,7 +146,7 @@ Optional<Net::Google::VerifyPasswordResponse> Net::Google::GoogleIdentityToolkit
 	Optional<VerifyPasswordResponse> ret = nullptr;
 	NN<VerifyPasswordResponse> res;
 	NN<Text::JSONBase> jret;
-	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jret))
+	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jret))
 	{
 		NN<Text::String> localId;
 		NN<Text::String> email;
@@ -190,7 +190,7 @@ Optional<Net::Google::SignUpResponse> Net::Google::GoogleIdentityToolkit::SignIn
 	NN<SignUpResponse> res;
 	NN<Text::JSONBase> jret;
 	printf("%s\r\n", sb.v.Ptr());
-	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jret))
+	if (cli->GetRespStatus() == Net::WebStatus::SC_OK && Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jret))
 	{
 		NN<Text::String> localId;
 		NN<Text::String> email;

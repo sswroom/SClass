@@ -67,16 +67,16 @@ namespace Text
 		Bool GetAsDouble(OutParam<Double> val);
 		Bool GetAsBool();
 
-		static Optional<JSONBase> ParseJSONStr(Text::CStringZ jsonStr);
-		static Optional<JSONBase> ParseJSONBytes(UnsafeArray<const UInt8> jsonBytes, UIntOS len);
-		static Optional<JSONBase> ParseJSONBytes(const Data::ByteArrayR &jsonBytes);
+		static Optional<JSONBase> ParseJSON(Text::CStringNZ jsonStr);
+		static Optional<JSONBase> ParseJSON(const Data::ByteArrayR &jsonBytes);
 		// Reject trailing non-whitespace after the parsed JSON value.
-		static Optional<JSONBase> ParseJSONBytesComplete(const Data::ByteArrayR &jsonBytes);
+		static Optional<JSONBase> ParseJSONComplete(Text::CStringNZ jsonStr);
+		static Optional<JSONBase> ParseJSONComplete(const Data::ByteArrayR &jsonBytes);
 
 	private:
-		static UnsafeArray<const UTF8Char> ClearWS(UnsafeArray<const UTF8Char> jsonStr);
-		static UnsafeArrayOpt<const UTF8Char> ParseJSString(UnsafeArray<const UTF8Char> jsonStr, NN<Text::StringBuilderUTF8> sb);
-		static UnsafeArrayOpt<const UTF8Char> ParseJSNumber(UnsafeArray<const UTF8Char> jsonStr, OutParam<Double> val, OptOut<Bool> noDecimal);
+		static UnsafeArray<const UTF8Char> ClearWS(UnsafeArray<const UTF8Char> jsonStr, UnsafeArray<const UTF8Char> jsonStrEnd);
+		static UnsafeArrayOpt<const UTF8Char> ParseJSString(UnsafeArray<const UTF8Char> jsonStr, UnsafeArray<const UTF8Char> jsonStrEnd, NN<Text::StringBuilderUTF8> sb);
+		static UnsafeArrayOpt<const UTF8Char> ParseJSNumber(UnsafeArray<const UTF8Char> jsonStr, UnsafeArray<const UTF8Char> jsonStrEnd, OutParam<Double> val, OptOut<Bool> noDecimal);
 		static Optional<JSONBase> ParseJSONStr2(UnsafeArray<const UTF8Char> jsonStr, UnsafeArray<const UTF8Char> jsonStrEnd, OutParam<UnsafeArrayOpt<const UTF8Char>> jsonStrEndOut, NN<Text::StringBuilderUTF8> sbEnv);
 		static Bool Str2Bool(NN<Text::String> s);
 	};

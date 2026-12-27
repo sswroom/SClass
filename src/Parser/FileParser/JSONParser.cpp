@@ -86,7 +86,7 @@ Optional<IO::ParsedObject> Parser::FileParser::JSONParser::ParseFileHdr(NN<IO::S
 	UIntOS buffSize = (UIntOS)(fd->GetDataSize() - fileOfst);
 	UnsafeArray<UInt8> fileBuff = MemAllocArr(UInt8, buffSize + 1);
 	fileBuff[fd->GetRealData(fileOfst, buffSize, Data::ByteArray(fileBuff, buffSize + 1))] = 0;
-	Optional<Text::JSONBase> fileJSON = Text::JSONBase::ParseJSONStr(Text::CStringNN(fileBuff, buffSize));
+	Optional<Text::JSONBase> fileJSON = Text::JSONBase::ParseJSON(Text::CStringZ(fileBuff, buffSize));
 	MemFreeArr(fileBuff);
 
 	Optional<IO::ParsedObject> pobj = nullptr;

@@ -27,7 +27,7 @@ private:
 		}
 
 		NN<Text::JSONBase> json;
-		if (!Text::JSONBase::ParseJSONBytes(Data::ByteArrayR(data, dataSize)).SetTo(json))
+		if (!Text::JSONBase::ParseJSON(Text::CStringNZ(data, dataSize)).SetTo(json))
 		{
 			resp->ResponseError(req, Net::WebStatus::SC_UNPROCESSABLE_ENTITY);
 			return;

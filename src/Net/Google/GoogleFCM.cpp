@@ -39,7 +39,7 @@ Bool Net::Google::GoogleFCM::SendMessage(Text::CStringNN devToken, Text::CString
 		sb.ClearStr();
 		cli->ReadAllContent(sb, 2048, 1048576);
 		NN<Text::JSONBase> jobj;
-		if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jobj))
+		if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jobj))
 		{
 			succ = jobj->GetValueAsInt32(CSTR("success"));
 			if (succ)
@@ -121,7 +121,7 @@ Bool Net::Google::GoogleFCM::SendMessages(NN<Data::ArrayListNN<Text::String>> de
 		sb.ClearStr();
 		cli->ReadAllContent(sb, 2048, 1048576);
 		NN<Text::JSONBase> jobj;
-		if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jobj))
+		if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jobj))
 		{
 			succ = jobj->GetValueAsInt32(CSTR("success"));
 			if (succ)

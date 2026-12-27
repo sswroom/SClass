@@ -78,7 +78,7 @@ void __stdcall SSWR::AVIRead::AVIRJWTParserForm::OnParseClicked(AnyType userObj)
 			if (me->verifyType == Crypto::Token::JWToken::VerifyType::Azure)
 			{
 				NN<Text::JSONBase> json;
-				if (!Text::JSONBase::ParseJSONStr(Text::String::OrEmpty(token->GetHeader())->ToCString()).SetTo(json))
+				if (!Text::JSONBase::ParseJSON(Text::String::OrEmpty(token->GetHeader())->ToCString()).SetTo(json))
 				{
 					me->txtVerifyStatus->SetText(CSTR("Cannot parse JWT header"));
 				}

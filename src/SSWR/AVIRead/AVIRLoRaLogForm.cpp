@@ -70,7 +70,7 @@ void SSWR::AVIRead::AVIRLoRaLogForm::ParseJSONText(NN<Text::String> jsonText)
 	NN<Text::JSONBase> json;
 	UInt8 buff[256];
 	UIntOS buffSize;
-	if (Text::JSONBase::ParseJSONStr(jsonText->ToCString()).SetTo(json))
+	if (Text::JSONBase::ParseJSON(jsonText->ToCString()).SetTo(json))
 	{
 		NN<Text::String> rxdata;
 		NN<Text::JSONBase> rxstat;
@@ -165,7 +165,7 @@ Bool SSWR::AVIRead::AVIRLoRaLogForm::LoadLog(NN<Text::String> fileName)
 				Text::CStringNN payload = sarr[6].Substring(8).ToCString();
 				NN<Text::JSONBase> json;
 				NN<Text::String> data;
-				if (Text::JSONBase::ParseJSONStr(payload).SetTo(json))
+				if (Text::JSONBase::ParseJSON(payload).SetTo(json))
 				{
 					if (json->GetValueString(CSTR("rxpk[0].data")).SetTo(data) || json->GetValueString(CSTR("txpk[0].data")).SetTo(data))
 					{
@@ -224,7 +224,7 @@ void SSWR::AVIRead::AVIRLoRaLogForm::ShowLog(Text::CString gateway)
 		logEntry = this->logList.GetItemNoCheck(i);
 		if (!hasGateway || Text::StrEqualsC(logEntry->gwEUI, 8, gwEUI, 8))
 		{
-			if (Text::JSONBase::ParseJSONStr(logEntry->json->ToCString()).SetTo(json))
+			if (Text::JSONBase::ParseJSON(logEntry->json->ToCString()).SetTo(json))
 			{
 				if (json->GetValueString(CSTR("rxpk[0].data")).SetTo(data) || json->GetValueString(CSTR("txpk[0].data")).SetTo(data))
 				{

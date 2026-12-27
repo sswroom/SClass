@@ -44,7 +44,7 @@ void IO::Device::GoProCameraControl::GetMediaList()
 		UIntOS j;
 		UIntOS k;
 		UIntOS l;
-		if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jsBase))
+		if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jsBase))
 		{
 			if (jsBase->GetType() == Text::JSONType::Object)
 			{
@@ -138,7 +138,7 @@ Bool IO::Device::GoProCameraControl::GetInfo(NN<Data::ArrayListStringNN> nameLis
 	NN<Text::JSONObject> jsObj;
 	NN<Text::JSONBase> jsBase2;
 	NN<Text::JSONObject> jsInfo;
-	if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(jsBase))
+	if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(jsBase))
 	{
 		if (jsBase->GetType() == Text::JSONType::Object)
 		{

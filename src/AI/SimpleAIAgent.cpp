@@ -394,7 +394,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 		session->AddTokenUsage(result);
 
 		NN<Text::JSONBase> response;
-		if (!Text::JSONBase::ParseJSONStr(result->GetResponseText()->ToCString()).SetTo(response))
+		if (!Text::JSONBase::ParseJSON(result->GetResponseText()->ToCString()).SetTo(response))
 		{
 			printf("SimpleAIAgent: invalid JSON response: %s\n", result->GetResponseText()->v.Ptr());
 			result.Delete();
@@ -467,7 +467,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 
 			NN<Text::JSONBase> argJSON;
 			NN<Text::JSONObject> argObject;
-			if (!Text::JSONBase::ParseJSONStr(arguments->ToCString()).SetTo(argJSON))
+			if (!Text::JSONBase::ParseJSON(arguments->ToCString()).SetTo(argJSON))
 			{
 				printf("SimpleAIAgent: invalid tool arguments: %s\n", arguments->v.Ptr());
 				session->pendingFiles.DeleteAll();

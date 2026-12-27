@@ -13,7 +13,7 @@ void __stdcall SSWR::AVIRead::AVIRLoRaJSONForm::OnJSONParseClick(AnyType userObj
 	Text::StringBuilderUTF8 sb;
 	me->txtJSON->GetText(sb);
 	NN<Text::JSONBase> json;
-	if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(json))
+	if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(json))
 	{
 		NN<Text::String> rxdata;
 		NN<Text::JSONBase> rxstat;

@@ -158,7 +158,7 @@ Optional<Net::MSGraphAccessToken> Net::MSGraphClient::AccessTokenParse(Net::WebS
 		return nullptr;
 	}
 	NN<Text::JSONBase> result;
-	if (!Text::JSONBase::ParseJSONStr(content).SetTo(result))
+	if (!Text::JSONBase::ParseJSON(content).SetTo(result))
 	{
 		if (this->log.SetTo(log))
 		{
@@ -233,7 +233,7 @@ template<class T> Bool Net::MSGraphClient::GetList(NN<MSGraphAccessToken> token,
 	{
 		cli.Delete();
 		NN<Text::JSONBase> json;
-		if (!Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(json))
+		if (!Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(json))
 		{
 			if (this->debugLog && this->log.SetTo(log))
 			{
@@ -476,7 +476,7 @@ Optional<Net::MSGraphEntity> Net::MSGraphClient::EntityGet(NN<MSGraphAccessToken
 		printf("MSGraphClient: EntityGetMe %d, %s\r\n", (Int32)status, sb.ToPtr());
 #endif
 		NN<Text::JSONBase> json;
-		if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(json))
+		if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(json))
 		{
 			NN<MSGraphEntity> entity;
 			NEW_CLASSNN(entity, MSGraphEntity(json));
@@ -564,7 +564,7 @@ Bool Net::MSGraphClient::MailMessagesGet(NN<MSGraphAccessToken> token, Text::CSt
 			log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Raw);
 		}
 		NN<Text::JSONBase> json;
-		if (!Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(json))
+		if (!Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(json))
 		{
 			if (this->log.SetTo(log))
 			{
@@ -771,7 +771,7 @@ Optional<Net::MSGraphEventMessageRequest> Net::MSGraphClient::MailMessageCreate(
 			return nullptr;
 		}
 		NN<Text::JSONBase> json;
-		if (!Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(json))
+		if (!Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(json))
 		{
 			if (this->log.SetTo(log))
 			{
@@ -890,7 +890,7 @@ Optional<Net::MSGraphEventMessageRequest> Net::MSGraphClient::MailMessageCreate(
 							log->LogMessage(sb.ToCString(), IO::LogHandler::LogLevel::Error);
 						}
 					}
-					else if (!Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(json))
+					else if (!Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(json))
 					{
 						if (this->log.SetTo(log))
 						{

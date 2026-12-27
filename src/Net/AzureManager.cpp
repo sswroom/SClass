@@ -38,7 +38,7 @@ Optional<Crypto::Cert::X509Key> Net::AzureManager::CreateKey(Text::CStringNN kid
 		if (Net::HTTPClient::LoadContent(this->clif, this->ssl, CSTR("https://login.microsoftonline.com/common/discovery/v2.0/keys"), sb, 1048576))
 		{
 			NN<Text::JSONBase> json;
-			if (Text::JSONBase::ParseJSONStr(sb.ToCString()).SetTo(json))
+			if (Text::JSONBase::ParseJSON(sb.ToCString()).SetTo(json))
 			{
 				NN<Text::JSONArray> keys;
 				if (json->GetValueArray(CSTR("keys")).SetTo(keys))

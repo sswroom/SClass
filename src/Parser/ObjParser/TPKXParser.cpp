@@ -58,7 +58,7 @@ Optional<IO::ParsedObject> Parser::ObjParser::TPKXParser::ParseObject(NN<IO::Par
 	rootFD.Delete();
 	rootBuff[rootLen] = 0;
 	NN<Text::JSONBase> rootJson;
-	if (!Text::JSONBase::ParseJSONStr(Text::CStringNN(rootBuff.Arr(), rootLen)).SetTo(rootJson))
+	if (!Text::JSONBase::ParseJSON(Text::CStringZ(rootBuff.Arr(), rootLen)).SetTo(rootJson))
 	{
 		return nullptr;
 	}

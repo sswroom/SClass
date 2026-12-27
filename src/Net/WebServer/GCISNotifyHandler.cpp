@@ -27,7 +27,7 @@ Bool __stdcall Net::WebServer::GCISNotifyHandler::NotifyFunc(NN<Net::WebServer::
 		NN<Text::JSONBase> json;
 		Text::CStringNN resultCd = CSTR("0000");
 		Text::CStringNN resultMsg = CSTR("Request processed successfully.");
-		if (!Text::JSONBase::ParseJSONBytes(content, dataSize).SetTo(json))
+		if (!Text::JSONBase::ParseJSON(Text::CStringNZ(content, dataSize)).SetTo(json))
 		{
 			failed = true;
 			resultCd = CSTR("0021");

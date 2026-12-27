@@ -34,7 +34,7 @@ Optional<Text::JSONBase> Net::SolarEdgeAPI::GetJSON(Text::CStringNN url)
 #if defined(VERBOSE)
 	printf("SolarEdgeAPI received: %s\r\n", sb.ToString());
 #endif
-	return Text::JSONBase::ParseJSONStr(sb.ToCString());
+	return Text::JSONBase::ParseJSON(sb.ToCString());
 }
 
 Net::SolarEdgeAPI::SolarEdgeAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN apikey)

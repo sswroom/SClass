@@ -2154,7 +2154,7 @@ void Net::PacketAnalyzerEthernet::PacketUDPGetDetail(UInt16 srcPort, UInt16 dest
 					Text::JSText::JSONWellFormat(&packet[12], packetSize - 12, 0, sb);
 					frame->AddField(frameOfst + 12, (UInt32)packetSize - 12, sb.ToCString(), nullptr);
 					NN<Text::JSONBase> json;
-					if (Text::JSONBase::ParseJSONBytes(&packet[12], packetSize - 12).SetTo(json))
+					if (Text::JSONBase::ParseJSON(Text::CStringNZ(&packet[12], packetSize - 12)).SetTo(json))
 					{
 						if (json->GetType() == Text::JSONType::Object)
 						{

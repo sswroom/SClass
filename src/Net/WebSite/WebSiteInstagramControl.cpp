@@ -28,7 +28,7 @@ Optional<Text::JSONBase> Net::WebSite::WebSiteInstagramControl::ParsePageJSON(Te
 				{
 					sb.RemoveChars(1);
 				}
-				baseData = Text::JSONBase::ParseJSONStr(sb.ToCString().Substring(21));
+				baseData = Text::JSONBase::ParseJSON(sb.ToCString().Substring(21));
 			}
 		}
 	}

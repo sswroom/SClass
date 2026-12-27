@@ -198,7 +198,7 @@ static Bool TestAttachment(Text::CStringNN path)
 	NN<Text::String> list;
 	CHECK(session.GetDataText().SetTo(list));
 	NN<Text::JSONBase> json;
-	Bool valid = Text::JSONBase::ParseJSONStr(list->ToCString()).SetTo(json);
+	Bool valid = Text::JSONBase::ParseJSON(list->ToCString()).SetTo(json);
 	CHECK(valid);
 	NN<Text::JSONArray> array;
 	CHECK(json->GetType() == Text::JSONType::Array);
@@ -252,7 +252,7 @@ static Bool TestAttachment(Text::CStringNN path)
 	CHECK(Text::StrIndexOf(serialized.ToString(), U8STR("\"type\":\"file\"")) != INVALID_INDEX);
 	CHECK(Text::StrIndexOf(serialized.ToString(), U8STR("\"filename\":\"doc.pdf\"")) != INVALID_INDEX);
 	CHECK(Text::StrIndexOf(serialized.ToString(), U8STR("data:application/pdf;base64,AAEC")) != INVALID_INDEX);
-	CHECK(Text::JSONBase::ParseJSONStr(serialized.ToCString()).SetTo(json));
+	CHECK(Text::JSONBase::ParseJSON(serialized.ToCString()).SetTo(json));
 	json->EndUse();
 	input.SetItemStr(U8STR("action"), U8STR("remove"));
 	input.SetItemI32(U8STR("index"), 0);

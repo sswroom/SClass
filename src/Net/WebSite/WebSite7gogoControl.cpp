@@ -134,7 +134,7 @@ IntOS Net::WebSite::WebSite7gogoControl::GetChannelItems(NN<Text::String> channe
 			if (sb.StartsWith(UTF8STRC("window.__DEHYDRATED_STATES__ = ")))
 			{
 				NN<Text::JSONBase> baseData;
-				if (Text::JSONBase::ParseJSONStr(sb.ToCString().Substring(31)).SetTo(baseData))
+				if (Text::JSONBase::ParseJSON(sb.ToCString().Substring(31)).SetTo(baseData))
 				{
 					if (baseData->GetType() == Text::JSONType::Object)
 					{

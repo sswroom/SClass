@@ -137,7 +137,7 @@ void SSWR::AVIRead::AVIRSeleniumLogForm::OpenPackage(NN<IO::PackageFile> pkg)
 					if (stmData->GetRealData(0, (UIntOS)fileLen, Data::ByteArray(buff, 1048576)) == fileLen)
 					{
 						buff[(UIntOS)fileLen] = 0;
-						if (Text::JSONBase::ParseJSONStr(Text::CStringNN(buff, (UIntOS)fileLen)).SetTo(json))
+						if (Text::JSONBase::ParseJSON(Text::CStringZ(buff, (UIntOS)fileLen)).SetTo(json))
 						{
 							Int64 startTime = json->GetValueAsInt64(CSTR("testResults[0].startTime"));
 							Int64 endTime = json->GetValueAsInt64(CSTR("testResults[0].endTime"));

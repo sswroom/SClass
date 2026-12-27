@@ -83,12 +83,11 @@ Optional<Text::JSONBase> Net::IAMSmartAPI::PostEncReq(Text::CStringNN url, NN<CE
 	IO::MemoryStream mstm;
 	cli->ReadToEnd(mstm, 65536);
 	
-	mstm.Write(Data::ByteArrayR(U8STR(""), 1));
 	Net::WebStatus::StatusCode code = cli->GetRespStatus();
 	cli.Delete();
 #if defined(VERBOSE)
 	printf("PostEncReq.Status: %d\r\n", (Int32)code);
-	printf("PostEncReq.Content: %s\r\n", mstm.GetBuff().Ptr());
+	printf("PostEncReq.Content: %s\r\n", mstm.ToCString().v.Ptr());
 #endif
 	if (code != Net::WebStatus::SC_OK)
 	{
@@ -98,7 +97,7 @@ Optional<Text::JSONBase> Net::IAMSmartAPI::PostEncReq(Text::CStringNN url, NN<CE
 		return nullptr;
 	}
 	NN<Text::JSONBase> json;
-	if (!Text::JSONBase::ParseJSONStr(Text::CStringNN(mstm.GetBuff(), (UIntOS)mstm.GetLength() - 1)).SetTo(json))
+	if (!Text::JSONBase::ParseJSON(mstm.ToCString()).SetTo(json))
 	{
 #if defined(VERBOSE)
 		printf("Response is not JSON\r\n");
@@ -158,7 +157,7 @@ Optional<Text::JSONBase> Net::IAMSmartAPI::PostEncReq(Text::CStringNN url, NN<CE
 #if defined(VERBOSE)
 	printf("PostEncReq.Dec Content = %s\r\n", decBuff.Ptr());
 #endif
-	Optional<Text::JSONBase> decJSON = Text::JSONBase::ParseJSONStr(Text::CStringNN(decBuff, decLeng));
+	Optional<Text::JSONBase> decJSON = Text::JSONBase::ParseJSON(Text::CStringZ(decBuff, decLeng));
 	MemFreeArr(decBuff);
 #if defined(VERBOSE)
 	if (decJSON.IsNull())
@@ -350,12 +349,11 @@ Bool Net::IAMSmartAPI::GetKey(NN<Crypto::Cert::X509PrivKey> privKey, NN<CEKInfo>
 	IO::MemoryStream mstm;
 	cli->ReadToEnd(mstm, 65536);
 	
-	mstm.Write(Data::ByteArrayR(U8STR(""), 1));
 	Net::WebStatus::StatusCode code = cli->GetRespStatus();
 	cli.Delete();
 #if defined(VERBOSE)
 	printf("GetKey.Status: %d\r\n", (Int32)code);
-	printf("GetKey.Content: %s\r\n", mstm.GetBuff().Ptr());
+	printf("GetKey.Content: %s\r\n", mstm.ToCString().v.Ptr());
 #endif
 	if (code != Net::WebStatus::SC_OK)
 	{
@@ -365,7 +363,7 @@ Bool Net::IAMSmartAPI::GetKey(NN<Crypto::Cert::X509PrivKey> privKey, NN<CEKInfo>
 		return false;
 	}
 	NN<Text::JSONBase> json;
-	if (!Text::JSONBase::ParseJSONStr(Text::CStringNN(mstm.GetBuff(), (UIntOS)mstm.GetLength() - 1)).SetTo(json))
+	if (!Text::JSONBase::ParseJSON(mstm.ToCString()).SetTo(json))
 	{
 #if defined(VERBOSE)
 		printf("Response is not JSON\r\n");
@@ -488,12 +486,11 @@ Bool Net::IAMSmartAPI::RevokeKey()
 	IO::MemoryStream mstm;
 	cli->ReadToEnd(mstm, 65536);
 	
-	mstm.Write(Data::ByteArrayR(U8STR(""), 1));
 	Net::WebStatus::StatusCode code = cli->GetRespStatus();
 	cli.Delete();
 #if defined(VERBOSE)
 	printf("RevokeKey.Status: %d\r\n", (Int32)code);
-	printf("RevokeKey.Content: %s\r\n", mstm.GetBuff().Ptr());
+	printf("RevokeKey.Content: %s\r\n", mstm.ToCString().v.Ptr());
 #endif
 	if (code != Net::WebStatus::SC_OK)
 	{
@@ -503,7 +500,7 @@ Bool Net::IAMSmartAPI::RevokeKey()
 		return false;
 	}
 	NN<Text::JSONBase> json;
-	if (!Text::JSONBase::ParseJSONStr(Text::CStringNN(mstm.GetBuff(), (UIntOS)mstm.GetLength() - 1)).SetTo(json))
+	if (!Text::JSONBase::ParseJSON(mstm.ToCString()).SetTo(json))
 	{
 #if defined(VERBOSE)
 		printf("Response is not JSON\r\n");

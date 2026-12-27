@@ -37,7 +37,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	NN<Text::String> text;
 	NN<Text::JSONBase> json;
 	NN<Text::JSONArray> layers;
-	CHECK(session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json));
+	CHECK(session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueArray(CSTR("layers")).SetTo(layers) && layers->GetArrayLength() == 1);
 	NN<Text::JSONObject> layerInfo;
 	CHECK(layers->GetArrayObject(0).SetTo(layerInfo));
@@ -46,7 +46,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
 	json->EndUse();
 	input.SetItemU32(U8STR("offset"), 1);
 	CHECK(tool.Invoke(input, session));
-	CHECK(session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json));
+	CHECK(session.GetDataText().SetTo(text) && Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueType(CSTR("nextOffset")) == Text::JSONType::Null);
 	json->EndUse();
 	input.SetItemStr(U8STR("action"), U8STR("render"));

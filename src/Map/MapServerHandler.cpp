@@ -317,12 +317,8 @@ Bool __stdcall Map::MapServerHandler::CesiumDataFunc(NN<Net::WebServer::WebReque
 	}
 	IO::MemoryStream mstm;
 	fs.ReadToEnd(mstm, 8192);
-	mstm.Write(Data::ByteArrayR(U8STR(""), 1));
-
-	UIntOS buffSize;
-	UnsafeArray<UInt8> buff = mstm.GetBuff(buffSize);
 	NN<Text::JSONBase> json;
-	if (!Text::JSONBase::ParseJSONStr(Text::CStringNN(buff, buffSize - 1)).SetTo(json))
+	if (!Text::JSONBase::ParseJSON(mstm.ToCString()).SetTo(json))
 	{
 		resp->ResponseError(req, Net::WebStatus::SC_NOT_FOUND);
 		return true;

@@ -86,7 +86,7 @@ Map::ESRI::ESRIMapServer::ESRIMapServer(Text::CStringNN url, NN<Net::TCPClientFa
 			enc.UTF8FromBytes(jsonStr, jsonBuff, readSize, 0);
 			
 			NN<Text::JSONBase> json;
-			if (Text::JSONBase::ParseJSONStr(Text::CStringNN(jsonStr, charsCnt)).SetTo(json))
+			if (Text::JSONBase::ParseJSON(Text::CStringZ(jsonStr, charsCnt)).SetTo(json))
 			{
 				if (json->GetType() == Text::JSONType::Object)
 				{
@@ -448,10 +448,8 @@ Bool Map::ESRI::ESRIMapServer::QueryInfos(Math::Coord2DDbl coord, Math::RectArea
 			mstm.Write(Data::ByteArrayR(dataBuff, readSize));
 		}
 
-		mstm.Write(Data::ByteArrayR(U8STR(""), 1));
-		UnsafeArray<UInt8> buff = mstm.GetBuff(readSize);
 		NN<Text::JSONBase> json;
-		if (Text::JSONBase::ParseJSONStr(Text::CStringNN(buff, readSize - 1)).SetTo(json))
+		if (Text::JSONBase::ParseJSON(mstm.ToCString()).SetTo(json))
 		{
 			NN<Text::JSONBase> o;
 			if (json->GetValue(CSTR("results")).SetTo(o) && o->GetType() == Text::JSONType::Array)

@@ -49,7 +49,7 @@ static Bool ParseResult(NN<AI::AISession> session, OutParam<NN<Text::JSONBase>> 
 {
 	NN<Text::String> text;
 	NN<Text::JSONBase> json;
-	if (!session->GetDataText().SetTo(text) || !Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json))
+	if (!session->GetDataText().SetTo(text) || !Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json))
 		return false;
 	result.Set(json);
 	return true;

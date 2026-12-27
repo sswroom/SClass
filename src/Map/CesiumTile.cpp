@@ -80,7 +80,7 @@ Map::CesiumTile::CesiumTile(NN<IO::PackageFile> pkg, Optional<Text::String> name
 						{
 							buff[len] = 0;
 							NN<Text::JSONBase> json;
-							if (Text::JSONBase::ParseJSONStr(Text::CStringNN(buff, len)).SetTo(json))
+							if (Text::JSONBase::ParseJSON(Text::CStringZ(buff, len)).SetTo(json))
 							{
 								valid = json->GetValueType(CSTR("asset")) == Text::JSONType::Object &&
 									json->GetValueType(CSTR("geometricError")) == Text::JSONType::Number &&

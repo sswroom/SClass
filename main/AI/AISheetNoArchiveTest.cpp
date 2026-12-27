@@ -28,7 +28,7 @@ static Bool TestArchive(Text::CStringNN path)
 	CHECK(tool.Invoke(input, session) && session.GetDataText().SetTo(text));
 	if (text->v[0] != '{')
 		printf("AISheetNoArchiveTest: %s\n", text->v.Ptr());
-	CHECK(Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json));
+	CHECK(Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueAsInt64(CSTR("srid")) == 2326);
 	CHECK(json->GetValueAsInt64(CSTR("excludedSheets")) == 10);
 	CHECK(json->GetValueArray(CSTR("matches")).SetTo(matches) && matches->GetArrayLength() == 1);
@@ -37,7 +37,7 @@ static Bool TestArchive(Text::CStringNN path)
 	input.SetItemStr(U8STR("action"), U8STR("get_boundary"));
 	input.SetItemStr(U8STR("sheetNo"), U8STR("11-nw-24b"));
 	CHECK(tool.Invoke(input, session) && session.GetDataText().SetTo(text));
-	CHECK(Text::JSONBase::ParseJSONStr(text->ToCString()).SetTo(json));
+	CHECK(Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueArray(CSTR("matches")).SetTo(matches) && matches->GetArrayLength() == 1);
 	CHECK(matches->GetArrayObject(0).SetTo(match) && match->GetValueString(CSTR("geometry.type")).SetTo(text));
 	Bool multi = text->Equals(UTF8STRC("MultiPolygon"));

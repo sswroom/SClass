@@ -50,7 +50,7 @@ Optional<IO::ParsedObject> Parser::ObjParser::OSMMapParser::ParseObject(NN<IO::P
 	UIntOS buffSize = (UIntOS)fd->GetDataSize();
 	UInt8 *fileBuff = MemAlloc(UInt8, buffSize + 1);
 	fileBuff[fd->GetRealData(0, buffSize, Data::ByteArray(fileBuff, buffSize + 1))] = 0;
-	Optional<Text::JSONBase> optfileJSON = Text::JSONBase::ParseJSONStr(Text::CStringNN(fileBuff, buffSize));
+	Optional<Text::JSONBase> optfileJSON = Text::JSONBase::ParseJSON(Text::CStringZ(fileBuff, buffSize));
 	NN<Text::JSONBase> fileJSON;
 	MemFree(fileBuff);
 
