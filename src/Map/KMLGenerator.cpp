@@ -28,7 +28,7 @@ Bool Map::KMLGenerator::GenKMLPoints(NN<IO::Stream> fs, NN<Data::ArrayListString
 	{
 		writer.WriteLine(CSTR("      <Placemark>"));
 		writer.Write(CSTR("        <name>"));
-		sptr = Text::XML::ToXMLText(buff, names->GetItemNoCheck(i)->v);
+		sptr = Text::XML::ToXMLText(buff, names->GetItemNoCheck(i)->ToCString());
 		writer.Write(CSTRZP(buff, sptr));
 		writer.WriteLine(CSTR("</name>"));
 		writer.Write(CSTR("        <Point><coordinates>"));

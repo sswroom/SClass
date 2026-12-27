@@ -9,16 +9,16 @@ namespace Text
 		class DocText : public DocItem
 		{
 		private:
-			UnsafeArray<const UTF8Char> text;
+			NN<Text::String> text;
 		public:
-			DocText(UnsafeArray<const UTF8Char> text);
+			DocText(Text::CStringNZ text);
 			virtual ~DocText();
 
 			virtual DocItemType GetItemType();
 
 			virtual UIntOS Add(NN<DocItem> item);
 
-			UnsafeArray<const UTF8Char> GetText();
+			NN<Text::String> GetText();
 		};
 	}
 }

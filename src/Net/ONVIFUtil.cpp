@@ -70,8 +70,8 @@ Bool Net::ONVIFUtil::SendSOAPRequest(NN<Net::TCPClientFactory> clif, Optional<Ne
 	messageID.GenerateV4();
 	Text::StringBuilderUTF8 messageIDStr;
 	messageID.ToString(messageIDStr);
-	NN<Text::String> escapedAction = Text::XML::ToNewXMLTextLite(action.v);
-	NN<Text::String> escapedEndpoint = Text::XML::ToNewXMLTextLite(endpoint.v);
+	NN<Text::String> escapedAction = Text::XML::ToNewXMLTextLite(action);
+	NN<Text::String> escapedEndpoint = Text::XML::ToNewXMLTextLite(endpoint);
 	request.AppendC(UTF8STRC("<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Header><wsa:Action s:mustUnderstand=\"1\" xmlns:wsa=\"http://www.w3.org/2005/08/addressing\">"));
 	request.Append(escapedAction->ToCString());
 	escapedAction->Release();
@@ -103,7 +103,7 @@ Bool Net::ONVIFUtil::SendSOAPRequest(NN<Net::TCPClientFactory> clif, Optional<Ne
 		Text::TextBinEnc::Base64Enc b64;
 		b64.EncodeBin(nonce64, uuid.GetBytes(), 16);
 		b64.EncodeBin(digest64, digest, 20);
-		NN<Text::String> escapedUser = Text::XML::ToNewXMLTextLite(user.v);
+		NN<Text::String> escapedUser = Text::XML::ToNewXMLTextLite(user);
 
 		request.AppendC(UTF8STRC("<wsse:Security s:mustUnderstand=\"true\" xmlns:wsse=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd\" xmlns:wsu=\"http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd\"><wsse:UsernameToken><wsse:Username>"));
 		request.Append(escapedUser->ToCString());
@@ -355,7 +355,7 @@ Bool Net::ONVIFUtil::GetStreamURL(NN<Net::TCPClientFactory> clif, Optional<Net::
 	response.Delete();
 
 	Text::StringBuilderUTF8 escapedToken;
-	NN<Text::String> tokenXML = Text::XML::ToNewXMLTextLite(token.v.Ptr());
+	NN<Text::String> tokenXML = Text::XML::ToNewXMLTextLite(token.ToCString());
 	escapedToken.Append(tokenXML->ToCString());
 	tokenXML->Release();
 	request.ClearStr();

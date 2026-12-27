@@ -639,7 +639,7 @@ void SSWR::OrganMgr::OrganEnv::ExportWeb(UnsafeArray<const UTF8Char> exportDir, 
 	IO::FileStream fs({sbuff, (UIntOS)(sptrEnd - sbuff)}, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	Text::UTF8Writer writer(fs);
 
-	ExportBeginPage(writer, this->currCate->chiName->v);
+	ExportBeginPage(writer, this->currCate->chiName->ToCString());
 	
 	NN<OrganGroup> grp;
 	UIntOS i;
@@ -660,7 +660,7 @@ void SSWR::OrganMgr::OrganEnv::ExportWeb(UnsafeArray<const UTF8Char> exportDir, 
 			while (i < j)
 			{
 				grp = grps->GetItemNoCheck(i);
-				ExportGroup(grp, grpTree, spTree, (const UTF8Char*)"../../index.html", sbuff, sptr, includeWebPhoto, includeNoPhoto, locId, &thisPhotoCnt, &thisSpeciesCnt, &thisPhSpeciesCnt);
+				ExportGroup(grp, grpTree, spTree, CSTR("../../index.html"), sbuff, sptr, includeWebPhoto, includeNoPhoto, locId, &thisPhotoCnt, &thisSpeciesCnt, &thisPhSpeciesCnt);
 				if (thisSpeciesCnt > 0)
 				{
 					photoParsed += thisPhotoCnt;
@@ -671,7 +671,7 @@ void SSWR::OrganMgr::OrganEnv::ExportWeb(UnsafeArray<const UTF8Char> exportDir, 
 					sb.AppendC(UTF8STRC("indexhd/grp"));
 					sb.AppendI32(grp->GetGroupId());
 					sb.AppendC(UTF8STRC("/index.html"));
-					s = Text::XML::ToNewAttrText(sb.ToString());
+					s = Text::XML::ToNewAttrText(sb.ToCString());
 					writer.Write(s->ToCString());
 					s->Release();
 					writer.Write(CSTR(">"));
@@ -685,7 +685,7 @@ void SSWR::OrganMgr::OrganEnv::ExportWeb(UnsafeArray<const UTF8Char> exportDir, 
 					sb.AppendC(UTF8STRC("/"));
 					sb.AppendUIntOS(thisSpeciesCnt);
 					sb.AppendC(UTF8STRC(")"));
-					s = Text::XML::ToNewXMLText(sb.ToString());
+					s = Text::XML::ToNewXMLText(sb.ToCString());
 					writer.Write(s->ToCString());
 					s->Release();
 					writer.WriteLine(CSTR("</a><br/>"));
@@ -733,7 +733,7 @@ void SSWR::OrganMgr::OrganEnv::FreeSpeciesTree(NN<Data::FastMapNN<Int32, Data::A
 	spTree.Delete();
 }
 
-void SSWR::OrganMgr::OrganEnv::ExportBeginPage(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> title)
+void SSWR::OrganMgr::OrganEnv::ExportBeginPage(NN<IO::Writer> writer, Text::CStringNZ title)
 {
 	NN<Text::String> s;
 	writer->WriteLine(CSTR("<HTML>"));
@@ -758,7 +758,7 @@ void SSWR::OrganMgr::OrganEnv::ExportEndPage(NN<IO::Writer> writer)
 	writer->WriteLine(CSTR("</HTML>"));
 }
 
-void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganGroup>>> grpTree, NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganSpecies>>> spTree, UnsafeArray<const UTF8Char> backURL, UnsafeArray<UTF8Char> fullPath, UnsafeArray<UTF8Char> pathAppend, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, UIntOS *photoCnt, UIntOS *speciesCnt, UIntOS *phSpeciesCnt)
+void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganGroup>>> grpTree, NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganSpecies>>> spTree, Text::CStringNZ backURL, UnsafeArray<UTF8Char> fullPath, UnsafeArray<UTF8Char> pathAppend, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, UIntOS *photoCnt, UIntOS *speciesCnt, UIntOS *phSpeciesCnt)
 {
 	UIntOS totalPhoto = 0;
 	UIntOS totalSpecies = 0;
@@ -778,7 +778,8 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 	UnsafeArray<UTF8Char> sptr;
 	NN<Text::String> s;
 	UTF8Char backBuff[64];
-	Text::StrConcatC(Text::StrInt32(Text::StrConcatC(backBuff, UTF8STRC("../../indexhd/grp")), grp->GetGroupId()), UTF8STRC("/index.html"));
+	UnsafeArray<UTF8Char> backBuffEnd;
+	backBuffEnd = Text::StrConcatC(Text::StrInt32(Text::StrConcatC(backBuff, UTF8STRC("../../indexhd/grp")), grp->GetGroupId()), UTF8STRC("/index.html"));
 
 	NN<Data::ArrayListNN<OrganGroup>> grps;
 	NN<Data::ArrayListNN<OrganSpecies>> sps;
@@ -790,7 +791,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 		while (i < j)
 		{
 			myGrp = grps->GetItemNoCheck(i);
-			ExportGroup(myGrp, grpTree, spTree, backBuff, fullPath, pathAppend, includeWebPhoto, includeNoPhoto, locId, &thisPhoto, &thisSpecies, &thisPhSpecies);
+			ExportGroup(myGrp, grpTree, spTree, CSTRZP(backBuff, backBuffEnd), fullPath, pathAppend, includeWebPhoto, includeNoPhoto, locId, &thisPhoto, &thisSpecies, &thisPhSpecies);
 
 			if (thisSpecies > 0)
 			{
@@ -815,7 +816,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 					sb.AppendOpt(grp->GetCName());
 					sb.AppendC(UTF8STRC(" "));
 					sb.AppendOpt(grp->GetEName());
-					ExportBeginPage(nnwriter, sb.ToString());
+					ExportBeginPage(nnwriter, sb.ToCString());
 				}
 
 				writer->Write(CSTR("<a href="));
@@ -823,7 +824,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 				sb.AppendC(UTF8STRC("../grp"));
 				sb.AppendI32(myGrp->GetGroupId());
 				sb.AppendC(UTF8STRC("/index.html"));
-				s = Text::XML::ToNewAttrText(sb.ToString());
+				s = Text::XML::ToNewAttrText(sb.ToCString());
 				writer->Write(s->ToCString());
 				s->Release();
 				writer->Write(CSTR(">"));
@@ -837,7 +838,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 				sb.AppendC(UTF8STRC("/"));
 				sb.AppendUIntOS(thisSpecies);
 				sb.AppendC(UTF8STRC(")"));
-				s = Text::XML::ToNewXMLText(sb.ToString());
+				s = Text::XML::ToNewXMLText(sb.ToCString());
 				writer->Write(s->ToCString());
 				s->Release();
 				writer->WriteLine(CSTR("</a><br/>"));
@@ -854,7 +855,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 		while (i < j)
 		{
 			sp = sps->GetItemNoCheck(i);
-			if (ExportSpecies(sp, backBuff, fullPath, pathAppend, includeWebPhoto, includeNoPhoto, locId, thisPhoto, hasMyPhoto))
+			if (ExportSpecies(sp, CSTRZP(backBuff, backBuffEnd), fullPath, pathAppend, includeWebPhoto, includeNoPhoto, locId, thisPhoto, hasMyPhoto))
 			{
 				if (fs == 0)
 				{
@@ -873,7 +874,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 					sb.AppendOpt(grp->GetCName());
 					sb.AppendC(UTF8STRC(" "));
 					sb.AppendOpt(grp->GetEName());
-					ExportBeginPage(nnwriter, sb.ToString());
+					ExportBeginPage(nnwriter, sb.ToCString());
 				}
 				
 				NN<Text::String> str = Text::String::OrEmpty(sp->GetDirName());
@@ -888,7 +889,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 				sb.Append(str);
 				sb.AppendC(UTF8STRC("/index.html"));
 				writer->Write(CSTR("<a href="));
-				s = Text::XML::ToNewAttrText(sb.ToString());
+				s = Text::XML::ToNewAttrText(sb.ToCString());
 				writer->Write(s->ToCString());
 				writer->Write(CSTR(">"));
 				s->Release();
@@ -901,7 +902,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 					sb.AppendC(UTF8STRC(" "));
 					sb.Append(s);
 				}
-				s = Text::XML::ToNewXMLText(sb.ToString());
+				s = Text::XML::ToNewXMLText(sb.ToCString());
 				writer->Write(s->ToCString());
 				s->Release();
 				writer->WriteLine(CSTR("</a><br/>"));
@@ -936,7 +937,7 @@ void SSWR::OrganMgr::OrganEnv::ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapN
 	*phSpeciesCnt = totalPhSpecies;
 }
 
-Bool SSWR::OrganMgr::OrganEnv::ExportSpecies(NN<OrganSpecies> sp, UnsafeArray<const UTF8Char> backURL, UnsafeArray<UTF8Char> fullPath, UnsafeArray<UTF8Char> pathAppend, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, OutParam<UIntOS> photoCnt, OutParam<Bool> hasMyPhoto)
+Bool SSWR::OrganMgr::OrganEnv::ExportSpecies(NN<OrganSpecies> sp, Text::CStringNZ backURL, UnsafeArray<UTF8Char> fullPath, UnsafeArray<UTF8Char> pathAppend, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, OutParam<UIntOS> photoCnt, OutParam<Bool> hasMyPhoto)
 {
 	UIntOS i;
 	UIntOS j;
@@ -1001,7 +1002,7 @@ Bool SSWR::OrganMgr::OrganEnv::ExportSpecies(NN<OrganSpecies> sp, UnsafeArray<co
 		sb.AppendC(UTF8STRC(" "));
 		sb.Append(s);
 	}
-	ExportBeginPage(writer, sb.ToString());
+	ExportBeginPage(writer, sb.ToCString());
 
 	i = 0;
 	j = items.GetCount();

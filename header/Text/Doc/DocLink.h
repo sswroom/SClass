@@ -9,16 +9,16 @@ namespace Text
 		class DocLink : public DocItem
 		{
 		private:
-			UnsafeArray<const UTF8Char> url;
+			NN<Text::String> url;
 		public:
-			DocLink(UnsafeArray<const UTF8Char> url);
+			DocLink(Text::CStringNZ url);
 			virtual ~DocLink();
 
 			virtual DocItemType GetItemType();
 
 			virtual UIntOS Add(NN<DocItem> item);
 
-			UnsafeArray<const UTF8Char> GetLink();
+			NN<Text::String> GetLink();
 		};
 	}
 }

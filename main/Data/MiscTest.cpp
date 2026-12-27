@@ -1632,7 +1632,7 @@ public:
 			sbHTML.AppendC(UTF8STRC("<html><head><title>Client Cert</title></head><body>"));
 			Text::StringBuilderUTF8 sb;
 			cert->ToString(sb);
-			NN<Text::String> s = Text::XML::ToNewHTMLBodyText(sb.v);
+			NN<Text::String> s = Text::XML::ToNewHTMLBodyText(sb.ToCString());
 			sbHTML.Append(s);
 			s->Release();
 			sbHTML.AppendC(UTF8STRC("</body></html>"));

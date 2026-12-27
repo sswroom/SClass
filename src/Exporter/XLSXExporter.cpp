@@ -72,7 +72,6 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 	NN<Text::String> s2;
 	Text::CString csptr;
 	Text::CStringZ nncsptr;
-	UnsafeArray<const UTF8Char> u8ptr;
 	NN<IO::ZIPBuilder> zip;
 	UIntOS i;
 	UIntOS k;
@@ -123,7 +122,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 		sheet = itSheet.Next();
 		sb.AppendC(UTF8STRC("<sheet name="));
 		s = sheet->GetName();
-		s2 = Text::XML::ToNewAttrText(s->v);
+		s2 = Text::XML::ToNewAttrText(s->ToCString());
 		sb.Append(s2);
 		s2->Release();
 		sb.AppendC(UTF8STRC(" sheetId=\""));
@@ -241,8 +240,8 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 				sb.AppendC(UTF8STRC("\" formatCode="));
 				if (numFmts.GetItem(i).SetTo(nncsptr))
 				{
-					ToFormatCode(sbuff, nncsptr.v);
-					s = Text::XML::ToNewAttrText(UARR(sbuff));
+					sptr = ToFormatCode(sbuff, nncsptr.v);
+					s = Text::XML::ToNewAttrText(CSTRZP(sbuff, sptr));
 					sb.Append(s);
 					s->Release();
 				}
@@ -271,7 +270,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 				if (font->GetName().SetTo(s))
 				{
 					sb.AppendC(UTF8STRC("<name val="));
-					s = Text::XML::ToNewAttrText(s->v);
+					s = Text::XML::ToNewAttrText(s->ToCString());
 					sb.Append(s);
 					s->Release();
 					sb.AppendC(UTF8STRC("/>"));
@@ -694,7 +693,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 					sb.AppendC(UTF8STRC("\" r:id=\"rId"));
 					sb.AppendUIntOS(idBase + m);
 					sb.AppendC(UTF8STRC("\" display="));
-					s = Text::XML::ToNewAttrText(UnsafeArray<const UTF8Char>(Text::String::OrEmpty(link->cell->cellValue)->v));
+					s = Text::XML::ToNewAttrText(Text::String::OrEmpty(link->cell->cellValue)->ToCString());
 					sb.Append(s);
 					s->Release();
 					sb.AppendC(UTF8STRC("/>"));
@@ -776,7 +775,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 				sb.AppendC(UTF8STRC("<Relationship Id=\"rId"));
 				sb.AppendUIntOS(l + m + 1);
 				sb.AppendC(UTF8STRC("\" Type=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink\" Target="));
-				s = Text::XML::ToNewAttrText(UnsafeArray<const UTF8Char>(Text::String::OrEmpty(link->cell->cellURL)->v));
+				s = Text::XML::ToNewAttrText(Text::String::OrEmpty(link->cell->cellURL)->ToCString());
 				sb.Append(s);
 				s->Release();
 				sb.AppendC(UTF8STRC(" TargetMode=\"External\"/>"));
@@ -964,8 +963,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 					sb.AppendC(UTF8STRC("<c:chart>"));
 					if (chart->GetTitleText().SetTo(s))
 					{
-						
-						AppendTitle(sb, s->v);
+						AppendTitle(sb, s->ToCString());
 					}
 					sb.AppendC(UTF8STRC("<c:plotArea>"));
 					sb.AppendC(UTF8STRC("<c:layout/>"));
@@ -1087,7 +1085,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 		while (i < k)
 		{
 			sb.AppendC(UTF8STRC("<si><t xml:space=\"preserve\">"));
-			s = Text::XML::ToNewXMLText(sharedStrings.GetItemNoCheck(i)->v);
+			s = Text::XML::ToNewXMLText(sharedStrings.GetItemNoCheck(i)->ToCString());
 			sb.Append(s);
 			s->Release();
 			sb.AppendC(UTF8STRC("</t></si>"));
@@ -1158,9 +1156,9 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 		sb.AppendC(UTF8STRC("</dcterms:created>"));
 	}
 	sb.AppendC(UTF8STRC("<dc:creator>"));
-	if (workbook->GetAuthor().SetTo(u8ptr))
+	if (workbook->GetAuthor().SetTo(s))
 	{
-		s = Text::XML::ToNewXMLText(u8ptr);
+		s = Text::XML::ToNewXMLText(s->ToCString());
 		sb.Append(s);
 		s->Release();
 	}
@@ -1169,7 +1167,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 	csptr = nullptr;
 	if (csptr.SetTo(nncsptr))
 	{
-		s = Text::XML::ToNewXMLText(nncsptr.v);
+		s = Text::XML::ToNewXMLText(nncsptr);
 		sb.Append(s);
 		s->Release();
 	}
@@ -1179,15 +1177,15 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 	NN<Text::Locale::LocaleEntry> loc;
 	if (Text::Locale::GetLocaleEntry(lcid).SetTo(loc))
 	{
-		s = Text::XML::ToNewXMLText(loc->shortName);
+		s = Text::XML::ToNewXMLText(Text::CStringZ::FromPtr(loc->shortName));
 		sb.Append(s);
 		s->Release();
 	}
 	sb.AppendC(UTF8STRC("</dc:language>"));
 	sb.AppendC(UTF8STRC("<cp:lastModifiedBy>"));
-	if (workbook->GetLastAuthor().SetTo(u8ptr))
+	if (workbook->GetLastAuthor().SetTo(s))
 	{
-		s = Text::XML::ToNewXMLText(u8ptr);
+		s = Text::XML::ToNewXMLText(s->ToCString());
 		sb.Append(s);
 		s->Release();
 	}
@@ -1210,7 +1208,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 	csptr = nullptr;
 	if (csptr.SetTo(nncsptr))
 	{
-		s = Text::XML::ToNewXMLText(nncsptr.v);
+		s = Text::XML::ToNewXMLText(nncsptr);
 		sb.Append(s);
 		s->Release();
 	}
@@ -1219,7 +1217,7 @@ Bool Exporter::XLSXExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStrin
 	csptr = nullptr;
 	if (csptr.SetTo(nncsptr))
 	{
-		s = Text::XML::ToNewXMLText(nncsptr.v);
+		s = Text::XML::ToNewXMLText(nncsptr);
 		sb.Append(s);
 		s->Release();
 	}
@@ -1291,7 +1289,7 @@ void Exporter::XLSXExporter::AppendLineStyle(NN<Text::StringBuilderUTF8> sb, Opt
 	sb->AppendC(UTF8STRC("</a:ln>"));
 }
 
-void Exporter::XLSXExporter::AppendTitle(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> title)
+void Exporter::XLSXExporter::AppendTitle(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ title)
 {
 	sb->AppendC(UTF8STRC("<c:title>"));
 	sb->AppendC(UTF8STRC("<c:tx>"));
@@ -1381,7 +1379,7 @@ void Exporter::XLSXExporter::AppendAxis(NN<Text::StringBuilderUTF8> sb, Optional
 	}
 	if (nnaxis->GetTitle().SetTo(s))
 	{
-		AppendTitle(sb, s->v);
+		AppendTitle(sb, s->ToCString());
 	}
 	sb->AppendC(UTF8STRC("<c:majorTickMark val=\"cross\"/>"));
 	sb->AppendC(UTF8STRC("<c:minorTickMark val=\"none\"/>"));
@@ -1435,7 +1433,7 @@ void Exporter::XLSXExporter::AppendSeries(NN<Text::StringBuilderUTF8> sb, NN<Tex
 	{
 		sb->AppendC(UTF8STRC("<c:tx>"));
 		sb->AppendC(UTF8STRC("<c:v>"));
-		s = Text::XML::ToNewXMLText(s->v);
+		s = Text::XML::ToNewXMLText(s->ToCString());
 		sb->Append(s);
 		s->Release();
 		sb->AppendC(UTF8STRC("</c:v>"));
@@ -1488,12 +1486,13 @@ void Exporter::XLSXExporter::AppendSeries(NN<Text::StringBuilderUTF8> sb, NN<Tex
 	sb->AppendC(UTF8STRC("</c:marker>"));
 
 	UTF8Char sbuff[128];
+	UnsafeArray<UTF8Char> sptr;
 	NN<WorkbookDataSource> catData = series->GetCategoryData();
 	sb->AppendC(UTF8STRC("<c:cat>"));
 	sb->AppendC(UTF8STRC("<c:strRef>"));
 	sb->AppendC(UTF8STRC("<c:f>"));
-	catData->ToCodeRange(sbuff);
-	s = Text::XML::ToNewXMLText(sbuff);
+	sptr = catData->ToCodeRange(sbuff);
+	s = Text::XML::ToNewXMLText(CSTRZP(sbuff, sptr));
 	sb->Append(s);
 	s->Release();
 	sb->AppendC(UTF8STRC("</c:f>"));
@@ -1505,8 +1504,8 @@ void Exporter::XLSXExporter::AppendSeries(NN<Text::StringBuilderUTF8> sb, NN<Tex
 	sb->AppendC(UTF8STRC("<c:val>"));
 	sb->AppendC(UTF8STRC("<c:numRef>"));
 	sb->AppendC(UTF8STRC("<c:f>"));
-	valData->ToCodeRange(sbuff);
-	s = Text::XML::ToNewXMLText(sbuff);
+	sptr = valData->ToCodeRange(sbuff);
+	s = Text::XML::ToNewXMLText(CSTRZP(sbuff, sptr));
 	sb->Append(s);
 	s->Release();
 	sb->AppendC(UTF8STRC("</c:f>"));

@@ -42,7 +42,7 @@ namespace Exporter
 
 		static void AppendFill(NN<Text::StringBuilderUTF8> sb, Optional<Text::SpreadSheet::OfficeFill> fill);
 		static void AppendLineStyle(NN<Text::StringBuilderUTF8> sb, Optional<Text::SpreadSheet::OfficeLineStyle> lineStyle);
-		static void AppendTitle(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> title);
+		static void AppendTitle(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ title);
 		static void AppendShapeProp(NN<Text::StringBuilderUTF8> sb, Optional<Text::SpreadSheet::OfficeShapeProp> shapeProp);
 		static void AppendAxis(NN<Text::StringBuilderUTF8> sb, Optional<Text::SpreadSheet::OfficeChartAxis> axis, UIntOS index);
 		static void AppendSeries(NN<Text::StringBuilderUTF8> sb, NN<Text::SpreadSheet::OfficeChartSeries> series, UIntOS index);

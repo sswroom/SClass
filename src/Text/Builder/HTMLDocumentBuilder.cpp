@@ -32,7 +32,7 @@ Optional<Text::Builder::HTMLBodyBuilder> Text::Builder::HTMLDocumentBuilder::Sta
 		if (onLoadScript.leng > 0)
 		{
 			this->sb.AppendC(UTF8STRC(" onLoad="));
-			NN<Text::String> s = Text::XML::ToNewAttrText(onLoadScript.v);
+			NN<Text::String> s = Text::XML::ToNewAttrText(onLoadScript);
 			this->sb.Append(s);
 			s->Release();
 		}

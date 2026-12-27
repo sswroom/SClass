@@ -9189,8 +9189,8 @@ UnsafeArrayOpt<UTF8Char> IO::Java::JavaClass::DecompileMethod(UInt16 methodIndex
 			UInt32 c;
 			if (paramStr->ToUInt32(c))
 			{
-				Text::StrWriteChar(sbuff, (UTF32Char)c)[0] = 0;
-				sptr = Text::JSText::ToJSText(sbuff2, sbuff);
+				sptr = Text::StrWriteChar(sbuff, (UTF32Char)c);
+				sptr = Text::JSText::ToJSText(sbuff2, CSTRP(sbuff, sptr));
 				sb->AppendC(sbuff2, (UIntOS)(sptr - sbuff2));
 			}
 			else

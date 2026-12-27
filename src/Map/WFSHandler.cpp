@@ -37,7 +37,7 @@ Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> r
 			if (wsMap.GetNN(ws->name).IsNull())
 			{
 				wsMap.PutNN(ws->name, ws);
-				sb.Append(CSTR(" xmlns:"))->Append(ws->name)->AppendUTF8Char('=')->Append(s = Text::XML::ToNewAttrText(ws->uri->v));
+				sb.Append(CSTR(" xmlns:"))->Append(ws->name)->AppendUTF8Char('=')->Append(s = Text::XML::ToNewAttrText(ws->uri->ToCString()));
 				s->Release();
 			}
 			i++;
@@ -156,7 +156,7 @@ Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> r
 		{
 			feature = features->GetItemNoCheck(i);
 				sb.Append(CSTR("<FeatureType>"));
-					sb.Append(CSTR("<Name>"))->Append(feature->ws->name)->AppendUTF8Char(':')->Append(s = Text::XML::ToNewXMLText(feature->name->v))->Append(CSTR("</Name>"));
+					sb.Append(CSTR("<Name>"))->Append(feature->ws->name)->AppendUTF8Char(':')->Append(s = Text::XML::ToNewXMLText(feature->name->ToCString()))->Append(CSTR("</Name>"));
 					sb.Append(CSTR("<Title>"))->Append(s)->Append(CSTR("</Title>"));
 					sb.Append(CSTR("<Abstract/>"));
 					sb.Append(CSTR("<Keywords>features, "))->Append(s)->Append(CSTR("</Keywords>"));
@@ -505,7 +505,7 @@ Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> r
 			if (wsMap.GetNN(ws->name).IsNull())
 			{
 				wsMap.PutNN(ws->name, ws);
-				sb.Append(CSTR(" xmlns:"))->Append(ws->name)->AppendUTF8Char('=')->Append(s = Text::XML::ToNewAttrText(ws->uri->v));
+				sb.Append(CSTR(" xmlns:"))->Append(ws->name)->AppendUTF8Char('=')->Append(s = Text::XML::ToNewAttrText(ws->uri->ToCString()));
 				s->Release();
 			}
 			i++;
@@ -882,7 +882,7 @@ Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> r
 		while (i < j)
 		{
 			feature = features->GetItemNoCheck(i);
-			s = Text::XML::ToNewXMLText(feature->name->v);
+			s = Text::XML::ToNewXMLText(feature->name->ToCString());
 				sb.Append(CSTR("<FeatureType>"));
 					sb.Append(CSTR("<Name>"))->Append(feature->ws->name)->AppendUTF8Char(':')->Append(s)->Append(CSTR("</Name>"));
 					sb.Append(CSTR("<Title>"))->Append(s)->Append(CSTR("</Title>"));
@@ -4691,7 +4691,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 			sb.Append(CSTR(" xmlns:"));
 			sb.Append(ws->name);
 			sb.AppendUTF8Char('=');
-			s = Text::XML::ToNewAttrText(ws->uri->v);
+			s = Text::XML::ToNewAttrText(ws->uri->ToCString());
 			sb.Append(s);
 			s->Release();
 			i++;
@@ -4724,11 +4724,11 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 			sb3.Append(CSTR("&service=WFS&typeName="));
 			Text::TextBinEnc::FormEncoding::FormEncode(sb3, sb2.ToCString());
 			sb.Append(CSTR("  <xsd:import namespace="));
-			s = Text::XML::ToNewAttrText(ws->uri->v);
+			s = Text::XML::ToNewAttrText(ws->uri->ToCString());
 			sb.Append(s);
 			s->Release();
 			sb.Append(CSTR(" schemaLocation="));
-			s = Text::XML::ToNewAttrText(sb3.v);
+			s = Text::XML::ToNewAttrText(sb3.ToCString());
 			sb.Append(s);
 			s->Release();
 			sb.Append(CSTR("/>\r\n"));
@@ -4772,7 +4772,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 		}
 		sb.Append(ws->name);
 		sb.AppendUTF8Char('=');
-		s = Text::XML::ToNewAttrText(ws->uri->v);
+		s = Text::XML::ToNewAttrText(ws->uri->ToCString());
 		sb.Append(s);
 		sb.Append(CSTR(" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" elementFormDefault=\"qualified\" targetNamespace="));
 		sb.Append(s);
@@ -4800,7 +4800,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 				sb2.ClearStr();
 				sb2.Append(feature->name);
 				sb2.Append(CSTR("Type"));
-				sb.Append(CSTR("  <xsd:complexType name="))->Append(s = Text::XML::ToNewAttrText(sb2.v))->Append(CSTR(">\r\n"));
+				sb.Append(CSTR("  <xsd:complexType name="))->Append(s = Text::XML::ToNewAttrText(sb2.ToCString()))->Append(CSTR(">\r\n"));
 				s->Release();
 				sb.Append(CSTR("    <xsd:complexContent>\r\n"));
 				sb.Append(CSTR("      <xsd:extension base=\"gml:AbstractFeatureType\">\r\n"));
@@ -4812,7 +4812,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 				{
 					if (tableDef->GetCol(k).SetTo(colDef))
 					{
-						sb.Append(CSTR("          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name="))->Append(s = Text::XML::ToNewAttrText(colDef->GetColName()->v))->Append(CSTR(" nillable=\""));
+						sb.Append(CSTR("          <xsd:element maxOccurs=\"1\" minOccurs=\"0\" name="))->Append(s = Text::XML::ToNewAttrText(colDef->GetColName()->ToCString()))->Append(CSTR(" nillable=\""));
 						s->Release();
 						sb.Append(colDef->IsNotNull()?CSTR("false"):CSTR("true"));
 						sb.Append(CSTR("\" type=\""));
@@ -4838,11 +4838,11 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 				sb.Append(CSTR("      </xsd:extension>\r\n"));
 				sb.Append(CSTR("    </xsd:complexContent>\r\n"));
 				sb.Append(CSTR("  </xsd:complexType>\r\n"));
-				sb.Append(CSTR("  <xsd:element name="))->Append(s = Text::XML::ToNewAttrText(feature->name->v));
+				sb.Append(CSTR("  <xsd:element name="))->Append(s = Text::XML::ToNewAttrText(feature->name->ToCString()));
 				s->Release();
 				sb.Append(CSTR(" substitutionGroup=\"gml:_Feature\" type="));
 				sb2.ClearStr()->Append(ws->name)->AppendUTF8Char(':')->Append(feature->name)->Append(CSTR("Type"));
-				sb.Append(s = Text::XML::ToNewAttrText(sb2.v))->Append(CSTR("/>\r\n"));
+				sb.Append(s = Text::XML::ToNewAttrText(sb2.ToCString()))->Append(CSTR("/>\r\n"));
 			}
 			i++;
 		}
@@ -4970,19 +4970,19 @@ Bool __stdcall Map::WFSHandler::ServiceExceptionReport(NN<Net::WebServer::WebReq
 	sb.Append(CSTR("   xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\r\n"));
 	sb.Append(CSTR("   xsi:schemaLocation=\"http://www.opengis.net/ogc http://schemas.opengis.net/wfs/1.0.0/OGC-exception.xsd\">\r\n"));
 	sb.Append(CSTR("   <ServiceException code="));
-	s = Text::XML::ToNewAttrText(exceptionCode.v);
+	s = Text::XML::ToNewAttrText(exceptionCode);
 	sb.Append(s);
 	s->Release();
 	if (locator.SetTo(nnlocator))
 	{
 		sb.Append(CSTR(" locator="));
-		s = Text::XML::ToNewAttrText(nnlocator.v);
+		s = Text::XML::ToNewAttrText(nnlocator);
 		sb.Append(s);
 		s->Release();
 	}
 	sb.Append(CSTR(">\r\n"));
 	sb.Append(CSTR("      "));
-	s = Text::XML::ToNewXMLText(exceptionMessage.v);
+	s = Text::XML::ToNewXMLText(exceptionMessage);
 	sb.Append(s);
 	s->Release();
 	sb.Append(CSTR("\r\n"));
@@ -5006,7 +5006,7 @@ Bool __stdcall Map::WFSHandler::ResponseGML(NN<Net::WebServer::WebRequest> req, 
 	UnsafeArray<UTF8Char> sptr;
 	sb.Append(CSTR("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"));
 	sb.Append(CSTR("<wfs:FeatureCollection xmlns=\"http://www.opengis.net/wfs\" xmlns:wfs=\"http://www.opengis.net/wfs\""));
-	sb.Append(CSTR(" xmlns:"))->Append(ws->name)->AppendUTF8Char('=')->Append(s = Text::XML::ToNewAttrText(feature->ws->uri->v));
+	sb.Append(CSTR(" xmlns:"))->Append(ws->name)->AppendUTF8Char('=')->Append(s = Text::XML::ToNewAttrText(feature->ws->uri->ToCString()));
 	s->Release();
 	sb.Append(CSTR(" xmlns:gml=\"http://www.opengis.net/gml\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation="));
 	sb2.ClearStr();
@@ -5016,7 +5016,7 @@ Bool __stdcall Map::WFSHandler::ResponseGML(NN<Net::WebServer::WebRequest> req, 
 	sb3.ClearStr()->Append(ws->name)->AppendUTF8Char(':')->Append(feature->name);
 	Text::TextBinEnc::FormEncoding::FormEncode(sb2, sb3.ToCString());
 	sb2.Append(CSTR(" http://www.opengis.net/wfs http://schemas.opengis.net/wfs/1.0.0/WFS-basic.xsd"));
-	sb.Append(s = Text::XML::ToNewAttrText(sb2.v))->AppendUTF8Char('>');
+	sb.Append(s = Text::XML::ToNewAttrText(sb2.ToCString()))->AppendUTF8Char('>');
 	s->Release();
 	if (!bbox.SetTo(s))
 	{
@@ -5057,7 +5057,7 @@ Bool __stdcall Map::WFSHandler::ResponseGML(NN<Net::WebServer::WebRequest> req, 
 						{
 							sb2.ClearStr();
 							feature->layer->GetString(sb2, nameArr, id, k);
-							sb.Append(s = Text::XML::ToNewXMLText(sb2.v));
+							sb.Append(s = Text::XML::ToNewXMLText(sb2.ToCString()));
 							s->Release();
 						}
 						sb.Append(CSTR("</"))->Append(ws->name)->AppendUTF8Char(':')->Append(colDef->GetColName())->AppendUTF8Char('>');

@@ -4,16 +4,18 @@
 #include "Text/MyStringW.h"
 #include "Text/XML.h"
 
-UIntOS Text::XML::GetXMLTextLen(UnsafeArray<const UTF8Char> text)
+UIntOS Text::XML::GetXMLTextLen(Text::CStringNZ text)
 {
 	UIntOS cnt = 0;
-	UnsafeArray<const UTF8Char> sptr = text;
-	while (true)
+	UnsafeArray<const UTF8Char> sptr = text.v;
+	UIntOS len = text.leng;
+	while (len-- > 0)
 	{
 		switch (*sptr++)
 		{
 		case 0:
-			return cnt;
+			cnt += 4;
+			break;
 		case '&':
 			cnt += 5;
 			break;
@@ -37,6 +39,7 @@ UIntOS Text::XML::GetXMLTextLen(UnsafeArray<const UTF8Char> text)
 			break;
 		}
 	}
+	return cnt;
 }
 
 UIntOS Text::XML::GetXMLTextLen(UnsafeArray<const WChar> text)
@@ -74,15 +77,20 @@ UIntOS Text::XML::GetXMLTextLen(UnsafeArray<const WChar> text)
 	return cnt;
 }
 
-UIntOS Text::XML::GetXMLTextLiteLen(UnsafeArray<const UTF8Char> text)
+UIntOS Text::XML::GetXMLTextLiteLen(Text::CStringNZ text)
 {
 	UIntOS cnt = 0;
-	UnsafeArray<const UTF8Char> sptr = text;
+	UnsafeArray<const UTF8Char> sptr = text.v;
+	UIntOS len = text.leng;
 	UTF8Char c;
-	while ((c = *sptr++) != 0)
+	while (len-- > 0)
 	{
+		c = *sptr++;
 		switch (c)
 		{
+		case 0:
+			cnt += 4;
+			break;
 		case '&':
 			cnt += 5;
 			break;
@@ -126,17 +134,20 @@ UIntOS Text::XML::GetXMLTextLiteLen(UnsafeArray<const WChar> text)
 	return cnt;
 }
 
-UIntOS Text::XML::GetHTMLBodyTextLen(UnsafeArray<const UTF8Char> text)
+UIntOS Text::XML::GetHTMLBodyTextLen(Text::CStringNZ text)
 {
 	UIntOS cnt = 0;
-	UnsafeArray<const UTF8Char> sptr = text;
+	UnsafeArray<const UTF8Char> sptr = text.v;
+	UIntOS len = text.leng;
 	UTF8Char c;
-	while (true)
+	while (len-- > 0)
 	{
-		switch ((c = *sptr++))
+		c = *sptr++;
+		switch (c)
 		{
 		case 0:
-			return cnt;
+			cnt += 4;
+			break;
 		case '&':
 			cnt += 5;
 			break;
@@ -165,19 +176,23 @@ UIntOS Text::XML::GetHTMLBodyTextLen(UnsafeArray<const UTF8Char> text)
 			break;
 		}
 	}
+	return cnt;
 }
 
-UIntOS Text::XML::GetHTMLElementTextLen(UnsafeArray<const UTF8Char> text)
+UIntOS Text::XML::GetHTMLElementTextLen(Text::CStringNZ text)
 {
 	UIntOS cnt = 0;
-	UnsafeArray<const UTF8Char> sptr = text;
+	UnsafeArray<const UTF8Char> sptr = text.v;
+	UIntOS len = text.leng;
 	UTF8Char c;
-	while (true)
+	while (len-- > 0)
 	{
-		switch ((c = *sptr++))
+		c = *sptr++;
+		switch (c)
 		{
 		case 0:
-			return cnt;
+			cnt += 4;
+			break;
 		case '&':
 			cnt += 5;
 			break;
@@ -201,6 +216,7 @@ UIntOS Text::XML::GetHTMLElementTextLen(UnsafeArray<const UTF8Char> text)
 			break;
 		}
 	}
+	return cnt;
 }
 
 UIntOS Text::XML::GetHTMLBodyTextLen(UnsafeArray<const WChar> text)
@@ -292,18 +308,21 @@ Bool Text::XML::WriteUTF8Char(NN<IO::Stream> stm, UTF32Char c)
 	}
 }
 
-UnsafeArray<UTF8Char> Text::XML::ToXMLText(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> text)
+UnsafeArray<UTF8Char> Text::XML::ToXMLText(UnsafeArray<UTF8Char> buff, Text::CStringNZ text)
 {
 	UnsafeArray<UTF8Char> dptr = buff;
-	UnsafeArray<const UTF8Char> sptr = text;
+	UnsafeArray<const UTF8Char> sptr = text.v;
+	UIntOS len = text.leng;
 	UTF8Char c;
-	while (true)
+	while (len-- > 0)
 	{
-		switch ((c = *sptr++))
+		c = *sptr++;
+		switch (c)
 		{
 		case 0:
-			*dptr = 0;
-			return dptr;
+			WriteNUInt32(&dptr[0], ReadNUInt32((const UInt8*)"&#0;"));
+			dptr += 4;
+			break;
 		case '&':
 			WriteNUInt32(&dptr[0], ReadNUInt32((const UInt8*)"&amp"));
 			dptr[4] = ';';
@@ -337,6 +356,7 @@ UnsafeArray<UTF8Char> Text::XML::ToXMLText(UnsafeArray<UTF8Char> buff, UnsafeArr
 			break;
 		}
 	}
+	return dptr;
 }
 
 UnsafeArray<WChar> Text::XML::ToXMLTextW(UnsafeArray<WChar> buff, UnsafeArray<const WChar> text)
@@ -409,18 +429,24 @@ UnsafeArray<WChar> Text::XML::ToXMLTextW(UnsafeArray<WChar> buff, UnsafeArray<co
 	return dptr;
 }
 
-UnsafeArray<UTF8Char> Text::XML::ToXMLTextLite(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> text)
+UnsafeArray<UTF8Char> Text::XML::ToXMLTextLite(UnsafeArray<UTF8Char> buff, Text::CStringNZ text)
 {
 	UnsafeArray<UTF8Char> dptr = buff;
-	UnsafeArray<const UTF8Char> sptr = text;
+	UnsafeArray<const UTF8Char> sptr = text.v;
+	UIntOS len = text.leng;
 	UTF8Char c;
-	while (true)
+	while (len-- > 0)
 	{
-		switch ((c = *sptr++))
+		c = *sptr++;
+		switch (c)
 		{
 		case 0:
-			*dptr = 0;
-			return dptr;
+			dptr[0] = '&';
+			dptr[1] = '#';
+			dptr[2] = '0';
+			dptr[3] = ';';
+			dptr += 4;
+			break;
 		case '&':
 			dptr[0] = '&';
 			dptr[1] = 'a';
@@ -448,6 +474,8 @@ UnsafeArray<UTF8Char> Text::XML::ToXMLTextLite(UnsafeArray<UTF8Char> buff, Unsaf
 			break;
 		}
 	}
+	*dptr = 0;
+	return dptr;
 }
 
 UnsafeArray<WChar> Text::XML::ToXMLTextLite(UnsafeArray<WChar> buff, UnsafeArray<const WChar> text)
@@ -491,18 +519,24 @@ UnsafeArray<WChar> Text::XML::ToXMLTextLite(UnsafeArray<WChar> buff, UnsafeArray
 	return dptr;
 }
 
-UnsafeArray<UTF8Char> Text::XML::ToHTMLBodyText(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> text)
+UnsafeArray<UTF8Char> Text::XML::ToHTMLBodyText(UnsafeArray<UTF8Char> buff, Text::CStringNZ text)
 {
 	UnsafeArray<UTF8Char> dptr = buff;
-	UnsafeArray<const UTF8Char> sptr = text;
+	UnsafeArray<const UTF8Char> sptr = text.v;
+	UIntOS len = text.leng;
 	UTF8Char c;
-	while (true)
+	while (len-- > 0)
 	{
-		switch (c = *sptr++)
+		c = *sptr++;
+		switch (c)
 		{
 		case 0:
-			*dptr = 0;
-			return dptr;
+			dptr[0] = '&';
+			dptr[1] = '#';
+			dptr[2] = '0';
+			dptr[3] = ';';
+			dptr += 4;
+			break;
 		case '&':
 			dptr[0] = '&';
 			dptr[1] = '#';
@@ -560,20 +594,28 @@ UnsafeArray<UTF8Char> Text::XML::ToHTMLBodyText(UnsafeArray<UTF8Char> buff, Unsa
 			break;
 		}
 	}
+	*dptr = 0;
+	return dptr; 
 }
 
-UnsafeArray<UTF8Char> Text::XML::ToHTMLElementText(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> text)
+UnsafeArray<UTF8Char> Text::XML::ToHTMLElementText(UnsafeArray<UTF8Char> buff, Text::CStringNZ text)
 {
 	UnsafeArray<UTF8Char> dptr = buff;
-	UnsafeArray<const UTF8Char> sptr = text;
+	UnsafeArray<const UTF8Char> sptr = text.v;
+	UIntOS len = text.leng;
 	UTF8Char c;
-	while (true)
+	while (len-- > 0)
 	{
-		switch (c = *sptr++)
+		c = *sptr++;
+		switch (c)
 		{
 		case 0:
-			*dptr = 0;
-			return dptr;
+			dptr[0] = '&';
+			dptr[1] = '#';
+			dptr[2] = '0';
+			dptr[3] = ';';
+			dptr += 4;
+			break;
 		case '&':
 			dptr[0] = '&';
 			dptr[1] = '#';
@@ -621,6 +663,8 @@ UnsafeArray<UTF8Char> Text::XML::ToHTMLElementText(UnsafeArray<UTF8Char> buff, U
 			break;
 		}
 	}
+	*dptr = 0;
+	return dptr;
 }
 
 UnsafeArray<WChar> Text::XML::ToHTMLBodyText(UnsafeArray<WChar> buff, UnsafeArray<const WChar> text)
@@ -700,7 +744,7 @@ UnsafeArray<WChar> Text::XML::ToHTMLBodyText(UnsafeArray<WChar> buff, UnsafeArra
 	return dptr;
 }
 
-UnsafeArray<UTF8Char> Text::XML::ToAttrText(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> text)
+UnsafeArray<UTF8Char> Text::XML::ToAttrText(UnsafeArray<UTF8Char> buff, Text::CStringNZ text)
 {
 	*buff++ = '"';
 	buff = ToXMLText(buff, text);
@@ -718,7 +762,7 @@ UnsafeArray<WChar> Text::XML::ToAttrText(UnsafeArray<WChar> buff, UnsafeArray<co
 	return buff;
 }
 
-NN<Text::String> Text::XML::ToNewXMLText(UnsafeArray<const UTF8Char> text)
+NN<Text::String> Text::XML::ToNewXMLText(Text::CStringNZ text)
 {
 	UIntOS cnt = GetXMLTextLen(text);
 	NN<Text::String> s = Text::String::New(cnt);
@@ -734,7 +778,7 @@ UnsafeArray<const WChar> Text::XML::ToNewXMLTextW(UnsafeArray<const WChar> text)
 	return dptr;
 }
 
-NN<Text::String> Text::XML::ToNewXMLTextLite(UnsafeArray<const UTF8Char> text)
+NN<Text::String> Text::XML::ToNewXMLTextLite(Text::CStringNZ text)
 {
 	UIntOS cnt = GetXMLTextLiteLen(text);
 	NN<Text::String> s = Text::String::New(cnt);
@@ -750,7 +794,7 @@ UnsafeArray<const WChar> Text::XML::ToNewXMLTextLite(UnsafeArray<const WChar> te
 	return dptr;
 }
 
-NN<Text::String> Text::XML::ToNewHTMLBodyText(UnsafeArray<const UTF8Char> text)
+NN<Text::String> Text::XML::ToNewHTMLBodyText(Text::CStringNZ text)
 {
 	UIntOS cnt = GetHTMLBodyTextLen(text);
 	NN<Text::String> s = Text::String::New(cnt);
@@ -758,7 +802,7 @@ NN<Text::String> Text::XML::ToNewHTMLBodyText(UnsafeArray<const UTF8Char> text)
 	return s;
 }
 
-NN<Text::String> Text::XML::ToNewHTMLElementText(UnsafeArray<const UTF8Char> text)
+NN<Text::String> Text::XML::ToNewHTMLElementText(Text::CStringNZ text)
 {
 	UIntOS cnt = GetHTMLElementTextLen(text);
 	NN<Text::String> s = Text::String::New(cnt);
@@ -774,15 +818,10 @@ UnsafeArray<const WChar> Text::XML::ToNewHTMLBodyTextW(UnsafeArray<const WChar> 
 	return dptr;
 }
 
-NN<Text::String> Text::XML::ToNewAttrText(UnsafeArrayOpt<UTF8Char> text)
-{
-	return ToNewAttrText(UnsafeArrayOpt<const UTF8Char>(text));
-}
-
-NN<Text::String> Text::XML::ToNewAttrText(UnsafeArrayOpt<const UTF8Char> text)
+NN<Text::String> Text::XML::ToNewAttrText(Text::CStringOptNZ text)
 {
 	NN<Text::String> s;
-	UnsafeArray<const UTF8Char> nntext;
+	Text::CStringNZ nntext;
 	UnsafeArray<UTF8Char> buff;
 	if (!text.SetTo(nntext))
 	{

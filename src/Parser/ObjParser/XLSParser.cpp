@@ -247,7 +247,7 @@ Bool Parser::ObjParser::XLSParser::ParseWorkbook(NN<IO::StreamData> fd, UInt64 o
 			case 0x5c: //WRITEACCESS
 				sb.ClearStr();
 				ReadUString(&readBuff[i + 4], sb);
-				wb->SetAuthor(sb.ToString());
+				wb->SetAuthor(sb.ToCString());
 				break;
 			case 0x85: //BOUNDSHEET
 				{

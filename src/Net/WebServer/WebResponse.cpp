@@ -64,7 +64,7 @@ Bool Net::WebServer::WebResponse::VirtualRedirectURL(NN<Net::WebServer::WebReque
 	"<script type=\"text/javascript\">\r\n"
 	"function afterLoad(){\r\n"
 	"	document.location.replace("));
-	NN<Text::String> s = Text::JSText::ToNewJSText(url.v);
+	NN<Text::String> s = Text::JSText::ToNewJSText(url);
 	sb.Append(s);
 	s->Release();
 	sb.AppendC(UTF8STRC(");\r\n"

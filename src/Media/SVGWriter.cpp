@@ -354,7 +354,7 @@ Bool Media::SVGWriter::DrawString(Math::Coord2DDbl tl, NN<Text::String> str, NN<
 	SVGCore::WriteAttrFont(this->sb, NN<SVGFont>::ConvertFrom(f));
 	SVGCore::WriteAttrBrush(this->sb, b);
 	this->sb.AppendC(UTF8STRC(" >"));
-	NN<Text::String> s = Text::XML::ToNewXMLText(str->v);
+	NN<Text::String> s = Text::XML::ToNewXMLText(str->ToCString());
 	this->sb.Append(s);
 	s->Release();
 	this->sb.AppendC(UTF8STRC("</text>\n"));
@@ -372,7 +372,7 @@ Bool Media::SVGWriter::DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<D
 	SVGCore::WriteAttrFont(this->sb, NN<SVGFont>::ConvertFrom(f));
 	SVGCore::WriteAttrBrush(this->sb, b);
 	this->sb.AppendC(UTF8STRC(" >"));
-	NN<Text::String> s = Text::XML::ToNewXMLText(str.v);
+	NN<Text::String> s = Text::XML::ToNewXMLText(str);
 	this->sb.Append(s);
 	s->Release();
 	this->sb.AppendC(UTF8STRC("</text>\n"));
@@ -403,7 +403,7 @@ Bool Media::SVGWriter::DrawStringRot(Math::Coord2DDbl center, Text::CStringNZ st
 	this->sb.AppendDouble(center.y);
 	this->sb.AppendUTF8Char('\"');
 	this->sb.AppendC(UTF8STRC(" >"));
-	NN<Text::String> s = Text::XML::ToNewXMLText(str.v);
+	NN<Text::String> s = Text::XML::ToNewXMLText(str);
 	this->sb.Append(s);
 	s->Release();
 	this->sb.AppendC(UTF8STRC("</text>\n"));

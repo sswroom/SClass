@@ -140,7 +140,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	i = sb.LastIndexOf('.');
 	if (i != INVALID_INDEX)
 		sb.TrimToLength(i);
-	s = Text::XML::ToNewXMLText(sb.ToString());
+	s = Text::XML::ToNewXMLText(sb.ToCString());
 	sptr = Text::StrConcatC(sptr, UTF8STRC("<name>"));
 	sptr = s->ConcatTo(sptr);
 	sptr = Text::StrConcatC(sptr, UTF8STRC("</name>"));
@@ -221,7 +221,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 
 					sptr = Text::StrConcatC(sbuff2, UTF8STRC("<Placemark>"));
 					sptr = Text::StrConcatC(sptr, UTF8STRC("<name>"));
-					sptr = Text::XML::ToXMLText(sptr, sb.v);
+					sptr = Text::XML::ToXMLText(sptr, sb.ToCString());
 					sptr = Text::StrConcatC(sptr, UTF8STRC("</name>"));
 					sptr = Text::StrConcatC(sptr, UTF8STRC("<Point><coordinates>"));
 					sptr = Text::StrDouble(sptr, coord.x);
@@ -243,7 +243,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 						sb.AppendI64(currId);
 					}
 
-					sptr = Text::XML::ToXMLText(sbuff2, sb.v);
+					sptr = Text::XML::ToXMLText(sbuff2, sb.ToCString());
 					sb.ClearStr();
 					sb.AppendC(UTF8STRC("<Placemark><name>"));
 					sb.AppendP(sbuff2, sptr);
@@ -347,7 +347,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 						sb.AppendI64(currId);
 					}
 
-					sptr = Text::XML::ToXMLText(sbuff2, sb.v);
+					sptr = Text::XML::ToXMLText(sbuff2, sb.ToCString());
 					sb.ClearStr();
 					sb.AppendC(UTF8STRC("<Placemark><name>"));
 					sb.AppendP(sbuff2, sptr);
@@ -456,7 +456,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 						sb.AppendI64(currId);
 					}
 
-					sptr = Text::XML::ToXMLText(sbuff2, sb.v);
+					sptr = Text::XML::ToXMLText(sbuff2, sb.ToCString());
 					sb.ClearStr();
 					sb.AppendC(UTF8STRC("<Placemark>"));
 					sb.AppendC(UTF8STRC("<name>"));
@@ -534,7 +534,7 @@ Bool Exporter::KMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 					Math::RectAreaDbl bounds;
 					Int64 timeStart;
 					Int64 timeEnd;
-					sptr = Text::XML::ToXMLText(sbuff2, sb.v);
+					sptr = Text::XML::ToXMLText(sbuff2, sb.ToCString());
 					if (img->IsScnCoord())
 					{
 						sb.ClearStr();

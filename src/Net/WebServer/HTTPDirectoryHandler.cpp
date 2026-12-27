@@ -180,8 +180,8 @@ void Net::WebServer::HTTPDirectoryHandler::ResponsePackageFile(NN<Net::WebServer
 	NN<Text::String> s;
 
 	sbOut.AppendNE(UTF8STRC("<html><head><title>Index of "));
-	Text::TextBinEnc::URIEncoding::URIDecode(sbuff, sptr);
-	s = Text::XML::ToNewHTMLElementText(sbuff);
+	sptr = Text::TextBinEnc::URIEncoding::URIDecode(sbuff, sptr);
+	s = Text::XML::ToNewHTMLElementText(CSTRZP(sbuff, sptr));
 	sbOut.Append(s);
 	sbOut.AppendNE(UTF8STRC("</title></head>\r\n<body>\r\n"));
 	sbOut.AppendNE(UTF8STRC("<h2>Index Of "));
@@ -222,7 +222,7 @@ void Net::WebServer::HTTPDirectoryHandler::ResponsePackageFile(NN<Net::WebServer
 				sbOut.AppendNE(UTF8STRC("/"));
 			}
 			sbOut.AppendNE(UTF8STRC("\">"));
-			sptr2 = Text::XML::ToXMLText(sbuff2, sbuff);
+			sptr2 = Text::XML::ToXMLText(sbuff2, CSTRZP(sbuff, sptr));
 			sbOut.AppendNE(sbuff2, (UIntOS)(sptr2 - sbuff2));
 			sbOut.AppendNE(UTF8STRC("</a></td><td>"));
 			if (pot == IO::PackageFile::PackObjectType::PackageFileType)
@@ -907,8 +907,8 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 				NN<Text::String> s;
 				NN<Text::String> s2;
 				sbOut.AppendNE(UTF8STRC("<html><head><title>Index of "));
-				Text::TextBinEnc::URIEncoding::URIDecode(sbuff, sb2.ToString());
-				s = Text::XML::ToNewHTMLElementText(sbuff);
+				sptr = Text::TextBinEnc::URIEncoding::URIDecode(sbuff, sb2.ToCString());
+				s = Text::XML::ToNewHTMLElementText(CSTRZP(sbuff, sptr));
 				sbOut.Append(s);
 				sbOut.AppendNE(UTF8STRC("</title><script type=\"application/javascript\">\r\n"
 							    		"async function submitFile() {\r\n"
@@ -950,7 +950,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 				}
 				if (this->allowUpload)
 				{
-					s = Text::XML::ToNewAttrText(sb2.ToString());
+					s = Text::XML::ToNewAttrText(sb2.ToCString());
 					sbOut.AppendNE(UTF8STRC("<form name=\"upload\" method=\"POST\" action="));
 					sbOut.Append(s);
 					sbOut.AppendNE(UTF8STRC(" enctype=\"multipart/form-data\">"));
@@ -965,14 +965,14 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 				Text::StringBuilderUTF8 sb3;
 				sb3.AppendNE(sb2.ToString(), sb2.GetLength());
 				sb3.AppendC(UTF8STRC("?sort=1"));
-				s = Text::XML::ToNewAttrText(sb3.ToString());
+				s = Text::XML::ToNewAttrText(sb3.ToCString());
 				sbOut.AppendNE(UTF8STRC("<table><tr><th><a href="));
 				sbOut.Append(s);
 				s->Release();
 				sbOut.AppendNE(UTF8STRC(">Name</a></th><th>MIME</th><th><a href="));
 				sb3.ClearStr();
 				sb3.AppendC2(sb2.ToString(), sb2.GetLength(), UTF8STRC("?sort=2"));
-				s = Text::XML::ToNewAttrText(sb3.ToString());
+				s = Text::XML::ToNewAttrText(sb3.ToCString());
 				sbOut.Append(s);
 				s->Release();
 				sbOut.AppendNE(UTF8STRC(">File Size</a></th>"));
@@ -981,7 +981,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 					sbOut.AppendNE(UTF8STRC("<th><a href="));
 					sb3.ClearStr();
 					sb3.AppendC2(sb2.ToString(), sb2.GetLength(), UTF8STRC("?sort=3"));
-					s = Text::XML::ToNewAttrText(sb3.ToString());
+					s = Text::XML::ToNewAttrText(sb3.ToCString());
 					sbOut.Append(s);
 					s->Release();
 					sbOut.AppendNE(UTF8STRC(">Download Count</a></th>"));
@@ -1008,7 +1008,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 							sbOut.AppendNE(sbuff2, (UIntOS)(sptr2 - sbuff2));
 							sbOut.AppendUTF8Char('/');
 							sbOut.AppendNE(UTF8STRC("\">"));
-							sptr2 = Text::XML::ToXMLText(sbuff2, package->fileName->v);
+							sptr2 = Text::XML::ToXMLText(sbuff2, package->fileName->ToCString());
 							sbOut.AppendNE2(sbuff2, (UIntOS)(sptr2 - sbuff2), UTF8STRC("</a></td><td>"));
 							sbOut.AppendNE2(UTF8STRC("Directory"), UTF8STRC("</td><td>"));
 							sbOut.AppendUTF8Char('-');
@@ -1086,7 +1086,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 								{
 									sbOut.AppendNE(UTF8STRC("<font color=\"#ff0000\">"));
 								}
-								sptr4 = Text::XML::ToXMLText(sbuff2, sptr2);
+								sptr4 = Text::XML::ToXMLText(sbuff2, CSTRZP(sptr2, sptr3));
 								sbOut.AppendNE(sbuff2, (UIntOS)(sptr4 - sbuff2));
 								if (cnt > 0)
 								{
@@ -1186,7 +1186,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 							{
 								sbOut.AppendNE(UTF8STRC("<font color=\"#ff0000\">"));
 							}
-							sptr3 = Text::XML::ToXMLText(sbuff2, ent->fileName->v);
+							sptr3 = Text::XML::ToXMLText(sbuff2, ent->fileName->ToCString());
 							sbOut.AppendNE(sbuff2, (UIntOS)(sptr3 - sbuff2));
 							if (ent->cnt > 0)
 							{

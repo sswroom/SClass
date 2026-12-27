@@ -4,12 +4,15 @@
 #include "Text/JSText.h"
 #include "Text/MyStringW.h"
 
-UnsafeArray<UTF8Char> Text::JSText::ToJSText(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> s)
+UnsafeArray<UTF8Char> Text::JSText::ToJSText(UnsafeArray<UTF8Char> buff, Text::CStringNZ s)
 {
 	UTF8Char c;
+	UnsafeArray<const UTF8Char> sptr = s.v;
+	UIntOS len = s.leng;
 	*buff++ = '\'';
-	while ((c = *s++) != 0)
+	while (len-- > 0)
 	{
+		c = *sptr++;
 		switch (c)
 		{
 		case '\\':
@@ -218,31 +221,33 @@ UnsafeArray<WChar> Text::JSText::ToJSTextDQuoteW(UnsafeArray<WChar> buff, Unsafe
 
 NN<Text::String> Text::JSText::ToNewJSText(Optional<Text::String> s)
 {
-	return ToNewJSText(OPTSTR_CSTR(s).v);
+	return ToNewJSText(OPTSTR_CSTR(s));
 }
 
 NN<Text::String> Text::JSText::ToNewJSText(NN<Text::String> s)
 {
-	return ToNewJSText(UnsafeArray<const UTF8Char>(s->v));
+	return ToNewJSText(s->ToCString());
 }
 
-NN<Text::String> Text::JSText::ToNewJSText(UnsafeArrayOpt<const UTF8Char> s)
+NN<Text::String> Text::JSText::ToNewJSText(Text::CStringOptNZ s)
 {
-	UnsafeArray<const UTF8Char> srcPtr;
-	if (!s.SetTo(srcPtr))
+	Text::CStringNZ nns;
+	if (!s.SetTo(nns))
 	{
 		return Text::String::New(UTF8STRC("null"));
 	}
-	return ToNewJSText(srcPtr);
+	return ToNewJSText(nns);
 }
-NN<Text::String> Text::JSText::ToNewJSText(UnsafeArray<const UTF8Char> srcPtr)
+NN<Text::String> Text::JSText::ToNewJSText(Text::CStringNZ srcPtr)
 {
-	UnsafeArray<const UTF8Char> nns = srcPtr;
+	UnsafeArray<const UTF8Char> nns = srcPtr.v;
+	UIntOS len = srcPtr.leng;
 	UTF8Char c;
 	UIntOS chCnt;
 	chCnt = 2;
-	while ((c = *srcPtr++) != 0)
+	while (len-- > 0)
 	{
+		c = *nns++;
 		switch(c)
 		{
 		case '\\':
@@ -265,7 +270,7 @@ NN<Text::String> Text::JSText::ToNewJSText(UnsafeArray<const UTF8Char> srcPtr)
 		}
 	}
 	NN<Text::String> retS = Text::String::New(chCnt);
-	ToJSText(retS->v, nns);
+	ToJSText(retS->v, srcPtr);
 	return retS;
 }
 

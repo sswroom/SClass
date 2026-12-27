@@ -3,14 +3,14 @@
 #include "Text/MyString.h"
 #include "Text/Doc/DocLink.h"
 
-Text::Doc::DocLink::DocLink(UnsafeArray<const UTF8Char> url)
+Text::Doc::DocLink::DocLink(Text::CStringNZ url)
 {
-	this->url = Text::StrCopyNew(url);
+	this->url = Text::String::New(url);
 }
 
 Text::Doc::DocLink::~DocLink()
 {
-	Text::StrDelNew(this->url);
+	this->url->Release();
 }
 
 Text::Doc::DocItem::DocItemType Text::Doc::DocLink::GetItemType()
@@ -28,7 +28,7 @@ UIntOS Text::Doc::DocLink::Add(NN<Text::Doc::DocItem> item)
 	return this->items.Add(item);
 }
 
-UnsafeArray<const UTF8Char> Text::Doc::DocLink::GetLink()
+NN<Text::String> Text::Doc::DocLink::GetLink()
 {
 	return this->url;
 }

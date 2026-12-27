@@ -18,7 +18,7 @@ namespace SSWR
 			struct ServerInfo
 			{
 				Int32 serverId;
-				UnsafeArray<const UTF8Char> serverName;
+				NN<Text::String> serverName;
 				Optional<Net::TCPClient> cli;
 				Bool isLocal;
 				Sync::Mutex mut;

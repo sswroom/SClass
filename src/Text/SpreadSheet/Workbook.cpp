@@ -40,9 +40,9 @@ Text::SpreadSheet::Workbook::~Workbook()
 	this->sheets.DeleteAll();
 	this->styles.DeleteAll();
 	this->fonts.DeleteAll();
-	SDEL_TEXT(this->author);
-	SDEL_TEXT(this->lastAuthor);
-	SDEL_TEXT(this->company);
+	OPTSTR_DEL(this->author);
+	OPTSTR_DEL(this->lastAuthor);
+	OPTSTR_DEL(this->company);
 	this->createTime.Delete();
 	this->modifyTime.Delete();
 }
@@ -58,9 +58,9 @@ NN<Text::SpreadSheet::Workbook> Text::SpreadSheet::Workbook::Clone() const
 	UIntOS j;
 	NN<Text::SpreadSheet::Workbook> newWB;
 	NEW_CLASSNN(newWB, Text::SpreadSheet::Workbook());
-	newWB->author = Text::StrSCopyNew(this->author);
-	newWB->lastAuthor = Text::StrSCopyNew(this->lastAuthor);
-	newWB->company = Text::StrSCopyNew(this->company);
+	newWB->author = Text::String::CopyOrNull(this->author);
+	newWB->lastAuthor = Text::String::CopyOrNull(this->lastAuthor);
+	newWB->company = Text::String::CopyOrNull(this->company);
 	NN<Data::DateTime> dt;
 	if (this->createTime.SetTo(dt))
 	{
@@ -108,55 +108,22 @@ void Text::SpreadSheet::Workbook::AddDefaultStyles()
 	}
 }
 
-void Text::SpreadSheet::Workbook::SetAuthor(UnsafeArrayOpt<const UTF8Char> author)
+void Text::SpreadSheet::Workbook::SetAuthor(Text::CStringOptNZ author)
 {
-	UnsafeArray<const UTF8Char> nns;
-	if (this->author.SetTo(nns))
-	{
-		Text::StrDelNew(nns);
-	}
-	if (author.SetTo(nns))
-	{
-		this->author = Text::StrCopyNew(nns);
-	}
-	else
-	{
-		this->author = nullptr;
-	}
+	OPTSTR_DEL(this->author);
+	this->author = Text::String::NewOrNull(author);
 }
 
-void Text::SpreadSheet::Workbook::SetLastAuthor(UnsafeArrayOpt<const UTF8Char> lastAuthor)
+void Text::SpreadSheet::Workbook::SetLastAuthor(Text::CStringOptNZ lastAuthor)
 {
-	UnsafeArray<const UTF8Char> nns;
-	if (this->lastAuthor.SetTo(nns))
-	{
-		Text::StrDelNew(nns);
-	}
-	if (lastAuthor.SetTo(nns))
-	{
-		this->lastAuthor = Text::StrCopyNew(nns);
-	}
-	else
-	{
-		this->lastAuthor = nullptr;
-	}
+	OPTSTR_DEL(this->lastAuthor);
+	this->lastAuthor = Text::String::NewOrNull(lastAuthor);
 }
 
-void Text::SpreadSheet::Workbook::SetCompany(UnsafeArrayOpt<const UTF8Char> company)
+void Text::SpreadSheet::Workbook::SetCompany(Text::CStringOptNZ company)
 {
-	UnsafeArray<const UTF8Char> nns;
-	if (this->company.SetTo(nns))
-	{
-		Text::StrDelNew(nns);
-	}
-	if (company.SetTo(nns))
-	{
-		this->company = Text::StrCopyNew(nns);
-	}
-	else
-	{
-		this->company = nullptr;
-	}
+	OPTSTR_DEL(this->company);
+	this->company = Text::String::NewOrNull(company);
 }
 
 void Text::SpreadSheet::Workbook::SetCreateTime(Optional<Data::DateTime> createTime)
@@ -225,17 +192,17 @@ void Text::SpreadSheet::Workbook::SetVersion(Double version)
 	this->version = version;
 }
 
-UnsafeArrayOpt<const UTF8Char> Text::SpreadSheet::Workbook::GetAuthor() const
+Optional<Text::String> Text::SpreadSheet::Workbook::GetAuthor() const
 {
 	return this->author;
 }
 
-UnsafeArrayOpt<const UTF8Char> Text::SpreadSheet::Workbook::GetLastAuthor() const
+Optional<Text::String> Text::SpreadSheet::Workbook::GetLastAuthor() const
 {
 	return this->lastAuthor;
 }
 
-UnsafeArrayOpt<const UTF8Char> Text::SpreadSheet::Workbook::GetCompany() const
+Optional<Text::String> Text::SpreadSheet::Workbook::GetCompany() const
 {
 	return this->company;
 }

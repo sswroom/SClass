@@ -55,7 +55,7 @@ SSWR::AVIRead::MIMEViewer::AVIRMIMEXMLViewer::AVIRMIMEXMLViewer(NN<SSWR::AVIRead
 				{
 					sbCont.AppendUTF8Char('=');
 					sbCont.AppendUTF8Char('"');
-					s = Text::XML::ToNewAttrText(s->v);
+					s = Text::XML::ToNewAttrText(s->ToCString());
 					sbCont.Append(s);
 					s->Release();
 					sbCont.AppendUTF8Char('"');
@@ -89,7 +89,7 @@ SSWR::AVIRead::MIMEViewer::AVIRMIMEXMLViewer::AVIRMIMEXMLViewer(NN<SSWR::AVIRead
 			sb.TrimWSCRLF();
 			if (sb.GetLength() > 0)
 			{
-				s = Text::XML::ToNewXMLText(sb.ToString());
+				s = Text::XML::ToNewXMLText(sb.ToCString());
 				sbCont.Append(s);
 				s->Release();
 				if (sbPath.GetLength() == 0)
@@ -124,7 +124,7 @@ SSWR::AVIRead::MIMEViewer::AVIRMIMEXMLViewer::AVIRMIMEXMLViewer(NN<SSWR::AVIRead
 				if (attr->value.SetTo(s))
 				{
 					sbCont.AppendUTF8Char('=');
-					s = Text::XML::ToNewAttrText(s->v);
+					s = Text::XML::ToNewAttrText(s->ToCString());
 					sbCont.Append(s);
 					s->Release();
 				}

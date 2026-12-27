@@ -105,7 +105,7 @@ Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebReq
 							if (k > 0) sb.AppendC(UTF8STRC("<br/>"));
 							if (layer->GetColumnName(sbuff, k).SetTo(sptr))
 							{
-								s = Text::XML::ToNewHTMLBodyText(sbuff);
+								s = Text::XML::ToNewHTMLBodyText(CSTRZP(sbuff, sptr));
 								sb.Append(s);
 								s->Release();
 							}
@@ -113,7 +113,7 @@ Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebReq
 							sbTmp.ClearStr();
 							if (layer->GetString(sbTmp, nameArr, objId, k))
 							{
-								s = Text::XML::ToNewHTMLBodyText(sbTmp.v);
+								s = Text::XML::ToNewHTMLBodyText(sbTmp.ToCString());
 								sb.Append(s);
 								s->Release();
 							}

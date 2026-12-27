@@ -47,7 +47,7 @@ Text::SpreadSheet::CellStyle::CellStyle(UIntOS index)
 
 Text::SpreadSheet::CellStyle::~CellStyle()
 {
-	SDEL_TEXT(this->id);
+	OPTSTR_DEL(this->id);
 	OPTSTR_DEL(this->dataFormat);
 }
 
@@ -55,7 +55,7 @@ NN<Text::SpreadSheet::CellStyle> Text::SpreadSheet::CellStyle::Clone() const
 {
 	NN<Text::SpreadSheet::CellStyle> style;
 	NEW_CLASSNN(style, Text::SpreadSheet::CellStyle(this->index));
-	style->id = Text::StrSCopyNew(this->id);
+	style->id = Text::String::CopyOrNull(this->id);
 	style->halign = this->halign;
 	style->valign = this->valign;
 	style->wordWrap = this->wordWrap;
@@ -74,8 +74,8 @@ NN<Text::SpreadSheet::CellStyle> Text::SpreadSheet::CellStyle::Clone() const
 void Text::SpreadSheet::CellStyle::CopyFrom(NN<CellStyle> style)
 {
 	this->index = style->index;
-	SDEL_TEXT(this->id);
-	this->id = Text::StrSCopyNew(style->id);
+	OPTSTR_DEL(this->id);
+	this->id = Text::String::CopyOrNull(style->id);
 	this->halign = style->halign;
 	this->valign = style->valign;
 	this->wordWrap = style->wordWrap;
@@ -142,13 +142,13 @@ NN<Text::SpreadSheet::CellStyle> Text::SpreadSheet::CellStyle::SetIndex(UIntOS i
 	return *this;
 }
 
-NN<Text::SpreadSheet::CellStyle> Text::SpreadSheet::CellStyle::SetID(UnsafeArrayOpt<const UTF8Char> id)
+NN<Text::SpreadSheet::CellStyle> Text::SpreadSheet::CellStyle::SetID(Text::CStringOptNZ id)
 {
-	UnsafeArray<const UTF8Char> nnid;
+	Text::CStringNZ nnid;
 	if (!id.SetTo(nnid))
 		return *this;
-	SDEL_TEXT(this->id)
-	this->id = Text::StrCopyNew(nnid);
+	OPTSTR_DEL(this->id);
+	this->id = Text::String::New(nnid);
 	return *this;
 }
 
@@ -226,7 +226,7 @@ UIntOS Text::SpreadSheet::CellStyle::GetIndex() const
 	return this->index;
 }
 
-UnsafeArrayOpt<const UTF8Char> Text::SpreadSheet::CellStyle::GetID() const
+Optional<Text::String> Text::SpreadSheet::CellStyle::GetID() const
 {
 	return this->id;
 }

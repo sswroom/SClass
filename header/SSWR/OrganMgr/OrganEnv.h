@@ -342,10 +342,10 @@ namespace SSWR
 			virtual NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganSpecies>>> GetSpeciesTree() = 0;
 			void FreeSpeciesTree(NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganSpecies>>> spTree);
 
-			void ExportBeginPage(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> title);
+			void ExportBeginPage(NN<IO::Writer> writer, Text::CStringNZ title);
 			void ExportEndPage(NN<IO::Writer> writer);
-			void ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganGroup>>> grpTree, NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganSpecies>>> spTree, UnsafeArray<const UTF8Char> backURL, UnsafeArray<UTF8Char> fullPath, UnsafeArray<UTF8Char> pathAppend, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, UIntOS *photoCnt, UIntOS *speciesCnt, UIntOS *phSpeciesCnt);
-			Bool ExportSpecies(NN<OrganSpecies> sp, UnsafeArray<const UTF8Char> backURL, UnsafeArray<UTF8Char> fullPath, UnsafeArray<UTF8Char> pathAppend, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, OutParam<UIntOS> photoCnt, OutParam<Bool> hasMyPhoto);////////////////////
+			void ExportGroup(NN<OrganGroup> grp, NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganGroup>>> grpTree, NN<Data::FastMapNN<Int32, Data::ArrayListNN<OrganSpecies>>> spTree, Text::CStringNZ backURL, UnsafeArray<UTF8Char> fullPath, UnsafeArray<UTF8Char> pathAppend, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, UIntOS *photoCnt, UIntOS *speciesCnt, UIntOS *phSpeciesCnt);
+			Bool ExportSpecies(NN<OrganSpecies> sp, Text::CStringNZ backURL, UnsafeArray<UTF8Char> fullPath, UnsafeArray<UTF8Char> pathAppend, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, OutParam<UIntOS> photoCnt, OutParam<Bool> hasMyPhoto);////////////////////
 		public:
 			virtual void Test() = 0;
 

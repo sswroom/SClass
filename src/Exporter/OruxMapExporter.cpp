@@ -120,7 +120,7 @@ Bool Exporter::OruxMapExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CSt
 	if (ttype == Map::TileMap::TileType::OSMLOCAL)
 	{
 		NN<DB::SQLiteFile> db;
-		s = Text::XML::ToNewXMLText(fileName2);
+		s = Text::XML::ToNewXMLText(CSTRZP(fileName2, sptr));
 		succ = false;
 
 		sptr = fileName.ConcatTo(u8fileName);

@@ -56,7 +56,7 @@ Bool Net::WSDiscoveryClient::Probe(Text::CStringNN type, Text::CStringNN ns, Tex
 	sb.Append(CSTR(" xmlns:"));
 	sb.Append(nsName);
 	sb.Append(CSTR("="));
-	s = Text::XML::ToNewAttrText(ns.v);
+	s = Text::XML::ToNewAttrText(ns);
 	sb.Append(s);
 	s->Release();
 	sb.AppendUTF8Char('>');

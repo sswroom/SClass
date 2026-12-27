@@ -45,7 +45,7 @@ Bool Text::XMLAttrib::ToString(NN<Text::StringBuilderUTF8> sb) const
 		}
 		else
 		{
-			NN<Text::String> s = Text::XML::ToNewAttrText(UnsafeArray<const UTF8Char>(nns->v));
+			NN<Text::String> s = Text::XML::ToNewAttrText(nns->ToCString());
 			sb->Append(s);
 			s->Release();
 		}

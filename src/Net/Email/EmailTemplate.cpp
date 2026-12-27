@@ -62,14 +62,14 @@ Bool Net::Email::EmailTemplate::ParseTemplate(NN<Text::StringBuilderUTF8> sbOut,
 			{
 				if (tpl.v[i] == '@')
 				{
-					param = Text::XML::ToNewXMLText(sbParam.v);
+					param = Text::XML::ToNewXMLText(sbParam.ToCString());
 					sbParam.ClearStr();
 					sbParam.Append(param);
 					param->Release();
 				}
 				else if (tpl.v[i] == '#')
 				{
-					param = Text::XML::ToNewHTMLBodyText(sbParam.v);
+					param = Text::XML::ToNewHTMLBodyText(sbParam.ToCString());
 					sbParam.ClearStr();
 					sbParam.Append(param);
 					param->Release();

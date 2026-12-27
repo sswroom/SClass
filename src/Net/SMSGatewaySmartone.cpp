@@ -44,10 +44,10 @@ Bool Net::SMSGatewaySmartone::SendSMS(Text::CStringNN targetNum, Text::CStringNN
 	url.Append(CSTR("https://"))->Append(this->fqdn)->Append(CSTR("/appprod/servlet/nGenSendSM"));
 
 	data.Append(CSTR("<Request>\r\n"));
-	s = Text::XML::ToNewXMLText(this->accountId->v);
+	s = Text::XML::ToNewXMLText(this->accountId->ToCString());
 	data.Append(CSTR("<acc>"))->Append(s)->Append(CSTR("</acc>\r\n"));
 	s->Release();
-	s = Text::XML::ToNewXMLText(this->password->v);
+	s = Text::XML::ToNewXMLText(this->password->ToCString());
 	data.Append(CSTR("<pwd>"))->Append(s)->Append(CSTR("</pwd>\r\n"));
 	s->Release();
 	if (targetNum.StartsWith(CSTR("+852")))
@@ -59,7 +59,7 @@ Bool Net::SMSGatewaySmartone::SendSMS(Text::CStringNN targetNum, Text::CStringNN
 		data.Append(CSTR("<msisdn>"))->Append(targetNum)->Append(CSTR("</msisdn>\r\n"));
 	}
 	data.Append(CSTR("<suffix>0</suffix>\r\n"));
-	s = Text::XML::ToNewXMLText(msg.v);
+	s = Text::XML::ToNewXMLText(msg);
 	data.Append(CSTR("<msg>"))->Append(s)->Append(CSTR("</msg>\r\n"));
 	s->Release();
 	data.Append(CSTR("<req_sms_status>n</req_sms_status>\r\n"));

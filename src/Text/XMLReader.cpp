@@ -1850,7 +1850,7 @@ Bool Text::XMLReader::ToString(NN<Text::StringBuilderUTF8> sb) const
 		}
 		else if (this->mode == Text::XMLReader::PM_XML && this->nodeText.SetTo(s))
 		{
-			s = Text::XML::ToNewXMLText(s->v);
+			s = Text::XML::ToNewXMLText(s->ToCString());
 			sb->Append(s);
 			s->Release();
 		}

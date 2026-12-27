@@ -242,7 +242,7 @@ Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Te
 	sptr = lineBuff1;
 	if ((i = Text::StrLastIndexOfCharC(sptr, (UIntOS)(sptr2 - sptr), '\\')) != INVALID_INDEX)
 		sptr = &sptr[i + 1];
-	sptr2 = Text::XML::ToXMLText(lineBuff2, sptr);
+	sptr2 = Text::XML::ToXMLText(lineBuff2, CSTRZP(sptr, sptr2));
 	writer.WriteLine(CSTRZP(lineBuff2, sptr2));
 	writer.WriteLine(CSTR("</title>"));
 	sptr = Text::StrConcatC(Text::EncodingFactory::GetInternetName(Text::StrConcatC(lineBuff1, UTF8STRC("<meta http-equiv=\"Content-Type\" content=\"text/html; charset=")), codePage), UTF8STRC("\">"));
@@ -252,7 +252,7 @@ Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Te
 	sptr = lineBuff2;
 	if ((i = Text::StrLastIndexOfCharC(sptr, (UIntOS)(sptr2 - sptr), '\\')) != INVALID_INDEX)
 		sptr = &sptr[i + 1];
-	sptr = Text::XML::ToXMLText(Text::StrConcatC(lineBuff1, UTF8STRC("<body><h1>")), sptr);
+	sptr = Text::XML::ToXMLText(Text::StrConcatC(lineBuff1, UTF8STRC("<body><h1>")), CSTRZP(sptr, sptr2));
 	writer.WriteLine(CSTRZP(lineBuff1, sptr));
 	writer.WriteLine(CSTR("</h1>"));
 	writer.WriteLine(CSTR("<table border=1 cellspacing=1 cellpadding=0><tr>"));
@@ -263,9 +263,9 @@ Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Te
 	while (i < colCnt)
 	{
 		sptr = Text::StrConcatC(sptr, UTF8STRC("<th>"));
-		if (r->GetName(i, lineBuff1).NotNull())
+		if (r->GetName(i, lineBuff1).SetTo(sptr2))
 		{
-			sptr = Text::XML::ToXMLText(sptr, lineBuff1);
+			sptr = Text::XML::ToXMLText(sptr, CSTRZP(lineBuff1, sptr2));
 		}
 		sptr = Text::StrConcatC(sptr, UTF8STRC("</th>"));
 		i++;
@@ -282,9 +282,9 @@ Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Te
 		while (i < colCnt)
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC("<td>"));
-			if (r->GetStr(i, lineBuff1, 65536).NotNull())
+			if (r->GetStr(i, lineBuff1, 65536).SetTo(sptr2))
 			{
-				sptr = Text::XML::ToXMLText(sptr, lineBuff1);
+				sptr = Text::XML::ToXMLText(sptr, CSTRZP(lineBuff1, sptr2));
 			}
 			sptr = Text::StrConcatC(sptr, UTF8STRC("</td>"));
 			i++;
@@ -338,8 +338,8 @@ Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, T
 		i = 0;
 		while (i < colCnt)
 		{
-			r->GetName(i, lineBuff1);
-			sptr2 = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff2, UTF8STRC("        <key>")), lineBuff1), UTF8STRC("</key>"));
+			sptr2 = r->GetName(i, lineBuff1).Or(lineBuff1);
+			sptr2 = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff2, UTF8STRC("        <key>")), CSTRP(lineBuff1, sptr2)), UTF8STRC("</key>"));
 			writer.WriteLine(CSTRZP(lineBuff2, sptr2));
 
 			DB::DBUtil::ColType ct = r->GetColType(i, colSize);
@@ -386,9 +386,9 @@ Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, T
 			case DB::DBUtil::CT_Unknown:
 			case DB::DBUtil::CT_UUID:
 			default:
-				if (r->GetStr(i, lineBuff2, 65536).NotNull())
+				if (r->GetStr(i, lineBuff2, 65536).SetTo(sptr))
 				{
-					sptr = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff1, UTF8STRC("        <string>")), lineBuff2), UTF8STRC("</string>"));
+					sptr = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff1, UTF8STRC("        <string>")), CSTRZP(lineBuff2, sptr)), UTF8STRC("</string>"));
 				}
 				else
 				{
@@ -569,7 +569,7 @@ Bool DB::DBExporter::GenerateExcelXMLAllTables(NN<DB::ReadingDB> db, Text::CStri
 		if (db->QueryTableData(nullptr, tableName->ToCString(), nullptr, 0, 0, nullptr, nullptr).SetTo(r))
 		{
 			UIntOS ind = tableName->LastIndexOf('\\');
-			sptr = Text::StrConcatC(Text::XML::ToAttrText(Text::StrConcatC(lineBuff1, UTF8STRC(" <Worksheet ss:Name=")), &tableName->v[ind + 1]), UTF8STRC(">"));
+			sptr = Text::StrConcatC(Text::XML::ToAttrText(Text::StrConcatC(lineBuff1, UTF8STRC(" <Worksheet ss:Name=")), tableName->ToCString().Substring(ind + 1)), UTF8STRC(">"));
 			Text::StrReplace(lineBuff1, '?', '_');
 			Text::StrReplace(lineBuff1, '\\', '_');
 			writer.WriteLine(CSTRZP(lineBuff1, sptr));
@@ -580,9 +580,9 @@ Bool DB::DBExporter::GenerateExcelXMLAllTables(NN<DB::ReadingDB> db, Text::CStri
 			i = 0;
 			while (i < colCnt)
 			{
-				if (r->GetName(i, lineBuff1).NotNull())
+				if (r->GetName(i, lineBuff1).SetTo(sptr))
 				{
-					sptr = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff2, UTF8STRC("    <Cell><Data ss:Type=\"String\">")), lineBuff1), UTF8STRC("</Data></Cell>"));
+					sptr = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff2, UTF8STRC("    <Cell><Data ss:Type=\"String\">")), CSTRZP(lineBuff1, sptr)), UTF8STRC("</Data></Cell>"));
 					writer.WriteLine(CSTRZP(lineBuff2, sptr));
 				}
 				else
@@ -645,8 +645,8 @@ Bool DB::DBExporter::GenerateExcelXMLAllTables(NN<DB::ReadingDB> db, Text::CStri
 					case DB::DBUtil::CT_Unknown:
 					default:
 						lineBuff2[0] = 0;
-						r->GetStr(i, lineBuff2, 65536);
-						sptr = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff1, UTF8STRC("    <Cell><Data ss:Type=\"String\">")), lineBuff2), UTF8STRC("</Data></Cell>"));
+						sptr = r->GetStr(i, lineBuff2, 65536).Or(lineBuff2);
+						sptr = Text::StrConcatC(Text::XML::ToXMLText(Text::StrConcatC(lineBuff1, UTF8STRC("    <Cell><Data ss:Type=\"String\">")), CSTRP(lineBuff2, sptr)), UTF8STRC("</Data></Cell>"));
 						writer.WriteLine(CSTRZP(lineBuff1, sptr));
 						break;
 					}

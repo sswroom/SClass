@@ -5,7 +5,7 @@
 
 void Text::TextWriteUtil::WriteString(NN<Text::StyledTextWriter> writer, NN<Text::String> s)
 {
-	NN<Text::String> nns = Text::JSText::ToNewJSText(s->v);
+	NN<Text::String> nns = Text::JSText::ToNewJSText(s);
 	writer->SetTextColor(Text::StandardColor::Blue);
 	writer->Write(nns->ToCString());
 	writer->ResetTextColor();

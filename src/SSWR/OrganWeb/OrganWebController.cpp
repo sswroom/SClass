@@ -74,7 +74,7 @@ void SSWR::OrganWeb::OrganWebController::ResponseMstm(NN<Net::WebServer::WebRequ
 }
 
 
-void SSWR::OrganWeb::OrganWebController::WriteHeaderPart1(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> title, Bool isMobile)
+void SSWR::OrganWeb::OrganWebController::WriteHeaderPart1(NN<IO::Writer> writer, Text::CStringNZ title, Bool isMobile)
 {
 	NN<Text::String> s;
 	writer->WriteLine(CSTR("<HTML>"));
@@ -91,13 +91,13 @@ void SSWR::OrganWeb::OrganWebController::WriteHeaderPart1(NN<IO::Writer> writer,
 	writer->WriteLine(CSTR("</title>"));
 }
 
-void SSWR::OrganWeb::OrganWebController::WriteHeaderPart2(NN<IO::Writer> writer, Optional<WebUserInfo> user, UnsafeArrayOpt<const UTF8Char> onLoadFunc)
+void SSWR::OrganWeb::OrganWebController::WriteHeaderPart2(NN<IO::Writer> writer, Optional<WebUserInfo> user, Text::CStringOptNZ onLoadFunc)
 {
 	NN<Text::String> s;
 	writer->WriteLine(CSTR("</HEAD>"));
 	writer->WriteLine();
 	writer->Write(CSTR("<BODY TEXT=\"#c0e0ff\" LINK=\"#6080ff\" VLINK=\"#4060ff\" ALINK=\"#4040FF\" bgcolor=\"#000000\""));
-	UnsafeArray<const UTF8Char> nnonLoadFunc;
+	Text::CStringNZ nnonLoadFunc;
 	if (onLoadFunc.SetTo(nnonLoadFunc))
 	{
 		writer->Write(CSTR(" onLoad="));
@@ -110,14 +110,14 @@ void SSWR::OrganWeb::OrganWebController::WriteHeaderPart2(NN<IO::Writer> writer,
 	if (user.SetTo(nnuser))
 	{
 		writer->Write(CSTR("<p align=\"right\">"));
-		s = Text::XML::ToNewHTMLBodyText(nnuser->userName->v);
+		s = Text::XML::ToNewHTMLBodyText(nnuser->userName->ToCString());
 		writer->Write(s->ToCString());
 		s->Release();
 		writer->WriteLine(CSTR("<a href=\"logout\">Logout</a></p>"));
 	}
 }
 
-void SSWR::OrganWeb::OrganWebController::WriteHeader(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> title, Optional<WebUserInfo> user, Bool isMobile)
+void SSWR::OrganWeb::OrganWebController::WriteHeader(NN<IO::Writer> writer, Text::CStringNZ title, Optional<WebUserInfo> user, Bool isMobile)
 {
 	this->WriteHeaderPart1(writer, title, isMobile);
 	this->WriteHeaderPart2(writer, user, nullptr);
@@ -154,11 +154,11 @@ void SSWR::OrganWeb::OrganWebController::WriteLocator(NN<Sync::RWMutexUsage> mut
 	sb.ClearStr();
 	sb.AppendC(UTF8STRC("cate.html?cateName="));
 	sb.Append(cate->dirName);
-	s = Text::XML::ToNewAttrText(sb.ToString());
+	s = Text::XML::ToNewAttrText(sb.ToCString());
 	writer->Write(s->ToCString());
 	s->Release();
 	writer->Write(CSTR(">"));
-	s = Text::XML::ToNewHTMLBodyText(cate->chiName->v);
+	s = Text::XML::ToNewHTMLBodyText(cate->chiName->ToCString());
 	writer->Write(s->ToCString());
 	s->Release();
 	writer->Write(CSTR("</a></td></tr>"));
@@ -172,12 +172,12 @@ void SSWR::OrganWeb::OrganWebController::WriteLocator(NN<Sync::RWMutexUsage> mut
 			if (cate->groupTypes.Get(group->groupType).SetTo(grpType))
 			{
 				writer->Write(CSTR("<td>"));
-				s = Text::XML::ToNewHTMLBodyText(grpType->chiName->v);
+				s = Text::XML::ToNewHTMLBodyText(grpType->chiName->ToCString());
 				writer->Write(s->ToCString());
 				s->Release();
 				writer->WriteLine(CSTR("</td>"));
 				writer->Write(CSTR("<td>"));
-				s = Text::XML::ToNewHTMLBodyText(grpType->engName->v);
+				s = Text::XML::ToNewHTMLBodyText(grpType->engName->ToCString());
 				writer->Write(s->ToCString());
 				s->Release();
 				writer->WriteLine(CSTR("</td>"));
@@ -198,7 +198,7 @@ void SSWR::OrganWeb::OrganWebController::WriteLocator(NN<Sync::RWMutexUsage> mut
 			sb.Append(group->engName);
 			sb.AppendC(UTF8STRC(" "));
 			sb.Append(group->chiName);
-			s = Text::XML::ToNewHTMLBodyText(sb.ToString());
+			s = Text::XML::ToNewHTMLBodyText(sb.ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			writer->WriteLine(CSTR("</a></td>"));
@@ -312,11 +312,11 @@ void SSWR::OrganWeb::OrganWebController::WriteGroupTable(NN<Sync::RWMutexUsage> 
 							sb.AppendI32(PREVIEW_SIZE);
 							sb.AppendC(UTF8STRC("&fileId="));
 							sb.AppendI32(photoSpObj->photoId);
-							s = Text::XML::ToNewAttrText(sb.ToString());
+							s = Text::XML::ToNewAttrText(sb.ToCString());
 							writer->Write(s->ToCString());
 							s->Release();
 							writer->Write(CSTR(" border=\"0\" ALT="));
-							s = Text::XML::ToNewAttrText(group->engName->v);
+							s = Text::XML::ToNewAttrText(group->engName->ToCString());
 							writer->Write(s->ToCString());
 							s->Release();
 							writer->WriteLine(CSTR("><br/>"));
@@ -335,11 +335,11 @@ void SSWR::OrganWeb::OrganWebController::WriteGroupTable(NN<Sync::RWMutexUsage> 
 							sb.AppendI32(PREVIEW_SIZE);
 							sb.AppendC(UTF8STRC("&fileWId="));
 							sb.AppendI32(photoSpObj->photoWId);
-							s = Text::XML::ToNewAttrText(sb.ToString());
+							s = Text::XML::ToNewAttrText(sb.ToCString());
 							writer->Write(s->ToCString());
 							s->Release();
 							writer->Write(CSTR(" border=\"0\" ALT="));
-							s = Text::XML::ToNewAttrText(group->engName->v);
+							s = Text::XML::ToNewAttrText(group->engName->ToCString());
 							writer->Write(s->ToCString());
 							s->Release();
 							writer->WriteLine(CSTR("><br/>"));
@@ -359,11 +359,11 @@ void SSWR::OrganWeb::OrganWebController::WriteGroupTable(NN<Sync::RWMutexUsage> 
 							sb.AppendC(UTF8STRC("&file="));
 							sptr = Text::TextBinEnc::URIEncoding::URIEncode(sbuff, Text::String::OrEmpty(photoSpObj->photo)->v);
 							sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
-							s = Text::XML::ToNewAttrText(sb.ToString());
+							s = Text::XML::ToNewAttrText(sb.ToCString());
 							writer->Write(s->ToCString());
 							s->Release();
 							writer->Write(CSTR(" border=\"0\" ALT="));
-							s = Text::XML::ToNewAttrText(group->engName->v);
+							s = Text::XML::ToNewAttrText(group->engName->ToCString());
 							writer->Write(s->ToCString());
 							s->Release();
 							writer->WriteLine(CSTR("><br/>"));
@@ -371,7 +371,7 @@ void SSWR::OrganWeb::OrganWebController::WriteGroupTable(NN<Sync::RWMutexUsage> 
 					}
 					else
 					{
-						s = Text::XML::ToNewHTMLBodyText(group->engName->v);
+						s = Text::XML::ToNewHTMLBodyText(group->engName->ToCString());
 						writer->Write(s->ToCString());
 						s->Release();
 					}
@@ -399,7 +399,7 @@ void SSWR::OrganWeb::OrganWebController::WriteGroupTable(NN<Sync::RWMutexUsage> 
 						sb.AppendC(UTF8STRC("/"));
 						sb.AppendUIntOS(group->totalCount);
 						sb.AppendC(UTF8STRC(")"));
-						s = Text::XML::ToNewHTMLBodyText(sb.ToString());
+						s = Text::XML::ToNewHTMLBodyText(sb.ToCString());
 						writer->Write(s->ToCString());
 						writer->WriteLine(CSTR("</label></center></td>"));
 						s->Release();
@@ -417,7 +417,7 @@ void SSWR::OrganWeb::OrganWebController::WriteGroupTable(NN<Sync::RWMutexUsage> 
 						sb.AppendC(UTF8STRC("/"));
 						sb.AppendUIntOS(group->totalCount);
 						sb.AppendC(UTF8STRC(")"));
-						s = Text::XML::ToNewHTMLBodyText(sb.ToString());
+						s = Text::XML::ToNewHTMLBodyText(sb.ToCString());
 						writer->Write(s->ToCString());
 						writer->WriteLine(CSTR("</a></center></td>"));
 						s->Release();
@@ -524,11 +524,11 @@ void SSWR::OrganWeb::OrganWebController::WriteSpeciesTable(NN<Sync::RWMutexUsage
 					sb.AppendI32(PREVIEW_SIZE);
 					sb.AppendC(UTF8STRC("&fileId="));
 					sb.AppendI32(sp->photoId);
-					s = Text::XML::ToNewAttrText(sb.ToString());
+					s = Text::XML::ToNewAttrText(sb.ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					writer->Write(CSTR(" border=\"0\" ALT="));
-					s = Text::XML::ToNewAttrText(sp->sciName->v);
+					s = Text::XML::ToNewAttrText(sp->sciName->ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					writer->WriteLine(CSTR("><br/>"));
@@ -547,11 +547,11 @@ void SSWR::OrganWeb::OrganWebController::WriteSpeciesTable(NN<Sync::RWMutexUsage
 					sb.AppendI32(PREVIEW_SIZE);
 					sb.AppendC(UTF8STRC("&fileWId="));
 					sb.AppendI32(sp->photoWId);
-					s = Text::XML::ToNewAttrText(sb.ToString());
+					s = Text::XML::ToNewAttrText(sb.ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					writer->Write(CSTR(" border=\"0\" ALT="));
-					s = Text::XML::ToNewAttrText(sp->sciName->v);
+					s = Text::XML::ToNewAttrText(sp->sciName->ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					writer->WriteLine(CSTR("><br/>"));
@@ -571,18 +571,18 @@ void SSWR::OrganWeb::OrganWebController::WriteSpeciesTable(NN<Sync::RWMutexUsage
 					sb.AppendC(UTF8STRC("&file="));
 					sptr = Text::TextBinEnc::URIEncoding::URIEncode(sbuff, s->v);
 					sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
-					s = Text::XML::ToNewAttrText(sb.ToString());
+					s = Text::XML::ToNewAttrText(sb.ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					writer->Write(CSTR(" border=\"0\" ALT="));
-					s = Text::XML::ToNewAttrText(sp->sciName->v);
+					s = Text::XML::ToNewAttrText(sp->sciName->ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					writer->WriteLine(CSTR("><br/>"));
 				}
 				else
 				{
-					s = Text::XML::ToNewHTMLBodyText(sp->sciName->v);
+					s = Text::XML::ToNewHTMLBodyText(sp->sciName->ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					writer->WriteLine(CSTR("<br/>"));
@@ -608,7 +608,7 @@ void SSWR::OrganWeb::OrganWebController::WriteSpeciesTable(NN<Sync::RWMutexUsage
 					sb.Append(sp->chiName);
 					sb.AppendC(UTF8STRC(" "));
 					sb.Append(sp->engName);
-					s = Text::XML::ToNewHTMLBodyText(sb.ToString());
+					s = Text::XML::ToNewHTMLBodyText(sb.ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					if (showSelect)
@@ -635,7 +635,7 @@ void SSWR::OrganWeb::OrganWebController::WriteSpeciesTable(NN<Sync::RWMutexUsage
 					sb.Append(sp->chiName);
 					sb.AppendC(UTF8STRC(" "));
 					sb.Append(sp->engName);
-					s = Text::XML::ToNewHTMLBodyText(sb.ToString());
+					s = Text::XML::ToNewHTMLBodyText(sb.ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 					if (sp->cateId == cateId)
@@ -674,7 +674,7 @@ void SSWR::OrganWeb::OrganWebController::WriteSpeciesTable(NN<Sync::RWMutexUsage
 	}
 }
 
-void SSWR::OrganWeb::OrganWebController::WritePickObjs(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<RequestEnv> env, UnsafeArray<const UTF8Char> url, Bool allowMerge)
+void SSWR::OrganWeb::OrganWebController::WritePickObjs(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<RequestEnv> env, Text::CStringNZ url, Bool allowMerge)
 {
 	Text::StringBuilderUTF8 sb;
 	UIntOS i;
@@ -725,7 +725,7 @@ void SSWR::OrganWeb::OrganWebController::WritePickObjs(NN<Sync::RWMutexUsage> mu
 				sb.AppendI32(species->cateId);
 				sb.AppendC(UTF8STRC("&fileId="));
 				sb.AppendI32(userFile->id);
-				s = Text::XML::ToNewAttrText(sb.ToString());
+				s = Text::XML::ToNewAttrText(sb.ToCString());
 				sb.ClearStr();
 				sb.AppendC(UTF8STRC("<center><a href="));
 				sb.Append(s);
@@ -750,7 +750,7 @@ void SSWR::OrganWeb::OrganWebController::WritePickObjs(NN<Sync::RWMutexUsage> mu
 					sb.AppendC(UTF8STRC("&r="));
 					sb.AppendI32(userFile->rotType);
 				}
-				s = Text::XML::ToNewAttrText(sb.ToString());
+				s = Text::XML::ToNewAttrText(sb.ToCString());
 				writer->Write(s->ToCString());
 				s->Release();
 				writer->Write(CSTR(" border=\"0\">"));
@@ -775,7 +775,7 @@ void SSWR::OrganWeb::OrganWebController::WritePickObjs(NN<Sync::RWMutexUsage> mu
 					if (userFile->location.SetTo(s))
 					{
 						writer->Write(CSTR(" "));
-						s = Text::XML::ToNewHTMLBodyText(s->v);
+						s = Text::XML::ToNewHTMLBodyText(s->ToCString());
 						writer->Write(s->ToCString());
 						s->Release();
 					}
@@ -783,14 +783,14 @@ void SSWR::OrganWeb::OrganWebController::WritePickObjs(NN<Sync::RWMutexUsage> mu
 				if (userFile->descript.SetTo(s) && s->leng > 0)
 				{
 					writer->Write(CSTR("<br/>"));
-					s = Text::XML::ToNewHTMLBodyText(s->v);
+					s = Text::XML::ToNewHTMLBodyText(s->ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 				}
 				if (userFile->webuserId == user->id)
 				{
 					writer->Write(CSTR("<br/>"));
-					s = Text::XML::ToNewHTMLBodyText(userFile->oriFileName->v);
+					s = Text::XML::ToNewHTMLBodyText(userFile->oriFileName->ToCString());
 					writer->Write(s->ToCString());
 					s->Release();
 				}

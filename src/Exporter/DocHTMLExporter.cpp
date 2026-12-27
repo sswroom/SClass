@@ -77,8 +77,8 @@ Bool Exporter::DocHTMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CSt
 	writer->WriteLine(CSTR("<html xmlns=\"http://www.w3.org/1999/xhtml\">"));
 	writer->WriteLine(CSTR("<head>"));
 	writer->Write(CSTR("<title>"));
-	doc->GetDocumentName(lineBuff1);
-	sptr = Text::XML::ToXMLText(lineBuff2, lineBuff1);
+	sptr = doc->GetDocumentName(lineBuff1);
+	sptr = Text::XML::ToXMLText(lineBuff2, CSTRZP(lineBuff1, sptr));
 	writer->Write(CSTRZP(lineBuff2, sptr));
 	writer->WriteLine(CSTR("</title>"));
 	sptr = Text::StrConcatC(Text::EncodingFactory::GetInternetName(Text::StrConcatC(lineBuff1, UTF8STRC("<meta http-equiv=\"Content-Type\" content=\"text/html; charset=")), this->codePage), UTF8STRC("\" />"));
@@ -167,7 +167,7 @@ void Exporter::DocHTMLExporter::WriteItems(NN<IO::Writer> writer, NN<Data::Readi
 			{
 				writer->Write(CSTR("<p>"));
 			}
-			s = Text::XML::ToNewAttrText(NN<Text::Doc::DocLink>::ConvertFrom(item)->GetLink());
+			s = Text::XML::ToNewAttrText(NN<Text::Doc::DocLink>::ConvertFrom(item)->GetLink()->ToCString());
 			writer->Write(CSTR("<a href="));
 			writer->Write(s->ToCString());
 			s->Release();
@@ -197,7 +197,7 @@ void Exporter::DocHTMLExporter::WriteItems(NN<IO::Writer> writer, NN<Data::Readi
 			writer->Write(CSTR("</h1>"));
 			break;
 		case Text::Doc::DocItem::DIT_TEXT:
-			s = Text::XML::ToNewXMLText(NN<Text::Doc::DocText>::ConvertFrom(item)->GetText());
+			s = Text::XML::ToNewXMLText(NN<Text::Doc::DocText>::ConvertFrom(item)->GetText()->ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			break;
@@ -209,7 +209,7 @@ void Exporter::DocHTMLExporter::WriteItems(NN<IO::Writer> writer, NN<Data::Readi
 			break;
 		case Text::Doc::DocItem::DIT_HORICENTER:
 			writer->Write(CSTR("<center>"));
-			s = Text::XML::ToNewXMLText(NN<Text::Doc::DocText>::ConvertFrom(item)->GetText());
+			s = Text::XML::ToNewXMLText(NN<Text::Doc::DocText>::ConvertFrom(item)->GetText()->ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			writer->Write(CSTR("</center>"));

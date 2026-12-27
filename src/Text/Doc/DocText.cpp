@@ -3,14 +3,14 @@
 #include "Text/MyString.h"
 #include "Text/Doc/DocText.h"
 
-Text::Doc::DocText::DocText(UnsafeArray<const UTF8Char> text)
+Text::Doc::DocText::DocText(Text::CStringNZ text)
 {
-	this->text = Text::StrCopyNew(text);
+	this->text = Text::String::New(text);
 }
 
 Text::Doc::DocText::~DocText()
 {
-	Text::StrDelNew(this->text);
+	this->text->Release();
 }
 
 Text::Doc::DocItem::DocItemType Text::Doc::DocText::GetItemType()
@@ -24,7 +24,7 @@ UIntOS Text::Doc::DocText::Add(NN<Text::Doc::DocItem> item)
 	return (UIntOS)-1;
 }
 
-UnsafeArray<const UTF8Char> Text::Doc::DocText::GetText()
+NN<Text::String> Text::Doc::DocText::GetText()
 {
 	return this->text;
 }

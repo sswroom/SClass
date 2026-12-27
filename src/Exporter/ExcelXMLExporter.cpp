@@ -71,7 +71,6 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 	UIntOS m;
 	UIntOS n;
 	UInt32 v;
-	UnsafeArray<const UTF8Char> text;
 	NN<Text::String> s;
 	NN<Data::DateTime> dt;
 	Double ver;
@@ -83,8 +82,8 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 	writer.WriteSignature();
 
 	sb.AppendC(UTF8STRC("<?xml version=\"1.0\" encoding="));
-	Text::EncodingFactory::GetInternetName(sbuff, this->codePage);
-	sptr = Text::XML::ToAttrText(sbuff2, sbuff);
+	sptr = Text::EncodingFactory::GetInternetName(sbuff, this->codePage);
+	sptr = Text::XML::ToAttrText(sbuff2, CSTRZP(sbuff, sptr));
 	sb.AppendC(sbuff2, (UIntOS)(sptr - sbuff2));
 	sb.AppendC(UTF8STRC("?>"));
 	writer.WriteLine(sb.ToCString());
@@ -99,21 +98,21 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 	if (wb->HasInfo())
 	{
 		writer.WriteLine(CSTR(" <DocumentProperties xmlns=\"urn:schemas-microsoft-com:office:office\">"));
-		if (wb->GetAuthor().SetTo(text))
+		if (wb->GetAuthor().SetTo(s))
 		{
 			sb.ClearStr();
 			sb.AppendC(UTF8STRC("  <Author>"));
-			s = Text::XML::ToNewXMLText(text);
+			s = Text::XML::ToNewXMLText(s->ToCString());
 			sb.Append(s);
 			sb.AppendC(UTF8STRC("</Author>"));
 			s->Release();
 			writer.WriteLine(sb.ToCString());
 		}
-		if (wb->GetLastAuthor().SetTo(text))
+		if (wb->GetLastAuthor().SetTo(s))
 		{
 			sb.ClearStr();
 			sb.AppendC(UTF8STRC("  <LastAuthor>"));
-			s = Text::XML::ToNewXMLText(text);
+			s = Text::XML::ToNewXMLText(s->ToCString());
 			sb.Append(s);
 			sb.AppendC(UTF8STRC("</LastAuthor>"));
 			s->Release();
@@ -137,11 +136,11 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 			sb.AppendC(UTF8STRC("</LastSaved>"));
 			writer.WriteLine(sb.ToCString());
 		}
-		if (wb->GetCompany().SetTo(text))
+		if (wb->GetCompany().SetTo(s))
 		{
 			sb.ClearStr();
 			sb.AppendC(UTF8STRC("  <Company>"));
-			s = Text::XML::ToNewXMLText(text);
+			s = Text::XML::ToNewXMLText(s->ToCString());
 			sb.Append(s);
 			sb.AppendC(UTF8STRC("</Company>"));
 			s->Release();
@@ -252,18 +251,18 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 			{
 				if (k == 0)
 				{
-					style->SetID((const UTF8Char*)"Default");
+					style->SetID(CSTR("Default"));
 				}
 				else
 				{
 					sb.ClearStr();
 					sb.AppendC(UTF8STRC("s"));
 					sb.AppendUIntOS((20 + k));
-					style->SetID(sb.ToString());
+					style->SetID(sb.ToCString());
 				}
 				sb.ClearStr();
 				sb.AppendC(UTF8STRC("  <Style ss:ID="));
-				s = Text::XML::ToNewAttrText(style->GetID());
+				s = Text::XML::ToNewAttrText(OPTSTR_CSTR(style->GetID()));
 				sb.Append(s);
 				s->Release();
 				sb.AppendC(UTF8STRC(">"));
@@ -329,22 +328,22 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 					border = style->GetBorderBottom();
 					if (border.borderType != Text::SpreadSheet::BorderType::None)
 					{
-						WriteBorderStyle(writer, (const UTF8Char*)"Bottom", border);
+						WriteBorderStyle(writer, CSTR("Bottom"), border);
 					}
 					border = style->GetBorderLeft();
 					if (border.borderType != Text::SpreadSheet::BorderType::None)
 					{
-						WriteBorderStyle(writer, (const UTF8Char*)"Left", border);
+						WriteBorderStyle(writer, CSTR("Left"), border);
 					}
 					border = style->GetBorderRight();
 					if (border.borderType != Text::SpreadSheet::BorderType::None)
 					{
-						WriteBorderStyle(writer, (const UTF8Char*)"Right", border);
+						WriteBorderStyle(writer, CSTR("Right"), border);
 					}
 					border = style->GetBorderTop();
 					if (border.borderType != Text::SpreadSheet::BorderType::None)
 					{
-						WriteBorderStyle(writer, (const UTF8Char*)"Top", border);
+						WriteBorderStyle(writer, CSTR("Top"), border);
 					}
 					writer.WriteLine(CSTR("   </Borders>"));
 				}
@@ -364,7 +363,7 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 				{
 					sb.ClearStr();
 					sb.AppendC(UTF8STRC("   <Font ss:FontName="));
-					s = Text::XML::ToNewAttrText(OPTSTR_CSTR(font->GetName()).v);
+					s = Text::XML::ToNewAttrText(OPTSTR_CSTR(font->GetName()));
 					sb.Append(s);
 					s->Release();
 					if (font->GetSize() > 0)
@@ -392,7 +391,7 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 				{
 					sb.ClearStr();
 					sb.AppendC(UTF8STRC("   <NumberFormat ss:Format="));
-					s = Text::XML::ToNewAttrText(s->v);
+					s = Text::XML::ToNewAttrText(s->ToCString());
 					sb.Append(s);
 					s->Release();
 					sb.AppendC(UTF8STRC("/>"));
@@ -412,7 +411,7 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 		ws = it.Next();
 		sb.ClearStr();
 		sb.AppendC(UTF8STRC(" <Worksheet ss:Name="));
-		s = Text::XML::ToNewAttrText(ws->GetName()->v);
+		s = Text::XML::ToNewAttrText(ws->GetName()->ToCString());
 		sb.Append(s);
 		sb.AppendC(UTF8STRC(">"));
 		s->Release();
@@ -586,10 +585,10 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 								NN<Text::SpreadSheet::CellStyle> tmpStyle;
 								if (cell->style.SetTo(tmpStyle))
 								{
-									if (tmpStyle->GetID().SetTo(text))
+									if (tmpStyle->GetID().SetTo(s))
 									{
 										sb.AppendC(UTF8STRC(" ss:StyleID="));
-										s = Text::XML::ToNewAttrText(text);
+										s = Text::XML::ToNewAttrText(s->ToCString());
 										sb.Append(s);
 										s->Release();
 									}
@@ -598,7 +597,7 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 								if (cell->cellURL.SetTo(s))
 								{
 									 sb.AppendC(UTF8STRC(" ss:HRef="));
-									 s = Text::XML::ToNewAttrText(s->v);
+									 s = Text::XML::ToNewAttrText(s->ToCString());
 									 sb.Append(s);
 									 s->Release();
 								}
@@ -609,7 +608,7 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 									{
 									case Text::SpreadSheet::CellDataType::Number:
 										sb.AppendC(UTF8STRC("<Data ss:Type=\"Number\">"));
-										s = Text::XML::ToNewXMLText(s->v);
+										s = Text::XML::ToNewXMLText(s->ToCString());
 										sb.Append(s);
 										s->Release();
 										sb.AppendC(UTF8STRC("</Data>"));
@@ -625,7 +624,7 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 									case Text::SpreadSheet::CellDataType::String:
 									default:
 										sb.AppendC(UTF8STRC("<Data ss:Type=\"String\">"));
-										s = Text::XML::ToNewXMLText(s->v);
+										s = Text::XML::ToNewXMLText(s->ToCString());
 										sb.Append(s);
 										s->Release();
 										sb.AppendC(UTF8STRC("</Data>"));
@@ -799,7 +798,7 @@ Bool Exporter::ExcelXMLExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CS
 	return true;
 }
 
-void Exporter::ExcelXMLExporter::WriteBorderStyle(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> position, Text::SpreadSheet::CellStyle::BorderStyle border)
+void Exporter::ExcelXMLExporter::WriteBorderStyle(NN<IO::Writer> writer, Text::CStringNZ position, Text::SpreadSheet::CellStyle::BorderStyle border)
 {
 	UTF8Char sbuff[10];
 	UnsafeArray<UTF8Char> sptr;

@@ -52,7 +52,7 @@ void Media::SVGElement::AppendAttrs(NN<Text::StringBuilderUTF8> sb, UIntOS level
 			if (this->attr.Get(attrName).SetTo(s))
 			{
 				sb->AppendUTF8Char('=');
-				s = Text::XML::ToNewAttrText(s->v);
+				s = Text::XML::ToNewAttrText(s->ToCString());
 				sb->Append(s);
 				s->Release();
 			}
@@ -625,7 +625,7 @@ Media::SVGStaticText::~SVGStaticText()
 
 void Media::SVGStaticText::ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) const
 {
-	NN<Text::String> s = Text::XML::ToNewXMLText(this->text->v);
+	NN<Text::String> s = Text::XML::ToNewXMLText(this->text->ToCString());
 	sb->Append(s);
 	s->Release();
 }
@@ -680,7 +680,7 @@ void Media::SVGTSpan::ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) con
 		sb->AppendUTF8Char('\n');
 		sb->AppendChar(' ', (level + 1) << 1);
 		sb->AppendC(UTF8STRC(" id="));
-		s = Text::XML::ToNewAttrText(s->v);
+		s = Text::XML::ToNewAttrText(s->ToCString());
 		sb->Append(s);
 		s->Release();
 	}
@@ -689,7 +689,7 @@ void Media::SVGTSpan::ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) con
 		sb->AppendC(UTF8STRC(" sodipodi:role="));
 		sb->AppendUTF8Char('\n');
 		sb->AppendChar(' ', (level + 1) << 1);
-		s = Text::XML::ToNewAttrText(s->v);
+		s = Text::XML::ToNewAttrText(s->ToCString());
 		sb->Append(s);
 		s->Release();
 	}
@@ -728,7 +728,7 @@ void Media::SVGTSpan::ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) con
 		SVGCore::WriteAttrFont(sb, font);
 	}
 	sb->AppendC(UTF8STRC(" >"));
-	s = Text::XML::ToNewXMLText(this->text->v);
+	s = Text::XML::ToNewXMLText(this->text->ToCString());
 	sb->Append(s);
 	s->Release();
 	sb->AppendC(UTF8STRC("</tspan>"));
@@ -960,7 +960,7 @@ void Media::SVGTitle::ToString(NN<Text::StringBuilderUTF8> sb, UIntOS level) con
 	sb->AppendUTF8Char('<');
 	sb->Append(this->eleName);
 	sb->AppendUTF8Char('>');
-	NN<Text::String> s = Text::XML::ToNewXMLText(this->title->v);
+	NN<Text::String> s = Text::XML::ToNewXMLText(this->title->ToCString());
 	sb->Append(s);
 	s->Release();
 	sb->AppendC(UTF8STRC("</"));

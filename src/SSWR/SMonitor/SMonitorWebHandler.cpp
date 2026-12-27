@@ -210,7 +210,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::IndexReq(NN<SSWR::SMonitor::S
 			{
 				if (dev->digitalNames[k].SetTo(nns))
 				{
-					WriteHTMLText(writer, nns);
+					WriteHTMLText(writer, Text::CStringZ::FromPtr(nns));
 				}
 				else
 				{
@@ -287,7 +287,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::LoginReq(NN<SSWR::SMonitor::S
 	UnsafeArray<UInt8> buff;
 	UIntOS buffSize;
 	NN<Net::WebServer::WebSession> sess;
-	UnsafeArrayOpt<const UTF8Char> msg = nullptr;
+	Text::CStringOptNZ msg = nullptr;
 	if (me->sessMgr->GetSession(req, resp).SetTo(sess))
 	{
 		sess->EndUse();
@@ -317,7 +317,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::LoginReq(NN<SSWR::SMonitor::S
 				}
 				else
 				{
-					msg = (const UTF8Char*)"User name or password not correct";
+					msg = CSTR("User name or password not correct");
 				}
 			}
 		}
@@ -337,7 +337,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::LoginReq(NN<SSWR::SMonitor::S
 	writer->WriteLine(CSTR("<tr><td>User name</td><td><input type=\"text\" name=\"user\" id=\"user\" /></td></tr>"));
 	writer->WriteLine(CSTR("<tr><td>Password</td><td><input type=\"password\" name=\"pwd\" id=\"pwd\"/></td></tr>"));
 	writer->WriteLine(CSTR("<tr><td></td><td><input type=\"submit\"/></td></tr>"));
-	UnsafeArray<const UTF8Char> nnmsg;
+	Text::CStringNZ nnmsg;
 	if (msg.SetTo(nnmsg))
 	{
 		writer->WriteLine(CSTR("<tr><td></td><td>"));
@@ -461,7 +461,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReq(NN<SSWR::SMonitor::
 		{
 			if (dev->readingNames[k].SetTo(nns))
 			{
-				WriteHTMLText(writer, nns);
+				WriteHTMLText(writer, Text::CStringZ::FromPtr(nns));
 			}
 			else
 			{
@@ -488,7 +488,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReq(NN<SSWR::SMonitor::
 		{
 			if (dev->digitalNames[k].SetTo(nns))
 			{
-				WriteHTMLText(writer, nns);
+				WriteHTMLText(writer, Text::CStringZ::FromPtr(nns));
 			}
 			else
 			{
@@ -758,7 +758,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceReadingReq(NN<SSWR::SMo
 		if (dev->readingNames[i].SetTo(nns))
 		{
 			writer->Write(CSTR(" value="));
-			WriteAttrText(writer, nns);
+			WriteAttrText(writer, Text::CStringZ::FromPtr(nns));
 		}
 		writer->Write(CSTR("/></td><td>Sensor "));
 		sptr = Text::StrInt32(sbuff, ReadLInt16(&dev->readings[i].status[0]));
@@ -899,7 +899,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DeviceDigitalsReq(NN<SSWR::SM
 		if (dev->digitalNames[i].SetTo(nns))
 		{
 			writer->Write(CSTR(" value="));
-			WriteAttrText(writer, nns);
+			WriteAttrText(writer, Text::CStringZ::FromPtr(nns));
 		}
 		writer->Write(CSTR("/></td></tr>"));
 		i++;
@@ -1521,12 +1521,12 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::DevicePastDataReq(NN<SSWR::SM
 			writer->Write(CSTR("reading.name = "));
 			if (dev->readingNames[k].SetTo(nns))
 			{
-				WriteJSText(writer, nns);
+				WriteJSText(writer, Text::CStringZ::FromPtr(nns));
 			}
 			else
 			{
-				Text::StrInt32(Text::StrConcatC(Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("Sensor ")), ReadLInt16(dev->readings[k].status)), UTF8STRC(" Reading ")), ReadLInt16(&dev->readings[k].status[4]));
-				WriteJSText(writer, sbuff);
+				sptr = Text::StrInt32(Text::StrConcatC(Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("Sensor ")), ReadLInt16(dev->readings[k].status)), UTF8STRC(" Reading ")), ReadLInt16(&dev->readings[k].status[4]));
+				WriteJSText(writer, CSTRZP(sbuff, sptr));
 			}
 			writer->WriteLine(CSTR(";"));
 			writer->Write(CSTR("reading.sensor = "));
@@ -2203,28 +2203,21 @@ void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteMenu(NN<IO::Writer> writ
 	}
 }
 
-void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteHTMLText(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> txt)
-{
-	NN<Text::String> xmlTxt = Text::XML::ToNewHTMLBodyText(txt);
-	writer->Write(xmlTxt->ToCString());
-	xmlTxt->Release();
-}
-
 void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteHTMLText(NN<IO::Writer> writer, NN<Text::String> txt)
 {
-	NN<Text::String> xmlTxt = Text::XML::ToNewHTMLBodyText(txt->v);
+	NN<Text::String> xmlTxt = Text::XML::ToNewHTMLBodyText(txt->ToCString());
 	writer->Write(xmlTxt->ToCString());
 	xmlTxt->Release();
 }
 
-void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteHTMLText(NN<IO::Writer> writer, Text::CString txt)
+void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteHTMLText(NN<IO::Writer> writer, Text::CStringOptNZ txt)
 {
-	NN<Text::String> xmlTxt = Text::XML::ToNewHTMLBodyText(txt.OrEmpty().v);
+	NN<Text::String> xmlTxt = Text::XML::ToNewHTMLBodyText(txt.OrEmpty());
 	writer->Write(xmlTxt->ToCString());
 	xmlTxt->Release();
 }
 
-void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteAttrText(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> txt)
+void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteAttrText(NN<IO::Writer> writer, Text::CStringOptNZ txt)
 {
 	NN<Text::String> xmlTxt = Text::XML::ToNewAttrText(txt);
 	writer->Write(xmlTxt->ToCString());
@@ -2234,29 +2227,28 @@ void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteAttrText(NN<IO::Writer> 
 void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteAttrText(NN<IO::Writer> writer, Optional<Text::String> txt)
 {
 	NN<Text::String> s;
-	NN<Text::String> xmlTxt = Text::XML::ToNewAttrText(txt.SetTo(s) ? s->v : UnsafeArrayOpt<UTF8Char>(nullptr));
+	NN<Text::String> xmlTxt = Text::XML::ToNewAttrText(txt.SetTo(s) ? s->ToCString() : Text::CString(nullptr));
 	writer->Write(xmlTxt->ToCString());
 	xmlTxt->Release();
 }
 
 void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteAttrText(NN<IO::Writer> writer, NN<Text::String> txt)
 {
-	NN<Text::String> xmlTxt = Text::XML::ToNewAttrText(txt->v);
+	NN<Text::String> xmlTxt = Text::XML::ToNewAttrText(txt->ToCString());
 	writer->Write(xmlTxt->ToCString());
 	xmlTxt->Release();
 }
 
-void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteJSText(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> txt)
+void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteJSText(NN<IO::Writer> writer, Text::CStringNZ txt)
 {
-	NN<Text::String> jsTxt = Text::JSText::ToNewJSText(UnsafeArrayOpt<const UTF8Char>(txt));
+	NN<Text::String> jsTxt = Text::JSText::ToNewJSText(txt);
 	writer->Write(jsTxt->ToCString());
 	jsTxt->Release();
 }
 
 void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteJSText(NN<IO::Writer> writer, Optional<Text::String> txt)
 {
-	NN<Text::String> s;
-	NN<Text::String> jsTxt = Text::JSText::ToNewJSText(txt.SetTo(s) ? s->v : UnsafeArrayOpt<UTF8Char>(nullptr));
+	NN<Text::String> jsTxt = Text::JSText::ToNewJSText(txt);
 	writer->Write(jsTxt->ToCString());
 	jsTxt->Release();
 }

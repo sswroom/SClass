@@ -14,9 +14,9 @@ namespace Text
 		class Workbook : public IO::ParsedObject, public Text::SpreadSheet::SpreadSheetStyleCtrl
 		{
 		private:
-			UnsafeArrayOpt<const UTF8Char> author;
-			UnsafeArrayOpt<const UTF8Char> lastAuthor;
-			UnsafeArrayOpt<const UTF8Char> company;
+			Optional<Text::String> author;
+			Optional<Text::String> lastAuthor;
+			Optional<Text::String> company;
 			Optional<Data::DateTime> createTime;
 			Optional<Data::DateTime> modifyTime;
 			Double version;
@@ -42,17 +42,17 @@ namespace Text
 
 			void AddDefaultStyles();
 
-			void SetAuthor(UnsafeArrayOpt<const UTF8Char> author);
-			void SetLastAuthor(UnsafeArrayOpt<const UTF8Char> lastAuthor);
-			void SetCompany(UnsafeArrayOpt<const UTF8Char> company);
+			void SetAuthor(Text::CStringOptNZ author);
+			void SetLastAuthor(Text::CStringOptNZ lastAuthor);
+			void SetCompany(Text::CStringOptNZ company);
 			void SetCreateTime(Optional<Data::DateTime> createTime);
 			void SetCreateTime(Data::Timestamp createTime);
 			void SetModifyTime(Optional<Data::DateTime> modifyTime);
 			void SetModifyTime(Data::Timestamp modifyTime);
 			void SetVersion(Double version);
-			UnsafeArrayOpt<const UTF8Char> GetAuthor() const;
-			UnsafeArrayOpt<const UTF8Char> GetLastAuthor() const;
-			UnsafeArrayOpt<const UTF8Char> GetCompany() const;
+			Optional<Text::String> GetAuthor() const;
+			Optional<Text::String> GetLastAuthor() const;
+			Optional<Text::String> GetCompany() const;
 			Optional<Data::DateTime> GetCreateTime() const;
 			Optional<Data::DateTime> GetModifyTime() const;
 			Double GetVersion() const;

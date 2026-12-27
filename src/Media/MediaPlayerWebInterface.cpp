@@ -72,7 +72,7 @@ void Media::MediaPlayerWebInterface::BrowseRequest(NN<Net::WebServer::WebRequest
 		writer.WriteLine(CSTR("<body>"));
 		writer.WriteLine(CSTR("<a href=\"/\">Back</a><br/><br/>"));
 		writer.Write(CSTR("<b>Current File: </b>"));
-		s = Text::XML::ToNewHTMLBodyText(openedFile->GetSourceNameObj()->v);
+		s = Text::XML::ToNewHTMLBodyText(openedFile->GetSourceNameObj()->ToCString());
 		writer.Write(s->ToCString());
 		s->Release();
 		writer.WriteLine(CSTR("<hr/>"));
@@ -108,13 +108,13 @@ void Media::MediaPlayerWebInterface::BrowseRequest(NN<Net::WebServer::WebRequest
 
 				writer.Write(CSTR("<tr><td>"));
 				writer.Write(CSTR("<a href=\"/browse?fname="));
-				Text::TextBinEnc::URIEncoding::URIEncode(sbuff2, vfile->fileName->v);
-				s = Text::XML::ToNewXMLText(sbuff2);
+				sptr = Text::TextBinEnc::URIEncoding::URIEncode(sbuff2, vfile->fileName->ToCString());
+				s = Text::XML::ToNewXMLText(CSTRZP(sbuff2, sptr));
 				writer.Write(s->ToCString());
 				s->Release();
 				writer.Write(CSTR("\">"));
 
-				s = Text::XML::ToNewHTMLBodyText(vfile->fileName->v);
+				s = Text::XML::ToNewHTMLBodyText(vfile->fileName->ToCString());
 				writer.Write(s->ToCString());
 				s->Release();
 				writer.Write(CSTR("</a></td><td>"));
@@ -215,7 +215,7 @@ void Media::MediaPlayerWebInterface::DoWebRequest(NN<Net::WebServer::WebRequest>
 		NN<Media::MediaFile> openedFile;
 		if (this->iface->GetOpenedFile().SetTo(openedFile))
 		{
-			s = Text::XML::ToNewHTMLBodyText(openedFile->GetSourceNameObj()->v);
+			s = Text::XML::ToNewHTMLBodyText(openedFile->GetSourceNameObj()->ToCString());
 			writer.Write(s->ToCString());
 			s->Release();
 

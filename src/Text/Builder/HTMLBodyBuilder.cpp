@@ -20,7 +20,7 @@ Text::Builder::HTMLBodyBuilder::~HTMLBodyBuilder()
 void Text::Builder::HTMLBodyBuilder::BeginLink(Text::CString url)
 {
 	this->sb->AppendC(UTF8STRC("<a href="));
-	NN<Text::String> s = Text::XML::ToNewAttrText(url.v);
+	NN<Text::String> s = Text::XML::ToNewAttrText(url);
 	this->sb->Append(s);
 	s->Release();
 	sb->AppendUTF8Char('>');
@@ -170,21 +170,21 @@ void Text::Builder::HTMLBodyBuilder::AddInputText(Text::CString id, Text::CStrin
 	if (id.leng > 0)
 	{
 		this->sb->AppendC(UTF8STRC(" id="));
-		s = Text::XML::ToNewAttrText(id.v);
+		s = Text::XML::ToNewAttrText(id);
 		this->sb->Append(s);
 		s->Release();
 	}
 	if (name.leng > 0)
 	{
 		this->sb->AppendC(UTF8STRC(" name="));
-		s = Text::XML::ToNewAttrText(name.v);
+		s = Text::XML::ToNewAttrText(name);
 		this->sb->Append(s);
 		s->Release();
 	}
 	if (value.leng > 0)
 	{
 		this->sb->AppendC(UTF8STRC(" value="));
-		s = Text::XML::ToNewAttrText(value.v);
+		s = Text::XML::ToNewAttrText(value);
 		this->sb->Append(s);
 		s->Release();
 	}
@@ -198,21 +198,21 @@ void Text::Builder::HTMLBodyBuilder::AddInputButton(Text::CString id, Text::CStr
 	if (id.leng > 0)
 	{
 		this->sb->AppendC(UTF8STRC(" id="));
-		s = Text::XML::ToNewAttrText(id.v);
+		s = Text::XML::ToNewAttrText(id);
 		this->sb->Append(s);
 		s->Release();
 	}
 	if (label.leng > 0)
 	{
 		this->sb->AppendC(UTF8STRC(" value="));
-		s = Text::XML::ToNewAttrText(label.v);
+		s = Text::XML::ToNewAttrText(label);
 		this->sb->Append(s);
 		s->Release();
 	}
 	if (onClick.leng > 0)
 	{
 		this->sb->AppendC(UTF8STRC(" onclick="));
-		s = Text::XML::ToNewAttrText(onClick.v);
+		s = Text::XML::ToNewAttrText(onClick);
 		this->sb->Append(s);
 		s->Release();
 	}

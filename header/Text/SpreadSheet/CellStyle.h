@@ -64,7 +64,7 @@ namespace Text
 			};
 		private:
 			UIntOS index;
-			UnsafeArrayOpt<const UTF8Char> id;
+			Optional<Text::String> id;
 
 			HAlignment halign;
 			VAlignment valign;
@@ -90,7 +90,7 @@ namespace Text
 			Bool Equals(NN<const CellStyle> style) const;
 
 			NN<CellStyle> SetIndex(UIntOS index);
-			NN<CellStyle> SetID(UnsafeArrayOpt<const UTF8Char> id);
+			NN<CellStyle> SetID(Text::CStringOptNZ id);
 			NN<CellStyle> SetHAlign(HAlignment halign);
 			NN<CellStyle> SetVAlign(VAlignment valign);
 			NN<CellStyle> SetWordWrap(Bool wordWrap);
@@ -104,7 +104,7 @@ namespace Text
 			NN<CellStyle> SetDataFormat(Text::CString dataFormat);
 
 			UIntOS GetIndex() const;
-			UnsafeArrayOpt<const UTF8Char> GetID() const;
+			Optional<Text::String> GetID() const;
 			HAlignment GetHAlign() const;
 			VAlignment GetVAlign() const;
 			Bool GetWordWrap() const;

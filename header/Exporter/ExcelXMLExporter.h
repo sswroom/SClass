@@ -21,7 +21,7 @@ namespace Exporter
 		virtual Bool ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param);
 
 	private:
-		static void WriteBorderStyle(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> position, Text::SpreadSheet::CellStyle::BorderStyle border);
+		static void WriteBorderStyle(NN<IO::Writer> writer, Text::CStringNZ position, Text::SpreadSheet::CellStyle::BorderStyle border);
 	};
 }
 #endif

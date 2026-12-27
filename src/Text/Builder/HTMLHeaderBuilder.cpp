@@ -9,7 +9,7 @@ Text::Builder::HTMLHeaderBuilder::HTMLHeaderBuilder(NN<Text::StringBuilderUTF8> 
 	if (title.SetTo(nntitle) && nntitle.leng > 0)
 	{
 		this->sb->AppendC(UTF8STRC("<title>"));
-		NN<Text::String> s = Text::XML::ToNewHTMLElementText(nntitle.v);
+		NN<Text::String> s = Text::XML::ToNewHTMLElementText(nntitle);
 		this->sb->Append(s);
 		s->Release();
 		this->sb->AppendC(UTF8STRC("</title>\r\n"));

@@ -28,15 +28,15 @@ namespace SSWR
 
 			static void ResponseMstm(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<IO::MemoryStream> mstm, Text::CStringNN contType, Bool noCache);
 
-			void WriteHeaderPart1(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> title, Bool isMobile);
-			void WriteHeaderPart2(NN<IO::Writer> writer, Optional<WebUserInfo> user, UnsafeArrayOpt<const UTF8Char> onLoadFunc);
-			void WriteHeader(NN<IO::Writer> writer, UnsafeArray<const UTF8Char> title, Optional<WebUserInfo> user, Bool isMobile);
+			void WriteHeaderPart1(NN<IO::Writer> writer, Text::CStringNZ title, Bool isMobile);
+			void WriteHeaderPart2(NN<IO::Writer> writer, Optional<WebUserInfo> user, Text::CStringOptNZ onLoadFunc);
+			void WriteHeader(NN<IO::Writer> writer, Text::CStringNZ title, Optional<WebUserInfo> user, Bool isMobile);
 			void WriteFooter(NN<IO::Writer> writer);
 			void WriteLocator(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<GroupInfo> group, NN<CategoryInfo> cate);
 			void WriteLocatorText(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<GroupInfo> group, NN<CategoryInfo> cate);
 			void WriteGroupTable(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<const Data::ReadingList<Optional<GroupInfo>>> groupList, UInt32 scnWidth, Bool showSelect, Bool showAll);
 			void WriteSpeciesTable(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<const Data::ReadingList<Optional<SpeciesInfo>>> spList, UInt32 scnWidth, Int32 cateId, Bool showSelect, Bool showModify);
-			void WritePickObjs(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<RequestEnv> env, UnsafeArray<const UTF8Char> url, Bool allowMerge);
+			void WritePickObjs(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<RequestEnv> env, Text::CStringNZ url, Bool allowMerge);
 			void WriteDataFiles(NN<IO::Writer> writer, NN<Data::FastMapNN<Data::Timestamp, DataFileInfo>> fileMap, Int64 startTimeTicks, Int64 endTimeTicks);
 
 			static Text::CStringNN LangGetValue(Optional<IO::ConfigFile> lang, Text::CStringNN name);

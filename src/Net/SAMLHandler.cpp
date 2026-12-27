@@ -540,7 +540,7 @@ Bool Net::SAMLHandler::GetLoginMessageURL(NN<Text::StringBuilderUTF8> sbOut)
 		sb.AppendUTF8Char('"');
 		sb.Append(CSTR(" Version=\"2.0\""));
 		sb.Append(CSTR(" ProviderName="));
-		s = Text::XML::ToNewAttrText(idp->GetServiceDispName()->v);
+		s = Text::XML::ToNewAttrText(idp->GetServiceDispName()->ToCString());
 		sb.Append(s);
 		s->Release();
 		sb.Append(CSTR(" IssueInstant=\""));

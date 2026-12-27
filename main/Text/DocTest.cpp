@@ -38,12 +38,12 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	doc.Add(section);
 
 	NEW_CLASSNN(heading, Text::Doc::DocHeading());
-	NEW_CLASSNN(txt, Text::Doc::DocText((const UTF8Char*)"sswroom's test"));
+	NEW_CLASSNN(txt, Text::Doc::DocText(CSTR("sswroom's test")));
 	heading->SetHAlignment(Text::Doc::DocItem::HALIGN_CENTER);
 	heading->Add(txt);
 	section->Add(heading);
-	NEW_CLASSNN(link, Text::Doc::DocLink((const UTF8Char*)"index1.html"));
-	NEW_CLASSNN(txt, Text::Doc::DocText((const UTF8Char*)"test Eukaryota (5959)"));
+	NEW_CLASSNN(link, Text::Doc::DocLink(CSTR("index1.html")));
+	NEW_CLASSNN(txt, Text::Doc::DocText(CSTR("test Eukaryota (5959)")));
 	link->Add(txt);
 	section->Add(link);
 	NEW_CLASSNN(validator, Text::Doc::DocValidator());

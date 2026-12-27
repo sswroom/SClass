@@ -104,7 +104,7 @@ SSWR::DataSync::SyncServer::SyncServer(NN<Net::SocketFactory> sockf, NN<IO::LogT
 	NN<ServerInfo> svrInfo;
 	NEW_CLASSNN(svrInfo, ServerInfo());
 	svrInfo->serverId = serverId;
-	svrInfo->serverName = Text::StrCopyNewC(serverName.v, serverName.leng).Ptr();
+	svrInfo->serverName = Text::String::New(serverName);
 	svrInfo->isLocal = true;
 	svrInfo->cli = nullptr;
 	this->svrMap.Put(svrInfo->serverId, svrInfo);
@@ -156,7 +156,7 @@ SSWR::DataSync::SyncServer::~SyncServer()
 	while (i-- > 0)
 	{
 		svrInfo = this->svrMap.GetItemNoCheck(i);
-		Text::StrDelNew(svrInfo->serverName);
+		svrInfo->serverName->Release();
 		svrInfo.Delete();
 	}
 	NN<SyncClient> syncCli;
@@ -221,7 +221,7 @@ void SSWR::DataSync::SyncServer::DataParsed(NN<IO::Stream> stm, AnyType stmObj, 
 					NEW_CLASSNN(svr, ServerInfo());
 					svr->serverId = serverId;
 					sb.AppendC((const UTF8Char*)&cmd[5], cmd[4]);
-					svr->serverName = Text::StrCopyNew(sb.ToString()).Ptr();
+					svr->serverName = Text::String::New(sb.ToCString());
 					svr->isLocal = false;
 					svr->cli = (Net::TCPClient*)stm.Ptr();
 					this->svrMap.Put(serverId, svr);
