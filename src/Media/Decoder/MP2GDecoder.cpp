@@ -352,7 +352,7 @@ Media::Decoder::MP2GDecoder::~MP2GDecoder()
 	}
 }
 
-Text::CStringNN Media::Decoder::MP2GDecoder::GetFilterName()
+Text::CStringZ Media::Decoder::MP2GDecoder::GetFilterName()
 {
 	return CSTR("MP2GDecoder");
 }

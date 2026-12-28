@@ -42,17 +42,17 @@ namespace Net
 	
 		static void __stdcall DataHandler(AnyType userData, UnsafeArray<const UInt8> packetData, UIntOS packetSize);
 	public:
-		RAWCapture(NN<Net::SocketFactory> sockf, UInt32 adapterIP, CaptureType type, FileFormat format, Text::CStringNN fileName, Text::CString appName);
+		RAWCapture(NN<Net::SocketFactory> sockf, UInt32 adapterIP, CaptureType type, FileFormat format, Text::CStringNZ fileName, Text::CString appName);
 		~RAWCapture();
 
 		Bool IsError();
 		UInt64 GetPacketCnt();
 		UInt64 GetDataSize();
 
-		static Text::CStringNN CaptureTypeGetName(CaptureType type);
+		static Text::CStringZ CaptureTypeGetName(CaptureType type);
 		static IO::PacketAnalyse::LinkType CaptureTypeGetLinkType(CaptureType type);
-		static Text::CStringNN FileFormatGetName(FileFormat format);
-		static Text::CStringNN FileFormatGetExt(FileFormat format);
+		static Text::CStringZ FileFormatGetName(FileFormat format);
+		static Text::CStringZ FileFormatGetExt(FileFormat format);
 		static void AddFilters(NN<IO::FileSelector> selector);
 	};
 }

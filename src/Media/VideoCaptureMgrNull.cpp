@@ -25,7 +25,7 @@ Media::VideoCapturer *Media::VideoCaptureMgr::CreateDevice(Int32 devType, UIntOS
 	return 0;
 }
 
-Text::CString Media::VideoCaptureMgr::GetDevTypeName(Int32 devType)
+Text::CStringZ Media::VideoCaptureMgr::GetDevTypeName(Int32 devType)
 {
 	return CSTR("Unknown");
 }

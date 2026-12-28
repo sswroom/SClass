@@ -19,7 +19,7 @@ namespace IO
 		Data::Timestamp stateSince;
 
 	public:
-		VBoxVMInfo(Text::CStringNN name);
+		VBoxVMInfo(Text::CStringNZ name);
 		~VBoxVMInfo();
 
 		NN<Text::String> GetName() const;
@@ -29,7 +29,7 @@ namespace IO
 		void SetState(State state);
 		void SetStateSince(Data::Timestamp stateSince);
 
-		static Text::CStringNN StateGetName(State val);
+		static Text::CStringZ StateGetName(State val);
 	};
 }
 #endif

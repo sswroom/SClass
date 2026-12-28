@@ -17,7 +17,7 @@ Media::Decoder::VDecoderChain::~VDecoderChain()
 	this->srcFilters.DeleteAll();
 }
 
-Text::CStringNN Media::Decoder::VDecoderChain::GetFilterName()
+Text::CStringZ Media::Decoder::VDecoderChain::GetFilterName()
 {
 	NN<Media::VideoSource> sourceVideo;
 	if (this->sourceVideo.SetTo(sourceVideo))

@@ -7,7 +7,7 @@
 #include "Map/ESRI/ESRITileMap.h"
 #include "Text/MyString.h"
 
-Map::ESRI::ESRITileMap::ESRITileMap(NN<Map::ESRI::ESRIMapServer> esriMap, Bool toRelease, Text::CStringNN cacheDir)
+Map::ESRI::ESRITileMap::ESRITileMap(NN<Map::ESRI::ESRIMapServer> esriMap, Bool toRelease, Text::CStringNZ cacheDir)
 {
 	this->esriMap = esriMap;
 	this->toRelease = toRelease;
@@ -27,7 +27,7 @@ Map::ESRI::ESRITileMap::~ESRITileMap()
 	}
 }
 
-Text::CStringNN Map::ESRI::ESRITileMap::GetName() const
+Text::CStringZ Map::ESRI::ESRITileMap::GetName() const
 {
 	return CSTR("ESRITileMap");
 }

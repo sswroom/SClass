@@ -25,7 +25,7 @@ void __stdcall Net::RAWCapture::DataHandler(AnyType userData, UnsafeArray<const 
 	}
 }
 
-Net::RAWCapture::RAWCapture(NN<Net::SocketFactory> sockf, UInt32 adapterIP, CaptureType type, FileFormat format, Text::CStringNN fileName, Text::CString appName)
+Net::RAWCapture::RAWCapture(NN<Net::SocketFactory> sockf, UInt32 adapterIP, CaptureType type, FileFormat format, Text::CStringNZ fileName, Text::CString appName)
 {
 	if (appName.leng == 0)
 	{
@@ -97,7 +97,7 @@ UInt64 Net::RAWCapture::GetDataSize()
 	return this->dataSize;
 }
 
-Text::CStringNN Net::RAWCapture::CaptureTypeGetName(CaptureType type)
+Text::CStringZ Net::RAWCapture::CaptureTypeGetName(CaptureType type)
 {
 	switch (type)
 	{
@@ -129,7 +129,7 @@ IO::PacketAnalyse::LinkType Net::RAWCapture::CaptureTypeGetLinkType(CaptureType 
 	return IO::PacketAnalyse::LinkType::Null;
 }
 
-Text::CStringNN Net::RAWCapture::FileFormatGetName(FileFormat format)
+Text::CStringZ Net::RAWCapture::FileFormatGetName(FileFormat format)
 {
 	switch (format)
 	{
@@ -141,7 +141,7 @@ Text::CStringNN Net::RAWCapture::FileFormatGetName(FileFormat format)
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Net::RAWCapture::FileFormatGetExt(FileFormat format)
+Text::CStringZ Net::RAWCapture::FileFormatGetExt(FileFormat format)
 {
 	switch (format)
 	{

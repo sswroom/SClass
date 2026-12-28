@@ -18,8 +18,8 @@ namespace Math
 			} ReactiveEnergyUnit;
 		public:
 			static Double GetUnitRatio(ReactiveEnergyUnit unit);
-			static Text::CStringNN GetUnitShortName(ReactiveEnergyUnit unit);
-			static Text::CStringNN GetUnitName(ReactiveEnergyUnit unit);
+			static Text::CStringZ GetUnitShortName(ReactiveEnergyUnit unit);
+			static Text::CStringZ GetUnitName(ReactiveEnergyUnit unit);
 			static Double GetConvertRatio(ReactiveEnergyUnit fromUnit, ReactiveEnergyUnit toUnit);
 			static Double Convert(ReactiveEnergyUnit fromUnit, ReactiveEnergyUnit toUnit, Double fromValue);
 		};

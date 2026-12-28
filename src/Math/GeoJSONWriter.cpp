@@ -8,7 +8,7 @@
 #include "Text/MyString.h"
 #include "Text/MyStringFloat.h"
 
-void Math::GeoJSONWriter::SetLastError(Text::CStringNN lastError)
+void Math::GeoJSONWriter::SetLastError(Text::CStringNZ lastError)
 {
 	OPTSTR_DEL(this->lastError);
 	this->lastError = Text::String::New(lastError);
@@ -24,7 +24,7 @@ Math::GeoJSONWriter::~GeoJSONWriter()
 	OPTSTR_DEL(this->lastError);
 }
 
-Text::CStringNN Math::GeoJSONWriter::GetWriterName() const
+Text::CStringZ Math::GeoJSONWriter::GetWriterName() const
 {
 	return CSTR("GeoJSON");
 }

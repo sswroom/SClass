@@ -180,7 +180,7 @@ UIntOS Crypto::Token::JWSignature::GetSignatureLen() const
 	return this->hashValSize;
 }
 
-Text::CStringNN Crypto::Token::JWSignature::AlgorithmGetName(Algorithm alg)
+Text::CStringZ Crypto::Token::JWSignature::AlgorithmGetName(Algorithm alg)
 {
 	switch (alg)
 	{
@@ -218,22 +218,22 @@ Text::CStringNN Crypto::Token::JWSignature::AlgorithmGetName(Algorithm alg)
 	}
 }
 
-Crypto::Token::JWSignature::Algorithm Crypto::Token::JWSignature::AlgorithmGetByName(UnsafeArray<const UTF8Char> name)
+Crypto::Token::JWSignature::Algorithm Crypto::Token::JWSignature::AlgorithmGetByName(Text::CStringNZ name)
 {
-	Text::EnumFinder<Algorithm> finder(UnsafeArray<const Char>::ConvertFrom(name), Algorithm::Unknown);
-	finder.Entry("HS256", Algorithm::HS256);
-	finder.Entry("HS384", Algorithm::HS384);
-	finder.Entry("HS512", Algorithm::HS512);
-	finder.Entry("PS256", Algorithm::PS256);
-	finder.Entry("PS384", Algorithm::PS384);
-	finder.Entry("PS512", Algorithm::PS512);
-	finder.Entry("RS256", Algorithm::RS256);
-	finder.Entry("RS384", Algorithm::RS384);
-	finder.Entry("RS512", Algorithm::RS512);
-	finder.Entry("ES256", Algorithm::ES256);
-	finder.Entry("ES256K", Algorithm::ES256K);
-	finder.Entry("ES384", Algorithm::ES384);
-	finder.Entry("ES512", Algorithm::ES512);
-	finder.Entry("EdDSA", Algorithm::EDDSA);
+	Text::EnumFinder<Algorithm> finder(name, Algorithm::Unknown);
+	finder.Entry(CSTR("HS256"), Algorithm::HS256);
+	finder.Entry(CSTR("HS384"), Algorithm::HS384);
+	finder.Entry(CSTR("HS512"), Algorithm::HS512);
+	finder.Entry(CSTR("PS256"), Algorithm::PS256);
+	finder.Entry(CSTR("PS384"), Algorithm::PS384);
+	finder.Entry(CSTR("PS512"), Algorithm::PS512);
+	finder.Entry(CSTR("RS256"), Algorithm::RS256);
+	finder.Entry(CSTR("RS384"), Algorithm::RS384);
+	finder.Entry(CSTR("RS512"), Algorithm::RS512);
+	finder.Entry(CSTR("ES256"), Algorithm::ES256);
+	finder.Entry(CSTR("ES256K"), Algorithm::ES256K);
+	finder.Entry(CSTR("ES384"), Algorithm::ES384);
+	finder.Entry(CSTR("ES512"), Algorithm::ES512);
+	finder.Entry(CSTR("EdDSA"), Algorithm::EDDSA);
 	return finder.GetResult();
 }

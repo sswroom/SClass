@@ -55,7 +55,7 @@ DB::SQL::SQLStringReader::~SQLStringReader()
 	}
 }
 
-Text::CStringNN DB::SQL::SQLStringReader::GetClassName() const
+Text::CStringZ DB::SQL::SQLStringReader::GetClassName() const
 {
 	return CSTR("SQLStringReader");
 }

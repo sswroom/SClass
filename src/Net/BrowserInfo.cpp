@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "Net/BrowserInfo.h"
 
-Text::CStringNN Net::BrowserInfo::GetName(BrowserType btype)
+Text::CStringZ Net::BrowserInfo::GetName(BrowserType btype)
 {
 	switch (btype)
 	{
@@ -118,7 +118,7 @@ Text::CStringNN Net::BrowserInfo::GetName(BrowserType btype)
 	}
 }
 
-Text::CStringNN Net::BrowserInfo::GetDefName(BrowserType btype)
+Text::CStringZ Net::BrowserInfo::GetDefName(BrowserType btype)
 {
 	switch (btype)
 	{

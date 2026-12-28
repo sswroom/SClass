@@ -94,14 +94,14 @@ namespace IO
 		virtual ~TVControl();
 
 		virtual Bool SendInstruction(CommandType ct) = 0;
-		virtual Bool SendGetCommand(CommandType ct, Int32 *val, UnsafeArray<UTF8Char> sbuff) = 0;
+		virtual Bool SendGetCommand(CommandType ct, OutParam<Int32> val, UnsafeArray<UTF8Char> sbuff) = 0;
 		virtual Bool SendSetCommand(CommandType ct, Int32 val) = 0;
-		virtual void GetSupportedCmd(Data::ArrayListNative<CommandType> *cmdList, Data::ArrayListNative<CommandFormat> *cmdFormats) = 0;
+		virtual void GetSupportedCmd(NN<Data::ArrayListNative<CommandType>> cmdList, NN<Data::ArrayListNative<CommandFormat>> cmdFormats) = 0;
 
-		static IntOS GetTVList(Data::ArrayListNative<TVType> *tvList);
-		static Bool GetTVInfo(TVType tvType, TVInfo *info);
+		static IntOS GetTVList(NN<Data::ArrayListNative<TVType>> tvList);
+		static Bool GetTVInfo(TVType tvType, NN<TVInfo> info);
 		static Optional<TVControl> CreateTVControl(NN<IO::Stream> stm, TVType tvType, Int32 monId);
-		static Text::CStringNN GetCommandName(CommandType cmdType);
+		static Text::CStringZ GetCommandName(CommandType cmdType);
 	};
 }
 #endif

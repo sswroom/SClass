@@ -24,10 +24,10 @@ namespace Manage
 		static NN<Text::String> fileName;
 		static ExceptionAction exAction;
 
-		static Text::CStringNN GetExceptionCodeName(UInt32 exCode);
+		static Text::CStringZ GetExceptionCodeName(UInt32 exCode);
 		static Int32 __stdcall ExceptionHandler(void *exInfo);
 	public:
-		ExceptionRecorder(Text::CStringNN fileName, ExceptionAction exAction);
+		ExceptionRecorder(Text::CStringNZ fileName, ExceptionAction exAction);
 		~ExceptionRecorder();
 	};
 }

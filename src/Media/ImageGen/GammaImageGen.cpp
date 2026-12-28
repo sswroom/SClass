@@ -13,7 +13,7 @@ Media::ImageGen::GammaImageGen::~GammaImageGen()
 {
 }
 
-Text::CStringNN Media::ImageGen::GammaImageGen::GetName() const
+Text::CStringZ Media::ImageGen::GammaImageGen::GetName() const
 {
 	return CSTR("Gamma Test");
 }

@@ -108,7 +108,7 @@ UnsafeArrayOpt<UTF8Char> Media::AVIUtl::AUIVideo::GetSourceName(UnsafeArray<UTF8
 	return nullptr;
 }
 
-Text::CStringNN Media::AVIUtl::AUIVideo::GetFilterName()
+Text::CStringZ Media::AVIUtl::AUIVideo::GetFilterName()
 {
 	return CSTR("AUIVideo");
 }

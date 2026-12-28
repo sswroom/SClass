@@ -1370,7 +1370,7 @@ Map::MapDrawLayer::ObjectClass Map::OSM::OSMData::GetObjectClass() const
 	return ObjectClass::OC_OSMDATA;
 }
 
-Text::CStringNN Map::OSM::ElementTypeGetName(ElementType type)
+Text::CStringZ Map::OSM::ElementTypeGetName(ElementType type)
 {
 	switch (type)
 	{
@@ -1386,7 +1386,7 @@ Text::CStringNN Map::OSM::ElementTypeGetName(ElementType type)
 	}
 }
 
-Map::OSM::ElementType Map::OSM::ElementTypeFromString(Text::CStringNN str)
+Map::OSM::ElementType Map::OSM::ElementTypeFromString(Text::CStringNZ str)
 {
 	if (str.Equals(UTF8STRC("node")))
 	{
@@ -1406,7 +1406,7 @@ Map::OSM::ElementType Map::OSM::ElementTypeFromString(Text::CStringNN str)
 	}
 }
 
-Text::CStringNN Map::OSM::LayerTypeGetName(LayerType val)
+Text::CStringZ Map::OSM::LayerTypeGetName(LayerType val)
 {
 	switch (val)
 	{

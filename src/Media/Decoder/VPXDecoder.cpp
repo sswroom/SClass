@@ -68,7 +68,7 @@ Bool Media::Decoder::VPXDecoder::CaptureImage(ImageCallback imgCb, AnyType userD
 	return false;
 }
 
-Text::CStringNN Media::Decoder::VPXDecoder::GetFilterName()
+Text::CStringZ Media::Decoder::VPXDecoder::GetFilterName()
 {
 	return CSTR("VPXDecoder");
 }

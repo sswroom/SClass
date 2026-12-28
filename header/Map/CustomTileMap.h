@@ -14,10 +14,10 @@ namespace Map
 		Math::RectAreaDbl bounds;
 
 	public:
-		CustomTileMap(Text::CStringNN url, Text::CString cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
+		CustomTileMap(Text::CStringNZ url, Text::CString cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 		virtual ~CustomTileMap();
 
-		virtual Text::CStringNN GetName() const;
+		virtual Text::CStringZ GetName() const;
 		virtual TileType GetTileType() const;
 		virtual TileFormat GetTileFormat() const;
 		virtual UIntOS GetConcurrentCount() const;
@@ -26,7 +26,7 @@ namespace Map
 		virtual Bool GetTileImageURL(NN<Text::StringBuilderUTF8> sb, UIntOS level, Math::Coord2D<Int32> tileId);
 
 		void SetBounds(Math::RectAreaDbl bounds);
-		void SetName(Text::CStringNN name);
+		void SetName(Text::CStringNZ name);
 	};
 }
 #endif

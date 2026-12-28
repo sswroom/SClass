@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "DB/SQL/SQLComment.h"
 
-DB::SQL::SQLComment::SQLComment(Text::CStringNN commentText, CommentType commentType)
+DB::SQL::SQLComment::SQLComment(Text::CStringNZ commentText, CommentType commentType)
 {
 	this->commentText = Text::String::New(commentText);
 	this->commentType = commentType;

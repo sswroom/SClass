@@ -108,7 +108,7 @@ UnsafeArrayOpt<UTF8Char> Media::DShow::DShowVideoCapture::GetSourceName(UnsafeAr
 	return Text::StrWChar_UTF8(buff, this->devName);
 }
 
-Text::CStringNN Media::DShow::DShowVideoCapture::GetFilterName()
+Text::CStringZ Media::DShow::DShowVideoCapture::GetFilterName()
 {
 	return CSTR("DShowVideoCapture");
 }

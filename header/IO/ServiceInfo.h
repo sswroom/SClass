@@ -31,8 +31,8 @@ namespace IO
 			Stopping
 		};
 
-		static Text::CStringNN ServiceStateGetName(ServiceState state);
-		static Text::CStringNN RunStatusGetName(RunStatus status);
+		static Text::CStringZ ServiceStateGetName(ServiceState state);
+		static Text::CStringZ RunStatusGetName(RunStatus status);
 	};
 }
 #endif

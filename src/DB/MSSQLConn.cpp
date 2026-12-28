@@ -4,10 +4,10 @@
 #include "DB/TDSConn.h"
 #include "Text/MyString.h"
 
-Optional<DB::DBConn> DB::MSSQLConn::OpenConnTCP(Text::CStringNN serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CString userName, Text::CString password, NN<IO::LogTool> log, Optional<Text::StringBuilderUTF8> errMsg, Bool continueOnConnError)
+Optional<DB::DBConn> DB::MSSQLConn::OpenConnTCP(Text::CStringNZ serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CString userName, Text::CString password, NN<IO::LogTool> log, Optional<Text::StringBuilderUTF8> errMsg, Bool continueOnConnError)
 {
-	Text::CStringNN nnuserName;
-	Text::CStringNN nnpassword;
+	Text::CStringZ nnuserName;
+	Text::CStringZ nnpassword;
 	if (TDSConn::IsSupported() && userName.SetTo(nnuserName) && password.SetTo(nnpassword))
 	{
 		NN<DB::TDSConn> conn;
@@ -112,7 +112,7 @@ Optional<DB::DBConn> DB::MSSQLConn::OpenConnTCP(Text::CStringNN serverHost, UInt
 	}
 }
 
-Optional<DB::DBTool> DB::MSSQLConn::CreateDBToolTCP(Text::CStringNN serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CString userName, Text::CString password, NN<IO::LogTool> log, Text::CString logPrefix, Bool continueOnConnError)
+Optional<DB::DBTool> DB::MSSQLConn::CreateDBToolTCP(Text::CStringNZ serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CString userName, Text::CString password, NN<IO::LogTool> log, Text::CString logPrefix, Bool continueOnConnError)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendOpt(logPrefix);

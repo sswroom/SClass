@@ -126,7 +126,7 @@ namespace Manage
 		NN<Session> CreateSess(NN<Registers> regs, UnsafeArray<UInt8> code, UInt16 codeSegm);
 		void DeleteSess(NN<Session> sess);
 
-		virtual Text::CStringNN GetHeader(Bool fullRegs) const;
+		virtual Text::CStringZ GetHeader(Bool fullRegs) const;
 		virtual Bool Disasm16(NN<IO::Writer> writer, Optional<Manage::AddressResolver> addrResol, InOutParam<UInt16> currInst, InOutParam<UInt16> currStack, InOutParam<UInt16> currFrame, NN<Data::ArrayListUInt32> callAddrs, NN<Data::ArrayListUInt32> jmpAddrs, OutParam<UInt16> blockStart, OutParam<UInt16> blockEnd, NN<Manage::Dasm::Dasm_Regs> regs, NN<Manage::MemoryReader> memReader, Bool fullRegs); // true = succ
 		virtual NN<Dasm_Regs> CreateRegs() const;
 		virtual void FreeRegs(NN<Dasm_Regs> regs) const;

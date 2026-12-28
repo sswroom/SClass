@@ -21,7 +21,7 @@ namespace Map
 		UInt32 defLCID;
 
 	public:
-		RevGeoDir(Text::CStringNN cfgDir, UInt32 defLCID, NN<IO::Writer> errWriter);
+		RevGeoDir(Text::CStringNZ cfgDir, UInt32 defLCID, NN<IO::Writer> errWriter);
 		virtual ~RevGeoDir();
 
 		virtual UnsafeArrayOpt<UTF8Char> SearchName(UnsafeArray<UTF8Char> buff, UIntOS buffSize, Math::Coord2DDbl pos, UInt32 lcid);

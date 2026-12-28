@@ -12,7 +12,7 @@ DB::SQL::SQLEmbeddedReader::~SQLEmbeddedReader()
 	this->table->CloseReader(this->r);
 }
 
-Text::CStringNN DB::SQL::SQLEmbeddedReader::GetClassName() const
+Text::CStringZ DB::SQL::SQLEmbeddedReader::GetClassName() const
 {
 	return CSTR("SQLEmbeddedReader");
 }

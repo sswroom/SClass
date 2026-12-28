@@ -102,10 +102,10 @@ namespace IO
 		Bool ToString(NN<Text::StringBuilderUTF8> sb) const;
 		NN<IO::StreamData> CreateStreamData() const;
 
-		static Text::CStringNN GetProcessorFamily(UInt32 family);
-		static Text::CStringNN GetConnectorType(UInt8 type);
-		static Text::CStringNN GetPortType(UInt8 type);
-		static Text::CStringNN GetSystemBootStatus(UInt8 type);
+		static Text::CStringZ GetProcessorFamily(UInt32 family);
+		static Text::CStringZ GetConnectorType(UInt8 type);
+		static Text::CStringZ GetPortType(UInt8 type);
+		static Text::CStringZ GetSystemBootStatus(UInt8 type);
 	};
 }
 #endif

@@ -16,7 +16,7 @@ IO::ProtoDec::TSProtocolDecoder::~TSProtocolDecoder()
 	MemFreeArr(this->protoBuff);
 }
 
-Text::CStringNN IO::ProtoDec::TSProtocolDecoder::GetName() const
+Text::CStringZ IO::ProtoDec::TSProtocolDecoder::GetName() const
 {
 	return CSTR("TS");
 }

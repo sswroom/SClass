@@ -149,7 +149,7 @@ Net::ConnectionInfo::ConnectionStatus Net::ConnectionInfo::GetConnectionStatus()
 	return this->ent.connStatus;
 }
 
-Text::CStringNN Net::ConnectionInfo::ConnectionTypeGetName(ConnectionType connType)
+Text::CStringZ Net::ConnectionInfo::ConnectionTypeGetName(ConnectionType connType)
 {
 	switch (connType)
 	{
@@ -171,7 +171,7 @@ Text::CStringNN Net::ConnectionInfo::ConnectionTypeGetName(ConnectionType connTy
 	}
 }
 
-Text::CStringNN Net::ConnectionInfo::ConnectionStatusGetName(ConnectionStatus connStatus)
+Text::CStringZ Net::ConnectionInfo::ConnectionStatusGetName(ConnectionStatus connStatus)
 {
 	switch (connStatus)
 	{

@@ -20,7 +20,7 @@ namespace DB
 			NN<Text::String> commentText;
 			CommentType commentType;
 		public:
-			SQLComment(Text::CStringNN commentText, CommentType commentType);
+			SQLComment(Text::CStringNZ commentText, CommentType commentType);
 			virtual ~SQLComment();
 
 			virtual CommandType GetCommandType() const;

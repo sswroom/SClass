@@ -28,17 +28,17 @@ namespace IO
 
 			static UInt32 __stdcall RecvThread(AnyType userObj);
 			Bool SendCommand(Text::CStringNN cmd, UnsafeArray<UTF8Char> cmdReply, Int32 cmdTimeout);
-			Bool GetParameter(UInt8 opCodePage, UInt8 opCode, UInt16 *maxVal, UInt16 *currVal, Int32 cmdTimeout);
+			Bool GetParameter(UInt8 opCodePage, UInt8 opCode, OutParam<UInt16> maxVal, OutParam<UInt16> currVal, Int32 cmdTimeout);
 			Bool SetParameter(UInt8 opCodePage, UInt8 opCode, UInt16 val, Int32 cmdTimeout);
 		public:
 			NECTVControl(NN<IO::Stream> stm, Int32 monId);
 			virtual ~NECTVControl();
 
 			virtual Bool SendInstruction(CommandType ct);
-			virtual Bool SendGetCommand(CommandType ct, Int32 *val, UnsafeArray<UTF8Char> sbuff);
+			virtual Bool SendGetCommand(CommandType ct, OutParam<Int32> val, UnsafeArray<UTF8Char> sbuff);
 			virtual Bool SendSetCommand(CommandType ct, Int32 val);
-			virtual void GetSupportedCmd(Data::ArrayListNative<CommandType> *cmdList, Data::ArrayListNative<CommandFormat> *cmdFormats);
-			static Bool GetInfo(IO::TVControl::TVInfo *info);
+			virtual void GetSupportedCmd(NN<Data::ArrayListNative<CommandType>> cmdList, NN<Data::ArrayListNative<CommandFormat>> cmdFormats);
+			static Bool GetInfo(NN<IO::TVControl::TVInfo> info);
 		};
 	}
 }

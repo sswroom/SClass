@@ -87,7 +87,7 @@ Optional<Media::VideoCapturer> Media::VideoCaptureMgr::CreateDevice(Int32 devTyp
 	}
 }
 
-Text::CStringNN Media::VideoCaptureMgr::GetDevTypeName(Int32 devType)
+Text::CStringZ Media::VideoCaptureMgr::GetDevTypeName(Int32 devType)
 {
 	switch (devType)
 	{

@@ -908,7 +908,7 @@ void IO::SeleniumIDERunner::FillMobileItemSelector(NN<UI::ItemSelector> selector
 	selector->AddItem(CSTR("Facebook on Android"), 0);
 }
 
-Text::CStringNN IO::SeleniumIDERunner::BrowserTypeGetName(BrowserType val)
+Text::CStringZ IO::SeleniumIDERunner::BrowserTypeGetName(BrowserType val)
 {
 	switch (val)
 	{

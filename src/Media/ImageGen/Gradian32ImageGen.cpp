@@ -12,7 +12,7 @@ Media::ImageGen::Gradian32ImageGen::~Gradian32ImageGen()
 {
 }
 
-Text::CStringNN Media::ImageGen::Gradian32ImageGen::GetName() const
+Text::CStringZ Media::ImageGen::Gradian32ImageGen::GetName() const
 {
 	return CSTR("Gradian Test 32-bit");
 }

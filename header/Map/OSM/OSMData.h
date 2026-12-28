@@ -263,9 +263,9 @@ namespace Map
 
 			virtual ObjectClass GetObjectClass() const;
 		};
-		Text::CStringNN ElementTypeGetName(ElementType type);
-		ElementType ElementTypeFromString(Text::CStringNN str);
-		Text::CStringNN LayerTypeGetName(LayerType layerType);
+		Text::CStringZ ElementTypeGetName(ElementType type);
+		ElementType ElementTypeFromString(Text::CStringNZ str);
+		Text::CStringZ LayerTypeGetName(LayerType layerType);
 	}
 }
 #endif

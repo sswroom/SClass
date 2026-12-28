@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "Manage/OSInfo.h"
 
-Text::CStringNN Manage::OSInfo::GetName(OSType osType)
+Text::CStringZ Manage::OSInfo::GetName(OSType osType)
 {
 	switch (osType)
 	{
@@ -38,7 +38,7 @@ Text::CStringNN Manage::OSInfo::GetName(OSType osType)
 	}
 }
 
-Text::CStringNN Manage::OSInfo::GetDefName(OSType osType)
+Text::CStringZ Manage::OSInfo::GetDefName(OSType osType)
 {
 	switch (osType)
 	{
@@ -76,7 +76,7 @@ Text::CStringNN Manage::OSInfo::GetDefName(OSType osType)
 
 void Manage::OSInfo::GetCommonName(NN<Text::StringBuilderUTF8> sb, OSType osType, Text::CString osVer)
 {
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (osType == Manage::OSInfo::OT_DARWIN)
 	{
 		if (!osVer.SetTo(nns) || nns.leng == 0)

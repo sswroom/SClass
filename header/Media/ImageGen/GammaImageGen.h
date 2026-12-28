@@ -12,7 +12,7 @@ namespace Media
 			GammaImageGen();
 			virtual ~GammaImageGen();
 
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 			virtual Optional<Media::RasterImage> GenerateImage(NN<const Media::ColorProfile> colorProfile, Math::Size2D<UIntOS> size);
 		};
 	}

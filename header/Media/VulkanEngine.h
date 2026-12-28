@@ -43,7 +43,7 @@ namespace Media
 		VulkanEngine();
 		virtual ~VulkanEngine();
 
-		virtual Text::CStringNN GetEngineName() const;
+		virtual Text::CStringZ GetEngineName() const;
 		virtual Bool IsError() const;
 		virtual Optional<Engine3DScene> CreateScene(Optional<ControlHandle> ctrlHdl);
 		virtual void DeleteScene(NN<Engine3DScene> scene);

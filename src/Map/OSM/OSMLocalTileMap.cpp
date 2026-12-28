@@ -193,7 +193,7 @@ Map::OSM::OSMLocalTileMap::~OSMLocalTileMap()
 	OPTSTR_DEL(this->name);
 }
 
-Text::CStringNN Map::OSM::OSMLocalTileMap::GetName() const
+Text::CStringZ Map::OSM::OSMLocalTileMap::GetName() const
 {
 	NN<Text::String> name;
 	if (this->name.SetTo(name))

@@ -38,7 +38,7 @@ namespace IO
 		virtual Optional<IO::SensorOrientation> GetSensorOrientation();
 		virtual Optional<IO::SensorLocation> GetSensorLocation();
 
-		static Text::CStringNN GetSensorTypeName(SensorType sensorType);
+		static Text::CStringZ GetSensorTypeName(SensorType sensorType);
 	};
 }
 

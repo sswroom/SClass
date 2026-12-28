@@ -23,7 +23,7 @@ UIntOS Map::BaseMapLayer::GetLayerTypes(NN<Data::ArrayListNative<BaseLayerType>>
 	return layerTypes->GetCount() - initCnt;
 }
 
-Text::CStringNN Map::BaseMapLayer::BaseLayerTypeGetName(BaseLayerType blt)
+Text::CStringZ Map::BaseMapLayer::BaseLayerTypeGetName(BaseLayerType blt)
 {
 	switch (blt)
 	{

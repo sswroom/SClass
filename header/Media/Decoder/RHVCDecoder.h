@@ -38,7 +38,7 @@ namespace Media
 			RHVCDecoder(NN<VideoSource> sourceVideo, Bool toRelease);
 			virtual ~RHVCDecoder();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			virtual Bool HasFrameCount();
 			virtual UIntOS GetFrameCount();

@@ -12,7 +12,7 @@ Double Math::Unit::ApparentPower::GetUnitRatio(ApparentPowerUnit unit)
 	return 1;
 }
 
-Text::CStringNN Math::Unit::ApparentPower::GetUnitShortName(ApparentPowerUnit unit)
+Text::CStringZ Math::Unit::ApparentPower::GetUnitShortName(ApparentPowerUnit unit)
 {
 	switch (unit)
 	{
@@ -22,7 +22,7 @@ Text::CStringNN Math::Unit::ApparentPower::GetUnitShortName(ApparentPowerUnit un
 	return CSTR("");
 }
 
-Text::CStringNN Math::Unit::ApparentPower::GetUnitName(ApparentPowerUnit unit)
+Text::CStringZ Math::Unit::ApparentPower::GetUnitName(ApparentPowerUnit unit)
 {
 	switch (unit)
 	{

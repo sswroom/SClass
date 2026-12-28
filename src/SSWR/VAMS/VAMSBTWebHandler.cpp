@@ -3,7 +3,7 @@
 #include "IO/Path.h"
 #include "SSWR/VAMS/VAMSBTWebHandler.h"
 
-Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::DevData(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebServiceHandler> hdlr)
+Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::DevData(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebServiceHandler> hdlr)
 {
 	NN<SSWR::VAMS::VAMSBTWebHandler> me = NN<SSWR::VAMS::VAMSBTWebHandler>::ConvertFrom(hdlr);
 	req->ParseHTTPForm();
@@ -21,7 +21,7 @@ Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::DevData(NN<Net::WebServer::WebReque
 	return me->ResponseJSONStr(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
 }
 
-Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::KAData(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> hdlr)
+Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::KAData(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> hdlr)
 {
 	NN<SSWR::VAMS::VAMSBTWebHandler> me = NN<SSWR::VAMS::VAMSBTWebHandler>::ConvertFrom(hdlr);
 	req->ParseHTTPForm();
@@ -35,7 +35,7 @@ Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::KAData(NN<Net::WebServer::WebReques
 	return me->ResponseJSONStr(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
 }
 
-Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::LogData(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> hdlr)
+Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::LogData(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> hdlr)
 {
 	NN<SSWR::VAMS::VAMSBTWebHandler> me = NN<SSWR::VAMS::VAMSBTWebHandler>::ConvertFrom(hdlr);
 	Int32 progId;
@@ -88,7 +88,7 @@ Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::LogData(NN<Net::WebServer::WebReque
 	}
 }
 
-Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::ListData(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> hdlr)
+Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::ListData(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> hdlr)
 {
 	NN<SSWR::VAMS::VAMSBTWebHandler> me = NN<SSWR::VAMS::VAMSBTWebHandler>::ConvertFrom(hdlr);
 	Data::ArrayListNative<Int32> progList;
@@ -136,7 +136,7 @@ Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::ListData(NN<Net::WebServer::WebRequ
 	return true;
 }
 
-Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::ListItem(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> hdlr)
+Bool __stdcall SSWR::VAMS::VAMSBTWebHandler::ListItem(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> hdlr)
 {
 	NN<SSWR::VAMS::VAMSBTWebHandler> me = NN<SSWR::VAMS::VAMSBTWebHandler>::ConvertFrom(hdlr);
 	Int32 progId;

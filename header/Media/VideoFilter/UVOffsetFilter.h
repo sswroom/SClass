@@ -17,7 +17,7 @@ namespace Media
 			UVOffsetFilter(Media::VideoSource *srcVideo);
 			virtual ~UVOffsetFilter();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			void SetOffset(Int32 uOfst, Int32 vOfst);
 		};

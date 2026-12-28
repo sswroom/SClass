@@ -205,10 +205,10 @@ namespace IO
 		Bool ADAM4080CounterHasOverflow(UInt8 addr, UInt8 channel, OutParam<Bool> overflow);
 
 		static UInt32 BaudRateGetBps(BaudRate baudRate);
-		static Text::CStringNN DataFormatGetName(DataFormat dataFormat);
-		static Text::CStringNN IntegrationTimeGetName(IntegrationTime intTime);
-		static Text::CStringNN TypeCodeGetName(TypeCode typeCode);
-		static Text::CStringNN SlewRateGetName(SlewRate slewRate);
+		static Text::CStringZ DataFormatGetName(DataFormat dataFormat);
+		static Text::CStringZ IntegrationTimeGetName(IntegrationTime intTime);
+		static Text::CStringZ TypeCodeGetName(TypeCode typeCode);
+		static Text::CStringZ SlewRateGetName(SlewRate slewRate);
 	};
 }
 #endif

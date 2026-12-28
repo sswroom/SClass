@@ -48,7 +48,7 @@ namespace Media
 			void InitValues();
 		public:
 			JasperReport(NN<Text::String> sourceName);
-			JasperReport(Text::CStringNN sourceName);
+			JasperReport(Text::CStringNZ sourceName);
 			virtual ~JasperReport();
 
 			virtual IO::ParserType GetParserType() const;

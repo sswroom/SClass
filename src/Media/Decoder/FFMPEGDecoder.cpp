@@ -898,7 +898,7 @@ Bool Media::Decoder::FFMPEGDecoder::CaptureImage(ImageCallback imgCb, AnyType us
 	return false;
 }
 
-Text::CStringNN Media::Decoder::FFMPEGDecoder::GetFilterName()
+Text::CStringZ Media::Decoder::FFMPEGDecoder::GetFilterName()
 {
 	return CSTR("FFMPEGDecoder");
 }

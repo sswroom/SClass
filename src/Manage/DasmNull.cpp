@@ -12,7 +12,7 @@ Manage::DasmNull::~DasmNull()
 {
 }
 
-Text::CStringNN Manage::DasmNull::GetHeader(Bool fullRegs)
+Text::CStringZ Manage::DasmNull::GetHeader(Bool fullRegs)
 {
 	return CSTR("Code");
 }

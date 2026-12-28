@@ -26,7 +26,7 @@ namespace Media
 			VP09Decoder(NN<VideoSource> sourceVideo, Bool toRelease);
 			virtual ~VP09Decoder();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			virtual Bool HasFrameCount();
 			virtual UIntOS GetFrameCount();

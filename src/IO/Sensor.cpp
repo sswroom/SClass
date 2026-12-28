@@ -36,7 +36,7 @@ Optional<IO::SensorLight> IO::Sensor::GetSensorLight()
 	return nullptr;
 }
 
-Text::CStringNN IO::Sensor::GetSensorTypeName(SensorType sensorType)
+Text::CStringZ IO::Sensor::GetSensorTypeName(SensorType sensorType)
 {
 	switch (sensorType)
 	{

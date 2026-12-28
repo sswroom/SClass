@@ -711,7 +711,7 @@ UInt32 IO::AdvantechASCIIChannel::BaudRateGetBps(BaudRate baudRate)
 	}
 }
 
-Text::CStringNN IO::AdvantechASCIIChannel::DataFormatGetName(DataFormat dataFormat)
+Text::CStringZ IO::AdvantechASCIIChannel::DataFormatGetName(DataFormat dataFormat)
 {
 	switch (dataFormat)
 	{
@@ -729,7 +729,7 @@ Text::CStringNN IO::AdvantechASCIIChannel::DataFormatGetName(DataFormat dataForm
 	}
 }
 
-Text::CStringNN IO::AdvantechASCIIChannel::IntegrationTimeGetName(IntegrationTime intTime)
+Text::CStringZ IO::AdvantechASCIIChannel::IntegrationTimeGetName(IntegrationTime intTime)
 {
 	switch (intTime)
 	{
@@ -743,7 +743,7 @@ Text::CStringNN IO::AdvantechASCIIChannel::IntegrationTimeGetName(IntegrationTim
 	}
 }
 
-Text::CStringNN IO::AdvantechASCIIChannel::TypeCodeGetName(TypeCode typeCode)
+Text::CStringZ IO::AdvantechASCIIChannel::TypeCodeGetName(TypeCode typeCode)
 {
 	switch (typeCode)
 	{
@@ -858,7 +858,7 @@ Text::CStringNN IO::AdvantechASCIIChannel::TypeCodeGetName(TypeCode typeCode)
 	}
 }
 
-Text::CStringNN IO::AdvantechASCIIChannel::SlewRateGetName(SlewRate slewRate)
+Text::CStringZ IO::AdvantechASCIIChannel::SlewRateGetName(SlewRate slewRate)
 {
 	switch (slewRate)
 	{

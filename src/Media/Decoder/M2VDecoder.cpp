@@ -135,7 +135,7 @@ Media::Decoder::M2VDecoder::~M2VDecoder()
 	}
 }
 
-Text::CStringNN Media::Decoder::M2VDecoder::GetFilterName()
+Text::CStringZ Media::Decoder::M2VDecoder::GetFilterName()
 {
 	return CSTR("M2VDecoder");
 }

@@ -7,8 +7,8 @@ namespace IO
 	class WindowsError
 	{
 	public:
-		static Text::CStringNN GetString(UInt32 errorCode);
-		static Text::CStringNN GetNotifyName(UInt32 code);
+		static Text::CStringZ GetString(UInt32 errorCode);
+		static Text::CStringZ GetNotifyName(UInt32 code);
 	};
 }
 #endif

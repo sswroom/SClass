@@ -199,14 +199,14 @@ namespace Net
 		virtual void ItemRemoved(NN<Net::RSSItem> item);
 		WeatherSignal GetCurrentSignal();
 
-		static PSR PSRParse(Text::CStringNN psr);
-		static Text::CStringNN ForecastIconGetName(ForecastIcon icon);
-		static Text::CStringNN PSRGetName(PSR psr);
-		static WeatherWarning WeatherWarningParse(Text::CStringNN warning);
-		static Text::CStringNN WeatherWarningGetCode(WeatherWarning warning);
-		static Text::CStringNN WeatherWarningGetName(WeatherWarning warning);
-		static SignalAction SignalActionParse(Text::CStringNN action);
-		static Text::CStringNN SignalActionGetName(SignalAction action);
+		static PSR PSRParse(Text::CStringNZ psr);
+		static Text::CStringZ ForecastIconGetName(ForecastIcon icon);
+		static Text::CStringZ PSRGetName(PSR psr);
+		static WeatherWarning WeatherWarningParse(Text::CStringNZ warning);
+		static Text::CStringZ WeatherWarningGetCode(WeatherWarning warning);
+		static Text::CStringZ WeatherWarningGetName(WeatherWarning warning);
+		static SignalAction SignalActionParse(Text::CStringNZ action);
+		static Text::CStringZ SignalActionGetName(SignalAction action);
 	};
 }
 #endif

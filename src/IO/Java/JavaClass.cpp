@@ -14,7 +14,7 @@
 #include <stdio.h>
 //#define VERBOSE
 
-Text::CStringNN IO::Java::JavaClass::CondType2String(CondType ct)
+Text::CStringZ IO::Java::JavaClass::CondType2String(CondType ct)
 {
 	switch (ct)
 	{
@@ -35,7 +35,7 @@ Text::CStringNN IO::Java::JavaClass::CondType2String(CondType ct)
 	}
 }
 
-Text::CStringNN IO::Java::JavaClass::CondType2IString(CondType ct)
+Text::CStringZ IO::Java::JavaClass::CondType2IString(CondType ct)
 {
 	switch (ct)
 	{
@@ -9259,7 +9259,7 @@ Optional<IO::Java::JavaClass> IO::Java::JavaClass::ParseBuff(Text::CStringNN sou
 	return cls;
 }
 
-Text::CStringNN IO::Java::JavaClass::EndTypeGetName(EndType et)
+Text::CStringZ IO::Java::JavaClass::EndTypeGetName(EndType et)
 {
 	switch (et)
 	{

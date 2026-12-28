@@ -50,8 +50,8 @@ namespace Crypto
 			UnsafeArray<const UInt8> GetSignature() const;
 			UIntOS GetSignatureLen() const;
 
-			static Text::CStringNN AlgorithmGetName(Algorithm alg);
-			static Algorithm AlgorithmGetByName(UnsafeArray<const UTF8Char> name);
+			static Text::CStringZ AlgorithmGetName(Algorithm alg);
+			static Algorithm AlgorithmGetByName(Text::CStringNZ name);
 		};
 	}
 }

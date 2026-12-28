@@ -13,7 +13,7 @@ namespace IO
 		IO::FileStream fs;
 		Sync::Mutex mut;
 	public:
-		PcapngWriter(Text::CStringNN fileName, IO::PacketAnalyse::LinkType linkType, Text::CStringNN appName);
+		PcapngWriter(Text::CStringNZ fileName, IO::PacketAnalyse::LinkType linkType, Text::CStringNZ appName);
 		virtual ~PcapngWriter();
 
 		virtual Bool IsError() const;

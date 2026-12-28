@@ -432,7 +432,7 @@ Media::Decoder::RAVCDecoder::~RAVCDecoder()
 	MemFreeAArr(this->frameBuff);
 }
 
-Text::CStringNN Media::Decoder::RAVCDecoder::GetFilterName()
+Text::CStringZ Media::Decoder::RAVCDecoder::GetFilterName()
 {
 	return CSTR("RAVCDecoder");
 }

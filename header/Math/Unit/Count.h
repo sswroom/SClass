@@ -26,8 +26,8 @@ namespace Math
 			} CountUnit;
 		public:
 			static Double GetUnitRatio(CountUnit unit);
-			static Text::CStringNN GetUnitShortName(CountUnit unit);
-			static Text::CStringNN GetUnitName(CountUnit unit);
+			static Text::CStringZ GetUnitShortName(CountUnit unit);
+			static Text::CStringZ GetUnitName(CountUnit unit);
 			static Double GetConvertRatio(CountUnit fromUnit, CountUnit toUnit);
 			static Double Convert(CountUnit fromUnit, CountUnit toUnit, Double fromValue);
 			static UnsafeArray<UTF8Char> WellFormat(UnsafeArray<UTF8Char> sbuff, Double val);

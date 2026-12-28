@@ -1,19 +1,19 @@
 #ifndef _SM_DATA_ARRAYLISTSTRFAST
 #define _SM_DATA_ARRAYLISTSTRFAST
-#include "Data/SortableArrayListObj.hpp"
+#include "Data/SortableArrayListNN.hpp"
 #include "Text/String.h"
 
 namespace Data
 {
-	class ArrayListStrFast : public Data::SortableArrayListObj<Text::String*>
+	class ArrayListStrFast : public Data::SortableArrayListNN<Text::String>
 	{
 	public:
 		ArrayListStrFast();
 		ArrayListStrFast(UIntOS capacity);
 
-		virtual NN<Data::ArrayListObj<Text::String*>> Clone() const;
-		virtual IntOS Compare(Text::String *obj1, Text::String *obj2) const;
-		IntOS SortedIndexOf(Text::CStringNN str) const;
+		virtual NN<Data::ArrayListNN<Text::String>> Clone() const;
+		virtual IntOS Compare(NN<Text::String> obj1, NN<Text::String> obj2) const;
+		IntOS SortedIndexOf(Text::CStringNZ str) const;
 	};
 }
 #endif

@@ -20,7 +20,7 @@ namespace Media
 			virtual ~VPXDecoder();
 
 			virtual Bool CaptureImage(ImageCallback imgCb, AnyType userData);
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			virtual Bool GetVideoInfo(NN<Media::FrameInfo> info, OutParam<UInt32> frameRateNorm, OutParam<UInt32> frameRateDenorm, OutParam<UIntOS> maxFrameSize);
 			virtual void Stop();

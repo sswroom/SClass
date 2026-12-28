@@ -150,7 +150,7 @@ namespace SSWR
 			static void __stdcall OnDataRecv(AnyType userObj, Data::ByteArrayR data);
 			static void __stdcall OnDataSend(AnyType userObj, Data::ByteArrayR data);
 
-			static void __stdcall OnMODBUSEntry(AnyType userObj, Text::CStringNN name, UInt8 devAddr, UInt32 regAddr, IO::MODBUSController::DataType dt, Math::Unit::UnitBase::ValueType vt, Int32 unit, Int32 denorm);
+			static void __stdcall OnMODBUSEntry(AnyType userObj, Text::CStringZ name, UInt8 devAddr, UInt32 regAddr, IO::MODBUSController::DataType dt, Math::Unit::UnitBase::ValueType vt, Int32 unit, Int32 denorm);
 			void StopStream(Bool clearUI);
 
 		public:
@@ -159,7 +159,7 @@ namespace SSWR
 
 			virtual void OnMonitorChanged();
 
-			static Text::CStringNN DeviceTypeGetName(DeviceType dt);
+			static Text::CStringZ DeviceTypeGetName(DeviceType dt);
 		};
 	}
 }

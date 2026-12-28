@@ -6,7 +6,7 @@
 #include "Text/JSONBuilder.h"
 #include "Text/StringTool.h"
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::LoginFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::LoginFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -29,7 +29,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::LoginFunc(NN<Net::WebS
 	return false;
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetSessionFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetSessionFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -47,7 +47,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetSessionFunc(NN<Net:
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetServersFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetServersFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -73,7 +73,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetServersFunc(NN<Net:
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetAlertsFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetAlertsFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -99,7 +99,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::GetAlertsFunc(NN<Net::
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::AddServerURLFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::AddServerURLFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -155,7 +155,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::AddServerURLFunc(NN<Ne
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::DeleteServerFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::DeleteServerFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -177,7 +177,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::DeleteServerFunc(NN<Ne
 	return me->ResponseJSONStr(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::AddAlertSMTPFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::AddAlertSMTPFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -266,7 +266,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::AddAlertSMTPFunc(NN<Ne
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::TestAlertFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::TestAlertFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -288,7 +288,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::TestAlertFunc(NN<Net::
 	return me->ResponseJSONStr(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::DeleteAlertFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::DeleteAlertFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	ServerMonitorSession sess(me->sessMgr.GetSession(req, resp));
@@ -310,7 +310,7 @@ Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::DeleteAlertFunc(NN<Net
 	return me->ResponseJSONStr(req, resp, 0, CSTR("{\"status\":\"ok\"}"));
 }
 
-Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::LogoutFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::ServerMonitor::ServerMonitorHandler::LogoutFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<ServerMonitorHandler> me = NN<ServerMonitorHandler>::ConvertFrom(svcHdlr);
 	me->sessMgr.DeleteSession(req, resp);
@@ -349,7 +349,7 @@ void SSWR::ServerMonitor::ServerMonitorHandler::AppendAlertInfo(NN<Text::JSONBui
 	json->ObjectAddStr(CSTR("targets"), alertInfo->targets);
 }
 
-SSWR::ServerMonitor::ServerMonitorHandler::ServerMonitorHandler(NN<ServerMonitorCore> core, Text::CStringNN rootDir) : Net::WebServer::WebServiceHandler(rootDir), sessMgr(CSTR("/api"), OnSessionDel, this, 300, OnSessionCheck, this, CSTR("ServerSession"))
+SSWR::ServerMonitor::ServerMonitorHandler::ServerMonitorHandler(NN<ServerMonitorCore> core, Text::CStringNZ rootDir) : Net::WebServer::WebServiceHandler(rootDir), sessMgr(CSTR("/api"), OnSessionDel, this, 300, OnSessionCheck, this, CSTR("ServerSession"))
 {
 	this->core = core;
 

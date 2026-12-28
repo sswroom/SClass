@@ -269,7 +269,7 @@ Media::Decoder::RHVCDecoder::~RHVCDecoder()
 	MemFreeAArr(this->frameBuff);
 }
 
-Text::CStringNN Media::Decoder::RHVCDecoder::GetFilterName()
+Text::CStringZ Media::Decoder::RHVCDecoder::GetFilterName()
 {
 	return CSTR("RHVCDecoder");
 }

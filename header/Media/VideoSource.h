@@ -56,7 +56,7 @@ namespace Media
 		virtual Bool CaptureImage(ImageCallback imgCb, AnyType userData);
 
 		virtual UnsafeArrayOpt<UTF8Char> GetSourceName(UnsafeArray<UTF8Char> buff) = 0;
-		virtual Text::CStringNN GetFilterName() = 0;
+		virtual Text::CStringZ GetFilterName() = 0;
 
 		virtual void SetBorderCrop(UIntOS cropLeft, UIntOS cropTop, UIntOS cropRight, UIntOS cropBottom) = 0;
 		virtual void GetBorderCrop(OutParam<UIntOS> cropLeft, OutParam<UIntOS> cropTop, OutParam<UIntOS> cropRight, OutParam<UIntOS> cropBottom) = 0;

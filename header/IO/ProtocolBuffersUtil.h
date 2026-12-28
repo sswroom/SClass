@@ -34,7 +34,7 @@ namespace IO
 		static UIntOS ReadVarInt(UnsafeArray<const UInt8> buff, UIntOS buffOfst, OutParam<Int64> val);
 		static UIntOS ReadVarSInt(UnsafeArray<const UInt8> buff, UIntOS buffOfst, OutParam<Int64> val);
 		static Int64 ToSInt64(UInt64 val);
-		static Text::CStringNN WireTypeGetName(UInt8 wireType);
+		static Text::CStringZ WireTypeGetName(UInt8 wireType);
 		static Optional<IO::MemoryStream> DecompressBlob(Data::ByteArrayR blobData);
 		static Bool ParseOSMHeader(NN<IO::MemoryStream> blobStm, NN<Map::OSM::OSMData> osmData);
 		static Bool ParseOSMData(NN<IO::MemoryStream> blobStm, NN<Map::OSM::OSMData> osmData);

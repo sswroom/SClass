@@ -1388,7 +1388,7 @@ UIntOS Map::WebMapTileServiceSource::GetResourceInfoTypeNames(NN<Data::ArrayList
 	return resourceTypeNames->GetCount() - initCnt;
 }
 
-Text::CStringNN Map::WebMapTileServiceSource::GetExt(Map::TileMap::TileFormat format)
+Text::CStringZ Map::WebMapTileServiceSource::GetExt(Map::TileMap::TileFormat format)
 {
 	switch (format)
 	{

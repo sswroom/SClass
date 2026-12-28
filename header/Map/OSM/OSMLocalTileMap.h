@@ -29,7 +29,7 @@ namespace Map
 			OSMLocalTileMap(NN<IO::PackageFile> pkgFile, NN<Text::String> name, NN<Text::String> format, UIntOS minZoom, UIntOS maxZoom, Math::Coord2DDbl minCoord, Math::Coord2DDbl maxCoord);
 			virtual ~OSMLocalTileMap();
 
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 			virtual Bool IsError() const;
 			virtual TileType GetTileType() const;
 			virtual UIntOS GetMinLevel() const;

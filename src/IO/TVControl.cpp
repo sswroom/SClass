@@ -13,14 +13,14 @@ IO::TVControl::~TVControl()
 {
 }
 
-IntOS IO::TVControl::GetTVList(Data::ArrayListNative<TVType> *tvList)
+IntOS IO::TVControl::GetTVList(NN<Data::ArrayListNative<TVType>> tvList)
 {
 	tvList->Add(TVT_MDT701S);
 	tvList->Add(TVT_NEC);
 	return 1;
 }
 
-Bool IO::TVControl::GetTVInfo(TVType tvType, TVInfo *info)
+Bool IO::TVControl::GetTVInfo(TVType tvType, NN<TVInfo> info)
 {
 	switch (tvType)
 	{

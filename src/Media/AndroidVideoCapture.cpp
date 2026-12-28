@@ -74,7 +74,7 @@ UnsafeArrayOpt<UTF8Char> Media::AndroidVideoCapture::GetSourceName(UnsafeArray<U
 	return Text::StrConcat(buff, (const UTF8Char*)this->cameraId);
 }
 
-Text::CString Media::AndroidVideoCapture::GetFilterName()
+Text::CStringZ Media::AndroidVideoCapture::GetFilterName()
 {
 	return CSTR("AndroidVideoCapture");
 }

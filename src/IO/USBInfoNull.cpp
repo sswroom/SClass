@@ -41,7 +41,7 @@ UInt16 IO::USBInfo::GetProductId()
 	return this->clsData->productId;
 }
 
-Text::CStringNN IO::USBInfo::GetDispName()
+Text::CStringZ IO::USBInfo::GetDispName()
 {
 	return this->clsData->dispName;
 }

@@ -19,7 +19,7 @@ namespace IO
 		UInt16 GetVendorId();
 		UInt16 GetProductId();
 		UInt16 GetRevision();
-		Text::CStringNN GetDispName();
+		Text::CStringZ GetDispName();
 
 		static UIntOS GetUSBList(NN<Data::ArrayListNN<USBInfo>> usbList);
 	};

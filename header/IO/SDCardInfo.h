@@ -14,17 +14,17 @@ namespace IO
 		NN<Text::String> name;
 
 	public:
-		SDCardInfo(Text::CStringNN name, const UInt8 *cid, const UInt8 *csd);
+		SDCardInfo(Text::CStringNZ name, UnsafeArray<const UInt8> cid, UnsafeArray<const UInt8> csd);
 		~SDCardInfo();
 
-		IntOS GetCID(UInt8 *cid);
-		IntOS GetCSD(UInt8 *csd);
+		IntOS GetCID(UnsafeArray<UInt8> cid);
+		IntOS GetCSD(UnsafeArray<UInt8> csd);
 
 		NN<Text::String> GetName() const;
 		// CID
 		UInt8 GetManufacturerID();
 		UInt16 GetOEMID();
-		Char *GetProductName(Char *name);
+		UnsafeArray<UTF8Char> GetProductName(UnsafeArray<UTF8Char> name);
 		UInt8 GetProductRevision();
 		UInt32 GetSerialNo();
 		Int32 GetManufacturingYear();
@@ -62,7 +62,7 @@ namespace IO
 
 		Int64 GetCardCapacity();
 
-		static Text::CStringNN GetManufacturerName(UInt8 mid);
+		static Text::CStringZ GetManufacturerName(UInt8 mid);
 	};
 }
 #endif

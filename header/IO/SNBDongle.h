@@ -143,9 +143,9 @@ namespace IO
 		Bool SendDevTurnOff(UInt64 devId);
 		Bool SendDevGetStatus(UInt64 devId);
 
-		static Text::CStringNN GetHandleName(HandleType handType);
-		static Text::CStringNN GetReadingName(ReadingType readingType);
-		static Text::CStringNN SensorTypeGetName(SensorType sensorType);
+		static Text::CStringZ GetHandleName(HandleType handType);
+		static Text::CStringZ GetReadingName(ReadingType readingType);
+		static Text::CStringZ SensorTypeGetName(SensorType sensorType);
 	};
 }
 

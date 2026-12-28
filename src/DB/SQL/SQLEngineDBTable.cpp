@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "DB/SQL/SQLEngineDBTable.h"
 
-DB::SQL::SQLEngineDBTable::SQLEngineDBTable(NN<DB::SharedReadingDB> db, Text::CString schemaName, Text::CStringNN tableName)
+DB::SQL::SQLEngineDBTable::SQLEngineDBTable(NN<DB::SharedReadingDB> db, Text::CString schemaName, Text::CStringNZ tableName)
 {
 	this->db = db;
 	db->UseObject();

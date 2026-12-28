@@ -20,7 +20,7 @@
 #include "Text/JSText.h"
 #include "Text/UTF8Reader.h"
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLang(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLang(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	NN<IO::ConfigFile> lang;
@@ -40,7 +40,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLang(NN<Net::WebServer:
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLoginInfo(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLoginInfo(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	NN<WebUserInfo> user;
@@ -134,12 +134,12 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLoginInfo(NN<Net::WebSe
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLogin(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLogin(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
 	me->ParseRequestEnv(req, resp, env, false);
-	Text::CStringNN msg;
+	Text::CStringZ msg;
 	if (env.user.NotNull())
 	{
 		msg = CSTR("ok");
@@ -191,7 +191,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLogin(NN<Net::WebServer
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLogout(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLogout(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -203,7 +203,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcLogout(NN<Net::WebServe
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcCateList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcCateList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -233,7 +233,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcCateList(NN<Net::WebSer
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcCate(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcCate(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -281,7 +281,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcCate(NN<Net::WebServer:
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcYearList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcYearList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -326,7 +326,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcYearList(NN<Net::WebSer
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -462,7 +462,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayList(NN<Net::WebServ
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -584,7 +584,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayDetail(NN<Net::WebSe
 
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDeletedPhotos(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDeletedPhotos(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<OrganWebAPIController> me = NN<OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -620,7 +620,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDeletedPhotos(NN<Net::W
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDelete(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDelete(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<OrganWebAPIController> me = NN<OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -644,7 +644,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDelete(NN<Net::Web
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoRestore(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoRestore(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<OrganWebAPIController> me = NN<OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -661,7 +661,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoRestore(NN<Net::We
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookList(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -693,12 +693,12 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookList(NN<Net::WebSer
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookSelect(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookSelect(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
 	me->ParseRequestEnv(req, resp, env, false);
-	Text::CStringNN json;
+	Text::CStringZ json;
 	NN<WebUserInfo> user;
 	if (env.user.SetTo(user) && user->userType == UserType::Admin)
 	{
@@ -730,7 +730,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookSelect(NN<Net::WebS
 	return me->ResponseJSON(req, resp, 0, json);
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookUnselect(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookUnselect(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -743,13 +743,13 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookUnselect(NN<Net::We
 	return me->ResponseJSON(req, resp, 0, CSTR("{}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookAdd(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookAdd(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
 	NN<WebUserInfo> user;
 	me->ParseRequestEnv(req, resp, env, false);
-	Text::CStringNN msg;
+	Text::CStringZ msg;
 	if (!env.user.SetTo(user) || user->userType != UserType::Admin)
 	{
 		msg = CSTR("Access denied");
@@ -801,7 +801,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookAdd(NN<Net::WebServ
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -863,13 +863,13 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookDetail(NN<Net::WebS
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookPhoto(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookPhoto(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
 	NN<WebUserInfo> user;
 	me->ParseRequestEnv(req, resp, env, false);
-	Text::CStringNN msg;
+	Text::CStringZ msg;
 	if (!env.user.SetTo(user) || user->userType != UserType::Admin)
 	{
 		msg = CSTR("Access denied");
@@ -905,7 +905,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookPhoto(NN<Net::WebSe
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookPDF(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookPDF(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -969,7 +969,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcBookPDF(NN<Net::WebServ
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1162,7 +1162,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpecies(NN<Net::WebServ
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1358,7 +1358,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoDetail(NN<Net::Web
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoUpload(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoUpload(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1422,7 +1422,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoUpload(NN<Net::Web
 	else
 	{
 		json.ObjectAddStr(CSTR("status"), CSTR("fail"));
-		Text::CStringNN nnmsg;
+		Text::CStringZ nnmsg;
 		if (msg.SetTo(nnmsg))
 		{
 			json.ObjectAddStr(CSTR("msg"), nnmsg);
@@ -1432,7 +1432,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoUpload(NN<Net::Web
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoName(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoName(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1460,7 +1460,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoName(NN<Net::WebSe
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\": \"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoPos(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoPos(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1492,7 +1492,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoPos(NN<Net::WebSer
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\": \"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetDesc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetDesc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1517,7 +1517,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetDesc(NN<Net::We
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\": \"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetTag(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetTag(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1551,7 +1551,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetTag(NN<Net::Web
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\": \"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoRotate(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoRotate(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1575,7 +1575,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoRotate(NN<Net::Web
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\": \"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetSpPhoto(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetSpPhoto(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1611,7 +1611,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoSetSpPhoto(NN<Net:
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\": \"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoTagDef(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoTagDef(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1647,7 +1647,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPhotoTagDef(NN<Net::Web
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\": \"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcUnfinPeak(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcUnfinPeak(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1701,7 +1701,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcUnfinPeak(NN<Net::WebSe
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcUpdatePeak(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcUpdatePeak(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1722,7 +1722,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcUpdatePeak(NN<Net::WebS
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\": \"failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupTypes(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupTypes(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1755,7 +1755,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupTypes(NN<Net::WebS
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupAdd(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupAdd(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1808,7 +1808,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupAdd(NN<Net::WebSer
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupModify(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupModify(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1862,7 +1862,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupModify(NN<Net::Web
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupDelete(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupDelete(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1902,7 +1902,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupDelete(NN<Net::Web
 }
 
 //https://sswroom.no-ip.org/api/groupdetail?id=23893&cateId=102
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -1992,7 +1992,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupDetail(NN<Net::Web
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupSpecies(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupSpecies(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2058,7 +2058,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupSpecies(NN<Net::We
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupSearch(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupSearch(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2143,7 +2143,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupSearch(NN<Net::Web
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesAdd(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesAdd(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2226,7 +2226,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesAdd(NN<Net::WebS
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesModify(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesModify(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2314,7 +2314,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesModify(NN<Net::W
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesDelete(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesDelete(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2370,7 +2370,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesDelete(NN<Net::W
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesBook(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesBook(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2429,7 +2429,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesBook(NN<Net::Web
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesAction(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesAction(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<OrganWebAPIController> me = NN<OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2569,7 +2569,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesAction(NN<Net::W
 	return me->ResponseJSON(req, resp, 0, CSTR("{\"status\":\"failed\",\"message\":\"Operation failed\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesDetail(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2650,7 +2650,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesDetail(NN<Net::W
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPick(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPick(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2741,7 +2741,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPick(NN<Net::WebServer:
 	return me->ResponseJSON(req, resp, 0, succ?CSTR("{\"status\": \"ok\"}"):CSTR("{\"status\": \"failed\", \"message\": \"No child object to pick\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPickAll(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPickAll(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2803,7 +2803,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPickAll(NN<Net::WebServ
 	return me->ResponseJSON(req, resp, 0, succ?CSTR("{\"status\": \"ok\"}"):CSTR("{\"status\": \"failed\", \"message\": \"No child object to pick\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPlace(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPlace(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2902,7 +2902,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPlace(NN<Net::WebS
 	return me->ResponseJSON(req, resp, 0, succ?CSTR("{\"status\": \"ok\"}"):CSTR("{\"status\": \"failed\", \"message\": \"Error moving objects\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPlaceAll(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPlaceAll(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -2979,7 +2979,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPlaceAll(NN<Net::W
 	return me->ResponseJSON(req, resp, 0, succ?CSTR("{\"status\": \"ok\"}"):CSTR("{\"status\": \"failed\", \"message\": \"Error moving objects\"}"));
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcReload(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcReload(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -3006,7 +3006,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcReload(NN<Net::WebServe
 	}
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPublicPOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPublicPOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	Sync::RWMutexUsage mutUsage;
@@ -3028,7 +3028,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcPublicPOI(NN<Net::WebSe
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -3058,7 +3058,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcGroupPOI(NN<Net::WebSer
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesPOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesPOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -3086,7 +3086,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcSpeciesPOI(NN<Net::WebS
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayPOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayPOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -3155,7 +3155,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDayPOI(NN<Net::WebServe
 	return me->ResponseJSON(req, resp, 0, json.Build());
 }
 
-Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDatafilePOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<Net::WebServer::WebController> parent)
+Bool __stdcall SSWR::OrganWeb::OrganWebAPIController::SvcDatafilePOI(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<Net::WebServer::WebController> parent)
 {
 	NN<SSWR::OrganWeb::OrganWebAPIController> me = NN<SSWR::OrganWeb::OrganWebAPIController>::ConvertFrom(parent);
 	RequestEnv env;
@@ -3805,7 +3805,7 @@ void SSWR::OrganWeb::OrganWebAPIController::AppendUserFileDispInfo(NN<Text::JSON
 	}
 }
 
-Bool SSWR::OrganWeb::OrganWebAPIController::ResponseJSON(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, IntOS cacheAge, Text::CStringNN json)
+Bool SSWR::OrganWeb::OrganWebAPIController::ResponseJSON(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, IntOS cacheAge, Text::CStringNZ json)
 {
 	resp->EnableWriteBuffer();
 	resp->AddDefHeaders(req);

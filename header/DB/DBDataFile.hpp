@@ -22,15 +22,15 @@ namespace DB
 		static UIntOS ReadInt(UnsafeArray<const UInt8> buff, UIntOS ofst, OutParam<UIntOS> outVal);
 		static UIntOS WriteInt(UnsafeArray<UInt8> buff, UIntOS ofst, UIntOS val);
 
-		DBDataFile(Text::CStringNN fileName, NN<Data::NamedClass<T>> cls, Bool append);
+		DBDataFile(Text::CStringNZ fileName, NN<Data::NamedClass<T>> cls, Bool append);
 		~DBDataFile();
 
 		Bool IsError();
 		void AddRecord(NN<T> obj);
 
 	public:
-		static Bool LoadFile(Text::CStringNN fileName, NN<Data::NamedClass<T>> cls, NN<Data::ArrayListNN<T>> dataListOut);
-		static Bool SaveFile(Text::CStringNN fileName, NN<Data::ArrayListNN<T>> dataList, NN<Data::NamedClass<T>> cls);
+		static Bool LoadFile(Text::CStringNZ fileName, NN<Data::NamedClass<T>> cls, NN<Data::ArrayListNN<T>> dataListOut);
+		static Bool SaveFile(Text::CStringNZ fileName, NN<Data::ArrayListNN<T>> dataList, NN<Data::NamedClass<T>> cls);
 	};
 }
 
@@ -115,7 +115,7 @@ template <class T> UIntOS DB::DBDataFile<T>::WriteInt(UnsafeArray<UInt8> buff, U
 #endif
 }
 
-template <class T> DB::DBDataFile<T>::DBDataFile(Text::CStringNN fileName, NN<Data::NamedClass<T>> cls, Bool append)
+template <class T> DB::DBDataFile<T>::DBDataFile(Text::CStringNZ fileName, NN<Data::NamedClass<T>> cls, Bool append)
 {
 	this->cls = cls;
 	this->recordBuff = nullptr;
@@ -362,7 +362,7 @@ template <class T> void DB::DBDataFile<T>::AddRecord(NN<T> obj)
 	}
 }
 
-template <class T> Bool DB::DBDataFile<T>::LoadFile(Text::CStringNN fileName, NN<Data::NamedClass<T>> cls, NN<Data::ArrayListNN<T>> dataListOut)
+template <class T> Bool DB::DBDataFile<T>::LoadFile(Text::CStringNZ fileName, NN<Data::NamedClass<T>> cls, NN<Data::ArrayListNN<T>> dataListOut)
 {
 	UIntOS maxBuffSize = 65536;
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -611,7 +611,7 @@ template <class T> Bool DB::DBDataFile<T>::LoadFile(Text::CStringNN fileName, NN
 	return succ;
 }
 
-template <class T> Bool DB::DBDataFile<T>::SaveFile(Text::CStringNN fileName, NN<Data::ArrayListNN<T>> dataList, NN<Data::NamedClass<T>> cls)
+template <class T> Bool DB::DBDataFile<T>::SaveFile(Text::CStringNZ fileName, NN<Data::ArrayListNN<T>> dataList, NN<Data::NamedClass<T>> cls)
 {
 	DB::DBDataFile<T> file(fileName, cls, false);
 	if (file.IsError())

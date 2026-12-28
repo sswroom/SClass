@@ -65,7 +65,7 @@ namespace SSWR
 
 			virtual void OnMonitorChanged();
 
-			static Text::CStringNN DeviceTypeGetName(DeviceType devType);
+			static Text::CStringZ DeviceTypeGetName(DeviceType devType);
 		};
 	}
 }

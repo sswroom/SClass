@@ -13,7 +13,7 @@ Media::ImageGen::ColorImageGen::~ColorImageGen()
 {
 }
 
-Text::CStringNN Media::ImageGen::ColorImageGen::GetName() const
+Text::CStringZ Media::ImageGen::ColorImageGen::GetName() const
 {
 	return CSTR("Color Test");
 }

@@ -39,8 +39,8 @@ namespace Crypto
 			static PayloadMapping payloadNames[];
 
 			JWToken(JWSignature::Algorithm alg);
-			void SetHeader(Text::CStringNN header);
-			void SetPayload(Text::CStringNN payload);
+			void SetHeader(Text::CStringNZ header);
+			void SetPayload(Text::CStringNZ payload);
 			void SetSignature(UnsafeArray<const UInt8> sign, UIntOS signSize);
 		public:
 			~JWToken();
@@ -55,11 +55,11 @@ namespace Crypto
 			Optional<Data::StringMapObj<Optional<Text::String>>> ParsePayload(NN<JWTParam> param, Bool keepDefault, Optional<Text::StringBuilderUTF8> sbErr);
 			void FreeResult(NN<Data::StringMapObj<Optional<Text::String>>> result);
 
-			static Optional<JWToken> Generate(JWSignature::Algorithm alg, Text::CStringNN payload, Optional<Net::SSLEngine> ssl, UnsafeArray<const UInt8> key, UIntOS keyLeng, Crypto::Cert::X509Key::KeyType keyType);
-			static Optional<JWToken> GenerateRSA(JWSignature::Algorithm alg, Text::CStringNN payload, Optional<Net::SSLEngine> ssl, Text::CStringNN keyId, NN<Crypto::Cert::X509PrivKey> key);
-			static Optional<JWToken> Parse(Text::CStringNN token, Optional<Text::StringBuilderUTF8> sbErr);
-			static Text::CStringNN PayloadName(Text::CStringNN key);
-			static Text::CStringNN VerifyTypeGetName(VerifyType verifyType);
+			static Optional<JWToken> Generate(JWSignature::Algorithm alg, Text::CStringNZ payload, Optional<Net::SSLEngine> ssl, UnsafeArray<const UInt8> key, UIntOS keyLeng, Crypto::Cert::X509Key::KeyType keyType);
+			static Optional<JWToken> GenerateRSA(JWSignature::Algorithm alg, Text::CStringNZ payload, Optional<Net::SSLEngine> ssl, Text::CStringNZ keyId, NN<Crypto::Cert::X509PrivKey> key);
+			static Optional<JWToken> Parse(Text::CStringNZ token, Optional<Text::StringBuilderUTF8> sbErr);
+			static Text::CStringZ PayloadName(Text::CStringZ key);
+			static Text::CStringZ VerifyTypeGetName(VerifyType verifyType);
 		};
 	}
 }

@@ -98,7 +98,7 @@ Media::VideoFilter::AutoCropFilter::~AutoCropFilter()
 {
 }
 
-Text::CStringNN Media::VideoFilter::AutoCropFilter::GetFilterName()
+Text::CStringZ Media::VideoFilter::AutoCropFilter::GetFilterName()
 {
 	return CSTR("AutoCropFilter");
 }

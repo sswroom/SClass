@@ -14,7 +14,7 @@ Double Math::Unit::Ratio::GetUnitRatio(RatioUnit unit)
 	return 1;
 }
 
-Text::CStringNN Math::Unit::Ratio::GetUnitShortName(RatioUnit unit)
+Text::CStringZ Math::Unit::Ratio::GetUnitShortName(RatioUnit unit)
 {
 	switch (unit)
 	{
@@ -26,7 +26,7 @@ Text::CStringNN Math::Unit::Ratio::GetUnitShortName(RatioUnit unit)
 	return CSTR("");
 }
 
-Text::CStringNN Math::Unit::Ratio::GetUnitName(RatioUnit unit)
+Text::CStringZ Math::Unit::Ratio::GetUnitName(RatioUnit unit)
 {
 	switch (unit)
 	{

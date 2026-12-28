@@ -140,14 +140,14 @@ void SSWR::AVIRead::AVIRUserAgentBatchForm::UpdateByText(Text::PString txt)
 	UIntOS i;
 	UIntOS j;
 	IntOS k;
-	Net::UserAgentDB::UAEntry *entList = Net::UserAgentDB::GetUAEntryList(&j);
+	UnsafeArray<Net::UserAgentDB::UAEntry> entList = Net::UserAgentDB::GetUAEntryList(j);
 	Text::PString sarr[2];
 	Bool found;
 	i = 0;
 	while (i < j)
 	{
-		UIntOS uaLen = Text::StrCharCnt(entList[i].userAgent);
-		k = uaList.SortedIndexOfC(Text::CStringNN(entList[i].userAgent, uaLen));
+		UIntOS uaLen = entList[i].userAgentLen;
+		k = uaList.SortedIndexOfC(Text::CStringNZ(entList[i].userAgent, uaLen));
 		if (k < 0)
 		{
 			uaList.Insert((UIntOS)~k, Text::String::New(entList[i].userAgent, uaLen));

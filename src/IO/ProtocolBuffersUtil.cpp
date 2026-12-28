@@ -75,7 +75,7 @@ UIntOS IO::ProtocolBuffersUtil::ReadVarSInt(UnsafeArray<const UInt8> buff, UIntO
 	return buffOfst;
 }
 
-Text::CStringNN IO::ProtocolBuffersUtil::WireTypeGetName(UInt8 wireType)
+Text::CStringZ IO::ProtocolBuffersUtil::WireTypeGetName(UInt8 wireType)
 {
 	switch (wireType)
 	{

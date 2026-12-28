@@ -9,7 +9,7 @@ void __stdcall IO::StreamRecorder::DataHdlr(Data::ByteArrayR buff, AnyType userD
 	me->recordedLength += me->destStm.Write(buff);
 }
 
-IO::StreamRecorder::StreamRecorder(Text::CStringNN destFile) : destStm(destFile, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal)
+IO::StreamRecorder::StreamRecorder(Text::CStringNZ destFile) : destStm(destFile, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal)
 {
 	this->recordedLength = 0;
 }

@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-Map::CustomTileMap::CustomTileMap(Text::CStringNN url, Text::CString cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) : Map::MercatorTileMap(cacheDir, minLevel, maxLevel, clif, ssl)
+Map::CustomTileMap::CustomTileMap(Text::CStringNZ url, Text::CString cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) : Map::MercatorTileMap(cacheDir, minLevel, maxLevel, clif, ssl)
 {
 	this->url = Text::String::New(url);
 	this->name = Text::String::New(UTF8STRC("Custom Tile Map"));
@@ -18,7 +18,7 @@ Map::CustomTileMap::~CustomTileMap()
 	this->name->Release();
 }
 
-Text::CStringNN Map::CustomTileMap::GetName() const
+Text::CStringZ Map::CustomTileMap::GetName() const
 {
 	return this->name->ToCString();
 }
@@ -78,7 +78,7 @@ void Map::CustomTileMap::SetBounds(Math::RectAreaDbl bounds)
 	this->bounds = bounds;
 }
 
-void Map::CustomTileMap::SetName(Text::CStringNN name)
+void Map::CustomTileMap::SetName(Text::CStringNZ name)
 {
 	this->name->Release();
 	this->name = Text::String::New(name);

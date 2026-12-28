@@ -216,7 +216,7 @@ Bool IO::SerialPort::GetAvailablePorts(NN<Data::ArrayListNative<UIntOS>> ports, 
 	return succ;
 }
 
-Text::CStringNN IO::SerialPort::SerialPortTypeGetName(SerialPortType portType)
+Text::CStringZ IO::SerialPort::SerialPortTypeGetName(SerialPortType portType)
 {
 	switch (portType)
 	{
@@ -236,14 +236,14 @@ Text::CStringNN IO::SerialPort::SerialPortTypeGetName(SerialPortType portType)
 	}
 }
 
-UIntOS IO::SerialPort::GetPortWithType(Text::CStringNN portName)
+UIntOS IO::SerialPort::GetPortWithType(Text::CStringNZ portName)
 {
 	UIntOS port = 0;
 	NN<IO::Registry> reg;
 	NN<IO::Registry> comreg;
 	WChar wbuff[512];
 	WChar wbuff2[32];
-	UnsafeArray<const WChar> wportName = Text::StrToWCharNew(portName.v);
+	UnsafeArray<const WChar> wportName = Text::StrToWCharNew(portName.v, portName.leng);
 	if (IO::Registry::OpenLocalHardware().SetTo(reg))
 	{
 		if (reg->OpenSubReg(L"DEVICEMAP\\SERIALCOMM").SetTo(comreg))

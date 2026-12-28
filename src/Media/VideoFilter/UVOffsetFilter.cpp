@@ -106,7 +106,7 @@ Media::VideoFilter::UVOffsetFilter::~UVOffsetFilter()
 {
 }
 
-Text::CStringNN Media::VideoFilter::UVOffsetFilter::GetFilterName()
+Text::CStringZ Media::VideoFilter::UVOffsetFilter::GetFilterName()
 {
 	return CSTR("UVOffsetFilter");
 }

@@ -31,7 +31,7 @@ void __stdcall SSWR::AVIRead::AVIRTVControlForm::OnStartClick(AnyType userObj)
 	}
 
 	IO::TVControl::TVInfo info;
-	if (!IO::TVControl::GetTVInfo(tvType, &info))
+	if (!IO::TVControl::GetTVInfo(tvType, info))
 	{
 		me->ui->ShowMsgOK(CSTR("Please select a valid TV Type"), CSTR("TV Control"), me);
 		return;
@@ -64,7 +64,7 @@ void __stdcall SSWR::AVIRead::AVIRTVControlForm::OnStartClick(AnyType userObj)
 	Data::ArrayListNative<IO::TVControl::CommandType> cmdList;
 	Data::ArrayListNative<IO::TVControl::CommandFormat> cmdFormats;
 	UIntOS j;
-	tvCtrl->GetSupportedCmd(&cmdList, &cmdFormats);
+	tvCtrl->GetSupportedCmd(cmdList, cmdFormats);
 	i = 0;
 	j = cmdList.GetCount();
 	me->cmdInfos = cmdInfos = MemAllocArr(CommandInfo, j);
@@ -120,7 +120,7 @@ void __stdcall SSWR::AVIRead::AVIRTVControlForm::OnSendCommandClicked(AnyType us
 		}
 		else if (cmdInfo->cmdFmt == IO::TVControl::CF_GETCOMMAND)
 		{
-			if (tvCtrl->SendGetCommand(cmdInfo->cmdType, &cmdValue, sbuff))
+			if (tvCtrl->SendGetCommand(cmdInfo->cmdType, cmdValue, sbuff))
 			{
 				sptr = &sbuff[Text::StrCharCnt(sbuff)];
 				sb.ClearStr();
@@ -224,12 +224,12 @@ SSWR::AVIRead::AVIRTVControlForm::AVIRTVControlForm(Optional<UI::GUIClientContro
 	this->chkLogFile = ui->NewCheckBox(this->pnlPort, CSTR("Log To File"), false);
 	this->chkLogFile->SetRect(208, 32, 100, 23, false);
 
-	IO::TVControl::GetTVList(&tvTypes);
+	IO::TVControl::GetTVList(tvTypes);
 	i = 0;
 	j = tvTypes.GetCount();
 	while (i < j)
 	{
-		if (IO::TVControl::GetTVInfo(tvTypes.GetItem(i), &tvInfo))
+		if (IO::TVControl::GetTVInfo(tvTypes.GetItem(i), tvInfo))
 		{
 			this->cboTVType->AddItem({tvInfo.name, tvInfo.nameLen}, (void*)(IntOS)tvInfo.tvType);
 		}

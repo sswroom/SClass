@@ -13,7 +13,7 @@ Media::ImageGen::RingsImageGen::~RingsImageGen()
 {
 }
 
-Text::CStringNN Media::ImageGen::RingsImageGen::GetName() const
+Text::CStringZ Media::ImageGen::RingsImageGen::GetName() const
 {
 	return CSTR("Rings Image");
 }

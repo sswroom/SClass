@@ -117,8 +117,8 @@ namespace IO
 			UnsafeArrayOpt<UnsafeArray<UInt8>> attrs;
 			UInt16 signatureIndex;
 
-			static Text::CStringNN CondType2String(CondType ct);
-			static Text::CStringNN CondType2IString(CondType ct);
+			static Text::CStringZ CondType2String(CondType ct);
+			static Text::CStringZ CondType2IString(CondType ct);
 			static void AppendCond(NN<Text::StringBuilderUTF8> sb, NN<DecompileEnv> env, UIntOS index, CondType ct, Bool inv);
 			static UInt32 GetParamId(UInt32 paramIndex, Optional<const MethodInfo> method);
 			static void AppendIndent(NN<Text::StringBuilderUTF8> sb, UIntOS lev);
@@ -189,7 +189,7 @@ namespace IO
 			static Optional<JavaClass> ParseFile(Text::CStringNN fileName);
 			static Optional<JavaClass> ParseBuff(NN<Text::String> sourceName, Data::ByteArrayR buff);
 			static Optional<JavaClass> ParseBuff(Text::CStringNN sourceName, Data::ByteArrayR buff);
-			static Text::CStringNN EndTypeGetName(EndType et);
+			static Text::CStringZ EndTypeGetName(EndType et);
 		};
 	}
 }

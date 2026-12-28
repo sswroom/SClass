@@ -13,7 +13,7 @@ Media::ImageGen::LinesImageGen::~LinesImageGen()
 {
 }
 
-Text::CStringNN Media::ImageGen::LinesImageGen::GetName() const
+Text::CStringZ Media::ImageGen::LinesImageGen::GetName() const
 {
 	return CSTR("Lines Image");
 }

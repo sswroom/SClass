@@ -41,7 +41,7 @@ void ExceptionRecorder_Signal(int signum, siginfo_t *info, void *ucontext)
 	ExceptionRecorder_Handler(&exInfo);
 }
 
-Text::CStringNN Manage::ExceptionRecorder::GetExceptionCodeName(UInt32 exCode)
+Text::CStringZ Manage::ExceptionRecorder::GetExceptionCodeName(UInt32 exCode)
 {
 	switch (exCode)
 	{
@@ -109,7 +109,7 @@ Int32 __stdcall Manage::ExceptionRecorder::ExceptionHandler(void *exInfo)
 	return 0;
 }
 
-Manage::ExceptionRecorder::ExceptionRecorder(Text::CStringNN fileName, ExceptionAction exAction)
+Manage::ExceptionRecorder::ExceptionRecorder(Text::CStringNZ fileName, ExceptionAction exAction)
 {
 	Manage::ExceptionRecorder::fileName = Text::String::New(fileName);
 	Manage::ExceptionRecorder::exAction = exAction;

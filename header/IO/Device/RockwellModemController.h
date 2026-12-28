@@ -64,9 +64,9 @@ namespace IO
 			DialResult VoicePulseDial(UnsafeArray<const UTF8Char> phoneNum);
 
 		public:
-			static Text::CStringNN VoiceTypeGetName(VoiceType voiceType);
-			static Text::CStringNN CallerIDTypeGetName(CallerIDType callerIDType);
-			static Text::CStringNN VoiceLineTypeGetName(VoiceLineType voiceLineType);
+			static Text::CStringZ VoiceTypeGetName(VoiceType voiceType);
+			static Text::CStringZ CallerIDTypeGetName(CallerIDType callerIDType);
+			static Text::CStringZ VoiceLineTypeGetName(VoiceLineType voiceLineType);
 		};
 	}
 }

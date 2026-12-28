@@ -25,13 +25,13 @@ namespace Map
 		NN<Math::CSys::CoordinateSystem> csys;
 
 	public:
-		MercatorTileMap(Text::CString cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
+		MercatorTileMap(Text::CStringOptNZ cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 		virtual ~MercatorTileMap();
 
 		void SetSPackageFile(Optional<IO::SPackageFile> spkg);
 		Bool HasSPackageFile();
 		Bool ImportTiles(NN<IO::PackageFile> pkg);
-		Bool OptimizeToFile(Text::CStringNN fileName);
+		Bool OptimizeToFile(Text::CStringNZ fileName);
 
 		virtual Bool IsError() const;
 		virtual UIntOS GetMinLevel() const;

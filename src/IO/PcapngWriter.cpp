@@ -4,7 +4,7 @@
 #include "IO/SystemInfo.h"
 #include "Sync/MutexUsage.h"
 
-IO::PcapngWriter::PcapngWriter(Text::CStringNN fileName, IO::PacketAnalyse::LinkType linkType, Text::CStringNN appName) : fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal)
+IO::PcapngWriter::PcapngWriter(Text::CStringNZ fileName, IO::PacketAnalyse::LinkType linkType, Text::CStringNZ appName) : fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal)
 {
 	UInt8 buff[256];
 	IO::SystemInfo sysInfo;

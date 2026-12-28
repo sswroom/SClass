@@ -280,7 +280,7 @@ void Map::TileMapServiceSource::LoadXML()
 	cli.Delete();
 }
 
-Map::TileMapServiceSource::TileMapServiceSource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNN tmsURL)
+Map::TileMapServiceSource::TileMapServiceSource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNZ tmsURL)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -323,7 +323,7 @@ Map::TileMapServiceSource::~TileMapServiceSource()
 	}
 }
 
-Text::CStringNN Map::TileMapServiceSource::GetName() const
+Text::CStringZ Map::TileMapServiceSource::GetName() const
 {
 	NN<Text::String> s;
 	return this->title.SetTo(s)?s->ToCString():CSTR("Unknown");

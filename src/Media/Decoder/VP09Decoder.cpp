@@ -106,7 +106,7 @@ Media::Decoder::VP09Decoder::~VP09Decoder()
 	this->frameList.MemFreeAll();
 }
 
-Text::CStringNN Media::Decoder::VP09Decoder::GetFilterName()
+Text::CStringZ Media::Decoder::VP09Decoder::GetFilterName()
 {
 	return CSTR("VP09Decoder");
 }

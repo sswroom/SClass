@@ -286,7 +286,7 @@ Optional<Map::MapDrawLayer> Map::RegionalMapSource::OpenMap(NN<const MapInfo> ma
 	case MapType::TMS:
 	{
 		NN<Map::TileMapServiceSource> tms;
-		NEW_CLASSNN(tms, Map::TileMapServiceSource(clif, ssl, encFact, Text::CStringNN(map->url, map->urlLen)));
+		NEW_CLASSNN(tms, Map::TileMapServiceSource(clif, ssl, encFact, Text::CStringZ(map->url, map->urlLen)));
 		if (tms->IsError())
 		{
 			tms.Delete();
@@ -302,7 +302,7 @@ Optional<Map::MapDrawLayer> Map::RegionalMapSource::OpenMap(NN<const MapInfo> ma
 	case MapType::File:
 	{
 		NN<IO::StreamData> fd;
-		if (browser->GetData(Text::CStringNN(map->url, map->urlLen), false, nullptr).SetTo(fd))
+		if (browser->GetData(Text::CStringZ(map->url, map->urlLen), false, nullptr).SetTo(fd))
 		{
 			NN<IO::ParsedObject> pobj;
 			if (parsers->ParseFile(fd).SetTo(pobj))
@@ -331,8 +331,8 @@ Optional<Map::MapDrawLayer> Map::RegionalMapSource::OpenMap(NN<const MapInfo> ma
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		Crypto::Hash::CRC32RC crc;
 		sptr = Text::StrHexVal32(sptr, crc.CalcDirect(map->url, map->urlLen));
-		NEW_CLASSNN(tileMap, Map::CustomTileMap(Text::CStringNN(map->url, map->urlLen), CSTRZP(sbuff, sptr), map->minLevel, map->maxLevel, clif, ssl));
-		tileMap->SetName(Text::CStringNN(map->name, map->nameLen));
+		NEW_CLASSNN(tileMap, Map::CustomTileMap(Text::CStringZ(map->url, map->urlLen), CSTRZP(sbuff, sptr), map->minLevel, map->maxLevel, clif, ssl));
+		tileMap->SetName(Text::CStringZ(map->name, map->nameLen));
 		tileMap->SetBounds(Math::RectAreaDbl(Math::Coord2DDbl(map->boundsX1, map->boundsY1), Math::Coord2DDbl(map->boundsX2, map->boundsY2)));
 		NEW_CLASSNN(layer, Map::TileMapLayer(tileMap, parsers));
 		return layer;
@@ -340,7 +340,7 @@ Optional<Map::MapDrawLayer> Map::RegionalMapSource::OpenMap(NN<const MapInfo> ma
 	case MapType::ESRIMap:
 	{
 		NN<Map::ESRI::ESRIMapServer> esriMap;
-		NEW_CLASSNN(esriMap, Map::ESRI::ESRIMapServer(Text::CStringNN(map->url, map->urlLen), clif, ssl, map->mapTypeParam != 0));
+		NEW_CLASSNN(esriMap, Map::ESRI::ESRIMapServer(Text::CStringZ(map->url, map->urlLen), clif, ssl, map->mapTypeParam != 0));
 		if (map->mapTypeParam != 0)
 		{
 			esriMap->SetSRID((UInt32)map->mapTypeParam);
@@ -351,7 +351,7 @@ Optional<Map::MapDrawLayer> Map::RegionalMapSource::OpenMap(NN<const MapInfo> ma
 	case MapType::WMS:
 	{
 		NN<Map::WebMapService> wms;
-		NEW_CLASSNN(wms, Map::WebMapService(clif, ssl, encFact, Text::CStringNN(map->url, map->urlLen), Map::WebMapService::Version::ANY, envCSys));
+		NEW_CLASSNN(wms, Map::WebMapService(clif, ssl, encFact, Text::CStringZ(map->url, map->urlLen), Map::WebMapService::Version::ANY, envCSys));
 		if (wms->IsError())
 		{
 			printf("RegionalMapSource: Error in loading wms layer\r\n");
@@ -363,7 +363,7 @@ Optional<Map::MapDrawLayer> Map::RegionalMapSource::OpenMap(NN<const MapInfo> ma
 	}
 	case MapType::WFS:
 	{
-		Map::WebFeatureService wfs(clif, ssl, encFact, Text::CStringNN(map->url, map->urlLen), Map::WebFeatureService::Version::ANY);
+		Map::WebFeatureService wfs(clif, ssl, encFact, Text::CStringZ(map->url, map->urlLen), Map::WebFeatureService::Version::ANY);
 		return wfs.LoadAsLayer();
 	}
 	default:
@@ -371,7 +371,7 @@ Optional<Map::MapDrawLayer> Map::RegionalMapSource::OpenMap(NN<const MapInfo> ma
 	}
 }
 
-Text::CStringNN Map::RegionalMapSource::MapTypeGetName(MapType val)
+Text::CStringZ Map::RegionalMapSource::MapTypeGetName(MapType val)
 {
 	switch (val)
 	{

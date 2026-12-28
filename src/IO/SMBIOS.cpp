@@ -4435,7 +4435,7 @@ NN<IO::StreamData> IO::SMBIOS::CreateStreamData() const
 	return ret;
 }
 
-Text::CStringNN IO::SMBIOS::GetProcessorFamily(UInt32 family)
+Text::CStringZ IO::SMBIOS::GetProcessorFamily(UInt32 family)
 {
 	switch (family)
 	{
@@ -4866,7 +4866,7 @@ Text::CStringNN IO::SMBIOS::GetProcessorFamily(UInt32 family)
 	}
 }
 
-Text::CStringNN IO::SMBIOS::GetConnectorType(UInt8 type)
+Text::CStringZ IO::SMBIOS::GetConnectorType(UInt8 type)
 {
 	switch (type)
 	{
@@ -4957,7 +4957,7 @@ Text::CStringNN IO::SMBIOS::GetConnectorType(UInt8 type)
 	}
 }
 
-Text::CStringNN IO::SMBIOS::GetPortType(UInt8 type)
+Text::CStringZ IO::SMBIOS::GetPortType(UInt8 type)
 {
 	switch (type)
 	{
@@ -5040,7 +5040,7 @@ Text::CStringNN IO::SMBIOS::GetPortType(UInt8 type)
 	}
 }
 
-Text::CStringNN IO::SMBIOS::GetSystemBootStatus(UInt8 type)
+Text::CStringZ IO::SMBIOS::GetSystemBootStatus(UInt8 type)
 {
 	switch (type)
 	{

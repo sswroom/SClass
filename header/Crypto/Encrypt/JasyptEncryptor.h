@@ -54,11 +54,11 @@ namespace Crypto
 
 			Bool Decrypt(NN<IO::ConfigFile> cfg);
 			UIntOS Decrypt(UnsafeArray<const UInt8> srcBuff, UIntOS srcLen, UnsafeArray<UInt8> outBuff);
-			UIntOS DecryptB64(Text::CStringNN b64Str, UnsafeArray<UInt8> outBuff);
+			UIntOS DecryptB64(Text::CStringNZ b64Str, UnsafeArray<UInt8> outBuff);
 			UIntOS EncryptAsB64(NN<Text::StringBuilderUTF8> sb, Data::ByteArrayR srcBuff);
 
-			static Text::CStringNN KeyAlgorithmGetName(KeyAlgorithm keyAlg);
-			static Text::CStringNN CipherAlgorithmGetName(CipherAlgorithm cipherAlg);
+			static Text::CStringZ KeyAlgorithmGetName(KeyAlgorithm keyAlg);
+			static Text::CStringZ CipherAlgorithmGetName(CipherAlgorithm cipherAlg);
 		};
 	}
 }

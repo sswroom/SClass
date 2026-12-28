@@ -7,7 +7,7 @@
 #include "Text/MyString.h"
 #include "Text/MyStringFloat.h"
 
-void Math::CesiumEntityWriter::SetLastError(Text::CStringNN lastError)
+void Math::CesiumEntityWriter::SetLastError(Text::CStringNZ lastError)
 {
 	OPTSTR_DEL(this->lastError);
 	this->lastError = Text::String::New(lastError);
@@ -23,7 +23,7 @@ Math::CesiumEntityWriter::~CesiumEntityWriter()
 	OPTSTR_DEL(this->lastError);
 }
 
-Text::CStringNN Math::CesiumEntityWriter::GetWriterName() const
+Text::CStringZ Math::CesiumEntityWriter::GetWriterName() const
 {
 	return CSTR("Cesium Entity");
 }

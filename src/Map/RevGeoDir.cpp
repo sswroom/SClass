@@ -4,7 +4,7 @@
 #include "IO/Path.h"
 #include "Map/RevGeoDir.h"
 
-Map::RevGeoDir::RevGeoDir(Text::CStringNN cfgDir, UInt32 defLCID, NN<IO::Writer> errWriter)
+Map::RevGeoDir::RevGeoDir(Text::CStringNZ cfgDir, UInt32 defLCID, NN<IO::Writer> errWriter)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;

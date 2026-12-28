@@ -17,7 +17,7 @@ namespace DB
 			SQLType sqlType;
 		public:
 			SQLFile(NN<Text::String> sourceName);
-			SQLFile(const Text::CStringNN &sourceName);
+			SQLFile(const Text::CStringNZ &sourceName);
 			virtual ~SQLFile();
 			
 			virtual IO::ParserType GetParserType() const;
@@ -26,8 +26,8 @@ namespace DB
 			SQLType GetSQLType() const;
 			UIntOS GetCount() const;
 			Optional<SQLCommand> GetSQL(UIntOS index) const;
-			void AddLazySQL(NN<Text::String> table, Text::CStringNN sql);
-			Optional<const Data::ArrayListStringNN> GetLazySQLs(Text::CStringNN table) const;
+			void AddLazySQL(NN<Text::String> table, Text::CStringNZ sql);
+			Optional<const Data::ArrayListStringNN> GetLazySQLs(Text::CStringNZ table) const;
 		};
 	}
 }

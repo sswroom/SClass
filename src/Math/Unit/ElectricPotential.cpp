@@ -14,7 +14,7 @@ Double Math::Unit::ElectricPotential::GetUnitRatio(ElectricPotentialUnit unit)
 	return 1;
 }
 
-Text::CStringNN Math::Unit::ElectricPotential::GetUnitShortName(ElectricPotentialUnit unit)
+Text::CStringZ Math::Unit::ElectricPotential::GetUnitShortName(ElectricPotentialUnit unit)
 {
 	switch (unit)
 	{
@@ -26,7 +26,7 @@ Text::CStringNN Math::Unit::ElectricPotential::GetUnitShortName(ElectricPotentia
 	return CSTR("");
 }
 
-Text::CStringNN Math::Unit::ElectricPotential::GetUnitName(ElectricPotentialUnit unit)
+Text::CStringZ Math::Unit::ElectricPotential::GetUnitName(ElectricPotentialUnit unit)
 {
 	switch (unit)
 	{

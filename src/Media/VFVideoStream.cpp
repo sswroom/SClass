@@ -149,7 +149,7 @@ UnsafeArrayOpt<UTF8Char> Media::VFVideoStream::GetSourceName(UnsafeArray<UTF8Cha
 	return Text::StrWChar_UTF8(buff, this->mfile->fileName);
 }
 
-Text::CStringNN Media::VFVideoStream::GetFilterName()
+Text::CStringZ Media::VFVideoStream::GetFilterName()
 {
 	return CSTR("VFVideoStream");
 }

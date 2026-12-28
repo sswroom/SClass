@@ -32,10 +32,10 @@ namespace IO
 			virtual ~MDT701STVControl();
 
 			virtual Bool SendInstruction(CommandType ct);
-			virtual Bool SendGetCommand(CommandType ct, Int32 *val, UnsafeArray<UTF8Char> sbuff);
+			virtual Bool SendGetCommand(CommandType ct, OutParam<Int32> val, UnsafeArray<UTF8Char> sbuff);
 			virtual Bool SendSetCommand(CommandType ct, Int32 val);
-			virtual void GetSupportedCmd(Data::ArrayListNative<CommandType> *cmdList, Data::ArrayListNative<CommandFormat> *cmdFormats);
-			static Bool GetInfo(IO::TVControl::TVInfo *info);
+			virtual void GetSupportedCmd(NN<Data::ArrayListNative<CommandType>> cmdList, NN<Data::ArrayListNative<CommandFormat>> cmdFormats);
+			static Bool GetInfo(NN<IO::TVControl::TVInfo> info);
 		};
 	}
 }

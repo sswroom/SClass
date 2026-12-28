@@ -82,8 +82,8 @@ namespace Net
 		ConnectionType GetConnectionType();
 		ConnectionStatus GetConnectionStatus();
 
-		static Text::CStringNN ConnectionTypeGetName(ConnectionType connType);
-		static Text::CStringNN ConnectionStatusGetName(ConnectionStatus connStatus);
+		static Text::CStringZ ConnectionTypeGetName(ConnectionType connType);
+		static Text::CStringZ ConnectionStatusGetName(ConnectionStatus connStatus);
 	};
 }
 #endif

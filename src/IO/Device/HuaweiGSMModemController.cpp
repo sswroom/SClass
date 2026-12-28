@@ -358,7 +358,7 @@ Bool IO::Device::HuaweiGSMModemController::HuaweiGetVersion(NN<VersionInfo> vers
 	version->extu = nullptr;
 	version->ini = nullptr;
 	NN<Text::String> s;
-	Text::CStringNN type;
+	Text::CStringZ type;
 	UIntOS i = 0;
 	UIntOS j = retStrs.GetCount();
 	while (i < j)
@@ -582,7 +582,7 @@ Double IO::Device::HuaweiGSMModemController::EVDOSINRGetdB(UInt32 sinr)
 	}
 }
 
-Text::CStringNN IO::Device::HuaweiGSMModemController::SIMCardTypeGetName(SIMCardType simType)
+Text::CStringZ IO::Device::HuaweiGSMModemController::SIMCardTypeGetName(SIMCardType simType)
 {
 	switch (simType)
 	{
@@ -601,7 +601,7 @@ Text::CStringNN IO::Device::HuaweiGSMModemController::SIMCardTypeGetName(SIMCard
 	}
 }
 
-Text::CStringNN IO::Device::HuaweiGSMModemController::ServiceStatusGetName(ServiceStatus srvStatus)
+Text::CStringZ IO::Device::HuaweiGSMModemController::ServiceStatusGetName(ServiceStatus srvStatus)
 {
 	switch (srvStatus)
 	{
@@ -620,7 +620,7 @@ Text::CStringNN IO::Device::HuaweiGSMModemController::ServiceStatusGetName(Servi
 	}
 }
 
-Text::CStringNN IO::Device::HuaweiGSMModemController::ServiceDomainGetName(ServiceDomain srvDomain)
+Text::CStringZ IO::Device::HuaweiGSMModemController::ServiceDomainGetName(ServiceDomain srvDomain)
 {
 	switch (srvDomain)
 	{
@@ -641,7 +641,7 @@ Text::CStringNN IO::Device::HuaweiGSMModemController::ServiceDomainGetName(Servi
 	}
 }
 
-Text::CStringNN IO::Device::HuaweiGSMModemController::SIMStateGetName(SIMState simState)
+Text::CStringZ IO::Device::HuaweiGSMModemController::SIMStateGetName(SIMState simState)
 {
 	switch (simState)
 	{
@@ -664,7 +664,7 @@ Text::CStringNN IO::Device::HuaweiGSMModemController::SIMStateGetName(SIMState s
 	}
 }
 
-Text::CStringNN IO::Device::HuaweiGSMModemController::SubModeGetName(SubMode submode)
+Text::CStringZ IO::Device::HuaweiGSMModemController::SubModeGetName(SubMode submode)
 {
 	switch (submode)
 	{

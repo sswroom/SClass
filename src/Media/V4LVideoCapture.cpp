@@ -144,7 +144,7 @@ UnsafeArrayOpt<UTF8Char> Media::V4LVideoCapture::GetSourceName(UnsafeArray<UTF8C
 	}
 }
 
-Text::CStringNN Media::V4LVideoCapture::GetFilterName()
+Text::CStringZ Media::V4LVideoCapture::GetFilterName()
 {
 	return CSTR("V4LVideoCapture");
 }

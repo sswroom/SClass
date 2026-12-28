@@ -7,11 +7,11 @@ namespace Text
 	template<class T> class EnumFinder
 	{
 	private:
-		UnsafeArray<const Char> searchStr;
+		Text::CStringNZ searchStr;
 		T val;
 		Bool found;
 	public:
-		EnumFinder(UnsafeArray<const Char> searchStr, T defVal)
+		EnumFinder(Text::CStringNZ searchStr, T defVal)
 		{
 			this->searchStr = searchStr;
 			this->val = defVal;
@@ -23,11 +23,11 @@ namespace Text
 
 		}
 
-		void Entry(const Char *enumName, T e)
+		void Entry(Text::CStringNZ enumName, T e)
 		{
 			if (!this->found)
 			{
-				if (Text::StrEqualsCh(this->searchStr, enumName))
+				if (this->searchStr.Equals(enumName))
 				{
 					this->val = e;
 					this->found = true;

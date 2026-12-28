@@ -68,8 +68,8 @@ namespace Net
 		} BrowserType;
 
 	public:
-		static Text::CStringNN GetName(BrowserType btype);
-		static Text::CStringNN GetDefName(BrowserType btype);
+		static Text::CStringZ GetName(BrowserType btype);
+		static Text::CStringZ GetDefName(BrowserType btype);
 	};
 }
 #endif

@@ -36,10 +36,10 @@ namespace Map
 
 		void LoadXML();
 	public:
-		TileMapServiceSource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNN tmsURL);
+		TileMapServiceSource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNZ tmsURL);
 		virtual ~TileMapServiceSource();
 
-		virtual Text::CStringNN GetName() const;
+		virtual Text::CStringZ GetName() const;
 		virtual Bool IsError() const;
 		virtual TileType GetTileType() const;
 		virtual UIntOS GetMinLevel() const;

@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Map/LocationService.h"
 
-Text::CStringNN Map::LocationService::SateTypeGetName(SateType sateType)
+Text::CStringZ Map::LocationService::SateTypeGetName(SateType sateType)
 {
 	switch (sateType)
 	{

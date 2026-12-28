@@ -24,7 +24,7 @@ namespace Map
 			GoogleTileMap(Text::CString cacheDir, MapType mapType, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 			virtual ~GoogleTileMap();
 
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 			virtual TileType GetTileType() const;
 			virtual TileFormat GetTileFormat() const;
 			virtual UIntOS GetConcurrentCount() const;

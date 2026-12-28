@@ -897,13 +897,13 @@ Optional<const Net::UserAgentDB::UAEntry> Net::UserAgentDB::GetUserAgentInfo(Uns
 	return nullptr;
 }
 
-Net::UserAgentDB::UAEntry *Net::UserAgentDB::GetUAEntryList(UIntOS *cnt)
+UnsafeArray<Net::UserAgentDB::UAEntry> Net::UserAgentDB::GetUAEntryList(OutParam<UIntOS> cnt)
 {
-	*cnt = sizeof(uaList) / sizeof(uaList[0]);
+	cnt.Set(sizeof(uaList) / sizeof(uaList[0]));
 	return uaList;
 }
 
-void Net::UserAgentDB::ParseUserAgent(NN<Net::UserAgentDB::UAEntry> ent, Text::CStringNN userAgent)
+void Net::UserAgentDB::ParseUserAgent(NN<Net::UserAgentDB::UAEntry> ent, Text::CStringNZ userAgent)
 {
 	ent->browser = Net::BrowserInfo::BT_UNKNOWN;
 	ent->browserVer = nullptr;
@@ -1573,11 +1573,11 @@ void Net::UserAgentDB::ParseUserAgent(NN<Net::UserAgentDB::UAEntry> ent, Text::C
 	MemFreeArr(sbuff);
 }
 
-Text::CStringNN Net::UserAgentDB::FindUserAgent(Manage::OSInfo::OSType os, Net::BrowserInfo::BrowserType browser)
+Text::CStringZ Net::UserAgentDB::FindUserAgent(Manage::OSInfo::OSType os, Net::BrowserInfo::BrowserType browser)
 {
 	UnsafeArrayOpt<const UTF8Char> minOS = nullptr;
 	UnsafeArrayOpt<const UTF8Char> minBrowser = nullptr;
-	Text::CStringNN ua = CSTR("sswr/1.0");
+	Text::CStringZ ua = CSTR("sswr/1.0");
 	UnsafeArray<const UTF8Char> nns;
 	UnsafeArray<const UTF8Char> nns2;
 	IntOS comp;

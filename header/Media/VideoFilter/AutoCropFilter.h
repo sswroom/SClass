@@ -18,7 +18,7 @@ namespace Media
 			AutoCropFilter(Media::VideoSource *srcVideo);
 			virtual ~AutoCropFilter();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			void SetEnabled(Bool enabled);
 

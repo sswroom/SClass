@@ -116,7 +116,7 @@ void IO::Device::BYDC9RHandler::OKLED(Bool ledOn)
 {
 }
 
-Text::CStringNN IO::Device::BYDC9RHandler::DoorStatusGetName(DoorStatus doorStatus)
+Text::CStringZ IO::Device::BYDC9RHandler::DoorStatusGetName(DoorStatus doorStatus)
 {
 	switch (doorStatus)
 	{
@@ -131,7 +131,7 @@ Text::CStringNN IO::Device::BYDC9RHandler::DoorStatusGetName(DoorStatus doorStat
 	}
 }
 
-Text::CStringNN IO::Device::BYDC9RHandler::MotorModeGetName(MotorMode motorMode)
+Text::CStringZ IO::Device::BYDC9RHandler::MotorModeGetName(MotorMode motorMode)
 {
 	switch (motorMode)
 	{
@@ -148,7 +148,7 @@ Text::CStringNN IO::Device::BYDC9RHandler::MotorModeGetName(MotorMode motorMode)
 	}
 }
 
-Text::CStringNN IO::Device::BYDC9RHandler::PowerStatusGetName(PowerStatus powerStatus)
+Text::CStringZ IO::Device::BYDC9RHandler::PowerStatusGetName(PowerStatus powerStatus)
 {
 	switch (powerStatus)
 	{
@@ -165,7 +165,7 @@ Text::CStringNN IO::Device::BYDC9RHandler::PowerStatusGetName(PowerStatus powerS
 	}
 }
 
-Text::CStringNN IO::Device::BYDC9RHandler::ChargingStatusGetName(ChargingStatus chargingStatus)
+Text::CStringZ IO::Device::BYDC9RHandler::ChargingStatusGetName(ChargingStatus chargingStatus)
 {
 	switch (chargingStatus)
 	{

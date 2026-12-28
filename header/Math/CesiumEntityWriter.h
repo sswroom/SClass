@@ -9,12 +9,12 @@ namespace Math
 	private:
 		Optional<Text::String> lastError;
 
-		void SetLastError(Text::CStringNN lastError);
+		void SetLastError(Text::CStringNZ lastError);
 	public:
 		CesiumEntityWriter();
 		virtual ~CesiumEntityWriter();
 
-		virtual Text::CStringNN GetWriterName() const;
+		virtual Text::CStringZ GetWriterName() const;
 		virtual Bool ToText(NN<Text::StringBuilderUTF8> sb, NN<const Math::Geometry::Vector2D> vec);
 		virtual Optional<Text::String> GetLastError();
 	};

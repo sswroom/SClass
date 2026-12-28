@@ -28,13 +28,13 @@ namespace DB
 			DB::SQLType sqlType;
 
 			Optional<SQLInsertCommand> GetFirstInsertCmd();
-			Int32 GetSourceColIndex(NN<SQLInsertCommand> insertCmd, Text::CStringNN colName) const;
+			Int32 GetSourceColIndex(NN<SQLInsertCommand> insertCmd, Text::CStringNZ colName) const;
 			Optional<SQLValue> GetSQLValue(UIntOS colIndex) const;
 		public:
 			SQLFileDBReader(NN<SQLFileDB::TableInfo> tableInfo, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Optional<Data::QueryConditions> condition, Text::CString ordering, Int8 tzQhr, DB::SQLType sqlType);
 			virtual ~SQLFileDBReader();
 
-			virtual Text::CStringNN GetClassName() const;
+			virtual Text::CStringZ GetClassName() const;
 			virtual Bool ReadNext();
 			virtual UIntOS ColCount();
 			virtual IntOS GetRowChanged();

@@ -27,8 +27,8 @@ namespace Manage
 		} OSType;
 
 	public:
-		static Text::CStringNN GetName(OSType osType);
-		static Text::CStringNN GetDefName(OSType osType);
+		static Text::CStringZ GetName(OSType osType);
+		static Text::CStringZ GetDefName(OSType osType);
 		static void GetCommonName(NN<Text::StringBuilderUTF8> sb, OSType osType, Text::CString osVer);
 	};
 }

@@ -1028,7 +1028,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 
 			sb.ClearStr();
 			sb.AppendC(UTF8STRC("Product Name (PMN): "));
-			sptr = (UTF8Char*)sdcard->GetProductName((Char*)oemId);
+			sptr = sdcard->GetProductName(oemId);
 			sb.AppendP(oemId, sptr);
 			console->WriteLine(sb.ToCString());
 			writer->WriteLine(sb.ToCString());

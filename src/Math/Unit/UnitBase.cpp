@@ -14,7 +14,7 @@
 #include "Math/Unit/Temperature.h"
 #include "Math/Unit/UnitBase.h"
 
-Text::CStringNN Math::Unit::UnitBase::GetUnitShortName(ValueType vt, Int32 unit)
+Text::CStringZ Math::Unit::UnitBase::GetUnitShortName(ValueType vt, Int32 unit)
 {
 	switch (vt)
 	{

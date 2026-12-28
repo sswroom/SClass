@@ -261,7 +261,7 @@ void SSWR::AVIRead::AVIRMODBUSTCPSimForm::OnMonitorChanged()
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-Text::CStringNN SSWR::AVIRead::AVIRMODBUSTCPSimForm::DeviceTypeGetName(DeviceType devType)
+Text::CStringZ SSWR::AVIRead::AVIRMODBUSTCPSimForm::DeviceTypeGetName(DeviceType devType)
 {
 	switch (devType)
 	{

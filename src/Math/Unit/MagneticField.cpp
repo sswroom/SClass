@@ -19,7 +19,7 @@ Double Math::Unit::MagneticField::GetUnitRatio(MagneticFieldUnit unit)
 	return 1;
 }
 
-Text::CStringNN Math::Unit::MagneticField::GetUnitShortName(MagneticFieldUnit unit)
+Text::CStringZ Math::Unit::MagneticField::GetUnitShortName(MagneticFieldUnit unit)
 {
 	switch (unit)
 	{
@@ -35,7 +35,7 @@ Text::CStringNN Math::Unit::MagneticField::GetUnitShortName(MagneticFieldUnit un
 	return CSTR("");
 }
 
-Text::CStringNN Math::Unit::MagneticField::GetUnitName(MagneticFieldUnit unit)
+Text::CStringZ Math::Unit::MagneticField::GetUnitName(MagneticFieldUnit unit)
 {
 	switch (unit)
 	{

@@ -2057,7 +2057,7 @@ Media::VideoFilter::IVTCFilter::~IVTCFilter()
 #endif
 }
 
-Text::CStringNN Media::VideoFilter::IVTCFilter::GetFilterName()
+Text::CStringZ Media::VideoFilter::IVTCFilter::GetFilterName()
 {
 	return CSTR("IVTCFilter");
 }

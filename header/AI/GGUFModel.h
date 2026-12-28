@@ -24,8 +24,8 @@ namespace AI
 		UInt64 GetTensorCount() const { return this->tensorCount; }
 		UInt64 GetMetadataCount() const { return this->metadataCount; }
 		UInt64 GetDataOffset() const { return this->dataOffset; }
-		Text::CStringNN GetMetadata() const { return this->metadata.ToCString(); }
-		Text::CStringNN GetTensors() const { return this->tensors.ToCString(); }
+		Text::CStringZ GetMetadata() const { return this->metadata.ToCString(); }
+		Text::CStringZ GetTensors() const { return this->tensors.ToCString(); }
 
 		static Optional<AI::GGUFModel> Parse(NN<IO::StreamData> data);
 	};

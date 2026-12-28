@@ -862,7 +862,7 @@ Manage::DasmMIPS::~DasmMIPS()
 	MemFreeArr(this->codes_0);
 }
 
-Text::CStringNN Manage::DasmMIPS::GetHeader(Bool fullRegs) const
+Text::CStringZ Manage::DasmMIPS::GetHeader(Bool fullRegs) const
 {
 	if (fullRegs)
 	{

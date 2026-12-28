@@ -31,7 +31,7 @@ namespace Media
 			MP2GDecoder(NN<VideoSource> sourceVideo, Bool toRelease);
 			virtual ~MP2GDecoder();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			virtual Bool HasFrameCount();
 			virtual UIntOS GetFrameCount();

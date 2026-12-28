@@ -128,7 +128,7 @@ Bool Net::HKOWeather::GetCurrentTempRH(NN<Net::TCPClientFactory> clif, Optional<
 	Bool succ = false;
 	NN<Net::RSS> rss;
 	NN<Text::String> s;
-	Text::CStringNN userAgent = Net::UserAgentDB::FindUserAgent(Manage::OSInfo::OT_WINDOWS_NT64, Net::BrowserInfo::BT_FIREFOX);
+	Text::CStringZ userAgent = Net::UserAgentDB::FindUserAgent(Manage::OSInfo::OT_WINDOWS_NT64, Net::BrowserInfo::BT_FIREFOX);
 	NN<Text::String> ua = Text::String::New(userAgent);
 	NEW_CLASSNN(rss, Net::RSS(CSTR("https://rss.weather.gov.hk/rss/CurrentWeather.xml"), ua.Ptr(), clif, ssl, 30000, log));
 	ua->Release();
@@ -176,7 +176,7 @@ Bool Net::HKOWeather::GetCurrentTempRH(NN<Net::TCPClientFactory> clif, Optional<
 
 Bool Net::HKOWeather::GetWeatherForecast(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang, NN<WeatherForecast> weatherForecast)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::TC:
@@ -279,7 +279,7 @@ void Net::HKOWeather::FreeWeatherForecast(NN<WeatherForecast> weatherForecast)
 
 Bool Net::HKOWeather::GetLocalForecast(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang, NN<LocalForecast> localForecast)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::TC:
@@ -432,7 +432,7 @@ Net::HKOWeather::WeatherSignal Net::HKOWeather::GetCurrentSignal()
 	return this->currSignal;
 }
 
-Net::HKOWeather::PSR Net::HKOWeather::PSRParse(Text::CStringNN psr)
+Net::HKOWeather::PSR Net::HKOWeather::PSRParse(Text::CStringNZ psr)
 {
 	if (psr.Equals(UTF8STRC("Low")))
 	{
@@ -482,7 +482,7 @@ Net::HKOWeather::PSR Net::HKOWeather::PSRParse(Text::CStringNN psr)
 	return PSR::Low;
 }
 
-Text::CStringNN Net::HKOWeather::ForecastIconGetName(ForecastIcon icon)
+Text::CStringZ Net::HKOWeather::ForecastIconGetName(ForecastIcon icon)
 {
 	switch (icon)
 	{
@@ -549,7 +549,7 @@ Text::CStringNN Net::HKOWeather::ForecastIconGetName(ForecastIcon icon)
 	}
 }
 
-Text::CStringNN Net::HKOWeather::PSRGetName(PSR psr)
+Text::CStringZ Net::HKOWeather::PSRGetName(PSR psr)
 {
 	switch (psr)
 	{
@@ -568,7 +568,7 @@ Text::CStringNN Net::HKOWeather::PSRGetName(PSR psr)
 	}
 }
 
-Net::HKOWeather::WeatherWarning Net::HKOWeather::WeatherWarningParse(Text::CStringNN warning)
+Net::HKOWeather::WeatherWarning Net::HKOWeather::WeatherWarningParse(Text::CStringNZ warning)
 {
 	if (warning.Equals(UTF8STRC("WFIREY"))) return WeatherWarning::WFIREY;
 	if (warning.Equals(UTF8STRC("WFIRER"))) return WeatherWarning::WFIRER;
@@ -594,7 +594,7 @@ Net::HKOWeather::WeatherWarning Net::HKOWeather::WeatherWarningParse(Text::CStri
 	return WeatherWarning::None;
 }
 
-Text::CStringNN Net::HKOWeather::WeatherWarningGetCode(WeatherWarning warning)
+Text::CStringZ Net::HKOWeather::WeatherWarningGetCode(WeatherWarning warning)
 {
 	switch (warning)
 	{
@@ -647,7 +647,7 @@ Text::CStringNN Net::HKOWeather::WeatherWarningGetCode(WeatherWarning warning)
 	}
 }
 
-Text::CStringNN Net::HKOWeather::WeatherWarningGetName(WeatherWarning warning)
+Text::CStringZ Net::HKOWeather::WeatherWarningGetName(WeatherWarning warning)
 {
 	switch (warning)
 	{
@@ -700,7 +700,7 @@ Text::CStringNN Net::HKOWeather::WeatherWarningGetName(WeatherWarning warning)
 	}
 }
 
-Net::HKOWeather::SignalAction Net::HKOWeather::SignalActionParse(Text::CStringNN action)
+Net::HKOWeather::SignalAction Net::HKOWeather::SignalActionParse(Text::CStringNZ action)
 {
 	if (action.Equals(UTF8STRC("ISSUE"))) return SignalAction::ISSUE;
 	if (action.Equals(UTF8STRC("REISSUE"))) return SignalAction::REISSUE;
@@ -710,7 +710,7 @@ Net::HKOWeather::SignalAction Net::HKOWeather::SignalActionParse(Text::CStringNN
 	return SignalAction::ISSUE;
 }
 
-Text::CStringNN Net::HKOWeather::SignalActionGetName(SignalAction action)
+Text::CStringZ Net::HKOWeather::SignalActionGetName(SignalAction action)
 {
 	switch (action)
 	{

@@ -2,7 +2,7 @@
 #include "IO/PcapWriter.h"
 #include "Sync/MutexUsage.h"
 
-IO::PcapWriter::PcapWriter(Text::CStringNN fileName, IO::PacketAnalyse::LinkType linkType) : fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal)
+IO::PcapWriter::PcapWriter(Text::CStringNZ fileName, IO::PacketAnalyse::LinkType linkType) : fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal)
 {
 	UInt8 buff[24];
 	WriteLUInt32(&buff[0], 0xa1b2c3d4); //magic number

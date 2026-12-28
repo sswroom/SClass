@@ -159,11 +159,11 @@ namespace IO
 			static UnsafeArray<UTF8Char> RSRQGetName(UnsafeArray<UTF8Char> sbuff, UInt32 rscq);
 			static Double RSRQGetdBm(UInt32 rscq);
 			static Double EVDOSINRGetdB(UInt32 sinr);
-			static Text::CStringNN SIMCardTypeGetName(SIMCardType simType);
-			static Text::CStringNN ServiceStatusGetName(ServiceStatus srvStatus);
-			static Text::CStringNN ServiceDomainGetName(ServiceDomain srvDomain);
-			static Text::CStringNN SIMStateGetName(SIMState simState);
-			static Text::CStringNN SubModeGetName(SubMode submode);
+			static Text::CStringZ SIMCardTypeGetName(SIMCardType simType);
+			static Text::CStringZ ServiceStatusGetName(ServiceStatus srvStatus);
+			static Text::CStringZ ServiceDomainGetName(ServiceDomain srvDomain);
+			static Text::CStringZ SIMStateGetName(SIMState simState);
+			static Text::CStringZ SubModeGetName(SubMode submode);
 			static void FreeVersionInfo(NN<VersionInfo> version);
 		};
 	}

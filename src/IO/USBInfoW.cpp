@@ -46,7 +46,7 @@ UInt16 IO::USBInfo::GetRevision()
 	return this->clsData->bcdDevice;
 }
 
-Text::CStringNN IO::USBInfo::GetDispName()
+Text::CStringZ IO::USBInfo::GetDispName()
 {
 	return this->clsData->dispName;
 }

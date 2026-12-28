@@ -66,7 +66,7 @@ namespace IO
 		Optional<Net::WebDriverBy> ParseBy(Text::CStringNN by, UIntOS currIndex);
 		Optional<Net::WebDriverBy> ParseOptionLocator(Text::CStringNN locator, UIntOS currIndex);
 		static void FillMobileItemSelector(NN<UI::ItemSelector> selector);
-		static Text::CStringNN BrowserTypeGetName(BrowserType browserType);
+		static Text::CStringZ BrowserTypeGetName(BrowserType browserType);
 		static Int64 GetDefaultScriptTimeout() { return 30000; }
 		static Int64 GetDefaultPageLoadTimeout() { return 30000; }
 		static Int64 GetDefaultImplicitTimeout() { return 1000; }

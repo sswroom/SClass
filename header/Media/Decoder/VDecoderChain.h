@@ -17,7 +17,7 @@ namespace Media
 			VDecoderChain(NN<VideoSource> sourceVideo);
 			virtual ~VDecoderChain();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			void AddDecoder(NN<Media::VideoSource> decoder);
 			virtual Bool CaptureImage(ImageCallback imgCb, AnyType userData);

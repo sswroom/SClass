@@ -16,7 +16,7 @@ Double Math::Unit::ElectricCurrent::GetUnitRatio(ElectricCurrentUnit unit)
 	return 1;
 }
 
-Text::CStringNN Math::Unit::ElectricCurrent::GetUnitShortName(ElectricCurrentUnit unit)
+Text::CStringZ Math::Unit::ElectricCurrent::GetUnitShortName(ElectricCurrentUnit unit)
 {
 	switch (unit)
 	{
@@ -30,7 +30,7 @@ Text::CStringNN Math::Unit::ElectricCurrent::GetUnitShortName(ElectricCurrentUni
 	return CSTR("");
 }
 
-Text::CStringNN Math::Unit::ElectricCurrent::GetUnitName(ElectricCurrentUnit unit)
+Text::CStringZ Math::Unit::ElectricCurrent::GetUnitName(ElectricCurrentUnit unit)
 {
 	switch (unit)
 	{

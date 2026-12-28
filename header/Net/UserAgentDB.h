@@ -26,9 +26,9 @@ namespace Net
 		static UAEntry uaList[];
 	public:
 		static Optional<const UAEntry> GetUserAgentInfo(UnsafeArray<const UTF8Char> userAgent);
-		static UAEntry *GetUAEntryList(UIntOS *cnt);
-		static void ParseUserAgent(NN<UAEntry> ent, Text::CStringNN userAgent);
-		static Text::CStringNN FindUserAgent(Manage::OSInfo::OSType os, Net::BrowserInfo::BrowserType browser);
+		static UnsafeArray<UAEntry> GetUAEntryList(OutParam<UIntOS> cnt);
+		static void ParseUserAgent(NN<UAEntry> ent, Text::CStringNZ userAgent);
+		static Text::CStringZ FindUserAgent(Manage::OSInfo::OSType os, Net::BrowserInfo::BrowserType browser);
 	};
 }
 #endif

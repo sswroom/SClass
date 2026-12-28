@@ -1,18 +1,18 @@
 #ifndef _SM_DATA_ARRAYLISTCSTRFAST
 #define _SM_DATA_ARRAYLISTCSTRFAST
-#include "Data/SortableArrayList.hpp"
+#include "Data/SortableArrayListObj.hpp"
 #include "Text/CString.h"
 
 namespace Data
 {
-	class ArrayListCStrFast : public Data::SortableArrayList<Text::CStringNN>
+	class ArrayListCStrFast : public Data::SortableArrayListObj<Text::CStringZ>
 	{
 	public:
 		ArrayListCStrFast();
 		ArrayListCStrFast(UIntOS capacity);
 
-		virtual NN<Data::ArrayList<Text::CStringNN>> Clone() const;
-		virtual IntOS Compare(Text::CStringNN obj1, Text::CStringNN obj2) const;
+		virtual NN<Data::ArrayListObj<Text::CStringZ>> Clone() const;
+		virtual IntOS Compare(Text::CStringZ obj1, Text::CStringZ obj2) const;
 	};
 }
 #endif

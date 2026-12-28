@@ -30,7 +30,7 @@ namespace Media
 			virtual Optional<Media::DrawImage> GenCode(Text::CStringNN code, UIntOS codeWidth, NN<Media::DrawEngine> eng) = 0;
 		public:
 			static Optional<CodeImageGen> CreateGenerator(CodeType codeType);
-			static Text::CStringNN GetCodeName(CodeType codeType);
+			static Text::CStringZ GetCodeName(CodeType codeType);
 		};
 	}
 }

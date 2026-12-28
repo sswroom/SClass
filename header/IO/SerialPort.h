@@ -40,8 +40,8 @@ namespace IO
 		Bool InitStream();
 	public:
 		static Bool GetAvailablePorts(NN<Data::ArrayListNative<UIntOS>> ports, Optional<Data::ArrayListNative<SerialPortType>> portTypes);
-		static Text::CStringNN SerialPortTypeGetName(SerialPortType portType);
-		static UIntOS GetPortWithType(Text::CStringNN portName);
+		static Text::CStringZ SerialPortTypeGetName(SerialPortType portType);
+		static UIntOS GetPortWithType(Text::CStringNZ portName);
 		static UIntOS GetUSBPort();
 		static UIntOS GetBTPort();
 		static UnsafeArrayOpt<UTF8Char> GetPortName(UnsafeArray<UTF8Char> buff, UIntOS portNum);

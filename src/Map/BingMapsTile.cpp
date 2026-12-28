@@ -99,7 +99,7 @@ Bool Map::BingMapsTile::IsError() const
 	return this->url.IsNull() || this->key.IsNull() || this->subdomains.GetCount() == 0;
 }
 
-Text::CStringNN Map::BingMapsTile::GetName() const
+Text::CStringZ Map::BingMapsTile::GetName() const
 {
 	return CSTR("Bing Maps");
 }
@@ -209,7 +209,7 @@ void Map::BingMapsTile::GetDefaultCacheDir(ImagerySet is, NN<Text::StringBuilder
 	sb->Append(ImagerySetGetName(is));
 }
 
-Text::CStringNN Map::BingMapsTile::ImagerySetGetName(ImagerySet is)
+Text::CStringZ Map::BingMapsTile::ImagerySetGetName(ImagerySet is)
 {
 	switch (is)
 	{

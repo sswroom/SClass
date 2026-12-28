@@ -13,7 +13,7 @@ Media::ImageGen::Gamma64ImageGen::~Gamma64ImageGen()
 {
 }
 
-Text::CStringNN Media::ImageGen::Gamma64ImageGen::GetName() const
+Text::CStringZ Media::ImageGen::Gamma64ImageGen::GetName() const
 {
 	return CSTR("Gamma Test 64-bit");
 }

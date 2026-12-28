@@ -13,7 +13,7 @@ namespace IO
 
 		static void __stdcall DataHdlr(Data::ByteArrayR buff, AnyType userData);
 	public:
-		StreamRecorder(Text::CStringNN destFile);
+		StreamRecorder(Text::CStringNZ destFile);
 		~StreamRecorder();
 
 		Bool AppendStream(NN<IO::Stream> stm);

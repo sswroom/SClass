@@ -49,7 +49,7 @@ Optional<Map::StmDataTileMap::TileInfo> Map::StmDataTileMap::GetTile(NN<TileLaye
 	return nullptr;
 }
 
-Map::StmDataTileMap::StmDataTileMap(UIntOS tileSize, Math::Coord2DDbl tileOrigin, Math::RectAreaDbl bounds, NN<Math::CSys::CoordinateSystem> csys, TileFormat tileFormat, Text::CStringNN name)
+Map::StmDataTileMap::StmDataTileMap(UIntOS tileSize, Math::Coord2DDbl tileOrigin, Math::RectAreaDbl bounds, NN<Math::CSys::CoordinateSystem> csys, TileFormat tileFormat, Text::CStringNZ name)
 {
 	this->tileSize = tileSize;
 	this->tileOrigin = tileOrigin;
@@ -65,7 +65,7 @@ Map::StmDataTileMap::~StmDataTileMap()
 	this->name->Release();
 }
 
-Text::CStringNN Map::StmDataTileMap::GetName() const
+Text::CStringZ Map::StmDataTileMap::GetName() const
 {
 	return this->name->ToCString();
 }

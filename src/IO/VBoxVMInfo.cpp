@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "IO/VBoxVMInfo.h"
 
-IO::VBoxVMInfo::VBoxVMInfo(Text::CStringNN name)
+IO::VBoxVMInfo::VBoxVMInfo(Text::CStringNZ name)
 {
 	this->name = Text::String::New(name);
 	this->state = State::Unknown;
@@ -38,7 +38,7 @@ void IO::VBoxVMInfo::SetStateSince(Data::Timestamp stateSince)
 	this->stateSince = stateSince;
 }
 
-Text::CStringNN IO::VBoxVMInfo::StateGetName(State val)
+Text::CStringZ IO::VBoxVMInfo::StateGetName(State val)
 {
 	switch (val)
 	{

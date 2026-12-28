@@ -187,7 +187,7 @@ IO::ModemController::DialResult IO::Device::RockwellModemController::VoicePulseD
 	return this->SendDialCommand(sbuff, (UIntOS)(sptr - sbuff));
 }
 
-Text::CStringNN IO::Device::RockwellModemController::VoiceTypeGetName(VoiceType voiceType)
+Text::CStringZ IO::Device::RockwellModemController::VoiceTypeGetName(VoiceType voiceType)
 {
 	switch (voiceType)
 	{
@@ -204,7 +204,7 @@ Text::CStringNN IO::Device::RockwellModemController::VoiceTypeGetName(VoiceType 
 	}
 }
 
-Text::CStringNN IO::Device::RockwellModemController::CallerIDTypeGetName(CallerIDType callerIDType)
+Text::CStringZ IO::Device::RockwellModemController::CallerIDTypeGetName(CallerIDType callerIDType)
 {
 	switch (callerIDType)
 	{
@@ -219,7 +219,7 @@ Text::CStringNN IO::Device::RockwellModemController::CallerIDTypeGetName(CallerI
 	}
 }
 
-Text::CStringNN IO::Device::RockwellModemController::VoiceLineTypeGetName(VoiceLineType voiceLineType)
+Text::CStringZ IO::Device::RockwellModemController::VoiceLineTypeGetName(VoiceLineType voiceLineType)
 {
 	switch (voiceLineType)
 	{

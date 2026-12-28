@@ -10,7 +10,7 @@
 #include "Text/XML.h"
 #include "Text/SpreadSheet/Workbook.h"
 
-Optional<Data::Class> DB::DBExporter::CreateTableClass(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN tableName)
+Optional<Data::Class> DB::DBExporter::CreateTableClass(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ tableName)
 {
 	NN<DB::TableDef> tab;
 	if (db->GetTableDef(schema, tableName).SetTo(tab))
@@ -30,7 +30,7 @@ Optional<Data::Class> DB::DBExporter::CreateTableClass(NN<DB::ReadingDB> db, Tex
 	return nullptr;
 }
 
-Bool DB::DBExporter::GenerateInsertSQLs(NN<DB::ReadingDB> db, DB::SQLType sqlType, Bool axisAware, Text::CString schema, Text::CStringNN tableName, Optional<Data::QueryConditions> cond, NN<IO::Stream> outStm)
+Bool DB::DBExporter::GenerateInsertSQLs(NN<DB::ReadingDB> db, DB::SQLType sqlType, Bool axisAware, Text::CString schema, Text::CStringNZ tableName, Optional<Data::QueryConditions> cond, NN<IO::Stream> outStm)
 {
 	DB::SQLBuilder sql(sqlType, axisAware, 0);
 	NN<DB::DBReader> r;
@@ -53,7 +53,7 @@ Bool DB::DBExporter::GenerateInsertSQLs(NN<DB::ReadingDB> db, DB::SQLType sqlTyp
 	return true;
 }
 
-Bool DB::DBExporter::GenerateCSV(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN tableName, Optional<Data::QueryConditions> cond, Text::CStringNN nullText, NN<IO::Stream> outStm, UInt32 codePage)
+Bool DB::DBExporter::GenerateCSV(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ tableName, Optional<Data::QueryConditions> cond, Text::CStringNZ nullText, NN<IO::Stream> outStm, UInt32 codePage)
 {
 	NN<DB::DBReader> r;
 	if (!db->QueryTableData(schema, tableName, nullptr, 0, 0, nullptr, cond).SetTo(r))
@@ -152,7 +152,7 @@ Bool DB::DBExporter::GenerateCSV(NN<DB::ReadingDB> db, Text::CString schema, Tex
 	return true;
 }
 
-Bool DB::DBExporter::GenerateSQLite(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN tableName, Optional<Data::QueryConditions> cond, NN<DB::SQLiteFile> file, Optional<Text::StringBuilderUTF8> sbError)
+Bool DB::DBExporter::GenerateSQLite(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ tableName, Optional<Data::QueryConditions> cond, NN<DB::SQLiteFile> file, Optional<Text::StringBuilderUTF8> sbError)
 {
 	NN<Text::StringBuilderUTF8> sb;
 	NN<DB::TableDef> table;
@@ -216,7 +216,7 @@ Bool DB::DBExporter::GenerateSQLite(NN<DB::ReadingDB> db, Text::CString schema, 
 	return succ;
 }
 
-Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN tableName, Optional<Data::QueryConditions> cond, NN<IO::Stream> outStm, UInt32 codePage)
+Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ tableName, Optional<Data::QueryConditions> cond, NN<IO::Stream> outStm, UInt32 codePage)
 {
 	NN<DB::DBReader> r;
 	if (!db->QueryTableData(schema, tableName, nullptr, 0, 0, nullptr, cond).SetTo(r))
@@ -302,7 +302,7 @@ Bool DB::DBExporter::GenerateHTML(NN<DB::ReadingDB> db, Text::CString schema, Te
 	return true;
 }
 
-Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN tableName, Optional<Data::QueryConditions> cond, NN<IO::Stream> outStm, UInt32 codePage)
+Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ tableName, Optional<Data::QueryConditions> cond, NN<IO::Stream> outStm, UInt32 codePage)
 {
 	NN<DB::DBReader> r;
 	if (!db->QueryTableData(schema, tableName, nullptr, 0, 0, nullptr, cond).SetTo(r))
@@ -413,7 +413,7 @@ Bool DB::DBExporter::GeneratePList(NN<DB::ReadingDB> db, Text::CString schema, T
 	return true;
 }
 
-Bool DB::DBExporter::AppendWorksheet(NN<Text::SpreadSheet::Workbook> wb, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN tableName, Optional<Data::QueryConditions> cond, Optional<Text::StringBuilderUTF8> sbError)
+Bool DB::DBExporter::AppendWorksheet(NN<Text::SpreadSheet::Workbook> wb, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ tableName, Optional<Data::QueryConditions> cond, Optional<Text::StringBuilderUTF8> sbError)
 {
 	UTF8Char sbuff[4096];
 	UnsafeArray<UTF8Char> sptr;
@@ -514,7 +514,7 @@ Bool DB::DBExporter::AppendWorksheet(NN<Text::SpreadSheet::Workbook> wb, NN<DB::
 	return true;
 }
 
-Bool DB::DBExporter::GenerateXLSX(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN tableName, Optional<Data::QueryConditions> cond, NN<IO::SeekableStream> outStm, Optional<Text::StringBuilderUTF8> sbError)
+Bool DB::DBExporter::GenerateXLSX(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ tableName, Optional<Data::QueryConditions> cond, NN<IO::SeekableStream> outStm, Optional<Text::StringBuilderUTF8> sbError)
 {
 	Text::SpreadSheet::Workbook wb;
 	wb.AddDefaultStyles();
@@ -525,7 +525,7 @@ Bool DB::DBExporter::GenerateXLSX(NN<DB::ReadingDB> db, Text::CString schema, Te
 	return exporter.ExportFile(outStm, outStm->GetSourceNameObj()->ToCString(), wb, nullptr);
 }
 
-Bool DB::DBExporter::GenerateExcelXML(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN tableName, Optional<Data::QueryConditions> cond, NN<IO::SeekableStream> outStm, Optional<Text::StringBuilderUTF8> sbError)
+Bool DB::DBExporter::GenerateExcelXML(NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ tableName, Optional<Data::QueryConditions> cond, NN<IO::SeekableStream> outStm, Optional<Text::StringBuilderUTF8> sbError)
 {
 	Text::SpreadSheet::Workbook wb;
 	wb.AddDefaultStyles();

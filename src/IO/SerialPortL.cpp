@@ -222,7 +222,7 @@ Bool IO::SerialPort::GetAvailablePorts(NN<Data::ArrayListNative<UIntOS>> ports, 
 	return true;
 }
 
-Text::CStringNN IO::SerialPort::SerialPortTypeGetName(SerialPortType portType)
+Text::CStringZ IO::SerialPort::SerialPortTypeGetName(SerialPortType portType)
 {
 	switch (portType)
 	{
@@ -242,7 +242,7 @@ Text::CStringNN IO::SerialPort::SerialPortTypeGetName(SerialPortType portType)
 	}
 }
 
-UIntOS IO::SerialPort::GetPortWithType(Text::CStringNN portName)
+UIntOS IO::SerialPort::GetPortWithType(Text::CStringNZ portName)
 {
 	return 0;
 }

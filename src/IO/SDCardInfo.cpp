@@ -5,12 +5,12 @@
 #include "IO/SDCardInfo.h"
 #include "Text/MyString.h"
 
-IO::SDCardInfo::SDCardInfo(Text::CStringNN name, const UInt8 *cid, const UInt8 *csd)
+IO::SDCardInfo::SDCardInfo(Text::CStringNZ name, UnsafeArray<const UInt8> cid, UnsafeArray<const UInt8> csd)
 {
 	UInt8 csdType = (UInt8)(csd[0] >> 6);
 	this->isEMMC = (csdType >= 2);
-	MemCopyNO(this->cid, cid, 16);
-	MemCopyNO(this->csd, csd, 16);
+	MemCopyNO(this->cid, cid.Ptr(), 16);
+	MemCopyNO(this->csd, csd.Ptr(), 16);
 	this->name = Text::String::New(name);
 }
 
@@ -19,15 +19,15 @@ IO::SDCardInfo::~SDCardInfo()
 	this->name->Release();
 }
 
-IntOS IO::SDCardInfo::GetCID(UInt8 *cid)
+IntOS IO::SDCardInfo::GetCID(UnsafeArray<UInt8> cid)
 {
-	MemCopyNO(cid, this->cid, 16);
+	MemCopyNO(cid.Ptr(), this->cid, 16);
 	return 16;
 }
 
-IntOS IO::SDCardInfo::GetCSD(UInt8 *csd)
+IntOS IO::SDCardInfo::GetCSD(UnsafeArray<UInt8> csd)
 {
-	MemCopyNO(csd, this->csd, 16);
+	MemCopyNO(csd.Ptr(), this->csd, 16);
 	return 16;
 }
 
@@ -46,13 +46,13 @@ UInt16 IO::SDCardInfo::GetOEMID()
 	return ReadMUInt16(&this->cid[1]);
 }
 
-Char *IO::SDCardInfo::GetProductName(Char *name)
+UnsafeArray<UTF8Char> IO::SDCardInfo::GetProductName(UnsafeArray<UTF8Char> name)
 {
-	name[0] = (Char)this->cid[3];
-	name[1] = (Char)this->cid[4];
-	name[2] = (Char)this->cid[5];
-	name[3] = (Char)this->cid[6];
-	name[4] = (Char)this->cid[7];
+	name[0] = this->cid[3];
+	name[1] = this->cid[4];
+	name[2] = this->cid[5];
+	name[3] = this->cid[6];
+	name[4] = this->cid[7];
 	name[5] = 0;
 	return &name[5];
 }
@@ -365,7 +365,7 @@ Int64 IO::SDCardInfo::GetCardCapacity()
 	}
 }
 
-Text::CStringNN IO::SDCardInfo::GetManufacturerName(UInt8 mid)
+Text::CStringZ IO::SDCardInfo::GetManufacturerName(UInt8 mid)
 {
 	switch (mid)
 	{

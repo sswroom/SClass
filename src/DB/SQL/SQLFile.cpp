@@ -6,7 +6,7 @@ DB::SQL::SQLFile::SQLFile(NN<Text::String> sourceName) : IO::ParsedObject(source
 	this->sqlType = DB::SQLType::Unknown;
 }
 
-DB::SQL::SQLFile::SQLFile(const Text::CStringNN &sourceName) : IO::ParsedObject(sourceName)
+DB::SQL::SQLFile::SQLFile(const Text::CStringNZ &sourceName) : IO::ParsedObject(sourceName)
 {
 	this->sqlType = DB::SQLType::Unknown;
 }
@@ -51,7 +51,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLFile::GetSQL(UIntOS index) const
 {
 	return this->sqlList.GetItem(index);
 }
-void DB::SQL::SQLFile::AddLazySQL(NN<Text::String> table, Text::CStringNN sql)
+void DB::SQL::SQLFile::AddLazySQL(NN<Text::String> table, Text::CStringNZ sql)
 {
 	NN<Data::ArrayListStringNN> arr;
 	if (!this->lazySQLs.GetNN(table).SetTo(arr))
@@ -62,7 +62,7 @@ void DB::SQL::SQLFile::AddLazySQL(NN<Text::String> table, Text::CStringNN sql)
 	arr->Add(Text::String::New(sql));
 }
 
-Optional<const Data::ArrayListStringNN> DB::SQL::SQLFile::GetLazySQLs(Text::CStringNN table) const
+Optional<const Data::ArrayListStringNN> DB::SQL::SQLFile::GetLazySQLs(Text::CStringNZ table) const
 {
 	return this->lazySQLs.GetC(table);
 }

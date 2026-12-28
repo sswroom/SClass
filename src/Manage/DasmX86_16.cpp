@@ -7952,7 +7952,7 @@ void Manage::DasmX86_16::DeleteSess(NN<Manage::DasmX86_16::Session> sess)
 	sess.Delete();
 }
 
-Text::CStringNN Manage::DasmX86_16::GetHeader(Bool fullRegs) const
+Text::CStringZ Manage::DasmX86_16::GetHeader(Bool fullRegs) const
 {
 	return CSTR("EAX\tEDX\tECX\tEBX");
 }

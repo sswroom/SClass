@@ -11,7 +11,7 @@ Optional<Text::String> Map::OSM::OSMTemplateTileMap::GetNextURL()
 	return thisUrl;
 }
 
-Map::OSM::OSMTemplateTileMap::OSMTemplateTileMap(Text::CStringNN url, Text::CStringNN cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) : Map::MercatorTileMap(cacheDir, minLevel, maxLevel, clif, ssl)
+Map::OSM::OSMTemplateTileMap::OSMTemplateTileMap(Text::CStringNZ url, Text::CStringNZ cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) : Map::MercatorTileMap(cacheDir, minLevel, maxLevel, clif, ssl)
 {
 	this->urls.Add(Text::String::New(url));
 	this->urlNext = 0;
@@ -22,7 +22,7 @@ Map::OSM::OSMTemplateTileMap::~OSMTemplateTileMap()
 	this->urls.FreeAll();
 }
 
-void Map::OSM::OSMTemplateTileMap::AddAlternateURL(Text::CStringNN url)
+void Map::OSM::OSMTemplateTileMap::AddAlternateURL(Text::CStringNZ url)
 {
 	this->urls.Add(Text::String::New(url));
 }
@@ -32,7 +32,7 @@ Optional<Text::String> Map::OSM::OSMTemplateTileMap::GetOSMURL(UIntOS index)
 	return this->urls.GetItem(index);
 }
 
-Text::CStringNN Map::OSM::OSMTemplateTileMap::GetName() const
+Text::CStringZ Map::OSM::OSMTemplateTileMap::GetName() const
 {
 	return CSTR("OSMTemplateTileMap");
 }

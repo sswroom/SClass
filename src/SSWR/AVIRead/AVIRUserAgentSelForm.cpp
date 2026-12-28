@@ -54,7 +54,7 @@ void SSWR::AVIRead::AVIRUserAgentSelForm::UpdateUAList(Manage::OSInfo::OSType os
 	UnsafeArray<const UTF8Char> nns;
 	this->lvUserAgent->ClearItems();
 	i = 0;
-	Net::UserAgentDB::UAEntry *uaList = Net::UserAgentDB::GetUAEntryList(&j);
+	UnsafeArray<Net::UserAgentDB::UAEntry> uaList = Net::UserAgentDB::GetUAEntryList(j);
 	while (i < j)
 	{
 		if (os == Manage::OSInfo::OT_UNKNOWN || os == uaList[i].os)
@@ -159,7 +159,7 @@ SSWR::AVIRead::AVIRUserAgentSelForm::AVIRUserAgentSelForm(Optional<UI::GUIClient
 	Text::StringBuilderUTF8 sb;
 	UnsafeArray<const UTF8Char> nns;
 	UnsafeArray<const UTF8Char> nns2;
-	Net::UserAgentDB::UAEntry *uaList = Net::UserAgentDB::GetUAEntryList(&j);
+	UnsafeArray<Net::UserAgentDB::UAEntry> uaList = Net::UserAgentDB::GetUAEntryList(j);
 	osItem = MemAllocNN(SSWR::AVIRead::AVIRUserAgentSelForm::OSItem);
 	osItem->os = Manage::OSInfo::OT_UNKNOWN;
 	osItem->osVer = nullptr;

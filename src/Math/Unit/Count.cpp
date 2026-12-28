@@ -29,7 +29,7 @@ Double Math::Unit::Count::GetUnitRatio(CountUnit unit)
 	return 1;
 }
 
-Text::CStringNN Math::Unit::Count::GetUnitShortName(CountUnit unit)
+Text::CStringZ Math::Unit::Count::GetUnitShortName(CountUnit unit)
 {
 	switch (unit)
 	{
@@ -55,7 +55,7 @@ Text::CStringNN Math::Unit::Count::GetUnitShortName(CountUnit unit)
 	return CSTR("");
 }
 
-Text::CStringNN Math::Unit::Count::GetUnitName(CountUnit unit)
+Text::CStringZ Math::Unit::Count::GetUnitName(CountUnit unit)
 {
 	switch (unit)
 	{

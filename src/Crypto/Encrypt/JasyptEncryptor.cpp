@@ -125,7 +125,7 @@ Bool Crypto::Encrypt::JasyptEncryptor::Decrypt(NN<IO::ConfigFile> cfg)
 			key = it.Next();
 			if (cfg->GetCateValue(cate, key).SetTo(val) && val->StartsWith(UTF8STRC("ENC(")) && val->EndsWith(')'))
 			{
-				buffSize = this->DecryptB64(Text::CStringNN(&val->v[4], val->leng - 5), buff);
+				buffSize = this->DecryptB64(Text::CStringNZ(&val->v[4], val->leng - 5), buff);
 				if (buffSize > 0)
 				{
 					val = Text::String::New(buff, buffSize);
@@ -165,7 +165,7 @@ UIntOS Crypto::Encrypt::JasyptEncryptor::Decrypt(UnsafeArray<const UInt8> srcBuf
 	return outSize;
 }
 
-UIntOS Crypto::Encrypt::JasyptEncryptor::DecryptB64(Text::CStringNN b64Str, UnsafeArray<UInt8> outBuff)
+UIntOS Crypto::Encrypt::JasyptEncryptor::DecryptB64(Text::CStringNZ b64Str, UnsafeArray<UInt8> outBuff)
 {
 	Text::TextBinEnc::Base64Enc b64;
 	UnsafeArray<UInt8> tmpBuff = MemAllocArr(UInt8, b64Str.leng);
@@ -236,7 +236,7 @@ UIntOS Crypto::Encrypt::JasyptEncryptor::EncryptAsB64(NN<Text::StringBuilderUTF8
 	return sb->GetCharCnt();
 }
 
-Text::CStringNN Crypto::Encrypt::JasyptEncryptor::KeyAlgorithmGetName(KeyAlgorithm keyAlg)
+Text::CStringZ Crypto::Encrypt::JasyptEncryptor::KeyAlgorithmGetName(KeyAlgorithm keyAlg)
 {
 	switch (keyAlg)
 	{
@@ -247,7 +247,7 @@ Text::CStringNN Crypto::Encrypt::JasyptEncryptor::KeyAlgorithmGetName(KeyAlgorit
 	}
 }
 
-Text::CStringNN Crypto::Encrypt::JasyptEncryptor::CipherAlgorithmGetName(CipherAlgorithm cipherAlg)
+Text::CStringZ Crypto::Encrypt::JasyptEncryptor::CipherAlgorithmGetName(CipherAlgorithm cipherAlg)
 {
 	switch (cipherAlg)
 	{

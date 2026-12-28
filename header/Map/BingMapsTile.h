@@ -45,7 +45,7 @@ namespace Map
 		virtual ~BingMapsTile();
 
 		virtual Bool IsError() const;
-		virtual Text::CStringNN GetName() const;
+		virtual Text::CStringZ GetName() const;
 		virtual TileType GetTileType() const;
 		virtual TileFormat GetTileFormat() const;
 		virtual UIntOS GetConcurrentCount() const;
@@ -61,7 +61,7 @@ namespace Map
 		void SetHideLogo(Bool hideLogo);
 		
 		static void GetDefaultCacheDir(ImagerySet is, NN<Text::StringBuilderUTF8> sb);
-		static Text::CStringNN ImagerySetGetName(ImagerySet is);
+		static Text::CStringZ ImagerySetGetName(ImagerySet is);
 		static UnsafeArray<UTF8Char> GenQuadkey(UnsafeArray<UTF8Char> sbuff, UIntOS level, Int32 imgX, Int32 imgY);
 	};
 }

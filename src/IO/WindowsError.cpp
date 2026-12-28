@@ -33,7 +33,7 @@
 // Define the facility codes
 //
 
-Text::CStringNN IO::WindowsError::GetString(UInt32 errorCode)
+Text::CStringZ IO::WindowsError::GetString(UInt32 errorCode)
 {
 	switch (errorCode)
 	{
@@ -1438,7 +1438,7 @@ Text::CStringNN IO::WindowsError::GetString(UInt32 errorCode)
 	}
 }
 
-Text::CStringNN IO::WindowsError::GetNotifyName(UInt32 code)
+Text::CStringZ IO::WindowsError::GetNotifyName(UInt32 code)
 {
 	switch (code)
 	{

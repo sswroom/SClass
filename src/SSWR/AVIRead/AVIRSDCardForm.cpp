@@ -53,7 +53,7 @@ void __stdcall SSWR::AVIRead::AVIRSDCardForm::OnDevicesSelChg(AnyType userObj)
 			sptr = Text::StrHexVal16(Text::StrConcatC(sbuff, UTF8STRC("0x")), sdCard->GetOEMID());
 			me->txtOID->SetText(CSTRZP(sbuff, sptr));
 		}
-		sptr = (UTF8Char*)sdCard->GetProductName((Char*)sbuff);
+		sptr = sdCard->GetProductName(sbuff);
 		me->txtProductName->SetText(CSTRZP(sbuff, sptr));
 		buff[0] = sdCard->GetProductRevision();
 		sptr = Text::StrUInt16(sbuff, (UInt8)(buff[0] >> 4));

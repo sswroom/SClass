@@ -69,7 +69,7 @@ DWORD WINAPI GetThreadStartAddress(HANDLE hThread)
 }
 #endif
 
-Text::CStringNN Manage::ExceptionRecorder::GetExceptionCodeName(UInt32 exCode)
+Text::CStringZ Manage::ExceptionRecorder::GetExceptionCodeName(UInt32 exCode)
 {
 	switch (exCode)
 	{
@@ -162,7 +162,7 @@ Int32 __stdcall Manage::ExceptionRecorder::ExceptionHandler(void *exInfo)
 	}
 }
 
-Manage::ExceptionRecorder::ExceptionRecorder(Text::CStringNN fileName, ExceptionAction exAction)
+Manage::ExceptionRecorder::ExceptionRecorder(Text::CStringNZ fileName, ExceptionAction exAction)
 {
 	Manage::ExceptionRecorder::fileName = Text::String::New(fileName);
 	Manage::ExceptionRecorder::exAction = exAction;

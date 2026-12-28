@@ -138,7 +138,7 @@ namespace Map
 		UIntOS GetMatrixSetNames(NN<Data::ArrayListStringNN> matrixSetNames);
 		UIntOS GetResourceTileTypeNames(NN<Data::ArrayListStringNN> resourceTypeNames);
 		UIntOS GetResourceInfoTypeNames(NN<Data::ArrayListStringNN> resourceTypeNames);
-		static Text::CStringNN GetExt(Map::TileMap::TileFormat format);
+		static Text::CStringZ GetExt(Map::TileMap::TileFormat format);
 	};
 }
 #endif

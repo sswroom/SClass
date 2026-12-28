@@ -25,7 +25,7 @@ Media::Jasper::JasperReport::JasperReport(NN<Text::String> sourceName) : IO::Par
 	this->InitValues();
 }
 
-Media::Jasper::JasperReport::JasperReport(Text::CStringNN sourceName) : IO::ParsedObject(sourceName)
+Media::Jasper::JasperReport::JasperReport(Text::CStringNZ sourceName) : IO::ParsedObject(sourceName)
 {
 	this->InitValues();
 }

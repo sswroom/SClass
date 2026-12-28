@@ -9,7 +9,7 @@ namespace DB
 	class DBChangeChecker
 	{
 	public:
-		typedef Bool (CALLBACKFUNC SQLHandler)(AnyType userObj, Text::CStringNN sql);
+		typedef Bool (CALLBACKFUNC SQLHandler)(AnyType userObj, Text::CStringZ sql);
 		static const UIntOS TEXT_COL = (UIntOS)-3;
 		static const UIntOS UNKNOWN_COL = (UIntOS)-2;
 		static const UIntOS IGNORE_COL = (UIntOS)-1;

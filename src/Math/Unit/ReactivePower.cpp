@@ -12,7 +12,7 @@ Double Math::Unit::ReactivePower::GetUnitRatio(ReactivePowerUnit unit)
 	return 1;
 }
 
-Text::CStringNN Math::Unit::ReactivePower::GetUnitShortName(ReactivePowerUnit unit)
+Text::CStringZ Math::Unit::ReactivePower::GetUnitShortName(ReactivePowerUnit unit)
 {
 	switch (unit)
 	{
@@ -22,7 +22,7 @@ Text::CStringNN Math::Unit::ReactivePower::GetUnitShortName(ReactivePowerUnit un
 	return CSTR("");
 }
 
-Text::CStringNN Math::Unit::ReactivePower::GetUnitName(ReactivePowerUnit unit)
+Text::CStringZ Math::Unit::ReactivePower::GetUnitName(ReactivePowerUnit unit)
 {
 	switch (unit)
 	{

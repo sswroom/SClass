@@ -90,16 +90,16 @@ Crypto::Token::JWToken::JWToken(JWSignature::Algorithm alg)
 	this->signSize = 0;
 }
 
-void Crypto::Token::JWToken::SetHeader(Text::CStringNN header)
+void Crypto::Token::JWToken::SetHeader(Text::CStringNZ header)
 {
 	OPTSTR_DEL(this->header);
-	this->header = Text::String::New(header).Ptr();
+	this->header = Text::String::New(header);
 }
 
-void Crypto::Token::JWToken::SetPayload(Text::CStringNN payload)
+void Crypto::Token::JWToken::SetPayload(Text::CStringNZ payload)
 {
 	OPTSTR_DEL(this->payload);
-	this->payload = Text::String::New(payload).Ptr();
+	this->payload = Text::String::New(payload);
 }
 
 void Crypto::Token::JWToken::SetSignature(UnsafeArray<const UInt8> sign, UIntOS signSize)
@@ -324,7 +324,7 @@ void Crypto::Token::JWToken::ToString(NN<Text::StringBuilderUTF8> sb) const
 	b64.EncodeBin(sb, nnsign, this->signSize);
 }
 
-Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Generate(JWSignature::Algorithm alg, Text::CStringNN payload, Optional<Net::SSLEngine> ssl, UnsafeArray<const UInt8> key, UIntOS keyLeng, Crypto::Cert::X509Key::KeyType keyType)
+Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Generate(JWSignature::Algorithm alg, Text::CStringNZ payload, Optional<Net::SSLEngine> ssl, UnsafeArray<const UInt8> key, UIntOS keyLeng, Crypto::Cert::X509Key::KeyType keyType)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -349,7 +349,7 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Generate(JWSignature::A
 	return token;
 }
 
-Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::GenerateRSA(JWSignature::Algorithm alg, Text::CStringNN payload, Optional<Net::SSLEngine> ssl, Text::CStringNN keyId, NN<Crypto::Cert::X509PrivKey> key)
+Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::GenerateRSA(JWSignature::Algorithm alg, Text::CStringNZ payload, Optional<Net::SSLEngine> ssl, Text::CStringNZ keyId, NN<Crypto::Cert::X509PrivKey> key)
 {
 	NN<Net::SSLEngine> nnssl;
 	if (!ssl.SetTo(nnssl))
@@ -404,7 +404,7 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::GenerateRSA(JWSignature
 	return token;
 }
 
-Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Parse(Text::CStringNN token, Optional<Text::StringBuilderUTF8> sbErr)
+Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Parse(Text::CStringNZ token, Optional<Text::StringBuilderUTF8> sbErr)
 {
 	NN<Text::StringBuilderUTF8> nnsb;
 	UIntOS i1 = token.IndexOf('.');;
@@ -465,7 +465,7 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Parse(Text::CStringNN t
 		MemFreeArr(signBuff);
 		return nullptr;
 	}
-	alg = JWSignature::AlgorithmGetByName(sAlg->v);
+	alg = JWSignature::AlgorithmGetByName(sAlg->ToCString());
 	if (alg == JWSignature::Algorithm::Unknown)
 	{
 		if (sbErr.SetTo(nnsb)) nnsb->AppendC(UTF8STRC("Token format error: alg is not supported"));
@@ -476,7 +476,7 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Parse(Text::CStringNN t
 		return nullptr;
 	}
 	json->EndUse();
-	if (!Text::JSONBase::ParseJSON(Text::CStringNN(payloadBuff, payloadSize)).SetTo(json))
+	if (!Text::JSONBase::ParseJSON(Text::CStringZ(payloadBuff, payloadSize)).SetTo(json))
 	{
 		if (sbErr.SetTo(nnsb)) nnsb->AppendC(UTF8STRC("Token format error: payload is not JSON"));
 		MemFreeArr(headerBuff);
@@ -496,8 +496,8 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Parse(Text::CStringNN t
 	json->EndUse();
 	NN<JWToken> jwt;
 	NEW_CLASSNN(jwt, JWToken(alg));
-	jwt->SetHeader(Text::CStringNN(headerBuff, headerSize));
-	jwt->SetPayload(Text::CStringNN(payloadBuff, payloadSize));
+	jwt->SetHeader(Text::CStringZ(headerBuff, headerSize));
+	jwt->SetPayload(Text::CStringZ(payloadBuff, payloadSize));
 	jwt->SetSignature(signBuff, signSize);
 
 	MemFreeArr(headerBuff);
@@ -506,7 +506,7 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::Parse(Text::CStringNN t
 	return jwt;
 }
 
-Text::CStringNN Crypto::Token::JWToken::PayloadName(Text::CStringNN key)
+Text::CStringZ Crypto::Token::JWToken::PayloadName(Text::CStringZ key)
 {
 	IntOS i = 0;
 	IntOS j = (sizeof(payloadNames) / sizeof(payloadNames[0])) - 1;
@@ -515,7 +515,7 @@ Text::CStringNN Crypto::Token::JWToken::PayloadName(Text::CStringNN key)
 	while (i <= j)
 	{
 		k = (i + j) >> 1;
-		l = key.CompareToFast(Text::CStringNN(payloadNames[k].key, payloadNames[k].keyLen));
+		l = key.CompareToFast(Text::CStringZ(payloadNames[k].key, payloadNames[k].keyLen));
 		if (l > 0)
 		{
 			i = k + 1;
@@ -526,13 +526,13 @@ Text::CStringNN Crypto::Token::JWToken::PayloadName(Text::CStringNN key)
 		}
 		else
 		{
-			return Text::CStringNN(payloadNames[k].name, payloadNames[k].nameLen);
+			return Text::CStringZ(payloadNames[k].name, payloadNames[k].nameLen);
 		}
 	}
 	return key;
 }
 
-Text::CStringNN Crypto::Token::JWToken::VerifyTypeGetName(VerifyType val)
+Text::CStringZ Crypto::Token::JWToken::VerifyTypeGetName(VerifyType val)
 {
 	switch (val)
 	{

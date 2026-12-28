@@ -195,7 +195,7 @@ UInt16 Net::SSLUtil::csuites[] = {
     0x00ff, //TLS_EMPTY_RENEGOTIATION_INFO_SCSV (0x00ff)
 };
 
-UIntOS Net::SSLUtil::GenClientHello(UInt8 *buff, Text::CStringNN serverHost, SSLVer ver)
+UIntOS Net::SSLUtil::GenClientHello(UInt8 *buff, Text::CStringNZ serverHost, SSLVer ver)
 {
 	Data::RandomBytesGenerator randGen;
 	UIntOS len;
@@ -298,7 +298,7 @@ UIntOS Net::SSLUtil::GenClientHello(UInt8 *buff, Text::CStringNN serverHost, SSL
 	return len;
 }
 
-UIntOS Net::SSLUtil::GenSSLClientHello(UInt8 *buff, Text::CStringNN serverHost, SSLVer ver)
+UIntOS Net::SSLUtil::GenSSLClientHello(UInt8 *buff, Text::CStringNZ serverHost, SSLVer ver)
 {
 	UIntOS len;
 	buff[0] = 22; //Handshake
@@ -439,7 +439,7 @@ Bool Net::SSLUtil::IncompleteHandshake(const UInt8 *buff, UIntOS packetSize)
 	return true;
 }
 
-Text::CStringNN Net::SSLUtil::AlertLevelGetName(UInt8 level)
+Text::CStringZ Net::SSLUtil::AlertLevelGetName(UInt8 level)
 {
 	switch (level)
 	{
@@ -453,7 +453,7 @@ Text::CStringNN Net::SSLUtil::AlertLevelGetName(UInt8 level)
 	}
 }
 
-Text::CStringNN Net::SSLUtil::AlertDescGetName(UInt8 desc)
+Text::CStringZ Net::SSLUtil::AlertDescGetName(UInt8 desc)
 {
 	switch (desc)
 	{
@@ -532,7 +532,7 @@ Text::CStringNN Net::SSLUtil::AlertDescGetName(UInt8 desc)
 
 }
 
-Text::CStringNN Net::SSLUtil::RecordTypeGetName(UInt8 recordType)
+Text::CStringZ Net::SSLUtil::RecordTypeGetName(UInt8 recordType)
 {
 	switch (recordType)
 	{
@@ -552,7 +552,7 @@ Text::CStringNN Net::SSLUtil::RecordTypeGetName(UInt8 recordType)
 	}
 }
 
-Text::CStringNN Net::SSLUtil::HandshakeTypeGetName(UInt8 hsType)
+Text::CStringZ Net::SSLUtil::HandshakeTypeGetName(UInt8 hsType)
 {
 	switch (hsType)
 	{
@@ -584,7 +584,7 @@ Text::CStringNN Net::SSLUtil::HandshakeTypeGetName(UInt8 hsType)
 	}
 }
 
-Text::CStringNN Net::SSLUtil::CompressionMethodGetName(UInt8 method)
+Text::CStringZ Net::SSLUtil::CompressionMethodGetName(UInt8 method)
 {
 	switch (method)
 	{
@@ -598,7 +598,7 @@ Text::CStringNN Net::SSLUtil::CompressionMethodGetName(UInt8 method)
 	}
 }
 
-Text::CStringNN Net::SSLUtil::ExtensionTypeGetName(UInt16 extType)
+Text::CStringZ Net::SSLUtil::ExtensionTypeGetName(UInt16 extType)
 {
 	switch (extType)
 	{
@@ -624,7 +624,7 @@ Text::CStringNN Net::SSLUtil::ExtensionTypeGetName(UInt16 extType)
 	}
 }
 
-Text::CStringNN Net::SSLUtil::ECPointFormatGetName(UInt8 fmt)
+Text::CStringZ Net::SSLUtil::ECPointFormatGetName(UInt8 fmt)
 {
 	switch (fmt)
 	{
@@ -661,15 +661,15 @@ Net::SSLCipherSuite *Net::SSLUtil::CipherSuiteGet(UInt16 cipherSuite)
 	return 0;
 }
 
-Text::CStringNN Net::SSLUtil::CipherSuiteGetName(UInt16 cipherSuite)
+Text::CStringZ Net::SSLUtil::CipherSuiteGetName(UInt16 cipherSuite)
 {
 	SSLCipherSuite *cipher = CipherSuiteGet(cipherSuite);
 	if (cipher)
-		return Text::CStringNN(cipher->name, cipher->nameLen);
+		return Text::CStringZ(cipher->name, cipher->nameLen);
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Net::SSLVerGetName(UInt16 ver)
+Text::CStringZ Net::SSLVerGetName(UInt16 ver)
 {
 	switch ((Net::SSLVer)ver)
 	{

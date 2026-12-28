@@ -21,7 +21,7 @@ void __stdcall IO::ProtocolBuffersMessage::FreeFieldInfo(NN<FieldInfo> fieldInfo
 	fieldInfo.Delete();
 }
 
-IO::ProtocolBuffersMessage::ProtocolBuffersMessage(Text::CStringNN name)
+IO::ProtocolBuffersMessage::ProtocolBuffersMessage(Text::CStringNZ name)
 {
 	this->name = Text::String::New(name);
 }
@@ -32,7 +32,7 @@ IO::ProtocolBuffersMessage::~ProtocolBuffersMessage()
 	this->fieldMap.FreeAll(FreeFieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddInt64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddInt64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -47,7 +47,7 @@ void IO::ProtocolBuffersMessage::AddInt64(Bool required, Text::CStringNN name, U
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddSInt64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddSInt64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -62,7 +62,7 @@ void IO::ProtocolBuffersMessage::AddSInt64(Bool required, Text::CStringNN name, 
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddUInt64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddUInt64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -77,7 +77,7 @@ void IO::ProtocolBuffersMessage::AddUInt64(Bool required, Text::CStringNN name, 
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddInt32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddInt32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -92,7 +92,7 @@ void IO::ProtocolBuffersMessage::AddInt32(Bool required, Text::CStringNN name, U
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddSInt32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddSInt32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -107,7 +107,7 @@ void IO::ProtocolBuffersMessage::AddSInt32(Bool required, Text::CStringNN name, 
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddUInt32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddUInt32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -122,7 +122,7 @@ void IO::ProtocolBuffersMessage::AddUInt32(Bool required, Text::CStringNN name, 
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddBool(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddBool(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -137,7 +137,7 @@ void IO::ProtocolBuffersMessage::AddBool(Bool required, Text::CStringNN name, UI
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddEnum(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddEnum(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -152,7 +152,7 @@ void IO::ProtocolBuffersMessage::AddEnum(Bool required, Text::CStringNN name, UI
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddFixed64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddFixed64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -167,7 +167,7 @@ void IO::ProtocolBuffersMessage::AddFixed64(Bool required, Text::CStringNN name,
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddSFixed64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddSFixed64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -182,7 +182,7 @@ void IO::ProtocolBuffersMessage::AddSFixed64(Bool required, Text::CStringNN name
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddFixed32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddFixed32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -197,7 +197,7 @@ void IO::ProtocolBuffersMessage::AddFixed32(Bool required, Text::CStringNN name,
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddSFixed32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddSFixed32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -212,7 +212,7 @@ void IO::ProtocolBuffersMessage::AddSFixed32(Bool required, Text::CStringNN name
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddFloat(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddFloat(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -227,7 +227,7 @@ void IO::ProtocolBuffersMessage::AddFloat(Bool required, Text::CStringNN name, U
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddDouble(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddDouble(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -242,7 +242,7 @@ void IO::ProtocolBuffersMessage::AddDouble(Bool required, Text::CStringNN name, 
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddString(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddString(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -257,7 +257,7 @@ void IO::ProtocolBuffersMessage::AddString(Bool required, Text::CStringNN name, 
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddBytes(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded)
+void IO::ProtocolBuffersMessage::AddBytes(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());
@@ -272,7 +272,7 @@ void IO::ProtocolBuffersMessage::AddBytes(Bool required, Text::CStringNN name, U
 	this->fieldMap.Put((UInt32)id, fieldInfo);
 }
 
-void IO::ProtocolBuffersMessage::AddSubMessage(Bool required, Text::CStringNN name, UInt8 id, NN<ProtocolBuffersMessage> subMsg)
+void IO::ProtocolBuffersMessage::AddSubMessage(Bool required, Text::CStringNZ name, UInt8 id, NN<ProtocolBuffersMessage> subMsg)
 {
 	NN<FieldInfo> fieldInfo;
 	NEW_CLASSNN(fieldInfo, FieldInfo());

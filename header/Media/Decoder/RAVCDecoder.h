@@ -37,7 +37,7 @@ namespace Media
 			RAVCDecoder(NN<VideoSource> sourceVideo, Bool toRelease, Bool skipHeader);
 			virtual ~RAVCDecoder();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			virtual Bool HasFrameCount();
 			virtual UIntOS GetFrameCount();

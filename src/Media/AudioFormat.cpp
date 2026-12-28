@@ -127,7 +127,7 @@ void Media::AudioFormat::ToString(NN<Text::StringBuilderUTF8> sb) const
 	sb->AppendU32(this->extraSize);
 }
 
-Text::CStringNN Media::AudioFormat::FormatIdGetName(UInt32 formatId)
+Text::CStringZ Media::AudioFormat::FormatIdGetName(UInt32 formatId)
 {
 	switch (formatId)
 	{
@@ -152,7 +152,7 @@ Text::CStringNN Media::AudioFormat::FormatIdGetName(UInt32 formatId)
 	}
 }
 
-Text::CStringNN Media::AudioFormat::IntTypeGetName(IntType intType)
+Text::CStringZ Media::AudioFormat::IntTypeGetName(IntType intType)
 {
 	switch (intType)
 	{

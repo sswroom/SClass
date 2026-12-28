@@ -3,28 +3,34 @@
 #include "Data/ArrayListStrFast.h"
 #include "Text/MyString.h"
 
-Data::ArrayListStrFast::ArrayListStrFast() : Data::SortableArrayListObj<Text::String*>()
+Data::ArrayListStrFast::ArrayListStrFast() : Data::SortableArrayListNN<Text::String>()
 {
 }
 
-Data::ArrayListStrFast::ArrayListStrFast(UIntOS capacity) : Data::SortableArrayListObj<Text::String*>(capacity)
+Data::ArrayListStrFast::ArrayListStrFast(UIntOS capacity) : Data::SortableArrayListNN<Text::String>(capacity)
 {
 }
 
-NN<Data::ArrayListObj<Text::String*>> Data::ArrayListStrFast::Clone() const
+NN<Data::ArrayListNN<Text::String>> Data::ArrayListStrFast::Clone() const
 {
-	NN<Data::ArrayListObj<Text::String*>> newArr;
+	NN<Data::ArrayListNN<Text::String>> newArr;
 	NEW_CLASSNN(newArr, Data::ArrayListStrFast(this->capacity));
-	newArr->AddAll(*this);
+	UIntOS i = 0;
+	UIntOS j = this->GetCount();
+	while (i < j)
+	{
+		newArr->Add(this->arr[i]->Clone());
+		i++;
+	}
 	return newArr;
 }
 
-IntOS Data::ArrayListStrFast::Compare(Text::String *obj1, Text::String *obj2) const
+IntOS Data::ArrayListStrFast::Compare(NN<Text::String> obj1, NN<Text::String> obj2) const
 {
 	return obj1->CompareToFast(obj2->ToCString());
 }
 
-IntOS Data::ArrayListStrFast::SortedIndexOf(Text::CStringNN val) const
+IntOS Data::ArrayListStrFast::SortedIndexOf(Text::CStringNZ val) const
 {
 	IntOS i;
 	IntOS j;

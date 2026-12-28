@@ -22,10 +22,10 @@ namespace Map
 			Double dispDPI;
 
 		public:
-			ESRITileMap(NN<Map::ESRI::ESRIMapServer> esriMap, Bool toRelease, Text::CStringNN cacheDir);
+			ESRITileMap(NN<Map::ESRI::ESRIMapServer> esriMap, Bool toRelease, Text::CStringNZ cacheDir);
 			virtual ~ESRITileMap();
 
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 			virtual Bool IsError() const;
 			virtual TileType GetTileType() const;
 			virtual UIntOS GetMinLevel() const;

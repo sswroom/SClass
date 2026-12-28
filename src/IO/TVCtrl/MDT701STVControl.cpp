@@ -198,7 +198,7 @@ Bool IO::TVCtrl::MDT701STVControl::SendInstruction(CommandType ct)
 	}
 }
 
-Bool IO::TVCtrl::MDT701STVControl::SendGetCommand(CommandType ct, Int32 *val, UnsafeArray<UTF8Char> sbuff)
+Bool IO::TVCtrl::MDT701STVControl::SendGetCommand(CommandType ct, OutParam<Int32> val, UnsafeArray<UTF8Char> sbuff)
 {
 	return false;
 }
@@ -209,7 +209,7 @@ Bool IO::TVCtrl::MDT701STVControl::SendSetCommand(CommandType ct, Int32 val)
 }
 
 #define ADDCMD(a, b) {cmdList->Add(a);cmdFormats->Add(b);}
-void IO::TVCtrl::MDT701STVControl::GetSupportedCmd(Data::ArrayListNative<CommandType> *cmdList, Data::ArrayListNative<CommandFormat> *cmdFormats)
+void IO::TVCtrl::MDT701STVControl::GetSupportedCmd(NN<Data::ArrayListNative<CommandType>> cmdList, NN<Data::ArrayListNative<CommandFormat>> cmdFormats)
 {
 	ADDCMD(CT_POWERON, CF_INSTRUCTION);
 	ADDCMD(CT_POWEROFF, CF_INSTRUCTION);
@@ -227,9 +227,9 @@ void IO::TVCtrl::MDT701STVControl::GetSupportedCmd(Data::ArrayListNative<Command
 	ADDCMD(CT_INPUT_SVIDEO, CF_INSTRUCTION);
 }
 
-Bool IO::TVCtrl::MDT701STVControl::GetInfo(IO::TVControl::TVInfo *info)
+Bool IO::TVCtrl::MDT701STVControl::GetInfo(NN<IO::TVControl::TVInfo> info)
 {
-	Text::CStringNN cstr = CSTR("Mitsubishi MDT701S");
+	Text::CStringZ cstr = CSTR("Mitsubishi MDT701S");
 	info->name = cstr.v;
 	info->nameLen = cstr.leng;
 	info->tvType = IO::TVControl::TVT_MDT701S;

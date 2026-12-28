@@ -2534,7 +2534,7 @@ Manage::DasmARM64::~DasmARM64()
 	MemFreeArr(this->codes);
 }
 
-Text::CStringNN Manage::DasmARM64::GetHeader(Bool fullRegs) const
+Text::CStringZ Manage::DasmARM64::GetHeader(Bool fullRegs) const
 {
 	if (fullRegs)
 	{

@@ -606,7 +606,7 @@ Bool IO::SNBDongle::SendDevGetStatus(UInt64 devId)
 	return false;
 }
 
-Text::CStringNN IO::SNBDongle::GetHandleName(HandleType handType)
+Text::CStringZ IO::SNBDongle::GetHandleName(HandleType handType)
 {
 	switch (handType)
 	{
@@ -632,7 +632,7 @@ Text::CStringNN IO::SNBDongle::GetHandleName(HandleType handType)
 	}
 }
 
-Text::CStringNN IO::SNBDongle::GetReadingName(ReadingType readingType)
+Text::CStringZ IO::SNBDongle::GetReadingName(ReadingType readingType)
 {
 	switch (readingType)
 	{
@@ -684,7 +684,7 @@ Text::CStringNN IO::SNBDongle::GetReadingName(ReadingType readingType)
 	}
 }
 
-Text::CStringNN IO::SNBDongle::SensorTypeGetName(SensorType sensorType)
+Text::CStringZ IO::SNBDongle::SensorTypeGetName(SensorType sensorType)
 {
 	switch (sensorType)
 	{

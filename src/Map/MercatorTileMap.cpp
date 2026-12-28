@@ -9,7 +9,7 @@
 #include "Net/HTTPClient.h"
 #include "Text/MyString.h"
 
-Map::MercatorTileMap::MercatorTileMap(Text::CString cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl)
+Map::MercatorTileMap::MercatorTileMap(Text::CStringOptNZ cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl)
 {
 	this->cacheDir = Text::String::NewOrNull(cacheDir);
 	this->spkg = nullptr;
@@ -55,7 +55,7 @@ Bool Map::MercatorTileMap::ImportTiles(NN<IO::PackageFile> pkg)
 	}
 }
 
-Bool Map::MercatorTileMap::OptimizeToFile(Text::CStringNN fileName)
+Bool Map::MercatorTileMap::OptimizeToFile(Text::CStringNZ fileName)
 {
 	NN<IO::SPackageFile> spkg;
 	if (this->spkg.SetTo(spkg))

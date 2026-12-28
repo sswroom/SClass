@@ -5128,7 +5128,7 @@ void __stdcall Map::WFSHandler::FreeFeature(NN<GISFeature> feature)
 	MemFreeNN(feature);
 }
 
-Text::CStringNN Map::WFSHandler::ColType2XSDType(DB::DBUtil::ColType colType)
+Text::CStringZ Map::WFSHandler::ColType2XSDType(DB::DBUtil::ColType colType)
 {
 	switch (colType)
 	{
@@ -5184,7 +5184,7 @@ Text::CStringNN Map::WFSHandler::ColType2XSDType(DB::DBUtil::ColType colType)
 	}
 }
 
-Text::CStringNN Map::WFSHandler::DrawLayerType2GMLType(Map::DrawLayerType layerType)
+Text::CStringZ Map::WFSHandler::DrawLayerType2GMLType(Map::DrawLayerType layerType)
 {
 	switch (layerType)
 	{

@@ -128,7 +128,7 @@ Optional<DB::SQL::SQLInsertCommand> DB::SQL::SQLFileDBReader::GetFirstInsertCmd(
 	return nullptr;
 }
 
-Int32 DB::SQL::SQLFileDBReader::GetSourceColIndex(NN<SQLInsertCommand> insertCmd, Text::CStringNN colName) const
+Int32 DB::SQL::SQLFileDBReader::GetSourceColIndex(NN<SQLInsertCommand> insertCmd, Text::CStringNZ colName) const
 {
 	UIntOS i = 0;
 	UIntOS j = insertCmd->GetColumnCount();
@@ -161,7 +161,7 @@ Optional<DB::SQL::SQLValue> DB::SQL::SQLFileDBReader::GetSQLValue(UIntOS colInde
 	return row->GetItem((UIntOS)srcCol);
 }
 
-Text::CStringNN DB::SQL::SQLFileDBReader::GetClassName() const
+Text::CStringZ DB::SQL::SQLFileDBReader::GetClassName() const
 {
 	return CSTR("SQLFileDBReader");
 }

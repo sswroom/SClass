@@ -18,7 +18,7 @@ namespace Media
 			M2VDecoder(NN<VideoSource> sourceVideo, Bool toRelease);
 			virtual ~M2VDecoder();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			virtual Bool HasFrameCount();
 			virtual UIntOS GetFrameCount();

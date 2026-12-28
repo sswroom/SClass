@@ -332,7 +332,7 @@ Optional<Media::CS::CSConverter> Media::CS::CSConverter::NewConverter(UInt32 src
 	return nullptr;
 }
 
-Text::CStringNN Media::CS::CSConverter::GetFormatName(UInt32 format)
+Text::CStringZ Media::CS::CSConverter::GetFormatName(UInt32 format)
 {
 	if (format == 0)
 		return CSTR("ARGB");

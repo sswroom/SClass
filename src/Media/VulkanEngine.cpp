@@ -2005,7 +2005,7 @@ Media::VulkanEngine::~VulkanEngine()
 {
 }
 
-Text::CStringNN Media::VulkanEngine::GetEngineName() const
+Text::CStringZ Media::VulkanEngine::GetEngineName() const
 {
 	return CSTR("VulkanEngine");
 }

@@ -85,7 +85,7 @@ namespace Math
 		TSPHReader(TSPFile *file);
 		virtual ~TSPHReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

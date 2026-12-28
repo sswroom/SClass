@@ -53,10 +53,10 @@ namespace Map
 		Optional<TileLayer> GetLayer(UIntOS level) const;
 		Optional<TileInfo> GetTile(NN<TileLayer> layer, Math::Coord2D<Int32> tileId) const;
 	public:
-		StmDataTileMap(UIntOS tileSize, Math::Coord2DDbl tileOrigin, Math::RectAreaDbl bounds, NN<Math::CSys::CoordinateSystem> csys, TileFormat tileFormat, Text::CStringNN name);
+		StmDataTileMap(UIntOS tileSize, Math::Coord2DDbl tileOrigin, Math::RectAreaDbl bounds, NN<Math::CSys::CoordinateSystem> csys, TileFormat tileFormat, Text::CStringNZ name);
 		virtual ~StmDataTileMap();
 
-		virtual Text::CStringNN GetName() const;
+		virtual Text::CStringZ GetName() const;
 		virtual Bool IsError() const;
 		virtual TileType GetTileType() const;
 		virtual UIntOS GetMinLevel() const;

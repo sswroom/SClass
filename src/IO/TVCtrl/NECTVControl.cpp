@@ -140,7 +140,7 @@ Bool IO::TVCtrl::NECTVControl::SendCommand(Text::CStringNN cmd, UnsafeArray<UTF8
 	return false;
 }
 
-Bool IO::TVCtrl::NECTVControl::GetParameter(UInt8 opCodePage, UInt8 opCode, UInt16 *maxVal, UInt16 *currVal, Int32 cmdTimeout)
+Bool IO::TVCtrl::NECTVControl::GetParameter(UInt8 opCodePage, UInt8 opCode, OutParam<UInt16> maxVal, OutParam<UInt16> currVal, Int32 cmdTimeout)
 {
 	Data::DateTime dt;
 	UInt8 buff[64];
@@ -226,8 +226,8 @@ Bool IO::TVCtrl::NECTVControl::GetParameter(UInt8 opCodePage, UInt8 opCode, UInt
 				if (this->recvBuff[8] != '0' || this->recvBuff[9] != '0')
 					return false;
 				Text::StrHex2Bytes(&this->recvBuff[16], buff);
-				*maxVal = ReadMUInt16(buff);
-				*currVal = ReadMUInt16(&buff[2]);
+				maxVal.Set(ReadMUInt16(buff));
+				currVal.Set(ReadMUInt16(&buff[2]));
 				return true;
 			}
 		}
@@ -452,7 +452,7 @@ Bool IO::TVCtrl::NECTVControl::SendInstruction(CommandType ct)
 	}
 }
 
-Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, UnsafeArray<UTF8Char> sbuff)
+Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, OutParam<Int32> val, UnsafeArray<UTF8Char> sbuff)
 {
 	UTF8Char buff[64];
 	UInt16 maxVal;
@@ -464,25 +464,25 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 			return false;
 		if (buff[12] == '0' && buff[13] == '0' && buff[14] == '0' && buff[15] == '1')
 		{
-			*val = 1;
+			val.Set(1);
 			Text::StrConcatC(sbuff, UTF8STRC("On"));
 			return true;
 		}
 		else if (buff[12] == '0' && buff[13] == '0' && buff[14] == '0' && buff[15] == '2')
 		{
-			*val = 2;
+			val.Set(2);
 			Text::StrConcatC(sbuff, UTF8STRC("Stand-by (power save)"));
 			return true;
 		}
 		else if (buff[12] == '0' && buff[13] == '0' && buff[14] == '0' && buff[15] == '3')
 		{
-			*val = 3;
+			val.Set(3);
 			Text::StrConcatC(sbuff, UTF8STRC("Suspend (power save)"));
 			return true;
 		}
 		else if (buff[12] == '0' && buff[13] == '0' && buff[14] == '0' && buff[15] == '4')
 		{
-			*val = 4;
+			val.Set(4);
 			Text::StrConcatC(sbuff, UTF8STRC("Off"));
 			return true;
 		}
@@ -496,7 +496,7 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 			Text::StrHex2Bytes(&buff[4], byteBuff);
 			dt.SetValue((UInt16)(2000 + byteBuff[0]), byteBuff[1], byteBuff[2], byteBuff[4], byteBuff[5], 0, 0);
 			dt.ToString(sbuff, "yyyy-MM-dd HH:mm");
-			*val = (Int32)dt.ToUnixTimestamp();
+			val.Set((Int32)dt.ToUnixTimestamp());
 		}
 		return true;
 	case CT_SELFDIAGNOSIS:
@@ -504,91 +504,91 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 			return false;
 		if (buff[2] == '0' && buff[3] == '0')
 		{
-			*val = 0;
+			val.Set(0);
 			Text::StrConcatC(sbuff, UTF8STRC("Normal"));
 			return true;
 		}
 		else if (buff[2] == '7' && buff[3] == '0')
 		{
-			*val = 0x70;
+			val.Set(0x70);
 			Text::StrConcatC(sbuff, UTF8STRC("Standby-power +3.3V abnormality"));
 			return true;
 		}
 		else if (buff[2] == '7' && buff[3] == '1')
 		{
-			*val = 0x71;
+			val.Set(0x71);
 			Text::StrConcatC(sbuff, UTF8STRC("Standby-power +5V abnormality"));
 			return true;
 		}
 		else if (buff[2] == '7' && buff[3] == '2')
 		{
-			*val = 0x72;
+			val.Set(0x72);
 			Text::StrConcatC(sbuff, UTF8STRC("Panel-power +12V abnormality"));
 			return true;
 		}
 		else if (buff[2] == '7' && buff[3] == '8')
 		{
-			*val = 0x78;
+			val.Set(0x78);
 			Text::StrConcatC(sbuff, UTF8STRC("Inverter power/Option slot2 power +24V Abnormality"));
 			return true;
 		}
 		else if (buff[2] == '8' && buff[3] == '0')
 		{
-			*val = 0x80;
+			val.Set(0x80);
 			Text::StrConcatC(sbuff, UTF8STRC("Cooling fan-1 abnormality"));
 			return true;
 		}
 		else if (buff[2] == '8' && buff[3] == '1')
 		{
-			*val = 0x81;
+			val.Set(0x81);
 			Text::StrConcatC(sbuff, UTF8STRC("Cooling fan-2 abnormality"));
 			return true;
 		}
 		else if (buff[2] == '8' && buff[3] == '2')
 		{
-			*val = 0x82;
+			val.Set(0x82);
 			Text::StrConcatC(sbuff, UTF8STRC("Cooling fan-3 abnormality"));
 			return true;
 		}
 		else if (buff[2] == '9' && buff[3] == '1')
 		{
-			*val = 0x91;
+			val.Set(0x91);
 			Text::StrConcatC(sbuff, UTF8STRC("LED Backlight abnormality"));
 			return true;
 		}
 		else if (buff[2] == 'A' && buff[3] == '0')
 		{
-			*val = 0xa0;
+			val.Set(0xa0);
 			Text::StrConcatC(sbuff, UTF8STRC("Temperature abnormality - shutdown"));
 			return true;
 		}
 		else if (buff[2] == 'A' && buff[3] == '1')
 		{
-			*val = 0xa1;
+			val.Set(0xa1);
 			Text::StrConcatC(sbuff, UTF8STRC("Temperature abnormality - half brightness"));
 			return true;
 		}
 		else if (buff[2] == 'A' && buff[3] == '2')
 		{
-			*val = 0xa2;
+			val.Set(0xa2);
 			Text::StrConcatC(sbuff, UTF8STRC("SENSOR reached at the temperature that the user had specified."));
 			return true;
 		}
 		else if (buff[2] == 'B' && buff[3] == '0')
 		{
-			*val = 0xb0;
+			val.Set(0xb0);
 			Text::StrConcatC(sbuff, UTF8STRC("No signal"));
 			return true;
 		}
 		else if (buff[2] == 'D' && buff[3] == '0')
 		{
-			*val = 0xd0;
+			val.Set(0xd0);
 			Text::StrConcatC(sbuff, UTF8STRC("PROOF OF PLAY buffer reduction"));
 			return true;
 		}
 		else if (buff[2] == 'E' && buff[3] == '0')
 		{
-			*val = 0xe0;
+			val.Set(0xe0);
 			Text::StrConcatC(sbuff, UTF8STRC("System error"));
 			return true;
 		}
@@ -599,7 +599,7 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 		{
 			UInt8 serialNo[16];
 			UIntOS i;
-			*val = 0;
+			val.Set(0);
 			i = Text::StrHex2Bytes(&buff[4], serialNo);
 			sbuff[i] = 0;
 			while (i-- > 0)
@@ -614,7 +614,7 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 		{
 			UInt8 model[16];
 			UIntOS i;
-			*val = 0;
+			val.Set(0);
 			i = Text::StrHex2Bytes(&buff[4], model);
 			sbuff[i] = 0;
 			while (i-- > 0)
@@ -627,7 +627,7 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 		if (!SendCommand(CSTR("CA0200"), buff, 2000) || buff[0] != 'C' || buff[1] != 'B' || buff[2] != '0' || buff[3] != '2' || buff[4] != '0' || buff[5] != '0')
 			return false;
 		{
-			*val = 0;
+			val.Set(0);
 			*sbuff++ = (UTF8Char)buff[8];
 			*sbuff++ = (UTF8Char)buff[9];
 			*sbuff++ = (UTF8Char)buff[10];
@@ -642,7 +642,7 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 		if (!SendCommand(CSTR("CA0201"), buff, 2000) || buff[0] != 'C' || buff[1] != 'B' || buff[2] != '0' || buff[3] != '2' || buff[4] != '0' || buff[5] != '0')
 			return false;
 		{
-			*val = 0;
+			val.Set(0);
 			*sbuff++ = (UTF8Char)buff[8];
 			*sbuff++ = (UTF8Char)buff[9];
 			*sbuff++ = (UTF8Char)buff[10];
@@ -659,7 +659,7 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 		{
 			UInt8 byteBuff[16];
 			Text::StrHex2Bytes(&buff[6], byteBuff);
-			*val = byteBuff[0];
+			val.Set(byteBuff[0]);
 			if (byteBuff[0] == 0)
 			{
 				Text::StrConcatC(sbuff, UTF8STRC("Auto Power Save"));
@@ -684,7 +684,7 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 		{
 			UInt8 byteBuff[16];
 			Text::StrHex2Bytes(&buff[6], byteBuff);
-			*val = byteBuff[0] * 5;
+			val.Set(byteBuff[0] * 5);
 			Text::StrConcatC(Text::StrInt32(sbuff, byteBuff[0] * 5), UTF8STRC(" secs"));
 		}
 		return true;
@@ -694,7 +694,7 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 		{
 			UInt8 byteBuff[16];
 			Text::StrHex2Bytes(&buff[6], byteBuff);
-			*val = byteBuff[0] * 5;
+			val.Set(byteBuff[0] * 5);
 			Text::StrConcatC(Text::StrInt32(sbuff, byteBuff[0] * 5), UTF8STRC(" secs"));
 		}
 		return true;
@@ -704,14 +704,14 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 		{
 			UInt8 byteBuff[16];
 			Text::StrHex2Bytes(&buff[8], byteBuff);
-			*val = byteBuff[0];
+			val.Set(byteBuff[0]);
 			Text::StrHexBytes(sbuff, &byteBuff[1], 6, ':');
 		}
 		return true;
 	case CT_GETCURRINPUT:
-		if (!GetParameter(0x00, 0x60, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x60, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		switch (currVal)
 		{
 		case 1:
@@ -764,88 +764,88 @@ Bool IO::TVCtrl::NECTVControl::SendGetCommand(CommandType ct, Int32 *val, Unsafe
 	case CT_GETTEMPERATURE1:
 		if (!SetParameter(0x02, 0x78, 1, 2000))
 			return false;
-		if (!GetParameter(0x02, 0x79, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x02, 0x79, maxVal, currVal, 2000))
 			return false;
-		*val = (Int16)currVal;
+		val.Set((Int16)currVal);
 		Text::StrDouble(sbuff, 0.5 * (Int16)currVal);
 		return true;
 	case CT_GETTEMPERATURE2:
 		if (!SetParameter(0x02, 0x78, 2, 2000))
 			return false;
-		if (!GetParameter(0x02, 0x79, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x02, 0x79, maxVal, currVal, 2000))
 			return false;
-		*val = (Int16)currVal;
+		val.Set((Int16)currVal);
 		Text::StrDouble(sbuff, 0.5 * (Int16)currVal);
 		return true;
 	case CT_GETTEMPERATURE3:
 		if (!SetParameter(0x02, 0x78, 3, 2000))
 			return false;
-		if (!GetParameter(0x02, 0x79, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x02, 0x79, maxVal, currVal, 2000))
 			return false;
-		*val = (Int16)currVal;
+		val.Set((Int16)currVal);
 		Text::StrDouble(sbuff, 0.5 * (Int16)currVal);
 		return true;
 	case CT_GETBACKLIGHT:
-		if (!GetParameter(0x00, 0x10, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x10, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		Text::StrInt32(sbuff, currVal);
 		return true;
 	case CT_GETCONTRAST:
-		if (!GetParameter(0x00, 0x12, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x12, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		Text::StrInt32(sbuff, currVal);
 		return true;
 	case CT_GETSHARPNESS:
-		if (!GetParameter(0x00, 0x8c, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x8c, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		Text::StrInt32(sbuff, currVal);
 		return true;
 	case CT_GETBRIGHTNESS:
-		if (!GetParameter(0x00, 0x92, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x92, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		Text::StrInt32(sbuff, currVal);
 		return true;
 	case CT_GETHUE:
-		if (!GetParameter(0x00, 0x90, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x90, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		Text::StrInt32(sbuff, currVal);
 		return true;
 	case CT_GETSATURATION:
-		if (!GetParameter(0x02, 0x1f, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x02, 0x1f, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		Text::StrInt32(sbuff, currVal);
 		return true;
 	case CT_GETCOLORTEMP:
-		if (!GetParameter(0x00, 0x54, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x54, maxVal, currVal, 2000))
 			return false;
-		*val = currVal * 100 + 2600;
+		val.Set(currVal * 100 + 2600);
 		Text::StrInt32(sbuff, currVal * 100 + 2600);
 		return true;
 	case CT_GETIRSTATUS:
-		if (!GetParameter(0x02, 0x3F, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x02, 0x3F, maxVal, currVal, 2000))
 			return false;
-		*val = (currVal == 4)?1:0;
+		val.Set((currVal == 4)?1:0);
 		if (currVal == 4)
 			Text::StrConcatC(sbuff, UTF8STRC("Locked"));
 		else
 			Text::StrConcatC(sbuff, UTF8STRC("Not locked"));
 		return true;
 	case CT_GETHPOS:
-		if (!GetParameter(0x00, 0x20, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x20, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		Text::StrInt32(sbuff, currVal);
 		return true;
 	case CT_GETVPOS:
-		if (!GetParameter(0x00, 0x30, &maxVal, &currVal, 2000))
+		if (!GetParameter(0x00, 0x30, maxVal, currVal, 2000))
 			return false;
-		*val = currVal;
+		val.Set(currVal);
 		Text::StrInt32(sbuff, currVal);
 		return true;
 	case CT_POWERON:
@@ -971,7 +971,7 @@ Bool IO::TVCtrl::NECTVControl::SendSetCommand(CommandType ct, Int32 val)
 }
 
 #define ADDCMD(a, b) {cmdList->Add(a);cmdFormats->Add(b);}
-void IO::TVCtrl::NECTVControl::GetSupportedCmd(Data::ArrayListNative<CommandType> *cmdList, Data::ArrayListNative<CommandFormat> *cmdFormats)
+void IO::TVCtrl::NECTVControl::GetSupportedCmd(NN<Data::ArrayListNative<CommandType>> cmdList, NN<Data::ArrayListNative<CommandFormat>> cmdFormats)
 {
 	ADDCMD(CT_POWERON, CF_INSTRUCTION);
 	ADDCMD(CT_POWEROFF, CF_INSTRUCTION);
@@ -1022,9 +1022,9 @@ void IO::TVCtrl::NECTVControl::GetSupportedCmd(Data::ArrayListNative<CommandType
 	ADDCMD(CT_GETVPOS, CF_GETCOMMAND);
 }
 
-Bool IO::TVCtrl::NECTVControl::GetInfo(IO::TVControl::TVInfo *info)
+Bool IO::TVCtrl::NECTVControl::GetInfo(NN<IO::TVControl::TVInfo> info)
 {
-	Text::CStringNN cstr = CSTR("NEC LCD Monitor");
+	Text::CStringZ cstr = CSTR("NEC LCD Monitor");
 	info->name = cstr.v;
 	info->nameLen = cstr.leng;
 	info->tvType = IO::TVControl::TVT_NEC;

@@ -101,7 +101,7 @@ namespace Media
 			IVTCFilter(Media::VideoSource *srcVideo);
 			virtual ~IVTCFilter();
 
-			virtual Text::CStringNN GetFilterName();
+			virtual Text::CStringZ GetFilterName();
 
 			void SetEnabled(Bool enabled);
 			virtual void Stop();

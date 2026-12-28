@@ -26,7 +26,7 @@ namespace Media
 		void FreeDeviceList(NN<Data::ArrayListNN<DeviceInfo>> devList);
 		Optional<Media::VideoCapturer> CreateDevice(Int32 devType, UIntOS devId);
 
-		Text::CStringNN GetDevTypeName(Int32 devType);
+		Text::CStringZ GetDevTypeName(Int32 devType);
 	};
 }
 #endif

@@ -10,7 +10,7 @@ DB::SQL::SQLEngineActionReader::~SQLEngineActionReader()
 {
 }
 
-Text::CStringNN DB::SQL::SQLEngineActionReader::GetClassName() const
+Text::CStringZ DB::SQL::SQLEngineActionReader::GetClassName() const
 {
 	return CSTR("SQLEngineActionReader");
 }

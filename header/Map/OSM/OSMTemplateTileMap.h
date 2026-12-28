@@ -16,13 +16,13 @@ namespace Map
 
 			Optional<Text::String> GetNextURL();
 		public:
-			OSMTemplateTileMap(Text::CStringNN url, Text::CStringNN cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
+			OSMTemplateTileMap(Text::CStringNZ url, Text::CStringNZ cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 			virtual ~OSMTemplateTileMap();
 
-			void AddAlternateURL(Text::CStringNN url);
+			void AddAlternateURL(Text::CStringNZ url);
 			Optional<Text::String> GetOSMURL(UIntOS index);
 
-			virtual Text::CStringNN GetName() const;
+			virtual Text::CStringZ GetName() const;
 			virtual TileType GetTileType() const;
 			virtual TileFormat GetTileFormat() const;
 			virtual UIntOS GetConcurrentCount() const;

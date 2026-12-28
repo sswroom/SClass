@@ -14,7 +14,7 @@ namespace DB
 			Optional<Text::String> schemaName;
 			NN<Text::String> tableName;
 		public:
-			SQLEngineDBTable(NN<DB::SharedReadingDB> db, Text::CString schemaName, Text::CStringNN tableName);
+			SQLEngineDBTable(NN<DB::SharedReadingDB> db, Text::CString schemaName, Text::CStringNZ tableName);
 			virtual ~SQLEngineDBTable();
 
 			virtual Optional<TableDef> GetTableDef();

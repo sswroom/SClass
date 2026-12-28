@@ -25,7 +25,7 @@ namespace Media
 			static UIntOS GetSupportedCS(NN<Data::ArrayListUInt32> csList);
 			static Bool IsSupported(UInt32 fourcc);
 			static Optional<CSConverter> NewConverter(UInt32 srcFormat, UIntOS srcNBits, Media::PixelFormat srcPF, NN<const Media::ColorProfile> srcProfile, UInt32 destFormat, UIntOS destNBits, Media::PixelFormat destPF, NN<const Media::ColorProfile> destProfile, Media::ColorProfile::YUVType yuvType, Optional<Media::ColorManagerSess> colorSess);
-			static Text::CStringNN GetFormatName(UInt32 format);
+			static Text::CStringZ GetFormatName(UInt32 format);
 		};
 	}
 }

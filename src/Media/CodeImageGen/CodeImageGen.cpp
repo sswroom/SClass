@@ -35,7 +35,7 @@ Optional<Media::CodeImageGen::CodeImageGen> Media::CodeImageGen::CodeImageGen::C
 	return codeImgGen;
 }
 
-Text::CStringNN Media::CodeImageGen::CodeImageGen::GetCodeName(CodeType codeType)
+Text::CStringZ Media::CodeImageGen::CodeImageGen::GetCodeName(CodeType codeType)
 {
 	switch (codeType)
 	{

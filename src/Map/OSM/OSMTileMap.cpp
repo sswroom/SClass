@@ -11,13 +11,13 @@ Optional<Text::String> Map::OSM::OSMTileMap::GetNextURL()
 	return thisUrl;
 }
 
-Map::OSM::OSMTileMap::OSMTileMap(Text::CStringNN url, Text::CString cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) : Map::MercatorTileMap(cacheDir, minLevel, maxLevel, clif, ssl)
+Map::OSM::OSMTileMap::OSMTileMap(Text::CStringNZ url, Text::CString cacheDir, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) : Map::MercatorTileMap(cacheDir, minLevel, maxLevel, clif, ssl)
 {
 	this->urls.Add(Text::String::New(url));
 	this->urlNext = 0;
 }
 
-Map::OSM::OSMTileMap::OSMTileMap(Text::CStringNN url, Optional<IO::SPackageFile> spkg, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) : Map::MercatorTileMap(nullptr, minLevel, maxLevel, clif, ssl)
+Map::OSM::OSMTileMap::OSMTileMap(Text::CStringNZ url, Optional<IO::SPackageFile> spkg, UIntOS minLevel, UIntOS maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) : Map::MercatorTileMap(nullptr, minLevel, maxLevel, clif, ssl)
 {
 	this->urls.Add(Text::String::New(url));
 	this->urlNext = 0;
@@ -29,7 +29,7 @@ Map::OSM::OSMTileMap::~OSMTileMap()
 	this->urls.FreeAll();
 }
 
-void Map::OSM::OSMTileMap::AddAlternateURL(Text::CStringNN url)
+void Map::OSM::OSMTileMap::AddAlternateURL(Text::CStringNZ url)
 {
 	this->urls.Add(Text::String::New(url));
 }
@@ -39,7 +39,7 @@ Optional<Text::String> Map::OSM::OSMTileMap::GetOSMURL(UIntOS index)
 	return this->urls.GetItem(index);
 }
 
-Text::CStringNN Map::OSM::OSMTileMap::GetName() const
+Text::CStringZ Map::OSM::OSMTileMap::GetName() const
 {
 	return CSTR("OSMTileMap");
 }

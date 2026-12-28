@@ -13,7 +13,7 @@ Map::GoogleMap::GoogleTileMap::~GoogleTileMap()
 {
 }
 
-Text::CStringNN Map::GoogleMap::GoogleTileMap::GetName() const
+Text::CStringZ Map::GoogleMap::GoogleTileMap::GetName() const
 {
 	return CSTR("GoogleTileMap");
 }

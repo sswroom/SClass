@@ -39,26 +39,26 @@ namespace IO
 
 		static void __stdcall FreeFieldInfo(NN<FieldInfo> fieldInfo);
 	public:
-		ProtocolBuffersMessage(Text::CStringNN name);
+		ProtocolBuffersMessage(Text::CStringNZ name);
 		~ProtocolBuffersMessage();
 
-		void AddInt64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddSInt64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddUInt64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddInt32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddSInt32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddUInt32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddBool(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddEnum(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddFixed64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddSFixed64(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddFixed32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddSFixed32(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddFloat(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddDouble(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddString(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddBytes(Bool required, Text::CStringNN name, UInt8 id, Bool packed, Bool deltaCoded = false);
-		void AddSubMessage(Bool required, Text::CStringNN name, UInt8 id, NN<ProtocolBuffersMessage> subMsg);
+		void AddInt64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddSInt64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddUInt64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddInt32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddSInt32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddUInt32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddBool(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddEnum(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddFixed64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddSFixed64(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddFixed32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddSFixed32(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddFloat(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddDouble(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddString(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddBytes(Bool required, Text::CStringNZ name, UInt8 id, Bool packed, Bool deltaCoded = false);
+		void AddSubMessage(Bool required, Text::CStringNZ name, UInt8 id, NN<ProtocolBuffersMessage> subMsg);
 
 		void ClearValues();
 		Bool GetInt32(UInt8 id, OutParam<Int32> val) const;
