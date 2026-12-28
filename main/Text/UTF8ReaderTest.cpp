@@ -16,7 +16,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Text::UTF8Reader reader(fs);
 	while (reader.ReadLine(sb, 4096))
 	{
-		if (!Text::UTF8Util::ValidStr(sb.ToString()))
+		if (!Text::UTF8Util::ValidStr(sb.ToCString()))
 		{
 			printf("Invalid char found before split, id = %s\r\n", sb.ToPtr());
 		}

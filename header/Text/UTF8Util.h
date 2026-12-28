@@ -6,7 +6,8 @@ namespace Text
 	class UTF8Util
 	{
 	public:
-		static Bool ValidStr(UnsafeArray<const UTF8Char> s);
+		static Bool ValidStr(Text::CStringNZ s);
+		static Bool IsUTF8MB3(Text::CStringNZ s);
 	};
 }
 #endif

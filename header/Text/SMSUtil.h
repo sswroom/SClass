@@ -1,6 +1,6 @@
 #ifndef _SM_TEXT_SMSUTIL
 #define _SM_TEXT_SMSUTIL
-
+#include "Text/CString.h"
 namespace Text
 {
 	class SMSUtil
@@ -24,7 +24,7 @@ namespace Text
 		static Bool TrimGSMText(UnsafeArray<UTF16Char> msg);
 		static UnsafeArrayOpt<UTF16Char> TrimGSMText(UnsafeArray<UTF16Char> destBuff, UnsafeArray<const UTF16Char> msg, UInt32 dataLen);
 		static Bool IsPhone(UnsafeArray<const UTF16Char> txt);
-		static Bool IsIntlPhone(UnsafeArray<const UTF8Char> txt);
+		static Bool IsIntlPhone(Text::CStringNZ txt);
 		static Bool IsIntlPhone(UnsafeArray<const UTF16Char> txt);
 	};
 }

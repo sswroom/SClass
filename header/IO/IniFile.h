@@ -10,7 +10,7 @@ namespace IO
 	{
 	public:
 		static Optional<IO::ConfigFile> Parse(NN<IO::Stream> stm, UInt32 codePage);
-		static Optional<IO::ConfigFile> Parse(Text::CStringZ fileName, UInt32 codePage);
+		static Optional<IO::ConfigFile> Parse(Text::CStringNZ fileName, UInt32 codePage);
 		static Optional<IO::ConfigFile> ParseProgConfig(UInt32 codePage);
 
 	private:

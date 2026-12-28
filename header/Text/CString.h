@@ -350,11 +350,12 @@ namespace Text
 			return cstr;
 	}
 
-	FORCEINLINE UnsafeArray<UTF8Char> StrCSVJoinC(UnsafeArray<UTF8Char> oriStr, UnsafeArray<Text::CString> strs, UIntOS nStrs)
+	FORCEINLINE UnsafeArray<UTF8Char> StrCSVJoinC(UnsafeArray<UTF8Char> oriStr, UnsafeArray<Text::CStringOptNZ> strs, UIntOS nStrs)
 	{
 		UIntOS i = 0;
-		Text::CStringZ cstr;
+		Text::CStringNZ cstr;
 		UnsafeArray<const UTF8Char> sptr;
+		UIntOS len;
 		UTF8Char c;
 		while (i < nStrs)
 		{
@@ -364,13 +365,18 @@ namespace Text
 			if (strs[i].SetTo(cstr))
 			{
 				sptr = cstr.v;
-				while ((c = *sptr++) != 0)
+				len = cstr.leng;
+				while (len-- > 0)
 				{
-					if (c == '"')
+					c = *sptr++;
+					if (c != 0)
 					{
-						*oriStr++ = '"';
+						if (c == '"')
+						{
+							*oriStr++ = '"';
+						}
+						*oriStr++ = c;
 					}
-					*oriStr++ = c;
 				}
 			}
 			*oriStr++ = '"';

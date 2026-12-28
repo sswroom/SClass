@@ -502,7 +502,7 @@ void SSWR::DownloadMonitor::DownMonMainForm::LoadList()
 
 			if (id != 0)
 			{
-				if (!Text::UTF8Util::ValidStr(sarr[1].v))
+				if (!Text::UTF8Util::ValidStr(sarr[1].ToCString()))
 				{
 					printf("Invalid char found, id = %d\r\n", id);
 					NN<Net::WebSite::WebSite48IdolControl> nnctrl;

@@ -15,7 +15,7 @@ Optional<IO::ConfigFile> IO::IniFile::Parse(NN<IO::Stream> stm, UInt32 codePage)
 	return ParseReader(stm->GetSourceNameObj()->ToCString(), reader);
 }
 
-Optional<IO::ConfigFile> IO::IniFile::Parse(Text::CStringZ fileName, UInt32 codePage)
+Optional<IO::ConfigFile> IO::IniFile::Parse(Text::CStringNZ fileName, UInt32 codePage)
 {
 	IO::FileStream fstm(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 	IO::StreamReader reader(fstm, codePage);

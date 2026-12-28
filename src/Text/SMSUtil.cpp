@@ -452,18 +452,20 @@ Bool Text::SMSUtil::IsPhone(UnsafeArray<const UTF16Char> txt)
 	return true;
 }
 
-Bool Text::SMSUtil::IsIntlPhone(UnsafeArray<const UTF8Char> txt)
+Bool Text::SMSUtil::IsIntlPhone(Text::CStringNZ txt)
 {
-	if (txt[0] != '+')
+	if (txt.leng < 2)
+		return false;
+	if (txt.v[0] != '+')
 	{
 		return false;
 	}
 	UTF8Char c;
-	if (txt[0] == 0)
-		return false;
-	while ((c = *txt++) != 0)
+	UIntOS i = 1;
+	while (i < txt.leng)
 	{
-		if (c < '0' && c > '9')
+		c = txt.v[i++];
+		if (c < '0' || c > '9')
 			return false;
 	}
 	return true;

@@ -200,7 +200,7 @@ Bool SSWR::DataSync::SyncClient::SendUserData(UnsafeArray<const UInt8> data, UIn
 	return succ;
 }
 
-SSWR::DataSync::SyncClient::SyncClient(NN<Net::SocketFactory> sockf, Int32 serverId, Text::CStringNN serverName, Text::CStringNN clientHost, UInt16 cliPort, Data::Duration timeout) : protoHdlr(*this)
+SSWR::DataSync::SyncClient::SyncClient(NN<Net::SocketFactory> sockf, Int32 serverId, Text::CStringNZ serverName, Text::CStringNZ clientHost, UInt16 cliPort, Data::Duration timeout) : protoHdlr(*this)
 {
 	this->sockf = sockf;
 	this->serverId = serverId;

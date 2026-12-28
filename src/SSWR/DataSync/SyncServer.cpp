@@ -96,7 +96,7 @@ void __stdcall SSWR::DataSync::SyncServer::OnClientTimeout(NN<Net::TCPClient> cl
 
 }
 
-SSWR::DataSync::SyncServer::SyncServer(NN<Net::SocketFactory> sockf, NN<IO::LogTool> log, UInt16 port, Int32 serverId, Text::CStringNN serverName, Text::CString syncClients, DataHandler dataHdlr, AnyType dataObj, Bool autoStart, Data::Duration cliTimeout) : protoHdlr(*this)
+SSWR::DataSync::SyncServer::SyncServer(NN<Net::SocketFactory> sockf, NN<IO::LogTool> log, UInt16 port, Int32 serverId, Text::CStringNZ serverName, Text::CStringOptNZ syncClients, DataHandler dataHdlr, AnyType dataObj, Bool autoStart, Data::Duration cliTimeout) : protoHdlr(*this)
 {
 	this->sockf = sockf;
 	this->dataHdlr = dataHdlr;
@@ -109,7 +109,7 @@ SSWR::DataSync::SyncServer::SyncServer(NN<Net::SocketFactory> sockf, NN<IO::LogT
 	svrInfo->cli = nullptr;
 	this->svrMap.Put(svrInfo->serverId, svrInfo);
 
-	Text::CStringNN nnsyncClients;
+	Text::CStringNZ nnsyncClients;
 	if (syncClients.SetTo(nnsyncClients) && nnsyncClients.leng > 0)
 	{
 		UIntOS i;
