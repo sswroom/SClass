@@ -127,7 +127,7 @@ void DB::DBTool::EndTrans(Bool toCommit)
 
 Int32 DB::DBTool::GetLastIdentity32()
 {
-	if (this->sqlType == DB::SQLType::MySQL || this->sqlType == DB::SQLType::MSSQL || this->sqlType == DB::SQLType::Access || this->sqlType == DB::SQLType::MDBTools)
+	if (this->sqlType == DB::SQLType::MySQL || this->sqlType == DB::SQLType::MySQLU8MB4 || this->sqlType == DB::SQLType::MSSQL || this->sqlType == DB::SQLType::Access || this->sqlType == DB::SQLType::MDBTools)
 	{
 		Int32 id = 0;
 		NN<DB::DBReader> reader;
@@ -146,6 +146,20 @@ Int32 DB::DBTool::GetLastIdentity32()
 		Int32 id = 0;
 		NN<DB::DBReader> reader;
 		if (this->ExecuteReader(CSTR("select lastval()")).SetTo(reader))
+		{
+			if (reader->ReadNext())
+			{
+				id = reader->GetInt32(0);
+			}
+			this->CloseReader(reader);
+		}
+		return id;
+	}
+	else if (this->sqlType == DB::SQLType::SQLite)
+	{
+		Int32 id = 0;
+		NN<DB::DBReader> reader;
+		if (this->ExecuteReader(CSTR("select last_insert_rowid()")).SetTo(reader))
 		{
 			if (reader->ReadNext())
 			{
