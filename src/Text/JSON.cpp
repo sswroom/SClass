@@ -1385,7 +1385,7 @@ void Text::JSONObject::ToJSONString(NN<Text::StringBuilderUTF8> sb)
 		{
 			sb->AppendC(UTF8STRC(", "));
 		}
-		Text::JSText::ToJSTextDQuote(sb, Text::String::OrEmpty(this->objVals.GetKey(i))->v);
+		Text::JSText::ToJSTextDQuote(sb, Text::String::OrEmpty(this->objVals.GetKey(i))->ToCString());
 		sb->AppendC(UTF8STRC(" : "));
 		if (this->objVals.GetItem(i).SetTo(obj))
 		{
@@ -1415,7 +1415,7 @@ void Text::JSONObject::ToJSONStringWF(NN<Text::StringBuilderUTF8> sb, UIntOS lev
 		}
 		sb->AppendC(UTF8STRC("\r\n"));
 		sb->AppendChar('\t', level + 1);
-		Text::JSText::ToJSTextDQuote(sb, Text::String::OrEmpty(this->objVals.GetKey(i))->v);
+		Text::JSText::ToJSTextDQuote(sb, Text::String::OrEmpty(this->objVals.GetKey(i))->ToCString());
 		sb->AppendC(UTF8STRC(" : "));
 		if (this->objVals.GetItem(i).SetTo(obj))
 		{

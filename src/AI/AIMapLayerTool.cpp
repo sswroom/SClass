@@ -66,7 +66,7 @@ Bool AI::AIMapLayerTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessio
 	Sync::MutexUsage usage(this->mut);
 	NN<Data::VariItem> item;
 	NN<Text::String> action;
-	if (!input->GetItem(U8STR("action")).SetTo(item) ||
+	if (!input->GetItem(CSTR("action")).SetTo(item) ||
 		(item->GetItemType() != Data::VariItem::ItemType::Str && item->GetItemType() != Data::VariItem::ItemType::CStr) ||
 		!item->GetAsNewString().SetTo(action))
 	{
@@ -79,7 +79,7 @@ Bool AI::AIMapLayerTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessio
 	if (list)
 	{
 		UInt32 offset = 0;
-		if (input->HasItem(U8STR("offset")) && !GetUInt32(input, U8STR("offset"), offset))
+		if (input->HasItem(CSTR("offset")) && !GetUInt32(input, CSTR("offset"), offset))
 		{
 			session->SetDataText(CSTR("Invalid layer offset."));
 			return true;
@@ -124,10 +124,10 @@ Bool AI::AIMapLayerTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessio
 	UInt32 srid;
 	Double minX, minY, maxX, maxY;
 	NN<Map::MapDrawLayer> layer;
-	if (!GetUInt32(input, U8STR("layer"), index) || !this->layers.GetItem(index).SetTo(layer) ||
-		!GetUInt32(input, U8STR("srid"), srid) ||
-		!GetNumber(input, U8STR("minX"), minX) || !GetNumber(input, U8STR("minY"), minY) ||
-		!GetNumber(input, U8STR("maxX"), maxX) || !GetNumber(input, U8STR("maxY"), maxY) ||
+	if (!GetUInt32(input, CSTR("layer"), index) || !this->layers.GetItem(index).SetTo(layer) ||
+		!GetUInt32(input, CSTR("srid"), srid) ||
+		!GetNumber(input, CSTR("minX"), minX) || !GetNumber(input, CSTR("minY"), minY) ||
+		!GetNumber(input, CSTR("maxX"), maxX) || !GetNumber(input, CSTR("maxY"), maxY) ||
 		minX >= maxX || minY >= maxY)
 	{
 		session->SetDataText(CSTR("Invalid layer, SRID, or bounds."));
@@ -135,8 +135,8 @@ Bool AI::AIMapLayerTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessio
 	}
 	UInt32 width = 1024;
 	UInt32 height = 768;
-	if ((input->HasItem(U8STR("width")) && !GetUInt32(input, U8STR("width"), width)) ||
-		(input->HasItem(U8STR("height")) && !GetUInt32(input, U8STR("height"), height)) ||
+	if ((input->HasItem(CSTR("width")) && !GetUInt32(input, CSTR("width"), width)) ||
+		(input->HasItem(CSTR("height")) && !GetUInt32(input, CSTR("height"), height)) ||
 		width == 0 || width > 4096 || height == 0 || height > 4096)
 	{
 		session->SetDataText(CSTR("Image width and height must be integers from 1 to 4096 pixels."));

@@ -913,7 +913,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 				sbOut.AppendNE(UTF8STRC("</title><script type=\"application/javascript\">\r\n"
 							    		"async function submitFile() {\r\n"
 										"\tvar url = "));
-				s2 = Text::JSText::ToNewJSTextDQuote(UnsafeArray<const UTF8Char>(req->GetRequestURI()->v));
+				s2 = Text::JSText::ToNewJSTextDQuote(req->GetRequestURI()->ToCString());
 				sbOut.Append(s2);
 				s2->Release();
 				sbOut.AppendNE(UTF8STRC(";\r\n"

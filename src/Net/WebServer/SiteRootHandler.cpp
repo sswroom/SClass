@@ -14,7 +14,7 @@ Net::WebServer::SiteRootHandler::~SiteRootHandler()
 	}
 }
 
-Bool Net::WebServer::SiteRootHandler::DoRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::SiteRootHandler::DoRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	UnsafeArray<UInt8> faviconBuff;
 	if (subReq.Equals(UTF8STRC("/favicon.ico")))
@@ -23,7 +23,7 @@ Bool Net::WebServer::SiteRootHandler::DoRequest(NN<Net::WebServer::WebRequest> r
 		{
 			this->AddResponseHeaders(req, resp);
 			resp->AddContentLength(this->faviconSize);
-			Text::CStringNN mime = Net::MIME::GetMIMEFromExt(CSTR("ico"));
+			Text::CStringZ mime = Net::MIME::GetMIMEFromExt(CSTR("ico"));
 			resp->AddContentType(mime);
 			resp->Write(Data::ByteArrayR(faviconBuff, this->faviconSize));
 			return true;
@@ -38,12 +38,12 @@ Bool Net::WebServer::SiteRootHandler::DoRequest(NN<Net::WebServer::WebRequest> r
 	return this->WebStandardHandler::DoRequest(req, resp, subReq);
 }
 
-Bool Net::WebServer::SiteRootHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::SiteRootHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	return this->SiteRootHandler::DoRequest(req, resp, subReq);
 }
 
-Net::WebServer::SiteRootHandler::SiteRootHandler(Text::CStringNN faviconPath)
+Net::WebServer::SiteRootHandler::SiteRootHandler(Text::CStringNZ faviconPath)
 {
 	UnsafeArray<UInt8> faviconBuff;
 	this->faviconBuff = nullptr;

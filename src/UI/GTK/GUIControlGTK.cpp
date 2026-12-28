@@ -314,7 +314,7 @@ void UI::GUIControl::InitFont()
 #if GDK_VERSION_AFTER(3, 16)
 	Text::CSSBuilder builder(Text::CSSBuilder::PM_SPACE);
 	builder.NewStyle(CSTR("label, entry"), nullptr);
-	if (this->fontName.SetTo(nns)) builder.AddFontFamily(nns->v);
+	if (this->fontName.SetTo(nns)) builder.AddFontFamily(nns->ToCString());
 	if (this->fontHeightPt != 0) builder.AddFontSize(this->fontHeightPt * this->hdpi / this->ddpi, Math::Unit::Distance::DU_PIXEL);
 	if (this->fontIsBold) builder.AddFontWeight(Text::CSSBuilder::FONT_WEIGHT_BOLD);
 	GtkWidget *widget = (GtkWidget*)this->GetDisplayHandle().OrNull();
@@ -482,7 +482,7 @@ void UI::GUIControl::UpdateFont()
 		Text::CSSBuilder builder(Text::CSSBuilder::PM_SPACE);
 		builder.NewStyle(nullptr, nullptr);
 		UnsafeArray<const UTF8Char> nnfamily;
-		if (nnfamily.Set((const UTF8Char*)family)) builder.AddFontFamily(nnfamily);
+		if (nnfamily.Set((const UTF8Char*)family)) builder.AddFontFamily(Text::CStringZ::FromPtr(nnfamily));
 		if (height != 0) builder.AddFontSize(height, Math::Unit::Distance::DU_PIXEL);
 		if (weight != 0) builder.AddFontWeight((Text::CSSBuilder::FontWeight)weight);
 

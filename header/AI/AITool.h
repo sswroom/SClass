@@ -11,12 +11,12 @@ namespace AI
 	class AITool
 	{
 	public:
-		static Bool GetUIntOSInput(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, UIntOS defaultValue, OutParam<UIntOS> value);
-		static Bool GetNumber(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<Double> value);
-		static Bool GetUInt32(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<UInt32> value);
+		static Bool GetUIntOSInput(NN<Data::VariObject> input, Text::CStringNZ name, UIntOS defaultValue, OutParam<UIntOS> value);
+		static Bool GetNumber(NN<Data::VariObject> input, Text::CStringNZ name, OutParam<Double> value);
+		static Bool GetUInt32(NN<Data::VariObject> input, Text::CStringNZ name, OutParam<UInt32> value);
 	public:
 		virtual ~AITool() {};
-		virtual Text::CStringNN GetName() const = 0;
+		virtual Text::CStringZ GetName() const = 0;
 		virtual void GetDescription(NN<Text::StringBuilderUTF8> sb) const = 0;
 		virtual void GetParameters(NN<Net::OpenAIToolParameters> parameters) const = 0;
 		virtual void SetMaxToolSize(UIntOS maxToolSize) = 0;

@@ -110,7 +110,7 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 {
 	NN<Data::VariItem> item;
 	NN<Text::String> fileName;
-	if (!input->GetItem(U8STR("fileName")).SetTo(item) || !item->GetAsNewString().SetTo(fileName))
+	if (!input->GetItem(CSTR("fileName")).SetTo(item) || !item->GetAsNewString().SetTo(fileName))
 	{
 		session->SetDataText(CSTR("sql2chart requires a fileName"));
 		return;
@@ -127,7 +127,7 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 		return;
 	}
 	NN<Text::String> chartType;
-	if (!input->GetItem(U8STR("chartType")).SetTo(item) || !item->GetAsNewString().SetTo(chartType))
+	if (!input->GetItem(CSTR("chartType")).SetTo(item) || !item->GetAsNewString().SetTo(chartType))
 	{
 		session->SetDataText(CSTR("sql2chart requires chartType: line, filledLine or scatter"));
 		return;
@@ -147,7 +147,7 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 	chart.SetDateFormat(CSTR("yyyy-MM-dd"));
 	chart.SetTimeFormat(CSTR("HH:mm"));
 	NN<Text::String> style;
-	if (input->GetItem(U8STR("dateStyle")).SetTo(item))
+	if (input->GetItem(CSTR("dateStyle")).SetTo(item))
 	{
 		if (!item->GetAsNewString().SetTo(style))
 		{
@@ -163,7 +163,7 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 		chart.SetDateFormat(style->ToCString());
 		style->Release();
 	}
-	if (input->GetItem(U8STR("timeStyle")).SetTo(item))
+	if (input->GetItem(CSTR("timeStyle")).SetTo(item))
 	{
 		if (!item->GetAsNewString().SetTo(style))
 		{
@@ -399,7 +399,7 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 {
 	NN<Data::VariItem> item;
 	NN<Text::String> fileName;
-	if (!input->GetItem(U8STR("fileName")).SetTo(item) || !item->GetAsNewString().SetTo(fileName))
+	if (!input->GetItem(CSTR("fileName")).SetTo(item) || !item->GetAsNewString().SetTo(fileName))
 	{
 		session->SetDataText(CSTR("sql2geojson requires a fileName"));
 		return;
@@ -748,7 +748,7 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 	Text::CStringNN sessionId = session->GetSessionId();
 	NN<Data::VariItem> actionItem;
 	NN<Text::String> action;
-	if (!input->GetItem(U8STR("action")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(action))
+	if (!input->GetItem(CSTR("action")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(action))
 	{
 		session->SetDataText(CSTR("action not specified or invalid"));
 		return true;
@@ -802,7 +802,7 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 		NN<DB::DBConn> conn = NN<DB::DBConn>::ConvertFrom(this->db);
 		NN<Text::String> sql;
 		NN<Data::VariItem> sqlItem;
-		if (!input->GetItem(U8STR("sql")).SetTo(sqlItem) || !sqlItem->GetAsNewString().SetTo(sql))
+		if (!input->GetItem(CSTR("sql")).SetTo(sqlItem) || !sqlItem->GetAsNewString().SetTo(sql))
 		{
 			session->SetDataText(CSTR("sql is not specified or invalid"));
 			return true;
@@ -833,13 +833,13 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 		{
 			NN<Text::String> fileName;
 			NN<Text::String> sheetName;
-			if (!input->GetItem(U8STR("fileName")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(fileName))
+			if (!input->GetItem(CSTR("fileName")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(fileName))
 			{
 				sql->Release();
 				session->SetDataText(CSTR("fileName is not specified"));
 				return true;
 			}
-			if (!input->GetItem(U8STR("sheetName")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(sheetName))
+			if (!input->GetItem(CSTR("sheetName")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(sheetName))
 			{
 				sql->Release();
 				fileName->Release();
@@ -1047,14 +1047,14 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 	NN<Text::String> tableName;
 	Text::CString ordering = nullptr;
 	Text::StringBuilderUTF8 orderingSb;
-	if (!input->GetItem(U8STR("tableName")).SetTo(tableNameItem) || !tableNameItem->GetAsNewString().SetTo(tableName))
+	if (!input->GetItem(CSTR("tableName")).SetTo(tableNameItem) || !tableNameItem->GetAsNewString().SetTo(tableName))
 	{
 		session->SetDataText(CSTR("tableName not specified or invalid"));
 		return true;
 	}
 
 	NN<Data::VariItem> orderingItem;
-	if (input->GetItem(U8STR("ordering")).SetTo(orderingItem))
+	if (input->GetItem(CSTR("ordering")).SetTo(orderingItem))
 	{
 		orderingItem->GetAsString(orderingSb);
 		if (orderingSb.GetLength() > 0)
@@ -1065,7 +1065,7 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 
 	UIntOS dataOfst;
 	UIntOS maxCnt;
-	if (!GetUIntOSInput(input, U8STR("offset"), 0, dataOfst) || !GetUIntOSInput(input, U8STR("maxCount"), 20, maxCnt) || maxCnt == 0 || maxCnt > 100)
+	if (!GetUIntOSInput(input, CSTR("offset"), 0, dataOfst) || !GetUIntOSInput(input, CSTR("maxCount"), 20, maxCnt) || maxCnt == 0 || maxCnt > 100)
 	{
 		tableName->Release();
 		session->SetDataText(CSTR("invalid offset or maxCount"));
@@ -1074,7 +1074,7 @@ Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 
 	Optional<Data::QueryConditions> condition = nullptr;
 	NN<Data::VariItem> conditionItem;
-	if (input->GetItem(U8STR("condition")).SetTo(conditionItem))
+	if (input->GetItem(CSTR("condition")).SetTo(conditionItem))
 	{
 		NN<Text::String> conditionText;
 		NN<DB::TableDef> tableDef;

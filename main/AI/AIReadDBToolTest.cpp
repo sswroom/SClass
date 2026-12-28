@@ -168,10 +168,10 @@ static Bool CheckGeoJSON(NN<AI::AIReadDBTool> tool, Text::CStringNN path, Text::
 {
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	AI::AISession session(CSTR("test"), CSTR(""));
-	input.SetItemStr(U8STR("action"), U8STR("sql2geojson"));
-	input.SetItemStr(U8STR("fileName"), U8STR("map"));
+	input.SetItemStr(CSTR("action"), U8STR("sql2geojson"));
+	input.SetItemStr(CSTR("fileName"), U8STR("map"));
 	NN<Text::String> s = Text::String::New(sql);
-	input.SetItemStr(U8STR("sql"), s);
+	input.SetItemStr(CSTR("sql"), s);
 	s->Release();
 	Text::StringBuilderUTF8 expectedPath;
 	expectedPath.Append(path);
@@ -237,12 +237,12 @@ static Bool CheckGeoError(NN<AI::AIReadDBTool> tool, Text::CStringNN sql, Text::
 {
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	AI::AISession session(CSTR("test"), CSTR(""));
-	input.SetItemStr(U8STR("action"), U8STR("sql2geojson"));
+	input.SetItemStr(CSTR("action"), U8STR("sql2geojson"));
 	NN<Text::String> s = Text::String::New(sql);
-	input.SetItemStr(U8STR("sql"), s);
+	input.SetItemStr(CSTR("sql"), s);
 	s->Release();
 	s = Text::String::New(fileName);
-	input.SetItemStr(U8STR("fileName"), s);
+	input.SetItemStr(CSTR("fileName"), s);
 	s->Release();
 	if (!tool->Invoke(input, session) || session.GetAttachmentCount() != 0)
 		return false;
@@ -255,18 +255,18 @@ static Bool CheckChart(NN<Media::DrawEngine> engine, NN<AI::AIReadDBTool> tool, 
 {
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	AI::AISession session(CSTR("test"), CSTR(""));
-	input.SetItemStr(U8STR("action"), U8STR("sql2chart"));
+	input.SetItemStr(CSTR("action"), U8STR("sql2chart"));
 	NN<Text::String> s = Text::String::New(sql);
-	input.SetItemStr(U8STR("sql"), s);
+	input.SetItemStr(CSTR("sql"), s);
 	s->Release();
-	input.SetItemStr(U8STR("fileName"), U8STR("chart"));
+	input.SetItemStr(CSTR("fileName"), U8STR("chart"));
 	s = Text::String::New(type);
-	input.SetItemStr(U8STR("chartType"), s);
+	input.SetItemStr(CSTR("chartType"), s);
 	s->Release();
 	if (customStyles)
 	{
-		input.SetItemStr(U8STR("dateStyle"), U8STR("yyyy/MM/dd"));
-		input.SetItemStr(U8STR("timeStyle"), U8STR("HH:mm:ss"));
+		input.SetItemStr(CSTR("dateStyle"), U8STR("yyyy/MM/dd"));
+		input.SetItemStr(CSTR("timeStyle"), U8STR("HH:mm:ss"));
 	}
 	Text::StringBuilderUTF8 expectedPath;
 	expectedPath.Append(path);
@@ -385,15 +385,15 @@ static Bool CheckError(NN<AI::AIReadDBTool> tool, Text::CStringNN sql, Text::CSt
 {
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	AI::AISession session(CSTR("test"), CSTR(""));
-	input.SetItemStr(U8STR("action"), U8STR("sql2chart"));
+	input.SetItemStr(CSTR("action"), U8STR("sql2chart"));
 	NN<Text::String> s = Text::String::New(sql);
-	input.SetItemStr(U8STR("sql"), s);
+	input.SetItemStr(CSTR("sql"), s);
 	s->Release();
 	s = Text::String::New(fileName);
-	input.SetItemStr(U8STR("fileName"), s);
+	input.SetItemStr(CSTR("fileName"), s);
 	s->Release();
 	s = Text::String::New(chartType);
-	input.SetItemStr(U8STR("chartType"), s);
+	input.SetItemStr(CSTR("chartType"), s);
 	s->Release();
 	if (!tool->Invoke(input, session) || session.GetAttachmentCount() != 0)
 		return false;

@@ -117,7 +117,7 @@ Bool AI::AIMapSourceTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessi
 	}
 	NN<Data::VariItem> item;
 	NN<Text::String> action;
-	if (!input->GetItem(U8STR("action")).SetTo(item) ||
+	if (!input->GetItem(CSTR("action")).SetTo(item) ||
 		(item->GetItemType() != Data::VariItem::ItemType::Str && item->GetItemType() != Data::VariItem::ItemType::CStr) ||
 		!item->GetAsNewString().SetTo(action))
 	{
@@ -132,7 +132,7 @@ Bool AI::AIMapSourceTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessi
 	if (list)
 	{
 		UInt32 offset = 0;
-		if (input->HasItem(U8STR("offset")) && !GetUInt32(input, U8STR("offset"), offset))
+		if (input->HasItem(CSTR("offset")) && !GetUInt32(input, CSTR("offset"), offset))
 		{
 			session->SetDataText(CSTR("Invalid source offset."));
 			return true;
@@ -185,7 +185,7 @@ Bool AI::AIMapSourceTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessi
 		return true;
 	}
 	NN<Text::String> name;
-	if (!input->GetItem(U8STR("name")).SetTo(item) ||
+	if (!input->GetItem(CSTR("name")).SetTo(item) ||
 		(item->GetItemType() != Data::VariItem::ItemType::Str && item->GetItemType() != Data::VariItem::ItemType::CStr) ||
 		!item->GetAsNewString().SetTo(name))
 	{
@@ -226,9 +226,9 @@ Bool AI::AIMapSourceTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessi
 	}
 	NN<Text::String> filter;
 	Optional<Text::String> cql = source->GetObjectString(CSTR("cql"));
-	if (input->HasItem(U8STR("cql")))
+	if (input->HasItem(CSTR("cql")))
 	{
-		if (!input->GetItem(U8STR("cql")).SetTo(item) ||
+		if (!input->GetItem(CSTR("cql")).SetTo(item) ||
 			(item->GetItemType() != Data::VariItem::ItemType::Str && item->GetItemType() != Data::VariItem::ItemType::CStr) ||
 			!item->GetAsNewString().SetTo(filter))
 		{

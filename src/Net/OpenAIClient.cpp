@@ -395,7 +395,7 @@ void Net::OpenAIMessage::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 	if (this->toolCallId.SetTo(s))
 	{
 		sb->Append(CSTR("\"tool_call_id\":"));
-		Text::JSText::ToJSTextDQuote(sb, s->v);
+		Text::JSText::ToJSTextDQuote(sb, s->ToCString());
 		sb->Append(CSTR(","));
 	}
 	sb->Append(CSTR("\"content\":"));
@@ -404,24 +404,24 @@ void Net::OpenAIMessage::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 	if (this->fileData.SetTo(fileData) && this->fileName.SetTo(fileName))
 	{
 		sb->Append(CSTR("[{\"type\":\"text\",\"text\":"));
-		Text::JSText::ToJSTextDQuote(sb, this->content->v);
+		Text::JSText::ToJSTextDQuote(sb, this->content->ToCString());
 		if (this->imageFile)
 		{
 			sb->Append(CSTR("},{\"type\":\"image_url\",\"image_url\":{\"url\":"));
-			Text::JSText::ToJSTextDQuote(sb, fileData->v);
+			Text::JSText::ToJSTextDQuote(sb, fileData->ToCString());
 			sb->Append(CSTR("}}]}"));
 		}
 		else
 		{
 			sb->Append(CSTR("},{\"type\":\"file\",\"file\":{\"filename\":"));
-			Text::JSText::ToJSTextDQuote(sb, fileName->v);
+			Text::JSText::ToJSTextDQuote(sb, fileName->ToCString());
 			sb->Append(CSTR(",\"file_data\":"));
-			Text::JSText::ToJSTextDQuote(sb, fileData->v);
+			Text::JSText::ToJSTextDQuote(sb, fileData->ToCString());
 			sb->Append(CSTR("}}]}"));
 		}
 		return;
 	}
-	Text::JSText::ToJSTextDQuote(sb, this->content->v);
+	Text::JSText::ToJSTextDQuote(sb, this->content->ToCString());
 	sb->AppendUTF8Char('}');
 }
 
@@ -482,7 +482,7 @@ void Net::OpenAIToolParameters::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 		{
 			sb->AppendUTF8Char(',');
 		}
-		Text::JSText::ToJSTextDQuote(sb, param->name->v);
+		Text::JSText::ToJSTextDQuote(sb, param->name->ToCString());
 		sb->Append(CSTR(":{\"type\":\""));
 		switch (param->type)
 		{
@@ -500,7 +500,7 @@ void Net::OpenAIToolParameters::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 			break;
 		}
 		sb->Append(CSTR("\",\"description\":"));
-		Text::JSText::ToJSTextDQuote(sb, param->description->v);
+		Text::JSText::ToJSTextDQuote(sb, param->description->ToCString());
 		sb->AppendUTF8Char('}');
 		first = false;
 		i++;
@@ -517,7 +517,7 @@ void Net::OpenAIToolParameters::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 			{
 				sb->AppendUTF8Char(',');
 			}
-			Text::JSText::ToJSTextDQuote(sb, param->name->v);
+			Text::JSText::ToJSTextDQuote(sb, param->name->ToCString());
 			first = false;
 		}
 		i++;
@@ -568,9 +568,9 @@ void Net::OpenAITool::ToJSON(NN<Text::StringBuilderUTF8> sb, Bool chatCompletion
 		sb->Append(CSTR("\"function\":{"));
 	}
 	sb->Append(CSTR("\"name\":"));
-	Text::JSText::ToJSTextDQuote(sb, this->name->v);
+	Text::JSText::ToJSTextDQuote(sb, this->name->ToCString());
 	sb->Append(CSTR(",\"description\":"));
-	Text::JSText::ToJSTextDQuote(sb, this->description->v);
+	Text::JSText::ToJSTextDQuote(sb, this->description->ToCString());
 	sb->Append(CSTR(",\"parameters\":"));
 	this->parameters->ToJSON(sb);
 	if (this->strict)
@@ -658,7 +658,7 @@ void Net::OpenAIChatCompletion::AddTool(NN<OpenAITool> tool)
 void Net::OpenAIChatCompletion::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 {
 	sb->Append(CSTR("{\"model\":"));
-	Text::JSText::ToJSTextDQuote(sb, this->model.v);
+	Text::JSText::ToJSTextDQuote(sb, this->model);
 	sb->Append(CSTR(",\"messages\":["));
 	NN<OpenAIMessage> msg;
 	if (this->firstMessage.SetTo(msg))
@@ -799,7 +799,7 @@ void Net::OpenAIResponse::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 {
 	Text::CStringNN systemInput;
 	sb->Append(CSTR("{\"model\":"));
-	Text::JSText::ToJSTextDQuote(sb, this->model.v);
+	Text::JSText::ToJSTextDQuote(sb, this->model);
 	if (this->maxTokens > 0)
 	{
 		sb->Append(CSTR(",\"max_tokens\":"));
@@ -830,10 +830,10 @@ void Net::OpenAIResponse::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 		if (this->systemInput.SetTo(systemInput))
 		{
 			sb->Append(CSTR("{\"role\":\"system\",\"type\":\"message\",\"content\":"));
-			Text::JSText::ToJSTextDQuote(sb, systemInput.v);
+			Text::JSText::ToJSTextDQuote(sb, systemInput);
 		}
 		sb->Append(CSTR("{\"role\":\"user\",\"type\":\"message\",\"content\":[{\"type\":\"text\",\"text\":"));
-		Text::JSText::ToJSTextDQuote(sb, this->userInput.v);
+		Text::JSText::ToJSTextDQuote(sb, this->userInput);
 		sb->AppendUTF8Char('}');
 		UIntOS i = 0;
 		UIntOS j = this->fileList.GetCount();
@@ -841,7 +841,7 @@ void Net::OpenAIResponse::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 		{
 			sb->AppendUTF8Char(',');
 			sb->Append(CSTR("{\"type\":\"file\",\"filename\":"));
-			Text::JSText::ToJSTextDQuote(sb, this->fileNameList.GetItemNoCheck(i)->v);
+			Text::JSText::ToJSTextDQuote(sb, this->fileNameList.GetItemNoCheck(i)->ToCString());
 			sb->Append(CSTR(",\"file_data\":\""));
 			sb->Append(this->fileList.GetItemNoCheck(i));
 			sb->Append(CSTR("\"}"));
@@ -851,18 +851,18 @@ void Net::OpenAIResponse::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 	}
 	else
 	{
-		Text::JSText::ToJSTextDQuote(sb, this->userInput.v);
+		Text::JSText::ToJSTextDQuote(sb, this->userInput);
 		if (this->systemInput.SetTo(systemInput))
 		{
 			sb->Append(CSTR(",\"instructions\":"));
-			Text::JSText::ToJSTextDQuote(sb, systemInput.v);
+			Text::JSText::ToJSTextDQuote(sb, systemInput);
 		}
 	}
-	Text::CStringNN prevId;
+	Text::CStringZ prevId;
 	if (this->previousResponseId.SetTo(prevId))
 	{
 		sb->Append(CSTR(",\"previous_response_id\":"));
-		Text::JSText::ToJSTextDQuote(sb, prevId.v);
+		Text::JSText::ToJSTextDQuote(sb, prevId);
 	}
 	if (this->reasoningEffort != OpenAIReasoningEffort::Default)
 	{

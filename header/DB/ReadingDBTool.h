@@ -85,7 +85,7 @@ namespace DB
 
 		virtual Bool IsDBTool() const;
 		
-		UnsafeArray<UTF8Char> DBColUTF8(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const UTF8Char> colName);
+		UnsafeArray<UTF8Char> DBCol(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ colName);
 		UnsafeArray<UTF8Char> DBColW(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const WChar> colName);
 		UnsafeArray<UTF8Char> DBTrim(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ val);
 		UnsafeArray<UTF8Char> DBStr(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ str);

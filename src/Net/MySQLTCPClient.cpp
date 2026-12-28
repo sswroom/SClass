@@ -2778,7 +2778,7 @@ Optional<DB::DBReader> Net::MySQLTCPClient::QueryTableData(Text::CString schemaN
 		{
 			if (found)
 				sb.AppendUTF8Char(',');
-			sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, DB::SQLType::MySQL);
+			sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), DB::SQLType::MySQL);
 			sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 			found = true;
 		}
@@ -2786,11 +2786,11 @@ Optional<DB::DBReader> Net::MySQLTCPClient::QueryTableData(Text::CString schemaN
 	sb.AppendC(UTF8STRC(" from "));
 	if (schemaName.SetTo(nns) && nns.leng > 0)
 	{
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, nns.v, DB::SQLType::MySQL);
+		sptr = DB::DBUtil::SDBCol(sbuff, nns, DB::SQLType::MySQL);
 		sb.AppendP(sbuff, sptr);
 		sb.AppendUTF8Char('.');
 	}
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, tableName.v, DB::SQLType::MySQL);
+	sptr = DB::DBUtil::SDBCol(sbuff, tableName, DB::SQLType::MySQL);
 	sb.AppendP(sbuff, sptr);
 	if (condition.SetTo(nncondition))
 	{
@@ -2811,23 +2811,23 @@ Optional<DB::DBReader> Net::MySQLTCPClient::QueryTableData(Text::CString schemaN
 	return this->ExecuteReader(sb.ToCString());
 }
 
-Bool Net::MySQLTCPClient::ChangeSchema(UnsafeArray<const UTF8Char> schemaName)
+Bool Net::MySQLTCPClient::ChangeSchema(Text::CStringNZ schemaName)
 {
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr2;
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("use "));
-	UIntOS colLen = DB::DBUtil::SDBColUTF8Leng(schemaName, DB::SQLType::MySQL);
+	UIntOS colLen = DB::DBUtil::SDBColLeng(schemaName, DB::SQLType::MySQL);
 	if (colLen > 127)
 	{
 		UnsafeArray<UTF8Char> sptr = MemAllocArr(UTF8Char, colLen + 1);
-		sptr2 = DB::DBUtil::SDBColUTF8(sptr, schemaName, DB::SQLType::MySQL);
+		sptr2 = DB::DBUtil::SDBCol(sptr, schemaName, DB::SQLType::MySQL);
 		sb.AppendC(sptr, (UIntOS)(sptr2 - sptr));
 		MemFreeArr(sptr);
 	}
 	else
 	{
-		sptr2 = DB::DBUtil::SDBColUTF8(sbuff, schemaName, DB::SQLType::MySQL);
+		sptr2 = DB::DBUtil::SDBCol(sbuff, schemaName, DB::SQLType::MySQL);
 		sb.AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	}
 	if (this->ExecuteNonQuery(sb.ToCString()) >= 0)

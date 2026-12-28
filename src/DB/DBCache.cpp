@@ -181,7 +181,7 @@ Optional<DB::DBRow> DB::DBCache::GetTableItem(Text::CStringNN tableName, Int64 p
 	DB::SQLBuilder sql(this->db);
 	DB::SQLGenerator::GenSelectCmdPage(sql, tableInfo->def, nullptr);
 	sql.AppendCmdC(CSTR(" where "));
-	sql.AppendCol(col->GetColName()->v);
+	sql.AppendCol(col->GetColName()->ToCString());
 	sql.AppendCmdC(CSTR(" = "));
 	sql.AppendInt64(pk);
 	NN<DB::DBReader> r;

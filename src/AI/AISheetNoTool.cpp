@@ -172,7 +172,7 @@ Bool AI::AISheetNoTool::Invoke(NN<Data::VariObject> input, NN<AISession> session
 	}
 	NN<Data::VariItem> item;
 	NN<Text::String> action;
-	if (!input->GetItem(U8STR("action")).SetTo(item) ||
+	if (!input->GetItem(CSTR("action")).SetTo(item) ||
 		(item->GetItemType() != Data::VariItem::ItemType::Str && item->GetItemType() != Data::VariItem::ItemType::CStr) ||
 		!item->GetAsNewString().SetTo(action))
 	{
@@ -188,7 +188,7 @@ Bool AI::AISheetNoTool::Invoke(NN<Data::VariObject> input, NN<AISession> session
 		return true;
 	}
 	UInt32 offset = 0;
-	if (input->HasItem(U8STR("offset")) && !GetUInt32(input, U8STR("offset"), offset))
+	if (input->HasItem(CSTR("offset")) && !GetUInt32(input, CSTR("offset"), offset))
 	{
 		session->SetDataText(CSTR("Invalid match offset."));
 		return true;
@@ -198,7 +198,7 @@ Bool AI::AISheetNoTool::Invoke(NN<Data::VariObject> input, NN<AISession> session
 	UInt32 key = 0;
 	if (point)
 	{
-		if (!GetNumber(input, U8STR("x"), x) || !GetNumber(input, U8STR("y"), y))
+		if (!GetNumber(input, CSTR("x"), x) || !GetNumber(input, CSTR("y"), y))
 		{
 			session->SetDataText(CSTR("Invalid point coordinates."));
 			return true;
@@ -207,7 +207,7 @@ Bool AI::AISheetNoTool::Invoke(NN<Data::VariObject> input, NN<AISession> session
 	else
 	{
 		NN<Text::String> name;
-		if (!input->GetItem(U8STR("sheetNo")).SetTo(item) ||
+		if (!input->GetItem(CSTR("sheetNo")).SetTo(item) ||
 			(item->GetItemType() != Data::VariItem::ItemType::Str && item->GetItemType() != Data::VariItem::ItemType::CStr) ||
 			!item->GetAsNewString().SetTo(name))
 		{

@@ -265,13 +265,13 @@ Optional<DB::DBReader> DB::SQLiteFile::QueryTableData(Text::CString schemaName, 
 		while (it.HasNext())
 		{
 			if (found) sb.AppendC(UTF8STRC(","));
-			sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, DB::SQLType::SQLite);
+			sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), DB::SQLType::SQLite);
 			sb.Append(CSTRZP(sbuff, sptr));
 			found = true;
 		}
 	}
 	sb.AppendC(UTF8STRC(" from "));
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, tableName.v.Ptr(), DB::SQLType::SQLite);
+	sptr = DB::DBUtil::SDBCol(sbuff, tableName, DB::SQLType::SQLite);
 	sb.Append(CSTRZP(sbuff, sptr));
 	if (maxCnt > 0)
 	{

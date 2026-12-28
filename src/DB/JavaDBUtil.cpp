@@ -29,7 +29,7 @@ NN<Text::String> DB::JavaDBUtil::AppendFieldAnno(NN<Text::StringBuilderUTF8> sb,
 	{
 		importMap->Put(CSTR("jakarta.persistence.Column"), true);
 		sb->AppendC(UTF8STRC("\t@Column(name="));
-		NN<Text::String> s = Text::JSText::ToNewJSTextDQuote(UnsafeArray<const UTF8Char>(colDef->GetColName()->v));
+		NN<Text::String> s = Text::JSText::ToNewJSTextDQuote(colDef->GetColName()->ToCString());
 		sb->Append(s);
 		s->Release();
 		sb->AppendC(UTF8STRC(")\r\n"));
@@ -407,17 +407,17 @@ Bool DB::JavaDBUtil::ToJavaEntity(NN<Text::StringBuilderUTF8> sb, Optional<Text:
 
 	sbCode.AppendC(UTF8STRC("@Entity\r\n"));
 	sbCode.AppendC(UTF8STRC("@Table(name="));
-	Text::JSText::ToJSTextDQuote(sbCode, tableName->v);
+	Text::JSText::ToJSTextDQuote(sbCode, tableName->ToCString());
 	NN<Text::String> s;
 	if (schemaName.SetTo(s) && s->leng > 0)
 	{
 		sbCode.AppendC(UTF8STRC(", schema="));
-		Text::JSText::ToJSTextDQuote(sbCode, s->v);
+		Text::JSText::ToJSTextDQuote(sbCode, s->ToCString());
 	}
 	if (databaseName.SetTo(s) && s->leng > 0)
 	{
 		sbCode.AppendC(UTF8STRC(", catalog="));
-		Text::JSText::ToJSTextDQuote(sbCode, s->v);
+		Text::JSText::ToJSTextDQuote(sbCode, s->ToCString());
 	}
 	sbCode.AppendC(UTF8STRC(")\r\n"));
 	sbCode.AppendC(UTF8STRC("public class "));

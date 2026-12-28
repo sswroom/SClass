@@ -116,7 +116,7 @@ void Net::JSONResponse::FindMissingFields()
 									hasObj = true;
 
 									sbSuggest.Append(CSTR("JSONRESP_ARRAY_OBJ("));
-									s = Text::JSText::ToNewJSTextDQuote(name->v);
+									s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 									sbSuggest.Append(s);
 									sbSuggest.Append(CSTR(",false,false,ClassName)\r\n"));
 									sbGet.Append(CSTR("JSONRESP_GETARRAY_OBJ("));
@@ -133,7 +133,7 @@ void Net::JSONResponse::FindMissingFields()
 									if (type == Text::JSONType::String)
 									{
 										sbSuggest.Append(CSTR("JSONRESP_ARRAY_STR("));
-										s = Text::JSText::ToNewJSTextDQuote(name->v);
+										s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 										sbSuggest.Append(s);
 										sbSuggest.Append(CSTR(",false,false)\r\n"));
 										sbGet.Append(CSTR("JSONRESP_GETARRAY_STR("));
@@ -146,7 +146,7 @@ void Net::JSONResponse::FindMissingFields()
 									else if (type == Text::JSONType::Number)
 									{
 										sbSuggest.Append(CSTR("JSONRESP_ARRAY_DOUBLE("));
-										s = Text::JSText::ToNewJSTextDQuote(name->v);
+										s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 										sbSuggest.Append(s);
 										sbSuggest.Append(CSTR(",false,false)\r\n"));
 										sbGet.Append(CSTR("JSONRESP_GETARRAY_DOUBLE("));
@@ -162,7 +162,7 @@ void Net::JSONResponse::FindMissingFields()
 						break;
 					case Text::JSONType::BOOL:
 						sbSuggest.Append(CSTR("JSONRESP_BOOL("));
-						s = Text::JSText::ToNewJSTextDQuote(name->v);
+						s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 						sbSuggest.Append(s);
 						sbSuggest.Append(CSTR(",false,false)\r\n"));
 						sbGet.Append(CSTR("JSONRESP_GETBOOL("));
@@ -174,7 +174,7 @@ void Net::JSONResponse::FindMissingFields()
 						break;
 					case Text::JSONType::INT32:
 						sbSuggest.Append(CSTR("JSONRESP_INT32("));
-						s = Text::JSText::ToNewJSTextDQuote(name->v);
+						s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 						sbSuggest.Append(s);
 						sbSuggest.Append(CSTR(",false,false)\r\n"));
 						sbGet.Append(CSTR("JSONRESP_GETINT32("));
@@ -186,7 +186,7 @@ void Net::JSONResponse::FindMissingFields()
 						break;
 					case Text::JSONType::INT64:
 						sbSuggest.Append(CSTR("JSONRESP_INT64("));
-						s = Text::JSText::ToNewJSTextDQuote(name->v);
+						s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 						sbSuggest.Append(s);
 						sbSuggest.Append(CSTR(",false,false)\r\n"));
 						sbGet.Append(CSTR("JSONRESP_GETINT64("));
@@ -198,7 +198,7 @@ void Net::JSONResponse::FindMissingFields()
 						break;
 					case Text::JSONType::Null:
 						sbSuggest.Append(CSTR("JSONRESP_STR("));
-						s = Text::JSText::ToNewJSTextDQuote(name->v);
+						s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 						sbSuggest.Append(s);
 						sbSuggest.Append(CSTR(",false,true)\r\n"));
 						sbGet.Append(CSTR("JSONRESP_GETSTROPT("));
@@ -210,7 +210,7 @@ void Net::JSONResponse::FindMissingFields()
 						break;
 					case Text::JSONType::Number:
 						sbSuggest.Append(CSTR("JSONRESP_DOUBLE("));
-						s = Text::JSText::ToNewJSTextDQuote(name->v);
+						s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 						sbSuggest.Append(s);
 						sbSuggest.Append(CSTR(",false,false)\r\n"));
 						sbGet.Append(CSTR("JSONRESP_GETDOUBLE("));
@@ -227,7 +227,7 @@ void Net::JSONResponse::FindMissingFields()
 						hasObj = true;
 
 						sbSuggest.Append(CSTR("JSONRESP_OBJ("));
-						s = Text::JSText::ToNewJSTextDQuote(name->v);
+						s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 						sbSuggest.Append(s);
 						sbSuggest.Append(CSTR(",false,false,ClassName)\r\n"));
 						sbGet.Append(CSTR("JSONRESP_GETOBJ("));
@@ -240,7 +240,7 @@ void Net::JSONResponse::FindMissingFields()
 					case Text::JSONType::String:
 						printf("JSONResponse: %s.%s = %s\r\n", this->clsName.v.Ptr(), name->v.Ptr(), NN<Text::JSONString>::ConvertFrom(val)->GetValue()->v.Ptr());
 						sbSuggest.Append(CSTR("JSONRESP_STR("));
-						s = Text::JSText::ToNewJSTextDQuote(name->v);
+						s = Text::JSText::ToNewJSTextDQuote(name->ToCString());
 						sbSuggest.Append(s);
 						sbSuggest.Append(CSTR(",false,false)\r\n"));
 						sbGet.Append(CSTR("JSONRESP_GETSTR("));
@@ -567,7 +567,7 @@ void Net::JSONResponse::ToString(NN<Text::StringBuilderUTF8> sb, Text::CStringNN
 							while (it.HasNext())
 							{
 								sb->AppendUTF8Char('\t');
-								s = Text::JSText::ToNewJSTextDQuote(it.Next()->v);
+								s = Text::JSText::ToNewJSTextDQuote(it.Next()->ToCString());
 								sb->Append(s);
 								s->Release();
 							}
@@ -621,7 +621,7 @@ void Net::JSONResponse::ToString(NN<Text::StringBuilderUTF8> sb, Text::CStringNN
 				sb->Append(linePrefix);
 				sb->Append(field->GetName());
 				sb->Append(CSTR(" = "));
-				s = Text::JSText::ToNewJSTextDQuote(OPTSTR_CSTR(this->json->GetValueString(field->GetName())).v);
+				s = Text::JSText::ToNewJSTextDQuote(OPTSTR_CSTR(this->json->GetValueString(field->GetName())));
 				sb->Append(s);
 				s->Release();
 				sb->Append(CSTR("\r\n"));

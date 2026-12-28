@@ -1221,7 +1221,7 @@ Optional<DB::DBReader> DB::PostgreSQLTCPConn::QueryTableData(Text::CString schem
 			{
 				sql.AppendCmdC(CSTR(","));
 			}
-			sql.AppendCol(it.Next()->v);
+			sql.AppendCol(it.Next()->ToCString());
 			found = true;
 		}
 	}
@@ -1229,10 +1229,10 @@ Optional<DB::DBReader> DB::PostgreSQLTCPConn::QueryTableData(Text::CString schem
 	sql.AppendCmdC(CSTR(" from "));
 	if (schemaName.SetTo(s) && s.leng > 0)
 	{
-		sql.AppendCol(s.v);
+		sql.AppendCol(s);
 		sql.AppendCmdC(CSTR("."));
 	}
-	sql.AppendCol(tableName.v);
+	sql.AppendCol(tableName);
 	
 	NN<Data::QueryConditions> nncondition;
 	if (condition.SetTo(nncondition))

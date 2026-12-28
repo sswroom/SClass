@@ -31,13 +31,13 @@ public:
 class TestOutputTool : public AI::AITool
 {
 public:
-	virtual Text::CStringNN GetName() const { return CSTR("test_output"); }
+	virtual Text::CStringZ GetName() const { return CSTR("test_output"); }
 	virtual void GetDescription(NN<Text::StringBuilderUTF8> sb) const {}
 	virtual void GetParameters(NN<Net::OpenAIToolParameters> parameters) const {}
 	virtual void SetMaxToolSize(UIntOS maxToolSize) {}
 	virtual Bool Invoke(NN<Data::VariObject> input, NN<AI::AISession> session)
 	{
-		if (input->HasItem(U8STR("write")))
+		if (input->HasItem(CSTR("write")))
 		{
 			session->SetDataText(CSTR("result"));
 			NN<Text::String> name = Text::String::New(CSTR("result.png"));
@@ -57,7 +57,7 @@ static Bool TestOutput()
 	CHECK(agent.AddTool(tool));
 	CHECK(session.GetDataText().IsNull());
 	session.SetDataText(CSTR("old"));
-	input.SetItemBool(U8STR("write"), true);
+	input.SetItemBool(CSTR("write"), true);
 	CHECK(agent.InvokeTool(CSTR("test_output"), input, session));
 	NN<Text::String> text;
 	NN<Text::String> attachment;
@@ -81,10 +81,10 @@ static Bool TestDBOutput(Text::CStringNN path)
 	tool.SetAttachmentPath(path);
 	AI::AISession session(CSTR("test"), CSTR(""));
 	Data::VariObject input(Data::VariObject::NameType::Field);
-	input.SetItemStr(U8STR("action"), U8STR("sql2xlsx"));
-	input.SetItemStr(U8STR("sql"), U8STR("SELECT 42 AS value"));
-	input.SetItemStr(U8STR("fileName"), U8STR("report"));
-	input.SetItemStr(U8STR("sheetName"), U8STR("Sheet1"));
+	input.SetItemStr(CSTR("action"), U8STR("sql2xlsx"));
+	input.SetItemStr(CSTR("sql"), U8STR("SELECT 42 AS value"));
+	input.SetItemStr(CSTR("fileName"), U8STR("report"));
+	input.SetItemStr(CSTR("sheetName"), U8STR("Sheet1"));
 	Bool ok = tool.Invoke(input, session);
 	Text::StringBuilderUTF8 expected;
 	expected.Append(CSTR("Attachment "));
@@ -128,12 +128,12 @@ static Bool TestMarkdownOutput(Text::CStringNN path)
 		AI::AIReadMDTool tool(path);
 		AI::AISession session(CSTR("test"), CSTR(""));
 		Data::VariObject input(Data::VariObject::NameType::Field);
-		input.SetItemStr(U8STR("action"), U8STR("list_files"));
+		input.SetItemStr(CSTR("action"), U8STR("list_files"));
 		NN<Text::String> text;
 		ok = tool.Invoke(input, session) && session.GetDataText().SetTo(text) &&
 			text->Equals(UTF8STRC("[\"note.md\"]"));
-		input.SetItemStr(U8STR("action"), U8STR("search"));
-		input.SetItemStr(U8STR("keyword"), U8STR("needle"));
+		input.SetItemStr(CSTR("action"), U8STR("search"));
+		input.SetItemStr(CSTR("keyword"), U8STR("needle"));
 		ok = ok && tool.Invoke(input, session) && session.GetDataText().SetTo(text) &&
 			Text::StrIndexOf(text->v, U8STR("\"line\":\"needle\"")) != INVALID_INDEX;
 	}
@@ -193,7 +193,7 @@ static Bool TestAttachment(Text::CStringNN path)
 	name->Release();
 
 	Data::VariObject input(Data::VariObject::NameType::Field);
-	input.SetItemStr(U8STR("action"), U8STR("list"));
+	input.SetItemStr(CSTR("action"), U8STR("list"));
 	CHECK(tool.Invoke(input, session));
 	NN<Text::String> list;
 	CHECK(session.GetDataText().SetTo(list));
@@ -206,35 +206,35 @@ static Bool TestAttachment(Text::CStringNN path)
 	CHECK(array->GetArrayLength() == 6);
 	json->EndUse();
 
-	input.SetItemStr(U8STR("action"), U8STR("submit"));
-	input.SetItemI32(U8STR("index"), -1);
+	input.SetItemStr(CSTR("action"), U8STR("submit"));
+	input.SetItemI32(CSTR("index"), -1);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Invalid attachment index; list attachments first.")));
-	input.SetItemF64(U8STR("index"), 0.5);
+	input.SetItemF64(CSTR("index"), 0.5);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Invalid attachment index; list attachments first.")));
-	input.SetItemI32(U8STR("index"), 2);
+	input.SetItemI32(CSTR("index"), 2);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Unsupported attachment type; only PNG, JPEG, GIF, WebP, and PDF can be submitted.")));
-	input.SetItemI32(U8STR("index"), 3);
+	input.SetItemI32(CSTR("index"), 3);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Invalid attachment path.")));
-	input.SetItemI32(U8STR("index"), 4);
+	input.SetItemI32(CSTR("index"), 4);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Cannot read attachment, or it is empty or exceeds 20 MiB.")));
-	input.SetItemI32(U8STR("index"), 5);
+	input.SetItemI32(CSTR("index"), 5);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Cannot open attachment.")));
 	CHECK(session.GetMessageCount() == 0);
 
-	input.SetItemI32(U8STR("index"), 0);
+	input.SetItemI32(CSTR("index"), 0);
 	agent.SetAttachmentPath(nullptr);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Attachment directory is not configured.")));
 	agent.SetAttachmentPath(path);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Attachment will be submitted in the next message.")));
-	input.SetItemI32(U8STR("index"), 1);
+	input.SetItemI32(CSTR("index"), 1);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Attachment will be submitted in the next message.")));
 	CHECK(session.GetMessageCount() == 0);
@@ -254,8 +254,8 @@ static Bool TestAttachment(Text::CStringNN path)
 	CHECK(Text::StrIndexOf(serialized.ToString(), U8STR("data:application/pdf;base64,AAEC")) != INVALID_INDEX);
 	CHECK(Text::JSONBase::ParseJSON(serialized.ToCString()).SetTo(json));
 	json->EndUse();
-	input.SetItemStr(U8STR("action"), U8STR("remove"));
-	input.SetItemI32(U8STR("index"), 0);
+	input.SetItemStr(CSTR("action"), U8STR("remove"));
+	input.SetItemI32(CSTR("index"), 0);
 	CHECK(tool.Invoke(input, session));
 	CHECK(session.GetAttachmentCount() == 5);
 	CHECK(session.GetAttachment(0).SetTo(name) && name->Equals(UTF8STRC("doc.pdf")));
@@ -263,7 +263,7 @@ static Bool TestAttachment(Text::CStringNN path)
 	imagePath.Append(path);
 	imagePath.Append(CSTR("/image.png"));
 	CHECK(IO::Path::GetPathType(imagePath.ToCString()) == IO::Path::PathType::File);
-	input.SetItemI32(U8STR("index"), 9);
+	input.SetItemI32(CSTR("index"), 9);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Invalid attachment index; list attachments first.")));
 	CHECK(session.GetAttachmentCount() == 5);
@@ -271,8 +271,8 @@ static Bool TestAttachment(Text::CStringNN path)
 	largePath.Append(path);
 	largePath.Append(CSTR("/large.pdf"));
 	CHECK(WriteLargeFile(largePath.ToCString(), 20 * 1024 * 1024));
-	input.SetItemStr(U8STR("action"), U8STR("submit"));
-	input.SetItemI32(U8STR("index"), 3);
+	input.SetItemStr(CSTR("action"), U8STR("submit"));
+	input.SetItemI32(CSTR("index"), 3);
 	CHECK(tool.Invoke(input, session));
 	CHECK(HasResult(session, CSTR("Attachment will be submitted in the next message.")));
 	return true;

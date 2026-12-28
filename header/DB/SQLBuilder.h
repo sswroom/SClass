@@ -48,8 +48,8 @@ namespace DB
 		void AppendNull();
 
 		void AppendTableName(NN<DB::TableDef> table);
-		void AppendCol(UnsafeArray<const UTF8Char> val);
-		void AppendCol(const WChar *val);
+		void AppendCol(Text::CStringNZ val);
+		void AppendCol(UnsafeArray<const WChar> val);
 		void AppendTrim(Text::CStringNZ val);
 		void AppendSQLCommand(NN<SQL::SQLCommand> cmd);
 

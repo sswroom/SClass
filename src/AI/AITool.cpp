@@ -2,7 +2,7 @@
 #include "AI/AITool.h"
 #include "Math/Math_C.h"
 
-Bool AI::AITool::GetNumber(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<Double> value)
+Bool AI::AITool::GetNumber(NN<Data::VariObject> input, Text::CStringNZ name, OutParam<Double> value)
 {
 	NN<Data::VariItem> item;
 	if (!input->GetItem(name).SetTo(item))
@@ -41,7 +41,7 @@ Bool AI::AITool::GetNumber(NN<Data::VariObject> input, UnsafeArray<const UTF8Cha
 	return true;
 }
 
-Bool AI::AITool::GetUInt32(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, OutParam<UInt32> value)
+Bool AI::AITool::GetUInt32(NN<Data::VariObject> input, Text::CStringNZ name, OutParam<UInt32> value)
 {
 	Double number;
 	if (!GetNumber(input, name, number) || number < 0 || number > 4294967295.0)
@@ -53,7 +53,7 @@ Bool AI::AITool::GetUInt32(NN<Data::VariObject> input, UnsafeArray<const UTF8Cha
 	return true;
 }
 
-Bool AI::AITool::GetUIntOSInput(NN<Data::VariObject> input, UnsafeArray<const UTF8Char> name, UIntOS defaultValue, OutParam<UIntOS> value)
+Bool AI::AITool::GetUIntOSInput(NN<Data::VariObject> input, Text::CStringNZ name, UIntOS defaultValue, OutParam<UIntOS> value)
 {
 	NN<Data::VariItem> item;
 	if (!input->GetItem(name).SetTo(item))

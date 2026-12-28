@@ -338,23 +338,23 @@ Bool AI::SimpleAIAgent::SetArgs(NN<Data::VariObject> input, NN<Text::JSONObject>
 				names.Clear();
 				return false;
 			}
-			input->SetItemStr(name->v, s);
+			input->SetItemStr(name->ToCString(), s);
 			break;
 		}
 		case Text::JSONType::INT32:
-			input->SetItemI64(name->v, value->GetAsInt64());
+			input->SetItemI64(name->ToCString(), value->GetAsInt64());
 			break;
 		case Text::JSONType::INT64:
-			input->SetItemI64(name->v, value->GetAsInt64());
+			input->SetItemI64(name->ToCString(), value->GetAsInt64());
 			break;
 		case Text::JSONType::Number:
-			input->SetItemF64(name->v, value->GetAsDoubleOrNAN());
+			input->SetItemF64(name->ToCString(), value->GetAsDoubleOrNAN());
 			break;
 		case Text::JSONType::BOOL:
-			input->SetItemBool(name->v, value->GetAsBool());
+			input->SetItemBool(name->ToCString(), value->GetAsBool());
 			break;
 		case Text::JSONType::Null:
-			input->SetItemNull(name->v);
+			input->SetItemNull(name->ToCString());
 			break;
 		case Text::JSONType::Object:
 		case Text::JSONType::Array:
@@ -362,7 +362,7 @@ Bool AI::SimpleAIAgent::SetArgs(NN<Data::VariObject> input, NN<Text::JSONObject>
 			Text::StringBuilderUTF8 sb;
 			value->ToJSONString(sb);
 			NN<Text::String> valueStr = Text::String::New(sb.ToCString());
-			input->SetItemStr(name->v, valueStr);
+			input->SetItemStr(name->ToCString(), valueStr);
 			valueStr->Release();
 			break;
 		}

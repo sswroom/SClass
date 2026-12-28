@@ -5,7 +5,7 @@
 
 void DB::SQLGenerator::AppendColDef(DB::SQLType sqlType, NN<DB::SQLBuilder> sql, NN<DB::ColDef> col, UIntOS pkCount)
 {
-	sql->AppendCol(col->GetColName()->v);
+	sql->AppendCol(col->GetColName()->ToCString());
 	sql->AppendCmdC(CSTR(" "));
 	AppendColType(sqlType, sql, col->GetColType(), col->GetColSize(), col->GetColDP(), col->IsAutoInc(), col->GetNativeType());
 	if (col->IsNotNull())
@@ -900,10 +900,10 @@ Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString s
 	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
-		sql->AppendCol(nns.v);
+		sql->AppendCol(nns);
 		sql->AppendCmdC(CSTR("."));
 	}
-	sql->AppendCol(tableName.v);
+	sql->AppendCol(tableName);
 	sql->AppendCmdC(CSTR(" ("));
 	if (sqlType == DB::SQLType::Access || sqlType == DB::SQLType::MDBTools)
 	{
@@ -949,7 +949,7 @@ Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString s
 				{
 					if (found)
 						sql->AppendCmdC(CSTR(", "));
-					sql->AppendCol(col->GetColName()->v);
+					sql->AppendCol(col->GetColName()->ToCString());
 					found = true;
 				}
 			}
@@ -991,7 +991,7 @@ Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString s
 					if (multiline) sql->AppendCmdC(CSTR("\r\n\t"));
 					sql->AppendCmdC(CSTR("PRIMARY KEY ("));
 				}
-				sql->AppendCol(col->GetColName()->v);
+				sql->AppendCol(col->GetColName()->ToCString());
 				found = true;
 			}
 		}
@@ -1011,7 +1011,7 @@ Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString s
 				if (fk->GetName().SetTo(name))
 				{
 					sql->AppendCmdC(CSTR("CONSTRAINT "));
-					sql->AppendCol(name->v);
+					sql->AppendCol(name->ToCString());
 					sql->AppendCmdC(CSTR(" "));
 				}
 				sql->AppendCmdC(CSTR("FOREIGN KEY ("));
@@ -1024,17 +1024,17 @@ Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString s
 					{
 						if (i > 0)
 							sql->AppendCmdC(CSTR(", "));
-						sql->AppendCol(col->localCol->v);
+						sql->AppendCol(col->localCol->ToCString());
 					}
 					i++;
 				}
 				sql->AppendCmdC(CSTR(") REFERENCES "));
 				if (fk->GetForeignSchema().SetTo(name) && name->leng > 0)
 				{
-					sql->AppendCol(name->v);
+					sql->AppendCol(name->ToCString());
 					sql->AppendCmdC(CSTR("."));
 				}
-				sql->AppendCol(fk->GetForeignTable()->v);
+				sql->AppendCol(fk->GetForeignTable()->ToCString());
 				sql->AppendCmdC(CSTR("("));
 				i = 0;
 				j = fk->GetColCnt();
@@ -1044,7 +1044,7 @@ Bool DB::SQLGenerator::GenCreateTableCmd(NN<DB::SQLBuilder> sql, Text::CString s
 					{
 						if (i > 0)
 							sql->AppendCmdC(CSTR(", "));
-						sql->AppendCol(col->foreignCol->v);
+						sql->AppendCol(col->foreignCol->ToCString());
 					}
 					i++;
 				}
@@ -1089,6 +1089,7 @@ Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, NN<DB::TableDef> tab
 Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schemaName, Text::CStringNZ tableName, Optional<DB::TableDef> tabDef, NN<DB::DBReader> r)
 {
 	UTF8Char tmpBuff[256];
+	UnsafeArray<const UTF8Char> tmpPtr;
 	NN<DB::TableDef> nntabDef;
 	DB::DBUtil::ColType colType;
 	UIntOS i;
@@ -1101,20 +1102,20 @@ Bool DB::SQLGenerator::GenInsertCmd(NN<DB::SQLBuilder> sql, Text::CString schema
 	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
-		sql->AppendCol(nns.v);
+		sql->AppendCol(nns);
 		sql->AppendCmdC(CSTR("."));
 	}
-	sql->AppendCol(tableName.v);
+	sql->AppendCol(tableName);
 	sql->AppendCmdC(CSTR(" ("));
 	j = r->ColCount();
 	i = 1;
-	r->GetName(0, tmpBuff);
-	sql->AppendCol(tmpBuff);
+	tmpPtr = r->GetName(0, tmpBuff).Or(tmpBuff);
+	sql->AppendCol(CSTRP(tmpBuff, tmpPtr));
 	while (i < j)
 	{
-		r->GetName(i, tmpBuff);
+		tmpPtr = r->GetName(i, tmpBuff).Or(tmpBuff);
 		sql->AppendCmdC(CSTR(", "));
-		sql->AppendCol(tmpBuff);
+		sql->AppendCol(CSTRP(tmpBuff, tmpPtr));
 		i++;
 	}
 	if (tabDef.SetTo(nntabDef) && sql->GetSQLType() == DB::SQLType::PostgreSQL)
@@ -1241,7 +1242,7 @@ Bool DB::SQLGenerator::GenCreateDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStrin
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
 	sql->AppendCmdC(CSTR("CREATE DATABASE "));
-	sql->AppendCol(databaseName.v);
+	sql->AppendCol(databaseName);
 	NN<const Collation> nncollation;
 	if (collation.SetTo(nncollation))
 	{
@@ -1261,21 +1262,21 @@ Bool DB::SQLGenerator::GenCreateDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStrin
 Bool DB::SQLGenerator::GenDeleteDatabaseCmd(NN<DB::SQLBuilder> sql, Text::CStringNZ databaseName)
 {
 	sql->AppendCmdC(CSTR("DROP DATABASE "));
-	sql->AppendCol(databaseName.v);
+	sql->AppendCol(databaseName);
 	return true;
 }
 
 Bool DB::SQLGenerator::GenCreateSchemaCmd(NN<DB::SQLBuilder> sql, Text::CStringNZ schemaName)
 {
 	sql->AppendCmdC(CSTR("CREATE SCHEMA "));
-	sql->AppendCol(schemaName.v);
+	sql->AppendCol(schemaName);
 	return true;
 }
 
 Bool DB::SQLGenerator::GenDeleteSchemaCmd(NN<DB::SQLBuilder> sql, Text::CStringNZ schemaName)
 {
 	sql->AppendCmdC(CSTR("DROP SCHEMA "));
-	sql->AppendCol(schemaName.v);
+	sql->AppendCol(schemaName);
 	return true;
 }
 
@@ -1285,10 +1286,10 @@ Bool DB::SQLGenerator::GenDropTableCmd(NN<DB::SQLBuilder> sql, Text::CString sch
 	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
-		sql->AppendCol(nns.v);
+		sql->AppendCol(nns);
 		sql->AppendCmdC(CSTR("."));
 	}
-	sql->AppendCol(tableName.v);
+	sql->AppendCol(tableName);
 	return true;
 }
 
@@ -1298,10 +1299,10 @@ Bool DB::SQLGenerator::GenDeleteTableDataCmd(NN<DB::SQLBuilder> sql, Text::CStri
 	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
-		sql->AppendCol(nns.v);
+		sql->AppendCol(nns);
 		sql->AppendCmdC(CSTR("."));
 	}
-	sql->AppendCol(tableName.v);
+	sql->AppendCol(tableName);
 	return true;
 }
 
@@ -1311,10 +1312,10 @@ Bool DB::SQLGenerator::GenTruncateTableCmd(NN<DB::SQLBuilder> sql, Text::CString
 	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && schemaName.leng > 0 && sql->SupportSchema())
 	{
-		sql->AppendCol(nns.v);
+		sql->AppendCol(nns);
 		sql->AppendCmdC(CSTR("."));
 	}
-	sql->AppendCol(tableName.v);
+	sql->AppendCol(tableName);
 	return true;
 }
 
@@ -1346,7 +1347,7 @@ DB::SQLGenerator::PageStatus DB::SQLGenerator::GenSelectCmdPage(NN<DB::SQLBuilde
 		col = it.Next();
 		if (found)
 			sql->AppendCmdC(CSTR(", "));
-		sql->AppendCol(col->GetColName()->v);
+		sql->AppendCol(col->GetColName()->ToCString());
 		found = true;
 	}
 	sql->AppendCmdC(CSTR(" from "));
@@ -1356,14 +1357,14 @@ DB::SQLGenerator::PageStatus DB::SQLGenerator::GenSelectCmdPage(NN<DB::SQLBuilde
 		Bool hasOrder = false;
 		UIntOS i = 1;
 		UIntOS j = nnpage->GetSortingCount();
-		UnsafeArray<const UTF8Char> sortCol;
+		NN<Text::String> sortCol;
 		if (j > 0)
 		{
 			hasOrder = true;
 			sql->AppendCmdC(CSTR(" order by "));
 			if (nnpage->GetSortColumn(0).SetTo(sortCol))
 			{
-				sql->AppendCol(sortCol);
+				sql->AppendCol(sortCol->ToCString());
 			}
 			if (nnpage->IsSortDesc(0))
 			{
@@ -1374,7 +1375,7 @@ DB::SQLGenerator::PageStatus DB::SQLGenerator::GenSelectCmdPage(NN<DB::SQLBuilde
 				sql->AppendCmdC(CSTR(", "));
 				if (nnpage->GetSortColumn(i).SetTo(sortCol))
 				{
-					sql->AppendCol(sortCol);
+					sql->AppendCol(sortCol->ToCString());
 				}
 				if (nnpage->IsSortDesc(i))
 				{
@@ -1411,7 +1412,7 @@ DB::SQLGenerator::PageStatus DB::SQLGenerator::GenSelectCmdPage(NN<DB::SQLBuilde
 							hasOrder = true;
 							sql->AppendCmdC(CSTR(" order by "));
 						}
-						sql->AppendCol(col->GetColName()->v);
+						sql->AppendCol(col->GetColName()->ToCString());
 					}
 					i++;
 				}
@@ -1446,19 +1447,19 @@ UnsafeArray<UTF8Char> DB::SQLGenerator::GenInsertCmd(UnsafeArray<UTF8Char> sqlst
 	currPtr = Text::StrConcatC(sqlstr, UTF8STRC("insert into "));
 	if (schemaName.SetTo(cstr) && schemaName.leng > 0)
 	{
-		currPtr = DB::DBUtil::SDBColUTF8(currPtr, cstr.v, sqlType);
+		currPtr = DB::DBUtil::SDBCol(currPtr, cstr, sqlType);
 		currPtr = Text::StrConcatC(currPtr, UTF8STRC("."));
 	}
-	currPtr = DB::DBUtil::SDBColUTF8(currPtr, tableName.v, sqlType);
-	r->GetName(0, tmpBuff);
-	currPtr = DB::DBUtil::SDBColUTF8(currPtr, tmpBuff, sqlType);
+	currPtr = DB::DBUtil::SDBCol(currPtr, tableName, sqlType);
+	tmpPtr = r->GetName(0, tmpBuff).Or(tmpBuff);
+	currPtr = DB::DBUtil::SDBCol(currPtr, CSTRP(tmpBuff, tmpPtr), sqlType);
 	j = r->ColCount();
 	i = 1;
 	while (i < j)
 	{
 		currPtr = Text::StrConcatC(currPtr, UTF8STRC(", "));
-		r->GetName(i++, tmpBuff);
-		currPtr = DB::DBUtil::SDBColUTF8(currPtr, tmpBuff, sqlType);
+		tmpPtr = r->GetName(i++, tmpBuff).Or(tmpBuff);
+		currPtr = DB::DBUtil::SDBCol(currPtr, CSTRP(tmpBuff, tmpPtr), sqlType);
 	}
 	currPtr = Text::StrConcatC(currPtr, UTF8STRC(") values ("));
 	if (r->IsNull(0))

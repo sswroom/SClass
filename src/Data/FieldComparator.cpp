@@ -47,7 +47,7 @@ IntOS Data::FieldComparator::Compare(NN<VariObject> a, NN<VariObject> b) const
 	while (it.HasNext())
 	{
 		NN<Text::String> fieldName = it.Next();
-		k = Compare(a->GetItem(fieldName->v), b->GetItem(fieldName->v)) * this->dirs.GetItem(i);
+		k = Compare(a->GetItem(fieldName->ToCString()), b->GetItem(fieldName->ToCString())) * this->dirs.GetItem(i);
 		if (k != 0)
 		{
 			return k;
@@ -77,7 +77,7 @@ Bool Data::FieldComparator::ToOrderClause(NN<Text::StringBuilderUTF8> sb, DB::SQ
 	{
 		if (found)
 			sb->AppendC(UTF8STRC(", "));
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, sqlType);
+		sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), sqlType);
 		sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		if (this->dirs.GetItem(i) == -1)
 		{

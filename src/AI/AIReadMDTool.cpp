@@ -63,7 +63,7 @@ Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 
 	NN<Data::VariItem> actionItem;
 	NN<Text::String> action;
-	if (!input->GetItem(U8STR("action")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(action))
+	if (!input->GetItem(CSTR("action")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(action))
 	{
 		printf("AIReadMDTool: action not specified or invalid\n");
 		return false;
@@ -107,7 +107,7 @@ Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 	{
 		NN<Data::VariItem> keywordItem;
 		NN<Text::String> keyword;
-		if (!input->GetItem(U8STR("keyword")).SetTo(keywordItem) || !keywordItem->GetAsNewString().SetTo(keyword) || keyword->leng == 0)
+		if (!input->GetItem(CSTR("keyword")).SetTo(keywordItem) || !keywordItem->GetAsNewString().SetTo(keyword) || keyword->leng == 0)
 		{
 			printf("AIReadMDTool: keyword is missing or invalid\n");
 			return false;
@@ -210,7 +210,7 @@ Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 
 	NN<Data::VariItem> fileNameItem;
 	NN<Text::String> fileName;
-	if (!input->GetItem(U8STR("fileName")).SetTo(fileNameItem) || !fileNameItem->GetAsNewString().SetTo(fileName))
+	if (!input->GetItem(CSTR("fileName")).SetTo(fileNameItem) || !fileNameItem->GetAsNewString().SetTo(fileName))
 	{
 		printf("AIReadMDTool: fileName is missing or invalid\n");
 		return false;
@@ -234,10 +234,10 @@ Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 
 	UIntOS startLine;
 	UIntOS lineCount;
-	Optional<Data::VariItem> lineCountItem = input->GetItem(U8STR("count"));
+	Optional<Data::VariItem> lineCountItem = input->GetItem(CSTR("count"));
 	Bool hasCount = !lineCountItem.IsNull();
-	if (!GetUIntOSInput(input, U8STR("lineNumber"), 1, startLine) || startLine == 0 ||
-		!GetUIntOSInput(input, U8STR("count"), 0, lineCount) || (hasCount && lineCount == 0))
+	if (!GetUIntOSInput(input, CSTR("lineNumber"), 1, startLine) || startLine == 0 ||
+		!GetUIntOSInput(input, CSTR("count"), 0, lineCount) || (hasCount && lineCount == 0))
 	{
 		printf("AIReadMDTool: invalid lineNumber or count\n");
 		return false;

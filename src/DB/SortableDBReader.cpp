@@ -15,7 +15,7 @@ Optional<Data::VariItem> DB::SortableDBReader::GetItem(UIntOS colIndex)
 	NN<DB::ColDef> col;
 	if (!this->cols.GetItem(colIndex).SetTo(col))
 		return nullptr;
-	return obj->GetItem(col->GetColName()->v);
+	return obj->GetItem(col->GetColName()->ToCString());
 }
 
 DB::SortableDBReader::SortableDBReader(NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)

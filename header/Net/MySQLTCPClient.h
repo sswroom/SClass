@@ -110,7 +110,7 @@ namespace Net
 
 		virtual UIntOS QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names);
 		virtual Optional<DB::DBReader> QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition);
-		Bool ChangeSchema(UnsafeArray<const UTF8Char> schemaName);
+		Bool ChangeSchema(Text::CStringNZ schemaName);
 
 		Bool IsError();
 

@@ -16,7 +16,7 @@ DB::MySQLMaintance::~MySQLMaintance()
 	}
 }
 
-void DB::MySQLMaintance::RepairSchema(UnsafeArray<const UTF8Char> schema, NN<Text::StringBuilderUTF8> sb)
+void DB::MySQLMaintance::RepairSchema(Text::CStringNZ schema, NN<Text::StringBuilderUTF8> sb)
 {
 	Data::ArrayListStringNN tableNames;
 	if (!this->cli->ChangeSchema(schema))
@@ -40,7 +40,7 @@ void DB::MySQLMaintance::RepairTable(NN<Text::String> tableName, NN<Text::String
 {
 	DB::SQLBuilder sql(this->cli->GetSQLType(), this->cli->IsAxisAware(), this->cli->GetTzQhr());
 	sql.AppendCmdC(CSTR("check table "));
-	sql.AppendCol(tableName->v);
+	sql.AppendCol(tableName->ToCString());
 	NN<DB::DBReader> r;
 	if (this->cli->ExecuteReader(sql.ToCString()).SetTo(r))
 	{

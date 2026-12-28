@@ -96,7 +96,7 @@ Bool Text::CSSBuilder::AddBGColorRGBA(UInt32 argb)
 	return true;
 }
 
-Bool Text::CSSBuilder::AddFontFamily(UnsafeArray<const UTF8Char> family)
+Bool Text::CSSBuilder::AddFontFamily(Text::CStringNZ family)
 {
 	if (this->bstate == BS_ROOT) return false;
 	this->AppendStyleName(CSTR("font-family"));
@@ -164,7 +164,7 @@ void Text::CSSBuilder::AppendNewLine()
 	this->sb.AppendC(UTF8STRC("\r\n"));
 }
 
-void Text::CSSBuilder::AppendStyleName(Text::CStringNN name)
+void Text::CSSBuilder::AppendStyleName(Text::CStringNZ name)
 {
 	this->NextEntry();
 	if (this->pm == PM_LINES)

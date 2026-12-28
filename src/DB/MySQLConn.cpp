@@ -228,7 +228,7 @@ IntOS DB::MySQLConn::ExecuteNonQuery(Text::CStringZ sql)
 	}
 }*/
 
-Optional<DB::DBReader> DB::MySQLConn::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::MySQLConn::ExecuteReader(Text::CStringZ sql)
 {
 	if (this->mysql == 0)
 	{
@@ -332,12 +332,12 @@ Optional<DB::DBReader> DB::MySQLConn::QueryTableData(Text::CString schemaName, T
 	sb.AppendC(UTF8STRC("select "));
 	if (columnNames.SetTo(nncolumnName) && (it = nncolumnName->Iterator()).HasNext())
 	{
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, DB::SQLType::MySQL);
+		sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), DB::SQLType::MySQL);
 		sb.AppendP(sbuff, sptr);
 		while (it.HasNext())
 		{
 			sb.AppendUTF8Char(',');
-			sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, DB::SQLType::MySQL);
+			sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), DB::SQLType::MySQL);
 			sb.AppendP(sbuff, sptr);
 		}
 	}
@@ -349,11 +349,11 @@ Optional<DB::DBReader> DB::MySQLConn::QueryTableData(Text::CString schemaName, T
 	Text::CStringZ nns;
 	if (schemaName.SetTo(nns) && nns.leng > 0)
 	{
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, nns.v, DB::SQLType::MySQL);
+		sptr = DB::DBUtil::SDBCol(sbuff, nns, DB::SQLType::MySQL);
 		sb.AppendP(sbuff, sptr);
 		sb.AppendUTF8Char('.');
 	}
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, tableName.v, DB::SQLType::MySQL);
+	sptr = DB::DBUtil::SDBCol(sbuff, tableName, DB::SQLType::MySQL);
 	sb.AppendP(sbuff, sptr);
 	if (condition.SetTo(nncondition))
 	{

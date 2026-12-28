@@ -16,7 +16,7 @@ void Text::StringTool::BuildJSONString(NN<Text::StringBuilderUTF8> sb, Optional<
 	}
 	else
 	{
-		Text::JSText::ToJSTextDQuote(sb, nns->v);
+		Text::JSText::ToJSTextDQuote(sb, nns->ToCString());
 	}
 }
 
@@ -83,19 +83,6 @@ void Text::StringTool::Int32Join(NN<Text::StringBuilderUTF8> sb, NN<const Data::
 		sb->AppendI32(list->GetItem(i));
 		i++;
 	}
-}
-
-Bool Text::StringTool::IsNonASCII(UnsafeArray<const UTF8Char> s)
-{
-	UTF8Char c;
-	while ((c = *s++) != 0)
-	{
-		if (c >= 0x80)
-		{
-			return true;
-		}
-	}
-	return false;
 }
 
 Bool Text::StringTool::IsNonASCII(Text::CStringNZ s)
@@ -232,21 +219,24 @@ Bool Text::StringTool::IsEmailAddress(UnsafeArray<const UTF8Char> s)
 	return true;
 }
 
-Bool Text::StringTool::IsUInteger(UnsafeArray<const UTF8Char> s)
+Bool Text::StringTool::IsUInteger(Text::CStringNZ s)
 {
 	UTF8Char c;
-	while ((c = *s++) != 0)
+	UIntOS len = s.leng;
+	UnsafeArray<const UTF8Char> arr = s.v;
+	while (len-- > 0)
 	{
+		c = *arr++;
 		if (!Text::CharUtil::IsDigit(c))
 			return false;
 	}
 	return true;
 }
 
-Bool Text::StringTool::IsInteger(UnsafeArray<const UTF8Char> s)
+Bool Text::StringTool::IsInteger(Text::CStringNZ s)
 {
-	if (*s == '-')
-		s++;
+	if (s.leng > 0 && s.v[0] == '-')
+		s = s.Substring(1);
 	return IsUInteger(s);
 }
 

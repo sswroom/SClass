@@ -1106,7 +1106,7 @@ Optional<DB::DBReader> DB::ODBCConn::QueryTableData(Text::CString schemaName, Te
 				sb.AppendC(UTF8STRC(","));
 			}
 			found = true;
-			sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, this->sqlType);
+			sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), this->sqlType);
 			sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		}
 	}
@@ -1114,7 +1114,7 @@ Optional<DB::DBReader> DB::ODBCConn::QueryTableData(Text::CString schemaName, Te
 	Text::CStringZ nnschemaName;
 	if (schemaName.SetTo(nnschemaName) && schemaName.leng > 0 && DB::DBUtil::HasSchema(this->sqlType))
 	{
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, nnschemaName.v, this->sqlType);
+		sptr = DB::DBUtil::SDBCol(sbuff, nnschemaName, this->sqlType);
 		sb.AppendP(sbuff, sptr);
 		sb.AppendUTF8Char('.');
 	}

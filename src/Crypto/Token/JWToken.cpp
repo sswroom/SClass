@@ -378,7 +378,7 @@ Optional<Crypto::Token::JWToken> Crypto::Token::JWToken::GenerateRSA(JWSignature
 	{
 		return nullptr;
 	}
-	s = Text::JSText::ToNewJSTextDQuote(keyId.v);
+	s = Text::JSText::ToNewJSTextDQuote(keyId);
 	sbHeader.Append(s);
 	s->Release();
 	sbHeader.Append(CSTR("}"));

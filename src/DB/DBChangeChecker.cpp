@@ -556,7 +556,7 @@ Bool DB::DBChangeChecker::CheckChange()
 							}
 							if (rowData[i].SetTo(s))
 							{
-								if (s->Equals(nullStr.v, nullStr.leng))
+								if (s->Equals(nullStr))
 								{
 									s->Release();
 									rowData[i] = nullptr;
@@ -1226,7 +1226,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 							}
 							if (rowData[i].SetTo(s2))
 							{
-								if (s2->Equals(nullStr.v, nullStr.leng))
+								if (s2->Equals(nullStr))
 								{
 									s2->Release();
 									rowData[i] = nullptr;
@@ -1369,13 +1369,13 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 			{
 				sql.Clear();
 				sql.AppendCmdC(CSTR("insert into "));
-				Text::CStringNN schema;
+				Text::CStringZ schema;
 				if (this->srcSchema.SetTo(schema) && schema.leng > 0 && DB::DBUtil::HasSchema(sqlType))
 				{
-					sql.AppendCol(schema.v);
+					sql.AppendCol(schema);
 					sql.AppendCmdC(CSTR("."));
 				}
-				sql.AppendCol(this->srcTable.v);
+				sql.AppendCol(this->srcTable);
 				sql.AppendCmdC(CSTR(" ("));
 				colFound = false;
 				i = 0;
@@ -1385,7 +1385,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 					{
 						if (colFound) sql.AppendCmdC(CSTR(", "));
 						colFound = true;
-						sql.AppendCol(col->GetColName()->v);
+						sql.AppendCol(col->GetColName()->ToCString());
 					}
 					i++;
 				}
@@ -1399,7 +1399,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 						if (colFound) sql.AppendCmdC(CSTR(", "));
 						colFound = true;
 						ops = r->GetNewStr(this->colInd.GetItem(i));
-						if (ops.SetTo(s) && s->Equals(nullStr.v, nullStr.leng))
+						if (ops.SetTo(s) && s->Equals(nullStr))
 						{
 							sql.AppendNull();
 						}
@@ -1508,13 +1508,13 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 					Bool diff = false;
 					sql.Clear();
 					sql.AppendCmdC(CSTR("update "));
-					Text::CStringNN schema;
+					Text::CStringZ schema;
 					if (this->srcSchema.SetTo(schema) && schema.leng > 0 && DB::DBUtil::HasSchema(sqlType))
 					{
-						sql.AppendCol(schema.v);
+						sql.AppendCol(schema);
 						sql.AppendCmdC(CSTR("."));
 					}
-					sql.AppendCol(this->srcTable.v);
+					sql.AppendCol(this->srcTable);
 					sql.AppendCmdC(CSTR(" set "));
 
 					i = 0;
@@ -1550,7 +1550,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										{
 											diff = true;
 										}
-										sql.AppendCol(col->GetColName()->v);
+										sql.AppendCol(col->GetColName()->ToCString());
 										sql.AppendCmdC(CSTR(" = "));
 										sql.AppendStrOpt(rowData[i]);
 										break;
@@ -1565,7 +1565,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 											{
 												diff = true;
 											}
-											sql.AppendCol(col->GetColName()->v);
+											sql.AppendCol(col->GetColName()->ToCString());
 											sql.AppendCmdC(CSTR(" = "));
 											sql.AppendDate(ts2);
 										}
@@ -1582,7 +1582,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 											{
 												diff = true;
 											}
-											sql.AppendCol(col->GetColName()->v);
+											sql.AppendCol(col->GetColName()->ToCString());
 											sql.AppendCmdC(CSTR(" = "));
 											sql.AppendTS(ts2);
 										}
@@ -1600,7 +1600,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 											{
 												diff = true;
 											}
-											sql.AppendCol(col->GetColName()->v);
+											sql.AppendCol(col->GetColName()->ToCString());
 											sql.AppendCmdC(CSTR(" = "));
 											sql.AppendNDbl(v2);
 										}
@@ -1620,7 +1620,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 											{
 												diff = true;
 											}
-											sql.AppendCol(col->GetColName()->v);
+											sql.AppendCol(col->GetColName()->ToCString());
 											sql.AppendCmdC(CSTR(" = "));
 											sql.AppendInt32(v2);
 										}
@@ -1637,7 +1637,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 											{
 												diff = true;
 											}
-											sql.AppendCol(col->GetColName()->v);
+											sql.AppendCol(col->GetColName()->ToCString());
 											sql.AppendCmdC(CSTR(" = "));
 											sql.AppendInt64(v2);
 										}
@@ -1653,7 +1653,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 											{
 												diff = true;
 											}
-											sql.AppendCol(col->GetColName()->v);
+											sql.AppendCol(col->GetColName()->ToCString());
 											sql.AppendCmdC(CSTR(" = "));
 											sql.AppendBool(v2);
 										}
@@ -1674,7 +1674,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 												{
 													diff = true;
 												}
-												sql.AppendCol(col->GetColName()->v);
+												sql.AppendCol(col->GetColName()->ToCString());
 												sql.AppendCmdC(CSTR(" = "));
 												sql.AppendVector(vec2);
 												vec2.Delete();
@@ -1693,7 +1693,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 											{
 												diff = true;
 											}
-											sql.AppendCol(col->GetColName()->v);
+											sql.AppendCol(col->GetColName()->ToCString());
 											sql.AppendCmdC(CSTR(" = "));
 											sql.AppendBinary(UnsafeArray<const UInt8>(binBuff), binLeng);
 											MemFreeArr(binBuff);
@@ -1723,7 +1723,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 								diff = true;
 							}
 							if (table->GetCol(i).SetTo(col))
-								sql.AppendCol(col->GetColName()->v);
+								sql.AppendCol(col->GetColName()->ToCString());
 							sql.AppendCmdC(CSTR(" = "));
 							sql.AppendNull();
 						}
@@ -1748,7 +1748,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 									{
 										diff = true;
 									}
-									sql.AppendCol(col->GetColName()->v);
+									sql.AppendCol(col->GetColName()->ToCString());
 									sql.AppendCmdC(CSTR(" = "));
 									sql.AppendStrOpt(rowData[i]);
 								}
@@ -1768,7 +1768,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										{
 											diff = true;
 										}
-										sql.AppendCol(col->GetColName()->v);
+										sql.AppendCol(col->GetColName()->ToCString());
 										sql.AppendCmdC(CSTR(" = "));
 										sql.AppendDate(ts2);
 									}
@@ -1789,7 +1789,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										{
 											diff = true;
 										}
-										sql.AppendCol(col->GetColName()->v);
+										sql.AppendCol(col->GetColName()->ToCString());
 										sql.AppendCmdC(CSTR(" = "));
 										sql.AppendTS(ts2);
 									}
@@ -1811,7 +1811,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										{
 											diff = true;
 										}
-										sql.AppendCol(col->GetColName()->v);
+										sql.AppendCol(col->GetColName()->ToCString());
 										sql.AppendCmdC(CSTR(" = "));
 										sql.AppendNDbl(v2);
 									}
@@ -1835,7 +1835,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										{
 											diff = true;
 										}
-										sql.AppendCol(col->GetColName()->v);
+										sql.AppendCol(col->GetColName()->ToCString());
 										sql.AppendCmdC(CSTR(" = "));
 										sql.AppendInt32(v2);
 									}
@@ -1856,7 +1856,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										{
 											diff = true;
 										}
-										sql.AppendCol(col->GetColName()->v);
+										sql.AppendCol(col->GetColName()->ToCString());
 										sql.AppendCmdC(CSTR(" = "));
 										sql.AppendInt64(v2);
 									}
@@ -1876,7 +1876,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										{
 											diff = true;
 										}
-										sql.AppendCol(col->GetColName()->v);
+										sql.AppendCol(col->GetColName()->ToCString());
 										sql.AppendCmdC(CSTR(" = "));
 										sql.AppendBool(v2);
 									}
@@ -1905,7 +1905,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 												{
 													diff = true;
 												}
-												sql.AppendCol(col->GetColName()->v);
+												sql.AppendCol(col->GetColName()->ToCString());
 												sql.AppendCmdC(CSTR(" = "));
 												sql.AppendVector(vec2.Ptr());
 											}
@@ -1936,7 +1936,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 										{
 											diff = true;
 										}
-										sql.AppendCol(col->GetColName()->v);
+										sql.AppendCol(col->GetColName()->ToCString());
 										sql.AppendCmdC(CSTR(" = "));
 										sql.AppendBinary(UnsafeArray<const UInt8>(binBuff2), binLeng2);
 									}	
@@ -1966,7 +1966,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 					{
 						sql.AppendCmdC(CSTR(" where "));
 						if (table->GetCol(keyCol1).SetTo(col))
-							sql.AppendCol(col->GetColName()->v);
+							sql.AppendCol(col->GetColName()->ToCString());
 						sql.AppendCmdC(CSTR(" = "));
 						if (intKey)
 						{
@@ -1980,7 +1980,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 						{
 							sql.AppendCmdC(CSTR(" and "));
 							if (table->GetCol(keyCol2).SetTo(col))
-								sql.AppendCol(col->GetColName()->v);
+								sql.AppendCol(col->GetColName()->ToCString());
 							sql.AppendCmdC(CSTR(" = "));
 							sql.AppendStrOpt(id2);
 						}
@@ -1991,16 +1991,16 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 				{
 					sql.Clear();
 					sql.AppendCmdC(CSTR("delete from "));
-					Text::CStringNN schema;
+					Text::CStringZ schema;
 					if (this->srcSchema.SetTo(schema) && schema.leng > 0 && DB::DBUtil::HasSchema(sqlType))
 					{
-						sql.AppendCol(schema.v);
+						sql.AppendCol(schema);
 						sql.AppendCmdC(CSTR("."));
 					}
-					sql.AppendCol(this->srcTable.v);
+					sql.AppendCol(this->srcTable);
 					sql.AppendCmdC(CSTR(" where "));
 					if (table->GetCol(keyCol1).SetTo(col))
-						sql.AppendCol(col->GetColName()->v);
+						sql.AppendCol(col->GetColName()->ToCString());
 					sql.AppendCmdC(CSTR(" = "));
 					if (intKey)
 					{
@@ -2014,7 +2014,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 					{
 						sql.AppendCmdC(CSTR(" and "));
 						if (table->GetCol(keyCol2).SetTo(col))
-							sql.AppendCol(col->GetColName()->v);
+							sql.AppendCol(col->GetColName()->ToCString());
 						sql.AppendCmdC(CSTR(" = "));
 						sql.AppendStrOpt(id2);
 					}
@@ -2052,13 +2052,13 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 						rowData = csvData.GetItem(k);
 						sql.Clear();
 						sql.AppendCmdC(CSTR("insert into "));
-						Text::CStringNN schema;
+						Text::CStringZ schema;
 						if (this->srcSchema.SetTo(schema) && schema.leng > 0 && DB::DBUtil::HasSchema(sqlType))
 						{
-							sql.AppendCol(schema.v);
+							sql.AppendCol(schema);
 							sql.AppendCmdC(CSTR("."));
 						}
-						sql.AppendCol(this->srcTable.v);
+						sql.AppendCol(this->srcTable);
 						sql.AppendCmdC(CSTR(" ("));
 						colFound = false;
 						i = 0;
@@ -2068,7 +2068,7 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 							{
 								if (colFound) sql.AppendCmdC(CSTR(", "));
 								colFound = true;
-								sql.AppendCol(col->GetColName()->v);
+								sql.AppendCol(col->GetColName()->ToCString());
 							}
 							i++;
 						}

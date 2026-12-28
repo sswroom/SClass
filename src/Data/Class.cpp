@@ -954,9 +954,9 @@ void Data::Class::ToJavaClass(NN<Text::StringBase<UTF8Char>> clsName, UIntOS tab
 	sbCode.AppendC(UTF8STRC("@Entity\r\n"));
 	sbCode.AppendC(UTF8STRC("@Table(name="));
 	Text::JavaText::ToDBName(sbTmp, clsName->v);
-	Text::JSText::ToJSTextDQuote(sbCode, sbTmp.v);
+	Text::JSText::ToJSTextDQuote(sbCode, sbTmp.ToCString());
 	sbCode.AppendC(UTF8STRC(", schema="));
-	Text::JSText::ToJSTextDQuote(sbCode, (const UTF8Char*)"dbo");
+	Text::JSText::ToJSTextDQuote(sbCode, CSTR("dbo"));
 	sbCode.AppendC(UTF8STRC(")\r\n"));
 	sbCode.AppendC(UTF8STRC("public class "));
 	Text::JavaText::ToJavaName(sbCode, clsName->v, true);

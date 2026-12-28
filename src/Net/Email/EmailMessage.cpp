@@ -378,7 +378,7 @@ Bool Net::Email::EmailMessage::SetMessageId(Text::CStringNZ msgId)
 
 void Net::Email::EmailMessage::AddCustomHeader(Text::CStringNZ name, Text::CStringNZ value)
 {
-	if (Text::StringTool::IsNonASCII(value.v))
+	if (Text::StringTool::IsNonASCII(value))
 	{
 		Text::StringBuilderUTF8 sb;
 		this->AppendUTF8Header(sb, value);
@@ -396,7 +396,7 @@ Bool Net::Email::EmailMessage::SetFrom(Text::CString name, Text::CStringNZ addr)
 	Text::CStringZ nnname;
 	if (name.SetTo(nnname) && nnname.leng > 0)
 	{
-		if (Text::StringTool::IsNonASCII(nnname.v))
+		if (Text::StringTool::IsNonASCII(nnname))
 		{
 			this->AppendUTF8Header(sb, nnname);
 		}
@@ -430,7 +430,7 @@ Bool Net::Email::EmailMessage::AddTo(Text::CString name, Text::CStringNZ addr)
 	Text::CStringZ nnname;
 	if (name.SetTo(nnname) && nnname.leng > 0)
 	{
-		if (Text::StringTool::IsNonASCII(nnname.v))
+		if (Text::StringTool::IsNonASCII(nnname))
 		{
 			this->AppendUTF8Header(sb, nnname);
 		}
@@ -489,7 +489,7 @@ Bool Net::Email::EmailMessage::AddCc(Text::CString name, Text::CStringNZ addr)
 	Text::CStringZ nnname;
 	if (name.SetTo(nnname) && nnname.leng > 0)
 	{
-		if (Text::StringTool::IsNonASCII(nnname.v))
+		if (Text::StringTool::IsNonASCII(nnname))
 		{
 			this->AppendUTF8Header(sb, nnname);
 		}

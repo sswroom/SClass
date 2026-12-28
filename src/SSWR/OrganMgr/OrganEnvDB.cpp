@@ -361,7 +361,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetGroupItems(NN<Data::ArrayListNN<OrganGroup
 	Bool found = false;
 	UIntOS retCnt = 0;
 	sql.AppendCmdC(CSTR("select id, group_type, eng_name, chi_name, description, photo_group, photo_species, idKey, flags from "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" where parent_id = "));
 	sql.AppendInt32(grpId);
 	sql.AppendCmdC(CSTR(" and cate_id = "));
@@ -948,7 +948,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetGroupAllSpecies(NN<Data::ArrayListNN<Organ
 	{
 		sql.Clear();
 		sql.AppendCmdC(CSTR("select id from "));
-		sql.AppendCol((const UTF8Char*)"groups");
+		sql.AppendCol(CSTR("groups"));
 		sql.AppendCmdC(CSTR(" where parent_id in ("));
 		i = 0;
 		j = thisId.GetCount();
@@ -1059,7 +1059,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetGroupAllUserFile(NN<Data::ArrayListNN<User
 	{
 		sql.Clear();
 		sql.AppendCmdC(CSTR("select id from "));
-		sql.AppendCol((const UTF8Char*)"groups");
+		sql.AppendCol(CSTR("groups"));
 		sql.AppendCmdC(CSTR(" where parent_id in ("));
 		i = 0;
 		j = thisId.GetCount();
@@ -1206,7 +1206,7 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::GetGroup(Int32 
 	Optional<OrganGroup> foundGroup = nullptr;
 	NN<OrganGroup> group;
 	sql.AppendCmdC(CSTR("select id, group_type, eng_name, chi_name, description, parent_id, photo_group, photo_species, idKey, flags from "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(groupId);
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
@@ -1451,7 +1451,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::DelSpecies(NN<OrganSpecies> sp)
 	Bool succ = true;
 	sql.Clear();
 	sql.AppendCmdC(CSTR("update "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" set photo_group=NULL, photo_species=NULL where photo_species="));
 	sql.AppendInt32(sp->GetSpeciesId());
 	if (db->ExecuteNonQuery(sql.ToCString()) < -1)
@@ -2443,7 +2443,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::SaveGroup(NN<OrganGroup> grp)
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" set group_type="));
 	sql.AppendInt32(grp->GetGroupType());
 	sql.AppendCmdC(CSTR(", eng_name="));
@@ -2469,7 +2469,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetGroupCount(Int32 groupId)
 	DB::SQLBuilder sql(db);
 	NN<DB::DBReader> r;
 	sql.AppendCmdC(CSTR("select count(*) from "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" where parent_id = "));
 	sql.AppendInt32(groupId);
 	sql.AppendCmdC(CSTR(" and cate_id = "));
@@ -2529,7 +2529,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddGroup(NN<OrganGroup> grp, Int32 parGroupId)
 	}
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" (group_type, eng_name, chi_name, description, parent_id, idKey, cate_id, flags) values ("));
 	sql.AppendInt32(grp->GetGroupType());
 	sql.AppendCmdC(CSTR(", "));
@@ -2557,7 +2557,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::DelGroup(Int32 groupId)
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("delete from "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(groupId);
 	sql.AppendCmdC(CSTR(" and cate_id = "));
@@ -2578,7 +2578,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::SetGroupDefSp(NN<OrganGroup> grp, NN<OrganImage
 	if (oldId == -1)
 	{
 		sql.AppendCmdC(CSTR("update "));
-		sql.AppendCol((const UTF8Char*)"groups");
+		sql.AppendCol(CSTR("groups"));
 		sql.AppendCmdC(CSTR(" set photo_group=NULL, photo_species="));
 		sql.AppendInt32(sp->GetSpeciesId());
 		sql.AppendCmdC(CSTR(" where id="));
@@ -2588,7 +2588,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::SetGroupDefSp(NN<OrganGroup> grp, NN<OrganImage
 	else
 	{
 		sql.AppendCmdC(CSTR("update "));
-		sql.AppendCol((const UTF8Char*)"groups");
+		sql.AppendCol(CSTR("groups"));
 		sql.AppendCmdC(CSTR(" set photo_group=NULL, photo_species="));
 		sql.AppendInt32(sp->GetSpeciesId());
 		sql.AppendCmdC(CSTR(" where photo_species="));
@@ -2611,7 +2611,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveGroups(NN<Data::ArrayListNN<OrganGroup>> gr
 	i = 0;
 	j = grpList->GetCount();
 	sql.AppendCmdC(CSTR("update "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" set parent_id="));
 	sql.AppendInt32(destGroup->GetGroupId());
 	sql.AppendCmdC(CSTR(" where id in ("));
@@ -2648,7 +2648,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveSpecies(NN<Data::ArrayListNN<OrganSpecies>>
 	sql.AppendInt32(destGroup->GetGroupId());
 	sql.AppendCmdC(CSTR(" where id in ("));
 	sql2.AppendCmdC(CSTR("update "));
-	sql2.AppendCol((const UTF8Char*)"groups");
+	sql2.AppendCol(CSTR("groups"));
 	sql2.AppendCmdC(CSTR(" set photo_group=NULL, photo_species=NULL where photo_species in ("));
 	found = false;
 	i = 0;
@@ -4398,14 +4398,14 @@ Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Te
 	if (found)
 	{
 		sql.AppendCmdC(CSTR("select id, group_type, eng_name, chi_name, description, parent_id, photo_group, photo_species, idKey, flags from "));
-		sql.AppendCol((const UTF8Char*)"groups");
+		sql.AppendCol(CSTR("groups"));
 		sql.AppendCmdC(CSTR(" where id = "));
 		sql.AppendInt32(*parentId);
 	}
 	else
 	{
 		sql.AppendCmdC(CSTR("select id, group_type, eng_name, chi_name, description, parent_id, photo_group, photo_species, idKey, flags from "));
-		sql.AppendCol((const UTF8Char*)"groups");
+		sql.AppendCol(CSTR("groups"));
 		sql.AppendCmdC(CSTR(" where eng_name like "));
 		sptr = Text::StrConcatC(searchStr.ConcatTo(Text::StrConcatC(sbuff, UTF8STRC("%"))), UTF8STRC("%"));
 		sql.AppendStr(CSTRZP(sbuff, sptr));
@@ -4545,7 +4545,7 @@ NN<Data::FastMapNN<Int32, Data::ArrayListNN<SSWR::OrganMgr::OrganGroup>>> SSWR::
 	DB::SQLBuilder sql(db);
 	Text::StringBuilderUTF8 sb;
 	sql.AppendCmdC(CSTR("select id, group_type, eng_name, chi_name, description, photo_group, photo_species, idKey, parent_id, flags from "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" where cate_id = "));
 	sql.AppendInt32(this->currCate->cateId);
 	sql.AppendCmdC(CSTR(" order by parent_id, eng_name"));

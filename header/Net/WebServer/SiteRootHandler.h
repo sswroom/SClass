@@ -13,10 +13,10 @@ namespace Net
 			UIntOS faviconSize;
 
 		protected:
-			Bool DoRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			Bool DoRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 		public:
-			SiteRootHandler(Text::CStringNN faviconPath);
+			SiteRootHandler(Text::CStringNZ faviconPath);
 			virtual ~SiteRootHandler();
 		};
 	}

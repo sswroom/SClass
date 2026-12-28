@@ -51,7 +51,7 @@ void SSWR::AVIRead::AVIRDBGenEnumForm::Generate()
 				sb.AppendUTF8Char('\t');
 				conv.Convert(this->nameList.GetItemNoCheck(i)->v, outCaseType, sb);
 				sb.Append(CSTR(": "));
-				s = Text::JSText::ToNewJSTextDQuote(this->nameList.GetItemNoCheck(i)->v);
+				s = Text::JSText::ToNewJSTextDQuote(this->nameList.GetItemNoCheck(i)->ToCString());
 				sb.Append(s);
 				s->Release();
 				if (i + 1 < j) sb.AppendUTF8Char(',');

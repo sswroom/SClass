@@ -170,43 +170,41 @@ void DB::SQLBuilder::AppendTableName(NN<DB::TableDef> table)
 	NN<Text::String> name;
 	if (table->GetDatabaseName().SetTo(name))
 	{
-		this->AppendCol(name->v);
+		this->AppendCol(name->ToCString());
 		this->sb.AppendUTF8Char('.');
 	}
 	name = table->GetTableName();
 	UIntOS i = name->IndexOf('.');
 	if (i != INVALID_INDEX)
 	{
-		UnsafeArray<const UTF8Char> catalog = Text::StrCopyNewC(UnsafeArray<const UTF8Char>(name->v), i);
-		this->AppendCol(catalog);
+		this->AppendCol(name->ToCString().Substring(0, i));
 		this->sb.AppendUTF8Char('.');
-		Text::StrDelNew(catalog);
-		this->AppendCol(name->v + i + 1);
+		this->AppendCol(name->ToCString().Substring(i + 1));
 	}
 	else if (table->GetSchemaName().SetTo(name))
 	{
-		this->AppendCol(name->v);
+		this->AppendCol(name->ToCString());
 		this->sb.AppendUTF8Char('.');
-		this->AppendCol(table->GetTableName()->v);
+		this->AppendCol(table->GetTableName()->ToCString());
 	}
 	else
 	{
-		this->AppendCol(table->GetTableName()->v);
+		this->AppendCol(table->GetTableName()->ToCString());
 	}
 }
 
-void DB::SQLBuilder::AppendCol(UnsafeArray<const UTF8Char> val)
+void DB::SQLBuilder::AppendCol(Text::CStringNZ val)
 {
-	this->sb.AllocLeng(DB::DBUtil::SDBColUTF8Leng(val, this->sqlType));
-	this->sb.SetEndPtr(DB::DBUtil::SDBColUTF8(this->sb.GetEndPtr(), val, this->sqlType));
+	this->sb.AllocLeng(DB::DBUtil::SDBColLeng(val, this->sqlType));
+	this->sb.SetEndPtr(DB::DBUtil::SDBCol(this->sb.GetEndPtr(), val, this->sqlType));
 }
 
-void DB::SQLBuilder::AppendCol(const WChar *val)
+void DB::SQLBuilder::AppendCol(UnsafeArray<const WChar> val)
 {
-	UnsafeArray<const UTF8Char> v = Text::StrToUTF8New(val);
-	this->sb.AllocLeng(DB::DBUtil::SDBColUTF8Leng(v, this->sqlType));
-	this->sb.SetEndPtr(DB::DBUtil::SDBColUTF8(this->sb.GetEndPtr(), v, this->sqlType));
-	Text::StrDelNew(v);
+	NN<Text::String> v = Text::String::NewNotNull(val);
+	this->sb.AllocLeng(DB::DBUtil::SDBColLeng(v->ToCString(), this->sqlType));
+	this->sb.SetEndPtr(DB::DBUtil::SDBCol(this->sb.GetEndPtr(), v->ToCString(), this->sqlType));
+	v->Release();
 }
 
 void DB::SQLBuilder::AppendTrim(Text::CStringNZ val)
@@ -237,7 +235,7 @@ void DB::SQLBuilder::AppendSQLCommand(NN<SQL::SQLCommand> cmd)
 					this->sb.AppendUTF8Char(',');
 				}
 				this->sb.AppendUTF8Char(' ');
-				this->AppendCol(col->GetColName()->v);
+				this->AppendCol(col->GetColName()->ToCString());
 				this->sb.AppendUTF8Char(' ');
 				
 				DB::SQLGenerator::AppendColType(this->sqlType, NNTHIS, col->GetColType(), col->GetColSize(), col->GetColDP(), col->IsAutoInc(), col->GetNativeType());
@@ -276,7 +274,7 @@ void DB::SQLBuilder::AppendSQLCommand(NN<SQL::SQLCommand> cmd)
 						{
 							this->sb.AppendUTF8Char(',');
 						}
-						this->AppendCol(col->GetColName()->v);
+						this->AppendCol(col->GetColName()->ToCString());
 						firstKey = false;
 					}
 				}

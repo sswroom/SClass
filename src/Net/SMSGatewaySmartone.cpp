@@ -8,7 +8,7 @@
 
 //#define VERBOSE
 
-Net::SMSGatewaySmartone::SMSGatewaySmartone(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<IO::LogTool> log, Text::CStringNN fqdn, Text::CStringNN accountId, Text::CStringNN password)
+Net::SMSGatewaySmartone::SMSGatewaySmartone(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<IO::LogTool> log, Text::CStringNZ fqdn, Text::CStringNZ accountId, Text::CStringNZ password)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -26,12 +26,12 @@ Net::SMSGatewaySmartone::~SMSGatewaySmartone()
 	this->password->Release();
 }
 
-Bool Net::SMSGatewaySmartone::IsTargetValid(Text::CStringNN targetNum)
+Bool Net::SMSGatewaySmartone::IsTargetValid(Text::CStringNZ targetNum)
 {
-	return targetNum.StartsWith('+') && Text::StringTool::IsUInteger(targetNum.v + 1);
+	return targetNum.StartsWith('+') && Text::StringTool::IsUInteger(targetNum.Substring(1));
 }
 
-Bool Net::SMSGatewaySmartone::SendSMS(Text::CStringNN targetNum, Text::CStringNN msg)
+Bool Net::SMSGatewaySmartone::SendSMS(Text::CStringNZ targetNum, Text::CStringNZ msg)
 {
 	if (!IsTargetValid(targetNum) || msg.leng == 0)
 	{
@@ -115,7 +115,7 @@ Net::SMSGatewaySmartone::RequestStatus Net::SMSGatewaySmartone::GetLastReqError(
 	return this->lastReqError;
 }
 
-Text::CStringNN Net::SMSGatewaySmartone::RequestStatusGetName(RequestStatus val)
+Text::CStringZ Net::SMSGatewaySmartone::RequestStatusGetName(RequestStatus val)
 {
 	switch (val)
 	{

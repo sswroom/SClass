@@ -88,7 +88,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 		}
 		NN<DB::ColDef> col;
 		ptr = Text::StrConcatC(buff, UTF8STRC("desc "));
-		ptr = DB::DBUtil::SDBColUTF8(ptr, tableName.v, DB::SQLType::MySQL);
+		ptr = DB::DBUtil::SDBCol(ptr, tableName, DB::SQLType::MySQL);
 		if (this->ExecuteReader(CSTRZP(buff, ptr)).SetTo(r))
 		{
 			while (r->ReadNext())
@@ -700,7 +700,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 			{
 				sql.Clear();
 				sql.AppendCmdC(CSTR("SELECT f_geometry_column, coord_dimension, srid FROM "));
-				sql.AppendCol(s->v);
+				sql.AppendCol(s->ToCString());
 				sql.AppendCmdC(CSTR(".sde_geometry_columns where f_table_name = "));
 				sql.AppendStr(tableName);
 				sql.AppendCmdC(CSTR(" and f_table_schema = "));
@@ -717,7 +717,7 @@ Optional<DB::TableDef> DB::DBConn::GetTableDef(Text::CString schemaName, Text::C
 			{
 				sql.Clear();
 				sql.AppendCmdC(CSTR("SELECT f_geometry_column, coord_dimension, srid, type FROM "));
-				sql.AppendCol(s->v);
+				sql.AppendCol(s->ToCString());
 				sql.AppendCmdC(CSTR(".geometry_columns where f_table_name = "));
 				sql.AppendStr(tableName);
 				sql.AppendCmdC(CSTR(" and f_table_schema = "));

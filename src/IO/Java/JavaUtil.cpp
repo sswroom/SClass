@@ -154,11 +154,9 @@ void IO::Java::JavaUtil::ConstVal(NN<Text::StringBuilderUTF8> sb, UnsafeArray<UI
 		}
 		else
 		{
-			UnsafeArray<const UTF8Char> s = Text::StrCopyNewC(UnsafeArray<const UInt8>(constVal) + 3, strLen);
-			NN<Text::String> j = Text::JSText::ToNewJSTextDQuote(s);
+			NN<Text::String> j = Text::JSText::ToNewJSTextDQuote(Text::CStringNZ(constVal + 3, strLen));
 			sb->Append(j);
 			j->Release();
-			Text::StrDelNew(s);
 		}
 	}
 }
@@ -297,7 +295,7 @@ UnsafeArray<const UTF8Char> IO::Java::JavaUtil::TypeString(NN<Text::StringBuilde
 				}
 				else if (importList.SetTo(nnimportList))
 				{
-					if (nnimportList->SortedIndexOfC(Text::CStringNN(sptr, sptrLen)) < 0)
+					if (nnimportList->SortedIndexOfC(Text::CStringZ(sptr, sptrLen)) < 0)
 					{
 						nnimportList->SortedInsert(Text::String::New(sptr, sptrLen));
 					}

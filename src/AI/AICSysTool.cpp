@@ -50,7 +50,7 @@ Bool AI::AICSysTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> actionItem;
 	NN<Text::String> action;
-	if (!input->GetItem(U8STR("action")).SetTo(actionItem) ||
+	if (!input->GetItem(CSTR("action")).SetTo(actionItem) ||
 		(actionItem->GetItemType() != Data::VariItem::ItemType::Str && actionItem->GetItemType() != Data::VariItem::ItemType::CStr) ||
 		!actionItem->GetAsNewString().SetTo(action))
 	{
@@ -66,8 +66,8 @@ Bool AI::AICSysTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 	{
 		UInt32 offset = 0;
 		UInt32 count = 20;
-		if ((input->HasItem(U8STR("offset")) && !GetUInt32(input, U8STR("offset"), offset)) ||
-			(input->HasItem(U8STR("count")) && !GetUInt32(input, U8STR("count"), count)) || count == 0 || count > 100)
+		if ((input->HasItem(CSTR("offset")) && !GetUInt32(input, CSTR("offset"), offset)) ||
+			(input->HasItem(CSTR("count")) && !GetUInt32(input, CSTR("count"), count)) || count == 0 || count > 100)
 		{
 			printf("AICSysTool: invalid offset or count\n");
 			return false;
@@ -115,7 +115,7 @@ Bool AI::AICSysTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 	{
 		UInt32 srid;
 		NN<Math::CSys::CoordinateSystem> csys;
-		if (!GetUInt32(input, U8STR("srid"), srid) || !Math::CSys::CoordinateSystemManager::SRCreateCSys(srid).SetTo(csys))
+		if (!GetUInt32(input, CSTR("srid"), srid) || !Math::CSys::CoordinateSystemManager::SRCreateCSys(srid).SetTo(csys))
 		{
 			printf("AICSysTool: invalid or unsupported SRID\n");
 			return false;
@@ -160,8 +160,8 @@ Bool AI::AICSysTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 		UInt32 targetSrid;
 		Double x;
 		Double y;
-		if (!GetUInt32(input, U8STR("sourceSrid"), sourceSrid) || !GetUInt32(input, U8STR("targetSrid"), targetSrid) ||
-			!GetNumber(input, U8STR("x"), x) || !GetNumber(input, U8STR("y"), y))
+		if (!GetUInt32(input, CSTR("sourceSrid"), sourceSrid) || !GetUInt32(input, CSTR("targetSrid"), targetSrid) ||
+			!GetNumber(input, CSTR("x"), x) || !GetNumber(input, CSTR("y"), y))
 		{
 			printf("AICSysTool: invalid conversion parameters\n");
 			return false;

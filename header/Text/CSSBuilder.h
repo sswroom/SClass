@@ -49,7 +49,7 @@ namespace Text
 		Bool AddColorRGB(UInt32 rgb);
 		Bool AddBGColorRGBA(UInt32 argb);
 
-		Bool AddFontFamily(UnsafeArray<const UTF8Char> family);
+		Bool AddFontFamily(Text::CStringNZ family);
 		Bool AddFontSize(Double size, Math::Unit::Distance::DistanceUnit du);
 		Bool AddFontWeight(FontWeight weight);
 
@@ -59,7 +59,7 @@ namespace Text
 
 	private:
 		void AppendNewLine();
-		void AppendStyleName(Text::CStringNN name);
+		void AppendStyleName(Text::CStringNZ name);
 		void AppendDistance(Double size, Math::Unit::Distance::DistanceUnit du);
 		void AppendRGBAColor(UInt32 argb);
 		void NextEntry();

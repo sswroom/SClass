@@ -128,6 +128,7 @@ NN<DB::TableDef> DB::DBReader::GenTableDef(Text::CString schemaName, Text::CStri
 NN<Data::VariObject> DB::DBReader::CreateVariObject()
 {
 	UTF8Char sbuff[256];
+	UnsafeArray<UTF8Char> sptr;
 	UIntOS i;
 	UIntOS j;
 	UIntOS size;
@@ -141,10 +142,10 @@ NN<Data::VariObject> DB::DBReader::CreateVariObject()
 	j = this->ColCount();
 	while (i < j)
 	{
-		this->GetName(i, sbuff);
+		sptr = this->GetName(i, sbuff).Or(sbuff);
 		if (this->IsNull(i))
 		{
-			obj->SetItemNull(sbuff);
+			obj->SetItemNull(CSTRP(sbuff, sptr));
 		}
 		else
 		{
@@ -157,60 +158,60 @@ NN<Data::VariObject> DB::DBReader::CreateVariObject()
 			case DB::DBUtil::CT_VarUTF8Char:
 			case DB::DBUtil::CT_VarUTF16Char:
 			case DB::DBUtil::CT_VarUTF32Char:
-				obj->SetItemStr(sbuff, ops = this->GetNewStr(i));
+				obj->SetItemStr(CSTRP(sbuff, sptr), ops = this->GetNewStr(i));
 				OPTSTR_DEL(ops);
 				break;
 			case DB::DBUtil::CT_DateTimeTZ:
 			case DB::DBUtil::CT_DateTime:
 			case DB::DBUtil::CT_Date:
-				obj->SetItemTS(sbuff, this->GetTimestamp(i));
+				obj->SetItemTS(CSTRP(sbuff, sptr), this->GetTimestamp(i));
 				break;
 			case DB::DBUtil::CT_Double:
 			case DB::DBUtil::CT_Decimal:
-				obj->SetItemF64(sbuff, this->GetDblOrNAN(i));
+				obj->SetItemF64(CSTRP(sbuff, sptr), this->GetDblOrNAN(i));
 				break;
 			case DB::DBUtil::CT_Float:
-				obj->SetItemF32(sbuff, (Single)this->GetDblOrNAN(i));
+				obj->SetItemF32(CSTRP(sbuff, sptr), (Single)this->GetDblOrNAN(i));
 				break;
 			case DB::DBUtil::CT_Bool:
-				obj->SetItemBool(sbuff, this->GetBool(i));
+				obj->SetItemBool(CSTRP(sbuff, sptr), this->GetBool(i));
 				break;
 			case DB::DBUtil::CT_Byte:
-				obj->SetItemU8(sbuff, (UInt8)this->GetInt32(i));
+				obj->SetItemU8(CSTRP(sbuff, sptr), (UInt8)this->GetInt32(i));
 				break;
 			case DB::DBUtil::CT_Int16:
-				obj->SetItemI16(sbuff, (Int16)this->GetInt32(i));
+				obj->SetItemI16(CSTRP(sbuff, sptr), (Int16)this->GetInt32(i));
 				break;
 			case DB::DBUtil::CT_UInt16:
-				obj->SetItemU16(sbuff, (UInt16)this->GetInt32(i));
+				obj->SetItemU16(CSTRP(sbuff, sptr), (UInt16)this->GetInt32(i));
 				break;
 			case DB::DBUtil::CT_Int32:
-				obj->SetItemI32(sbuff, this->GetInt32(i));
+				obj->SetItemI32(CSTRP(sbuff, sptr), this->GetInt32(i));
 				break;
 			case DB::DBUtil::CT_UInt32:
-				obj->SetItemU32(sbuff, (UInt32)this->GetInt32(i));
+				obj->SetItemU32(CSTRP(sbuff, sptr), (UInt32)this->GetInt32(i));
 				break;
 			case DB::DBUtil::CT_Int64:
-				obj->SetItemI64(sbuff, this->GetInt64(i));
+				obj->SetItemI64(CSTRP(sbuff, sptr), this->GetInt64(i));
 				break;
 			case DB::DBUtil::CT_UInt64:
-				obj->SetItemU64(sbuff, (UInt64)this->GetInt64(i));
+				obj->SetItemU64(CSTRP(sbuff, sptr), (UInt64)this->GetInt64(i));
 				break;
 			case DB::DBUtil::CT_Binary:
 				size = this->GetBinarySize(i);
 				binBuff = MemAllocArr(UInt8, size);
 				this->GetBinary(i, binBuff);
-				obj->SetItemByteArray(sbuff, UnsafeArray<const UInt8>(binBuff), size);
+				obj->SetItemByteArray(CSTRP(sbuff, sptr), UnsafeArray<const UInt8>(binBuff), size);
 				MemFreeArr(binBuff);
 				break;
 			case DB::DBUtil::CT_Vector:
-				obj->SetItemVectorDirect(sbuff, this->GetVector(i));
+				obj->SetItemVectorDirect(CSTRP(sbuff, sptr), this->GetVector(i));
 				break;
 			case DB::DBUtil::CT_UUID:
 				{
 					Data::UUID uuid;
 					this->GetUUID(i, uuid);
-					obj->SetItemUUID(sbuff, &uuid);
+					obj->SetItemUUID(CSTRP(sbuff, sptr), &uuid);
 				}
 				break;
 			case DB::DBUtil::CT_Unknown:

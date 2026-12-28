@@ -313,7 +313,7 @@ NN<DB::PageRequest> Net::WebServer::RESTfulHandler::ParsePageReq(NN<Net::WebServ
 				sarr[0].v[j] = 0;
 				desc = Text::StrEqualsICaseC(&sarr[0].v[j + 1], sarr[0].leng - j - 1, UTF8STRC("DESC"));
 			}
-			page->Sort(sarr[0].v, desc);
+			page->Sort(sarr[0].ToCString(), desc);
 			if (i != 2)
 			{
 				break;

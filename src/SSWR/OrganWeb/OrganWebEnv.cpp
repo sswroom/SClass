@@ -401,7 +401,7 @@ void SSWR::OrganWeb::OrganWebEnv::LoadGroups()
 		return;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("select id, group_type, eng_name, chi_name, description, parent_id, photo_group, photo_species, idKey, cate_id, flags from "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	NN<DB::DBReader> r;
 	if (db->ExecuteReader(sql.ToCString()).SetTo(r))
 	{
@@ -3828,7 +3828,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::GroupAdd(NN<Sync::RWMutexUsage> mutUsage, Tex
 		return 0;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("insert into "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" (group_type, eng_name, chi_name, description, parent_id, idKey, cate_id, flags) values ("));
 	sql.AppendInt32(groupTypeId);
 	sql.AppendCmdC(CSTR(", "));
@@ -3892,7 +3892,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::GroupModify(NN<Sync::RWMutexUsage> mutUsage, I
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" set group_type = "));
 	sql.AppendInt32(groupTypeId);
 	sql.AppendCmdC(CSTR(", eng_name = "));
@@ -3942,7 +3942,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::GroupDelete(NN<Sync::RWMutexUsage> mutUsage, I
 
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("delete from "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" where id = "));
 	sql.AppendInt32(id);
 	if (db->ExecuteNonQuery(sql.ToCString()) == 1)
@@ -3981,7 +3981,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::GroupMove(NN<Sync::RWMutexUsage> mutUsage, Int
 		return false;
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" set parent_id = "));
 	sql.AppendInt32(destGroupId);
 	sql.AppendCmdC(CSTR(", cate_id = "));
@@ -4059,7 +4059,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::GroupSetPhotoSpecies(NN<Sync::RWMutexUsage> mu
 
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" set photo_species = "));
 	sql.AppendInt32(photoSpeciesId);
 	sql.AppendCmdC(CSTR(" where id = "));
@@ -4097,7 +4097,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::GroupSetPhotoGroup(NN<Sync::RWMutexUsage> mutU
 
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("update "));
-	sql.AppendCol((const UTF8Char*)"groups");
+	sql.AppendCol(CSTR("groups"));
 	sql.AppendCmdC(CSTR(" set photo_group = "));
 	sql.AppendInt32(photoGroupId);
 	sql.AppendCmdC(CSTR(" where id = "));

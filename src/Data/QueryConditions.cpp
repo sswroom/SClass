@@ -461,7 +461,7 @@ Bool Data::Conditions::NumberField::ToWhereClause(NN<Text::StringBuilderUTF8> sb
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendP(sbuff, sptr);
 	return true;
 }
@@ -469,7 +469,7 @@ Bool Data::Conditions::NumberField::ToWhereClause(NN<Text::StringBuilderUTF8> sb
 Data::Conditions::NumberType Data::Conditions::NumberField::GetNumberType(NN<Data::VariObject> obj) const
 {
 	NN<Data::VariItem> item;
-	if (obj->GetItem(this->fieldName->v).SetTo(item))
+	if (obj->GetItem(this->fieldName->ToCString()).SetTo(item))
 	{
 		return ToNumberType(item);
 	}
@@ -490,7 +490,7 @@ Data::Conditions::NumberType Data::Conditions::NumberField::GetNumberType(NN<Dat
 Bool Data::Conditions::NumberField::EvalInt(NN<Data::VariObject> obj, OutParam<Int64> outVal) const
 {
 	NN<Data::VariItem> item;
-	if (obj->GetItem(this->fieldName->v).SetTo(item))
+	if (obj->GetItem(this->fieldName->ToCString()).SetTo(item))
 	{
 		outVal.Set(item->GetAsI64());
 		return true;
@@ -519,7 +519,7 @@ Bool Data::Conditions::NumberField::EvalInt(NN<Data::ObjectGetter> getter, OutPa
 Bool Data::Conditions::NumberField::EvalDouble(NN<Data::VariObject> obj, OutParam<Double> outVal) const
 {
 	NN<Data::VariItem> item;
-	if (obj->GetItem(this->fieldName->v).SetTo(item))
+	if (obj->GetItem(this->fieldName->ToCString()).SetTo(item))
 	{
 		outVal.Set(item->GetAsF64());
 		return true;
@@ -597,7 +597,7 @@ Bool Data::Conditions::TimeField::ToWhereClause(NN<Text::StringBuilderUTF8> sb, 
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendP(sbuff, sptr);
 	return true;
 }
@@ -605,7 +605,7 @@ Bool Data::Conditions::TimeField::ToWhereClause(NN<Text::StringBuilderUTF8> sb, 
 Data::Timestamp Data::Conditions::TimeField::Eval(NN<Data::VariObject> obj) const
 {
 	NN<Data::VariItem> item;
-	if (obj->GetItem(this->fieldName->v).SetTo(item))
+	if (obj->GetItem(this->fieldName->ToCString()).SetTo(item))
 	{
 		return item->GetAsTimestamp();
 	}
@@ -974,7 +974,7 @@ Bool Data::Conditions::TimeCondition::MonthAffected(Int32 year, UInt8 month) con
 	Data::VariObject obj(Data::VariObject::NameType::Field);
 	while (i-- > 0)
 	{
-		obj.SetItemTS(fieldList.GetItemNoCheck(i)->v, Data::Timestamp::FromDate(Data::Date(year, month, 1), 0));
+		obj.SetItemTS(fieldList.GetItemNoCheck(i)->ToCString(), Data::Timestamp::FromDate(Data::Date(year, month, 1), 0));
 	}
 	Data::Timestamp t1 = this->left->Eval(obj);
 	Data::Timestamp t2 = this->right->Eval(obj);
@@ -1013,7 +1013,7 @@ Bool Data::Conditions::TimeCondition::DayAffected(Int32 year, UInt8 month, UInt8
 	Data::VariObject obj(Data::VariObject::NameType::Field);
 	while (i-- > 0)
 	{
-		obj.SetItemTS(fieldList.GetItemNoCheck(i)->v, Data::Timestamp::FromDate(Data::Date(year, month, day), 0));
+		obj.SetItemTS(fieldList.GetItemNoCheck(i)->ToCString(), Data::Timestamp::FromDate(Data::Date(year, month, day), 0));
 	}
 	Data::Timestamp t1 = this->left->Eval(obj);
 	Data::Timestamp t2 = this->right->Eval(obj);
@@ -1060,7 +1060,7 @@ Data::Conditions::FieldCondition::~FieldCondition()
 Bool Data::Conditions::FieldCondition::Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const
 {
 	NN<Data::VariItem> item;
-	if (!obj->GetItem(this->fieldName->v).SetTo(item))
+	if (!obj->GetItem(this->fieldName->ToCString()).SetTo(item))
 		return false;
 	outVal.Set(this->TestValid(item));
 	return true;
@@ -1121,7 +1121,7 @@ Bool Data::Conditions::TimeBetweenCondition::ToWhereClause(NN<Text::StringBuilde
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	sb->AppendC(UTF8STRC(" between "));
 	sptr = DB::DBUtil::SDBTS(sbuff, this->t1, sqlType, tzQhr);
@@ -1223,7 +1223,7 @@ Bool Data::Conditions::Int32InCondition::ToWhereClause(NN<Text::StringBuilderUTF
 	{
 		UTF8Char sbuff[512];
 		UnsafeArray<UTF8Char> sptr;
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+		sptr = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 		sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		sb->AppendC(UTF8STRC(" in ("));
 		Text::StringTool::Int32Join(sb, this->vals, CSTR(", "));
@@ -1344,7 +1344,7 @@ Bool Data::Conditions::StringInCondition::ToWhereClause(NN<Text::StringBuilderUT
 		UIntOS thisSize;
 		UIntOS i;
 		UIntOS j;
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+		sptr = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 		sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		sb->AppendC(UTF8STRC(" in ("));
 		i = 0;
@@ -1494,7 +1494,7 @@ Bool Data::Conditions::StringNotInCondition::ToWhereClause(NN<Text::StringBuilde
 		UIntOS thisSize;
 		UIntOS i;
 		UIntOS j;
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+		sptr = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 		sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		sb->AppendC(UTF8STRC(" not in ("));
 		i = 0;
@@ -1626,7 +1626,7 @@ Bool Data::Conditions::StringContainsCondition::ToWhereClause(NN<Text::StringBui
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr2;
-	sptr2 = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr2 = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	sb->AppendC(UTF8STRC(" like "));
 	Text::StringBuilderUTF8 sb2;
@@ -1718,7 +1718,7 @@ Bool Data::Conditions::StringEqualsCondition::ToWhereClause(NN<Text::StringBuild
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr2;
-	sptr2 = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr2 = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	sb->AppendC(UTF8STRC(" = "));
 	UIntOS size = DB::DBUtil::SDBStrLeng(this->val->ToCString(), sqlType);
@@ -1806,7 +1806,7 @@ Bool Data::Conditions::StringNotEqualsCondition::ToWhereClause(NN<Text::StringBu
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr2;
-	sptr2 = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr2 = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	sb->AppendC(UTF8STRC(" <> "));
 	UIntOS size = DB::DBUtil::SDBStrLeng(this->val->ToCString(), sqlType);
@@ -1894,7 +1894,7 @@ Bool Data::Conditions::StringLikeCondition::ToWhereClause(NN<Text::StringBuilder
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr2;
-	sptr2 = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr2 = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr2 - sbuff));
 	sb->AppendC(UTF8STRC(" LIKE "));
 	UIntOS size = DB::DBUtil::SDBStrLeng(this->val->ToCString(), sqlType);
@@ -1985,7 +1985,7 @@ Bool Data::Conditions::BooleanCondition::ToWhereClause(NN<Text::StringBuilderUTF
 	}
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	return true;
 }
@@ -2063,7 +2063,7 @@ Bool Data::Conditions::NullCondition::ToWhereClause(NN<Text::StringBuilderUTF8> 
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, this->fieldName->v, sqlType);
+	sptr = DB::DBUtil::SDBCol(sbuff, this->fieldName->ToCString(), sqlType);
 	sb->AppendP(sbuff, sptr);
 	sb->Append(CSTR(" is "));
 	if (this->notNull)
@@ -2080,7 +2080,7 @@ Bool Data::Conditions::NullCondition::CanWhereClause(UIntOS maxDBItem) const
 Bool Data::Conditions::NullCondition::Eval(NN<Data::VariObject> obj, OutParam<Bool> outVal) const
 {
 	NN<Data::VariItem> item;
-	if (obj->GetItem(this->fieldName->v).SetTo(item))
+	if (obj->GetItem(this->fieldName->ToCString()).SetTo(item))
 	{
 		switch (item->GetItemType())
 		{

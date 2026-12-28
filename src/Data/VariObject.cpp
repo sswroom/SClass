@@ -18,7 +18,7 @@ void Data::VariObject::ToString(NN<Text::StringBuilderUTF8> sb) const
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	sb->AppendUTF8Char('{');
-	NN<Data::ArrayListObj<UnsafeArrayOpt<const UTF8Char>>> keys = this->items.GetKeys();
+	NN<Data::ArrayListObj<Optional<Text::String>>> keys = this->items.GetKeys();
 	NN<const Data::ArrayListObj<VariItem*>> values = this->items.GetValues();
 	UIntOS i = 0;
 	UIntOS j = keys->GetCount();
@@ -28,7 +28,7 @@ void Data::VariObject::ToString(NN<Text::StringBuilderUTF8> sb) const
 		{
 			sb->AppendUTF8Char(',');
 		}
-		sptr = Text::JSText::ToJSTextDQuote(sbuff, keys->GetItem(i).Or(U8STR("")));
+		sptr = Text::JSText::ToJSTextDQuote(sbuff, keys->GetItem(i).Or(Text::String::NewEmpty())->ToCString());
 		sb->AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		sb->AppendUTF8Char(':');
 		values->GetItem(i)->ToString(sb);
@@ -42,13 +42,13 @@ NN<Data::Class> Data::VariObject::CreateClass() const
 	NN<Data::Class> cls;
 	IntOS currPos = 0;
 	NEW_CLASSNN(cls, Data::Class(0));
-	NN<Data::ArrayListObj<UnsafeArrayOpt<const UTF8Char>>> keys = this->items.GetKeys();
+	NN<Data::ArrayListObj<Optional<Text::String>>> keys = this->items.GetKeys();
 	NN<const Data::ArrayListObj<VariItem*>> values = this->items.GetValues();
 	UIntOS i = 0;
 	UIntOS j = keys->GetCount();
 	while (i < j)
 	{
-		currPos += (IntOS)cls->AddField(Text::CStringZ::FromPtr(keys->GetItem(i).Or(U8STR(""))), currPos, values->GetItem(i)->GetItemType(), false);
+		currPos += (IntOS)cls->AddField(keys->GetItem(i).Or(Text::String::NewEmpty())->ToCString(), currPos, values->GetItem(i)->GetItemType(), false);
 		i++;
 	}
 	return cls;

@@ -73,7 +73,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	UInt16 port;
 	UInt16 smtpIPort;
 	Net::Email::SMTPConn::ConnType connType;
-	UnsafeArray<UTF8Char> sarr[2];
+	Text::CStringNZ sarr[2];
 	if (!cfg->GetValue(CSTR("SMTPType")).SetTo(smtpType))
 	{
 		cfg.Delete();
@@ -177,12 +177,10 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			sbMsg.AppendC(UTF8STRC("\r\n"));
 			sbMsg.AppendC(UTF8STRC("MySQL Check detail:\r\n"));
 			NEW_CLASSNN(mysql, DB::MySQLMaintance(cli, true));
-			sb.ClearStr();
-			sb.Append(mysqlSchemas);
-			sarr[1] = sb.v;
+			sarr[1] = mysqlSchemas->ToCString();
 			while (true)
 			{
-				i = Text::StrSplit(sarr, 2, sarr[1], ',');
+				i = sarr[1].Split(sarr, 2, ',');
 				mysql->RepairSchema(sarr[0], sbMsg);
 				if (i != 2)
 				{

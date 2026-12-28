@@ -18,9 +18,9 @@ static Bool TestArchive(Text::CStringNN path)
 	layer.Delete();
 	AI::AISession session(CSTR("test"), CSTR(""));
 	Data::VariObject input(Data::VariObject::NameType::Field);
-	input.SetItemStr(U8STR("action"), U8STR("find_point"));
-	input.SetItemF64(U8STR("x"), 835500);
-	input.SetItemF64(U8STR("y"), 819000);
+	input.SetItemStr(CSTR("action"), U8STR("find_point"));
+	input.SetItemF64(CSTR("x"), 835500);
+	input.SetItemF64(CSTR("y"), 819000);
 	NN<Text::String> text;
 	NN<Text::JSONBase> json;
 	NN<Text::JSONArray> matches;
@@ -34,8 +34,8 @@ static Bool TestArchive(Text::CStringNN path)
 	CHECK(json->GetValueArray(CSTR("matches")).SetTo(matches) && matches->GetArrayLength() == 1);
 	CHECK(matches->GetArrayObject(0).SetTo(match) && match->GetValueString(CSTR("sheetNo")).SetTo(text) && text->Equals(UTF8STRC("11-NW-24B")));
 	json->EndUse();
-	input.SetItemStr(U8STR("action"), U8STR("get_boundary"));
-	input.SetItemStr(U8STR("sheetNo"), U8STR("11-nw-24b"));
+	input.SetItemStr(CSTR("action"), U8STR("get_boundary"));
+	input.SetItemStr(CSTR("sheetNo"), U8STR("11-nw-24b"));
 	CHECK(tool.Invoke(input, session) && session.GetDataText().SetTo(text));
 	CHECK(Text::JSONBase::ParseJSON(text->ToCString()).SetTo(json));
 	CHECK(json->GetValueArray(CSTR("matches")).SetTo(matches) && matches->GetArrayLength() == 1);

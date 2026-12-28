@@ -515,9 +515,9 @@ Bool DB::ReadingDBTool::IsDBTool() const
 	return true;
 }
 
-UnsafeArray<UTF8Char> DB::ReadingDBTool::DBColUTF8(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const UTF8Char> colName)
+UnsafeArray<UTF8Char> DB::ReadingDBTool::DBCol(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ colName)
 {
-	return DB::DBUtil::SDBColUTF8(sqlstr, colName, this->sqlType);
+	return DB::DBUtil::SDBCol(sqlstr, colName, this->sqlType);
 }
 
 UnsafeArray<UTF8Char> DB::ReadingDBTool::DBColW(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const WChar> colName)
@@ -941,7 +941,7 @@ Bool DB::ReadingDBTool::ChangeDatabase(Text::CStringNZ databaseName)
 	UTF8Char sbuff[256];
 	if (this->sqlType == DB::SQLType::MSSQL)
 	{
-		UnsafeArray<UTF8Char> sptr = this->DBColUTF8(Text::StrConcatC(sbuff, UTF8STRC("use ")), databaseName.v);
+		UnsafeArray<UTF8Char> sptr = this->DBCol(Text::StrConcatC(sbuff, UTF8STRC("use ")), databaseName);
 		NN<DB::DBReader> r;
 		if (this->ExecuteReader(CSTRZP(sbuff, sptr)).SetTo(r))
 		{
@@ -962,7 +962,7 @@ Bool DB::ReadingDBTool::ChangeDatabase(Text::CStringNZ databaseName)
 	}
 	else if (this->sqlType == DB::SQLType::MySQL)
 	{
-		UnsafeArray<UTF8Char> sptr = this->DBColUTF8(Text::StrConcatC(sbuff, UTF8STRC("use ")), databaseName.v);
+		UnsafeArray<UTF8Char> sptr = this->DBCol(Text::StrConcatC(sbuff, UTF8STRC("use ")), databaseName);
 		NN<DB::DBReader> r;
 		if (this->ExecuteReader(CSTRZP(sbuff, sptr)).SetTo(r))
 		{

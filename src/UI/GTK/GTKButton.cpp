@@ -96,7 +96,7 @@ void UI::GTK::GTKButton::SetFont(Text::CString fontName, Double fontHeightPt, Bo
 	Text::CSSBuilder builder(Text::CSSBuilder::PM_SPACE);
 	builder.NewStyle(CSTR("label"), nullptr);
 	Text::CStringNN nnname;
-	if (fontName.SetTo(nnname)) builder.AddFontFamily(nnname.v);
+	if (fontName.SetTo(nnname)) builder.AddFontFamily(nnname);
 	if (fontHeightPt != 0) builder.AddFontSize(fontHeightPt * this->hdpi / this->ddpi, Math::Unit::Distance::DU_PIXEL);
 	if (isBold) builder.AddFontWeight(Text::CSSBuilder::FONT_WEIGHT_BOLD);
 

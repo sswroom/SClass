@@ -2223,205 +2223,6 @@ UIntOS DB::DBUtil::SDBNullLeng(SQLType sqlType)
 	return 4;
 }
 
-UnsafeArray<UTF8Char> DB::DBUtil::SDBColUTF8(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const UTF8Char> colName, DB::SQLType sqlType)
-{
-	UnsafeArray<UTF8Char> sptr;
-	UTF8Char c;
-	switch (sqlType)
-	{
-	case DB::SQLType::MySQL:
-	case DB::SQLType::MySQLU8MB4:
-		sptr = sqlstr;
-		*sptr++ = '`';
-		while ((c = *colName++) != 0)
-		{
-			if (c == '`')
-			{
-				*sptr++ = '`';
-				*sptr++ = '`';
-			}
-			else
-			{
-				*sptr++ = c;
-			}
-		}
-		*sptr++ = '`';
-		*sptr = 0;
-		return sptr;
-	case DB::SQLType::MSSQL:
-	case DB::SQLType::Access:
-		sptr = sqlstr;
-		*sptr++ = '[';
-		while ((c = *colName++) != 0)
-		{
-			if (c == ']')
-			{
-				*sptr++ = ']';
-				*sptr++ = ']';
-			}
-			else if (c == '.')
-			{
-				*sptr++ = ']';
-				*sptr++ = '.';
-				*sptr++ = '[';
-			}
-			else
-			{
-				*sptr++ = c;
-			}
-		}
-		*sptr++ = ']';
-		*sptr = 0;
-		return sptr;
-	case DB::SQLType::MDBTools:
-		sptr = sqlstr;
-		*sptr++ = '"';
-		while ((c = *colName++) != 0)
-		{
-			if (c == '"')
-			{
-				*sptr++ = '"';
-				*sptr++ = '"';
-			}
-			else
-			{
-				*sptr++ = c;
-			}
-		}
-		*sptr++ = '"';
-		*sptr = 0;
-		return sptr;
-	case DB::SQLType::PostgreSQL:
-		sptr = sqlstr;
-		if (Text::StringTool::IsNonASCII(colName))
-		{
-			UTF32Char c;
-			*sptr++ = 'U';
-			*sptr++ = '&';
-			*sptr++ = '\"';
-			while (true)
-			{
-				colName = Text::StrReadChar(colName, c);
-				if (c == 0)
-					break;
-				else if (c < 0x80)
-					*sptr++ = (UTF8Char)c;
-				else
-				{
-					*sptr++ = '\\';
-					sptr = Text::StrHexVal16(sptr, (UInt16)c);
-				}
-			}
-			*sptr++ = '\"';
-			*sptr = 0;
-		}
-		else
-		{
-			*sptr++ = '\"';
-			sptr = Text::StrConcat(sptr, colName);
-			*sptr++ = '\"';
-			*sptr = 0;
-		}
-		return sptr;
-	case DB::SQLType::SQLite:
-		sptr = sqlstr;
-		*sptr++ = '\"';
-		sptr = Text::StrConcat(sptr, colName);
-		*sptr++ = '\"';
-		*sptr = 0;
-		return sptr;
-	case DB::SQLType::Oracle:
-	case DB::SQLType::Unknown:
-	case DB::SQLType::WBEM:
-	default:
-		return Text::StrConcat(sqlstr, colName);
-	}
-}
-
-UIntOS DB::DBUtil::SDBColUTF8Leng(UnsafeArray<const UTF8Char> colName, DB::SQLType sqlType)
-{
-	UIntOS leng = 0;
-	UTF8Char c;
-	switch (sqlType)
-	{
-	case DB::SQLType::MySQL:
-	case DB::SQLType::MySQLU8MB4:
-		while ((c = *colName++) != 0)
-		{
-			if (c == '`')
-			{
-				leng += 2;
-			}
-			else
-			{
-				leng += 1;
-			}
-		}
-		leng += 2;
-		return leng;
-	case DB::SQLType::MSSQL:
-	case DB::SQLType::Access:
-		while ((c = *colName++) != 0)
-		{
-			if (c == ']')
-			{
-				leng += 2;
-			}
-			else
-			{
-				leng += 1;
-			}
-		}
-		leng += 2;
-		return leng;
-	case DB::SQLType::MDBTools:
-		while ((c = *colName++) != 0)
-		{
-			if (c == '\"')
-			{
-				leng += 2;
-			}
-			else
-			{
-				leng += 1;
-			}
-		}
-		leng += 2;
-		return leng;
-	case DB::SQLType::PostgreSQL:
-		if (Text::StringTool::IsNonASCII(colName))
-		{
-			UTF32Char c;
-			leng += 4;
-			while (true)
-			{
-				colName = Text::StrReadChar(colName, c);
-				if (c == 0)
-					break;
-				else if (c < 0x80)
-					leng++;
-				else
-				{
-					leng += 5;
-				}
-			}
-			return leng;
-		}
-		else
-		{
-			leng += 2;
-			leng += Text::StrCharCnt(colName);
-			return leng;
-		}
-	case DB::SQLType::Oracle:
-	case DB::SQLType::SQLite:
-	case DB::SQLType::Unknown:
-	case DB::SQLType::WBEM:
-	default:
-		return Text::StrCharCnt(colName);
-	}
-}
-
 UnsafeArray<UTF8Char> DB::DBUtil::SDBCol(UnsafeArray<UTF8Char> sqlstr, Text::CStringNZ colName, DB::SQLType sqlType)
 {
 	UnsafeArray<UTF8Char> sptr;
@@ -2631,17 +2432,17 @@ UIntOS DB::DBUtil::SDBColLeng(Text::CStringNZ colName, DB::SQLType sqlType)
 
 UnsafeArray<UTF8Char> DB::DBUtil::SDBColW(UnsafeArray<UTF8Char> sqlstr, UnsafeArray<const WChar> colName, DB::SQLType sqlType)
 {
-	UnsafeArray<const UTF8Char> sptr = Text::StrToUTF8New(colName);
-	UnsafeArray<UTF8Char> ret = SDBColUTF8(sqlstr, sptr, sqlType);
-	Text::StrDelNew(sptr);
+	NN<Text::String> s = Text::String::NewNotNull(colName);
+	UnsafeArray<UTF8Char> ret = SDBCol(sqlstr, s->ToCString(), sqlType);
+	s->Release();
 	return ret;
 }
 
 UIntOS DB::DBUtil::SDBColWLeng(UnsafeArray<const WChar> colName, DB::SQLType sqlType)
 {
-	UnsafeArray<const UTF8Char> sptr = Text::StrToUTF8New(colName);
-	UIntOS ret = SDBColUTF8Leng(sptr, sqlType);
-	Text::StrDelNew(sptr);
+	NN<Text::String> s = Text::String::NewNotNull(colName);
+	UIntOS ret = SDBColLeng(s->ToCString(), sqlType);
+	s->Release();
 	return ret;
 }
 

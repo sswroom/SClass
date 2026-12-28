@@ -4296,9 +4296,7 @@ void IO::Java::JavaClass::AppendCodeField(NN<Text::StringBuilderUTF8> sb, UIntOS
 						{
 							sbValue.AppendC(UTF8STRC(" = "));
 							strLen = ReadMUInt16(&constPoolVal[1]);
-							UnsafeArray<const UTF8Char> s = Text::StrCopyNewC(UnsafeArray<const UInt8>(constPoolVal) + 3, strLen);
-							Text::JSText::ToJSTextDQuote(sbValue, s);
-							Text::StrDelNew(s);
+							Text::JSText::ToJSTextDQuote(sbValue, Text::CStringNZ(constPoolVal + 3, strLen));
 						}
 					}
 					else
@@ -8777,7 +8775,7 @@ void IO::Java::JavaClass::DecompileLDC(UInt16 index, NN<IO::Java::JavaClass::Dec
 		{
 			strLen = ReadMUInt16(&ptr[1]);
 			sb.AppendC(ptr + 3, strLen);
-			env->stacks->Add(Text::JSText::ToNewJSTextDQuote(sb.ToString()));
+			env->stacks->Add(Text::JSText::ToNewJSTextDQuote(sb.ToCString()));
 			env->stackTypes->Add(Text::String::New(UTF8STRC("java.lang.String")));
 		}
 	}

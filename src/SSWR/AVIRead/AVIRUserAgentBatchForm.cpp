@@ -67,7 +67,7 @@ void SSWR::AVIRead::AVIRUserAgentBatchForm::UserAgent2Output(Text::CStringNN use
 	sb.AppendUTF8Char(',');
 	j = sb.GetLength();
 	if (j < 140) sb.AppendChar(' ', 140 - j);
-	NN<Text::String> s = Text::JSText::ToNewJSTextDQuote(ent.userAgent);
+	NN<Text::String> s = Text::JSText::ToNewJSTextDQuote(Text::CStringZ::FromPtr(ent.userAgent));
 	sb.AppendC(UTF8STRC("UTF8STRC("));
 	sb.Append(s);
 	s->Release();

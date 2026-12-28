@@ -1431,12 +1431,12 @@ void Data::VariItem::ToString(NN<Text::StringBuilderUTF8> sb) const
 			sb->AppendC(UTF8STRC("false"));
 		break;
 	case ItemType::Str:
-		s = Text::JSText::ToNewJSTextDQuote(UnsafeArray<const UTF8Char>(this->val.str->v));
+		s = Text::JSText::ToNewJSTextDQuote(Text::CStringZ(this->val.str->v, this->val.str->leng));
 		sb->Append(s);
 		s->Release();
 		return;
 	case ItemType::CStr:
-		s = Text::JSText::ToNewJSTextDQuote(UnsafeArray<const UTF8Char>(this->val.cstr.v));
+		s = Text::JSText::ToNewJSTextDQuote(Text::CStringZ(this->val.cstr.v, this->val.cstr.leng));
 		sb->Append(s);
 		s->Release();
 		return;

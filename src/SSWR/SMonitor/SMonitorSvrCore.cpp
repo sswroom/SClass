@@ -1699,13 +1699,13 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceRecvReading(NN<DeviceInfo> dev, Int6
 				{
 					sptr = Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("reading")), i + 1);
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendCol(sbuff);
+					sql.AppendCol(CSTRZP(sbuff, sptr));
 					sql.AppendCmdC(CSTR(" = "));
 					sql.AppendDbl(readings[i].reading);
 
 					sptr = Text::StrConcatC(sptr, UTF8STRC("Status"));
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendCol(sbuff);
+					sql.AppendCol(CSTRZP(sbuff, sptr));
 					sql.AppendCmdC(CSTR(" = "));
 					sql.AppendInt64(ReadLInt64(readings[i].status));
 				}

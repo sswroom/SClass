@@ -36,14 +36,14 @@ namespace Net
 		NN<Text::String> password;
 		RequestStatus lastReqError;
 	public:
-		SMSGatewaySmartone(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<IO::LogTool> log, Text::CStringNN fqdn, Text::CStringNN accountId, Text::CStringNN password);
+		SMSGatewaySmartone(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<IO::LogTool> log, Text::CStringNZ fqdn, Text::CStringNZ accountId, Text::CStringNZ password);
 		virtual ~SMSGatewaySmartone();
 
-		virtual Bool IsTargetValid(Text::CStringNN targetNum);
-		virtual Bool SendSMS(Text::CStringNN targetNum, Text::CStringNN msg);
+		virtual Bool IsTargetValid(Text::CStringNZ targetNum);
+		virtual Bool SendSMS(Text::CStringNZ targetNum, Text::CStringNZ msg);
 
 		RequestStatus GetLastReqError() const;
-		static Text::CStringNN RequestStatusGetName(RequestStatus status);
+		static Text::CStringZ RequestStatusGetName(RequestStatus status);
 	};
 }
 #endif

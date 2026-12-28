@@ -180,11 +180,11 @@ SSWR::ServerMonitor::ServerMonitorCore::ServerMonitorCore() : checkThread(CheckT
 					db->ExecuteNonQuery(sql.ToCString());
 					sql.Clear();
 					sql.AppendCmdC(CSTR("insert into webuser ("));
-					sql.AppendCol(U8STR("username"));
+					sql.AppendCol(CSTR("username"));
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendCol(U8STR("password"));
+					sql.AppendCol(CSTR("password"));
 					sql.AppendCmdC(CSTR(", "));
-					sql.AppendCol(U8STR("role"));
+					sql.AppendCol(CSTR("role"));
 					sql.AppendCmdC(CSTR(") values ("));
 					sql.AppendStr(CSTR("admin"));
 					sql.AppendCmdC(CSTR(", "));
@@ -405,17 +405,17 @@ Optional<SSWR::ServerMonitor::ServerInfo> SSWR::ServerMonitor::ServerMonitorCore
 		}
 		DB::SQLBuilder sql(db->GetSQLType(), db->IsAxisAware(), db->GetTzQhr());
 		sql.AppendCmdC(CSTR("insert into servers ("));
-		sql.AppendCol(U8STR("id"));;
+		sql.AppendCol(CSTR("id"));;
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendCol(U8STR("name"));;
+		sql.AppendCol(CSTR("name"));;
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendCol(U8STR("serverType"));;
+		sql.AppendCol(CSTR("serverType"));;
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendCol(U8STR("target"));;
+		sql.AppendCol(CSTR("target"));;
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendCol(U8STR("intervalMS"));;
+		sql.AppendCol(CSTR("intervalMS"));;
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendCol(U8STR("timeoutMS"));;
+		sql.AppendCol(CSTR("timeoutMS"));;
 		sql.AppendCmdC(CSTR(") values ("));
 		sql.AppendInt32(serverInfo->id);
 		sql.AppendCmdC(CSTR(", "));
@@ -493,13 +493,13 @@ Optional<SSWR::ServerMonitor::AlertInfo> SSWR::ServerMonitor::ServerMonitorCore:
 		}
 		DB::SQLBuilder sql(db->GetSQLType(), db->IsAxisAware(), db->GetTzQhr());
 		sql.AppendCmdC(CSTR("insert into alerts ("));
-		sql.AppendCol(U8STR("id"));;
+		sql.AppendCol(CSTR("id"));;
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendCol(U8STR("type"));;
+		sql.AppendCol(CSTR("type"));;
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendCol(U8STR("settings"));;
+		sql.AppendCol(CSTR("settings"));;
 		sql.AppendCmdC(CSTR(", "));
-		sql.AppendCol(U8STR("targets"));;
+		sql.AppendCol(CSTR("targets"));;
 		sql.AppendCmdC(CSTR(") values ("));
 		sql.AppendInt32(alertInfo->id);
 		sql.AppendCmdC(CSTR(", "));

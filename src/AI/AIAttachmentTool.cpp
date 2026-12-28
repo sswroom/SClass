@@ -18,7 +18,7 @@ AI::AIAttachmentTool::~AIAttachmentTool()
 	OPTSTR_DEL(this->path);
 }
 
-Text::CStringNN AI::AIAttachmentTool::GetName() const
+Text::CStringZ AI::AIAttachmentTool::GetName() const
 {
 	return CSTR("manage_attachments");
 }
@@ -48,7 +48,7 @@ Bool AI::AIAttachmentTool::Invoke(NN<Data::VariObject> input, NN<AISession> sess
 {
 	NN<Data::VariItem> item;
 	NN<Text::String> action;
-	if (!input->GetItem(U8STR("action")).SetTo(item) || !item->GetAsNewString().SetTo(action))
+	if (!input->GetItem(CSTR("action")).SetTo(item) || !item->GetAsNewString().SetTo(action))
 	{
 		session->SetDataText(CSTR("Missing or invalid action."));
 		return true;
@@ -83,12 +83,12 @@ Bool AI::AIAttachmentTool::Invoke(NN<Data::VariObject> input, NN<AISession> sess
 	}
 	UIntOS index;
 	NN<Text::String> attachment;
-	if (!input->GetItem(U8STR("index")).SetTo(item) ||
+	if (!input->GetItem(CSTR("index")).SetTo(item) ||
 		(item->GetItemType() != Data::VariItem::ItemType::I64 && item->GetItemType() != Data::VariItem::ItemType::I32 &&
 		item->GetItemType() != Data::VariItem::ItemType::U64 && item->GetItemType() != Data::VariItem::ItemType::U32 &&
 		item->GetItemType() != Data::VariItem::ItemType::I16 && item->GetItemType() != Data::VariItem::ItemType::U16 &&
 		item->GetItemType() != Data::VariItem::ItemType::I8 && item->GetItemType() != Data::VariItem::ItemType::U8) ||
-		!GetUIntOSInput(input, U8STR("index"), 0, index) ||
+		!GetUIntOSInput(input, CSTR("index"), 0, index) ||
 		!session->GetAttachment(index).SetTo(attachment))
 	{
 		session->SetDataText(CSTR("Invalid attachment index; list attachments first."));

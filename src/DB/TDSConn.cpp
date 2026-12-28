@@ -1198,7 +1198,7 @@ Optional<DB::DBReader> DB::TDSConn::QueryTableData(Text::CString schemaName, Tex
 		{
 			if (found)
 				sb.AppendC(UTF8STRC(","));
-			sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, this->sqlType);
+			sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), this->sqlType);
 			sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 			found = true;
 		}
@@ -1207,11 +1207,11 @@ Optional<DB::DBReader> DB::TDSConn::QueryTableData(Text::CString schemaName, Tex
 	Text::CStringZ nnschemaName;
 	if (schemaName.SetTo(nnschemaName) && schemaName.leng > 0 && DB::DBUtil::HasSchema(this->sqlType))
 	{
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, nnschemaName.v, this->sqlType);
+		sptr = DB::DBUtil::SDBCol(sbuff, nnschemaName, this->sqlType);
 		sb.AppendP(sbuff, sptr);
 		sb.AppendUTF8Char('.');
 	}
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, tableName.v, this->sqlType);
+	sptr = DB::DBUtil::SDBCol(sbuff, tableName, this->sqlType);
 	sb.AppendP(sbuff, sptr);
 	NN<Data::QueryConditions> nncondition;
 	if (condition.SetTo(nncondition))

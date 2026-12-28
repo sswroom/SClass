@@ -9,16 +9,16 @@ namespace Text
 	{
 	public:
 		static UnsafeArray<UTF8Char> ToJSText(UnsafeArray<UTF8Char> buff, Text::CStringNZ s);
-		static UnsafeArray<UTF8Char> ToJSTextDQuote(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> s);
-		static void ToJSTextDQuote(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> s);
+		static UnsafeArray<UTF8Char> ToJSTextDQuote(UnsafeArray<UTF8Char> buff, Text::CStringNZ s);
+		static void ToJSTextDQuote(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ s);
 		static UnsafeArray<WChar> ToJSTextW(UnsafeArray<WChar> buff, UnsafeArray<const WChar> s);
 		static UnsafeArray<WChar> ToJSTextDQuoteW(UnsafeArray<WChar> buff, UnsafeArray<const WChar> s);
 		static NN<Text::String> ToNewJSText(Optional<Text::String> s);
 		static NN<Text::String> ToNewJSText(NN<Text::String> s);
 		static NN<Text::String> ToNewJSText(Text::CStringOptNZ s);
 		static NN<Text::String> ToNewJSText(Text::CStringNZ s);
-		static NN<Text::String> ToNewJSTextDQuote(UnsafeArrayOpt<const UTF8Char> s);
-		static NN<Text::String> ToNewJSTextDQuote(UnsafeArray<const UTF8Char> s);
+		static NN<Text::String> ToNewJSTextDQuote(Text::CStringOptNZ s);
+		static NN<Text::String> ToNewJSTextDQuote(Text::CStringNZ s);
 		static UnsafeArray<const WChar> ToNewJSTextW(UnsafeArrayOpt<const WChar> s);
 		static UnsafeArray<const WChar> ToNewJSTextDQuoteW(UnsafeArrayOpt<const WChar> s);
 		static Optional<Text::String> FromNewJSText(UnsafeArray<const UTF8Char> s);

@@ -1084,7 +1084,7 @@ Optional<DB::DBReader> DB::PostgreSQLConn::QueryTableData(Text::CString schemaNa
 		{
 			if (found)
 				sb.AppendUTF8Char(',');
-			sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, DB::SQLType::PostgreSQL);
+			sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), DB::SQLType::PostgreSQL);
 			sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 			found = true;
 		}
@@ -1093,11 +1093,11 @@ Optional<DB::DBReader> DB::PostgreSQLConn::QueryTableData(Text::CString schemaNa
 	Text::CStringZ nnschemaName;
 	if (schemaName.SetTo(nnschemaName) && nnschemaName.leng > 0)
 	{
-		sptr = DB::DBUtil::SDBColUTF8(sbuff, nnschemaName.v, DB::SQLType::PostgreSQL);
+		sptr = DB::DBUtil::SDBCol(sbuff, nnschemaName, DB::SQLType::PostgreSQL);
 		sb.AppendP(sbuff, sptr);
 		sb.AppendUTF8Char('.');
 	}
-	sptr = DB::DBUtil::SDBColUTF8(sbuff, tableName.v, DB::SQLType::PostgreSQL);
+	sptr = DB::DBUtil::SDBCol(sbuff, tableName, DB::SQLType::PostgreSQL);
 	sb.AppendP(sbuff, sptr);
 	NN<Data::QueryConditions> nncondition;
 	if (condition.SetTo(nncondition))

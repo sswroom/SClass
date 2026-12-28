@@ -54,12 +54,15 @@ UnsafeArray<UTF8Char> Text::JSText::ToJSText(UnsafeArray<UTF8Char> buff, Text::C
 	return buff;
 }
 
-UnsafeArray<UTF8Char> Text::JSText::ToJSTextDQuote(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> s)
+UnsafeArray<UTF8Char> Text::JSText::ToJSTextDQuote(UnsafeArray<UTF8Char> buff, Text::CStringNZ s)
 {
+	UnsafeArray<const UTF8Char> sptr = s.v;
+	UIntOS len = s.leng;
 	UTF8Char c;
 	*buff++ = '\"';
-	while ((c = *s++) != 0)
+	while (len-- > 0)
 	{
+		c = *sptr++;
 		switch (c)
 		{
 		case '\"':
@@ -101,15 +104,18 @@ UnsafeArray<UTF8Char> Text::JSText::ToJSTextDQuote(UnsafeArray<UTF8Char> buff, U
 	return buff;
 }
 
-void Text::JSText::ToJSTextDQuote(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> s)
+void Text::JSText::ToJSTextDQuote(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ s)
 {
 	UTF8Char c;
 	UTF8Char buff[256];
 	UnsafeArray<UTF8Char> sptr;
 	sb->AppendUTF8Char('\"');
 	sptr = buff;
-	while ((c = *s++) != 0)
+	UnsafeArray<const UTF8Char> srcPtr = s.v;
+	UIntOS len = s.leng;
+	while (len-- > 0)
 	{
+		c = *srcPtr++;
 		switch (c)
 		{
 		case '\"':
@@ -274,9 +280,9 @@ NN<Text::String> Text::JSText::ToNewJSText(Text::CStringNZ srcPtr)
 	return retS;
 }
 
-NN<Text::String> Text::JSText::ToNewJSTextDQuote(UnsafeArrayOpt<const UTF8Char> s)
+NN<Text::String> Text::JSText::ToNewJSTextDQuote(Text::CStringOptNZ s)
 {
-	UnsafeArray<const UTF8Char> nns;
+	Text::CStringNZ nns;
 	if (!s.SetTo(nns))
 	{
 		return Text::String::New(UTF8STRC("null"));
@@ -284,15 +290,16 @@ NN<Text::String> Text::JSText::ToNewJSTextDQuote(UnsafeArrayOpt<const UTF8Char> 
 	return ToNewJSTextDQuote(nns);
 }
 
-NN<Text::String> Text::JSText::ToNewJSTextDQuote(UnsafeArray<const UTF8Char> s)
+NN<Text::String> Text::JSText::ToNewJSTextDQuote(Text::CStringNZ s)
 {
-	UnsafeArray<const UTF8Char> srcPtr;
+	UnsafeArray<const UTF8Char> srcPtr = s.v;
+	UIntOS len = s.leng;
 	UTF8Char c;
 	UIntOS chCnt;
-	srcPtr = s;
 	chCnt = 2;
-	while ((c = *srcPtr++) != 0)
+	while (len-- > 0)
 	{
+		c = *srcPtr++;
 		switch(c)
 		{
 		case '\"':

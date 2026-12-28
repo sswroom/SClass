@@ -11,18 +11,18 @@
 #include "Math/Geometry/Polyline.h"
 #include "SSWR/AVIRead/AVIRDBVerifyGeometryForm.h"
 
-static void AppendGeometryFunction(NN<DB::SQLBuilder> sql, NN<Text::String> geometry, Bool mysql, Text::CStringNN mysqlName, Text::CStringNN mssqlName)
+static void AppendGeometryFunction(NN<DB::SQLBuilder> sql, NN<Text::String> geometry, Bool mysql, Text::CStringNZ mysqlName, Text::CStringNZ mssqlName)
 {
 	if (mysql)
 	{
 		sql->AppendCmdC(mysqlName);
 		sql->AppendCmdC(CSTR("("));
-		sql->AppendCol(geometry->v);
+		sql->AppendCol(geometry->ToCString());
 		sql->AppendCmdC(CSTR(")"));
 	}
 	else
 	{
-		sql->AppendCol(geometry->v);
+		sql->AppendCol(geometry->ToCString());
 		sql->AppendCmdC(CSTR("."));
 		sql->AppendCmdC(mssqlName);
 		sql->AppendCmdC(CSTR("()"));
@@ -149,7 +149,7 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::Verify()
 			"else diff / reference * 100 end as percentage from (select "));
 		if (objectId->leng > 0)
 		{
-			sql.AppendCol(objectId->v);
+			sql.AppendCol(objectId->ToCString());
 			sql.AppendCmdC(CSTR("::text"));
 		}
 		else
@@ -157,14 +157,14 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::Verify()
 			sql.AppendCmdC(CSTR("null::text"));
 		}
 		sql.AppendCmdC(CSTR(" as object_id, st_dimension("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(") as dim, case when st_dimension("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(") = 1 then "));
 		if (colFlags & 1)
 		{
 			sql.AppendCmdC(CSTR("st_length("));
-			sql.AppendCol(geometry->v);
+			sql.AppendCol(geometry->ToCString());
 			sql.AppendCmdC(CSTR(") - \"Shape_Length\"::double precision"));
 		}
 		else
@@ -172,12 +172,12 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::Verify()
 			sql.AppendCmdC(CSTR("null::double precision"));
 		}
 		sql.AppendCmdC(CSTR(" when st_dimension("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(") = 2 then "));
 		if (colFlags & 2)
 		{
 			sql.AppendCmdC(CSTR("st_area(st_curvetoline("));
-			sql.AppendCol(geometry->v);
+			sql.AppendCol(geometry->ToCString());
 			sql.AppendCmdC(CSTR(", 0.001, 2)) - \"Shape_Area\"::double precision"));
 		}
 		else
@@ -185,29 +185,29 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::Verify()
 			sql.AppendCmdC(CSTR("null::double precision"));
 		}
 		sql.AppendCmdC(CSTR(" end as diff, case when st_dimension("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(") = 1 then "));
 		sql.AppendCmdC((colFlags & 1) ? CSTR("\"Shape_Length\"::double precision") : CSTR("null::double precision"));
 		sql.AppendCmdC(CSTR(" when st_dimension("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(") = 2 then "));
 		sql.AppendCmdC((colFlags & 2) ? CSTR("\"Shape_Area\"::double precision") : CSTR("null::double precision"));
 		sql.AppendCmdC(CSTR(" end as reference, st_isvalid(case when st_dimension("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(") = 2 and st_hasarc("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(") then st_curvetoline("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(", 0.001, 2) else "));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(" end) as valid, st_npoints("));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(") as npoints from only "));
-		sql.AppendCol(this->schema->v);
+		sql.AppendCol(this->schema->ToCString());
 		sql.AppendCmdC(CSTR("."));
-		sql.AppendCol(table->v);
+		sql.AppendCol(table->ToCString());
 		sql.AppendCmdC(CSTR(" where "));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(" is not null) measurements) percentages "
 			"where not valid or (dim in (1, 2) and (diff is null or percentage is null or abs(percentage) > "));
 		sql.AppendStr(percentageText.ToCString());
@@ -346,7 +346,7 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, 
 		if (objectId->leng > 0)
 		{
 			sql.AppendCmdC(CSTR("cast("));
-			sql.AppendCol(objectId->v);
+			sql.AppendCol(objectId->ToCString());
 			sql.AppendCmdC(mysql ? CSTR(" as char)") : CSTR(" as nvarchar(255))"));
 		}
 		else
@@ -371,7 +371,7 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, 
 		if (length->leng > 0)
 		{
 			sql.AppendCmdC(CSTR("cast("));
-			sql.AppendCol(length->v);
+			sql.AppendCol(length->ToCString());
 			sql.AppendCmdC(mysql ? CSTR(" as double)") : CSTR(" as float)"));
 		}
 		else
@@ -382,7 +382,7 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, 
 		if (area->leng > 0)
 		{
 			sql.AppendCmdC(CSTR("cast("));
-			sql.AppendCol(area->v);
+			sql.AppendCol(area->ToCString());
 			sql.AppendCmdC(mysql ? CSTR(" as double)") : CSTR(" as float)"));
 		}
 		else
@@ -393,9 +393,9 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, 
 		if (mysql)
 		{
 			sql.AppendCmdC(CSTR("case when GeometryType("));
-			sql.AppendCol(geometry->v);
+			sql.AppendCol(geometry->ToCString());
 			sql.AppendCmdC(CSTR(")='LINESTRING' then ST_NumPoints("));
-			sql.AppendCol(geometry->v);
+			sql.AppendCol(geometry->ToCString());
 			sql.AppendCmdC(CSTR(") end"));
 		}
 		else
@@ -403,12 +403,12 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, 
 		sql.AppendCmdC(CSTR(" as npoints from "));
 		if (this->schema->leng > 0)
 		{
-			sql.AppendCol(this->schema->v);
+			sql.AppendCol(this->schema->ToCString());
 			sql.AppendCmdC(CSTR("."));
 		}
-		sql.AppendCol(table->v);
+		sql.AppendCol(table->ToCString());
 		sql.AppendCmdC(CSTR(" where "));
-		sql.AppendCol(geometry->v);
+		sql.AppendCol(geometry->ToCString());
 		sql.AppendCmdC(CSTR(" is not null) raw_measurements) measurements) percentages "
 			"where valid=0 or (dim in (1,2) and (diff is null or percentage is null or abs(percentage)>cast("));
 		sql.AppendStr(percentageText);

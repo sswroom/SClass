@@ -30,7 +30,7 @@ Bool Exporter::HEIFExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char> n
 	return false;
 }
 
-Bool Exporter::HEIFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::HEIFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	return false;
 }
