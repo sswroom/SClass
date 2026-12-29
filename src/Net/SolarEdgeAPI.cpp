@@ -10,7 +10,7 @@
 
 #define API_LINK CSTR("https://monitoringapi.solaredge.com")
 
-void Net::SolarEdgeAPI::BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNN path)
+void Net::SolarEdgeAPI::BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ path)
 {
 	sb->Append(API_LINK);
 	sb->Append(path);
@@ -18,7 +18,7 @@ void Net::SolarEdgeAPI::BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNN
 	sb->Append(this->apikey);
 }
 
-Optional<Text::JSONBase> Net::SolarEdgeAPI::GetJSON(Text::CStringNN url)
+Optional<Text::JSONBase> Net::SolarEdgeAPI::GetJSON(Text::CStringZ url)
 {
 #if defined(VERBOSE)
 	printf("SolarEdgeAPI requesting: %s\r\n", url.v);
@@ -37,7 +37,7 @@ Optional<Text::JSONBase> Net::SolarEdgeAPI::GetJSON(Text::CStringNN url)
 	return Text::JSONBase::ParseJSON(sb.ToCString());
 }
 
-Net::SolarEdgeAPI::SolarEdgeAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN apikey)
+Net::SolarEdgeAPI::SolarEdgeAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ apikey)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -339,7 +339,7 @@ void Net::SolarEdgeAPI::AppendFormDate(NN<Text::StringBuilderUTF8> sb, Data::Tim
 	sb->AppendP(sbuff, sptr);
 }
 
-Text::CStringNN Net::SolarEdgeAPI::TimeUnitGetName(TimeUnit timeUnit)
+Text::CStringZ Net::SolarEdgeAPI::TimeUnitGetName(TimeUnit timeUnit)
 {
 	switch (timeUnit)
 	{

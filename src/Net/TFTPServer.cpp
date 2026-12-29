@@ -362,7 +362,7 @@ void Net::TFTPServer::ReleaseSess(NN<SessionInfo> sess)
 	MemFreeNN(sess);
 }
 
-Net::TFTPServer::TFTPServer(NN<Net::SocketFactory> sockf, UInt16 port, NN<IO::LogTool> log, Text::CStringNN path)
+Net::TFTPServer::TFTPServer(NN<Net::SocketFactory> sockf, UInt16 port, NN<IO::LogTool> log, Text::CStringNZ path)
 {
 	this->log = log;
 	this->svr = nullptr;

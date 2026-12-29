@@ -26,7 +26,7 @@ void SSWR::AVIRead::AVIRWellFormatForm::AddFilters(NN<IO::FileSelector> selector
 	selector->AddFilter(CSTR("*.svg"), CSTR("SVG File"));
 }
 
-Bool SSWR::AVIRead::AVIRWellFormatForm::ParseFile(Text::CStringNN fileName, NN<Text::StringBuilderUTF8> output)
+Bool SSWR::AVIRead::AVIRWellFormatForm::ParseFile(Text::CStringNZ fileName, NN<Text::StringBuilderUTF8> output)
 {
 	Bool succ = false;
 	UInt64 fileLen;
@@ -138,7 +138,7 @@ void __stdcall SSWR::AVIRead::AVIRWellFormatForm::OnFileDrop(AnyType userObj, Da
 {
 	NN<SSWR::AVIRead::AVIRWellFormatForm> me = userObj.GetNN<SSWR::AVIRead::AVIRWellFormatForm>();
 	me->txtFile->SetText(files[0]->ToCString());
-	Text::CStringNN fileName = files[0]->ToCString();
+	Text::CStringZ fileName = files[0]->ToCString();
 	if (fileName.EndsWithICase(UTF8STRC(".json")) || fileName.EndsWithICase(UTF8STRC(".geojson")))
 	{
 		me->cboType->SetSelectedIndex(1);

@@ -152,7 +152,7 @@ namespace SSWR
 			void UpdateFilter();
 			void RunSQLFile(NN<DB::ReadingDBTool> db, NN<Text::String> fileName);
 
-			Optional<Data::Class> CreateTableClass(Text::CString schemaName, Text::CStringNN tableName);
+			Optional<Data::Class> CreateTableClass(Text::CString schemaName, Text::CStringNZ tableName);
 			void CopyTableCreate(DB::SQLType sqlType, Bool axisAware);
 			void ExportTableData(DB::SQLType sqlType, Bool axisAware);
 			void ExportTableCSV();

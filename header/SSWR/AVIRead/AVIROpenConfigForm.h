@@ -29,7 +29,7 @@ namespace SSWR
 			static void __stdcall OnOKClicked(AnyType userObj);
 			static void __stdcall OnCancelClicked(AnyType userObj);
 			static void __stdcall FileHandler(AnyType userObj, Data::DataArray<NN<Text::String>> files);
-			Bool SetFile(Text::CStringNN fileName);
+			Bool SetFile(Text::CStringZ fileName);
 		public:
 			AVIROpenConfigForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIROpenConfigForm();

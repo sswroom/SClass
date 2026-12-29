@@ -187,12 +187,12 @@ Text::Cpp::CppEnv::~CppEnv()
 	OPTSTR_DEL(this->baseFile);
 }
 
-void Text::Cpp::CppEnv::AddIncludePath(Text::CStringNN includePath)
+void Text::Cpp::CppEnv::AddIncludePath(Text::CStringNZ includePath)
 {
 	this->includePaths.Add(Text::String::New(includePath));
 }
 
-UnsafeArrayOpt<UTF8Char> Text::Cpp::CppEnv::GetIncludeFilePath(UnsafeArray<UTF8Char> buff, Text::CStringNN includeFile, Text::String *sourceFile)
+UnsafeArrayOpt<UTF8Char> Text::Cpp::CppEnv::GetIncludeFilePath(UnsafeArray<UTF8Char> buff, Text::CStringNZ includeFile, Text::String *sourceFile)
 {
 	UnsafeArray<UTF8Char> sptr;
 	UnsafeArray<UTF8Char> sptr2;

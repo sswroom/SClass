@@ -41,7 +41,7 @@ namespace Map
 		void LoadXML(Version version);
 		void LoadXMLFeatureType(NN<Text::XMLReader> reader);
 	public:
-		WebFeatureService(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNN wfsURL, Version version);
+		WebFeatureService(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNZ wfsURL, Version version);
 		virtual ~WebFeatureService();
 
 		Bool IsError() const;

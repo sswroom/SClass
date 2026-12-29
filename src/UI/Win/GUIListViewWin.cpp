@@ -121,7 +121,7 @@ Bool UI::GUIListView::AddColumn(NN<Text::String> columnName, Double colWidth)
 	return ret;
 }
 
-Bool UI::GUIListView::AddColumn(Text::CStringNN columnName, Double colWidth)
+Bool UI::GUIListView::AddColumn(Text::CStringZ columnName, Double colWidth)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(columnName.v);
 	Bool ret = this->AddColumn(wptr, colWidth);
@@ -187,7 +187,7 @@ UIntOS UI::GUIListView::AddItem(NN<Text::String> itemText, AnyType itemObj)
 	return strLen;
 }
 
-UIntOS UI::GUIListView::AddItem(Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::GUIListView::AddItem(Text::CStringZ itemText, AnyType itemObj)
 {
 	UIntOS strLen = Text::StrUTF8_WCharCnt(itemText.v);
 	UnsafeArray<WChar> ws = MemAllocArr(WChar, strLen + 1);
@@ -216,7 +216,7 @@ UIntOS UI::GUIListView::AddItem(UnsafeArray<const WChar> itemText, AnyType itemO
 	return (UIntOS)SendMessage((HWND)this->hwnd.OrNull(), LVM_INSERTITEMW, 0, (LPARAM)&item);
 }
 
-UIntOS UI::GUIListView::AddItem(Text::CStringNN itemText, AnyType itemObj, UIntOS imageIndex)
+UIntOS UI::GUIListView::AddItem(Text::CStringZ itemText, AnyType itemObj, UIntOS imageIndex)
 {
 	LVITEMW item;
 	item.iItem = (Int32)GetCount();
@@ -246,7 +246,7 @@ Bool UI::GUIListView::SetSubItem(UIntOS index, UIntOS subIndex, NN<Text::String>
 	return ret;
 }
 
-Bool UI::GUIListView::SetSubItem(UIntOS index, UIntOS subIndex, Text::CStringNN text)
+Bool UI::GUIListView::SetSubItem(UIntOS index, UIntOS subIndex, Text::CStringZ text)
 {
 	UnsafeArray<const WChar> ws;
 	UnsafeArrayOpt<const WChar> optws = nullptr;
@@ -303,7 +303,7 @@ Bool UI::GUIListView::GetSubItem(UIntOS index, UIntOS subIndex, NN<Text::StringB
 	return ret;
 }
 
-UIntOS UI::GUIListView::InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::GUIListView::InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj)
 {
 	LVITEMW item;
 	item.iItem = (Int32)index;
@@ -508,7 +508,7 @@ void UI::GUIListView::EndUpdate()
 	this->SetVisible(true);
 }
 
-Text::CStringNN UI::GUIListView::GetObjectClass() const
+Text::CStringZ UI::GUIListView::GetObjectClass() const
 {
 	return CSTR("ListView");
 }

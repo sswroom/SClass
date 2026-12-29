@@ -19,7 +19,7 @@
 #include "UI/GUIFileDialog.h"
 #define LATSCALE 200000
 
-Text::CStringNN SSWR::SHPConv::SHPConvMainForm::typeName[] = {
+Text::CStringZ SSWR::SHPConv::SHPConvMainForm::typeName[] = {
 	CSTR("Null Shape"),
 	CSTR("Point"),
 	CSTR(""),
@@ -244,7 +244,7 @@ void __stdcall SSWR::SHPConv::SHPConvMainForm::OnFile(AnyType userObj, Data::Dat
 	me->txtBlkScale->SetText(CSTRZP(sbuff, sptr));
 }
 
-Int32 SSWR::SHPConv::SHPConvMainForm::GroupConvert(Text::CStringNN sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, UIntOS groupCol, Optional<Data::ArrayListArr<const UTF8Char>> outNames, NN<Data::ArrayListNative<UInt32>> dbCols2)
+Int32 SSWR::SHPConv::SHPConvMainForm::GroupConvert(Text::CStringNZ sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, UIntOS groupCol, Optional<Data::ArrayListArr<const UTF8Char>> outNames, NN<Data::ArrayListNative<UInt32>> dbCols2)
 {
 	UIntOS i;
 	IntOS si;
@@ -313,7 +313,7 @@ Int32 SSWR::SHPConv::SHPConvMainForm::GroupConvert(Text::CStringNN sourceFile, T
 	return shpType;
 }
 
-Int32 SSWR::SHPConv::SHPConvMainForm::ConvertShp(Text::CStringNN sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, NN<Data::ArrayListNative<UInt32>> dbCols2)
+Int32 SSWR::SHPConv::SHPConvMainForm::ConvertShp(Text::CStringNZ sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, NN<Data::ArrayListNative<UInt32>> dbCols2)
 {
 	Text::StringBuilderUTF8 sb;
 	UInt8 buff[259];
@@ -1116,7 +1116,7 @@ Int32 SSWR::SHPConv::SHPConvMainForm::ConvertShp(Text::CStringNN sourceFile, Tex
 	return shpType;
 }
 
-Int32 SSWR::SHPConv::SHPConvMainForm::LoadShape(Text::CStringNN fileName, Bool updateTxt)
+Int32 SSWR::SHPConv::SHPConvMainForm::LoadShape(Text::CStringZ fileName, Bool updateTxt)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -1228,7 +1228,7 @@ void SSWR::SHPConv::SHPConvMainForm::ClearFilter()
 	this->globalFilters.DeleteAll();
 }
 
-void SSWR::SHPConv::SHPConvMainForm::ParseLabelStr(Text::CStringNN labelStr, NN<Data::ArrayListArr<const UTF8Char>> dbCols, NN<Data::ArrayListNative<UInt32>> dbCols2)
+void SSWR::SHPConv::SHPConvMainForm::ParseLabelStr(Text::CStringNZ labelStr, NN<Data::ArrayListArr<const UTF8Char>> dbCols, NN<Data::ArrayListNative<UInt32>> dbCols2)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(labelStr);
@@ -1553,7 +1553,7 @@ void SSWR::SHPConv::SHPConvMainForm::OnMonitorChanged()
 	this->SetDPI(this->monMgr->GetMonitorHDPI(this->GetHMonitor()), this->monMgr->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-void SSWR::SHPConv::SHPConvMainForm::ProgressStart(Text::CStringNN name, UInt64 count)
+void SSWR::SHPConv::SHPConvMainForm::ProgressStart(Text::CStringZ name, UInt64 count)
 {
 	this->progressName = name;
 	this->totalVal = count;
@@ -1563,7 +1563,7 @@ void SSWR::SHPConv::SHPConvMainForm::ProgressUpdate(UInt64 currCount, UInt64 new
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr = sbuff;
-	Text::CStringNN progressName;
+	Text::CStringZ progressName;
 	if (this->progressName.SetTo(progressName) && progressName.leng)
 	{
 		sptr = progressName.ConcatTo(sptr);

@@ -46,7 +46,7 @@ namespace SSWR
 			static void __stdcall OnTimerTick(AnyType userObj);
 			static void __stdcall OnPackListChanged(AnyType userObj);
 			static void __stdcall OnPackItemChanged(AnyType userObj);
-			Bool OpenFile(Text::CStringNN fileName);
+			Bool OpenFile(Text::CStringZ fileName);
 		public:
 			AVIRFileAnalyseForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRFileAnalyseForm();

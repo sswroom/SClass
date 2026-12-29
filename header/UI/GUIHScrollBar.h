@@ -26,7 +26,7 @@ namespace UI
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam) = 0;
 		virtual void UpdatePos(Bool redraw) = 0;
 		
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		void EventPosChanged(UIntOS newPos);
 		void HandlePosChanged(PosChgEvent hdlr, AnyType userObj);
 	};

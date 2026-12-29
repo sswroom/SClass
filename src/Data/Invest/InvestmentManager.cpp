@@ -158,7 +158,7 @@ void Data::Invest::InvestmentManager::AddTradeEntry(NN<TradeEntry> ent)
 	return;
 }
 
-Data::Invest::InvestmentManager::InvestmentManager(Text::CStringNN path)
+Data::Invest::InvestmentManager::InvestmentManager(Text::CStringNZ path)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(path);
@@ -1515,7 +1515,7 @@ Data::Timestamp Data::Invest::InvestmentManager::GetFirstTradeTime() const
 	return Data::Timestamp::Now();
 }
 
-Text::CStringNN Data::Invest::InvestmentManager::TradeTypeGetName(TradeType type)
+Text::CStringZ Data::Invest::InvestmentManager::TradeTypeGetName(TradeType type)
 {
 	switch (type)
 	{

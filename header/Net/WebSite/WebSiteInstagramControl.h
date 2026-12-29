@@ -38,7 +38,7 @@ namespace Net
 			Optional<Text::EncodingFactory> encFact;
 			Optional<Text::String> userAgent;
 
-			Optional<Text::JSONBase> ParsePageJSON(Text::CStringNN url);
+			Optional<Text::JSONBase> ParsePageJSON(Text::CStringNZ url);
 		public:
 			WebSiteInstagramControl(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent);
 			~WebSiteInstagramControl();

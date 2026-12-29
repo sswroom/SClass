@@ -9,7 +9,7 @@ UI::GUITrackBar::~GUITrackBar()
 {
 }
 
-Text::CStringNN UI::GUITrackBar::GetObjectClass() const
+Text::CStringZ UI::GUITrackBar::GetObjectClass() const
 {
 	return CSTR("TrackBar");
 }

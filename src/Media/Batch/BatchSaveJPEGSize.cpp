@@ -20,7 +20,7 @@ Media::Batch::BatchSaveJPEGSize::~BatchSaveJPEGSize()
 {
 }
 
-void Media::Batch::BatchSaveJPEGSize::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN targetId)
+void Media::Batch::BatchSaveJPEGSize::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ targetId)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

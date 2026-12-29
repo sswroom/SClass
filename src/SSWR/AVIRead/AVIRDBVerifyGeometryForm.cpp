@@ -267,7 +267,7 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::Verify()
 	objectIds.FreeAll();
 }
 
-void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, Text::CStringNN percentageText)
+void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyOtherSQL(NN<DB::DBConn> db, Text::CStringNZ percentageText)
 {
 	Bool mysql = db->GetSQLType() == DB::SQLType::MySQL;
 	DB::SQLBuilder sql(db->GetSQLType(), db->IsAxisAware(), db->GetTzQhr());
@@ -703,7 +703,7 @@ void SSWR::AVIRead::AVIRDBVerifyGeometryForm::VerifyFile(Double percentage)
 	tables.FreeAll();
 }
 
-void SSWR::AVIRead::AVIRDBVerifyGeometryForm::ShowDBError(Text::CStringNN context)
+void SSWR::AVIRead::AVIRDBVerifyGeometryForm::ShowDBError(Text::CStringNZ context)
 {
 	Text::StringBuilderUTF8 msg;
 	msg.Append(context);

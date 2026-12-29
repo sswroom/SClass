@@ -22,7 +22,7 @@ Net::AddressRange::AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen
 		else
 		{
 			Text::StrConcatC(sbuff, addr, i);
-			if (!Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringNN(sbuff, i)))
+			if (!Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringZ(sbuff, i)))
 			{
 				this->aType = AT_ERROR;
 			}
@@ -60,7 +60,7 @@ Net::AddressRange::AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen
 		else
 		{
 			Text::StrConcatC(sbuff, addr, i);
-			if (!Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringNN(sbuff, i)))
+			if (!Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringZ(sbuff, i)))
 			{
 				this->aType = AT_ERROR;
 			}
@@ -89,7 +89,7 @@ Net::AddressRange::AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen
 		}
 		return;
 	}
-	if (Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringNN(addr, addrLen)))
+	if (Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringNZ(addr, addrLen)))
 	{
 		if (this->addr1.addrType == Net::AddrType::IPv4)
 		{

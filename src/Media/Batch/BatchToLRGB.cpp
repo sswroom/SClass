@@ -22,7 +22,7 @@ void Media::Batch::BatchToLRGB::SetHandler(Optional<Media::Batch::BatchHandler> 
 	this->hdlr = hdlr;
 }
 
-void Media::Batch::BatchToLRGB::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN subId)
+void Media::Batch::BatchToLRGB::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ subId)
 {
 	UIntOS i;
 	UIntOS j;

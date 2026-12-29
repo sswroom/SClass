@@ -93,7 +93,7 @@ UnsafeArrayOpt<const UTF8Char> UI::GTK::GTKDropData::GetName(UIntOS index)
 
 Bool UI::GTK::GTKDropData::GetDataText(UnsafeArray<const UTF8Char> name, NN<Text::StringBuilderUTF8> sb)
 {
-	IntOS fmt = this->targetMap.Get(Text::CStringNN::FromPtr(name));
+	IntOS fmt = this->targetMap.Get(Text::CStringZ::FromPtr(name));
 	if (fmt == 0)
 		return false;
 	NN<Text::String> txt;

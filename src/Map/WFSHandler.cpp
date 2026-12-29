@@ -7,7 +7,7 @@
 #include "Text/XML.h"
 #include "Text/TextBinEnc/FormEncoding.h"
 
-Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	NN<Text::String> s;
 	NN<GISFeature> feature;
@@ -4618,7 +4618,7 @@ Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> r
 	}
 }
 
-Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	Optional<Text::String> typeName;
 	NN<Text::String> nntypeName;
@@ -4735,7 +4735,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 			i++;
 		}
 		sb.Append(CSTR("</xsd:schema>"));
-		Text::CStringNN mime;
+		Text::CStringZ mime;
 		resp->AddDefHeaders(req);
 		svc->AddRespHeaders(req, resp);
 		if (version.Equals(CSTR("1.0.0")))
@@ -4847,7 +4847,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 			i++;
 		}
 		sb.Append(CSTR("</xsd:schema>\r\n"));
-		Text::CStringNN mime;
+		Text::CStringZ mime;
 		resp->AddDefHeaders(req);
 		svc->AddRespHeaders(req, resp);
 		if (version.Equals(CSTR("1.0.0")))
@@ -4869,7 +4869,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 	return false;
 }
 
-Bool Map::WFSHandler::GetFeature(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool Map::WFSHandler::GetFeature(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	Optional<Text::String> typeName;
 	Optional<Text::String> featureID;
@@ -4913,55 +4913,55 @@ Bool Map::WFSHandler::GetFeature(NN<Net::WebServer::WebRequest> req, NN<Net::Web
 	return succ;
 }
 
-Bool __stdcall Map::WFSHandler::GetGmlObject(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::GetGmlObject(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::GetPropertyValue(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::GetPropertyValue(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::ListStoredQueries(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::ListStoredQueries(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::DescribeStoredQueries(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::DescribeStoredQueries(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::CreateStoredQuery(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::CreateStoredQuery(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::DropStoredQuery(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::DropStoredQuery(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::LockFeature(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::LockFeature(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::GetFeatureWithLock(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::GetFeatureWithLock(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::Transaction(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringNN version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::Transaction(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<WFSHandler> me, Text::CStringZ version, NN<Data::FastStringMapNN<GISFeature>> features, NN<GISWebService> svc)
 {
 	return false;
 }
 
-Bool __stdcall Map::WFSHandler::ServiceExceptionReport(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN exceptionCode, Text::CString locator, Text::CStringNN exceptionMessage, NN<GISWebService> svc)
+Bool __stdcall Map::WFSHandler::ServiceExceptionReport(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ exceptionCode, Text::CString locator, Text::CStringNZ exceptionMessage, NN<GISWebService> svc)
 {
 	NN<Text::String> s;
-	Text::CStringNN nnlocator;
+	Text::CStringZ nnlocator;
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"));
 	sb.Append(CSTR("<ServiceExceptionReport\r\n"));
@@ -5107,7 +5107,7 @@ Map::WFSHandler::~WFSHandler()
 
 Bool Map::WFSHandler::DoWFS(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<Data::FastStringMapNN<WFSHandler::GISFeature>> features, NN<GISWebService> svc)
 {
-	Text::CStringNN version;
+	Text::CStringZ version;
 	NN<Text::String> request;
 	version = Text::String::ToCStringOr(req->GetQueryValue(CSTR("version")), CSTR("null"));
 	if (!req->GetQueryValue(CSTR("request")).SetTo(request))

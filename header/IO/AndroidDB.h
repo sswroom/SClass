@@ -21,7 +21,7 @@ namespace IO
 		static AndroidInfo androids[];
 
 	public:
-		static Optional<const AndroidInfo> GetAndroidInfo(Text::CStringNN androidId);
+		static Optional<const AndroidInfo> GetAndroidInfo(Text::CStringNZ androidId);
 	};
 }
 #endif

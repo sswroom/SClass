@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "SSWR/AVIRead/AVIRTableMsgForm.h"
 
-SSWR::AVIRead::AVIRTableMsgForm::AVIRTableMsgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringNN title, UIntOS colCnt, UnsafeArray<UnsafeArray<const UTF8Char>> colNames) : UI::GUIForm(parent, 800, 600, ui)
+SSWR::AVIRead::AVIRTableMsgForm::AVIRTableMsgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringZ title, UIntOS colCnt, UnsafeArray<UnsafeArray<const UTF8Char>> colNames) : UI::GUIForm(parent, 800, 600, ui)
 {
 	this->SetText(title);
 	this->SetFont(nullptr, 8.25, false);
@@ -17,7 +17,7 @@ SSWR::AVIRead::AVIRTableMsgForm::AVIRTableMsgForm(Optional<UI::GUIClientControl>
 	UIntOS i = 0;
 	while (i < this->colCnt)
 	{
-		this->lvTable->AddColumn(Text::CStringNN::FromPtr(colNames[i]), 200);
+		this->lvTable->AddColumn(Text::CStringZ::FromPtr(colNames[i]), 200);
 		i++;
 	}
 }
@@ -36,10 +36,10 @@ void SSWR::AVIRead::AVIRTableMsgForm::AddRow(UnsafeArray<UnsafeArray<const UTF8C
 	UIntOS k;
 	UIntOS i = 1;
 	UIntOS j = this->colCnt;
-	k = this->lvTable->AddItem(Text::CStringNN::FromPtr(row[0]), 0);
+	k = this->lvTable->AddItem(Text::CStringZ::FromPtr(row[0]), 0);
 	while (i < j)
 	{
-		this->lvTable->SetSubItem(k, i, Text::CStringNN::FromPtr(row[i]));
+		this->lvTable->SetSubItem(k, i, Text::CStringZ::FromPtr(row[i]));
 		i++;
 	}
 }

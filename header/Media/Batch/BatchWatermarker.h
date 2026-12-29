@@ -25,7 +25,7 @@ namespace Media
 			void SetWatermark(Text::CString watermark);
 			void SetHandler(Optional<Media::Batch::BatchHandler> hdlr);
 		private:
-			virtual void ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN subId);
+			virtual void ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ subId);
 		};
 	}
 }

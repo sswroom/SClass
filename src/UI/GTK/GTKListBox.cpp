@@ -119,7 +119,7 @@ UIntOS UI::GTK::GTKListBox::AddItem(NN<Text::String> itemText, AnyType itemObj)
 	return ret;
 }
 
-UIntOS UI::GTK::GTKListBox::AddItem(Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::GTK::GTKListBox::AddItem(Text::CStringZ itemText, AnyType itemObj)
 {
 	NN<ItemData> item = MemAllocNN(ItemData);
 	item->row = GTK_LIST_BOX_ROW(gtk_list_box_row_new());
@@ -177,7 +177,7 @@ UIntOS UI::GTK::GTKListBox::InsertItem(UIntOS index, NN<Text::String> itemText, 
 	return (UIntOS)i;
 }
 
-UIntOS UI::GTK::GTKListBox::InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::GTK::GTKListBox::InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj)
 {
 	NN<ItemData> item = MemAllocNN(ItemData);
 	item->row = GTK_LIST_BOX_ROW(gtk_list_box_row_new());
@@ -341,7 +341,7 @@ UnsafeArrayOpt<UTF8Char> UI::GTK::GTKListBox::GetItemText(UnsafeArray<UTF8Char> 
 	return Text::StrConcatC(buff, item->txt->v, item->txt->leng);
 }
 
-void UI::GTK::GTKListBox::SetItemText(UIntOS index, Text::CStringNN text)
+void UI::GTK::GTKListBox::SetItemText(UIntOS index, Text::CStringZ text)
 {
 	NN<ItemData> item;
 	if (!this->items.GetItem(index).SetTo(item))

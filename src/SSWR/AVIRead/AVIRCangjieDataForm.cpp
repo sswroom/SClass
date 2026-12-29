@@ -311,7 +311,7 @@ void __stdcall SSWR::AVIRead::AVIRCangjieDataForm::FileHandler(AnyType userObj, 
 	}
 }
 
-void SSWR::AVIRead::AVIRCangjieDataForm::ImportRIME(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRCangjieDataForm::ImportRIME(Text::CStringNZ fileName)
 {
 	if (this->HasPendingEdit() && !this->ui->ShowMsgYesNo(CSTR("Discard the code that has not been applied before importing?"), CSTR("Cangjie Data"), this))
 	{
@@ -470,7 +470,7 @@ void SSWR::AVIRead::AVIRCangjieDataForm::SelectChar(UInt32 charCode)
 	this->lblSelected->SetText(sb.ToCString());
 	NN<Text::Unicode::Block> block;
 	if (Text::Unicode::GetBlock(charCode).SetTo(block))
-		this->txtBlock->SetText(Text::CStringNN(block->name, block->nameLen));
+		this->txtBlock->SetText(Text::CStringZ(block->name, block->nameLen));
 	else
 		this->txtBlock->SetText(CSTR("No Unicode block"));
 	sb.ClearStr();
@@ -478,7 +478,7 @@ void SSWR::AVIRead::AVIRCangjieDataForm::SelectChar(UInt32 charCode)
 	this->txtGoto->SetText(sb.ToCString());
 	UInt8 code[6] = {0, 0, 0, 0, 0, 0};
 	this->data->GetChar(charCode, code);
-	this->txtCode->SetText(Text::CStringNN(code, Text::StrCharCnt(code)));
+	this->txtCode->SetText(Text::CStringZ(code, Text::StrCharCnt(code)));
 	this->grid->SetSelectedChar(charCode);
 }
 

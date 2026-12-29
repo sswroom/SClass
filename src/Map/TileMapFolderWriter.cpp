@@ -4,7 +4,7 @@
 #include "Map/TileMapFolderWriter.h"
 #include "Text/JSONBuilder.h"
 
-Map::TileMapFolderWriter::TileMapFolderWriter(Text::CStringNN folderName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds)
+Map::TileMapFolderWriter::TileMapFolderWriter(Text::CStringNZ folderName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds)
 {
 	this->folderName = Text::String::New(folderName);
 	this->tileFormat = format;
@@ -58,7 +58,7 @@ Map::TileMapFolderWriter::~TileMapFolderWriter()
 	json.ArrayAddFloat64(this->bounds.max.y);
 	json.ArrayEnd();
 	json.ObjectAddStr(CSTR("profile"), CSTR("mercator"));
-	Text::CStringNN metadata = json.Build();
+	Text::CStringZ metadata = json.Build();
 	Data::Timestamp t = Data::Timestamp::UtcNow();
 	sptr = this->folderName->ConcatTo(sbuff);
 	if (sptr[-1] != IO::Path::PATH_SEPERATOR)

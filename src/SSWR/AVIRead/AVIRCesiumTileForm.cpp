@@ -10,7 +10,7 @@ private:
 	NN<Data::ArrayListNN<Map::CesiumTile>> tileList;
 	Bool lightLevel;
 
-	static Bool __stdcall IndexFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+	static Bool __stdcall IndexFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 	{
 		NN<AVIRCesiumTileHandler> me = NN<AVIRCesiumTileHandler>::ConvertFrom(svcHdlr);
 /*
@@ -85,7 +85,7 @@ private:
 </html>
 
 */		
-		Text::CStringNN val;
+		Text::CStringZ val;
 		if (me->lightLevel)
 		{
 			val = CSTR("<!DOCTYPE html>\n"
@@ -222,7 +222,7 @@ private:
 		return Net::WebServer::HTTPServerUtil::SendContent(req, resp, CSTR("text/html"), val);
 	}
 
-	static Bool __stdcall TilesFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+	static Bool __stdcall TilesFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 	{
 		NN<AVIRCesiumTileHandler> me = NN<AVIRCesiumTileHandler>::ConvertFrom(svcHdlr);
 		Text::JSONBuilder json(Text::JSONBuilder::OT_ARRAY);
@@ -232,7 +232,7 @@ private:
 		while (i < j)
 		{
 			NN<Map::CesiumTile> tile = me->tileList->GetItemNoCheck(i);
-			Text::CStringNN name = tile->GetSourceNameObj()->ToCString();
+			Text::CStringZ name = tile->GetSourceNameObj()->ToCString();
 			sb.ClearStr();
 			sb.Append(name.Substring(name.LastIndexOf(IO::Path::PATH_SEPERATOR) + 1));
 			sb.AppendUTF8Char('/');
@@ -266,7 +266,7 @@ public:
 
 	void AddTile(NN<Map::CesiumTile> tile)
 	{
-		Text::CStringNN name = tile->GetSourceNameObj()->ToCString();
+		Text::CStringZ name = tile->GetSourceNameObj()->ToCString();
 		UIntOS i = name.LastIndexOf(IO::Path::PATH_SEPERATOR);
 		name = name.Substring(i + 1);
 		this->AddPackage(name, tile->GetPackageFile()->Clone());
@@ -326,7 +326,7 @@ SSWR::AVIRead::AVIRCesiumTileForm::AVIRCesiumTileForm(Optional<UI::GUIClientCont
 	while (i < j)
 	{
 		NN<Map::CesiumTile> tile = tiles->GetItemNoCheck(i);
-		Text::CStringNN name = tile->GetSourceNameObj()->ToCString();
+		Text::CStringZ name = tile->GetSourceNameObj()->ToCString();
 		this->lbTiles->AddItem(name.Substring(name.LastIndexOf(IO::Path::PATH_SEPERATOR) + 1), tile);
 		i++;
 	}
@@ -364,7 +364,7 @@ void SSWR::AVIRead::AVIRCesiumTileForm::AddTile(NN<Map::CesiumTile> tile)
 {
 	this->tileList.Add(tile);
 	NN<AVIRCesiumTileHandler>::ConvertFrom(this->hdlr)->AddTile(tile);
-	Text::CStringNN name = tile->GetSourceNameObj()->ToCString();
+	Text::CStringZ name = tile->GetSourceNameObj()->ToCString();
 	this->lbTiles->AddItem(name.Substring(name.LastIndexOf(IO::Path::PATH_SEPERATOR) + 1), tile);
 }
 

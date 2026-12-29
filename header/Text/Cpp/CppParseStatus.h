@@ -70,18 +70,18 @@ namespace Text
 			static void __stdcall FreeFileStatus(NN<FileParseStatus> fileStatus);
 		public:
 			CppParseStatus(NN<Text::String> rootFile);
-			CppParseStatus(Text::CStringNN rootFile);
+			CppParseStatus(Text::CStringNZ rootFile);
 			~CppParseStatus();
 
 			Optional<FileParseStatus> GetFileStatus();
-			Bool BeginParseFile(Text::CStringNN fileName);
-			Bool EndParseFile(Text::CStringNN fileName);
+			Bool BeginParseFile(Text::CStringNZ fileName);
+			Bool EndParseFile(Text::CStringNZ fileName);
 
-			Bool IsDefined(Text::CStringNN defName);
-			Bool AddGlobalDef(Text::CStringNN defName, Text::CString defVal);
-			Bool AddDef(Text::CStringNN defName, Text::CString defParams, Text::CString defVal, Int32 lineNum);
-			Bool Undefine(Text::CStringNN defName);
-			Bool GetDefineVal(Text::CStringNN defName, Text::CString defParams, NN<Text::StringBuilderUTF8> sb);
+			Bool IsDefined(Text::CStringNZ defName);
+			Bool AddGlobalDef(Text::CStringNZ defName, Text::CString defVal);
+			Bool AddDef(Text::CStringNZ defName, Text::CString defParams, Text::CString defVal, Int32 lineNum);
+			Bool Undefine(Text::CStringNZ defName);
+			Bool GetDefineVal(Text::CStringNZ defName, Text::CString defParams, NN<Text::StringBuilderUTF8> sb);
 
 			UIntOS GetDefineCount();
 			Bool GetDefineInfo(UIntOS index, NN<DefineInfo> defInfo);

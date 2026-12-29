@@ -41,7 +41,7 @@ void __stdcall SSWR::AVIRead::AVIRESRIMapForm::OKClicked(AnyType userObj)
 		NN<MapServer> v;
 		if (me->cboPredefine->GetItem(i).GetOpt<MapServer>().SetTo(v))
 		{
-			NEW_CLASSNN(esriMap, Map::ESRI::ESRIMapServer(Text::CStringNN(v->url, v->urlLen), me->core->GetTCPClientFactory(), me->ssl, false));
+			NEW_CLASSNN(esriMap, Map::ESRI::ESRIMapServer(Text::CStringNZ(v->url, v->urlLen), me->core->GetTCPClientFactory(), me->ssl, false));
 		}
 		else
 		{

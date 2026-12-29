@@ -277,7 +277,7 @@ void Map::WebFeatureService::LoadXMLFeatureType(NN<Text::XMLReader> reader)
 	}
 }
 
-Map::WebFeatureService::WebFeatureService(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNN wfsURL, Version version)
+Map::WebFeatureService::WebFeatureService(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNZ wfsURL, Version version)
 {
 	this->clif = clif;
 	this->ssl = ssl;

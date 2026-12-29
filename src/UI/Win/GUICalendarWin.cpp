@@ -33,7 +33,7 @@ UI::GUICalendar::~GUICalendar()
 	}
 }
 
-Text::CStringNN UI::GUICalendar::GetObjectClass()
+Text::CStringZ UI::GUICalendar::GetObjectClass()
 {
 	return CSTR("Calendar");
 }

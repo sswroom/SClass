@@ -227,7 +227,7 @@ UI::EventState __stdcall SSWR::AVIRead::AVIRImageViewerForm::OnMouseMove(AnyType
 	return UI::EventState::ContinueEvent;
 }
 
-Bool SSWR::AVIRead::AVIRImageViewerForm::IsImageFileName(Text::CStringNN fileName)
+Bool SSWR::AVIRead::AVIRImageViewerForm::IsImageFileName(Text::CStringNZ fileName)
 {
 	if (fileName.EndsWithICase(UTF8STRC(".jpg"))) return true;
 	if (fileName.EndsWithICase(UTF8STRC(".png"))) return true;

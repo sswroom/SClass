@@ -59,11 +59,11 @@ namespace IO
 		Optional<Data::ArrayListNN<StackEntry>> currStack;
 
 		void SetPPID(UIntOS ppid);
-		void SetVersion(Text::CStringNN version);
-		void SetCommandLine(Text::CStringNN commandLine);
-		void BeginLeak(UIntOS threadId, Text::CStringNN message);
-		void BeginException(UIntOS threadId, Text::CStringNN message);
-		void NewStack(UInt64 address, Text::CStringNN funcName, Text::CString source);
+		void SetVersion(Text::CStringNZ version);
+		void SetCommandLine(Text::CStringNZ commandLine);
+		void BeginLeak(UIntOS threadId, Text::CStringNZ message);
+		void BeginException(UIntOS threadId, Text::CStringNZ message);
+		void NewStack(UInt64 address, Text::CStringNZ funcName, Text::CStringOptNZ source);
 		void SetExceptionAccessAddress(UInt64 address, AddressType addrType);
 		void SetExceptionStackSize(UInt32 size);
 		void ExceptionBeginAlloc(UInt64 address, UInt32 blockOfst, UInt32 blockSize);
@@ -89,7 +89,7 @@ namespace IO
 		NN<const Data::ArrayListNN<ExceptionInfo>> GetErrorList() const;
 		NN<const Data::ArrayListNN<LeakInfo>> GetLeakList() const;
 
-		static Optional<ValgrindLog> LoadFile(Text::CStringNN filePath);
+		static Optional<ValgrindLog> LoadFile(Text::CStringNZ filePath);
 		static Optional<ValgrindLog> LoadStream(NN<IO::Stream> stream);
 	};
 }

@@ -70,23 +70,23 @@ namespace DB
 
 		Bool SetByReader(NN<DB::DBReader> r, Bool commit);
 
-		DB::ColDef *GetFieldType(Text::CStringNN fieldName) const;
-		DataType GetFieldDataType(Text::CStringNN fieldName) const;
-		Bool SetValueNull(Text::CStringNN fieldName);
-		Bool SetValueStr(Text::CStringNN fieldName, Text::CString strValue);
-		Bool SetValueInt64(Text::CStringNN fieldName, Int64 intValue);
-		Bool SetValueDouble(Text::CStringNN fieldName, Double dblValue);
-		Bool SetValueDate(Text::CStringNN fieldName, const Data::Timestamp &ts);
-		Bool SetValueVector(Text::CStringNN fieldName, Optional<Math::Geometry::Vector2D> vec);
-		Bool SetValueBinary(Text::CStringNN fieldName, UnsafeArrayOpt<const UInt8> buff, UIntOS buffSize);
+		DB::ColDef *GetFieldType(Text::CStringNZ fieldName) const;
+		DataType GetFieldDataType(Text::CStringNZ fieldName) const;
+		Bool SetValueNull(Text::CStringNZ fieldName);
+		Bool SetValueStr(Text::CStringNZ fieldName, Text::CString strValue);
+		Bool SetValueInt64(Text::CStringNZ fieldName, Int64 intValue);
+		Bool SetValueDouble(Text::CStringNZ fieldName, Double dblValue);
+		Bool SetValueDate(Text::CStringNZ fieldName, const Data::Timestamp &ts);
+		Bool SetValueVector(Text::CStringNZ fieldName, Optional<Math::Geometry::Vector2D> vec);
+		Bool SetValueBinary(Text::CStringNZ fieldName, UnsafeArrayOpt<const UInt8> buff, UIntOS buffSize);
 
-		Bool IsNull(Text::CStringNN fieldName) const;
-		Optional<Text::String> GetValueStr(Text::CStringNN fieldName) const;
-		Int64 GetValueInt64(Text::CStringNN fieldName) const;
-		Double GetValueDouble(Text::CStringNN fieldName) const;
-		Data::Timestamp GetValueDate(Text::CStringNN fieldName) const;
-		Optional<Math::Geometry::Vector2D> GetValueVector(Text::CStringNN fieldName) const;
-		UnsafeArrayOpt<const UInt8> GetValueBinary(Text::CStringNN fieldName, OutParam<UIntOS> buffSize) const;
+		Bool IsNull(Text::CStringNZ fieldName) const;
+		Optional<Text::String> GetValueStr(Text::CStringNZ fieldName) const;
+		Int64 GetValueInt64(Text::CStringNZ fieldName) const;
+		Double GetValueDouble(Text::CStringNZ fieldName) const;
+		Data::Timestamp GetValueDate(Text::CStringNZ fieldName) const;
+		Optional<Math::Geometry::Vector2D> GetValueVector(Text::CStringNZ fieldName) const;
+		UnsafeArrayOpt<const UInt8> GetValueBinary(Text::CStringNZ fieldName, OutParam<UIntOS> buffSize) const;
 
 		void Commit();
 		void Rollback();

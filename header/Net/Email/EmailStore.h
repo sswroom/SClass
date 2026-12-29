@@ -41,8 +41,8 @@ namespace Net
 			UIntOS GetAllEmails(NN<Data::ArrayListNN<EmailInfo>> emailList);
 
 			virtual Int64 NextEmailId() = 0;
-			virtual Bool NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNN serverName, NN<const Net::Email::SMTPServer::MailStatus> mail) = 0;
-			virtual Bool NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNN serverName, NN<const Text::MIMEObj::MailMessage> mail) = 0;
+			virtual Bool NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNZ serverName, NN<const Net::Email::SMTPServer::MailStatus> mail) = 0;
+			virtual Bool NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNZ serverName, NN<const Text::MIMEObj::MailMessage> mail) = 0;
 			virtual Optional<IO::StreamData> OpenEmailData(Int64 id) = 0;
 			virtual UnsafeArrayOpt<const UTF8Char> GetEmailUid(Int64 id) = 0;
 			virtual UIntOS GetRcptList(Int64 id, NN<Data::ArrayListStringNN> rcptList) = 0;

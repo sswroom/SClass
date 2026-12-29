@@ -77,7 +77,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCheckChgForm::OnSQLClicked(AnyType userObj)
 	dlg->SetAllowMultiSel(false);
 	dlg->AddFilter(CSTR("*.sql"), CSTR("SQL File"));
 	sptr = sbuff;
-	Text::CStringNN schema;
+	Text::CStringZ schema;
 	if (me->schema.SetTo(schema) && schema.leng > 0 && DB::DBUtil::HasSchema(sqlType))
 	{
 		sptr = schema.ConcatTo(sptr);
@@ -318,7 +318,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCheckChgForm::OnDataSchemaSelChg(AnyType use
 	}
 }
 
-Bool SSWR::AVIRead::AVIRDBCheckChgForm::LoadDataFile(Text::CStringNN fileName)
+Bool SSWR::AVIRead::AVIRDBCheckChgForm::LoadDataFile(Text::CStringZ fileName)
 {
 	NN<DB::TableDef> table;
 	if (!this->db->GetTableDef(this->schema, this->table).SetTo(table))
@@ -453,7 +453,7 @@ Bool SSWR::AVIRead::AVIRDBCheckChgForm::InitSchema(Text::CString schema)
 
 Bool SSWR::AVIRead::AVIRDBCheckChgForm::CheckDataFile()
 {
-	Text::CStringNN nullStr = this->GetNullText();
+	Text::CStringZ nullStr = this->GetNullText();
 	DB::DBChangeChecker checker(this->db, this->schema, this->table);
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -538,7 +538,7 @@ Bool SSWR::AVIRead::AVIRDBCheckChgForm::CheckDataFile()
 
 Bool SSWR::AVIRead::AVIRDBCheckChgForm::GenerateSQL(DB::SQLType sqlType, Bool axisAware, NN<SQLSession> sess)
 {
-	Text::CStringNN nullStr = this->GetNullText();
+	Text::CStringZ nullStr = this->GetNullText();
 	DB::DBChangeChecker checker(this->db, this->schema, this->table);
 	NN<DB::ReadingDB> dataConn;
 	if (!this->dataConn.SetTo(dataConn))
@@ -610,7 +610,7 @@ Bool SSWR::AVIRead::AVIRDBCheckChgForm::GenerateSQL(DB::SQLType sqlType, Bool ax
 	return succ;
 }
 
-Bool __stdcall SSWR::AVIRead::AVIRDBCheckChgForm::NextSQL(AnyType userObj, Text::CStringNN sql)
+Bool __stdcall SSWR::AVIRead::AVIRDBCheckChgForm::NextSQL(AnyType userObj, Text::CStringZ sql)
 {
 	NN<SQLSession> sess = userObj.GetNN<SQLSession>();
 	NN<DB::DBConn> db;
@@ -723,7 +723,7 @@ void SSWR::AVIRead::AVIRDBCheckChgForm::UpdateStatus(NN<SQLSession> sess)
 	}
 }
 
-Text::CStringNN SSWR::AVIRead::AVIRDBCheckChgForm::GetNullText()
+Text::CStringZ SSWR::AVIRead::AVIRDBCheckChgForm::GetNullText()
 {
 	switch (this->cboNullCol->GetSelectedIndex())
 	{
@@ -754,7 +754,7 @@ DB::SQLType SSWR::AVIRead::AVIRDBCheckChgForm::GetDBSQLType()
 	}
 }
 
-SSWR::AVIRead::AVIRDBCheckChgForm::AVIRDBCheckChgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN table, NN<SSWR::AVIRead::AVIRDBManager> dbMgr) : UI::GUIForm(parent, 1024, 768, ui)
+SSWR::AVIRead::AVIRDBCheckChgForm::AVIRDBCheckChgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringZ table, NN<SSWR::AVIRead::AVIRDBManager> dbMgr) : UI::GUIForm(parent, 1024, 768, ui)
 {
 	this->SetFont(nullptr, 8.25, false);
 	this->SetText(CSTR("Check Table Changes"));

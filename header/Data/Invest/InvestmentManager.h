@@ -8,7 +8,7 @@
 #include "DB/ReadingDB.h"
 #include "Text/String.h"
 #define CURRENCY(c) (*(UInt32*)(c))
-#define CURRENCYSTR(c) Text::CStringNN((UTF8Char*)&c, 3)
+#define CURRENCYSTR(c) Text::CStringZ((UTF8Char*)&c, 3)
 
 namespace Data
 {
@@ -100,7 +100,7 @@ namespace Data
 			static Data::Timestamp ParseTime(NN<Text::String> s, DateFormat fmt);
 			void AddTradeEntry(NN<TradeEntry> ent);
 		public:
-			InvestmentManager(Text::CStringNN path);
+			InvestmentManager(Text::CStringNZ path);
 			~InvestmentManager();
 
 			Bool IsError() const;
@@ -140,7 +140,7 @@ namespace Data
 			Bool AddTransactionCInterest(Data::Timestamp ts, UInt32 curr, Double currencyValue);
 			Data::Timestamp GetFirstTradeTime() const;
 			
-			static Text::CStringNN TradeTypeGetName(TradeType type);
+			static Text::CStringZ TradeTypeGetName(TradeType type);
 		};
 	}
 }

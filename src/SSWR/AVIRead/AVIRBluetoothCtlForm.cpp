@@ -179,7 +179,7 @@ UIntOS SSWR::AVIRead::AVIRBluetoothCtlForm::UpdateList(NN<Data::FastMapNN<UInt64
 			}
 			else
 			{
-				Text::CStringNN cstr;
+				Text::CStringZ cstr;
 				if (IO::BTUtil::CompanyGetName(dev->company).SetTo(cstr))
 				{
 					this->lvDevices->SetSubItem(i, 11, cstr);

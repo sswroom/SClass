@@ -1678,7 +1678,7 @@ void UI::GUITextFileView::GoToText(UIntOS newPosY, UInt32 newPosX)
 	this->EventTextPosUpdated();
 }
 
-void UI::GUITextFileView::SearchText(Text::CStringNN txt)
+void UI::GUITextFileView::SearchText(Text::CStringNZ txt)
 {
 	if (this->fs.NotNull() && !this->isSearching)
 	{

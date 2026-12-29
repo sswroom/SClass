@@ -18,7 +18,7 @@ void Media::Batch::BatchTo64bpp::SetHandler(Optional<Media::Batch::BatchHandler>
 	this->hdlr = hdlr;
 }
 
-void Media::Batch::BatchTo64bpp::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN subId)
+void Media::Batch::BatchTo64bpp::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ subId)
 {
 	UIntOS j;
 	UIntOS k;

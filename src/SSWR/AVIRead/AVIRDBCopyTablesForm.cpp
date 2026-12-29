@@ -214,7 +214,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCopyTablesForm::OnCopyClicked(AnyType userOb
 			NN<DB::ReadingDBTool> dbt = NN<DB::ReadingDBTool>::ConvertFrom(dataConn);
 			DB::Collation collation;
 			Optional<Text::String> dbName = dbt->GetCurrDBName();
-			Text::CStringNN sdbName = OPTSTR_CSTR(dbName).OrEmpty();
+			Text::CStringZ sdbName = OPTSTR_CSTR(dbName).OrEmpty();
 			me->txtSourceDB->SetText(sdbName);
 			if (dbt->GetDBCollation(sdbName, collation))
 			{

@@ -9,7 +9,7 @@ namespace IO
 	{
 	public:
 		static Optional<IO::ConfigFile> ParseStream(NN<IO::Stream> stm);
-		static Optional<IO::ConfigFile> ParseFile(Text::CStringNN fileName);
+		static Optional<IO::ConfigFile> ParseFile(Text::CStringNZ fileName);
 	};
 }
 #endif

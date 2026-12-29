@@ -57,7 +57,7 @@ void __stdcall SSWR::AVIRead::AVIRSSHInfoForm::OnQueryClicked(AnyType userObj)
 		UnsafeArray<const UTF8Char> csptr;
 		if (ssh.GetBanner().SetTo(csptr))
 		{
-			me->txtBanner->SetText(Text::CStringNN::FromPtr(csptr));
+			me->txtBanner->SetText(Text::CStringZ::FromPtr(csptr));
 		}
 		Data::ArrayIterator<NN<Text::String>> it = authMeths.Iterator();
 		while (it.HasNext())

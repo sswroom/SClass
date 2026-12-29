@@ -17,7 +17,7 @@ void __stdcall Net::SSDPClient::OnPacketRecv(NN<const Net::SocketUtil::AddressIn
 			Text::CString server = nullptr;
 			Text::CString st = nullptr;
 			Text::CString usn = nullptr;
-			Text::CStringNN nnusn;
+			Text::CStringZ nnusn;
 			Text::CString userAgent = nullptr;
 			Text::StringBuilderUTF8 sb;
 			sb.AppendC(&data[0], data.GetSize());

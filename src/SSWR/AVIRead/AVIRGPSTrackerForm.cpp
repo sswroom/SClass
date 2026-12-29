@@ -264,7 +264,7 @@ void __stdcall SSWR::AVIRead::AVIRGPSTrackerForm::SignalFocusLost(AnyType userOb
 	me->DispOffFocusLost();
 }
 
-NN<UI::GUIButton> SSWR::AVIRead::AVIRGPSTrackerForm::NewDisplayOffButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN txt)
+NN<UI::GUIButton> SSWR::AVIRead::AVIRGPSTrackerForm::NewDisplayOffButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ txt)
 {
 	NN<UI::GUIButton> btn = ui->NewButton(parent, txt);
 	btn->HandleFocusLost(SignalFocusLost, this);

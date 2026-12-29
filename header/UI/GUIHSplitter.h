@@ -10,7 +10,7 @@ namespace UI
 		GUIHSplitter(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUIHSplitter();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual void EventMouseDown(UI::GUIControl::MouseButton btn, Math::Coord2D<IntOS> pos) = 0;
 		virtual void EventMouseUp(UI::GUIControl::MouseButton btn, Math::Coord2D<IntOS> pos) = 0;
 	};

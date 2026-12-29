@@ -9,7 +9,7 @@ UI::GUIHScrollBar::~GUIHScrollBar()
 {
 }
 
-Text::CStringNN UI::GUIHScrollBar::GetObjectClass() const
+Text::CStringZ UI::GUIHScrollBar::GetObjectClass() const
 {
 	return CSTR("HScrollBar");
 }

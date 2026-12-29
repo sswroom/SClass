@@ -30,7 +30,7 @@ namespace UI
 
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam) = 0;
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual void OnSizeChanged(Bool updateScn);
 		void SetImage(Optional<Media::StaticImage> currImage);
 		void SetNoBGColor(Bool noBGColor);

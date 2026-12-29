@@ -26,7 +26,7 @@ namespace SSWR
 			static void __stdcall OnBrowseClick(AnyType userObj);
 			static void __stdcall OnFileDrop(AnyType userObj, Data::DataArray<NN<Text::String>> fileNames);
 
-			void LoadFile(Text::CStringNN fileName);
+			void LoadFile(Text::CStringZ fileName);
 		public:
 			AVIRXMLWalkForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRXMLWalkForm();

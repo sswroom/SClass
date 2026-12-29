@@ -16,7 +16,7 @@ namespace UI
 
 		void SetFolder(Text::CString dirName);
 		NN<Text::String> GetFolder() const;
-		void SetMessage(Text::CStringNN message);
+		void SetMessage(Text::CStringNZ message);
 
 		virtual Bool ShowDialog(Optional<ControlHandle> ownerHandle) = 0;
 	};

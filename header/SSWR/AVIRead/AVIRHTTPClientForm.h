@@ -178,8 +178,8 @@ namespace SSWR
 			void ClearParams();
 			void ClearCookie();
 			void ClearFiles();
-			Optional<HTTPCookie> SetCookie(Text::CStringNN cookieStr, Text::CStringNN reqURL);
-			UnsafeArrayOpt<UTF8Char> AppendCookie(UnsafeArray<UTF8Char> sbuff, Text::CStringNN reqURL);
+			Optional<HTTPCookie> SetCookie(Text::CStringNZ cookieStr, Text::CStringNZ reqURL);
+			UnsafeArrayOpt<UTF8Char> AppendCookie(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ reqURL);
 		public:
 			AVIRHTTPClientForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRHTTPClientForm();

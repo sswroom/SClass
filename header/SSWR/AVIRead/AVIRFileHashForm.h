@@ -76,7 +76,7 @@ namespace SSWR
 			static void __stdcall OnTimerTick(AnyType userObj);
 			static void __stdcall OnCheckTypeChg(AnyType userObj);
 			static UInt32 __stdcall HashThread(AnyType userObj);
-			void AddFile(Text::CStringNN fileName);
+			void AddFile(Text::CStringNZ fileName);
 			void UpdateUI();
 		public:
 			AVIRFileHashForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
@@ -84,7 +84,7 @@ namespace SSWR
 
 			virtual void OnMonitorChanged();
 
-			virtual void ProgressStart(Text::CStringNN name, UInt64 count);
+			virtual void ProgressStart(Text::CStringZ name, UInt64 count);
 			virtual void ProgressUpdate(UInt64 currCount, UInt64 newCount);
 			virtual void ProgressEnd();
 		};

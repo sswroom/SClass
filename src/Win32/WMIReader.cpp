@@ -84,7 +84,7 @@ Win32::WMIReader::~WMIReader()
 	this->pEnum = 0;
 }
 
-Text::CStringNN Win32::WMIReader::GetClassName() const
+Text::CStringZ Win32::WMIReader::GetClassName() const
 {
 	return CSTR("WMIReader");
 }

@@ -19,7 +19,7 @@ namespace Math
 
 			UnsafeArray<UTF8Char> WGS84_Grid(UnsafeArray<UTF8Char> gridStr, Double lat, Double lon);
 			static UnsafeArray<UTF8Char> HK80_Grid(UnsafeArray<UTF8Char> gridStr, Math::Coord2DDbl pos);
-			static Math::RectAreaDbl Grid_HK80(Text::CStringNN gridStr);
+			static Math::RectAreaDbl Grid_HK80(Text::CStringNZ gridStr);
 		};
 	}
 }

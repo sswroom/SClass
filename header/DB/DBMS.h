@@ -114,25 +114,25 @@ namespace DB
 		static UnsafeArrayOpt<const UTF8Char> SQLParseName(UnsafeArray<UTF8Char> nameBuff, UnsafeArray<const UTF8Char> sql);
 		static Bool StrLike(UnsafeArray<const UTF8Char> val, UnsafeArray<const UTF8Char> likeStr);
 
-		Bool SysVarExist(NN<SessionInfo> sess, Text::CStringNN varName, AccessType atype);
-		Bool SysVarGet(NN<Text::StringBuilderUTF8> sb, NN<SessionInfo> sess, Text::CStringNN varName);
+		Bool SysVarExist(NN<SessionInfo> sess, Text::CStringZ varName, AccessType atype);
+		Bool SysVarGet(NN<Text::StringBuilderUTF8> sb, NN<SessionInfo> sess, Text::CStringNZ varName);
 		void SysVarColumn(NN<DB::DBMSReader> reader, UIntOS colIndex, UnsafeArray<const UTF8Char> varName, Text::CString colName);
-		Bool SysVarSet(NN<SessionInfo> sess, Bool isGlobal, Text::CStringNN varName, Optional<Text::String> val);
+		Bool SysVarSet(NN<SessionInfo> sess, Bool isGlobal, Text::CStringNZ varName, Optional<Text::String> val);
 
-		Bool UserVarGet(NN<Text::StringBuilderUTF8> sb, NN<SessionInfo> sess, Text::CStringNN varName);
+		Bool UserVarGet(NN<Text::StringBuilderUTF8> sb, NN<SessionInfo> sess, Text::CStringNZ varName);
 		void UserVarColumn(NN<DB::DBMSReader> reader, UIntOS colIndex, UnsafeArray<const UTF8Char> varName, Text::CString colName);
-		Bool UserVarSet(NN<SessionInfo> sess, Text::CStringNN varName, Optional<Text::String> val);
+		Bool UserVarSet(NN<SessionInfo> sess, Text::CStringNZ varName, Optional<Text::String> val);
 
 		Optional<Text::String> Evals(InOutParam<UnsafeArray<const UTF8Char>> valPtr, NN<SessionInfo> sess, Optional<DB::DBMSReader> reader, UIntOS colIndex, Text::CString colName, OutParam<Bool> valid);
 	public:
-		DBMS(Text::CStringNN versionStr, NN<IO::LogTool> log);
+		DBMS(Text::CStringNZ versionStr, NN<IO::LogTool> log);
 		virtual ~DBMS();
 
 		NN<Text::String> GetVersion() const;
 		NN<IO::LogTool> GetLogTool();
 
-		Bool UserAdd(Int32 userId, Text::CStringNN userName, Text::CStringNN password, Text::CStringNN host);
-		Int32 UserLoginMySQL(Int32 sessId, Text::CStringNN userName, UnsafeArray<const UInt8> randomData, UnsafeArray<const UInt8> passHash, NN<const Net::SocketUtil::AddressInfo> addr, const SessionParam *param, UnsafeArrayOpt<const UTF8Char> database);
+		Bool UserAdd(Int32 userId, Text::CStringZ userName, Text::CStringZ password, Text::CStringZ host);
+		Int32 UserLoginMySQL(Int32 sessId, Text::CStringNZ userName, UnsafeArray<const UInt8> randomData, UnsafeArray<const UInt8> passHash, NN<const Net::SocketUtil::AddressInfo> addr, const SessionParam *param, UnsafeArrayOpt<const UTF8Char> database);
 
 		Optional<DB::DBReader> ExecuteReader(Int32 sessId, UnsafeArray<const UTF8Char> sql, UIntOS sqlLen);
 		void CloseReader(NN<DB::DBReader> r);

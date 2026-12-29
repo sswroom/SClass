@@ -75,7 +75,7 @@ void __stdcall SSWR::AVIRead::AVIRWebPushForm::OnFiles(AnyType userData, Data::D
 	}
 }
 
-Bool SSWR::AVIRead::AVIRWebPushForm::OpenFile(Text::CStringNN fileName)
+Bool SSWR::AVIRead::AVIRWebPushForm::OpenFile(Text::CStringZ fileName)
 {
 	Parser::FileParser::X509Parser parser;
 	NN<IO::ParsedObject> pobj;

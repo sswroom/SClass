@@ -76,7 +76,9 @@ void __stdcall SSWR::AVIRead::AVIRLoraGWSimForm::OnPredefClicked(AnyType userObj
 		UnsafeArray<UTF8Char> sptr;
 		sptr = Text::StrUInt16(sbuff, data->fPort);
 		me->txtFPort->SetText(CSTRZP(sbuff, sptr));
-		me->txtData->SetText(Text::CStringNN(nndata, data->dataLen));
+		Text::StringBuilderUTF8 sb;
+		sb.AppendC(nndata, data->dataLen);
+		me->txtData->SetText(sb.ToCString());
 	}
 }
 
@@ -274,9 +276,12 @@ SSWR::AVIRead::AVIRLoraGWSimForm::AVIRLoraGWSimForm(Optional<UI::GUIClientContro
 
 	UIntOS i = 0;
 	UIntOS j = sizeof(pdata) / sizeof(pdata[0]);
+	Text::StringBuilderUTF8 sb;
 	while (i < j)
 	{
-		this->cboPredef->AddItem(Text::CStringNN(pdata[i].name, pdata[i].nameLen), &pdata[i]);
+		sb.ClearStr();
+		sb.AppendC(pdata[i].name, pdata[i].nameLen);
+		this->cboPredef->AddItem(sb.ToCString(), &pdata[i]);
 		i++;
 	}
 	if (j > 0)

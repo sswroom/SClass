@@ -16,8 +16,8 @@ Text::CSSBuilder::~CSSBuilder()
 
 Bool Text::CSSBuilder::NewStyle(Text::CString name, Text::CString className)
 {
-	Text::CStringNN nnname;
-	Text::CStringNN nnclassName;
+	Text::CStringZ nnname;
+	Text::CStringZ nnclassName;
 	this->EndStyle();
 	if (!name.SetTo(nnname))
 	{

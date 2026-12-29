@@ -541,7 +541,7 @@ Bool SSWR::AVIRead::AVIRCore::GenFontStylePreview(NN<Media::DrawImage> img, NN<M
 	return true;
 }
 
-Bool SSWR::AVIRead::AVIRCore::GenFontPreview(NN<Media::DrawImage> img, NN<Media::DrawEngine> eng, Text::CStringNN fontName, Double fontSizePt, UInt32 fontColor, NN<Media::ColorConv> colorConv)
+Bool SSWR::AVIRead::AVIRCore::GenFontPreview(NN<Media::DrawImage> img, NN<Media::DrawEngine> eng, Text::CStringNZ fontName, Double fontSizePt, UInt32 fontColor, NN<Media::ColorConv> colorConv)
 {
 	if (fontName.leng == 0)
 	{
@@ -592,7 +592,7 @@ Optional<SSWR::AVIRead::AVIRGISForm> SSWR::AVIRead::AVIRCore::GetGISForm()
 	return this->gisForm;
 }
 
-Text::CStringNN SSWR::AVIRead::AVIRCore::IOPinTypeGetName(IOPinType iopt)
+Text::CStringZ SSWR::AVIRead::AVIRCore::IOPinTypeGetName(IOPinType iopt)
 {
 	switch (iopt)
 	{

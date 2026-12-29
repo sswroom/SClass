@@ -97,7 +97,7 @@ namespace SSWR
 			Data::ArrayListStringNN colStr;
 			NN<DB::ReadingDB> db;
 			Text::CString schema;
-			Text::CStringNN table;
+			Text::CStringZ table;
 			NN<SSWR::AVIRead::AVIRDBManager> dbMgr;
 			Bool inited;
 
@@ -117,17 +117,17 @@ namespace SSWR
 			static void __stdcall OnDataConnSelChg(AnyType userObj, Bool newState);
 			static void __stdcall OnDataConnCboSelChg(AnyType userObj);
 			static void __stdcall OnDataSchemaSelChg(AnyType userObj);
-			Bool LoadDataFile(Text::CStringNN fileName);
+			Bool LoadDataFile(Text::CStringZ fileName);
 			Bool InitDataConn(NN<DB::ReadingDB> conn, Int8 connTz);
 			Bool InitSchema(Text::CString schema);
 			Bool CheckDataFile();
 			Bool GenerateSQL(DB::SQLType sqlType, Bool axisAware, NN<SQLSession> sess);
-			static Bool __stdcall NextSQL(AnyType userObj, Text::CStringNN sql);
+			static Bool __stdcall NextSQL(AnyType userObj, Text::CStringZ sql);
 			void UpdateStatus(NN<SQLSession> sess);
-			Text::CStringNN GetNullText();
+			Text::CStringZ GetNullText();
 			DB::SQLType GetDBSQLType();
 		public:
-			AVIRDBCheckChgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN table, NN<SSWR::AVIRead::AVIRDBManager> dbMgr);
+			AVIRDBCheckChgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringZ table, NN<SSWR::AVIRead::AVIRDBManager> dbMgr);
 			virtual ~AVIRDBCheckChgForm();
 
 			virtual void OnMonitorChanged();

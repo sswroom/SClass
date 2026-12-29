@@ -267,7 +267,7 @@ Bool Crypto::Hash::BruteForceAttack::Start(UnsafeArray<const UTF8Char> hashStr, 
 	return true;
 }
 
-Text::CStringNN Crypto::Hash::BruteForceAttack::CharLimitGetName(CharLimit charLimit)
+Text::CStringZ Crypto::Hash::BruteForceAttack::CharLimitGetName(CharLimit charLimit)
 {
 	switch (charLimit)
 	{

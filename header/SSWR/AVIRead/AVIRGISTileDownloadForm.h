@@ -70,8 +70,8 @@ namespace SSWR
 			static void __stdcall OnSaveFileClicked(AnyType userObj);
 			static void __stdcall OnStopClicked(AnyType userObj);
 
-			void SaveTilesDir(Text::CStringNN folderName, UIntOS userMinLevel, UIntOS userMaxLevel);
-			void SaveTilesFile(Text::CStringNN fileName, UIntOS fileType, UIntOS userMinLevel, UIntOS userMaxLevel);
+			void SaveTilesDir(Text::CStringNZ folderName, UIntOS userMinLevel, UIntOS userMaxLevel);
+			void SaveTilesFile(Text::CStringNZ fileName, UIntOS fileType, UIntOS userMinLevel, UIntOS userMaxLevel);
 			void WriteTiles(NN<Map::TileMapWriter> writer, UIntOS userMinLevel, UIntOS userMaxLevel);
 			Bool GetLevels(OutParam<UIntOS> minLevel, OutParam<UIntOS> maxLevel);
 			static UInt32 __stdcall ProcThread(AnyType userObj);

@@ -45,8 +45,8 @@ namespace Media
 			BatchLoader(NN<Parser::ParserList> parsers, NN<Media::Batch::BatchHandler> hdlr);
 			~BatchLoader();
 			
-			void AddFileName(Text::CStringNN fileName);
-			void AddImageData(NN<IO::StreamData> data, Text::CStringNN fileId);
+			void AddFileName(Text::CStringNZ fileName);
+			void AddImageData(NN<IO::StreamData> data, Text::CStringNZ fileId);
 			Bool IsProcessing();
 		};
 	}

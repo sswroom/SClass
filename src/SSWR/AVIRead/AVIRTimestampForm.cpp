@@ -11,7 +11,7 @@ void __stdcall SSWR::AVIRead::AVIRTimestampForm::OnEpochSecClicked(AnyType userO
 	UIntOS i = sb.IndexOf('.');
 	if (i != INVALID_INDEX)
 	{
-		Text::CStringNN decimals = sb.ToCString().Substring(i + 1);
+		Text::CStringZ decimals = sb.ToCString().Substring(i + 1);
 		ns = decimals.ToUInt32();
 		sb.TrimToLength(i);
 		i = decimals.leng;

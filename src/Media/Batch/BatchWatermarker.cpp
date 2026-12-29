@@ -20,7 +20,7 @@ Media::Batch::BatchWatermarker::~BatchWatermarker()
 void Media::Batch::BatchWatermarker::SetWatermark(Text::CString watermark)
 {
 	OPTSTR_DEL(this->watermark);
-	Text::CStringNN nnwatermark;
+	Text::CStringZ nnwatermark;
 	if (watermark.SetTo(nnwatermark) && nnwatermark.leng > 0)
 	{
 		this->watermark = Text::String::New(nnwatermark);
@@ -32,7 +32,7 @@ void Media::Batch::BatchWatermarker::SetHandler(Optional<Media::Batch::BatchHand
 	this->hdlr = hdlr;
 }
 
-void Media::Batch::BatchWatermarker::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN subId)
+void Media::Batch::BatchWatermarker::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ subId)
 {
 	NN<Media::Batch::BatchHandler> hdlr;
 	if (!this->hdlr.SetTo(hdlr))

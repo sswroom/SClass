@@ -69,7 +69,7 @@ namespace SSWR
 			static void __stdcall OnContentSelChg(AnyType userObj);
 			static void __stdcall OnInputClicked(AnyType userObj);
 			static void __stdcall OnWiresharkClicked(AnyType userObj);
-			void LogFileLoad(Text::CStringNN fileName);
+			void LogFileLoad(Text::CStringZ fileName);
 			void LogFileClear();
 
 			void UpdateStatus();

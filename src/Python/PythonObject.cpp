@@ -36,12 +36,12 @@ IntOS Python::PythonObject::GetRefCount() const
 	return Py_REFCNT(this->clsData->obj);
 }
 
-Bool Python::PythonObject::HasAttr(Text::CStringNN name) const
+Bool Python::PythonObject::HasAttr(Text::CStringZ name) const
 {
 	return PyObject_HasAttrString(this->clsData->obj, (const Char*)name.v.Ptr()) != 0;
 }
 
-Optional<Python::PythonObject> Python::PythonObject::GetAttr(Text::CStringNN name) const
+Optional<Python::PythonObject> Python::PythonObject::GetAttr(Text::CStringZ name) const
 {
 	PyObject *attr = PyObject_GetAttrString(this->clsData->obj, (const Char*)name.v.Ptr());
 	if (attr == nullptr)
@@ -52,7 +52,7 @@ Optional<Python::PythonObject> Python::PythonObject::GetAttr(Text::CStringNN nam
 	return PythonObject::FromPtr(AnyType(attr));
 }
 
-Bool Python::PythonObject::SetAttr(Text::CStringNN name, Optional<PythonObject> obj) const
+Bool Python::PythonObject::SetAttr(Text::CStringZ name, Optional<PythonObject> obj) const
 {
 	NN<PythonObject> nnobj;
 	PyObject *value = obj.SetTo(nnobj) ? nnobj->clsData->obj : nullptr;
@@ -171,7 +171,7 @@ Optional<Python::PythonObject> Python::PythonObject::FromPtr(AnyType obj)
 	}
 }
 
-Text::CStringNN Python::ObjectTypeGetName(Python::ObjectType objType)
+Text::CStringZ Python::ObjectTypeGetName(Python::ObjectType objType)
 {
 	switch (objType)
 	{

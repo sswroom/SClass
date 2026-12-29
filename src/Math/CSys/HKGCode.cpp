@@ -50,7 +50,7 @@ UnsafeArray<UTF8Char> Math::CSys::HKGCode::HK80_Grid(UnsafeArray<UTF8Char> gridS
 	return gridStr + 6;
 }
 
-Math::RectAreaDbl Math::CSys::HKGCode::Grid_HK80(Text::CStringNN gridStr)
+Math::RectAreaDbl Math::CSys::HKGCode::Grid_HK80(Text::CStringNZ gridStr)
 {
 	Double e;
 	Double n;

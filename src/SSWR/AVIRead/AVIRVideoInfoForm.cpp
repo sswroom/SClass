@@ -264,7 +264,7 @@ void __stdcall SSWR::AVIRead::AVIRVideoInfoForm::OnDecodeClicked(AnyType userObj
 	me->lblDecode->SetText(CSTR("End Decoding"));
 }
 
-Bool SSWR::AVIRead::AVIRVideoInfoForm::OpenFile(Text::CStringNN fileName)
+Bool SSWR::AVIRead::AVIRVideoInfoForm::OpenFile(Text::CStringZ fileName)
 {
 	NN<Media::MediaFile> mediaFile;
 	{

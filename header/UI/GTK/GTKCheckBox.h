@@ -12,10 +12,10 @@ namespace UI
 		private:
 			static void SignalToggled(GtkToggleButton *btn, gpointer data);
 		public:
-			GTKCheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool checked);
+			GTKCheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool checked);
 			virtual ~GTKCheckBox();
 
-			virtual void SetText(Text::CStringNN text);
+			virtual void SetText(Text::CStringZ text);
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 			virtual Bool IsChecked();
 			virtual void SetChecked(Bool checked);

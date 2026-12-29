@@ -183,7 +183,7 @@ void UI::GUIControl::Close()
 	DestroyWindow((HWND)hwnd.OrNull());
 }
 
-void UI::GUIControl::SetText(Text::CStringNN text)
+void UI::GUIControl::SetText(Text::CStringZ text)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(text.v);
 	SetWindowTextW((HWND)hwnd.OrNull(), wptr.Ptr());
@@ -1332,7 +1332,7 @@ UI::GUIControl::GUIKey UI::GUIControl::OSKey2GUIKey(UInt32 osKey)
 	}
 }
 
-Text::CStringNN UI::GUIControl::GUIKeyGetName(GUIKey guiKey)
+Text::CStringZ UI::GUIControl::GUIKeyGetName(GUIKey guiKey)
 {
 	switch (guiKey)
 	{

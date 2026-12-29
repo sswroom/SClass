@@ -107,7 +107,7 @@ namespace SSWR
 			static void __stdcall OnEmailDblClicked(AnyType userObj, UIntOS index);
 			static UnsafeArrayOpt<UTF8Char> __stdcall OnMailReceived(UnsafeArray<UTF8Char> queryId, AnyType userObj, NN<Net::TCPClient> cli, NN<const Net::Email::SMTPServer::MailStatus> mail);
 			static void __stdcall OnGCISMailReceived(AnyType userObj, NN<Net::NetConnection> cli, NN<const Text::MIMEObj::MailMessage> mail);
-			static Bool __stdcall OnMailLogin(AnyType userObj, Text::CStringNN userName, Text::CStringNN pwd);
+			static Bool __stdcall OnMailLogin(AnyType userObj, Text::CStringZ userName, Text::CStringZ pwd);
 			static void __stdcall OnTimerTick(AnyType userObj);
 			static void __stdcall OnSMTPCertKeyClicked(AnyType userObj);
 			static void __stdcall OnPOP3CertKeyClicked(AnyType userObj);
@@ -125,7 +125,7 @@ namespace SSWR
 
 			virtual void OnMonitorChanged();
 
-			virtual Bool Login(Text::CStringNN user, Text::CStringNN pwd, OutParam<Int32> userId);
+			virtual Bool Login(Text::CStringNZ user, Text::CStringNZ pwd, OutParam<Int32> userId);
 			virtual UIntOS GetMessageStat(Int32 userId, OutParam<UIntOS> size);
 			virtual Bool GetUnreadList(Int32 userId, NN<Data::ArrayListNative<UInt32>> unreadList);
 			virtual Bool GetMessageInfo(Int32 userId, UInt32 msgId, NN<MessageInfo> info);

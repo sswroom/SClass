@@ -196,7 +196,7 @@ void SSWR::AVIRead::AVIREncryptFileForm::SaveOutput(UnsafeArray<const UInt8> buf
 	fs.WriteCont(buff, buffSize);
 }
 
-void SSWR::AVIRead::AVIREncryptFileForm::SetInputFile(Text::CStringNN file)
+void SSWR::AVIRead::AVIREncryptFileForm::SetInputFile(Text::CStringZ file)
 {
 	this->txtInputFile->SetText(file);
 	Text::StringBuilderUTF8 sb;

@@ -174,7 +174,7 @@ void __stdcall SSWR::AVIRead::AVIRFileAnalyseForm::OnPackItemChanged(AnyType use
 	me->txtPack->SetText(sb.ToCString());
 }
 
-Bool SSWR::AVIRead::AVIRFileAnalyseForm::OpenFile(Text::CStringNN fileName)
+Bool SSWR::AVIRead::AVIRFileAnalyseForm::OpenFile(Text::CStringZ fileName)
 {
 	NN<IO::FileAnalyse::FileAnalyser> file;
 	IO::StmData::FileData fd(fileName, false);

@@ -17,7 +17,7 @@ namespace IO
 		virtual void NextRow();
 		virtual void NextColNull();
 		virtual void NextColStr(NN<Text::String> s);
-		virtual void NextColStr(Text::CStringNN s);
+		virtual void NextColStr(Text::CStringNZ s);
 		virtual void NextColI32(Int32 v);
 		virtual void NextColU64(UInt64 v);
 		virtual void NextColTS(Data::Timestamp ts);

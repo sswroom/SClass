@@ -83,10 +83,10 @@ namespace Net
 		Optional<Net::SSLEngine> ssl;
 		NN<Text::String> apikey;
 
-		void BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNN path);
-		Optional<Text::JSONBase> GetJSON(Text::CStringNN url);
+		void BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ path);
+		Optional<Text::JSONBase> GetJSON(Text::CStringZ url);
 	public:
-		SolarEdgeAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN apikey);
+		SolarEdgeAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ apikey);
 		~SolarEdgeAPI();
 
 		Optional<Text::String> GetCurrentVersion();
@@ -98,7 +98,7 @@ namespace Net
 		Bool GetSitePower(Int32 siteId, Data::Timestamp startTime, Data::Timestamp endTime, NN<Data::ArrayListT<TimedValue>> values);
 
 		static void AppendFormDate(NN<Text::StringBuilderUTF8> sb, Data::Timestamp ts, Bool hasTime);
-		static Text::CStringNN TimeUnitGetName(TimeUnit timeUnit);
+		static Text::CStringZ TimeUnitGetName(TimeUnit timeUnit);
 	};
 }
 #endif

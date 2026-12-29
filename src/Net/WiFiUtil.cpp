@@ -3,7 +3,7 @@
 
 UnsafeArrayOpt<UTF8Char> Net::WiFiUtil::GuessDeviceType(UnsafeArray<UTF8Char> sbuff, NN<Net::WirelessLAN::BSSInfo> bss)
 {
-	Text::CStringNN manu = CSTR("");
+	Text::CStringNZ manu = CSTR("");
 	NN<Net::WirelessLANIE> ie;
 	UnsafeArray<const UInt8> ieBuff;
 	UnsafeArray<const UInt8> buffPtr;
@@ -34,7 +34,7 @@ UnsafeArrayOpt<UTF8Char> Net::WiFiUtil::GuessDeviceType(UnsafeArray<UTF8Char> sb
 						switch (itemId)
 						{
 						case 0x1021: //Manu
-							manu = Text::CStringNN(&buffPtr[4], itemSize);
+							manu = Text::CStringNZ(&buffPtr[4], itemSize);
 							break;
 						case 0x1023: //Model
 							if (manu.StartsWith(CSTR("Linksys")))

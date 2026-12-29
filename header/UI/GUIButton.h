@@ -19,11 +19,11 @@ namespace UI
 		GUIButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUIButton();
 
-		virtual void SetText(Text::CStringNN text) = 0;
+		virtual void SetText(Text::CStringZ text) = 0;
 		virtual void SetFont(Text::CString fontName, Double fontHeightPt, Bool isBold) = 0;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam) = 0;
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 
 		void EventFocus();
 		void EventFocusLost();

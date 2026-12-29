@@ -26,9 +26,9 @@ namespace UI
 			virtual ~GTKListBox();
 
 			virtual UIntOS AddItem(NN<Text::String> itemText, AnyType itemObj);
-			virtual UIntOS AddItem(Text::CStringNN itemText, AnyType itemObj);
+			virtual UIntOS AddItem(Text::CStringZ itemText, AnyType itemObj);
 			virtual UIntOS InsertItem(UIntOS index, NN<Text::String> itemText, AnyType itemObj);
-			virtual UIntOS InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj);
+			virtual UIntOS InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj);
 			virtual AnyType RemoveItem(UIntOS index);
 			virtual AnyType GetItem(UIntOS index);
 			virtual void ClearItems();
@@ -40,7 +40,7 @@ namespace UI
 			virtual UnsafeArrayOpt<UTF8Char> GetSelectedItemText(UnsafeArray<UTF8Char> buff);
 			virtual Optional<Text::String> GetSelectedItemTextNew();
 			virtual UnsafeArrayOpt<UTF8Char> GetItemText(UnsafeArray<UTF8Char> buff, UIntOS index);
-			virtual void SetItemText(UIntOS index, Text::CStringNN text);
+			virtual void SetItemText(UIntOS index, Text::CStringZ text);
 			virtual Optional<Text::String> GetItemTextNew(UIntOS index);
 			virtual IntOS GetItemHeight();
 

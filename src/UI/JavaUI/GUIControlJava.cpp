@@ -58,7 +58,7 @@ void UI::GUIControl::Close()
 //	gtk_widget_destroy((GtkWidget*)this->hwnd);
 }
 
-void UI::GUIControl::SetText(Text::CStringNN text)
+void UI::GUIControl::SetText(Text::CStringZ text)
 {
 	/////////////////////////////////
 }

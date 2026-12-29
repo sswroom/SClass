@@ -47,7 +47,7 @@ void UI::JavaUI::JUITextBox::SetPasswordChar(UTF32Char c)
 	}
 }
 
-void UI::JavaUI::JUITextBox::SetText(Text::CStringNN lbl)
+void UI::JavaUI::JUITextBox::SetText(Text::CStringZ lbl)
 {
 	NN<Java::JavaJTextComponent> txt;
 	if (Optional<Java::JavaJTextComponent>::ConvertFrom(this->hwnd).SetTo(txt))

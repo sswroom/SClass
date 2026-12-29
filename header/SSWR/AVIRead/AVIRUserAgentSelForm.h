@@ -46,12 +46,12 @@ namespace SSWR
 			static void __stdcall OnUserAgentDblClk(AnyType userObj, UIntOS itemIndex);
 			void UpdateUAList(Manage::OSInfo::OSType os, Text::CString osVer, Net::BrowserInfo::BrowserType browser);
 		public:
-			AVIRUserAgentSelForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringNN currUserAgent);
+			AVIRUserAgentSelForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringZ currUserAgent);
 			virtual ~AVIRUserAgentSelForm();
 
 			virtual void OnMonitorChanged();
 
-			Text::CStringNN GetUserAgent();
+			Text::CStringZ GetUserAgent();
 		};
 	}
 }

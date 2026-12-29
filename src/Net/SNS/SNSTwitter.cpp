@@ -3,7 +3,7 @@
 #include "Net/SNS/SNSTwitter.h"
 #include "Text/StringBuilderUTF8.h"
 
-Net::SNS::SNSTwitter::SNSTwitter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent, Text::CStringNN channelId)
+Net::SNS::SNSTwitter::SNSTwitter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent, Text::CStringNZ channelId)
 {
 	NEW_CLASSNN(this->ctrl, Net::WebSite::WebSiteTwitterControl(clif, ssl, encFact, userAgent));
 	this->channelId = Text::String::New(channelId);

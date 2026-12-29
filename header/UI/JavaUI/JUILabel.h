@@ -16,7 +16,7 @@ namespace UI
 			JUILabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText);
 			virtual ~JUILabel();
 
-			virtual void SetText(Text::CStringNN text);
+			virtual void SetText(Text::CStringZ text);
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 			virtual Bool HasTextColor();
 			virtual UInt32 GetTextColor();

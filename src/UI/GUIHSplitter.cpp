@@ -10,7 +10,7 @@ UI::GUIHSplitter::~GUIHSplitter()
 {
 }
 
-Text::CStringNN UI::GUIHSplitter::GetObjectClass() const
+Text::CStringZ UI::GUIHSplitter::GetObjectClass() const
 {
 	return CSTR("HSplitter");
 }

@@ -14,7 +14,7 @@ Python::PythonUnicode::PythonUnicode(AnyType unicode) : PythonObject(unicode)
 {
 }
 
-Python::PythonUnicode::PythonUnicode(Text::CStringNN str) : PythonObject(PyUnicode_FromStringAndSize((const Char*)str.v.Ptr(), (Py_ssize_t)str.leng))
+Python::PythonUnicode::PythonUnicode(Text::CStringNZ str) : PythonObject(PyUnicode_FromStringAndSize((const Char*)str.v.Ptr(), (Py_ssize_t)str.leng))
 {
 }
 

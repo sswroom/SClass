@@ -28,7 +28,7 @@
 }
 {"ChanType":"EM","IsEncrypt":false,"IsSign":false,"IsRestricted":false,"IsUrgent":false,"ValidityPeriod":-1,"ContentDetail":{"CharSet":"UTF-8","ContentType":"text/html","Subject":"Email Testing","Content":"This is a test email","AtthFile":[]},"RecipientDetail":[{"ChanAddr":"sswroom@yahoo.com","CcAddr":null,"BccAddr":null,"RecipientAtthFile":[]}]}
 */
-Net::Email::GCISClient::GCISClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN notifyURL, NN<Crypto::Cert::X509Cert> cert, NN<Crypto::Cert::X509File> key)
+Net::Email::GCISClient::GCISClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ notifyURL, NN<Crypto::Cert::X509Cert> cert, NN<Crypto::Cert::X509File> key)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -46,7 +46,7 @@ Net::Email::GCISClient::~GCISClient()
 	this->svrCert.Delete();
 }
 
-Bool Net::Email::GCISClient::SendMessage(Bool intranetChannel, Text::CString charset, Text::CStringNN contentType, Text::CStringNN subject, Text::CStringNN content, Text::CStringNN toList, Text::CString ccList, Text::CString bccList, Optional<Text::StringBuilderUTF8> sbError)
+Bool Net::Email::GCISClient::SendMessage(Bool intranetChannel, Text::CString charset, Text::CStringNZ contentType, Text::CStringNZ subject, Text::CStringNZ content, Text::CStringNZ toList, Text::CString ccList, Text::CString bccList, Optional<Text::StringBuilderUTF8> sbError)
 {
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateClient(this->clif, ssl, CSTR("GCISClient/1.0"), false, true);
 	NN<Text::StringBuilderUTF8> nnsb;
@@ -138,12 +138,12 @@ Optional<Crypto::Cert::X509File> Net::Email::GCISClient::GetServerCertChain() co
 	return this->svrCert;
 }
 
-void Net::Email::GCISClient::ParseEmailAddresses(NN<Text::JSONBuilder> builder, Text::CStringNN toList, Text::CString ccList, Text::CString bccList)
+void Net::Email::GCISClient::ParseEmailAddresses(NN<Text::JSONBuilder> builder, Text::CStringNZ toList, Text::CString ccList, Text::CString bccList)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::PString sarr[10];
 	sb.Append(toList);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	UIntOS strCnt = Text::StrSplitTrimP(sarr, 10, sb, ',');
 	UIntOS i = 0;
 	while (i < strCnt)

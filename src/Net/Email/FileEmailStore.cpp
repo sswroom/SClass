@@ -172,7 +172,7 @@ Int64 Net::Email::FileEmailStore::NextEmailId()
 	return id;
 }
 
-Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNN serverName, NN<const Net::Email::SMTPServer::MailStatus> mail)
+Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNZ serverName, NN<const Net::Email::SMTPServer::MailStatus> mail)
 {
 	NN<IO::MemoryStream> dataStm;
 	if (!mail->dataStm.SetTo(dataStm))
@@ -227,7 +227,7 @@ Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::Ad
 		file->rcptList.Add(mail->rcptTo.GetItemNoCheck(i)->Clone());
 
 		sb.AppendC(UTF8STRC("X-Apparently-To: "));
-		Text::CStringNN rcptTo = mail->rcptTo.GetItemNoCheck(i)->ToCString();
+		Text::CStringNZ rcptTo = mail->rcptTo.GetItemNoCheck(i)->ToCString();
 		if (rcptTo.StartsWith(UTF8STRC("RCPT TO:")))
 		{
 			rcptTo = rcptTo.Substring(8).LTrim();
@@ -262,7 +262,7 @@ Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::Ad
 	return true;
 }
 
-Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNN serverName, NN<const Text::MIMEObj::MailMessage> mail)
+Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNZ serverName, NN<const Text::MIMEObj::MailMessage> mail)
 {
 	Data::DateTime currTime;
 	UIntOS i;
@@ -306,7 +306,7 @@ Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::Ad
 		file->rcptList.Add(recpList.GetItemNoCheck(i)->address->Clone());
 
 		sb.AppendC(UTF8STRC("X-Apparently-To: "));
-		Text::CStringNN rcptTo = recpList.GetItemNoCheck(i)->address->ToCString();
+		Text::CStringNZ rcptTo = recpList.GetItemNoCheck(i)->address->ToCString();
 		if (rcptTo.StartsWith(UTF8STRC("RCPT TO:")))
 		{
 			rcptTo = rcptTo.Substring(8).LTrim();

@@ -48,7 +48,7 @@ void SSWR::AVIRead::AVIRASN1DataForm::AddHashTypes(NN<UI::GUIComboBox> cbo, Cryp
 
 Bool SSWR::AVIRead::AVIRASN1DataForm::FileIsSign(NN<Text::String> fileName)
 {
-	UInt8 fileCont[172];
+	UInt8 fileCont[174];
 	UInt8 decCont[256];
 	UInt64 fileLen;
 	UIntOS decSize;
@@ -59,7 +59,7 @@ Bool SSWR::AVIRead::AVIRASN1DataForm::FileIsSign(NN<Text::String> fileName)
 		if (fs.Read(Data::ByteArray(fileCont, (UIntOS)fileLen)) == (UIntOS)fileLen)
 		{
 			Text::TextBinEnc::Base64Enc enc;
-			decSize = enc.DecodeBin(Text::CStringNN(fileCont, (UIntOS)fileLen), decCont);
+			decSize = enc.DecodeBin(Text::CStringNZ(fileCont, (UIntOS)fileLen), decCont);
 			if (decSize == 128)
 			{
 				return true;
@@ -464,7 +464,7 @@ UIntOS SSWR::AVIRead::AVIRASN1DataForm::ParseSignature(NN<Text::PString> s, Unsa
 		else if (s->StartsWith(UTF8STRC("MI")))
 		{
 			Text::TextBinEnc::Base64Enc enc;
-			signLen = enc.DecodeBin(Text::CStringNN(s->v, s->leng), signBuff);
+			signLen = enc.DecodeBin(Text::CStringNZ(s->v, s->leng), signBuff);
 			if (signLen == 0)
 			{
 				this->ui->ShowMsgOK(CSTR("Please enter valid Signature (Invalid base64 format3)"), CSTR("Verify Signature"), this);
@@ -492,7 +492,7 @@ UIntOS SSWR::AVIRead::AVIRASN1DataForm::ParseSignature(NN<Text::PString> s, Unsa
 				if (fs.Read(Data::ByteArray(fileCont, (UIntOS)fileLen)) == fileLen)
 				{
 					Text::TextBinEnc::Base64Enc enc;
-					signLen = enc.DecodeBin(Text::CStringNN(fileCont, (UIntOS)fileLen), signBuff);
+					signLen = enc.DecodeBin(Text::CStringNZ(fileCont, (UIntOS)fileLen), signBuff);
 					if (signLen == 128)
 					{
 						succ = true;
@@ -504,7 +504,7 @@ UIntOS SSWR::AVIRead::AVIRASN1DataForm::ParseSignature(NN<Text::PString> s, Unsa
 				if (fs.Read(Data::ByteArray(fileCont, (UIntOS)fileLen)) == fileLen)
 				{
 					Text::TextBinEnc::Base64Enc enc;
-					signLen = enc.DecodeBin(Text::CStringNN(fileCont, (UIntOS)fileLen), signBuff);
+					signLen = enc.DecodeBin(Text::CStringNZ(fileCont, (UIntOS)fileLen), signBuff);
 					if (signLen == 256)
 					{
 						succ = true;
@@ -520,7 +520,7 @@ UIntOS SSWR::AVIRead::AVIRASN1DataForm::ParseSignature(NN<Text::PString> s, Unsa
 		else if (s->leng == 172)
 		{
 			Text::TextBinEnc::Base64Enc enc;
-			signLen = enc.DecodeBin(Text::CStringNN(s->v, 172), signBuff);
+			signLen = enc.DecodeBin(Text::CStringNZ(s->v, 172), signBuff);
 			if (signLen != 128)
 			{
 				this->ui->ShowMsgOK(CSTR("Please enter valid Signature (Invalid base64 format)"), CSTR("Verify Signature"), this);
@@ -539,7 +539,7 @@ UIntOS SSWR::AVIRead::AVIRASN1DataForm::ParseSignature(NN<Text::PString> s, Unsa
 		else if (s->leng == 344)
 		{
 			Text::TextBinEnc::Base64Enc enc;
-			signLen = enc.DecodeBin(Text::CStringNN(s->v, 344), signBuff);
+			signLen = enc.DecodeBin(Text::CStringNZ(s->v, 344), signBuff);
 			if (signLen != 256)
 			{
 				this->ui->ShowMsgOK(CSTR("Please enter valid Signature (Invalid base64 format2)"), CSTR("Verify Signature"), this);

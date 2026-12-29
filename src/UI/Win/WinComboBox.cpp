@@ -38,7 +38,7 @@ UI::Win::WinComboBox::~WinComboBox()
 {
 }
 
-void UI::Win::WinComboBox::SetText(Text::CStringNN text)
+void UI::Win::WinComboBox::SetText(Text::CStringZ text)
 {
 	if (this->allowEdit)
 	{
@@ -108,7 +108,7 @@ UIntOS UI::Win::WinComboBox::AddItem(NN<Text::String> itemText, AnyType itemObj)
 	return (UIntOS)i;
 }
 
-UIntOS UI::Win::WinComboBox::AddItem(Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::Win::WinComboBox::AddItem(Text::CStringZ itemText, AnyType itemObj)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(itemText.v);
 	IntOS i = SendMessage((HWND)hwnd.OrNull(), CB_ADDSTRING, 0, (LPARAM)wptr.Ptr());
@@ -138,7 +138,7 @@ UIntOS UI::Win::WinComboBox::InsertItem(UIntOS index, NN<Text::String> itemText,
 	return (UIntOS)i;
 }
 
-UIntOS UI::Win::WinComboBox::InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::Win::WinComboBox::InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(itemText.v);
 	IntOS i = SendMessage((HWND)hwnd.OrNull(), CB_INSERTSTRING, index, (LPARAM)wptr.Ptr());

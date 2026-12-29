@@ -2,7 +2,7 @@
 #include "Text/CharUtil.h"
 #include "Text/StringCaseConverter.h"
 
-Text::CStringNN Text::CaseTypeGetSample(CaseType caseType)
+Text::CStringZ Text::CaseTypeGetSample(CaseType caseType)
 {
 	switch (caseType)
 	{
@@ -27,7 +27,7 @@ Text::CStringNN Text::CaseTypeGetSample(CaseType caseType)
 	}
 }
 
-Text::CStringNN Text::CaseTypeGetName(CaseType caseType)
+Text::CStringZ Text::CaseTypeGetName(CaseType caseType)
 {
 	switch (caseType)
 	{

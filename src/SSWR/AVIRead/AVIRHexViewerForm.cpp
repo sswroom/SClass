@@ -439,12 +439,12 @@ void __stdcall SSWR::AVIRead::AVIRHexViewerForm::OnDevrivedBuffClicked(AnyType u
 	me->core->OpenHex(memData, me->hexView->CreateDevrivedAnaylse());
 }
 
-Bool SSWR::AVIRead::AVIRHexViewerForm::LoadFile(Text::CStringNN fileName, Bool dynamicSize)
+Bool SSWR::AVIRead::AVIRHexViewerForm::LoadFile(Text::CStringNZ fileName, Bool dynamicSize)
 {
 	Bool succ = this->hexView->LoadFile(fileName, dynamicSize);
 	if (succ)
 	{
-		Text::CStringNN name;
+		Text::CStringZ name;
 		if (this->hexView->GetAnalyzerName().SetTo(name))
 		{
 			this->txtFileFormat->SetText(name);
@@ -649,7 +649,7 @@ void SSWR::AVIRead::AVIRHexViewerForm::SetData(NN<IO::StreamData> fd, Optional<I
 {
 	if (this->hexView->LoadData(fd->GetPartialData(0, fd->GetDataSize()), fileAnalyse))
 	{
-		Text::CStringNN name;
+		Text::CStringZ name;
 		if (this->hexView->GetAnalyzerName().SetTo(name))
 		{
 			this->txtFileFormat->SetText(name);

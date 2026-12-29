@@ -30,7 +30,7 @@ gboolean UI::GTK::GTKTextBox::SignalKeyDown(GtkWidget *widget, GdkEvent *event, 
 	return me->EventKeyDown(event->key.keyval) == UI::EventState::StopEvent;
 }
 
-void UI::GTK::GTKTextBox::InitTextBox(Text::CStringNN lbl, Bool multiLine)
+void UI::GTK::GTKTextBox::InitTextBox(Text::CStringZ lbl, Bool multiLine)
 {
 	if (multiLine)
 	{
@@ -55,7 +55,7 @@ void UI::GTK::GTKTextBox::InitTextBox(Text::CStringNN lbl, Bool multiLine)
 	}
 }
 
-UI::GTK::GTKTextBox::GTKTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText) : UI::GUITextBox(ui, parent)
+UI::GTK::GTKTextBox::GTKTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText) : UI::GUITextBox(ui, parent)
 {
 	this->InitTextBox(initText, false);
 	this->hwnd = (ControlHandle*)this->widget;
@@ -63,7 +63,7 @@ UI::GTK::GTKTextBox::GTKTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> par
 	this->Show();
 }
 
-UI::GTK::GTKTextBox::GTKTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool isMultiline) : UI::GUITextBox(ui, parent)
+UI::GTK::GTKTextBox::GTKTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool isMultiline) : UI::GUITextBox(ui, parent)
 {
 	this->InitTextBox(initText, isMultiline);
 	if (isMultiline)
@@ -150,7 +150,7 @@ void UI::GTK::GTKTextBox::SetPasswordChar(UTF32Char c)
 	}
 }
 
-void UI::GTK::GTKTextBox::SetText(Text::CStringNN lbl)
+void UI::GTK::GTKTextBox::SetText(Text::CStringZ lbl)
 {
 	UIntOS lblLeng = lbl.leng;
 	if (this->multiLine)

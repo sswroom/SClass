@@ -23,10 +23,10 @@ namespace UI
 			virtual ~WinListBox();
 
 			virtual UIntOS AddItem(NN<Text::String> itemText, AnyType itemObj);
-			virtual UIntOS AddItem(Text::CStringNN itemText, AnyType itemObj);
+			virtual UIntOS AddItem(Text::CStringZ itemText, AnyType itemObj);
 			UIntOS AddItem(const WChar *itemText, AnyType itemObj);
 			virtual UIntOS InsertItem(UIntOS index, NN<Text::String> itemText, AnyType itemObj);
-			virtual UIntOS InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj);
+			virtual UIntOS InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj);
 			UIntOS InsertItem(UIntOS index, const WChar *itemText, AnyType itemObj);
 			virtual AnyType RemoveItem(UIntOS index);
 			virtual AnyType GetItem(UIntOS index);
@@ -41,7 +41,7 @@ namespace UI
 			virtual Optional<Text::String> GetSelectedItemTextNew();
 			virtual UnsafeArrayOpt<UTF8Char> GetItemText(UnsafeArray<UTF8Char> buff, UIntOS index);
 			WChar *GetItemText(WChar *buff, UIntOS index);
-			virtual void SetItemText(UIntOS index, Text::CStringNN text);
+			virtual void SetItemText(UIntOS index, Text::CStringZ text);
 			virtual Optional<Text::String> GetItemTextNew(UIntOS index);
 			virtual IntOS GetItemHeight();
 

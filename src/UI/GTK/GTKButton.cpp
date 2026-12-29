@@ -41,7 +41,7 @@ gboolean UI::GTK::GTKButton::SignalFocusLost(void *window, void *userObj)
 	return FALSE;
 }
 
-UI::GTK::GTKButton::GTKButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN label) : UI::GUIButton(ui, parent)
+UI::GTK::GTKButton::GTKButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ label) : UI::GUIButton(ui, parent)
 {
 	this->hwnd = (ControlHandle*)gtk_button_new();
 	this->SetText(label);
@@ -62,7 +62,7 @@ UI::GTK::GTKButton::~GTKButton()
 {
 }
 
-void UI::GTK::GTKButton::SetText(Text::CStringNN text)
+void UI::GTK::GTKButton::SetText(Text::CStringZ text)
 {
 	UnsafeArray<UTF8Char> cptr;
 	UTF8Char c;
@@ -95,7 +95,7 @@ void UI::GTK::GTKButton::SetFont(Text::CString fontName, Double fontHeightPt, Bo
 #if GDK_VERSION_AFTER(3, 16)
 	Text::CSSBuilder builder(Text::CSSBuilder::PM_SPACE);
 	builder.NewStyle(CSTR("label"), nullptr);
-	Text::CStringNN nnname;
+	Text::CStringZ nnname;
 	if (fontName.SetTo(nnname)) builder.AddFontFamily(nnname);
 	if (fontHeightPt != 0) builder.AddFontSize(fontHeightPt * this->hdpi / this->ddpi, Math::Unit::Distance::DU_PIXEL);
 	if (isBold) builder.AddFontWeight(Text::CSSBuilder::FONT_WEIGHT_BOLD);

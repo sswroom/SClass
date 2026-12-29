@@ -432,8 +432,8 @@ Bool SSWR::AVIRead::AVIRImageControl::GetCameraName(NN<Text::StringBuilderUTF8> 
 {
 	Text::CString make = exif->GetPhotoMake();
 	Text::CString model = exif->GetPhotoModel();
-	Text::CStringNN nnmake;
-	Text::CStringNN nnmodel;
+	Text::CStringZ nnmake;
+	Text::CStringZ nnmodel;
 	if (make.SetTo(nnmake) && model.SetTo(nnmodel))
 	{
 		if (nnmodel.StartsWith(nnmake.v, nnmake.leng))
@@ -462,7 +462,7 @@ Bool SSWR::AVIRead::AVIRImageControl::GetCameraName(NN<Text::StringBuilderUTF8> 
 	return true;
 }
 
-UnsafeArrayOpt<Double> SSWR::AVIRead::AVIRImageControl::GetCameraGamma(Text::CStringNN cameraName, OutParam<UInt32> gammaCnt)
+UnsafeArrayOpt<Double> SSWR::AVIRead::AVIRImageControl::GetCameraGamma(Text::CStringNZ cameraName, OutParam<UInt32> gammaCnt)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -574,7 +574,7 @@ SSWR::AVIRead::AVIRImageControl::~AVIRImageControl()
 	this->colorSess->RemoveHandler(*this);
 }
 
-Text::CStringNN SSWR::AVIRead::AVIRImageControl::GetObjectClass() const
+Text::CStringZ SSWR::AVIRead::AVIRImageControl::GetObjectClass() const
 {
 	return CSTR("AVIRImageControl");
 }
@@ -885,7 +885,7 @@ void SSWR::AVIRead::AVIRImageControl::SetFolder(Text::CString folderPath)
 		sfolderPath->Release();
 		this->folderPath = nullptr;
 	}
-	Text::CStringNN nnfolderPath;
+	Text::CStringZ nnfolderPath;
 	if (folderPath.SetTo(nnfolderPath) && nnfolderPath.leng > 0)
 	{
 		Sync::MutexUsage mutUsage(this->folderMut);
@@ -969,7 +969,7 @@ void SSWR::AVIRead::AVIRImageControl::SetProgressHandler(ProgressUpdated hdlr, A
 	this->progHdlrObj = userObj;
 }
 
-Optional<Media::StaticImage> SSWR::AVIRead::AVIRImageControl::LoadImage(Text::CStringNN fileName)
+Optional<Media::StaticImage> SSWR::AVIRead::AVIRImageControl::LoadImage(Text::CStringNZ fileName)
 {
 	NN<SSWR::AVIRead::AVIRImageControl::ImageStatus> status;
 	Optional<Media::StaticImage> outImg = nullptr;
@@ -1003,7 +1003,7 @@ Optional<Media::StaticImage> SSWR::AVIRead::AVIRImageControl::LoadImage(Text::CS
 	return outImg;
 }
 
-Optional<Media::StaticImage> SSWR::AVIRead::AVIRImageControl::LoadOriImage(Text::CStringNN fileName)
+Optional<Media::StaticImage> SSWR::AVIRead::AVIRImageControl::LoadOriImage(Text::CStringNZ fileName)
 {
 	NN<SSWR::AVIRead::AVIRImageControl::ImageStatus> status;
 	Optional<Media::StaticImage> outImg = nullptr;

@@ -34,7 +34,7 @@ void __stdcall SSWR::AVIRead::AVIRImageBatchForm::OnFolderClicked(AnyType userOb
 void __stdcall SSWR::AVIRead::AVIRImageBatchForm::OnImageChanged(AnyType userObj, Text::CString fileName, Optional<const SSWR::AVIRead::AVIRImageControl::ImageSetting> setting)
 {
 	NN<SSWR::AVIRead::AVIRImageBatchForm> me = userObj.GetNN<SSWR::AVIRead::AVIRImageBatchForm>();
-	Text::CStringNN nnfileName;
+	Text::CStringZ nnfileName;
 	NN<const SSWR::AVIRead::AVIRImageControl::ImageSetting> nnsetting;
 	if (!fileName.SetTo(nnfileName) || nnfileName.leng == 0 || !setting.SetTo(nnsetting))
 	{

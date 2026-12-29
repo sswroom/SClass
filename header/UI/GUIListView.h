@@ -39,21 +39,21 @@ namespace UI
 		void ChangeColumnCnt(UIntOS newColCnt);
 		UIntOS GetColumnCnt();
 		Bool AddColumn(NN<Text::String> columnName, Double colWidth);
-		Bool AddColumn(Text::CStringNN columnName, Double colWidth);
+		Bool AddColumn(Text::CStringZ columnName, Double colWidth);
 		Bool AddColumn(UnsafeArray<const WChar> columnName, Double colWidth);
 		Bool SetColumnWidth(UIntOS index, Double colWidth);
 		Bool ClearAll();
 
 		UIntOS AddItem(NN<Text::String> itemText, AnyType itemObj);
-		UIntOS AddItem(Text::CStringNN itemText, AnyType itemObj);
+		UIntOS AddItem(Text::CStringZ itemText, AnyType itemObj);
 		UIntOS AddItem(UnsafeArray<const WChar> itemText, AnyType itemObj);
-		UIntOS AddItem(Text::CStringNN itemText, AnyType itemObj, UIntOS imageIndex);
+		UIntOS AddItem(Text::CStringZ itemText, AnyType itemObj, UIntOS imageIndex);
 		Bool SetSubItem(UIntOS index, UIntOS subIndex, NN<Text::String> text);
-		Bool SetSubItem(UIntOS index, UIntOS subIndex, Text::CStringNN text);
+		Bool SetSubItem(UIntOS index, UIntOS subIndex, Text::CStringZ text);
 		Bool SetSubItem(UIntOS index, UIntOS subIndex, UnsafeArray<const WChar> text);
 		Bool GetSubItem(UIntOS index, UIntOS subIndex, NN<Text::StringBuilderUTF8> sb);
 		UIntOS InsertItem(UIntOS index, NN<Text::String> itemText, AnyType itemObj);
-		UIntOS InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj);
+		UIntOS InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj);
 		UIntOS InsertItem(UIntOS index, UnsafeArray<const WChar> itemText, AnyType itemObj);
 		AnyType RemoveItem(UIntOS index);
 		AnyType GetItem(UIntOS index);
@@ -78,7 +78,7 @@ namespace UI
 		void BeginUpdate();
 		void EndUpdate();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 		virtual void OnSizeChanged(Bool updateScn);
 		void EventSelChg();

@@ -27,7 +27,7 @@ namespace IO
 			Sync::Event recvEvt;
 
 			static UInt32 __stdcall RecvThread(AnyType userObj);
-			Bool SendCommand(Text::CStringNN cmd, UnsafeArray<UTF8Char> cmdReply, Int32 cmdTimeout);
+			Bool SendCommand(Text::CStringNZ cmd, UnsafeArray<UTF8Char> cmdReply, Int32 cmdTimeout);
 			Bool GetParameter(UInt8 opCodePage, UInt8 opCode, OutParam<UInt16> maxVal, OutParam<UInt16> currVal, Int32 cmdTimeout);
 			Bool SetParameter(UInt8 opCodePage, UInt8 opCode, UInt16 val, Int32 cmdTimeout);
 		public:

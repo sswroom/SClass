@@ -21,7 +21,7 @@ namespace SSWR
 
 			static void __stdcall OnOKClicked(AnyType userObj);
 		public:
-			AVIRStringMsgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringNN title, Text::CStringNN msg);
+			AVIRStringMsgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringZ title, Text::CStringZ msg);
 			virtual ~AVIRStringMsgForm();
 
 			virtual void OnMonitorChanged();

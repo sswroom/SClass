@@ -85,7 +85,7 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::UpdateBounds()
 	this->btnExport->SetEnabled(true);
 }
 
-void SSWR::AVIRead::AVIROSMTileGeneratorForm::AddFile(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIROSMTileGeneratorForm::AddFile(Text::CStringNZ fileName)
 {
 	IO::StmData::FileData fd(fileName, false);
 	NN<Map::MapDrawLayer> layer;
@@ -105,7 +105,7 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::AddFile(Text::CStringNN fileName)
 	}
 }
 
-void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNZ fileName)
 {
 	Math::RectAreaDbl bounds;
 	if (!this->env->GetBounds(nullptr, bounds))
@@ -183,8 +183,8 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileNa
 	IO::ZIPBuilder zip(fs, IO::ZIPOS::UNIX);
 
 	Map::TileMap::TileFormat tileFormat;
-	Text::CStringNN formatName;
-	Text::CStringNN extension;
+	Text::CStringZ formatName;
+	Text::CStringZ extension;
 	IntOS formatIndex = this->cboFormat->GetSelectedItem().GetIntOS();
 	if (formatIndex == 0)
 	{
@@ -206,7 +206,7 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileNa
 	}
 
 	UIntOS i;
-	Text::CStringNN tileName = fileName;
+	Text::CStringNZ tileName = fileName;
 	i = tileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 	if (i != INVALID_INDEX)
 	{
@@ -216,7 +216,7 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileNa
 	i = tileName.LastIndexOf('.');
 	if (i != INVALID_INDEX)
 	{
-		json.ObjectAddStr(CSTR("name"), Text::CStringNN(tileName.v, i));
+		json.ObjectAddStr(CSTR("name"), Text::CStringNZ(tileName.v, i));
 	}
 	else
 	{
@@ -240,7 +240,7 @@ void SSWR::AVIRead::AVIROSMTileGeneratorForm::ExportTiles(Text::CStringNN fileNa
 	json.ArrayAddFloat64(maxLat);
 	json.ArrayEnd();
 	json.ObjectAddStr(CSTR("profile"), CSTR("mercator"));
-	Text::CStringNN metadata = json.Build();
+	Text::CStringZ metadata = json.Build();
 	Data::Timestamp now = Data::Timestamp::UtcNow();
 	Bool success = zip.AddFile(CSTR("metadata.json"), metadata.v, metadata.leng, now, now, now, Data::Compress::Deflater::CompLevel::BestSpeed, 0);
 

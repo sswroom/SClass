@@ -36,10 +36,10 @@ void IO::CSVTableWriter::NextColStr(NN<Text::String> s)
 	nns->Release();
 }
 
-void IO::CSVTableWriter::NextColStr(Text::CStringNN s)
+void IO::CSVTableWriter::NextColStr(Text::CStringNZ s)
 {
 	NextColNull();
-	NN<Text::String> nns = Text::String::NewCSVRec(s.v);
+	NN<Text::String> nns = Text::String::NewCSVRec(s);
 	this->stm->Write(nns->ToByteArray());
 	nns->Release();
 }

@@ -49,7 +49,7 @@ Optional<IO::TVControl> IO::TVControl::CreateTVControl(NN<IO::Stream> stm, TVTyp
 	}
 }
 
-Text::CStringNN IO::TVControl::GetCommandName(CommandType cmdType)
+Text::CStringZ IO::TVControl::GetCommandName(CommandType cmdType)
 {
 	switch (cmdType)
 	{

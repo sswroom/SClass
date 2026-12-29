@@ -62,7 +62,7 @@ void __stdcall SSWR::AVIRead::AVIRImageBatchConvForm::OnConvertClicked(AnyType u
 	NN<IO::Path::FindFileSession> sess;
 	csess.succ = true;
 	csess.errMsg = nullptr;
-	Text::CStringNN ext;
+	Text::CStringZ ext;
 	if (me->radFormatWebP->IsSelected())
 	{
 		NEW_CLASSNN(csess.exporter, Exporter::WebPExporter());
@@ -206,7 +206,7 @@ void SSWR::AVIRead::AVIRImageBatchConvForm::StopThreads()
 	this->threadStates = nullptr;
 }
 
-void SSWR::AVIRead::AVIRImageBatchConvForm::MTConvertFile(NN<ConvertSess> sess, Text::CStringNN srcFile, Text::CStringNN destFile)
+void SSWR::AVIRead::AVIRImageBatchConvForm::MTConvertFile(NN<ConvertSess> sess, Text::CStringNZ srcFile, Text::CStringNZ destFile)
 {
 	UnsafeArray<ThreadState> threadStates;
 	if (!this->threadStates.SetTo(threadStates))
@@ -241,7 +241,7 @@ void SSWR::AVIRead::AVIRImageBatchConvForm::MTConvertFile(NN<ConvertSess> sess, 
 	}
 }
 
-void SSWR::AVIRead::AVIRImageBatchConvForm::ConvertFile(NN<ConvertSess> sess, Text::CStringNN srcFile, Text::CStringNN destFile)
+void SSWR::AVIRead::AVIRImageBatchConvForm::ConvertFile(NN<ConvertSess> sess, Text::CStringNZ srcFile, Text::CStringNZ destFile)
 {
 	Optional<Media::ImageList> imgList;
 	NN<Media::ImageList> nnimgList;

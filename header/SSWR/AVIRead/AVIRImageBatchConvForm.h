@@ -69,8 +69,8 @@ namespace SSWR
 
 			void StartThreads();
 			void StopThreads();
-			void MTConvertFile(NN<ConvertSess> sess, Text::CStringNN srcFile, Text::CStringNN destFile);
-			void ConvertFile(NN<ConvertSess> sess, Text::CStringNN srcFile, Text::CStringNN destFile);
+			void MTConvertFile(NN<ConvertSess> sess, Text::CStringNZ srcFile, Text::CStringNZ destFile);
+			void ConvertFile(NN<ConvertSess> sess, Text::CStringNZ srcFile, Text::CStringNZ destFile);
 		public:
 			AVIRImageBatchConvForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRImageBatchConvForm();

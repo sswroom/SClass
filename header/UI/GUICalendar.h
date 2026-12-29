@@ -19,7 +19,7 @@ namespace UI
 		GUICalendar(NN<GUICore> ui, Optional<UI::GUIClientControl> parent);
 		virtual ~GUICalendar();
 
-		virtual Text::CStringNN GetObjectClass();
+		virtual Text::CStringZ GetObjectClass();
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 
 		void GetSelectedTime(NN<Data::DateTime> dt);

@@ -342,7 +342,7 @@ UI::GUICustomDraw::~GUICustomDraw()
 	MemFreeNN(data);
 }
 
-Text::CStringNN UI::GUICustomDraw::GetObjectClass() const
+Text::CStringZ UI::GUICustomDraw::GetObjectClass() const
 {
 	return CSTR("CustomDraw");
 }

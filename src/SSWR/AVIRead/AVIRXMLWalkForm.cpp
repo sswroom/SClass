@@ -27,7 +27,7 @@ void __stdcall SSWR::AVIRead::AVIRXMLWalkForm::OnFileDrop(AnyType userObj, Data:
 	}
 }
 
-void SSWR::AVIRead::AVIRXMLWalkForm::LoadFile(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRXMLWalkForm::LoadFile(Text::CStringZ fileName)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::XMLReader::ParseMode mode;

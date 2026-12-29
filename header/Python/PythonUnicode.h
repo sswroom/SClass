@@ -8,7 +8,7 @@ namespace Python
 	{
 	public:
 		PythonUnicode(AnyType unicode);
-		PythonUnicode(Text::CStringNN str);
+		PythonUnicode(Text::CStringNZ str);
 		virtual ~PythonUnicode();
 
 		virtual ObjectType GetObjectType() const;

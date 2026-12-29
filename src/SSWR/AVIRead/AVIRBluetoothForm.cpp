@@ -255,7 +255,7 @@ SSWR::AVIRead::AVIRBluetoothForm::AVIRBluetoothForm(Optional<UI::GUIClientContro
 	UIntOS j;
 	Data::ArrayListNN<IO::BTController> btList;
 	NN<BTStatus> btStatus;
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	Text::StringBuilderUTF8 sb;
 	this->currDev = nullptr;
 

@@ -64,12 +64,12 @@ namespace Media
 		void SetCurrentProfile(UIntOS index);
 		Optional<const ResizeProfile> GetProfile(UIntOS index) const;
 		NN<const ResizeProfile> GetProfileNoCheck(UIntOS index) const;
-		Bool AddProfile(Text::CStringNN profileName, Text::CStringNN suffix, UInt32 targetWidth, UInt32 targetHeight, OutputType outType, UInt32 outParam, Text::CString watermark, SizeType sizeType);
+		Bool AddProfile(Text::CStringNZ profileName, Text::CStringNZ suffix, UInt32 targetWidth, UInt32 targetHeight, OutputType outType, UInt32 outParam, Text::CString watermark, SizeType sizeType);
 		Bool RemoveProfile(UIntOS index);
 
-		void ProcessFile(Text::CStringNN fileName);
-		Bool SaveProfile(Text::CStringNN fileName);
-		Bool LoadProfile(Text::CStringNN fileName);
+		void ProcessFile(Text::CStringNZ fileName);
+		Bool SaveProfile(Text::CStringNZ fileName);
+		Bool LoadProfile(Text::CStringNZ fileName);
 	};
 }
 #endif

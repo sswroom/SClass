@@ -181,7 +181,7 @@ void __stdcall SSWR::AVIRead::AVIRGISTileDownloadForm::OnStopClicked(AnyType use
 	me->stopDownload = true;
 }
 
-void SSWR::AVIRead::AVIRGISTileDownloadForm::SaveTilesDir(Text::CStringNN folderName, UIntOS userMinLevel, UIntOS userMaxLevel)
+void SSWR::AVIRead::AVIRGISTileDownloadForm::SaveTilesDir(Text::CStringNZ folderName, UIntOS userMinLevel, UIntOS userMaxLevel)
 {
 	NN<Map::TileMap> tileMap = this->lyr->GetTileMap();
 	UIntOS tileMinLevel = tileMap->GetMinLevel();
@@ -196,7 +196,7 @@ void SSWR::AVIRead::AVIRGISTileDownloadForm::SaveTilesDir(Text::CStringNN folder
 	WriteTiles(writer, userMinLevel, userMaxLevel);
 }
 
-void SSWR::AVIRead::AVIRGISTileDownloadForm::SaveTilesFile(Text::CStringNN fileName, UIntOS fileType, UIntOS userMinLevel, UIntOS userMaxLevel)
+void SSWR::AVIRead::AVIRGISTileDownloadForm::SaveTilesFile(Text::CStringNZ fileName, UIntOS fileType, UIntOS userMinLevel, UIntOS userMaxLevel)
 {
 	NN<Map::TileMap> tileMap = this->lyr->GetTileMap();
 	UIntOS tileMinLevel = tileMap->GetMinLevel();

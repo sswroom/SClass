@@ -6,7 +6,7 @@
 #include "Text/StringBuilderUTF8.h"
 #include "UI/Clipboard.h"
 
-void SSWR::AVIRead::AVIRUserAgentBatchForm::UserAgent2Output(Text::CStringNN userAgent, NN<Text::StringBuilderUTF8> outSb)
+void SSWR::AVIRead::AVIRUserAgentBatchForm::UserAgent2Output(Text::CStringNZ userAgent, NN<Text::StringBuilderUTF8> outSb)
 {
 	Text::StringBuilderUTF8 sb;
 	Net::UserAgentDB::UAEntry ent;

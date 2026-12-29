@@ -9,7 +9,7 @@ UI::GUITabControl::~GUITabControl()
 {
 }
 
-Text::CStringNN UI::GUITabControl::GetObjectClass() const
+Text::CStringZ UI::GUITabControl::GetObjectClass() const
 {
 	return CSTR("TabControl");
 }

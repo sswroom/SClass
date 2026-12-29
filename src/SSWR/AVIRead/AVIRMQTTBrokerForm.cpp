@@ -190,7 +190,7 @@ void __stdcall SSWR::AVIRead::AVIRMQTTBrokerForm::OnTimerTick(AnyType userObj)
 	}
 }
 
-void __stdcall SSWR::AVIRead::AVIRMQTTBrokerForm::OnTopicUpdate(AnyType userObj, Text::CStringNN topic, UnsafeArray<const UInt8> message, UIntOS msgSize)
+void __stdcall SSWR::AVIRead::AVIRMQTTBrokerForm::OnTopicUpdate(AnyType userObj, Text::CStringZ topic, UnsafeArray<const UInt8> message, UIntOS msgSize)
 {
 	NN<SSWR::AVIRead::AVIRMQTTBrokerForm> me = userObj.GetNN<SSWR::AVIRead::AVIRMQTTBrokerForm>();
 	NN<SSWR::AVIRead::AVIRMQTTBrokerForm::TopicStatus> topicSt;

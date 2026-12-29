@@ -86,7 +86,7 @@ UIntOS IO::ProgramLinkManager::GetLinkNames(NN<Data::ArrayListStringNN> nameList
 	return ret;
 }
 
-Bool IO::ProgramLinkManager::GetLinkDetail(Text::CStringNN linkName, NN<IO::ProgramLink> link)
+Bool IO::ProgramLinkManager::GetLinkDetail(Text::CStringZ linkName, NN<IO::ProgramLink> link)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -229,11 +229,11 @@ Bool IO::ProgramLinkManager::GetLinkDetail(Text::CStringNN linkName, NN<IO::Prog
 	}
 }
 
-Bool IO::ProgramLinkManager::CreateLink(Bool thisUser, Text::CStringNN shortName, Text::CStringNN linkName, Text::CString comment, Text::CString categories, Text::CStringNN cmdLine)
+Bool IO::ProgramLinkManager::CreateLink(Bool thisUser, Text::CStringNZ shortName, Text::CStringNZ linkName, Text::CString comment, Text::CString categories, Text::CStringZ cmdLine)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	sptr = GetLinkPath(sbuff, thisUser);
 	*sptr++ = '/';
 	sptr = shortName.ConcatTo(sptr);
@@ -265,7 +265,7 @@ Bool IO::ProgramLinkManager::CreateLink(Bool thisUser, Text::CStringNN shortName
 	return true;
 }
 
-Bool IO::ProgramLinkManager::DeleteLink(Text::CStringNN linkName)
+Bool IO::ProgramLinkManager::DeleteLink(Text::CStringZ linkName)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

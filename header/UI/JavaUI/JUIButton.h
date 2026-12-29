@@ -12,7 +12,7 @@ namespace UI
 			JUIButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN txt);
 			virtual ~JUIButton();
 
-			virtual void SetText(Text::CStringNN text);
+			virtual void SetText(Text::CStringZ text);
 			virtual void SetFont(Text::CString fontName, Double fontHeightPt, Bool isBold);
 
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);

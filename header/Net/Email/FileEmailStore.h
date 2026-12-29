@@ -31,8 +31,8 @@ namespace Net
 			virtual ~FileEmailStore();
 
 			virtual Int64 NextEmailId();
-			virtual Bool NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNN serverName, NN<const Net::Email::SMTPServer::MailStatus> mail);
-			virtual Bool NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNN serverName, NN<const Text::MIMEObj::MailMessage> mail);
+			virtual Bool NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNZ serverName, NN<const Net::Email::SMTPServer::MailStatus> mail);
+			virtual Bool NewEmail(Int64 id, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CStringNZ serverName, NN<const Text::MIMEObj::MailMessage> mail);
 			virtual Optional<IO::StreamData> OpenEmailData(Int64 id);
 			virtual UnsafeArrayOpt<const UTF8Char> GetEmailUid(Int64 id);
 			virtual UIntOS GetRcptList(Int64 id, NN<Data::ArrayListStringNN> rcptList);

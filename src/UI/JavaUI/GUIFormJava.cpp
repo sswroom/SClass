@@ -319,7 +319,7 @@ void UI::GUIForm::Close()
 	}
 }
 
-void UI::GUIForm::SetText(Text::CStringNN text)
+void UI::GUIForm::SetText(Text::CStringZ text)
 {
 	NN<Java::JavaJFrame> frame;
 	if (Optional<Java::JavaJFrame>::ConvertFrom(this->hwnd).SetTo(frame))
@@ -437,7 +437,7 @@ Bool UI::GUIForm::IsChildVisible()
 	return true;
 }
 
-Text::CStringNN UI::GUIForm::GetObjectClass() const
+Text::CStringZ UI::GUIForm::GetObjectClass() const
 {
 	return CSTR("WinForm");
 }

@@ -30,7 +30,7 @@ Text::CString RedisConn_NextLine(NN<RedisConn_ClassData> clsData, NN<Net::TCPCli
 			if (clsData->dataBuff[currIndex] == '\r' && currIndex + 1 < clsData->dataSize && clsData->dataBuff[currIndex + 1] == '\n')
 			{
 				clsData->dataBuff[currIndex] = 0;
-				Text::CStringNN ret((const UTF8Char*)&clsData->dataBuff[lineStart], currIndex - lineStart);
+				Text::CStringZ ret((const UTF8Char*)&clsData->dataBuff[lineStart], currIndex - lineStart);
 				clsData->dataPos = currIndex + 2;
 				return ret;
 			}
@@ -49,7 +49,7 @@ Text::CString RedisConn_NextLine(NN<RedisConn_ClassData> clsData, NN<Net::TCPCli
 	}
 }
 
-Text::CString RedisConn_NextLineSize(NN<RedisConn_ClassData> clsData, NN<Net::TCPClient> cli, UIntOS size)
+Text::CStringOptNZ RedisConn_NextLineSize(NN<RedisConn_ClassData> clsData, NN<Net::TCPClient> cli, UIntOS size)
 {
 	if (clsData->dataPos >= clsData->dataSize)
 	{
@@ -76,7 +76,7 @@ Text::CString RedisConn_NextLineSize(NN<RedisConn_ClassData> clsData, NN<Net::TC
 	}
 	if (clsData->dataBuff[clsData->dataPos + size] == '\r' && clsData->dataBuff[clsData->dataPos + size + 1] == '\n')
 	{
-		Text::CStringNN ret((const UTF8Char*)&clsData->dataBuff[clsData->dataPos], size);
+		Text::CStringNZ ret((const UTF8Char*)&clsData->dataBuff[clsData->dataPos], size);
 		clsData->dataPos += size + 2;
 		return ret;
 	}
@@ -102,7 +102,7 @@ void RedisConn_FreePartial(NN<DB::RedisConn::ReplyData> ret, UIntOS currIndex)
 
 Bool RedisConn_ParseData(NN<RedisConn_ClassData> clsData, NN<Net::TCPClient> cli, NN<DB::RedisConn::ReplyData> data)
 {
-	Text::CStringNN line;
+	Text::CStringZ line;
 	if (!RedisConn_NextLine(clsData, cli).SetTo(line))
 		return false;
 	if (line.v[0] == '$')
@@ -234,7 +234,7 @@ Optional<DB::RedisConn::ReplyInfo> DB::RedisConn::SendCommand(Int32 argc, Unsafe
 		clsData->cli.Delete();
 		return nullptr;
 	}
-	Text::CStringNN line;
+	Text::CStringZ line;
 	if (!RedisConn_NextLine(clsData, cli).SetTo(line))
 		return nullptr;
 	NN<DB::RedisConn::ReplyInfo> ret = MemAllocNN(DB::RedisConn::ReplyInfo);
@@ -296,9 +296,10 @@ Optional<DB::RedisConn::ReplyInfo> DB::RedisConn::SendCommand(Int32 argc, Unsafe
 		else
 		{
 			ret->type = DB::RedisConn::DataType::String;
-			if (RedisConn_NextLineSize(clsData, cli, (UIntOS)strLen).SetTo(line))
+			Text::CStringNZ bulkLine;
+			if (RedisConn_NextLineSize(clsData, cli, (UIntOS)strLen).SetTo(bulkLine))
 			{
-				ret->str = Text::String::New(line);
+				ret->str = Text::String::New(bulkLine);
 			}
 			else
 			{
@@ -360,7 +361,7 @@ Optional<DB::RedisConn::ReplyInfo> DB::RedisConn::SendCommand(Int32 argc, Unsafe
 	}
 }
 
-DB::RedisConn::RedisConn(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port)
+DB::RedisConn::RedisConn(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port)
 {
 	NN<RedisConn_ClassData> clsData = MemAllocNN(RedisConn_ClassData);
 	clsData->clif = clif;

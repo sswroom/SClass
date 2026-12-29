@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "IO/Java/JavaMethod.h"
 
-IO::Java::JavaMethod::JavaMethod(UInt16 accessFlags, Text::CStringNN name, NN<JavaType> returnType)
+IO::Java::JavaMethod::JavaMethod(UInt16 accessFlags, Text::CStringNZ name, NN<JavaType> returnType)
 {
 	this->accessFlags = accessFlags;
 	this->name = Text::String::New(name);
@@ -17,7 +17,7 @@ IO::Java::JavaMethod::~JavaMethod()
 	this->paramTypes.DeleteAll();
 }
 
-void IO::Java::JavaMethod::AddParam(NN<JavaType> paramType, Text::CStringNN paramName)
+void IO::Java::JavaMethod::AddParam(NN<JavaType> paramType, Text::CStringNZ paramName)
 {
 	this->paramTypes.Add(paramType);
 	this->paramNames.Add(Text::String::New(paramName));

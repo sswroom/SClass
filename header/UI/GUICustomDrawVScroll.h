@@ -39,7 +39,7 @@ namespace UI
 		GUICustomDrawVScroll(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, NN<Media::DrawEngine> deng, Optional<Media::ColorSess> colorSess);
 		virtual ~GUICustomDrawVScroll();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 		virtual void OnSizeChanged(Bool updateScn);
 

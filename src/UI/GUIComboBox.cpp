@@ -67,7 +67,7 @@ UnsafeArrayOpt<UTF8Char> UI::GUIComboBox::GetItemText(UnsafeArray<UTF8Char> buff
 	return Text::StrConcatC(buff, txt->v, txt->leng);
 }
 
-Text::CStringNN UI::GUIComboBox::GetObjectClass() const
+Text::CStringZ UI::GUIComboBox::GetObjectClass() const
 {
 	return CSTR("ComboBox");
 }

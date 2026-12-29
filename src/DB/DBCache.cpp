@@ -4,7 +4,7 @@
 #include "DB/SQLGenerator.h"
 #include "Sync/MutexUsage.h"
 
-Optional<DB::DBCache::TableInfo> DB::DBCache::GetTableInfo(Text::CStringNN tableName)
+Optional<DB::DBCache::TableInfo> DB::DBCache::GetTableInfo(Text::CStringNZ tableName)
 {
 	NN<DB::DBCache::TableInfo> table;
 	Sync::MutexUsage mutUsage(this->tableMut);
@@ -81,7 +81,7 @@ DB::DBCache::~DBCache()
 	}
 }
 
-IntOS DB::DBCache::GetRowCount(Text::CStringNN tableName)
+IntOS DB::DBCache::GetRowCount(Text::CStringNZ tableName)
 {
 	NN<DB::DBCache::TableInfo> table;
 	if (this->GetTableInfo(tableName).SetTo(table))
@@ -94,7 +94,7 @@ IntOS DB::DBCache::GetRowCount(Text::CStringNN tableName)
 	}
 }
 
-UIntOS DB::DBCache::QueryTableData(NN<Data::ArrayListNN<DB::DBRow>> outRows, Text::CStringNN tableName, NN<DB::PageRequest> page)
+UIntOS DB::DBCache::QueryTableData(NN<Data::ArrayListNN<DB::DBRow>> outRows, Text::CStringNZ tableName, NN<DB::PageRequest> page)
 {
 	NN<DB::DBCache::TableInfo> tableInfo;
 	if (!this->GetTableInfo(tableName).SetTo(tableInfo))
@@ -136,7 +136,7 @@ UIntOS DB::DBCache::QueryTableData(NN<Data::ArrayListNN<DB::DBRow>> outRows, Tex
 	return ret;
 }
 
-Optional<DB::DBRow> DB::DBCache::GetTableItem(Text::CStringNN tableName, Int64 pk)
+Optional<DB::DBRow> DB::DBCache::GetTableItem(Text::CStringNZ tableName, Int64 pk)
 {
 	NN<DB::DBCache::TableInfo> tableInfo;
 	if (!this->GetTableInfo(tableName).SetTo(tableInfo))
@@ -229,7 +229,7 @@ void DB::DBCache::FreeTableItem(NN<DB::DBRow> row)
 	row.Delete();
 }
 
-Bool DB::DBCache::IsTableExist(Text::CStringNN tableName)
+Bool DB::DBCache::IsTableExist(Text::CStringNZ tableName)
 {
 	return this->GetTableInfo(tableName).NotNull();
 }

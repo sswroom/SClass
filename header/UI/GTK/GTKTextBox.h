@@ -18,10 +18,10 @@ namespace UI
 			static void SignalDelText(GtkEntryBuffer *buffer, guint position, guint n_chars, gpointer user_data);
 			static void SignalInsText(GtkEntryBuffer *buffer, guint position, char *chars, guint n_chars, gpointer user_data);
 			static gboolean SignalKeyDown(GtkWidget *widget, GdkEvent *event, gpointer user_data);
-			void InitTextBox(Text::CStringNN lbl, Bool multiLine);
+			void InitTextBox(Text::CStringZ lbl, Bool multiLine);
 		public:
-			GTKTextBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText);
-			GTKTextBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool isMultiline);
+			GTKTextBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText);
+			GTKTextBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool isMultiline);
 			virtual ~GTKTextBox();
 
 			virtual UI::EventState EventKeyDown(UInt32 osKey);
@@ -29,7 +29,7 @@ namespace UI
 			virtual void SetReadOnly(Bool isReadOnly);
 			virtual void SetPasswordChar(UTF32Char c);
 
-			virtual void SetText(Text::CStringNN text);
+			virtual void SetText(Text::CStringZ text);
 			virtual UnsafeArrayOpt<UTF8Char> GetText(UnsafeArray<UTF8Char> buff);
 			virtual Bool GetText(NN<Text::StringBuilderUTF8> sb);
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);

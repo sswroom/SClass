@@ -15,7 +15,7 @@ namespace Map
 		Math::RectAreaDbl bounds;
 		NN<Text::String> name;
 	public:
-		TileMapFolderWriter(Text::CStringNN folderName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds);
+		TileMapFolderWriter(Text::CStringNZ folderName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds);
 		virtual ~TileMapFolderWriter();
 
 		virtual void BeginLevel(UIntOS level);

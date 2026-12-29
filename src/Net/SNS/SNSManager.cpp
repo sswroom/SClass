@@ -17,7 +17,7 @@
 #include "Text/UTF8Writer.h"
 #include <stdio.h>
 
-Optional<Net::SNS::SNSControl> Net::SNS::SNSManager::CreateControl(Net::SNS::SNSControl::SNSType type, Text::CStringNN channelId)
+Optional<Net::SNS::SNSControl> Net::SNS::SNSManager::CreateControl(Net::SNS::SNSControl::SNSType type, Text::CStringNZ channelId)
 {
 	Optional<Net::SNS::SNSControl> ctrl = nullptr;
 	NN<Net::SNS::SNSControl> nnctrl;
@@ -424,7 +424,7 @@ Net::SNS::SNSManager::SNSManager(NN<Net::TCPClientFactory> clif, Optional<Net::S
 	this->threadRunning = false;
 	this->threadToStop = false;
 
-	Text::CStringNN nndataPath;
+	Text::CStringZ nndataPath;
 	if (dataPath.SetTo(nndataPath) && nndataPath.leng > 0)
 	{
 		this->dataPath = Text::String::New(nndataPath);
@@ -514,7 +514,7 @@ Net::SNS::SNSManager::~SNSManager()
 	}
 }
 
-Optional<Net::SNS::SNSControl> Net::SNS::SNSManager::AddChannel(Net::SNS::SNSControl::SNSType type, Text::CStringNN channelId)
+Optional<Net::SNS::SNSControl> Net::SNS::SNSManager::AddChannel(Net::SNS::SNSControl::SNSType type, Text::CStringNZ channelId)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

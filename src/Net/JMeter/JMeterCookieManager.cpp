@@ -103,7 +103,7 @@ void Net::JMeter::JMeterCookieManager::HTTPEnd(NN<const JMeterIteration> iter, A
 	NN<Text::String> url;
 	NN<Text::String> header;
 	NN<HTTPCookie> cookie;
-	Text::CStringNN cookieStr;	
+	Text::CStringZ cookieStr;	
 	UTF8Char domain[512];
 	UTF8Char path[512];
 	UnsafeArray<UTF8Char> pathEnd;

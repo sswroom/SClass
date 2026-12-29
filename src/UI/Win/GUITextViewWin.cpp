@@ -590,7 +590,7 @@ UI::GUITextView::~GUITextView()
 	}
 }
 
-Text::CStringNN UI::GUITextView::GetObjectClass() const
+Text::CStringZ UI::GUITextView::GetObjectClass() const
 {
 	return CSTR("TextFileView");
 }

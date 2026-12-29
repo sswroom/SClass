@@ -18,8 +18,8 @@ namespace DB
 		Bool ConnInit(Text::CString password, Int32 db);
 		void UpdateCateList();
 	public:
-		RedisClient(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port);
-		RedisClient(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port, Text::CString password, Int32 db);
+		RedisClient(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port);
+		RedisClient(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port, Text::CString password, Int32 db);
 		virtual ~RedisClient();
 
 		Bool IsConnected() const;

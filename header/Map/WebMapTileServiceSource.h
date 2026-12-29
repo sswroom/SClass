@@ -103,10 +103,10 @@ namespace Map
 		static void __stdcall ReleaseTileMatrixDefSet(NN<TileMatrixDefSet> set);
 		static void __stdcall ReleaseResourceURL(NN<ResourceURL> resourceURL);
 	public:
-		WebMapTileServiceSource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNN wmtsURL);
+		WebMapTileServiceSource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNZ wmtsURL);
 		virtual ~WebMapTileServiceSource();
 
-		virtual Text::CStringNN GetName() const;
+		virtual Text::CStringZ GetName() const;
 		virtual Bool IsError() const;
 		virtual TileType GetTileType() const;
 		virtual UIntOS GetMinLevel() const;
@@ -132,7 +132,7 @@ namespace Map
 		Bool SetMatrixSet(UIntOS index);
 		Bool SetResourceTileType(UIntOS index);
 		Bool SetResourceInfoType(UIntOS index);
-		Bool SetResourceInfoType(Text::CStringNN name);
+		Bool SetResourceInfoType(Text::CStringNZ name);
 		UIntOS GetResourceInfoType();
 		UIntOS GetLayerNames(NN<Data::ArrayListNN<Text::String>> layerNames);
 		UIntOS GetMatrixSetNames(NN<Data::ArrayListStringNN> matrixSetNames);

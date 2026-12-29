@@ -19,7 +19,7 @@ namespace Net
 			NN<IO::LogTool> log;
 		} IPStatus;
 		
-		typedef void (CALLBACKFUNC ClientLogHandler)(AnyType userObj, UInt32 ip, Text::CStringNN logMessage);
+		typedef void (CALLBACKFUNC ClientLogHandler)(AnyType userObj, UInt32 ip, Text::CStringZ logMessage);
 	private:
 		NN<Net::SocketFactory> sockf;
 		NN<Net::UDPServer> svr;
@@ -35,7 +35,7 @@ namespace Net
 
 		Optional<IPStatus> GetIPStatus(NN<const Net::SocketUtil::AddressInfo> addr);
 	public:
-		SyslogServer(NN<Net::SocketFactory> sockf, UInt16 port, Text::CStringNN logPath, NN<IO::LogTool> svrLog, Bool redirLog);
+		SyslogServer(NN<Net::SocketFactory> sockf, UInt16 port, Text::CStringNZ logPath, NN<IO::LogTool> svrLog, Bool redirLog);
 		~SyslogServer();
 
 		Bool IsError();

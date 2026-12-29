@@ -20,7 +20,7 @@ Media::NullEngine3D::~NullEngine3D()
 {
 }
 
-Text::CStringNN Media::NullEngine3D::GetEngineName() const
+Text::CStringZ Media::NullEngine3D::GetEngineName() const
 {
 	return CSTR("NullEngine3D");
 }

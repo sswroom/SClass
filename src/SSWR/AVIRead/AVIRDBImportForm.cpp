@@ -97,7 +97,7 @@ void __stdcall SSWR::AVIRead::AVIRDBImportForm::OnUncheckAllClicked(AnyType user
 	userObj.GetNN<SSWR::AVIRead::AVIRDBImportForm>()->SetAllTablesChecked(false);
 }
 
-Bool SSWR::AVIRead::AVIRDBImportForm::ExtractSchemaNameFromPath(Text::CStringNN path, NN<Text::StringBuilderUTF8> sb)
+Bool SSWR::AVIRead::AVIRDBImportForm::ExtractSchemaNameFromPath(Text::CStringNZ path, NN<Text::StringBuilderUTF8> sb)
 {
 	UIntOS end = path.leng;
 	while (end > 0 && (path.v[end - 1] == '/' || path.v[end - 1] == '\\'))
@@ -157,7 +157,7 @@ Bool SSWR::AVIRead::AVIRDBImportForm::ExtractSchemaNameFromPath(Text::CStringNN 
 	return sb->GetLength() > 0;
 }
 
-void SSWR::AVIRead::AVIRDBImportForm::DetectTargetSchema(Text::CStringNN sourcePath, NN<DB::ReadingDB> srcDB, NN<Text::StringBuilderUTF8> sb)
+void SSWR::AVIRead::AVIRDBImportForm::DetectTargetSchema(Text::CStringNZ sourcePath, NN<DB::ReadingDB> srcDB, NN<Text::StringBuilderUTF8> sb)
 {
 	sb->ClearStr();
 	Data::ArrayListStringNN srcSchemas;
@@ -385,7 +385,7 @@ void SSWR::AVIRead::AVIRDBImportForm::ImportFiles()
 
 Bool SSWR::AVIRead::AVIRDBImportForm::EnsureSchema(Text::CString targetSchema, NN<Text::StringBuilderUTF8> errMsg)
 {
-	Text::CStringNN nnSchema;
+	Text::CStringZ nnSchema;
 	if (!targetSchema.SetTo(nnSchema))
 	{
 		return true;
@@ -420,7 +420,7 @@ Bool SSWR::AVIRead::AVIRDBImportForm::EnsureSchema(Text::CString targetSchema, N
 	return true;
 }
 
-void SSWR::AVIRead::AVIRDBImportForm::ImportDatabase(Text::CStringNN sourcePath, NN<DB::ReadingDB> srcDB, NN<SourceTables> tables, Text::CString targetSchema, UIntOS sqlGroup, Bool skipGDB, OutParam<UIntOS> totalInserted, OutParam<UIntOS> totalFailed)
+void SSWR::AVIRead::AVIRDBImportForm::ImportDatabase(Text::CStringZ sourcePath, NN<DB::ReadingDB> srcDB, NN<SourceTables> tables, Text::CString targetSchema, UIntOS sqlGroup, Bool skipGDB, OutParam<UIntOS> totalInserted, OutParam<UIntOS> totalFailed)
 {
 	UIntOS srcInserted = 0;
 	UIntOS srcFailed = 0;
@@ -456,7 +456,7 @@ void SSWR::AVIRead::AVIRDBImportForm::ImportDatabase(Text::CStringNN sourcePath,
 
 		NN<DB::TableDef> tabDef;
 		Optional<DB::TableDef> optTabDef = nullptr;
-		Text::CStringNN action = CSTR("Created");
+		Text::CStringZ action = CSTR("Created");
 		Bool succ = true;
 		firstErr.ClearStr();
 
@@ -527,7 +527,7 @@ void SSWR::AVIRead::AVIRDBImportForm::ImportDatabase(Text::CStringNN sourcePath,
 				{
 					sql.Clear();
 					DB::SQLGenerator::GenInsertCmd(sql, tabDef, r);
-					Text::CStringNN sqlStr = sql.ToCString();
+					Text::CStringZ sqlStr = sql.ToCString();
 					UIntOS k = sqlStr.IndexOf(CSTR(") values ("));
 					if (sqlGroup == 1 || k == INVALID_INDEX)
 					{
@@ -622,11 +622,11 @@ IntOS SSWR::AVIRead::AVIRDBImportForm::FlushInsertBatch(NN<Text::StringBuilderUT
 	return res;
 }
 
-void SSWR::AVIRead::AVIRDBImportForm::AddResultRow(Text::CStringNN source, Text::CString targetSchema, Text::CStringNN table, Text::CStringNN action, UIntOS inserted, UIntOS failed, Text::CStringNN message)
+void SSWR::AVIRead::AVIRDBImportForm::AddResultRow(Text::CStringZ source, Text::CString targetSchema, Text::CStringZ table, Text::CStringZ action, UIntOS inserted, UIntOS failed, Text::CStringZ message)
 {
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN schema = targetSchema.OrEmpty();
+	Text::CStringZ schema = targetSchema.OrEmpty();
 	UIntOS low = 0;
 	UIntOS high = this->resultSchemas.GetCount();
 	while (low < high)

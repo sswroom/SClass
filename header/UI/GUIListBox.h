@@ -19,7 +19,7 @@ namespace UI
 		GUIListBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUIListBox();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 
 		void EventSelectionChange();
 		void EventDoubleClick();
@@ -29,9 +29,9 @@ namespace UI
 		virtual void HandleRightClicked(UI::GUIControl::MouseEventHandler hdlr, AnyType userObj);
 
 		virtual UIntOS AddItem(NN<Text::String> itemText, AnyType itemObj) = 0;
-		virtual UIntOS AddItem(Text::CStringNN itemText, AnyType itemObj) = 0;
+		virtual UIntOS AddItem(Text::CStringZ itemText, AnyType itemObj) = 0;
 		virtual UIntOS InsertItem(UIntOS index, NN<Text::String> itemText, AnyType itemObj) = 0;
-		virtual UIntOS InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj) = 0;
+		virtual UIntOS InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj) = 0;
 		virtual AnyType RemoveItem(UIntOS index) = 0;
 		virtual AnyType GetItem(UIntOS index) = 0;
 		virtual void ClearItems() = 0;
@@ -43,7 +43,7 @@ namespace UI
 		virtual UnsafeArrayOpt<UTF8Char> GetSelectedItemText(UnsafeArray<UTF8Char> buff) = 0;
 		virtual Optional<Text::String> GetSelectedItemTextNew() = 0;
 		virtual UnsafeArrayOpt<UTF8Char> GetItemText(UnsafeArray<UTF8Char> buff, UIntOS index) = 0;
-		virtual void SetItemText(UIntOS index, Text::CStringNN text) = 0;
+		virtual void SetItemText(UIntOS index, Text::CStringZ text) = 0;
 		virtual Optional<Text::String> GetItemTextNew(UIntOS index) = 0;
 		virtual IntOS GetItemHeight() = 0;
 

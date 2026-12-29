@@ -217,7 +217,7 @@ namespace SSWR
 			static void __stdcall OnDisableV6Chg(AnyType userObj, Bool isChecked);
 			static void __stdcall OnBlackListClicked(AnyType userObj);
 			static void __stdcall OnWPADClicked(AnyType userObj);
-			static void __stdcall OnDNSRequest(AnyType userObj, Text::CStringNN reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId, Double timeUsed);
+			static void __stdcall OnDNSRequest(AnyType userObj, Text::CStringZ reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId, Double timeUsed);
 
 			void UpdateDNSList();
 			void UpdateBlackList();
@@ -230,7 +230,7 @@ namespace SSWR
 			Bool IsError();
 			void SetDNSList(NN<Data::ArrayListNative<UInt32>> dnsList);
 			void SetDisableV6(Bool disableV6);
-			void AddBlacklist(Text::CStringNN blackList);
+			void AddBlacklist(Text::CStringNZ blackList);
 		};
 	}
 }

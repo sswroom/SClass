@@ -47,8 +47,8 @@ namespace Net
 			virtual Int32 GetMinIntevalMS() = 0;
 			virtual Bool Reload() = 0;
 
-			static Text::CStringNN SNSTypeGetName(SNSType snsType);
-			static SNSType SNSTypeFromName(Text::CStringNN name);
+			static Text::CStringZ SNSTypeGetName(SNSType snsType);
+			static SNSType SNSTypeFromName(Text::CStringNZ name);
 
 			static NN<SNSItem> CreateItem(NN<Text::String> id, Int64 msgTime, Optional<Text::String> title, NN<Text::String> message, Optional<Text::String> msgLink, Optional<Text::String> imgURL, Optional<Text::String> videoURL);
 			static void FreeItem(NN<SNSItem> item);

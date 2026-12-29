@@ -18,9 +18,9 @@ namespace Text
 		Data::ArrayListNN<Text::MIMEObject> attachObj;
 		Data::ArrayListStringNN attachName;
 
-		void AppendStr(NN<Text::StringBuilderUTF8> sbc, Text::CStringNN s);
+		void AppendStr(NN<Text::StringBuilderUTF8> sbc, Text::CStringZ s);
 		void AppendStr(NN<Text::StringBuilderUTF8> sbc, const WChar *s);
-		static Optional<Text::MIMEObject> ParseContentHTML(UnsafeArray<const UInt8> buff, UIntOS buffSize, UInt32 codePage, Text::CStringNN htmlPath);
+		static Optional<Text::MIMEObject> ParseContentHTML(UnsafeArray<const UInt8> buff, UIntOS buffSize, UInt32 codePage, Text::CStringNZ htmlPath);
 	public:
 		MailCreator();
 		~MailCreator();
@@ -37,12 +37,12 @@ namespace Text
 		void SetSubject(const WChar *subj);
 		void SetSubject(NN<Text::String> subj);
 
-		void SetContentHTML(const WChar *content, Text::CStringNN htmlPath);
-		void SetContentHTML(NN<Text::String> content, Text::CStringNN htmlPath);
+		void SetContentHTML(const WChar *content, Text::CStringNZ htmlPath);
+		void SetContentHTML(NN<Text::String> content, Text::CStringNZ htmlPath);
 		void SetContentText(const WChar *content, UInt32 codePage);
 		void SetContentText(NN<Text::String> content);
-		Bool SetContentFile(Text::CStringNN filePath);
-		void AddAttachment(Text::CStringNN fileName);
+		Bool SetContentFile(Text::CStringNZ filePath);
+		void AddAttachment(Text::CStringNZ fileName);
 
 		NN<Text::MIMEObj::MailMessage> CreateMail();
 	};

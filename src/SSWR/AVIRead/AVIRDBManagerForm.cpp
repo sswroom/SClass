@@ -1087,7 +1087,7 @@ void SSWR::AVIRead::AVIRDBManagerForm::RunSQLFile(NN<DB::ReadingDBTool> db, NN<T
 	this->ui->ProcessMessages();
 }
 
-Optional<Data::Class> SSWR::AVIRead::AVIRDBManagerForm::CreateTableClass(Text::CString schemaName, Text::CStringNN tableName)
+Optional<Data::Class> SSWR::AVIRead::AVIRDBManagerForm::CreateTableClass(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<DB::ReadingDB> db;
 	if (this->currDB.SetTo(db))

@@ -62,7 +62,7 @@ void __stdcall SSWR::AVIRead::AVIRLogBackupForm::OnStartClicked(AnyType userObj)
 					logTime = Text::StrToInt32(&sbuff2[logNameSize]);
 					if (logTime > 200000 && logTime < currTime.GetYear() * 100 + currTime.GetMonth())
 					{
-						if (!logGrps.GetC(Text::CStringNN(sbuff2, logNameSize + 6)).SetTo(logGrp))
+						if (!logGrps.GetC(Text::CStringNZ(sbuff2, logNameSize + 6)).SetTo(logGrp))
 						{
 							NEW_CLASSNN(logGrp, LogGroup());
 							logGrp->logName = Text::String::New(sbuff2, logNameSize + 6);

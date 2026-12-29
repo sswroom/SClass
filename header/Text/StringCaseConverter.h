@@ -16,8 +16,8 @@ namespace Text
 		BlockCase
 	};
 
-	Text::CStringNN CaseTypeGetSample(CaseType caseType);
-	Text::CStringNN CaseTypeGetName(CaseType caseType);
+	Text::CStringZ CaseTypeGetSample(CaseType caseType);
+	Text::CStringZ CaseTypeGetName(CaseType caseType);
 
 	class StringCaseConverter
 	{

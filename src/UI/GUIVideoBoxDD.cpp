@@ -127,7 +127,7 @@ UI::GUIVideoBoxDD::~GUIVideoBoxDD()
 #endif
 }
 
-Text::CStringNN UI::GUIVideoBoxDD::GetObjectClass() const
+Text::CStringZ UI::GUIVideoBoxDD::GetObjectClass() const
 {
 	return CSTR("VideoBoxDD");
 }

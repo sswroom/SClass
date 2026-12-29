@@ -2,7 +2,7 @@
 #include "IO/Path.h"
 #include "Net/SNS/SNSControl.h"
 
-Text::CStringNN Net::SNS::SNSControl::SNSTypeGetName(Net::SNS::SNSControl::SNSType snsType)
+Text::CStringZ Net::SNS::SNSControl::SNSTypeGetName(Net::SNS::SNSControl::SNSType snsType)
 {
 	switch (snsType)
 	{
@@ -20,7 +20,7 @@ Text::CStringNN Net::SNS::SNSControl::SNSTypeGetName(Net::SNS::SNSControl::SNSTy
 	}
 }
 
-Net::SNS::SNSControl::SNSType Net::SNS::SNSControl::SNSTypeFromName(Text::CStringNN name)
+Net::SNS::SNSControl::SNSType Net::SNS::SNSControl::SNSTypeFromName(Text::CStringNZ name)
 {
 	if (name.Equals(UTF8STRC("RSS")))
 	{

@@ -297,7 +297,7 @@ void __stdcall SSWR::AVIRead::AVIREmailServerForm::OnGCISMailReceived(AnyType us
 	}
 }
 
-Bool __stdcall SSWR::AVIRead::AVIREmailServerForm::OnMailLogin(AnyType userObj, Text::CStringNN userName, Text::CStringNN pwd)
+Bool __stdcall SSWR::AVIRead::AVIREmailServerForm::OnMailLogin(AnyType userObj, Text::CStringZ userName, Text::CStringZ pwd)
 {
 	Text::StringBuilderUTF8 sb;
 	NN<SSWR::AVIRead::AVIREmailServerForm> me = userObj.GetNN<SSWR::AVIRead::AVIREmailServerForm>();
@@ -666,7 +666,7 @@ void SSWR::AVIRead::AVIREmailServerForm::OnMonitorChanged()
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-Bool SSWR::AVIRead::AVIREmailServerForm::Login(Text::CStringNN user, Text::CStringNN pwd, OutParam<Int32> userId)
+Bool SSWR::AVIRead::AVIREmailServerForm::Login(Text::CStringNZ user, Text::CStringNZ pwd, OutParam<Int32> userId)
 {
 	Sync::MutexUsage mutUsage(this->userMut);
 	UIntOS index = this->userMap.GetC(user);

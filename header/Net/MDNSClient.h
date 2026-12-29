@@ -23,7 +23,7 @@ namespace Net
 		~MDNSClient();
 
 		Bool IsError();
-		Bool SendQuery(Text::CStringNN domain);
+		Bool SendQuery(Text::CStringNZ domain);
 
 		static UIntOS ParseAnswers(UnsafeArray<const UInt8> buff, UIntOS dataSize, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> answers);
 	};

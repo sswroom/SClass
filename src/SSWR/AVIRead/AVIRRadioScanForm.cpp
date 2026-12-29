@@ -392,8 +392,8 @@ void __stdcall SSWR::AVIRead::AVIRRadioScanForm::OnTimerTick(AnyType userObj)
 				me->lvCellularCells->AddItem(CSTR("*"), cell);
 			else
 				me->lvCellularCells->AddItem(CSTR(" "), cell);
-			me->lvCellularCells->SetSubItem(i, 1, Text::CStringNN(cell->mcc, 3));
-			me->lvCellularCells->SetSubItem(i, 2, Text::CStringNN::FromPtr(cell->mnc));
+			me->lvCellularCells->SetSubItem(i, 1, Text::CStringZ(cell->mcc, 3));
+			me->lvCellularCells->SetSubItem(i, 2, Text::CStringZ::FromPtr(cell->mnc));
 			sptr = Text::StrUInt16(sbuff, cell->lac);
 			me->lvCellularCells->SetSubItem(i, 3, CSTRZP(sbuff, sptr));
 			sptr = Text::StrUInt64(sbuff, cell->cellid);
@@ -735,7 +735,7 @@ UIntOS SSWR::AVIRead::AVIRRadioScanForm::AppendBTList(NN<Data::FastMapNN<UInt64,
 			}
 			else
 			{
-				Text::CStringNN cstr;
+				Text::CStringZ cstr;
 				if (IO::BTUtil::CompanyGetName(rec->company).SetTo(cstr))
 				{
 					this->lvBluetooth->SetSubItem(k, 7, cstr);

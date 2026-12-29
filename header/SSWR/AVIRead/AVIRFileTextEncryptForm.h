@@ -32,7 +32,7 @@ namespace SSWR
 			static void __stdcall OnConvertClicked(AnyType userObj);
 			static void __stdcall OnDecryptChange(AnyType userObj, Bool newState);
 
-			void GenDestFileName(Text::CStringNN fileName, Bool decrypt);
+			void GenDestFileName(Text::CStringNZ fileName, Bool decrypt);
 		public:
 			AVIRFileTextEncryptForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRFileTextEncryptForm();

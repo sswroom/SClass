@@ -86,7 +86,7 @@ void __stdcall SSWR::AVIRead::AVIRSeleniumLogForm::OnDirectoryDrop(AnyType userO
 	}
 }
 
-void SSWR::AVIRead::AVIRSeleniumLogForm::OpenDir(Text::CStringNN dir)
+void SSWR::AVIRead::AVIRSeleniumLogForm::OpenDir(Text::CStringNZ dir)
 {
 	this->ClearItems();
 	this->lvContent->ClearItems();

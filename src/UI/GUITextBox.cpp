@@ -11,7 +11,7 @@ UI::GUITextBox::~GUITextBox()
 {
 }
 
-Text::CStringNN UI::GUITextBox::GetObjectClass() const
+Text::CStringZ UI::GUITextBox::GetObjectClass() const
 {
 	return CSTR("TextBox");
 }
@@ -58,7 +58,7 @@ void UI::GUITextBox::HandleAccept(UI::UIEvent hdlr, AnyType userObj)
 	this->acceptObj = userObj;
 }
 
-void UI::GUITextBox::SetUnixText(Text::CStringNN text)
+void UI::GUITextBox::SetUnixText(Text::CStringZ text)
 {
 	this->SetText(text);
 }

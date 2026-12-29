@@ -28,11 +28,11 @@ namespace Media
 		static void __stdcall OnPBEnd(AnyType userObj);
 		static void __stdcall FreeEntry(NN<PlaylistEntry> ent);
 	public:
-		Playlist(Text::CStringNN sourceName, NN<Parser::ParserList> parsers);
+		Playlist(Text::CStringNZ sourceName, NN<Parser::ParserList> parsers);
 		virtual ~Playlist();
 
 		virtual IO::ParserType GetParserType() const;
-		Bool AddFile(Text::CStringNN fileName);
+		Bool AddFile(Text::CStringNZ fileName);
 		Bool RemoveEntry(UIntOS index);
 		Bool AppendPlaylist(NN<Media::Playlist> playlist);
 		void ClearFiles();

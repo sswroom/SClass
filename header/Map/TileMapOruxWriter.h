@@ -24,7 +24,7 @@ namespace Map
 		UIntOS maxLev;
 		Math::RectAreaDbl bounds;
 	public:
-		TileMapOruxWriter(Text::CStringNN fileName, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds);
+		TileMapOruxWriter(Text::CStringNZ fileName, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds);
 		virtual ~TileMapOruxWriter();
 
 		virtual void BeginLevel(UIntOS level);

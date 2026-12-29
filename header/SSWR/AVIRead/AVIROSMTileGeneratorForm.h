@@ -39,8 +39,8 @@ namespace SSWR
 			static void __stdcall OnExportClicked(AnyType userObj);
 
 			void UpdateBounds();
-			void AddFile(Text::CStringNN fileName);
-			void ExportTiles(Text::CStringNN fileName);
+			void AddFile(Text::CStringNZ fileName);
+			void ExportTiles(Text::CStringNZ fileName);
 		public:
 			AVIROSMTileGeneratorForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIROSMTileGeneratorForm();

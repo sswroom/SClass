@@ -29,9 +29,9 @@ namespace SSWR
 
 			static void __stdcall OnVerifyClicked(AnyType userObj);
 			void Verify();
-			void VerifyOtherSQL(NN<DB::DBConn> db, Text::CStringNN percentageText);
+			void VerifyOtherSQL(NN<DB::DBConn> db, Text::CStringNZ percentageText);
 			void VerifyFile(Double percentage);
-			void ShowDBError(Text::CStringNN context);
+			void ShowDBError(Text::CStringNZ context);
 		public:
 			AVIRDBVerifyGeometryForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> source, NN<Text::String> schema);
 			virtual ~AVIRDBVerifyGeometryForm();

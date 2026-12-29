@@ -43,7 +43,7 @@ namespace SSWR
 			Bool dataChg;
 			Data::FastMapNN<UInt64, DeviceEntry> dataMap;
 
-			static void __stdcall OnMQTTMessage(AnyType userObj, Text::CStringNN topic, const Data::ByteArrayR &buff);
+			static void __stdcall OnMQTTMessage(AnyType userObj, Text::CStringZ topic, const Data::ByteArrayR &buff);
 			static void __stdcall OnConnectClicked(AnyType userObj);
 			static void __stdcall OnTimerTick(AnyType userObj);
 			void DataClear();

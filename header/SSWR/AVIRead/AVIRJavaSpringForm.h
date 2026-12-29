@@ -60,8 +60,8 @@ namespace SSWR
 			static void __stdcall OnClassPackagesSelChg(AnyType userObj);
 			static void __stdcall OnClassesDoubleClicked(AnyType userObj);
 			static Optional<IO::ConfigFile> OpenManifest(NN<IO::PackageFile> pkg);
-			Bool LoadJar(Text::CStringNN fileName, NN<IO::StreamData> fd);
-			Bool LoadPath(Text::CStringNN path);
+			Bool LoadJar(Text::CStringZ fileName, NN<IO::StreamData> fd);
+			Bool LoadPath(Text::CStringZ path);
 			Bool LoadClasses(NN<IO::PackageFile> pkg);
 			Bool LoadClassesInner(NN<IO::PackageFile> pkg);
 			void LoadFile(NN<IO::StreamData> fd);

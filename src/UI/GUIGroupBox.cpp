@@ -17,7 +17,7 @@ Bool UI::GUIGroupBox::IsChildVisible()
 	return true;
 }
 
-Text::CStringNN UI::GUIGroupBox::GetObjectClass() const
+Text::CStringZ UI::GUIGroupBox::GetObjectClass() const
 {
 	return CSTR("GroupBox");
 }

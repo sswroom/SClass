@@ -187,7 +187,7 @@ UI::GUITreeView::TreeItem::TreeItem(AnyType itemObj, NN<Text::String> txt)
 	this->txt = txt->Clone();
 }
 
-UI::GUITreeView::TreeItem::TreeItem(AnyType itemObj, Text::CStringNN txt)
+UI::GUITreeView::TreeItem::TreeItem(AnyType itemObj, Text::CStringNZ txt)
 {
 	this->hTreeItem = 0;
 	this->itemObj = itemObj;
@@ -242,7 +242,7 @@ AnyType UI::GUITreeView::TreeItem::GetHItem()
 	return this->hTreeItem;
 }
 
-void UI::GUITreeView::TreeItem::SetText(Text::CStringNN txt)
+void UI::GUITreeView::TreeItem::SetText(Text::CStringZ txt)
 {
 	if (txt.leng == 0)
 	{
@@ -400,7 +400,7 @@ Optional<UI::GUITreeView::TreeItem> UI::GUITreeView::InsertItem(Optional<TreeIte
 	return item;
 }
 
-Optional<UI::GUITreeView::TreeItem> UI::GUITreeView::InsertItem(Optional<UI::GUITreeView::TreeItem> parent, Optional<TreeItem> insertAfter, Text::CStringNN itemText, AnyType itemObj)
+Optional<UI::GUITreeView::TreeItem> UI::GUITreeView::InsertItem(Optional<UI::GUITreeView::TreeItem> parent, Optional<TreeItem> insertAfter, Text::CStringZ itemText, AnyType itemObj)
 {
 	NN<ClassData> data = this->clsData;
 	NN<TreeItem> item;
@@ -620,7 +620,7 @@ void UI::GUITreeView::BeginEdit(NN<TreeItem> item)
 {
 }
 
-Text::CStringNN UI::GUITreeView::GetObjectClass() const
+Text::CStringZ UI::GUITreeView::GetObjectClass() const
 {
 	return CSTR("TreeView");
 }

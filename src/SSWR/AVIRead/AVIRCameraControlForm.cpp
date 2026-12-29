@@ -130,7 +130,7 @@ void __stdcall SSWR::AVIRead::AVIRCameraControlForm::OnFilesDblClick(AnyType use
 			if (me->camera->GetFile(file, mstm))
 			{
 				mstm.SeekFromBeginning(0);
-				NN<Map::GPSTrack> trk = IO::GPSNMEA::NMEA2Track(mstm, Text::CStringNN(file->fileName2, file->fileNameLen));
+				NN<Map::GPSTrack> trk = IO::GPSNMEA::NMEA2Track(mstm, Text::CStringZ(file->fileName2, file->fileNameLen));
 				NN<SSWR::AVIRead::AVIRGISForm> frm;
 				if (me->core->GetGISForm().SetTo(frm))
 				{
@@ -152,7 +152,7 @@ void __stdcall SSWR::AVIRead::AVIRCameraControlForm::OnFilesSelChg(AnyType userO
 	if (!me->lvFiles->GetSelectedItem().GetOpt<IO::CameraControl::FileInfo>().SetTo(file))
 		return;
 	NN<Media::ImageList> previewImg;
-	if (me->previewMap.GetC(Text::CStringNN(file->fileName2, file->fileNameLen)).SetTo(previewImg))
+	if (me->previewMap.GetC(Text::CStringNZ(file->fileName2, file->fileNameLen)).SetTo(previewImg))
 	{
 		me->pbPreview->SetImage(Optional<Media::StaticImage>::ConvertFrom(previewImg->GetImage2(0, 0)));
 		return;
@@ -166,7 +166,7 @@ void __stdcall SSWR::AVIRead::AVIRCameraControlForm::OnFilesSelChg(AnyType userO
 		if (Optional<Media::ImageList>::ConvertFrom(me->core->GetParserList()->ParseFileType(fd, IO::ParserType::ImageList)).SetTo(previewImg))
 		{
 			previewImg->ToStaticImage(0);
-			me->previewMap.PutC(Text::CStringNN(file->fileName2, file->fileNameLen), previewImg);
+			me->previewMap.PutC(Text::CStringNZ(file->fileName2, file->fileNameLen), previewImg);
 			me->pbPreview->SetImage(Optional<Media::StaticImage>::ConvertFrom(previewImg->GetImage2(0, 0)));
 		}
 	}
@@ -233,8 +233,8 @@ SSWR::AVIRead::AVIRCameraControlForm::AVIRCameraControlForm(Optional<UI::GUIClie
 	while (i < j)
 	{
 		file = fileList.GetItemNoCheck(i);
-		this->lvFiles->AddItem(Text::CStringNN(file->fileName2, file->fileNameLen), file);
-		this->lvFiles->SetSubItem(i, 1, Text::CStringNN(file->filePath2, file->filePathLen));
+		this->lvFiles->AddItem(Text::CStringZ(file->fileName2, file->fileNameLen), file);
+		this->lvFiles->SetSubItem(i, 1, Text::CStringZ(file->filePath2, file->filePathLen));
 		sptr = Text::StrUInt64(sbuff, file->fileSize);
 		this->lvFiles->SetSubItem(i, 2, CSTRZP(sbuff, sptr));
 		if (file->fileTimeTicks)

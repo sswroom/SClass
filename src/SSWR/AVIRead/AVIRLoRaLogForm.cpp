@@ -156,13 +156,13 @@ Bool SSWR::AVIRead::AVIRLoRaLogForm::LoadLog(NN<Text::String> fileName)
 		if (sb.leng > 23 && sb.v[23] == '\t')
 		{
 			sb.v[23] = 0;
-			Data::Timestamp ts = Data::Timestamp::FromStr(Text::CStringNN(sb.v, 23), Data::DateTimeUtil::GetLocalTzQhr());
+			Data::Timestamp ts = Data::Timestamp::FromStr(Text::CStringZ(sb.v, 23), Data::DateTimeUtil::GetLocalTzQhr());
 			if (ts.NotNull() && Text::StrSplitTrimP(sarr, 7, sb.Substring(24), ',') == 7 && sarr[2].StartsWith(CSTR("token=")) && sarr[4].StartsWith(CSTR("type=")) && sarr[5].StartsWith(CSTR("GWEUI=")) && sarr[6].StartsWith(CSTR("Payload=")))
 			{
 				Bool frServer = sarr[0].Equals(CSTR("Fr Server"));
 				UInt32 token = sarr[2].Substring(6).ToUInt32();
 				Bool push = sarr[4].Equals(CSTR("type=PUSH_DATA"));
-				Text::CStringNN payload = sarr[6].Substring(8).ToCString();
+				Text::CStringZ payload = sarr[6].Substring(8).ToCString();
 				NN<Text::JSONBase> json;
 				NN<Text::String> data;
 				if (Text::JSONBase::ParseJSON(payload).SetTo(json))
@@ -177,7 +177,7 @@ Bool SSWR::AVIRead::AVIRLoRaLogForm::LoadLog(NN<Text::String> fileName)
 						sarr[5].Substring(6).Hex2Bytes(logEntry->gwEUI);
 						logEntry->json = Text::String::New(payload);
 						this->logList.Add(logEntry);
-						Text::CStringNN gwStr = sarr[5].Substring(6).ToCString();
+						Text::CStringZ gwStr = sarr[5].Substring(6).ToCString();
 						if (gatewayMap.GetC(gwStr) == 0)
 						{
 							gatewayMap.PutC(gwStr, 1);
@@ -200,7 +200,7 @@ void SSWR::AVIRead::AVIRLoRaLogForm::ShowLog(Text::CString gateway)
 {
 	UInt8 gwEUI[8];
 	Bool hasGateway = false;
-	Text::CStringNN nncstr;
+	Text::CStringZ nncstr;
 	if (gateway.SetTo(nncstr) && nncstr.leng == 16)
 	{
 		hasGateway = true;

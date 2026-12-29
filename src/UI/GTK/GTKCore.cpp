@@ -205,24 +205,24 @@ Int32 UI::GTK::GTKCore::GetScrollBarSize()
 	return 16;
 }
 
-void UI::GTK::GTKCore::ShowMsgOK(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+void UI::GTK::GTKCore::ShowMsgOK(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	UI::GTK::GTKMessageDialog::ShowOK(message, title, ctrl);
 }
 
-Bool UI::GTK::GTKCore::ShowMsgYesNo(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+Bool UI::GTK::GTKCore::ShowMsgYesNo(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	return UI::GTK::GTKMessageDialog::ShowYesNo(message, title, ctrl);
 }
 
-NN<UI::GUIButton> UI::GTK::GTKCore::NewButton(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUIButton> UI::GTK::GTKCore::NewButton(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::GTK::GTKButton> ctrl;
 	NEW_CLASSNN(ctrl, UI::GTK::GTKButton(*this, parent, text));
 	return ctrl;
 }
 
-NN<UI::GUICheckBox> UI::GTK::GTKCore::NewCheckBox(NN<GUIClientControl> parent, Text::CStringNN text, Bool checked)
+NN<UI::GUICheckBox> UI::GTK::GTKCore::NewCheckBox(NN<GUIClientControl> parent, Text::CStringZ text, Bool checked)
 {
 	NN<UI::GTK::GTKCheckBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::GTK::GTKCheckBox(*this, parent, text, checked));
@@ -250,7 +250,7 @@ NN<UI::GUIDateTimePicker> UI::GTK::GTKCore::NewDateTimePicker(NN<GUIClientContro
 	return ctrl;
 }
 
-NN<UI::GUIGroupBox> UI::GTK::GTKCore::NewGroupBox(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUIGroupBox> UI::GTK::GTKCore::NewGroupBox(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::GTK::GTKGroupBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::GTK::GTKGroupBox(*this, parent, text));
@@ -264,7 +264,7 @@ NN<UI::GUIHScrollBar> UI::GTK::GTKCore::NewHScrollBar(NN<GUIClientControl> paren
 	return ctrl;
 }
 
-NN<UI::GUILabel> UI::GTK::GTKCore::NewLabel(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUILabel> UI::GTK::GTKCore::NewLabel(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::GTK::GTKLabel> ctrl;
 	NEW_CLASSNN(ctrl, UI::GTK::GTKLabel(*this, parent, text));
@@ -299,7 +299,7 @@ NN<UI::GUIProgressBar> UI::GTK::GTKCore::NewProgressBar(NN<GUIClientControl> par
 	return ctrl;
 }
 
-NN<UI::GUIRadioButton> UI::GTK::GTKCore::NewRadioButton(NN<GUIClientControl> parent, Text::CStringNN initText, Bool selected)
+NN<UI::GUIRadioButton> UI::GTK::GTKCore::NewRadioButton(NN<GUIClientControl> parent, Text::CStringZ initText, Bool selected)
 {
 	NN<UI::GTK::GTKRadioButton> ctrl;
 	NEW_CLASSNN(ctrl, UI::GTK::GTKRadioButton(*this, parent, initText, selected));
@@ -320,14 +320,14 @@ NN<UI::GUITabControl> UI::GTK::GTKCore::NewTabControl(NN<GUIClientControl> paren
 	return ctrl;
 }
 
-NN<UI::GUITextBox> UI::GTK::GTKCore::NewTextBox(NN<GUIClientControl> parent, Text::CStringNN initText)
+NN<UI::GUITextBox> UI::GTK::GTKCore::NewTextBox(NN<GUIClientControl> parent, Text::CStringZ initText)
 {
 	NN<UI::GTK::GTKTextBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::GTK::GTKTextBox(*this, parent, initText, false));
 	return ctrl;
 }
 
-NN<UI::GUITextBox> UI::GTK::GTKCore::NewTextBox(NN<GUIClientControl> parent, Text::CStringNN initText, Bool multiLine)
+NN<UI::GUITextBox> UI::GTK::GTKCore::NewTextBox(NN<GUIClientControl> parent, Text::CStringZ initText, Bool multiLine)
 {
 	NN<UI::GTK::GTKTextBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::GTK::GTKTextBox(*this, parent, initText, multiLine));

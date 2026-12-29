@@ -63,7 +63,7 @@ void Net::WebServer::RESTfulHandler::BuildJSON(NN<Text::JSONBuilder> json, NN<DB
 	}
 }
 
-void Net::WebServer::RESTfulHandler::AppendVector(NN<Text::JSONBuilder> json, Text::CStringNN name, NN<Math::Geometry::Vector2D> vec)
+void Net::WebServer::RESTfulHandler::AppendVector(NN<Text::JSONBuilder> json, Text::CStringNZ name, NN<Math::Geometry::Vector2D> vec)
 {
 	Math::GeoJSONWriter writer;
 	json->ObjectBeginObject(name);
@@ -84,7 +84,7 @@ Net::WebServer::RESTfulHandler::~RESTfulHandler()
 {
 }
 
-Bool Net::WebServer::RESTfulHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::RESTfulHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;

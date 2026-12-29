@@ -48,12 +48,12 @@ namespace Net
 		Bool ApplyOIDs(NN<Text::StringBuilderUTF8> errMessage);
 		Bool ApplyModuleImports(ModuleInfo *module, NN<Text::StringBuilderUTF8> errMessage);
 		Bool ApplyImports(NN<Text::StringBuilderUTF8> errMessage);
-		Bool LoadFileInner(Text::CStringNN fileName, NN<Text::StringBuilderUTF8> errMessage, Bool postApply);
+		Bool LoadFileInner(Text::CStringZ fileName, NN<Text::StringBuilderUTF8> errMessage, Bool postApply);
 
 		static void RemoveSpace(NN<Text::PString> s);
 		static Bool IsType(UnsafeArray<const UTF8Char> s);
-		static Bool IsKnownType(Text::CStringNN s);
-		static Bool IsUnknownType(Text::CStringNN s);
+		static Bool IsKnownType(Text::CStringNZ s);
+		static Bool IsUnknownType(Text::CStringZ s);
 		static IntOS BranketEnd(UnsafeArray<const UTF8Char> s, OptOut<UTF8Char> brkType);
 		static UnsafeArray<const UTF8Char> SkipWS(UnsafeArray<const UTF8Char> s);
 		static UTF8Char NextChar(UnsafeArray<const UTF8Char> s);
@@ -62,10 +62,10 @@ namespace Net
 		~ASN1MIB();
 
 		NN<ModuleInfo> GetGlobalModule();
-		Optional<ModuleInfo> GetModuleByFileName(Text::CStringNN fileName);
+		Optional<ModuleInfo> GetModuleByFileName(Text::CStringNZ fileName);
 
 		void UnloadAll();
-		Bool LoadFile(Text::CStringNN fileName, NN<Text::StringBuilderUTF8> errMessage);
+		Bool LoadFile(Text::CStringZ fileName, NN<Text::StringBuilderUTF8> errMessage);
 	};
 }
 #endif

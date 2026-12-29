@@ -153,7 +153,7 @@ void __stdcall Net::Email::SMTPServer::ClientTimeout(NN<Net::TCPClient> cli, Any
 {
 }
 
-UIntOS Net::Email::SMTPServer::WriteMessage(NN<Net::TCPClient> cli, Int32 statusCode, Text::CStringNN msg)
+UIntOS Net::Email::SMTPServer::WriteMessage(NN<Net::TCPClient> cli, Int32 statusCode, Text::CStringNZ msg)
 {
 	Text::StringBuilderUTF8 sb;
 	NN<IO::FileStream> rawLog;
@@ -232,8 +232,8 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 		{
 			Bool succ = false;
 			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmdLen);
-			Text::CStringNN userName;
-			Text::CStringNN pwd;
+			Text::CStringZ userName;
+			Text::CStringZ pwd;
 			Crypto::Encrypt::Base64 b64;
 			cmdLen = b64.Decrypt(cmd, cmdLen, decBuff);
 			decBuff[cmdLen] = 0;
@@ -431,8 +431,8 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 		{
 			Bool succ = false;
 			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmdLen - 10);
-			Text::CStringNN userName;
-			Text::CStringNN pwd;
+			Text::CStringZ userName;
+			Text::CStringZ pwd;
 			Crypto::Encrypt::Base64 b64;
 			cmdLen = b64.Decrypt((UInt8*)&cmd[11], cmdLen - 11, decBuff);
 			decBuff[cmdLen] = 0;
@@ -477,7 +477,7 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 	
 }
 
-Net::Email::SMTPServer::SMTPServer(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, UInt16 port, Net::Email::SMTPConn::ConnType connType, NN<IO::LogTool> log, Text::CStringNN domain, Text::CStringNN serverName, MailHandler mailHdlr, LoginHandler loginHdlr, AnyType userObj, Bool autoStart) : cliMgr(60, ClientEvent, ClientData, this, 4, ClientTimeout)
+Net::Email::SMTPServer::SMTPServer(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, UInt16 port, Net::Email::SMTPConn::ConnType connType, NN<IO::LogTool> log, Text::CStringNZ domain, Text::CStringNZ serverName, MailHandler mailHdlr, LoginHandler loginHdlr, AnyType userObj, Bool autoStart) : cliMgr(60, ClientEvent, ClientData, this, 4, ClientTimeout)
 {
 	this->sockf = sockf;
 	this->ssl = ssl;

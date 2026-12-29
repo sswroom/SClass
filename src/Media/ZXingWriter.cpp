@@ -23,7 +23,7 @@
 #include <ZXing/MultiFormatWriter.h>
 #endif
 
-Optional<Media::StaticImage> Media::ZXingWriter::GenQRCode(Text::CStringNN content, Math::Size2D<UIntOS> outputSize)
+Optional<Media::StaticImage> Media::ZXingWriter::GenQRCode(Text::CStringNZ content, Math::Size2D<UIntOS> outputSize)
 {
 #if (ZXING_VERSION_MAJOR * 10000 + ZXING_VERSION_MINOR * 100 + ZXING_VERSION_PATCH) >= 30000
 //	ZXing::Barcode barcode = ZXing::CreateBarcodeFromText((const Char*)content.v.Ptr(), ZXing::BarcodeFormat::QRCode);
@@ -43,7 +43,7 @@ Optional<Media::StaticImage> Media::ZXingWriter::GenQRCode(Text::CStringNN conte
 #if (ZXING_VERSION_MAJOR * 10000 + ZXING_VERSION_MINOR * 100 + ZXING_VERSION_PATCH) >= 10400
 	std::string s((const char*)content.v.Ptr(), (size_t)content.leng);
 #else
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(content.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(content.v, content.leng);
 	std::wstring s(wptr.Ptr());
 	Text::StrDelNew(wptr);
 #endif

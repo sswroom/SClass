@@ -579,8 +579,8 @@ Bool Net::LDAPClient::Bind(Text::CString userDN, Text::CString password)
 	
 	pdu->BeginOther(0x60); //BindRequest
 	pdu->AppendUInt32(3); //version
-	Text::CStringNN nnuserDN;
-	Text::CStringNN nnpassword;
+	Text::CStringZ nnuserDN;
+	Text::CStringZ nnpassword;
 	if (!userDN.SetTo(nnuserDN) || !password.SetTo(nnpassword))
 	{
 		pdu->AppendOctetString(U8STR(""), 0); //name
@@ -651,7 +651,7 @@ Bool Net::LDAPClient::Unbind()
 	return valid;
 }
 
-Bool Net::LDAPClient::Search(Text::CStringNN baseObject, ScopeType scope, DerefType derefAliases, UInt32 sizeLimit, UInt32 timeLimit, Bool typesOnly, UnsafeArrayOpt<const UTF8Char> filter, NN<Data::ArrayListNN<Net::LDAPClient::SearchResObject>> results)
+Bool Net::LDAPClient::Search(Text::CStringNZ baseObject, ScopeType scope, DerefType derefAliases, UInt32 sizeLimit, UInt32 timeLimit, Bool typesOnly, UnsafeArrayOpt<const UTF8Char> filter, NN<Data::ArrayListNN<Net::LDAPClient::SearchResObject>> results)
 {
 	NN<Net::ASN1PDUBuilder> pdu;
 	UIntOS buffSize;
@@ -760,7 +760,7 @@ void __stdcall Net::LDAPClient::SearchResObjectFree(NN<Net::LDAPClient::SearchRe
 	MemFreeNN(obj);
 }
 
-void Net::LDAPClient::SearchResDisplay(Text::CStringNN type, Text::CStringNN value, NN<Text::StringBuilderUTF8> sb)
+void Net::LDAPClient::SearchResDisplay(Text::CStringNZ type, Text::CStringNZ value, NN<Text::StringBuilderUTF8> sb)
 {
 	if (type.Equals(UTF8STRC("objectGUID")) || type.EndsWith(UTF8STRC("Guid")))
 	{

@@ -22,7 +22,7 @@ namespace Net
 			Data::FastMapNN<Int64, SNSItem> itemMap;
 
 		public:
-			SNSTwitter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent, Text::CStringNN channelId);
+			SNSTwitter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent, Text::CStringNZ channelId);
 			virtual ~SNSTwitter();
 
 			virtual Bool IsError();

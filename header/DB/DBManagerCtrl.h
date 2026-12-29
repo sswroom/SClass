@@ -37,7 +37,7 @@ namespace DB
 		void GetConnName(NN<Text::StringBuilderUTF8> sb);
 
 		static NN<DBManagerCtrl> Create(NN<Text::String> connStr, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers);
-		static NN<DBManagerCtrl> Create(Text::CStringNN connStr, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers);
+		static NN<DBManagerCtrl> Create(Text::CStringNZ connStr, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers);
 		static NN<DBManagerCtrl> Create(NN<DB::DBTool> db, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers);
 		static NN<DBManagerCtrl> CreateFromFile(NN<DB::ReadingDB> db, NN<Text::String> filePath, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Parser::ParserList> parsers);
 	};

@@ -47,7 +47,7 @@ UInt32 __stdcall IO::TVCtrl::NECTVControl::RecvThread(AnyType userObj)
 	return 0;
 }
 
-Bool IO::TVCtrl::NECTVControl::SendCommand(Text::CStringNN cmd, UnsafeArray<UTF8Char> cmdReply, Int32 cmdTimeout)
+Bool IO::TVCtrl::NECTVControl::SendCommand(Text::CStringNZ cmd, UnsafeArray<UTF8Char> cmdReply, Int32 cmdTimeout)
 {
 	Data::DateTime dt;
 	UInt8 buff[64];

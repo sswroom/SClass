@@ -9,7 +9,7 @@ UI::GUIRadioButton::~GUIRadioButton()
 {
 }
 
-Text::CStringNN UI::GUIRadioButton::GetObjectClass() const
+Text::CStringZ UI::GUIRadioButton::GetObjectClass() const
 {
 	return CSTR("RadioButton");
 }

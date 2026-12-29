@@ -653,11 +653,11 @@ Bool SSWR::AVIRead::AVIRGISForm::ParseObject(NN<IO::ParsedObject> pobj)
 	return false;
 }
 
-void SSWR::AVIRead::AVIRGISForm::OpenURL(Text::CStringNN url, Text::CString customName)
+void SSWR::AVIRead::AVIRGISForm::OpenURL(Text::CStringZ url, Text::CString customName)
 {
 	NN<Net::WebBrowser> browser = this->core->GetWebBrowser();
 	NN<IO::StreamData> fd;
-	Text::CStringNN nncustomeName;
+	Text::CStringZ nncustomeName;
 	if (browser->GetData(url, false, nullptr).SetTo(fd))
 	{
 		if (customName.SetTo(nncustomeName) && nncustomeName.leng > 0)
@@ -680,7 +680,7 @@ void SSWR::AVIRead::AVIRGISForm::OpenURL(Text::CStringNN url, Text::CString cust
 	}
 }
 
-void SSWR::AVIRead::AVIRGISForm::HKOPortal(Text::CStringNN listFile, Text::CStringNN filePath)
+void SSWR::AVIRead::AVIRGISForm::HKOPortal(Text::CStringNZ listFile, Text::CStringNZ filePath)
 {
 	Data::DateTime dt;
 	UTF8Char sbuff[512];
@@ -731,7 +731,7 @@ void SSWR::AVIRead::AVIRGISForm::HKOPortal(Text::CStringNN listFile, Text::CStri
 	}
 }
 
-void SSWR::AVIRead::AVIRGISForm::OpenCSV(Text::CStringNN url, UInt32 codePage, Text::CStringNN name, Text::CStringNN nameCol, Text::CStringNN latCol, Text::CStringNN lonCol)
+void SSWR::AVIRead::AVIRGISForm::OpenCSV(Text::CStringNZ url, UInt32 codePage, Text::CStringZ name, Text::CStringNZ nameCol, Text::CStringNZ latCol, Text::CStringNZ lonCol)
 {
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->core->GetTCPClientFactory(), this->ssl, url, Net::WebUtil::RequestMethod::HTTP_GET, true);
 	if (cli->GetRespStatus() == Net::WebStatus::SC_OK)
@@ -2020,7 +2020,7 @@ void SSWR::AVIRead::AVIRGISForm::OnFocus()
 	this->ResumeUpdate();
 }
 
-void SSWR::AVIRead::AVIRGISForm::AddLayerFromFile(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRGISForm::AddLayerFromFile(Text::CStringZ fileName)
 {
 	IO::Path::PathType pathType = IO::Path::GetPathType(fileName);
 	NN<Parser::ParserList> parsers = this->core->GetParserList();

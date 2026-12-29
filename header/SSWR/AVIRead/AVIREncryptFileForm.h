@@ -42,7 +42,7 @@ namespace SSWR
 			UnsafeArrayOpt<UInt8> InitInput(UIntOS blockSize, OutParam<UIntOS> dataSize);
 			UnsafeArrayOpt<UInt8> InitIV(NN<Crypto::Encrypt::Encryption> crypto, UnsafeArray<UInt8> dataBuff, InOutParam<UIntOS> buffSize, UIntOS blockSize, Bool enc);
 			void SaveOutput(UnsafeArray<const UInt8> buff, UIntOS buffSize);
-			void SetInputFile(Text::CStringNN file);
+			void SetInputFile(Text::CStringZ file);
 			static void __stdcall OnEncryptClicked(AnyType userObj);
 			static void __stdcall OnDecryptClicked(AnyType userObj);
 			static void __stdcall OnFilesDrop(AnyType userObj, Data::DataArray<NN<Text::String>> files);

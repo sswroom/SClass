@@ -76,7 +76,7 @@ namespace Media
 
 	public:
 		virtual ~Engine3D(){};
-		virtual Text::CStringNN GetEngineName() const = 0;
+		virtual Text::CStringZ GetEngineName() const = 0;
 		virtual Bool IsError() const = 0;
 		virtual Optional<Engine3DScene> CreateScene(Optional<ControlHandle> ctrlHdl) = 0;
 		virtual void DeleteScene(NN<Engine3DScene> scene) = 0;

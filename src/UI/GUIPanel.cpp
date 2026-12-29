@@ -31,7 +31,7 @@ Math::Size2DDbl UI::GUIPanel::GetClientSize()
 	return this->base->GetClientSize();
 }
 
-Text::CStringNN UI::GUIPanel::GetObjectClass() const
+Text::CStringZ UI::GUIPanel::GetObjectClass() const
 {
 	return CSTR("Panel");
 }

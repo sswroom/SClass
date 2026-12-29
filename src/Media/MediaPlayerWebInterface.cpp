@@ -123,7 +123,7 @@ void Media::MediaPlayerWebInterface::BrowseRequest(NN<Net::WebServer::WebRequest
 				writer.Write(CSTR("</td><td>"));
 
 				sptr2 = IO::Path::GetFileExt(sbuff2, vfile->fileName->v, vfile->fileName->leng);
-				Text::CStringNN mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr2));
+				Text::CStringZ mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr2));
 				writer.Write(mime);
 				writer.WriteLine(CSTR("</td></tr>"));
 
@@ -318,7 +318,7 @@ void Media::MediaPlayerWebInterface::DoWebRequest(NN<Net::WebServer::WebRequest>
 			sb.AppendOpt(Media::RotateTypeGetName(status.rotateType));
 			sb.AppendC(UTF8STRC("<br/>\r\n"));
 			sb.AppendC(UTF8STRC("Decoder: "));
-			Text::CStringNN nns;
+			Text::CStringZ nns;
 			if (status.decoderName.SetTo(nns))
 			{
 				sb.Append(nns);

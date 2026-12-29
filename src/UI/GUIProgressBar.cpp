@@ -9,7 +9,7 @@ UI::GUIProgressBar::~GUIProgressBar()
 {
 }
 
-Text::CStringNN UI::GUIProgressBar::GetObjectClass() const
+Text::CStringZ UI::GUIProgressBar::GetObjectClass() const
 {
 	return CSTR("ProgressBar");
 }

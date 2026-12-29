@@ -5,7 +5,7 @@
 
 #include <stdio.h>
 
-Bool __stdcall Net::WebServer::GCISNotifyHandler::NotifyFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> hdlr)
+Bool __stdcall Net::WebServer::GCISNotifyHandler::NotifyFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> hdlr)
 {
 	NN<GCISNotifyHandler> me = NN<GCISNotifyHandler>::ConvertFrom(hdlr);
 	NN<Crypto::Cert::X509Cert> cert;
@@ -25,8 +25,8 @@ Bool __stdcall Net::WebServer::GCISNotifyHandler::NotifyFunc(NN<Net::WebServer::
 		UnsafeArray<const UInt8> content = req->GetReqData(dataSize).Or((const UInt8*)&dataSize);
 		Optional<Text::JSONBase> optjson = nullptr;
 		NN<Text::JSONBase> json;
-		Text::CStringNN resultCd = CSTR("0000");
-		Text::CStringNN resultMsg = CSTR("Request processed successfully.");
+		Text::CStringZ resultCd = CSTR("0000");
+		Text::CStringZ resultMsg = CSTR("Request processed successfully.");
 		if (!Text::JSONBase::ParseJSON(Text::CStringNZ(content, dataSize)).SetTo(json))
 		{
 			failed = true;
@@ -201,7 +201,7 @@ Bool __stdcall Net::WebServer::GCISNotifyHandler::NotifyFunc(NN<Net::WebServer::
 	return me->ResponseJSONStr(req, resp, 0, builder.Build());
 }
 
-Bool __stdcall Net::WebServer::GCISNotifyHandler::BatchUplFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Net::WebServer::GCISNotifyHandler::BatchUplFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<GCISNotifyHandler> me = NN<GCISNotifyHandler>::ConvertFrom(svcHdlr);
 	UIntOS size;
@@ -219,7 +219,7 @@ Bool __stdcall Net::WebServer::GCISNotifyHandler::BatchUplFunc(NN<Net::WebServer
 	return me->ResponseJSONStr(req, resp, 0, builder.Build());
 }
 
-Net::WebServer::GCISNotifyHandler::GCISNotifyHandler(Text::CStringNN notifyPath, Text::CStringNN batchUplPath, MailHandler hdlr, AnyType userObj, NN<IO::LogTool> log)
+Net::WebServer::GCISNotifyHandler::GCISNotifyHandler(Text::CStringNZ notifyPath, Text::CStringNZ batchUplPath, MailHandler hdlr, AnyType userObj, NN<IO::LogTool> log)
 {
 	this->hdlr = hdlr;
 	this->hdlrObj = userObj;

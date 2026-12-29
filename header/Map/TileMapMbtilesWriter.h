@@ -14,9 +14,9 @@ namespace Map
 		Sync::Mutex mut;
 		UIntOS imgCount;
 
-		void AddMetadata(Text::CStringNN key, Text::CStringNN value);
+		void AddMetadata(Text::CStringNZ key, Text::CStringNZ value);
 	public:
-		TileMapMbtilesWriter(Text::CStringNN fileName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds);
+		TileMapMbtilesWriter(Text::CStringNZ fileName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds);
 		virtual ~TileMapMbtilesWriter();
 
 		virtual void BeginLevel(UIntOS level);

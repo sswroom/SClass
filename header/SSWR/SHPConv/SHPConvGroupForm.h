@@ -27,7 +27,7 @@ namespace SSWR
 
 			virtual void OnMonitorChanged();
 
-			void AddGroup(Text::CStringNN grpName);
+			void AddGroup(Text::CStringZ grpName);
 			void SetCurrGroup(UIntOS currGroup);
 			UIntOS GetCurrGroup();
 		};

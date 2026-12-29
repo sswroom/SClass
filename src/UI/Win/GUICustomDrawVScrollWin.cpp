@@ -195,7 +195,7 @@ UI::GUICustomDrawVScroll::~GUICustomDrawVScroll()
 	}
 }
 
-Text::CStringNN UI::GUICustomDrawVScroll::GetObjectClass() const
+Text::CStringZ UI::GUICustomDrawVScroll::GetObjectClass() const
 {
 	return CSTR("CustomDrawVScroll");
 }

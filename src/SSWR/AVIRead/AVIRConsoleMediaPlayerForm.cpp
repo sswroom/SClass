@@ -148,7 +148,7 @@ void SSWR::AVIRead::AVIRConsoleMediaPlayerForm::UpdateColorDisp()
 	this->videoOpening = false;
 }
 
-Bool SSWR::AVIRead::AVIRConsoleMediaPlayerForm::OpenICC(Text::CStringNN iccFile)
+Bool SSWR::AVIRead::AVIRConsoleMediaPlayerForm::OpenICC(Text::CStringNZ iccFile)
 {
 	IO::FileStream fs(iccFile, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	Bool succ = false;

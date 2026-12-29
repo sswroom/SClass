@@ -21,13 +21,13 @@ namespace UtilUI
 		static void __stdcall OnOKClicked(AnyType userObj);
 		static void __stdcall OnCancelClicked(AnyType userObj);
 	public:
-		TextInputDialog(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<Media::MonitorMgr> monMgr, Text::CStringNN title, Text::CStringNN message);
+		TextInputDialog(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<Media::MonitorMgr> monMgr, Text::CStringZ title, Text::CStringZ message);
 		virtual ~TextInputDialog();
 
 		virtual void OnShow();
 		virtual void OnMonitorChanged();
 
-		void SetInputString(Text::CStringNN s);
+		void SetInputString(Text::CStringZ s);
 		Bool GetInputString(NN<Text::StringBuilderUTF8> sb);
 	};
 }

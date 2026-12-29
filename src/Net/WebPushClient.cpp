@@ -13,7 +13,7 @@ Net::WebPushClient::~WebPushClient()
 {
 }
 
-Bool Net::WebPushClient::Push(Text::CStringNN endPoint, NN<Crypto::Cert::X509Key> key, Text::CStringNN email, UIntOS ttl) const
+Bool Net::WebPushClient::Push(Text::CStringNZ endPoint, NN<Crypto::Cert::X509Key> key, Text::CStringNZ email, UIntOS ttl) const
 {
 	if (key->GetKeyType() != Crypto::Cert::X509File::KeyType::ECDSA)
 	{
@@ -29,7 +29,7 @@ Bool Net::WebPushClient::Push(Text::CStringNN endPoint, NN<Crypto::Cert::X509Key
 	{
 		return false;
 	}
-	Text::CStringNN header = CSTR("{\"typ\":\"JWT\",\"alg\":\"ES256\"}");
+	Text::CStringZ header = CSTR("{\"typ\":\"JWT\",\"alg\":\"ES256\"}");
 	Text::StringBuilderUTF8 sbClaim;
 	UIntOS i;
 	UInt8 signData[256];

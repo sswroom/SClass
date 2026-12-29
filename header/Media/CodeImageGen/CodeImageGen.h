@@ -27,7 +27,7 @@ namespace Media
 			virtual CodeType GetCodeType() = 0;
 			virtual UIntOS GetMinLength() = 0;
 			virtual UIntOS GetMaxLength() = 0;
-			virtual Optional<Media::DrawImage> GenCode(Text::CStringNN code, UIntOS codeWidth, NN<Media::DrawEngine> eng) = 0;
+			virtual Optional<Media::DrawImage> GenCode(Text::CStringZ code, UIntOS codeWidth, NN<Media::DrawEngine> eng) = 0;
 		public:
 			static Optional<CodeImageGen> CreateGenerator(CodeType codeType);
 			static Text::CStringZ GetCodeName(CodeType codeType);

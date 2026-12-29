@@ -121,7 +121,7 @@ void SSWR::AVIRead::AVIRICCInfoForm::OnMonitorChanged()
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-void SSWR::AVIRead::AVIRICCInfoForm::SetICCProfile(NN<Media::ICCProfile> icc, Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRICCInfoForm::SetICCProfile(NN<Media::ICCProfile> icc, Text::CStringZ fileName)
 {
 	this->icc.Delete();
 

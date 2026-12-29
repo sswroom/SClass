@@ -28,7 +28,7 @@ UIntOS Media::CodeImageGen::QRCodeImageGen::GetMaxLength()
 	return 7089;
 }
 
-Optional<Media::DrawImage> Media::CodeImageGen::QRCodeImageGen::GenCode(Text::CStringNN code, UIntOS codeWidth, NN<Media::DrawEngine> eng)
+Optional<Media::DrawImage> Media::CodeImageGen::QRCodeImageGen::GenCode(Text::CStringZ code, UIntOS codeWidth, NN<Media::DrawEngine> eng)
 {
 	if (code.leng == 0)
 		return nullptr;

@@ -9,7 +9,7 @@ UI::GUIDateTimePicker::~GUIDateTimePicker()
 {
 }
 
-Text::CStringNN UI::GUIDateTimePicker::GetObjectClass() const
+Text::CStringZ UI::GUIDateTimePicker::GetObjectClass() const
 {
 	return CSTR("DateTimePicker");
 }

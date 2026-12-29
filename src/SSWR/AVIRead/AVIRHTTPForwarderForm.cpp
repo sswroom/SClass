@@ -68,7 +68,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPForwarderForm::OnStartClick(AnyType userOb
 				NN<IO::LogTool> fwdLog;
 				NEW_CLASSNN(fwdLog, IO::LogTool());
 				me->fwdLog = fwdLog;
-				Text::CStringNN logPath;
+				Text::CStringZ logPath;
 				if (IO::Path::PATH_SEPERATOR == '/')
 					logPath = CSTR("log/fwd");
 				else

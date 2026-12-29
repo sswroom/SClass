@@ -9,7 +9,7 @@ UI::GUIListBox::~GUIListBox()
 {
 }
 
-Text::CStringNN UI::GUIListBox::GetObjectClass() const
+Text::CStringZ UI::GUIListBox::GetObjectClass() const
 {
 	return CSTR("ListBox");
 }

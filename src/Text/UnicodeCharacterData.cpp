@@ -58,7 +58,7 @@ Text::UnicodeCharacterData::~UnicodeCharacterData()
 	this->dataList.Clear();
 }
 
-void Text::UnicodeCharacterData::LoadUnicodeDataFile(Text::CStringNN filePath)
+void Text::UnicodeCharacterData::LoadUnicodeDataFile(Text::CStringNZ filePath)
 {
 	IO::FileStream fs(filePath, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (!fs.IsError())
@@ -111,7 +111,7 @@ void Text::UnicodeCharacterData::LoadUCDPackage(NN<IO::PackageFile> pkg)
 	}
 }
 
-void Text::UnicodeCharacterData::LoadUCDZip(Text::CStringNN ucdZipFile)
+void Text::UnicodeCharacterData::LoadUCDZip(Text::CStringNZ ucdZipFile)
 {
 	Parser::FileParser::ZIPParser parser;
 	NN<IO::ParsedObject> pobj;

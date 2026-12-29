@@ -71,7 +71,7 @@ NN<UI::GUITabPage> UI::GTK::GTKTabControl::AddTabPage(NN<Text::String> tabName)
 	return tp;
 }
 
-NN<UI::GUITabPage> UI::GTK::GTKTabControl::AddTabPage(Text::CStringNN tabName)
+NN<UI::GUITabPage> UI::GTK::GTKTabControl::AddTabPage(Text::CStringZ tabName)
 {
 	NN<UI::GUITabPage> tp;
 	NN<PageInfo> page;
@@ -121,7 +121,7 @@ Optional<UI::GUITabPage> UI::GTK::GTKTabControl::GetSelectedPage()
 	return this->tabPages.GetItem(this->selIndex);
 }
 
-void UI::GTK::GTKTabControl::SetTabPageName(UIntOS index, Text::CStringNN name)
+void UI::GTK::GTKTabControl::SetTabPageName(UIntOS index, Text::CStringZ name)
 {
 	NN<UI::GUITabPage> tp;
 	if (!this->tabPages.GetItem(index).SetTo(tp))

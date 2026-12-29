@@ -110,7 +110,7 @@ void SSWR::AVIRead::AVIRWifiScanForm::WifiScan()
 			this->lvWifi->SetSubItem(i, 8, CSTRZP(sbuff, sptr));
 			UnsafeArray<const UInt8> oui;
 			if (bss->GetCountry().SetTo(csptr))
-				this->lvWifi->SetSubItem(i, 9, Text::CStringNN::FromPtr(csptr));
+				this->lvWifi->SetSubItem(i, 9, Text::CStringZ::FromPtr(csptr));
 			oui = bss->GetChipsetOUI(0).Or(tmpOUI);
 			if (oui[0] != 0 || oui[1] != 0 || oui[2] != 0)
 			{

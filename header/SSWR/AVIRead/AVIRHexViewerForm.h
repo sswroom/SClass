@@ -90,7 +90,7 @@ namespace SSWR
 			static void __stdcall OnExtractEndClicked(AnyType userObj);
 			static void __stdcall OnExtractClicked(AnyType userObj);
 			static void __stdcall OnDevrivedBuffClicked(AnyType userObj);
-			Bool LoadFile(Text::CStringNN fileName, Bool dynamicSize);
+			Bool LoadFile(Text::CStringNZ fileName, Bool dynamicSize);
 		public:
 			AVIRHexViewerForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRHexViewerForm();

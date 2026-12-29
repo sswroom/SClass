@@ -93,7 +93,7 @@ void __stdcall SSWR::AVIRead::AVIRRESTfulForm::OnStartClick(AnyType userObj)
 
 			me->lvTable->ClearItems();
 			Data::ArrayListObj<Text::CString> tableNames;
-			Text::CStringNN tableName;
+			Text::CStringZ tableName;
 			UTF8Char sbuff[32];
 			UnsafeArray<UTF8Char> sptr;
 			UIntOS i;

@@ -17,7 +17,7 @@ namespace DB
 		~DBModel();
 
 		Bool LoadDatabase(NN<DB::DBTool> db, Text::CString dbName, Text::CString schemaName);
-		Optional<TableDef> GetTable(Text::CStringNN tableName);
+		Optional<TableDef> GetTable(Text::CStringNZ tableName);
 		UIntOS GetTableNames(NN<Data::ArrayListObj<Text::CString>> tableNames);
 	};
 }

@@ -218,7 +218,7 @@ void UI::GUIDObjArea::SetHandler(Optional<UI::DObj::DObjHandler> dobjHdlr)
 	this->dobjHdlr = dobjHdlr;
 }
 
-Text::CStringNN UI::GUIDObjArea::GetObjectClass() const
+Text::CStringZ UI::GUIDObjArea::GetObjectClass() const
 {
 	return CSTR("DObjArea");
 }

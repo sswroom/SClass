@@ -12,7 +12,7 @@ UI::GUIPictureBoxSimple::~GUIPictureBoxSimple()
 {
 }
 
-Text::CStringNN UI::GUIPictureBoxSimple::GetObjectClass() const
+Text::CStringZ UI::GUIPictureBoxSimple::GetObjectClass() const
 {
 	return CSTR("PictureBoxSimple");
 }

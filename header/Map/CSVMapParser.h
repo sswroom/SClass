@@ -9,7 +9,7 @@ namespace Map
 	class CSVMapParser
 	{
 	public:
-		static Optional<Map::MapDrawLayer> ParseAsPoint(NN<IO::Stream> stm, UInt32 codePage, Text::CStringNN layerName, Text::CStringNN nameCol, Text::CStringNN latCol, Text::CStringNN lonCol, NN<Math::CSys::CoordinateSystem> csys);
+		static Optional<Map::MapDrawLayer> ParseAsPoint(NN<IO::Stream> stm, UInt32 codePage, Text::CStringZ layerName, Text::CStringNZ nameCol, Text::CStringNZ latCol, Text::CStringNZ lonCol, NN<Math::CSys::CoordinateSystem> csys);
 	};
 }
 #endif

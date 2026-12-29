@@ -106,9 +106,9 @@ namespace SSWR
 			void CloseCtrlForm(Bool closing);
 			void SetCtrlForm(NN<UI::GUIForm> frm, Optional<UI::GUITreeView::TreeItem> item);
 			Bool ParseObject(NN<IO::ParsedObject> pobj);
-			void OpenURL(Text::CStringNN url, Text::CString customName);
-			void HKOPortal(Text::CStringNN listFile, Text::CStringNN filePath);
-			void OpenCSV(Text::CStringNN url, UInt32 codePage, Text::CStringNN name, Text::CStringNN nameCol, Text::CStringNN latCol, Text::CStringNN lonCol);
+			void OpenURL(Text::CStringZ url, Text::CString customName);
+			void HKOPortal(Text::CStringNZ listFile, Text::CStringNZ filePath);
+			void OpenCSV(Text::CStringNZ url, UInt32 codePage, Text::CStringZ name, Text::CStringNZ nameCol, Text::CStringNZ latCol, Text::CStringNZ lonCol);
 		public:
 			AVIRGISForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<Map::MapEnv> env, NN<Map::MapView> view);
 			virtual ~AVIRGISForm();
@@ -117,7 +117,7 @@ namespace SSWR
 			virtual void OnMonitorChanged();
 			virtual void OnFocus();
 
-			virtual void AddLayerFromFile(Text::CStringNN fileName);
+			virtual void AddLayerFromFile(Text::CStringZ fileName);
 			virtual void AddLayer(NN<Map::MapDrawLayer> layer);
 			void AddLayers(NN<::Data::ArrayListNN<Map::MapDrawLayer>> layers);
 //			void AddLayerColl(NN<Map::MapLayerCollection> lyrColl);

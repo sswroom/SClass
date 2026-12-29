@@ -53,7 +53,7 @@ Bool Net::MDNSClient::IsError()
 	return this->udp->IsError();
 }
 
-Bool Net::MDNSClient::SendQuery(Text::CStringNN domain)
+Bool Net::MDNSClient::SendQuery(Text::CStringNZ domain)
 {
 	UInt8 buff[512];
 	UIntOS i;

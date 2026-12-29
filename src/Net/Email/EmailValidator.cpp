@@ -15,11 +15,11 @@ Net::Email::EmailValidator::~EmailValidator()
 	this->dnsClient.Delete();
 }
 
-Net::Email::EmailValidator::Status Net::Email::EmailValidator::Validate(Text::CStringNN emailAddr)
+Net::Email::EmailValidator::Status Net::Email::EmailValidator::Validate(Text::CStringNZ emailAddr)
 {
 	Net::SocketUtil::AddressInfo addr;
 	NN<Net::Email::SMTPConn> conn;
-	Text::CStringNN emailDomain;
+	Text::CStringNZ emailDomain;
 	UIntOS i = emailAddr.IndexOf('@');
 	UIntOS j;
 	if (i == INVALID_INDEX || i == 0)
@@ -91,7 +91,7 @@ Net::Email::EmailValidator::Status Net::Email::EmailValidator::Validate(Text::CS
 	return S_VALID;
 }
 
-Text::CStringNN Net::Email::EmailValidator::StatusGetName(Status status)
+Text::CStringZ Net::Email::EmailValidator::StatusGetName(Status status)
 {
 	switch (status)
 	{

@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/ASN1UnknownData.h"
 
-Net::ASN1UnknownData::ASN1UnknownData(Text::CStringNN sourceName, Data::ByteArrayR buff) : ASN1Data(sourceName, buff)
+Net::ASN1UnknownData::ASN1UnknownData(Text::CStringNZ sourceName, Data::ByteArrayR buff) : ASN1Data(sourceName, buff)
 {
 }
 

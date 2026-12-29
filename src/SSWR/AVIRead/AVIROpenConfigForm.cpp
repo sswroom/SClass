@@ -81,7 +81,7 @@ void __stdcall SSWR::AVIRead::AVIROpenConfigForm::FileHandler(AnyType userObj, D
 	}
 }
 
-Bool SSWR::AVIRead::AVIROpenConfigForm::SetFile(Text::CStringNN fileName)
+Bool SSWR::AVIRead::AVIROpenConfigForm::SetFile(Text::CStringZ fileName)
 {
 	if (fileName.EndsWith(CSTR(".ini")))
 	{

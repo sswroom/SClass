@@ -70,7 +70,7 @@ void __stdcall SSWR::AVIRead::AVIRDBGenEnumForm::OnUpdate(AnyType userObj)
 	userObj.GetNN<SSWR::AVIRead::AVIRDBGenEnumForm>()->Generate();
 }
 
-SSWR::AVIRead::AVIRDBGenEnumForm::AVIRDBGenEnumForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN table, UIntOS colIndex) : UI::GUIForm(parent, 1024, 768, ui)
+SSWR::AVIRead::AVIRDBGenEnumForm::AVIRDBGenEnumForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ table, UIntOS colIndex) : UI::GUIForm(parent, 1024, 768, ui)
 {
 	this->SetFont(nullptr, 8.25, false);
 	this->SetText(CSTR("Database Generate Enum"));

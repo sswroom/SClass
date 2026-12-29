@@ -3,7 +3,7 @@
 #include "Map/TileMapZipWriter.h"
 #include "Text/JSONBuilder.h"
 
-Map::TileMapZipWriter::TileMapZipWriter(Text::CStringNN fileName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds) : fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal), zip(fs, IO::ZIPOS::UNIX)
+Map::TileMapZipWriter::TileMapZipWriter(Text::CStringNZ fileName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds) : fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal), zip(fs, IO::ZIPOS::UNIX)
 {
 	this->tileFormat = format;
 	this->minLev = minLev;
@@ -58,7 +58,7 @@ Map::TileMapZipWriter::~TileMapZipWriter()
 	json.ArrayAddFloat64(this->bounds.max.y);
 	json.ArrayEnd();
 	json.ObjectAddStr(CSTR("profile"), CSTR("mercator"));
-	Text::CStringNN metadata = json.Build();
+	Text::CStringZ metadata = json.Build();
 	Data::Timestamp t = Data::Timestamp::UtcNow();
 	this->zip.AddFile(CSTR("metadata.json"), metadata.v, metadata.leng, t, t, t, Data::Compress::Deflater::CompLevel::BestCompression, 0);
 

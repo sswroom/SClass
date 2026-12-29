@@ -8,7 +8,7 @@
 #include "Text/XML.h"
 #include "Text/XMLDOM.h"
 
-Optional<Text::XMLNode> Net::ONVIFUtil::FindElementByLocalName(NN<Text::XMLNode> node, Text::CStringNN name)
+Optional<Text::XMLNode> Net::ONVIFUtil::FindElementByLocalName(NN<Text::XMLNode> node, Text::CStringNZ name)
 {
 	Optional<Text::String> nodeName = node->name;
 	NN<Text::String> n;
@@ -17,7 +17,7 @@ Optional<Text::XMLNode> Net::ONVIFUtil::FindElementByLocalName(NN<Text::XMLNode>
 		UIntOS colon = n->LastIndexOf(':');
 		if (colon != INVALID_INDEX)
 		{
-			if (Text::CStringNN(&n->v[colon + 1], n->leng - colon - 1).Equals(name.v, name.leng))
+			if (Text::CStringNZ(&n->v[colon + 1], n->leng - colon - 1).Equals(name.v, name.leng))
 				return node;
 		}
 		else if (n->Equals(name.v, name.leng))
@@ -50,7 +50,7 @@ Bool Net::ONVIFUtil::ReadNodeText(NN<Text::XMLNode> node, NN<Text::StringBuilder
 	return sb->GetLength() > 0;
 }
 
-Bool Net::ONVIFUtil::SendSOAPRequest(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN endpoint, Text::CStringNN action, Text::CStringNN body, Text::CString username, Text::CString password, Data::Duration timeOffset, NN<Text::XMLDocument> response, NN<Text::EncodingFactory> encFact, NN<Text::StringBuilderUTF8> error)
+Bool Net::ONVIFUtil::SendSOAPRequest(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ endpoint, Text::CStringNZ action, Text::CStringNZ body, Text::CString username, Text::CString password, Data::Duration timeOffset, NN<Text::XMLDocument> response, NN<Text::EncodingFactory> encFact, NN<Text::StringBuilderUTF8> error)
 {
 	error->ClearStr();
 	// Avoid HTTPMyClient's write-side shutdown: some ONVIF devices close without replying.
@@ -81,8 +81,8 @@ Bool Net::ONVIFUtil::SendSOAPRequest(NN<Net::TCPClientFactory> clif, Optional<Ne
 	request.Append(escapedEndpoint->ToCString());
 	escapedEndpoint->Release();
 	request.AppendC(UTF8STRC("</wsa:To><wsa:ReplyTo xmlns:wsa=\"http://www.w3.org/2005/08/addressing\"><wsa:Address>http://www.w3.org/2005/08/addressing/anonymous</wsa:Address></wsa:ReplyTo>"));
-	Text::CStringNN user;
-	Text::CStringNN pass;
+	Text::CStringZ user;
+	Text::CStringZ pass;
 	if (username.SetTo(user) && user.leng > 0 && password.SetTo(pass))
 	{
 		Data::UUID uuid;
@@ -186,14 +186,14 @@ Bool Net::ONVIFUtil::SendSOAPRequest(NN<Net::TCPClientFactory> clif, Optional<Ne
 	return succ;
 }
 
-Bool Net::ONVIFUtil::ReadNodeUInt(NN<Text::XMLNode> parent, Text::CStringNN name, OutParam<UInt32> value)
+Bool Net::ONVIFUtil::ReadNodeUInt(NN<Text::XMLNode> parent, Text::CStringNZ name, OutParam<UInt32> value)
 {
 	NN<Text::XMLNode> node;
 	Text::StringBuilderUTF8 text;
 	return FindElementByLocalName(parent, name).SetTo(node) && ReadNodeText(node, text) && text.ToUInt32(value);
 }
 
-Bool Net::ONVIFUtil::GetDeviceTimeOffset(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN endpoint, NN<Text::EncodingFactory> encFact, OutParam<Data::Duration> offset, NN<Text::StringBuilderUTF8> error)
+Bool Net::ONVIFUtil::GetDeviceTimeOffset(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ endpoint, NN<Text::EncodingFactory> encFact, OutParam<Data::Duration> offset, NN<Text::StringBuilderUTF8> error)
 {
 	Text::XMLDocument response;
 	if (!SendSOAPRequest(clif, ssl, endpoint, CSTR("http://www.onvif.org/ver10/device/wsdl/GetSystemDateAndTime"), CSTR("<tds:GetSystemDateAndTime xmlns:tds=\"http://www.onvif.org/ver10/device/wsdl\"/>"), nullptr, nullptr, Data::Duration(0), response, encFact, error))
@@ -241,7 +241,7 @@ void Net::ONVIFUtil::ParseDiscoveryNodes(NN<Text::XMLNode> node, NN<Data::ArrayL
 	{
 		UIntOS colon = name->LastIndexOf(':');
 		UIntOS startName = colon == INVALID_INDEX ? 0 : colon + 1;
-		if (Text::CStringNN(&name->v[startName], name->leng - startName).Equals(UTF8STRC("XAddrs")))
+		if (Text::CStringNZ(&name->v[startName], name->leng - startName).Equals(UTF8STRC("XAddrs")))
 		{
 			Text::StringBuilderUTF8 text;
 			if (ReadNodeText(node, text))
@@ -257,7 +257,7 @@ void Net::ONVIFUtil::ParseDiscoveryNodes(NN<Text::XMLNode> node, NN<Data::ArrayL
 						pos++;
 					if (pos > start)
 					{
-						Text::CStringNN endpoint(&ptr[start], pos - start);
+						Text::CStringNZ endpoint(&ptr[start], pos - start);
 						if (endpoints->IndexOfC(endpoint) == INVALID_INDEX)
 							endpoints->Add(Text::String::New(endpoint));
 					}
@@ -282,7 +282,7 @@ void Net::ONVIFUtil::ParseDiscoveryResponse(Data::ByteArrayR data, NN<Data::Arra
 		ParseDiscoveryNodes(doc, endpoints);
 }
 
-Bool Net::ONVIFUtil::GetStreamURL(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN endpoint, Text::CString username, Text::CString password, Data::Duration timeOffset, NN<Text::EncodingFactory> encFact, NN<Text::StringBuilderUTF8> streamURL, NN<Text::StringBuilderUTF8> error)
+Bool Net::ONVIFUtil::GetStreamURL(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ endpoint, Text::CString username, Text::CString password, Data::Duration timeOffset, NN<Text::EncodingFactory> encFact, NN<Text::StringBuilderUTF8> streamURL, NN<Text::StringBuilderUTF8> error)
 {
 	streamURL->ClearStr();
 	error->ClearStr();

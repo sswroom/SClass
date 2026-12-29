@@ -8,7 +8,7 @@
 
 #define GDK_VERSION_AFTER(major, minor) (GDK_MAJOR_VERSION > major || (GDK_MAJOR_VERSION == major && GDK_MINOR_VERSION >= minor))
 
-UI::GTK::GTKLabel::GTKLabel(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN label) : UI::GUILabel(ui, parent)
+UI::GTK::GTKLabel::GTKLabel(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ label) : UI::GUILabel(ui, parent)
 {
 	this->hwnd = (ControlHandle*)gtk_label_new((const Char*)label.v.Ptr());
 	parent->AddChild(*this);
@@ -28,7 +28,7 @@ UI::GTK::GTKLabel::~GTKLabel()
 {
 }
 
-void UI::GTK::GTKLabel::SetText(Text::CStringNN text)
+void UI::GTK::GTKLabel::SetText(Text::CStringZ text)
 {
 	gtk_label_set_text((GtkLabel*)this->hwnd.OrNull(), (const Char*)text.v.Ptr());
 }

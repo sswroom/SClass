@@ -188,7 +188,7 @@ UInt32 __stdcall SSWR::AVIRead::AVIRFileHashForm::HashThread(AnyType userObj)
 	return 0;
 }
 
-void SSWR::AVIRead::AVIRFileHashForm::AddFile(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRFileHashForm::AddFile(Text::CStringNZ fileName)
 {
 	NN<FileStatus> status;
 	Sync::MutexUsage mutUsage(this->fileMut);
@@ -386,7 +386,7 @@ void SSWR::AVIRead::AVIRFileHashForm::OnMonitorChanged()
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-void SSWR::AVIRead::AVIRFileHashForm::ProgressStart(Text::CStringNN name, UInt64 count)
+void SSWR::AVIRead::AVIRFileHashForm::ProgressStart(Text::CStringZ name, UInt64 count)
 {
 	Sync::MutexUsage mutUsage(this->readMut);
 	OPTSTR_DEL(this->progName);

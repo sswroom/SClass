@@ -33,7 +33,7 @@ namespace Net
 			} MailStatus;
 
 			typedef UnsafeArrayOpt<UTF8Char> (CALLBACKFUNC MailHandler)(UnsafeArray<UTF8Char> queryId, AnyType userObj, NN<Net::TCPClient> cli, NN<const MailStatus> mail);
-			typedef Bool (CALLBACKFUNC LoginHandler)(AnyType userObj, Text::CStringNN userName, Text::CStringNN pwd);
+			typedef Bool (CALLBACKFUNC LoginHandler)(AnyType userObj, Text::CStringZ userName, Text::CStringZ pwd);
 		private:
 			NN<Net::SocketFactory> sockf;
 			Optional<Net::SSLEngine> ssl;
@@ -55,11 +55,11 @@ namespace Net
 			static void __stdcall ClientEvent(NN<Net::TCPClient> cli, AnyType userObj, AnyType cliData, Net::TCPClientMgr::TCPEventType evtType);
 			static void __stdcall ClientData(NN<Net::TCPClient> cli, AnyType userObj, AnyType cliData, const Data::ByteArrayR &buff);
 			static void __stdcall ClientTimeout(NN<Net::TCPClient> cli, AnyType userObj, AnyType cliData);
-			UIntOS WriteMessage(NN<Net::TCPClient> cli, Int32 statusCode, Text::CStringNN msg);
+			UIntOS WriteMessage(NN<Net::TCPClient> cli, Int32 statusCode, Text::CStringNZ msg);
 			//static IntOS WriteMessage(NN<Net::TCPClient> cli, Int32 statusCode, UnsafeArray<const Char> msg);
 			void ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cliStatus, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Text::LineBreakType lbt);
 		public:
-			SMTPServer(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, UInt16 port, Net::Email::SMTPConn::ConnType connType, NN<IO::LogTool> log, Text::CStringNN domain, Text::CStringNN serverName, MailHandler mailHdlr, LoginHandler loginHdlr, AnyType userObj, Bool autoStart);
+			SMTPServer(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, UInt16 port, Net::Email::SMTPConn::ConnType connType, NN<IO::LogTool> log, Text::CStringNZ domain, Text::CStringNZ serverName, MailHandler mailHdlr, LoginHandler loginHdlr, AnyType userObj, Bool autoStart);
 			~SMTPServer();
 
 			Bool Start();

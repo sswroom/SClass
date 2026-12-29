@@ -49,7 +49,7 @@ namespace SSWR
 			static void __stdcall OnFileHandler(AnyType userObj, Data::DataArray<NN<Text::String>> files);
 			static void __stdcall OnStreamChg(AnyType userObj);
 			static void __stdcall OnDecodeClicked(AnyType userObj);
-			Bool OpenFile(Text::CStringNN fileName);
+			Bool OpenFile(Text::CStringZ fileName);
 			void ClearDecode();
 		public:
 			AVIRVideoInfoForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);

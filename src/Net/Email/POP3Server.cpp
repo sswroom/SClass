@@ -144,7 +144,7 @@ UIntOS Net::Email::POP3Server::WriteMessage(NN<Net::TCPClient> cli, Bool success
 	{
 		sb.AppendC(UTF8STRC("-ERR"));
 	}
-	Text::CStringNN nnmsg;
+	Text::CStringZ nnmsg;
 	if (msg.SetTo(nnmsg))
 	{
 		sb.AppendC(UTF8STRC(" "));
@@ -544,7 +544,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 		if (cliStatus->userName.SetTo(userName))
 		{
 			Int32 userId;
-			if (this->mailCtrl->Login(userName->ToCString(), Text::CStringNN(&cmd[5], cmdLen - 5), userId))
+			if (this->mailCtrl->Login(userName->ToCString(), Text::CStringNZ(&cmd[5], cmdLen - 5), userId))
 			{
 				succ = true;
 				cliStatus->userId = userId;
@@ -569,7 +569,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 	}
 }
 
-Net::Email::POP3Server::POP3Server(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, Bool sslConn, UInt16 port, NN<IO::LogTool> log, Text::CStringNN greeting, NN<Net::Email::MailController> mailCtrl, Bool autoStart) : cliMgr(60, ClientEvent, ClientData, this, 4, ClientTimeout)
+Net::Email::POP3Server::POP3Server(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, Bool sslConn, UInt16 port, NN<IO::LogTool> log, Text::CStringNZ greeting, NN<Net::Email::MailController> mailCtrl, Bool autoStart) : cliMgr(60, ClientEvent, ClientData, this, 4, ClientTimeout)
 {
 	this->sockf = sockf;
 	this->ssl = ssl;

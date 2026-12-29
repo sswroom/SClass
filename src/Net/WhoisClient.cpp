@@ -30,7 +30,7 @@ NN<Net::WhoisRecord> Net::WhoisClient::RequestIP(UInt32 ip, UInt32 whoisIP, Text
 
 	UInt8 *ipAddr = (UInt8*)&ip;
 	UIntOS i;
-	Text::CStringNN nnprefix;
+	Text::CStringZ nnprefix;
 	if (prefix.SetTo(nnprefix))
 	{
 		sptr = nnprefix.ConcatTo(sbuff);

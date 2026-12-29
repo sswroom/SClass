@@ -92,7 +92,7 @@ namespace SSWR
 			static void __stdcall OnPublishClicked(AnyType userObj);
 			static void __stdcall OnPingTimerTick(AnyType userObj);
 			static void __stdcall OnTimerTick(AnyType userObj);
-			static void __stdcall OnPublishMessage(AnyType userObj, Text::CStringNN topic, const Data::ByteArrayR &message);
+			static void __stdcall OnPublishMessage(AnyType userObj, Text::CStringZ topic, const Data::ByteArrayR &message);
 
 			void UpdateTopicChart();
 			void ServerStop();

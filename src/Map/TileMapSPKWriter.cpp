@@ -2,7 +2,7 @@
 #include "IO/Path.h"
 #include "Map/TileMapSPKWriter.h"
 
-Map::TileMapSPKWriter::TileMapSPKWriter(Text::CStringNN fileName) : spkg(fileName)
+Map::TileMapSPKWriter::TileMapSPKWriter(Text::CStringNZ fileName) : spkg(fileName)
 {
 }
 

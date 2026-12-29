@@ -16,12 +16,12 @@ namespace Net
 			Bool noLinks;
 
 			void BuildJSON(NN<Text::JSONBuilder> json, NN<DB::DBRow> row);
-			void AppendVector(NN<Text::JSONBuilder> json, Text::CStringNN name, NN<Math::Geometry::Vector2D> vec);
+			void AppendVector(NN<Text::JSONBuilder> json, Text::CStringNZ name, NN<Math::Geometry::Vector2D> vec);
 		public:
 			RESTfulHandler(NN<DB::DBCache> dbCache);
 			virtual ~RESTfulHandler();
 
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 
 			static NN<DB::PageRequest> ParsePageReq(NN<Net::WebServer::WebRequest> req);
 		};

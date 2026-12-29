@@ -19,7 +19,7 @@ void Media::Batch::BatchLimiter::SetHandler(Optional<Media::Batch::BatchHandler>
 	this->hdlr = hdlr;
 }
 
-void Media::Batch::BatchLimiter::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN subId)
+void Media::Batch::BatchLimiter::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ subId)
 {
 	NN<Media::Batch::BatchHandler> hdlr;
 	UIntOS j;

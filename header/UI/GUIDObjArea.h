@@ -31,7 +31,7 @@ namespace UI
 
 		void SetHandler(Optional<UI::DObj::DObjHandler> dobjHdlr);
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 
 	protected:

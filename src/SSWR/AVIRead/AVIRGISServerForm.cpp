@@ -258,7 +258,7 @@ void __stdcall SSWR::AVIRead::AVIRGISServerForm::OnFiles(AnyType userObj, Data::
 		IO::StmData::FileData fd(files.GetItem(i), false);
 		if (Optional<Map::MapDrawLayer>::ConvertFrom(parsers->ParseFileType(fd, IO::ParserType::MapLayer)).SetTo(layer))
 		{
-			Text::CStringNN name = fd.GetShortName().Or(CSTR("Untitled"));
+			Text::CStringZ name = fd.GetShortName().Or(CSTR("Untitled"));
 			me->hdlr.AddAsset(layer);
 			me->lbAsset->AddItem(name, layer);
 			k = me->cboFeatureLayer->AddItem(name, layer);

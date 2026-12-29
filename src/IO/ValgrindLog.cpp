@@ -8,19 +8,19 @@ void IO::ValgrindLog::SetPPID(UIntOS ppid)
 	this->ppid = ppid;
 }
 
-void IO::ValgrindLog::SetVersion(Text::CStringNN version)
+void IO::ValgrindLog::SetVersion(Text::CStringNZ version)
 {
 	OPTSTR_DEL(this->version);
 	this->version = Text::String::New(version);
 }
 
-void IO::ValgrindLog::SetCommandLine(Text::CStringNN commandLine)
+void IO::ValgrindLog::SetCommandLine(Text::CStringNZ commandLine)
 {
 	OPTSTR_DEL(this->commandLine);
 	this->commandLine = Text::String::New(commandLine);
 }
 
-void IO::ValgrindLog::BeginLeak(UIntOS threadId, Text::CStringNN message)
+void IO::ValgrindLog::BeginLeak(UIntOS threadId, Text::CStringNZ message)
 {
 	NN<LeakInfo> leak;
 	NEW_CLASSNN(leak, LeakInfo());
@@ -32,7 +32,7 @@ void IO::ValgrindLog::BeginLeak(UIntOS threadId, Text::CStringNN message)
 	this->currStack = leak->stacks;
 }
 
-void IO::ValgrindLog::BeginException(UIntOS threadId, Text::CStringNN message)
+void IO::ValgrindLog::BeginException(UIntOS threadId, Text::CStringNZ message)
 {
 	NN<ExceptionInfo> ex;
 	NEW_CLASSNN(ex, ExceptionInfo());
@@ -48,7 +48,7 @@ void IO::ValgrindLog::BeginException(UIntOS threadId, Text::CStringNN message)
 	this->currStack = ex->stacks;
 }
 
-void IO::ValgrindLog::NewStack(UInt64 address, Text::CStringNN funcName, Text::CString source)
+void IO::ValgrindLog::NewStack(UInt64 address, Text::CStringNZ funcName, Text::CStringOptNZ source)
 {
 	NN<Data::ArrayListNN<StackEntry>> currStack;
 	if (this->currStack.SetTo(currStack))
@@ -207,7 +207,7 @@ NN<const Data::ArrayListNN<IO::ValgrindLog::LeakInfo>> IO::ValgrindLog::GetLeakL
 	return this->leaks;
 }
 
-Optional<IO::ValgrindLog> IO::ValgrindLog::LoadFile(Text::CStringNN filePath)
+Optional<IO::ValgrindLog> IO::ValgrindLog::LoadFile(Text::CStringNZ filePath)
 {
 	IO::FileStream fs(filePath, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	return LoadStream(fs);
@@ -281,7 +281,7 @@ Optional<IO::ValgrindLog> IO::ValgrindLog::LoadStream(NN<IO::Stream> stream)
 		}
 		sb.v[i] = '=';
 
-		Text::CStringNN cont = sb.ToCString().Substring(i + 3);
+		Text::CStringZ cont = sb.ToCString().Substring(i + 3);
 		if (cont.leng == 0)
 		{
 			beginGroup = true;
@@ -296,7 +296,7 @@ Optional<IO::ValgrindLog> IO::ValgrindLog::LoadStream(NN<IO::Stream> stream)
 				i = cont.IndexOf(' ', 15);
 				if (i != INVALID_INDEX)
 				{
-					log->SetVersion(Text::CStringNN(&cont.v[15], i - 15));
+					log->SetVersion(Text::CStringNZ(&cont.v[15], i - 15));
 				}
 			}
 			else if (cont.StartsWith(CSTR("Command: ")))
@@ -451,7 +451,7 @@ Optional<IO::ValgrindLog> IO::ValgrindLog::LoadStream(NN<IO::Stream> stream)
 					}
 					else
 					{
-						log->NewStack(Text::StrToUInt64(sbuff), Text::CStringNN(&cont.v[i + 1], j - i - 1), Text::CStringNN(&cont.v[j + 2], cont.leng - j - 3));
+						log->NewStack(Text::StrToUInt64(sbuff), Text::CStringNZ(&cont.v[i + 1], j - i - 1), Text::CStringNZ(&cont.v[j + 2], cont.leng - j - 3));
 					}
 					beginStack = false;
 				}

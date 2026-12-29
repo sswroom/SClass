@@ -35,7 +35,7 @@ namespace SSWR
 			static void __stdcall OnBrowseClick(AnyType userObj);
 			static void __stdcall OnCSVClick(AnyType userObj);
 			static void __stdcall OnDirectoryDrop(AnyType userObj, Data::DataArray<NN<Text::String>> files);
-			void OpenDir(Text::CStringNN dir);
+			void OpenDir(Text::CStringNZ dir);
 			void OpenPackage(NN<IO::PackageFile> pkg);
 			void ClearItems();
 			static void __stdcall FreeItem(NN<LogItem> item);

@@ -9,7 +9,7 @@ UI::GUICheckedListBox::~GUICheckedListBox()
 {
 }
 
-Text::CStringNN UI::GUICheckedListBox::GetObjectClass() const
+Text::CStringZ UI::GUICheckedListBox::GetObjectClass() const
 {
 	return CSTR("CheckedListBox");
 }

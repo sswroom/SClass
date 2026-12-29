@@ -50,7 +50,7 @@ void SSWR::AVIRead::AVIRUserAgentSelForm::UpdateUAList(Manage::OSInfo::OSType os
 	UIntOS j;
 	UIntOS k;
 	Text::StringBuilderUTF8 sb;
-	Text::CStringNN nnosVer;
+	Text::CStringZ nnosVer;
 	UnsafeArray<const UTF8Char> nns;
 	this->lvUserAgent->ClearItems();
 	i = 0;
@@ -107,7 +107,7 @@ void SSWR::AVIRead::AVIRUserAgentSelForm::UpdateUAList(Manage::OSInfo::OSType os
 	}
 }
 
-SSWR::AVIRead::AVIRUserAgentSelForm::AVIRUserAgentSelForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringNN currUserAgent) : UI::GUIForm(parent, 1024, 768, ui)
+SSWR::AVIRead::AVIRUserAgentSelForm::AVIRUserAgentSelForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringZ currUserAgent) : UI::GUIForm(parent, 1024, 768, ui)
 {
 	this->SetFont(nullptr, 8.25, false);
 	this->SetText(CSTR("User Agent Select"));
@@ -243,7 +243,7 @@ void SSWR::AVIRead::AVIRUserAgentSelForm::OnMonitorChanged()
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-Text::CStringNN SSWR::AVIRead::AVIRUserAgentSelForm::GetUserAgent()
+Text::CStringZ SSWR::AVIRead::AVIRUserAgentSelForm::GetUserAgent()
 {
 	return {this->currUserAgent, this->currUserAgentLen};
 }

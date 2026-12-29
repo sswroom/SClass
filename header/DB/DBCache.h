@@ -25,19 +25,19 @@ namespace DB
 		Data::ICaseStringMapNN<TableInfo> tableMap;
 		UIntOS cacheCnt;
 
-		Optional<TableInfo> GetTableInfo(Text::CStringNN tableName);
+		Optional<TableInfo> GetTableInfo(Text::CStringNZ tableName);
 		Optional<TableInfo> GetTableInfo(NN<TableDef> tableDef);
 	public:
         DBCache(NN<DB::DBModel> model, NN<DB::DBTool> db);
         ~DBCache();
 
-		IntOS GetRowCount(Text::CStringNN tableName); //-1 = table not found
-		UIntOS QueryTableData(NN<Data::ArrayListNN<DB::DBRow>> outRows, Text::CStringNN tableName, NN<DB::PageRequest> page);
-		Optional<DB::DBRow> GetTableItem(Text::CStringNN tableName, Int64 pk);
+		IntOS GetRowCount(Text::CStringNZ tableName); //-1 = table not found
+		UIntOS QueryTableData(NN<Data::ArrayListNN<DB::DBRow>> outRows, Text::CStringNZ tableName, NN<DB::PageRequest> page);
+		Optional<DB::DBRow> GetTableItem(Text::CStringNZ tableName, Int64 pk);
 		void FreeTableData(NN<Data::ArrayListNN<DB::DBRow>> rows);
 		void FreeTableItem(NN<DB::DBRow> row);
 
-		Bool IsTableExist(Text::CStringNN tableName);
+		Bool IsTableExist(Text::CStringNZ tableName);
 	};
 }
 #endif

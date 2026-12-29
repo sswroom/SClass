@@ -95,7 +95,7 @@ void __stdcall SSWR::AVIRead::AVIRNetBIOSScannerForm::OnTimerTick(AnyType userOb
 				{
 					if (ans->names[k].nameType == 0 && (ans->names[k].flags & 0x8000) == 0)
 					{
-						me->lvAnswers->SetSubItem(i, 3, Text::CStringNN::FromPtr(ans->names[k].nameBuff));
+						me->lvAnswers->SetSubItem(i, 3, Text::CStringZ::FromPtr(ans->names[k].nameBuff));
 						break;
 					}
 					k++;

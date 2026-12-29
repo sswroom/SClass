@@ -33,14 +33,14 @@ namespace SSWR
 			NN<DB::ReadingDB> db;
 			NN<Text::String> colName;
 			Text::CString schema;
-			Text::CStringNN table;
+			Text::CStringNZ table;
 			UIntOS colIndex;
 			Data::ArrayListStringNN nameList;
 
 			void Generate();
 			static void __stdcall OnUpdate(AnyType userObj);
 		public:
-			AVIRDBGenEnumForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNN table, UIntOS colIndex);
+			AVIRDBGenEnumForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schema, Text::CStringNZ table, UIntOS colIndex);
 			virtual ~AVIRDBGenEnumForm();
 
 			virtual void OnMonitorChanged();

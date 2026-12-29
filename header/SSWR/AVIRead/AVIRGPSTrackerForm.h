@@ -135,7 +135,7 @@ namespace SSWR
 			static void __stdcall OnTopMostChg(AnyType userObj, Bool newState);
 			static void __stdcall OnNMEALine(AnyType userObj, UnsafeArray<const UTF8Char> line, UIntOS lineLen);
 			static void __stdcall SignalFocusLost(AnyType userObj);
-			NN<UI::GUIButton> NewDisplayOffButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN txt);
+			NN<UI::GUIButton> NewDisplayOffButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ txt);
 		public:
 #if defined(_MSC_VER)
 			void* operator new(size_t i)

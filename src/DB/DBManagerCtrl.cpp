@@ -103,7 +103,7 @@ NN<DB::DBManagerCtrl> DB::DBManagerCtrl::Create(NN<Text::String> connStr, NN<IO:
 	return ctrl;
 }
 
-NN<DB::DBManagerCtrl> DB::DBManagerCtrl::Create(Text::CStringNN connStr, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers)
+NN<DB::DBManagerCtrl> DB::DBManagerCtrl::Create(Text::CStringNZ connStr, NN<IO::LogTool> log, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Parser::ParserList> parsers)
 {
 	NN<DB::DBManagerCtrl> ctrl;
 	NEW_CLASSNN(ctrl, DB::DBManagerCtrl(log, clif, ssl, parsers));

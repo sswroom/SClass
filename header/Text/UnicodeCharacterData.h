@@ -27,10 +27,10 @@ namespace Text
 		UnicodeCharacterData();
 		~UnicodeCharacterData();
 
-		void LoadUnicodeDataFile(Text::CStringNN filePath);
+		void LoadUnicodeDataFile(Text::CStringNZ filePath);
 		void LoadUnicodeDataFile(NN<IO::Stream> stm);
 		void LoadUCDPackage(NN<IO::PackageFile> pkg);
-		void LoadUCDZip(Text::CStringNN ucdZipFile);
+		void LoadUCDZip(Text::CStringNZ ucdZipFile);
 		Optional<UnicodeData> GetUnicodeData(UInt32 code) const;
 	};
 }

@@ -23,8 +23,8 @@ namespace Text
 			CppEnv(NN<Text::CodeProject> proj, Optional<IO::ConfigFile> cfg);
 			~CppEnv();
 
-			void AddIncludePath(Text::CStringNN includePath);
-			UnsafeArrayOpt<UTF8Char> GetIncludeFilePath(UnsafeArray<UTF8Char> buff, Text::CStringNN includeFile, Text::String *sourceFile);
+			void AddIncludePath(Text::CStringNZ includePath);
+			UnsafeArrayOpt<UTF8Char> GetIncludeFilePath(UnsafeArray<UTF8Char> buff, Text::CStringNZ includeFile, Text::String *sourceFile);
 
 			void InitEnvStatus(NN<Text::Cpp::CppParseStatus> status);
 

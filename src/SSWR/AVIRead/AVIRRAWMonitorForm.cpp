@@ -448,7 +448,7 @@ void __stdcall SSWR::AVIRead::AVIRRAWMonitorForm::OnMDNSSelChg(AnyType userObj)
 	{
 		me->txtMDNSName->SetText(ans->name->ToCString());
 		sptr = Text::StrUInt16(sbuff, ans->recType);
-		Text::CStringNN typeId;
+		Text::CStringZ typeId;
 		if (Net::DNSClient::TypeGetID(ans->recType).SetTo(typeId))
 		{
 			sptr = Text::StrConcatC(sptr, UTF8STRC(" ("));

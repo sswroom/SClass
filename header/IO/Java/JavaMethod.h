@@ -18,10 +18,10 @@ namespace IO
 			Data::ArrayListStringNN paramNames;
 			Data::ArrayListNN<JavaAnnotation> annoList;
 		public:
-			JavaMethod(UInt16 accessFlags, Text::CStringNN name, NN<JavaType> returnType);
+			JavaMethod(UInt16 accessFlags, Text::CStringNZ name, NN<JavaType> returnType);
 			~JavaMethod();
 
-			void AddParam(NN<JavaType> paramType, Text::CStringNN paramName);
+			void AddParam(NN<JavaType> paramType, Text::CStringNZ paramName);
 			void AddAnnotation(NN<JavaAnnotation> anno);
 			UInt16 GetAccessFlags() const;
 			NN<Text::String> GetName() const;

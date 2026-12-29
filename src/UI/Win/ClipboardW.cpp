@@ -531,11 +531,11 @@ Bool UI::Clipboard::GetDataTextH(void *hand, UInt32 fmtId, NN<Text::StringBuilde
 	return false;
 }
 
-Bool UI::Clipboard::SetString(Optional<ControlHandle> hWndOwner, Text::CStringNN s)
+Bool UI::Clipboard::SetString(Optional<ControlHandle> hWndOwner, Text::CStringNZ s)
 {
 	if (OpenClipboard((HWND)hWndOwner.OrNull()) == 0)
 		return false;
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(s.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(s.v, s.leng);
 	UIntOS len = Text::StrCharCnt(wptr);
 	HGLOBAL hglbCopy;
 	hglbCopy = GlobalAlloc(GMEM_MOVEABLE, (len + 1) * sizeof(WChar));

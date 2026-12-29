@@ -279,7 +279,7 @@ UI::GUICustomDrawVScroll::~GUICustomDrawVScroll()
 	MemFreeNN(this->clsData);
 }
 
-Text::CStringNN UI::GUICustomDrawVScroll::GetObjectClass() const
+Text::CStringZ UI::GUICustomDrawVScroll::GetObjectClass() const
 {
 	return CSTR("CustomDrawVScroll");
 }

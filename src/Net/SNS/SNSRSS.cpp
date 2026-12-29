@@ -14,7 +14,7 @@ void Net::SNS::SNSRSS::CalcCRC(UnsafeArray<const UInt8> buff, UIntOS size, Unsaf
 	this->crc.GetValue(hashVal);
 }
 
-Net::SNS::SNSRSS::SNSRSS(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent, Text::CStringNN channelId, NN<IO::LogTool> log)
+Net::SNS::SNSRSS::SNSRSS(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent, Text::CStringNZ channelId, NN<IO::LogTool> log)
 {
 	this->clif = clif;
 	this->ssl = ssl;

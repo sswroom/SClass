@@ -24,7 +24,7 @@ UIntOS Crypto::Encrypt::RNCryptor::RemovePadding(UnsafeArray<UInt8> buff, UIntOS
 	return buffSize;
 }
 
-Bool Crypto::Encrypt::RNCryptor::Decrypt(NN<IO::SeekableStream> srcStream, NN<IO::Stream> destStream, Text::CStringNN password)
+Bool Crypto::Encrypt::RNCryptor::Decrypt(NN<IO::SeekableStream> srcStream, NN<IO::Stream> destStream, Text::CStringNZ password)
 {
 	UInt8 header[34];
 	UInt64 fileLength = srcStream->GetLength();
@@ -132,7 +132,7 @@ Bool Crypto::Encrypt::RNCryptor::Decrypt(NN<IO::SeekableStream> srcStream, NN<IO
 	return false;
 }
 
-Bool Crypto::Encrypt::RNCryptor::Encrypt(NN<IO::SeekableStream> srcStream, NN<IO::Stream> destStream, Text::CStringNN password)
+Bool Crypto::Encrypt::RNCryptor::Encrypt(NN<IO::SeekableStream> srcStream, NN<IO::Stream> destStream, Text::CStringNZ password)
 {
 	UInt8 header[34];
 	UInt64 fileLength = srcStream->GetLength();

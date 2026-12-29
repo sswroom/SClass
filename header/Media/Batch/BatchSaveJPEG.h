@@ -19,7 +19,7 @@ namespace Media
 			BatchSaveJPEG(UInt32 quality);
 			virtual ~BatchSaveJPEG();
 			
-			virtual void ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN targetId);
+			virtual void ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ targetId);
 		};
 	}
 }

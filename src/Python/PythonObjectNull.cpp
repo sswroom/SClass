@@ -14,17 +14,17 @@ IntOS Python::PythonObject::GetRefCount() const
 	return 0;
 }
 
-Bool Python::PythonObject::HasAttr(Text::CStringNN name) const
+Bool Python::PythonObject::HasAttr(Text::CStringZ name) const
 {
 	return false;
 }
 
-Optional<Python::PythonObject> Python::PythonObject::GetAttr(Text::CStringNN name) const
+Optional<Python::PythonObject> Python::PythonObject::GetAttr(Text::CStringZ name) const
 {
 	return nullptr;
 }
 
-Bool Python::PythonObject::SetAttr(Text::CStringNN name, Optional<PythonObject> obj) const
+Bool Python::PythonObject::SetAttr(Text::CStringZ name, Optional<PythonObject> obj) const
 {
 	return false;
 }
@@ -53,7 +53,7 @@ Optional<Python::PythonObject> Python::PythonObject::FromPtr(AnyType obj)
 	return nullptr;
 }
 
-Text::CStringNN Python::ObjectTypeGetName(Python::ObjectType objType)
+Text::CStringZ Python::ObjectTypeGetName(Python::ObjectType objType)
 {
 	switch (objType)
 	{

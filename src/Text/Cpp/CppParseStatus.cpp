@@ -20,7 +20,7 @@ Text::Cpp::CppParseStatus::CppParseStatus(NN<Text::String> rootFile)
 	this->fileName = rootFile->Clone();
 }
 
-Text::Cpp::CppParseStatus::CppParseStatus(Text::CStringNN rootFile)
+Text::Cpp::CppParseStatus::CppParseStatus(Text::CStringNZ rootFile)
 {
 	this->fileName = Text::String::New(rootFile);
 }
@@ -38,7 +38,7 @@ Optional<Text::Cpp::CppParseStatus::FileParseStatus> Text::Cpp::CppParseStatus::
 	return this->statuses.GetItem(this->statuses.GetCount() - 1);
 }
 
-Bool Text::Cpp::CppParseStatus::BeginParseFile(Text::CStringNN fileName)
+Bool Text::Cpp::CppParseStatus::BeginParseFile(Text::CStringNZ fileName)
 {
 	NN<Text::String> fname;
 	IntOS i = this->fileNames.SortedIndexOfPtr(fileName.v, fileName.leng);
@@ -64,7 +64,7 @@ Bool Text::Cpp::CppParseStatus::BeginParseFile(Text::CStringNN fileName)
 	return true;
 }
 
-Bool Text::Cpp::CppParseStatus::EndParseFile(Text::CStringNN fileName)
+Bool Text::Cpp::CppParseStatus::EndParseFile(Text::CStringNZ fileName)
 {
 	NN<FileParseStatus> status;
 	UIntOS i = this->statuses.GetCount() - 1;
@@ -88,7 +88,7 @@ Bool Text::Cpp::CppParseStatus::EndParseFile(Text::CStringNN fileName)
 	return valid;
 }
 
-Bool Text::Cpp::CppParseStatus::IsDefined(Text::CStringNN defName)
+Bool Text::Cpp::CppParseStatus::IsDefined(Text::CStringNZ defName)
 {
 	NN<DefineInfo> defInfo;
 	if (!this->defines.GetC(defName).SetTo(defInfo))
@@ -98,7 +98,7 @@ Bool Text::Cpp::CppParseStatus::IsDefined(Text::CStringNN defName)
 	return true;
 }
 
-Bool Text::Cpp::CppParseStatus::AddGlobalDef(Text::CStringNN defName, Text::CString defVal)
+Bool Text::Cpp::CppParseStatus::AddGlobalDef(Text::CStringNZ defName, Text::CString defVal)
 {
 	NN<DefineInfo> defInfo;
 	if (this->defines.GetC(defName).SetTo(defInfo))
@@ -132,7 +132,7 @@ Bool Text::Cpp::CppParseStatus::AddGlobalDef(Text::CStringNN defName, Text::CStr
 	}
 }
 
-Bool Text::Cpp::CppParseStatus::AddDef(Text::CStringNN defName, Text::CString defParam, Text::CString defVal, Int32 lineNum)
+Bool Text::Cpp::CppParseStatus::AddDef(Text::CStringNZ defName, Text::CString defParam, Text::CString defVal, Int32 lineNum)
 {
 	NN<FileParseStatus> fStatus;
 	NN<DefineInfo> defInfo;
@@ -190,7 +190,7 @@ Bool Text::Cpp::CppParseStatus::AddDef(Text::CStringNN defName, Text::CString de
 	}
 }
 
-Bool Text::Cpp::CppParseStatus::Undefine(Text::CStringNN defName)
+Bool Text::Cpp::CppParseStatus::Undefine(Text::CStringNZ defName)
 {
 	NN<DefineInfo> defInfo;
 	if (this->defines.GetC(defName).SetTo(defInfo))
@@ -205,7 +205,7 @@ Bool Text::Cpp::CppParseStatus::Undefine(Text::CStringNN defName)
 	return false;
 }
 
-Bool Text::Cpp::CppParseStatus::GetDefineVal(Text::CStringNN defName, Text::CString defParam, NN<Text::StringBuilderUTF8> sbOut)
+Bool Text::Cpp::CppParseStatus::GetDefineVal(Text::CStringNZ defName, Text::CString defParam, NN<Text::StringBuilderUTF8> sbOut)
 {
 	NN<DefineInfo> defInfo;
 	if (this->defines.GetC(defName).SetTo(defInfo))
@@ -221,7 +221,7 @@ Bool Text::Cpp::CppParseStatus::GetDefineVal(Text::CStringNN defName, Text::CStr
 				Text::StringBuilderUTF8 sb3;
 				if (defParam.leng > 0)
 				{
-					Text::CStringNN defParamNN = defParam.OrEmpty();
+					Text::CStringZ defParamNN = defParam.OrEmpty();
 					if (this->IsDefined(defParamNN))
 					{
 						this->GetDefineVal(defParamNN, nullptr, sb3);

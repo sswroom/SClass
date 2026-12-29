@@ -28,8 +28,8 @@ namespace Net
 			EmailValidator(NN<Net::TCPClientFactory> clif, NN<IO::LogTool> log);
 			~EmailValidator();
 
-			Status Validate(Text::CStringNN emailAddr);
-			static Text::CStringNN StatusGetName(Status status);
+			Status Validate(Text::CStringNZ emailAddr);
+			static Text::CStringZ StatusGetName(Status status);
 		};
 	}
 }

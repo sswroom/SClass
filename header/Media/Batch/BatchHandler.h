@@ -9,7 +9,7 @@ namespace Media
 		class BatchHandler
 		{
 		public:
-			virtual void ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN subId) = 0;
+			virtual void ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ subId) = 0;
 		};
 	}
 }

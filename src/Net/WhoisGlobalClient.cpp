@@ -13,7 +13,7 @@ Net::WhoisGlobalClient::~WhoisGlobalClient()
 NN<Net::WhoisRecord> Net::WhoisGlobalClient::RequestIP(UInt32 ip, Data::Duration timeout)
 {
 	UInt32 ipCmp = Net::SocketUtil::IPv4ToSortable(ip);
-	Text::CStringNN whoisHost;
+	Text::CStringZ whoisHost;
 	Text::CString prefix = nullptr;
 	switch (ipCmp >> 24)
 	{

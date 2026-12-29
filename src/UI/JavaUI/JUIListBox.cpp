@@ -18,7 +18,7 @@ UIntOS UI::JavaUI::JUIListBox::AddItem(NN<Text::String> itemText, AnyType itemOb
 	return 0;
 }
 
-UIntOS UI::JavaUI::JUIListBox::AddItem(Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::JavaUI::JUIListBox::AddItem(Text::CStringZ itemText, AnyType itemObj)
 {
 	return 0;
 }
@@ -28,7 +28,7 @@ UIntOS UI::JavaUI::JUIListBox::InsertItem(UIntOS index, NN<Text::String> itemTex
 	return 0;
 }
 
-UIntOS UI::JavaUI::JUIListBox::InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::JavaUI::JUIListBox::InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj)
 {
 	return 0;
 }
@@ -86,7 +86,7 @@ UnsafeArrayOpt<UTF8Char> UI::JavaUI::JUIListBox::GetItemText(UnsafeArray<UTF8Cha
 	return 0;
 }
 
-void UI::JavaUI::JUIListBox::SetItemText(UIntOS index, Text::CStringNN text)
+void UI::JavaUI::JUIListBox::SetItemText(UIntOS index, Text::CStringZ text)
 {
 }
 

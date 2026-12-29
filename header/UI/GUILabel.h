@@ -10,8 +10,8 @@ namespace UI
 		GUILabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUILabel();
 
-		virtual Text::CStringNN GetObjectClass() const;
-		virtual void SetText(Text::CStringNN text) = 0;
+		virtual Text::CStringZ GetObjectClass() const;
+		virtual void SetText(Text::CStringZ text) = 0;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam) = 0;
 		virtual Bool HasTextColor() = 0;
 		virtual UInt32 GetTextColor() = 0;

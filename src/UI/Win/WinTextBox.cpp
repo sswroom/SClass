@@ -92,7 +92,7 @@ void UI::Win::WinTextBox::SetPasswordChar(UTF32Char c)
 	SendMessage((HWND)this->hwnd.OrNull(), EM_SETPASSWORDCHAR, c, 0);
 }
 
-void UI::Win::WinTextBox::SetText(Text::CStringNN txt)
+void UI::Win::WinTextBox::SetText(Text::CStringZ txt)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(txt.v);
 	SetWindowTextW((HWND)hwnd.OrNull(), wptr.Ptr());

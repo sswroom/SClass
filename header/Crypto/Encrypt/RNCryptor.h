@@ -11,8 +11,8 @@ namespace Crypto
 		private:
 			static UIntOS RemovePadding(UnsafeArray<UInt8> buff, UIntOS buffSize);
 		public:
-			static Bool Decrypt(NN<IO::SeekableStream> srcStream, NN<IO::Stream> destStream, Text::CStringNN password);
-			static Bool Encrypt(NN<IO::SeekableStream> srcStream, NN<IO::Stream> destStream, Text::CStringNN password);
+			static Bool Decrypt(NN<IO::SeekableStream> srcStream, NN<IO::Stream> destStream, Text::CStringNZ password);
+			static Bool Encrypt(NN<IO::SeekableStream> srcStream, NN<IO::Stream> destStream, Text::CStringNZ password);
 		};
 	}
 }

@@ -42,7 +42,7 @@ namespace SSWR
 			static void __stdcall OnFileDroped(AnyType userObj, Data::DataArray<NN<Text::String>> files);
 			static void __stdcall OnBrowseClicked(AnyType userObj);
 			static void __stdcall OnObjectsSelChg(AnyType userObj);
-			void LoadFile(Text::CStringNN fileName);
+			void LoadFile(Text::CStringZ fileName);
 		public:
 			AVIRASN1MIBForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRASN1MIBForm();

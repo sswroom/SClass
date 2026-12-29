@@ -8,7 +8,7 @@
 #include "Text/XMLReader.h"
 #include <stdio.h>
 
-Optional<Text::JSONBase> Net::WebSite::WebSiteInstagramControl::ParsePageJSON(Text::CStringNN url)
+Optional<Text::JSONBase> Net::WebSite::WebSiteInstagramControl::ParsePageJSON(Text::CStringNZ url)
 {
 	Text::StringBuilderUTF8 sb;
 	Optional<Text::JSONBase> baseData = nullptr;

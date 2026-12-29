@@ -69,7 +69,7 @@ UI::JavaUI::JUIButton::~JUIButton()
 	Optional<Java::JavaJButton>::ConvertFrom(this->hwnd).Delete();
 }
 
-void UI::JavaUI::JUIButton::SetText(Text::CStringNN text)
+void UI::JavaUI::JUIButton::SetText(Text::CStringZ text)
 {
 	NN<Java::JavaJButton> btn;
 	if (Optional<Java::JavaJButton>::ConvertFrom(this->hwnd).SetTo(btn))

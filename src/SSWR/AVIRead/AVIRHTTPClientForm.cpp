@@ -45,7 +45,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 	UnsafeArray<UTF8Char> sptr;
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbTmp;
-	Text::CStringNN mime;
+	Text::CStringZ mime;
 	me->txtURL->GetText(sb);
 	if (!sb.StartsWith(UTF8STRC("http://")) && !sb.StartsWith(UTF8STRC("https://")))
 	{
@@ -244,7 +244,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 				json.ObjectAddStr(param->name->ToCString(), param->value->ToCString());
 				i++;
 			}
-			Text::CStringNN js = json.Build();
+			Text::CStringZ js = json.Build();
 			me->reqBody = Text::StrCopyNew(js.v).Ptr();
 			me->reqBodyLen = js.leng;
 			me->reqBodyType = Text::String::New(UTF8STRC("application/json")).Ptr();
@@ -390,7 +390,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnViewClicked(AnyType userObj)
 		NN<Text::MIMEObject> mimeObj;
 		{
 			IO::StmData::MemoryDataRef md(buff, buffSize);
-			Text::CStringNN contType;
+			Text::CStringZ contType;
 			NN<Text::String> respContType;
 			if (me->respContType.SetTo(respContType))
 			{
@@ -1018,7 +1018,7 @@ void SSWR::AVIRead::AVIRHTTPClientForm::ClearFiles()
 	this->fileList.Clear();
 }
 
-Optional<SSWR::AVIRead::AVIRHTTPClientForm::HTTPCookie> SSWR::AVIRead::AVIRHTTPClientForm::SetCookie(Text::CStringNN cookieStr, Text::CStringNN reqURL)
+Optional<SSWR::AVIRead::AVIRHTTPClientForm::HTTPCookie> SSWR::AVIRead::AVIRHTTPClientForm::SetCookie(Text::CStringNZ cookieStr, Text::CStringNZ reqURL)
 {
 	UTF8Char domain[512];
 	UTF8Char path[512];
@@ -1155,7 +1155,7 @@ Optional<SSWR::AVIRead::AVIRHTTPClientForm::HTTPCookie> SSWR::AVIRead::AVIRHTTPC
 	}
 }
 
-UnsafeArrayOpt<UTF8Char> SSWR::AVIRead::AVIRHTTPClientForm::AppendCookie(UnsafeArray<UTF8Char> sbuff, Text::CStringNN reqURL)
+UnsafeArrayOpt<UTF8Char> SSWR::AVIRead::AVIRHTTPClientForm::AppendCookie(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ reqURL)
 {
 	UInt8 buff[4096];
 	UnsafeArray<UTF8Char> sptr;

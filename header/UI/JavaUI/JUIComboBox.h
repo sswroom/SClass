@@ -16,16 +16,16 @@ namespace UI
 			JUIComboBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Bool allowEditing);
 			virtual ~JUIComboBox();
 
-			virtual void SetText(Text::CStringNN text);
+			virtual void SetText(Text::CStringZ text);
 			virtual UnsafeArrayOpt<UTF8Char> GetText(UnsafeArray<UTF8Char> buff);
 			virtual Bool GetText(NN<Text::StringBuilderUTF8> sb);
 
 			virtual void BeginUpdate();
 			virtual void EndUpdate();
 			virtual UIntOS AddItem(NN<Text::String> itemText, AnyType itemObj);
-			virtual UIntOS AddItem(Text::CStringNN itemText, AnyType itemObj);
+			virtual UIntOS AddItem(Text::CStringZ itemText, AnyType itemObj);
 			virtual UIntOS InsertItem(UIntOS index, NN<Text::String> itemText, AnyType itemObj);
-			virtual UIntOS InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj);
+			virtual UIntOS InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj);
 			virtual AnyType RemoveItem(UIntOS index);
 			virtual void ClearItems();
 			virtual UIntOS GetCount();

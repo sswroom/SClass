@@ -647,7 +647,7 @@ void __stdcall Map::WebMapTileServiceSource::ReleaseResourceURL(NN<ResourceURL> 
 	MemFreeNN(resourceURL);
 }
 
-Map::WebMapTileServiceSource::WebMapTileServiceSource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNN wmtsURL)
+Map::WebMapTileServiceSource::WebMapTileServiceSource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNZ wmtsURL)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -679,7 +679,7 @@ Map::WebMapTileServiceSource::~WebMapTileServiceSource()
 	this->wgs84.Delete();
 }
 
-Text::CStringNN Map::WebMapTileServiceSource::GetName() const
+Text::CStringZ Map::WebMapTileServiceSource::GetName() const
 {
 	NN<TileLayer> currLayer;
 	if (this->currLayer.SetTo(currLayer))
@@ -1263,7 +1263,7 @@ Bool Map::WebMapTileServiceSource::SetResourceInfoType(UIntOS index)
 	return false;
 }
 
-Bool Map::WebMapTileServiceSource::SetResourceInfoType(Text::CStringNN name)
+Bool Map::WebMapTileServiceSource::SetResourceInfoType(Text::CStringNZ name)
 {
 	NN<TileLayer> currLayer;
 	if (!this->currLayer.SetTo(currLayer))

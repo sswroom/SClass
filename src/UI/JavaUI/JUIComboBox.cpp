@@ -17,7 +17,7 @@ UI::JavaUI::JUIComboBox::~JUIComboBox()
 {
 }
 
-void UI::JavaUI::JUIComboBox::SetText(Text::CStringNN text)
+void UI::JavaUI::JUIComboBox::SetText(Text::CStringZ text)
 {
 }
 
@@ -55,7 +55,7 @@ UIntOS UI::JavaUI::JUIComboBox::AddItem(NN<Text::String> itemText, AnyType itemO
 	return 0;
 }
 
-UIntOS UI::JavaUI::JUIComboBox::AddItem(Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::JavaUI::JUIComboBox::AddItem(Text::CStringZ itemText, AnyType itemObj)
 {
 	return 0;
 }
@@ -65,7 +65,7 @@ UIntOS UI::JavaUI::JUIComboBox::InsertItem(UIntOS index, NN<Text::String> itemTe
 	return 0;
 }
 
-UIntOS UI::JavaUI::JUIComboBox::InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::JavaUI::JUIComboBox::InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj)
 {
 	return 0;
 }

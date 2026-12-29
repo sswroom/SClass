@@ -28,7 +28,7 @@ namespace UI
 		virtual void SetFormat(const Char *format) = 0;
 		virtual void SetCalShowWeeknum(Bool showWeeknum) = 0;
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		void EventDateChange(NN<Data::DateTime> newDate);
 		void HandleDateChange(DateChangedHandler hdlr, AnyType obj);
 	};

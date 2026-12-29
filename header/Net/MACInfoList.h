@@ -20,8 +20,8 @@ namespace Net
 		IntOS GetIndex(UInt64 mac64Int);
 		Optional<const Net::MACInfo::MACEntry> GetEntry(UInt64 mac64Int);
 		Optional<const Net::MACInfo::MACEntry> GetEntryOUI(const UInt8 *oui);
-		UIntOS SetEntry(UInt64 mac64Int, Text::CStringNN name);
-		UIntOS SetEntry(UInt64 rangeStart, UInt64 rangeEnd, Text::CStringNN name);
+		UIntOS SetEntry(UInt64 mac64Int, Text::CStringNZ name);
+		UIntOS SetEntry(UInt64 rangeStart, UInt64 rangeEnd, Text::CStringNZ name);
 		void Load();
 		Bool Store();
 	};

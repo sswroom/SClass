@@ -241,7 +241,7 @@ void __stdcall SSWR::AVIRead::AVIRBandwidthLogForm::OnThreadsExportClicked(AnyTy
 
 }
 
-void SSWR::AVIRead::AVIRBandwidthLogForm::LoadBandwidthLog(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRBandwidthLogForm::LoadBandwidthLog(Text::CStringZ fileName)
 {
 	NN<BandwidthIP> ipItem;
 	NN<BandwidthItem> item;
@@ -334,13 +334,13 @@ void SSWR::AVIRead::AVIRBandwidthLogForm::LoadBandwidthLog(Text::CStringNN fileN
 	}
 }
 
-void SSWR::AVIRead::AVIRBandwidthLogForm::LoadJMeterLog(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRBandwidthLogForm::LoadJMeterLog(Text::CStringZ fileName)
 {
 	Data::ArrayListNN<ThreadStatus> logList;
 	Data::FastStringMapNN<ThreadStatus> threadMap;
 	Text::StringBuilderUTF8 sb;
-	Text::CStringNN logContent;
-	Text::CStringNN threadName;
+	Text::CStringZ logContent;
+	Text::CStringZ threadName;
 	Data::Timestamp ts;
 	NN<ThreadStatus> log;
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -353,7 +353,7 @@ void SSWR::AVIRead::AVIRBandwidthLogForm::LoadJMeterLog(Text::CStringNN fileName
 			{
 				sb.v[19] = '.';
 				sb.v[23] = 0;
-				ts = Data::Timestamp::FromStr(Text::CStringNN(sb.v, 23), Data::DateTimeUtil::GetLocalTzQhr());
+				ts = Data::Timestamp::FromStr(Text::CStringZ(sb.v, 23), Data::DateTimeUtil::GetLocalTzQhr());
 				logContent = sb.ToCString().Substring(24);
 				if (logContent.StartsWith(CSTR("INFO o.a.j.t.JMeterThread: Thread started: ")))
 				{
@@ -403,7 +403,7 @@ void SSWR::AVIRead::AVIRBandwidthLogForm::LoadJMeterLog(Text::CStringNN fileName
 	}
 }
 
-void SSWR::AVIRead::AVIRBandwidthLogForm::LoadSIDELog(Text::CStringNN filePath)
+void SSWR::AVIRead::AVIRBandwidthLogForm::LoadSIDELog(Text::CStringZ filePath)
 {
 	Data::ArrayListNN<ThreadStatus> logList;
 	Text::StringBuilderUTF8 sb;

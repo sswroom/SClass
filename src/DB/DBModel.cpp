@@ -13,7 +13,7 @@ DB::DBModel::~DBModel()
 
 Bool DB::DBModel::LoadDatabase(NN<DB::DBTool> db, Text::CString dbName, Text::CString schemaName)
 {
-	Text::CStringNN nndbName;
+	Text::CStringZ nndbName;
 	if (dbName.SetTo(nndbName) && !db->ChangeDatabase(nndbName))
 	{
 		return false;
@@ -48,7 +48,7 @@ Bool DB::DBModel::LoadDatabase(NN<DB::DBTool> db, Text::CString dbName, Text::CS
 	return true;
 }
 
-Optional<DB::TableDef> DB::DBModel::GetTable(Text::CStringNN tableName)
+Optional<DB::TableDef> DB::DBModel::GetTable(Text::CStringNZ tableName)
 {
 	return this->tableMap.GetC(tableName);
 }

@@ -35,7 +35,7 @@ namespace SSWR
 				NN<Data::ArrayListNN<StrRecord>> records;
 			} Block;
 
-			static Text::CStringNN typeName[];
+			static Text::CStringZ typeName[];
 		private:
 			NN<UI::GUILabel> lblDirectory;
 			NN<UI::GUITextBox> txtDirectory;
@@ -105,12 +105,12 @@ namespace SSWR
 			static void __stdcall OnConvertClicked(AnyType userObj);
 			static void __stdcall OnFile(AnyType userObj, Data::DataArray<NN<Text::String>> files);
 
-			Int32 GroupConvert(Text::CStringNN sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, UIntOS groupCol, Optional<Data::ArrayListArr<const UTF8Char>> outNames, NN<Data::ArrayListNative<UInt32>> dbCols2);
-			Int32 ConvertShp(Text::CStringNN sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, NN<Data::ArrayListNative<UInt32>> dbCols2);
-			Int32 LoadShape(Text::CStringNN fileName, Bool updateTxt);
+			Int32 GroupConvert(Text::CStringNZ sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, UIntOS groupCol, Optional<Data::ArrayListArr<const UTF8Char>> outNames, NN<Data::ArrayListNative<UInt32>> dbCols2);
+			Int32 ConvertShp(Text::CStringNZ sourceFile, Text::CString outFilePrefix, NN<Data::ArrayListArr<const UTF8Char>> dbCols, Int32 blkScale, NN<Data::ArrayListNN<MapFilter>> filters, NN<IO::ProgressHandler> progress, NN<Data::ArrayListNative<UInt32>> dbCols2);
+			Int32 LoadShape(Text::CStringZ fileName, Bool updateTxt);
 			void ClearFilter();
 
-			virtual void ParseLabelStr(Text::CStringNN labelStr, NN<Data::ArrayListArr<const UTF8Char>> dbCols, NN<Data::ArrayListNative<UInt32>> dbCols2);
+			virtual void ParseLabelStr(Text::CStringNZ labelStr, NN<Data::ArrayListArr<const UTF8Char>> dbCols, NN<Data::ArrayListNative<UInt32>> dbCols2);
 			virtual void FreeLabelStr(NN<Data::ArrayListArr<const UTF8Char>> dbCols, NN<Data::ArrayListNative<UInt32>> dbCols2);
 			virtual NN<Text::String> GetNewDBFName(NN<DB::DBFFile> dbf, NN<Data::ArrayListArr<const UTF8Char>> dbCols, UIntOS currRec, NN<Data::ArrayListNative<UInt32>> dbcols2);
 
@@ -120,7 +120,7 @@ namespace SSWR
 
 			virtual void OnMonitorChanged();
 
-			virtual void ProgressStart(Text::CStringNN name, UInt64 count);
+			virtual void ProgressStart(Text::CStringZ name, UInt64 count);
 			virtual void ProgressUpdate(UInt64 currCount, UInt64 newCount);
 			virtual void ProgressEnd();
 		};

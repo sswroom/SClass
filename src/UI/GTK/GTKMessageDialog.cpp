@@ -4,7 +4,7 @@
 #include "UI/GTK/GTKMessageDialog.h"
 #include <gtk/gtk.h>
 
-void UI::GTK::GTKMessageDialog::ShowOK(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+void UI::GTK::GTKMessageDialog::ShowOK(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	GtkWidget *dlg;
 	GtkWindow *wnd = 0;
@@ -17,7 +17,7 @@ void UI::GTK::GTKMessageDialog::ShowOK(Text::CStringNN message, Text::CStringNN 
 	gtk_widget_destroy(dlg);
 }
 
-Bool UI::GTK::GTKMessageDialog::ShowYesNo(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+Bool UI::GTK::GTKMessageDialog::ShowYesNo(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	GtkWidget *dlg;
 	GtkWindow *wnd = 0;

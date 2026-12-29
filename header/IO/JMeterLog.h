@@ -51,11 +51,11 @@ namespace IO
 		static void __stdcall FreeGroup(NN<JMeterGroup> group);
 		static void __stdcall FreeThread(NN<JMeterThread> thread);
 		static void __stdcall FreeLog(NN<JMeterLogItem> log);
-		NN<JMeterGroup> GetOrCreateGroup(Text::CStringNN label, Text::CStringNN url);
-		NN<Text::String> NewResponseCode(Text::CStringNN responseCode);
-		NN<JMeterThread> GetOrCreateThread(Text::CStringNN threadName);
+		NN<JMeterGroup> GetOrCreateGroup(Text::CStringNZ label, Text::CStringNZ url);
+		NN<Text::String> NewResponseCode(Text::CStringNZ responseCode);
+		NN<JMeterThread> GetOrCreateThread(Text::CStringNZ threadName);
 	public:
-		JMeterLog(Text::CStringNN fileName);
+		JMeterLog(Text::CStringNZ fileName);
 		~JMeterLog();
 
 		Int64 GetMinTime() const { return this->minTime; }

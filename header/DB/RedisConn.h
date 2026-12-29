@@ -63,7 +63,7 @@ namespace DB
 
 		Optional<ReplyInfo> SendCommand(Int32 argc, UnsafeArray<UnsafeArray<const Char>> argv, UnsafeArray<const UIntOS> argvlen) const;
 	public:
-		RedisConn(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port);
+		RedisConn(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port);
 		~RedisConn();
 
 		Bool IsConnected() const;

@@ -10,7 +10,7 @@ namespace UI
 		GUICheckedListBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUICheckedListBox();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 
 		virtual Bool GetItemChecked(UIntOS index) = 0;
 		virtual void SetItemChecked(UIntOS index, Bool isChecked) = 0;

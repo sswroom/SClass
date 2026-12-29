@@ -56,7 +56,7 @@ namespace SSWR
 			static void __stdcall OnStrColsDblClicked(AnyType userObj);
 			static void __stdcall OnStrColsInt32Clicked(AnyType userObj);
 		public:
-			AVIRLineChartForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNN tableName);
+			AVIRLineChartForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, NN<DB::ReadingDB> db, Text::CString schemaName, Text::CStringNZ tableName);
 			virtual ~AVIRLineChartForm();
 
 			virtual void OnMonitorChanged();

@@ -34,7 +34,7 @@ namespace SSWR
 			virtual ~AVIRICCInfoForm();
 
 			virtual void OnMonitorChanged();
-			void SetICCProfile(NN<Media::ICCProfile> icc, Text::CStringNN fileName);
+			void SetICCProfile(NN<Media::ICCProfile> icc, Text::CStringZ fileName);
 		};
 	}
 }

@@ -45,9 +45,9 @@ namespace UI
 	public:
 		virtual ~GUIMenu();
 
-		UIntOS AddItem(Text::CStringNN name, UInt16 cmdId, KeyModifier keyModifier, UI::GUIControl::GUIKey shortcutKey);
+		UIntOS AddItem(Text::CStringZ name, UInt16 cmdId, KeyModifier keyModifier, UI::GUIControl::GUIKey shortcutKey);
 		void AddSeperator();
-		NN<GUIMenu> AddSubMenu(Text::CStringNN name);
+		NN<GUIMenu> AddSubMenu(Text::CStringZ name);
 		void *GetHMenu();
 		UIntOS GetAllKeys(NN<Data::ArrayListNN<ShortcutKey>> keys);
 		UIntOS GetShortcutKeyCnt();

@@ -414,7 +414,7 @@ Bool DB::DBRow::SetByReader(NN<DB::DBReader> r, Bool commit)
 	return true;
 }
 
-DB::ColDef *DB::DBRow::GetFieldType(Text::CStringNN fieldName) const
+DB::ColDef *DB::DBRow::GetFieldType(Text::CStringNZ fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (this->dataMap.GetC(fieldName).SetTo(field))
@@ -427,7 +427,7 @@ DB::ColDef *DB::DBRow::GetFieldType(Text::CStringNN fieldName) const
 	}
 }
 
-DB::DBRow::DataType DB::DBRow::GetFieldDataType(Text::CStringNN fieldName) const
+DB::DBRow::DataType DB::DBRow::GetFieldDataType(Text::CStringNZ fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (this->dataMap.GetC(fieldName).SetTo(field))
@@ -437,7 +437,7 @@ DB::DBRow::DataType DB::DBRow::GetFieldDataType(Text::CStringNN fieldName) const
 	return DT_UNKNOWN;
 }
 
-Bool DB::DBRow::SetValueNull(Text::CStringNN fieldName)
+Bool DB::DBRow::SetValueNull(Text::CStringNZ fieldName)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -447,7 +447,7 @@ Bool DB::DBRow::SetValueNull(Text::CStringNN fieldName)
 	return this->SetFieldNull(field);
 }
 
-Bool DB::DBRow::SetValueStr(Text::CStringNN fieldName, Text::CString strValue)
+Bool DB::DBRow::SetValueStr(Text::CStringNZ fieldName, Text::CString strValue)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -457,7 +457,7 @@ Bool DB::DBRow::SetValueStr(Text::CStringNN fieldName, Text::CString strValue)
 	return this->SetFieldStr(field, strValue);
 }
 
-Bool DB::DBRow::SetValueInt64(Text::CStringNN fieldName, Int64 intValue)
+Bool DB::DBRow::SetValueInt64(Text::CStringNZ fieldName, Int64 intValue)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -467,7 +467,7 @@ Bool DB::DBRow::SetValueInt64(Text::CStringNN fieldName, Int64 intValue)
 	return this->SetFieldInt64(field, intValue);
 }
 
-Bool DB::DBRow::SetValueDouble(Text::CStringNN fieldName, Double dblValue)
+Bool DB::DBRow::SetValueDouble(Text::CStringNZ fieldName, Double dblValue)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -477,7 +477,7 @@ Bool DB::DBRow::SetValueDouble(Text::CStringNN fieldName, Double dblValue)
 	return this->SetFieldDouble(field, dblValue);
 }
 
-Bool DB::DBRow::SetValueDate(Text::CStringNN fieldName, const Data::Timestamp &ts)
+Bool DB::DBRow::SetValueDate(Text::CStringNZ fieldName, const Data::Timestamp &ts)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -487,7 +487,7 @@ Bool DB::DBRow::SetValueDate(Text::CStringNN fieldName, const Data::Timestamp &t
 	return this->SetFieldDate(field, ts);
 }
 
-Bool DB::DBRow::SetValueVector(Text::CStringNN fieldName, Optional<Math::Geometry::Vector2D> vec)
+Bool DB::DBRow::SetValueVector(Text::CStringNZ fieldName, Optional<Math::Geometry::Vector2D> vec)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -497,7 +497,7 @@ Bool DB::DBRow::SetValueVector(Text::CStringNN fieldName, Optional<Math::Geometr
 	return this->SetFieldVector(field, vec);
 }
 
-Bool DB::DBRow::SetValueBinary(Text::CStringNN fieldName, UnsafeArrayOpt<const UInt8> buff, UIntOS buffSize)
+Bool DB::DBRow::SetValueBinary(Text::CStringNZ fieldName, UnsafeArrayOpt<const UInt8> buff, UIntOS buffSize)
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -507,7 +507,7 @@ Bool DB::DBRow::SetValueBinary(Text::CStringNN fieldName, UnsafeArrayOpt<const U
 	return this->SetFieldBinary(field, buff, buffSize);
 }
 
-Bool DB::DBRow::IsNull(Text::CStringNN fieldName) const
+Bool DB::DBRow::IsNull(Text::CStringNZ fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -517,7 +517,7 @@ Bool DB::DBRow::IsNull(Text::CStringNN fieldName) const
 	return this->IsFieldNull(field);
 }
 
-Optional<Text::String> DB::DBRow::GetValueStr(Text::CStringNN fieldName) const
+Optional<Text::String> DB::DBRow::GetValueStr(Text::CStringNZ fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -527,7 +527,7 @@ Optional<Text::String> DB::DBRow::GetValueStr(Text::CStringNN fieldName) const
 	return this->GetFieldStr(field);
 }
 
-Int64 DB::DBRow::GetValueInt64(Text::CStringNN fieldName) const
+Int64 DB::DBRow::GetValueInt64(Text::CStringNZ fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -537,7 +537,7 @@ Int64 DB::DBRow::GetValueInt64(Text::CStringNN fieldName) const
 	return this->GetFieldInt64(field);
 }
 
-Double DB::DBRow::GetValueDouble(Text::CStringNN fieldName) const
+Double DB::DBRow::GetValueDouble(Text::CStringNZ fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -547,7 +547,7 @@ Double DB::DBRow::GetValueDouble(Text::CStringNN fieldName) const
 	return this->GetFieldDouble(field);
 }
 
-Data::Timestamp DB::DBRow::GetValueDate(Text::CStringNN fieldName) const
+Data::Timestamp DB::DBRow::GetValueDate(Text::CStringNZ fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -557,7 +557,7 @@ Data::Timestamp DB::DBRow::GetValueDate(Text::CStringNN fieldName) const
 	return this->GetFieldDate(field);
 }
 
-Optional<Math::Geometry::Vector2D> DB::DBRow::GetValueVector(Text::CStringNN fieldName) const
+Optional<Math::Geometry::Vector2D> DB::DBRow::GetValueVector(Text::CStringNZ fieldName) const
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -567,7 +567,7 @@ Optional<Math::Geometry::Vector2D> DB::DBRow::GetValueVector(Text::CStringNN fie
 	return this->GetFieldVector(field);
 }
 
-UnsafeArrayOpt<const UInt8> DB::DBRow::GetValueBinary(Text::CStringNN fieldName, OutParam<UIntOS> buffSize) const
+UnsafeArrayOpt<const UInt8> DB::DBRow::GetValueBinary(Text::CStringNZ fieldName, OutParam<UIntOS> buffSize) const
 {
 	NN<DB::DBRow::Field> field;
 	if (!this->dataMap.GetC(fieldName).SetTo(field))
@@ -709,7 +709,7 @@ void DB::DBRow::ToString(NN<Text::StringBuilderUTF8> sb) const
 	Math::WKTWriter wkt;
 	NN<Math::Geometry::Vector2D> vec;
 	Optional<Text::String> s;
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	DataType dtype;
 	UIntOS k;
 	UIntOS strLen;
@@ -808,7 +808,7 @@ void DB::DBRow::ToString(NN<Text::StringBuilderUTF8> sb) const
 
 void DB::DBRow::AppendTableName(NN<Text::StringBuilderUTF8> sb) const
 {
-	Text::CStringNN tableName = this->table->GetTableName()->ToCString();
+	Text::CStringZ tableName = this->table->GetTableName()->ToCString();
 	UIntOS i = tableName.IndexOf('.');
 	if (i != INVALID_INDEX)
 	{

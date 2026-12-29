@@ -143,7 +143,7 @@ IntOS UI::GUIMapTreeView::EventEndLabelEdit(NN<TreeItem> item, UnsafeArray<const
 	NN<Map::MapEnv::MapItem> mitem;
 	if (ind->item.SetTo(mitem) && ind->itemType == Map::MapEnv::IT_GROUP)
 	{
-		this->env->SetGroupName(NN<Map::MapEnv::GroupItem>::ConvertFrom(mitem), Text::CStringNN::FromPtr(newLabel));
+		this->env->SetGroupName(NN<Map::MapEnv::GroupItem>::ConvertFrom(mitem), Text::CStringZ::FromPtr(newLabel));
 		return 1;
 	}
 	else

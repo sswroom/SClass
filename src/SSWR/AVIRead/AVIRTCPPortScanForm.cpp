@@ -59,7 +59,7 @@ void __stdcall SSWR::AVIRead::AVIRTCPPortScanForm::OnTimerTick(AnyType userObj)
 			UIntOS i;
 			UIntOS j;
 			UInt16 port;
-			Text::CStringNN cstr;
+			Text::CStringZ cstr;
 			me->listUpdated = false;
 			scanner->GetAvailablePorts(portList);
 			me->lvPort->ClearItems();

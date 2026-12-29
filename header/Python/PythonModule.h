@@ -14,7 +14,7 @@ namespace Python
 		UnsafeArrayOpt<const UTF8Char> GetName() const;
 		Optional<Text::String> GetFileNameNew() const;
 		Optional<PythonDict> GetDict() const;
-		Optional<PythonObject> GetVariable(Text::CStringNN name) const;
+		Optional<PythonObject> GetVariable(Text::CStringZ name) const;
 		virtual ObjectType GetObjectType() const;
 		virtual void ToString(NN<Text::StringBuilderUTF8> sb) const;
 	};

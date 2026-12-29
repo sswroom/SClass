@@ -12,7 +12,7 @@ Bool DB::RedisClient::ConnInit(Text::CString password, Int32 db)
 	{
 		return false;
 	}
-	Text::CStringNN passwordNN;
+	Text::CStringZ passwordNN;
 	if (password.SetTo(passwordNN))
 	{
 		NN<DB::RedisConn::ReplyInfo> reply;;
@@ -83,13 +83,13 @@ void DB::RedisClient::UpdateCateList()
 	this->keyList.AddAll(newKeyList);
 }
 
-DB::RedisClient::RedisClient(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port) : IO::ConfigFile(CSTR("RedisClient")), redis(clif, host, port)
+DB::RedisClient::RedisClient(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port) : IO::ConfigFile(CSTR("RedisClient")), redis(clif, host, port)
 {
 	this->lastVal = nullptr;
 	this->ConnInit(nullptr, 0);
 }
 
-DB::RedisClient::RedisClient(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port, Text::CString password, Int32 db) : IO::ConfigFile(CSTR("RedisClient")), redis(clif, host, port)
+DB::RedisClient::RedisClient(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port, Text::CString password, Int32 db) : IO::ConfigFile(CSTR("RedisClient")), redis(clif, host, port)
 {
 	this->lastVal = nullptr;
 	this->ConnInit(password, db);
@@ -338,7 +338,7 @@ Bool DB::RedisClient::SetValue(Text::CStringNZ category, Text::CStringNZ name, T
 {
 	if (category.leng == 0)
 	{
-		Text::CStringNN valueNN;
+		Text::CStringZ valueNN;
 		Optional<DB::RedisConn::ReplyInfo> optreply;
 		NN<DB::RedisConn::ReplyInfo> reply;
 		if (value.SetTo(valueNN))
@@ -361,7 +361,7 @@ Bool DB::RedisClient::SetValue(Text::CStringNZ category, Text::CStringNZ name, T
 		}
 		return true;
 	}
-	Text::CStringNN valueNN;
+	Text::CStringZ valueNN;
 	Optional<DB::RedisConn::ReplyInfo> optreply;
 	NN<DB::RedisConn::ReplyInfo> reply;
 	if (value.SetTo(valueNN))

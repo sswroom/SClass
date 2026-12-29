@@ -19,11 +19,11 @@ namespace Net
 			AnyType hdlrObj;
 			NN<IO::LogTool> log;
 
-			static Bool __stdcall NotifyFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> me);
-			static Bool __stdcall BatchUplFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> me);
+			static Bool __stdcall NotifyFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> me);
+			static Bool __stdcall BatchUplFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> me);
 
 		public:
-			GCISNotifyHandler(Text::CStringNN notifyPath, Text::CStringNN batchUplPath, MailHandler hdlr, AnyType userObj, NN<IO::LogTool> log);
+			GCISNotifyHandler(Text::CStringNZ notifyPath, Text::CStringNZ batchUplPath, MailHandler hdlr, AnyType userObj, NN<IO::LogTool> log);
 			virtual ~GCISNotifyHandler();
 		};
 	}

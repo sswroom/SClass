@@ -78,7 +78,7 @@ namespace UI
 		void UpdateHAcc();
 		GUIForm(NN<UI::GUICore> ui, Optional<ControlHandle> hWnd);
 	public:
-		static Optional<GUIForm> FindForm(NN<UI::GUICore> ui, Text::CStringNN formName);
+		static Optional<GUIForm> FindForm(NN<UI::GUICore> ui, Text::CStringZ formName);
 
 	public:
 		GUIForm(Optional<UI::GUIClientControl> parent, Double initW, Double initH, NN<UI::GUICore> ui);
@@ -93,7 +93,7 @@ namespace UI
 		void MakeActive();
 		void MakeForeground();
 		virtual void Close();
-		virtual void SetText(Text::CStringNN text);
+		virtual void SetText(Text::CStringZ text);
 		virtual Math::Size2D<UIntOS> GetSizeP();
 		virtual void SetExitOnClose(Bool exitOnClose);
 		virtual void SetNoResize(Bool noResize);
@@ -110,7 +110,7 @@ namespace UI
 		virtual Math::Size2DDbl GetClientSize();
 		virtual Bool IsChildVisible();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 		virtual void OnSizeChanged(Bool updateScn);
 		virtual Bool OnPaint();

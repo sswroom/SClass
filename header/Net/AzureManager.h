@@ -17,7 +17,7 @@ namespace Net
 		AzureManager(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 		~AzureManager();
 
-		Optional<Crypto::Cert::X509Key> CreateKey(Text::CStringNN kid);
+		Optional<Crypto::Cert::X509Key> CreateKey(Text::CStringNZ kid);
 	};
 }
 #endif

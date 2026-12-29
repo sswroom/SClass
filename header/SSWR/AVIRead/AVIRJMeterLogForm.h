@@ -55,7 +55,7 @@ namespace SSWR
 			static void __stdcall OnBrowseClicked(AnyType userObj);
 			static void __stdcall OnConcurrClicked(AnyType userObj);
 			static void __stdcall OnExportClicked(AnyType userObj);
-			void OpenFile(Text::CStringNN fileName);
+			void OpenFile(Text::CStringZ fileName);
 		public:
 			AVIRJMeterLogForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRJMeterLogForm();

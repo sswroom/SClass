@@ -280,7 +280,7 @@ void __stdcall SSWR::AVIRead::AVIRMACManagerForm::OnWiresharkClicked(AnyType use
 	dlg.Delete();
 }
 
-void SSWR::AVIRead::AVIRMACManagerForm::LogFileLoad(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRMACManagerForm::LogFileLoad(Text::CStringZ fileName)
 {
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;

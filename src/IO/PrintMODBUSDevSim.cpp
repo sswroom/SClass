@@ -11,7 +11,7 @@ IO::PrintMODBUSDevSim::~PrintMODBUSDevSim()
 {
 }
 
-Text::CStringNN IO::PrintMODBUSDevSim::GetName()
+Text::CStringZ IO::PrintMODBUSDevSim::GetName()
 {
 	return CSTR("Debug Print");
 }

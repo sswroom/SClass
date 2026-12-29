@@ -44,7 +44,7 @@ void __stdcall SSWR::AVIRead::AVIRASN1MIBForm::OnObjectsSelChg(AnyType userObj)
 	}
 }
 
-void SSWR::AVIRead::AVIRASN1MIBForm::LoadFile(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRASN1MIBForm::LoadFile(Text::CStringZ fileName)
 {
 	Text::StringBuilderUTF8 sb;
 	this->txtFile->SetText(fileName);
@@ -105,7 +105,7 @@ void SSWR::AVIRead::AVIRASN1MIBForm::LoadFile(Text::CStringNN fileName)
 		NN<const Net::ASN1OIDDB::OIDInfo> entry;
 		if (Net::ASN1OIDDB::OIDGetEntry(Data::ByteArrayR(obj->oid, obj->oidLen)).SetTo(entry))
 		{
-			this->lvOID->SetSubItem(i, 1, Text::CStringNN::FromPtr((const UTF8Char*)entry->name));
+			this->lvOID->SetSubItem(i, 1, Text::CStringZ::FromPtr((const UTF8Char*)entry->name));
 		}
 		this->lvOID->SetSubItem(i, 2, Text::String::OrEmpty(obj->objectName));
 

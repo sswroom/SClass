@@ -38,7 +38,7 @@ void __stdcall SSWR::AVIRead::AVIRRNCryptorForm::OnProcessClicked(AnyType userOb
 				Text::TextBinEnc::Base64Enc enc;
 				UIntOS outLen = (UIntOS)(mstm.GetLength() >> 2) * 3;
 				UnsafeArray<UInt8> destBuff = MemAllocArr(UInt8, outLen);
-				UIntOS retSize = enc.DecodeBin(Text::CStringNN(mstm.GetBuff(), (UIntOS)mstm.GetLength()), destBuff);
+				UIntOS retSize = enc.DecodeBin(Text::CStringNZ(mstm.GetBuff(), (UIntOS)mstm.GetLength()), destBuff);
 				IO::FileStream destFS(sbSrcFile.ToCString(), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				succ = destFS.WriteCont(destBuff, retSize);
 				MemFreeArr(destBuff);

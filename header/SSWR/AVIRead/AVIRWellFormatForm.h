@@ -28,7 +28,7 @@ namespace SSWR
 			NN<SSWR::AVIRead::AVIRCore> core;
 
 			static void AddFilters(NN<IO::FileSelector> selector);
-			Bool ParseFile(Text::CStringNN fileName, NN<Text::StringBuilderUTF8> output);
+			Bool ParseFile(Text::CStringNZ fileName, NN<Text::StringBuilderUTF8> output);
 
 			static void __stdcall OnBrowseClicked(AnyType userObj);
 			static void __stdcall OnFileDrop(AnyType userObj, Data::DataArray<NN<Text::String>> files);

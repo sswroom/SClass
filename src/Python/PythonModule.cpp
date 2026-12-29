@@ -57,7 +57,7 @@ Optional<Python::PythonDict> Python::PythonModule::GetDict() const
 	return nullptr;
 }
 
-Optional<Python::PythonObject> Python::PythonModule::GetVariable(Text::CStringNN name) const
+Optional<Python::PythonObject> Python::PythonModule::GetVariable(Text::CStringZ name) const
 {
 	PyObject *value = PyObject_GetAttrString(this->clsData->obj, (const Char*)name.v.Ptr());
 	if (value)

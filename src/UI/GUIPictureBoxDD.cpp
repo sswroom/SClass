@@ -438,7 +438,7 @@ UI::GUIPictureBoxDD::~GUIPictureBoxDD()
 	this->colorSess->RemoveHandler(*this);
 }
 
-Text::CStringNN UI::GUIPictureBoxDD::GetObjectClass() const
+Text::CStringZ UI::GUIPictureBoxDD::GetObjectClass() const
 {
 	return CSTR("PictureBoxDD");
 }

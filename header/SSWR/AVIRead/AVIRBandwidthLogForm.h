@@ -69,9 +69,9 @@ namespace SSWR
 			static void __stdcall DropFilesHandler(AnyType userObj, Data::DataArray<NN<Text::String>> files);
 			static void __stdcall OnExportClicked(AnyType userObj);
 			static void __stdcall OnThreadsExportClicked(AnyType userObj);
-			void LoadBandwidthLog(Text::CStringNN fileName);
-			void LoadJMeterLog(Text::CStringNN fileName);
-			void LoadSIDELog(Text::CStringNN filePath);
+			void LoadBandwidthLog(Text::CStringZ fileName);
+			void LoadJMeterLog(Text::CStringZ fileName);
+			void LoadSIDELog(Text::CStringZ filePath);
 			void ClearBandwidthLog();
 			void ClearJMeterLog();
 			void ClearSIDELog();

@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRInvestmentImportForm::OnFile(AnyType userObj, 
 	}
 }
 
-void SSWR::AVIRead::AVIRInvestmentImportForm::LoadFile(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRInvestmentImportForm::LoadFile(Text::CStringNZ fileName)
 {
 	if (fileName.EndsWith(CSTR(".csv")))
 	{

@@ -49,7 +49,7 @@ namespace SSWR
 
 			virtual void OnMonitorChanged();
 
-			void SetURL(Text::CStringNN url);
+			void SetURL(Text::CStringZ url);
 			Optional<Map::DrawMapService> GetDrawMapService();
 		};
 	}

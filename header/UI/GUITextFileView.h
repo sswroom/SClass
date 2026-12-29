@@ -104,7 +104,7 @@ namespace UI
 		UIntOS GetTextPosY();
 		UInt32 GetTextPosX();
 		void GoToText(UIntOS newPosY, UInt32 newPosX);
-		void SearchText(Text::CStringNN txt);
+		void SearchText(Text::CStringNZ txt);
 
 		void HandleTextPosUpdate(TextPosEvent hdlr, AnyType obj);
 	};

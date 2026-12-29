@@ -658,12 +658,12 @@ void SSWR::AVIRead::AVIRHTTPSvrForm::SetPort(Int32 port)
 	this->txtPort->SetText(CSTRZP(sbuff, sptr));
 }
 
-void SSWR::AVIRead::AVIRHTTPSvrForm::SetDocPath(Text::CStringNN docPath)
+void SSWR::AVIRead::AVIRHTTPSvrForm::SetDocPath(Text::CStringZ docPath)
 {
 	this->txtDocDir->SetText(docPath);
 }
 
-void SSWR::AVIRead::AVIRHTTPSvrForm::SetLogPath(Text::CStringNN logPath)
+void SSWR::AVIRead::AVIRHTTPSvrForm::SetLogPath(Text::CStringZ logPath)
 {
 	this->txtLogDir->SetText(logPath);
 }

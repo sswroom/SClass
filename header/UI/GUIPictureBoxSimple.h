@@ -27,7 +27,7 @@ namespace UI
 		virtual void SetImage(Optional<Media::StaticImage> currImage) = 0;
 		virtual void SetImageDImg(Optional<Media::DrawImage> img) = 0;
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		void SetNoBGColor(Bool noBGColor);
 
 		void HandleMouseDown(MouseEventHandler hdlr, AnyType userObj);

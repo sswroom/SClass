@@ -86,8 +86,8 @@ Optional<IO::VBoxVMInfo> IO::VBoxManager::GetVMInfo(NN<VMId> vm) const
 	Text::PString sarr[2];
 	Optional<VBoxVMInfo> info = nullptr;
 	NN<VBoxVMInfo> nninfo;
-	Text::CStringNN name;
-	Text::CStringNN value;
+	Text::CStringZ name;
+	Text::CStringZ value;
 	UIntOS i;
 	sarr[1] = sbResult;
 	while (true)
@@ -116,7 +116,7 @@ Optional<IO::VBoxVMInfo> IO::VBoxManager::GetVMInfo(NN<VMId> vm) const
 					if (value.StartsWith(UTF8STRC("powered off (since ")))
 					{
 						nninfo->SetState(VBoxVMInfo::State::PoweredOff);
-						nninfo->SetStateSince(Data::Timestamp::FromStr(Text::CStringNN(&value.v[19], value.leng - 20), 0));
+						nninfo->SetStateSince(Data::Timestamp::FromStr(Text::CStringNZ(&value.v[19], value.leng - 20), 0));
 					}
 					else
 					{

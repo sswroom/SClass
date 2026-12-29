@@ -12,7 +12,7 @@ UI::GUIButton::~GUIButton()
 {
 }
 
-Text::CStringNN UI::GUIButton::GetObjectClass() const
+Text::CStringZ UI::GUIButton::GetObjectClass() const
 {
 	return CSTR("BUTTON");
 }

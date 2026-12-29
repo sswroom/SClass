@@ -63,7 +63,7 @@ void __stdcall SSWR::AVIRead::AVIRPDFObjectForm::OnObjectSelChg(AnyType userObj)
 				if (Text::StringTool::IsTextUTF8(buff.SubArray(0, (UIntOS)size)))
 				{
 					buff[(UIntOS)size] = 0;
-					me->txtStream->SetText(Text::CStringNN(buff.Arr(), (UIntOS)size));
+					me->txtStream->SetText(Text::CStringZ(buff.Arr(), (UIntOS)size));
 					found = true;
 				}
 			}
@@ -220,7 +220,7 @@ void SSWR::AVIRead::AVIRPDFObjectForm::EventMenuClicked(UInt16 cmdId)
 		if (dlg->ShowDialog(this->GetHandle()))
 		{
 			NN<Text::String> folder = dlg->GetFolder();
-			Text::CStringNN fileName = this->doc->GetSourceNameObj()->ToCString();
+			Text::CStringZ fileName = this->doc->GetSourceNameObj()->ToCString();
 			UIntOS i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 			if (i != INVALID_INDEX)
 				fileName = fileName.Substring(i + 1);

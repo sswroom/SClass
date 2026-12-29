@@ -56,7 +56,7 @@ void Media::Batch::BatchResizer::SetHandler(Optional<Media::Batch::BatchHandler>
 	this->hdlr = hdlr;
 }
 
-void Media::Batch::BatchResizer::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNN fileId, Text::CStringNN subId)
+void Media::Batch::BatchResizer::ImageOutput(NN<Media::ImageList> imgList, Text::CStringNZ fileId, Text::CStringNZ subId)
 {
 	UIntOS i;
 	UIntOS j;

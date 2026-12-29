@@ -165,7 +165,7 @@ void SSWR::AVIRead::AVIRFileChkForm::OnMonitorChanged()
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-void SSWR::AVIRead::AVIRFileChkForm::ProgressStart(Text::CStringNN name, UInt64 count)
+void SSWR::AVIRead::AVIRFileChkForm::ProgressStart(Text::CStringZ name, UInt64 count)
 {
 
 }

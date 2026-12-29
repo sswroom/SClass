@@ -18,7 +18,7 @@ UI::JavaUI::JUILabel::~JUILabel()
 	Optional<Java::JavaJLabel>::ConvertFrom(this->hwnd).Delete();
 }
 
-void UI::JavaUI::JUILabel::SetText(Text::CStringNN text)
+void UI::JavaUI::JUILabel::SetText(Text::CStringZ text)
 {
 	NN<Java::JavaJLabel> lbl;
 	if (Optional<Java::JavaJLabel>::ConvertFrom(this->hwnd).SetTo(lbl))

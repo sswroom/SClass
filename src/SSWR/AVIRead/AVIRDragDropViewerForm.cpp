@@ -97,11 +97,11 @@ void SSWR::AVIRead::AVIRDragDropViewerForm::DropData(NN<UI::GUIDropData> data, I
 		sb.ClearStr();
 		if (data->GetDataText(csptr, sb))
 		{
-			this->dropMap.PutC(Text::CStringNN::FromPtr(csptr), Text::String::New(sb.ToCString()));
+			this->dropMap.PutC(Text::CStringNZ::FromPtr(csptr), Text::String::New(sb.ToCString()));
 		}
 		else
 		{
-			this->dropMap.PutC(Text::CStringNN::FromPtr(csptr), Text::String::New(UTF8STRC("Cannot get data")));
+			this->dropMap.PutC(Text::CStringNZ::FromPtr(csptr), Text::String::New(UTF8STRC("Cannot get data")));
 		}
 		this->lbType->AddItem({csptr, Text::StrCharCnt(csptr)}, 0);
 		i++;

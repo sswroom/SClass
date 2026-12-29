@@ -11,7 +11,7 @@ namespace Map
 	private:
 		IO::SPackageFile spkg;
 	public:
-		TileMapSPKWriter(Text::CStringNN fileName);
+		TileMapSPKWriter(Text::CStringNZ fileName);
 		virtual ~TileMapSPKWriter();
 
 		virtual void BeginLevel(UIntOS level);

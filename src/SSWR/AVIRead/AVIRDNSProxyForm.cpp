@@ -666,7 +666,7 @@ void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnWPADClicked(AnyType userObj)
 	}
 }
 
-void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnDNSRequest(AnyType userObj, Text::CStringNN reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId, Double timeUsed)
+void __stdcall SSWR::AVIRead::AVIRDNSProxyForm::OnDNSRequest(AnyType userObj, Text::CStringZ reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId, Double timeUsed)
 {
 	NN<SSWR::AVIRead::AVIRDNSProxyForm> me = userObj.GetNN<SSWR::AVIRead::AVIRDNSProxyForm>();
 	UTF8Char sbuff[32];
@@ -1165,7 +1165,7 @@ void SSWR::AVIRead::AVIRDNSProxyForm::SetDisableV6(Bool disableV6)
 	this->chkDisableV6->SetChecked(disableV6);
 }
 
-void SSWR::AVIRead::AVIRDNSProxyForm::AddBlacklist(Text::CStringNN blackList)
+void SSWR::AVIRead::AVIRDNSProxyForm::AddBlacklist(Text::CStringNZ blackList)
 {
 	if (blackList.leng == 0)
 		return;

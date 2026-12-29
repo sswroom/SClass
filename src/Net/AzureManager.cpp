@@ -27,7 +27,7 @@ Net::AzureManager::~AzureManager()
 	}
 }
 
-Optional<Crypto::Cert::X509Key> Net::AzureManager::CreateKey(Text::CStringNN kid)
+Optional<Crypto::Cert::X509Key> Net::AzureManager::CreateKey(Text::CStringNZ kid)
 {
 	NN<Data::FastStringMapNN<Text::String>> keyMap;
 	if (!this->keyMap.SetTo(keyMap))

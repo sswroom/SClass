@@ -31,7 +31,7 @@ namespace SSWR
 			AVIRTimedFileCopyForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRTimedFileCopyForm();
 
-			Text::CStringNN GetFormName() const;
+			Text::CStringZ GetFormName() const;
 			virtual void OnMonitorChanged();
 		};
 	}

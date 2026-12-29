@@ -113,7 +113,7 @@ void UI::GUIControl::Close()
 	gtk_widget_destroy((GtkWidget*)this->hwnd.OrNull());
 }
 
-void UI::GUIControl::SetText(Text::CStringNN text)
+void UI::GUIControl::SetText(Text::CStringZ text)
 {
 	/////////////////////////////////
 }
@@ -285,7 +285,7 @@ void UI::GUIControl::SetRect(Double left, Double top, Double width, Double heigh
 void UI::GUIControl::SetFont(Text::CString fontName, Double ptSize, Bool isBold)
 {
 	OPTSTR_DEL(this->fontName);
-	Text::CStringNN nnname;
+	Text::CStringZ nnname;
 	if (fontName.SetTo(nnname))
 	{
 		this->fontName = Text::String::New(nnname);
@@ -714,7 +714,7 @@ Optional<UI::GUIClientControl> UI::GUIControl::GetParent()
 Optional<UI::GUIForm> UI::GUIControl::GetRootForm()
 {
 	UI::GUIControl *ctrl = this;
-	Text::CStringNN objCls;
+	Text::CStringZ objCls;
 	while (ctrl)
 	{
 		objCls = ctrl->GetObjectClass();
@@ -1402,7 +1402,7 @@ UI::GUIControl::GUIKey UI::GUIControl::OSKey2GUIKey(UInt32 osKey)
 	}
 }
 
-Text::CStringNN UI::GUIControl::GUIKeyGetName(GUIKey guiKey)
+Text::CStringZ UI::GUIControl::GUIKeyGetName(GUIKey guiKey)
 {
 	switch (guiKey)
 	{

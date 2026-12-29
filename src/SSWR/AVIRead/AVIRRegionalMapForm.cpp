@@ -8,7 +8,7 @@ void __stdcall SSWR::AVIRead::AVIRRegionalMapForm::OnMapsSelChg(AnyType userObj)
 	NN<const Map::RegionalMapSource::MapInfo> map;
 	if (me->lvMaps->GetSelectedItem().GetOpt<const Map::RegionalMapSource::MapInfo>().SetTo(map))
 	{
-		me->txtDesc->SetText(Text::CStringNN(map->desc, map->descLen));
+		me->txtDesc->SetText(Text::CStringZ(map->desc, map->descLen));
 	}
 	else
 	{
@@ -59,10 +59,10 @@ SSWR::AVIRead::AVIRRegionalMapForm::AVIRRegionalMapForm(Optional<UI::GUIClientCo
 	UnsafeArray<const Map::RegionalMapSource::MapInfo> maps = Map::RegionalMapSource::GetMapInfos(j);
 	while (i < j)
 	{
-		this->lvMaps->AddItem(Text::CStringNN(maps[i].name, maps[i].nameLen), (void*)&maps[i]);
-		this->lvMaps->SetSubItem(i, 1, Text::CStringNN(maps[i].region, maps[i].regionLen));
+		this->lvMaps->AddItem(Text::CStringZ(maps[i].name, maps[i].nameLen), (void*)&maps[i]);
+		this->lvMaps->SetSubItem(i, 1, Text::CStringZ(maps[i].region, maps[i].regionLen));
 		this->lvMaps->SetSubItem(i, 2, Map::RegionalMapSource::MapTypeGetName(maps[i].mapType));
-		this->lvMaps->SetSubItem(i, 3, Text::CStringNN(maps[i].org, maps[i].orgLen));
+		this->lvMaps->SetSubItem(i, 3, Text::CStringZ(maps[i].org, maps[i].orgLen));
 		i++;
 	}
 }

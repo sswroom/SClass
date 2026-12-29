@@ -23,7 +23,7 @@ void IO::JMeterLog::FreeLog(NN<JMeterLogItem> log)
 	log.Delete();
 }
 
-NN<IO::JMeterGroup> IO::JMeterLog::GetOrCreateGroup(Text::CStringNN label, Text::CStringNN url)
+NN<IO::JMeterGroup> IO::JMeterLog::GetOrCreateGroup(Text::CStringNZ label, Text::CStringNZ url)
 {
 	NN<JMeterGroup> group;
 	if (this->groups.GetC(label).SetTo(group))
@@ -35,7 +35,7 @@ NN<IO::JMeterGroup> IO::JMeterLog::GetOrCreateGroup(Text::CStringNN label, Text:
 	return group;
 }
 
-NN<Text::String> IO::JMeterLog::NewResponseCode(Text::CStringNN responseCode)
+NN<Text::String> IO::JMeterLog::NewResponseCode(Text::CStringNZ responseCode)
 {
 	IntOS i = this->responseCodes.SortedIndexOfC(responseCode);
 	if (i >= 0)
@@ -45,7 +45,7 @@ NN<Text::String> IO::JMeterLog::NewResponseCode(Text::CStringNN responseCode)
 	return s;
 }
 
-NN<IO::JMeterThread> IO::JMeterLog::GetOrCreateThread(Text::CStringNN threadName)
+NN<IO::JMeterThread> IO::JMeterLog::GetOrCreateThread(Text::CStringNZ threadName)
 {
 	NN<JMeterThread> t;
 	if (this->threads.GetC(threadName).SetTo(t))
@@ -56,7 +56,7 @@ NN<IO::JMeterThread> IO::JMeterLog::GetOrCreateThread(Text::CStringNN threadName
 	return t;
 }
 
-IO::JMeterLog::JMeterLog(Text::CStringNN fileName)
+IO::JMeterLog::JMeterLog(Text::CStringNZ fileName)
 {
 	DB::CSVFile csv(fileName, 65001);
 	NN<DB::DBReader> r;

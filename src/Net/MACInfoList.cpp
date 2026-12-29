@@ -120,13 +120,13 @@ Optional<const Net::MACInfo::MACEntry> Net::MACInfoList::GetEntryOUI(const UInt8
 	return nullptr;
 }
 
-UIntOS Net::MACInfoList::SetEntry(UInt64 macInt, Text::CStringNN name)
+UIntOS Net::MACInfoList::SetEntry(UInt64 macInt, Text::CStringNZ name)
 {
 	UInt64 mask = 0xffffffffffLL;
 	return SetEntry(macInt & ~mask, macInt | mask, name);
 }
 
-UIntOS Net::MACInfoList::SetEntry(UInt64 rangeStart, UInt64 rangeEnd, Text::CStringNN name)
+UIntOS Net::MACInfoList::SetEntry(UInt64 rangeStart, UInt64 rangeEnd, Text::CStringNZ name)
 {
 	NN<Net::MACInfo::MACEntry> entry;
 	this->modified = true;

@@ -32,7 +32,7 @@ namespace SSWR
 			static void __stdcall OnPrivateKeyClicked(AnyType userData);
 			static void __stdcall OnPushClicked(AnyType userData);
 			static void __stdcall OnFiles(AnyType userData, Data::DataArray<NN<Text::String>> files);
-			Bool OpenFile(Text::CStringNN fileName);
+			Bool OpenFile(Text::CStringZ fileName);
 		public:
 			AVIRWebPushForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRWebPushForm();

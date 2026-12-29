@@ -21,7 +21,7 @@ UnsafeArray<UTF8Char> Text::Cpp::CppCodeParser::RemoveSpace(UnsafeArray<UTF8Char
 	return sptr - 1;
 }
 
-void Text::Cpp::CppCodeParser::LogError(NN<Text::Cpp::CppParseStatus> status, Text::CStringNN errMsg, NN<Data::ArrayListStringNN> errMsgs)
+void Text::Cpp::CppCodeParser::LogError(NN<Text::Cpp::CppParseStatus> status, Text::CStringNZ errMsg, NN<Data::ArrayListStringNN> errMsgs)
 {
 	Text::StringBuilderUTF8 sb;
 	NN<Text::Cpp::CppParseStatus::FileParseStatus> fileStatus;
@@ -42,7 +42,7 @@ void Text::Cpp::CppCodeParser::LogError(NN<Text::Cpp::CppParseStatus> status, Te
 	}
 }
 
-Bool Text::Cpp::CppCodeParser::ParseSharpIfParam(Text::CStringNN condStr, NN<Text::Cpp::CppParseStatus> status, NN<Data::ArrayListStringNN> errMsgs, NN<Data::ArrayListStringNN> codePhases, UIntOS cpIndex)
+Bool Text::Cpp::CppCodeParser::ParseSharpIfParam(Text::CStringZ condStr, NN<Text::Cpp::CppParseStatus> status, NN<Data::ArrayListStringNN> errMsgs, NN<Data::ArrayListStringNN> codePhases, UIntOS cpIndex)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -762,7 +762,7 @@ Bool Text::Cpp::CppCodeParser::EvalSharpIfVal(NN<Data::ArrayListStringNN> codePh
 	return true;
 }
 
-Bool Text::Cpp::CppCodeParser::EvalSharpIf(Text::CStringNN cond, NN<Text::Cpp::CppParseStatus> status, NN<Data::ArrayListStringNN> errMsgs, OutParam<Bool> result)
+Bool Text::Cpp::CppCodeParser::EvalSharpIf(Text::CStringZ cond, NN<Text::Cpp::CppParseStatus> status, NN<Data::ArrayListStringNN> errMsgs, OutParam<Bool> result)
 {
 	Bool succ = true;
 	UIntOS j;
@@ -2309,7 +2309,7 @@ Text::Cpp::CppCodeParser::~CppCodeParser()
 {
 }
 
-Bool Text::Cpp::CppCodeParser::ParseFile(Text::CStringNN fileName, NN<Data::ArrayListStringNN> errMsgs, NN<Text::Cpp::CppParseStatus> status)
+Bool Text::Cpp::CppCodeParser::ParseFile(Text::CStringNZ fileName, NN<Data::ArrayListStringNN> errMsgs, NN<Text::Cpp::CppParseStatus> status)
 {
 	UnsafeArray<UTF8Char> lineBuff;
 	UnsafeArray<UTF8Char> sptr;

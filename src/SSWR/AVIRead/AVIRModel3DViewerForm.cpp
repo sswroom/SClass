@@ -60,7 +60,7 @@ class SSWR::AVIRead::AVIRModel3DViewerForm::ModelControl : public UI::GUICustomD
 	Bool frameHardware;
 	Math::Size2D<UIntOS> frameSize;
 
-	void SetPositionText(Text::CStringNN text)
+	void SetPositionText(Text::CStringZ text)
 	{
 		NN<UI::GUILabel> label;
 		if (this->lblPosition.SetTo(label))

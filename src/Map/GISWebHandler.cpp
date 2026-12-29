@@ -12,7 +12,7 @@
 // http://192.168.1.25:8080/geoserver/ows?service=WFS&version=1.1.0&request=GetCapabilities
 // http://192.168.1.25:8080/geoserver/ows?service=WFS&acceptversions=2.0.0&request=GetCapabilities
 
-Bool __stdcall Map::GISWebHandler::OWSFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Map::GISWebHandler::OWSFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<Map::GISWebHandler> me = NN<Map::GISWebHandler>::ConvertFrom(svcHdlr);
 	NN<Text::String> service;
@@ -35,28 +35,28 @@ Bool __stdcall Map::GISWebHandler::OWSFunc(NN<Net::WebServer::WebRequest> req, N
 	return false;
 }
 
-Bool __stdcall Map::GISWebHandler::WFSFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Map::GISWebHandler::WFSFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<Map::GISWebHandler> me = NN<Map::GISWebHandler>::ConvertFrom(svcHdlr);
 	return me->wfs.DoWFS(req, resp, me->features, me);
 }
 
-Bool __stdcall Map::GISWebHandler::WMTSFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Map::GISWebHandler::WMTSFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	return false;
 }
 
-Bool __stdcall Map::GISWebHandler::WMSCFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Map::GISWebHandler::WMSCFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	return false;
 }
 
-Bool __stdcall Map::GISWebHandler::TMSFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Map::GISWebHandler::TMSFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	return false;
 }
 
-Bool Map::GISWebHandler::ResponseException(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN exceptionCode, Text::CStringNN locator, Text::CStringNN exceptionText)
+Bool Map::GISWebHandler::ResponseException(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ exceptionCode, Text::CStringNZ locator, Text::CStringNZ exceptionText)
 {
 	NN<Text::String> s;
 	Text::StringBuilderUTF8 sb;
@@ -116,7 +116,7 @@ UIntOS Map::GISWebHandler::AddAsset(NN<Map::MapDrawLayer> layer)
 	return this->assets.Add(layer);
 }
 
-Optional<Map::GISWebService::GISWorkspace> Map::GISWebHandler::AddWorkspace(Text::CStringNN name, Text::CStringNN uri)
+Optional<Map::GISWebService::GISWorkspace> Map::GISWebHandler::AddWorkspace(Text::CStringNZ name, Text::CStringNZ uri)
 {
 	if (this->ws.GetC(name).NotNull())
 		return nullptr;
@@ -129,7 +129,7 @@ Optional<Map::GISWebService::GISWorkspace> Map::GISWebHandler::AddWorkspace(Text
 	return ws;
 }
 
-Bool Map::GISWebHandler::AddFeature(Text::CStringNN featureName, NN<GISWebService::GISWorkspace> ws, UIntOS assetIndex)
+Bool Map::GISWebHandler::AddFeature(Text::CStringNZ featureName, NN<GISWebService::GISWorkspace> ws, UIntOS assetIndex)
 {
 	NN<Map::MapDrawLayer> layer;
 	if (!this->assets.GetItem(assetIndex).SetTo(layer))
@@ -144,6 +144,10 @@ Bool Map::GISWebHandler::AddFeature(Text::CStringNN featureName, NN<GISWebServic
 	feature->name = Text::String::New(featureName);
 	feature->ws = ws;
 	feature->layer = layer;
-	this->features.PutC((Text::StringBuilderUTF8() + ws->name + ':' + featureName).ToCString(), feature);
+	Text::StringBuilderUTF8 sb;
+	sb.Append(ws->name);
+	sb.AppendUTF8Char(':');
+	sb.Append(featureName);
+	this->features.PutC(sb.ToCString(), feature);
 	return true;
 }

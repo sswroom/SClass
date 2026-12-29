@@ -12,7 +12,7 @@ void __stdcall SSWR::AVIRead::AVIRStringMsgForm::OnOKClicked(AnyType userObj)
 	me->Close();
 }
 
-SSWR::AVIRead::AVIRStringMsgForm::AVIRStringMsgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringNN title, Text::CStringNN msg) : UI::GUIForm(parent, 480, 144, ui)
+SSWR::AVIRead::AVIRStringMsgForm::AVIRStringMsgForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Text::CStringZ title, Text::CStringZ msg) : UI::GUIForm(parent, 480, 144, ui)
 {
 	this->SetText(title);
 	this->SetFont(nullptr, 8.25, false);

@@ -52,7 +52,7 @@ UInt32 __stdcall SSWR::AVIRead::AVIRPackageForm::ProcessThread(AnyType userObj)
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	NN<Text::String> fname;
-	Text::CStringNN fileName;
+	Text::CStringZ fileName;
 	ActionType atype = AT_COPY;
 	UIntOS i;
 	UIntOS j;
@@ -780,7 +780,7 @@ void SSWR::AVIRead::AVIRPackageForm::UpdatePackFile(NN<IO::PackageFile> packFile
 	sptr = packFile->GetSourceNameObj()->ConcatTo(sptr);
 	this->SetText(CSTRZP(sbuff, sptr));
 	OPTSTR_DEL(this->initSel);
-	Text::CStringNN nninitSel;
+	Text::CStringZ nninitSel;
 	if (initSel.SetTo(nninitSel))
 	{
 		this->initSel = Text::String::New(nninitSel);
@@ -1401,7 +1401,7 @@ void SSWR::AVIRead::AVIRPackageForm::OnMonitorChanged()
 	this->SetDPI(this->core->GetMonitorHDPI(this->GetHMonitor()), this->core->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-void SSWR::AVIRead::AVIRPackageForm::ProgressStart(Text::CStringNN name, UInt64 count)
+void SSWR::AVIRead::AVIRPackageForm::ProgressStart(Text::CStringZ name, UInt64 count)
 {
 	{
 		Sync::MutexUsage mutUsage(this->readMut);

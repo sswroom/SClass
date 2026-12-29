@@ -4,10 +4,10 @@
 #include "DB/PostgreSQLTCPConn.h"
 #include "DB/PostgreSQLUtil.h"
 
-Optional<DB::DBConn> DB::PostgreSQLUtil::OpenConn(NN<Net::TCPClientFactory> clif, Text::CStringNN serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CString userName, Text::CString password, NN<IO::LogTool> log, Optional<Text::StringBuilderUTF8> errMsg, Bool continueOnConnError)
+Optional<DB::DBConn> DB::PostgreSQLUtil::OpenConn(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CString userName, Text::CString password, NN<IO::LogTool> log, Optional<Text::StringBuilderUTF8> errMsg, Bool continueOnConnError)
 {
-	Text::CStringNN nnuserName;
-	Text::CStringNN nnpassword;
+	Text::CStringZ nnuserName;
+	Text::CStringZ nnpassword;
 	if (true)
 	{
 		NN<DB::PostgreSQLTCPConn> conn;
@@ -96,7 +96,7 @@ Optional<DB::DBConn> DB::PostgreSQLUtil::OpenConn(NN<Net::TCPClientFactory> clif
 	}
 }
 
-Optional<DB::DBTool> DB::PostgreSQLUtil::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNN serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CString userName, Text::CString password, NN<IO::LogTool> log, Text::CString logPrefix, Bool continueOnConnError)
+Optional<DB::DBTool> DB::PostgreSQLUtil::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverHost, UInt16 port, Bool encrypt, Text::CString database, Text::CString userName, Text::CString password, NN<IO::LogTool> log, Text::CString logPrefix, Bool continueOnConnError)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.AppendOpt(logPrefix);

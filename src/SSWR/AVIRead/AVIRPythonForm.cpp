@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRPythonForm::OnModuleClicked(AnyType userObj)
 				{
 					if (!dict->GetKey(i).SetTo(key))
 						break;
-					me->lvModule->AddItem(Text::CStringNN::FromPtr(key), 0);
+					me->lvModule->AddItem(Text::CStringZ::FromPtr(key), 0);
 					NN<Python::PythonObject> val;
 					if (dict->GetValue(i).SetTo(val))
 					{
@@ -118,23 +118,23 @@ SSWR::AVIRead::AVIRPythonForm::AVIRPythonForm(Optional<UI::GUIClientControl> par
 	UnsafeArray<const UTF8Char> s;
 	if (this->pyCore.GetVersion().SetTo(s))
 	{
-		this->txtVersion->SetText(Text::CStringNN::FromPtr(s));
+		this->txtVersion->SetText(Text::CStringZ::FromPtr(s));
 	}
 	if (this->pyCore.GetPlatform().SetTo(s))
 	{
-		this->txtPlatform->SetText(Text::CStringNN::FromPtr(s));
+		this->txtPlatform->SetText(Text::CStringZ::FromPtr(s));
 	}
 	if (this->pyCore.GetCopyright().SetTo(s))
 	{
-		this->txtCopyright->SetText(Text::CStringNN::FromPtr(s));
+		this->txtCopyright->SetText(Text::CStringZ::FromPtr(s));
 	}
 	if (this->pyCore.GetCompiler().SetTo(s))
 	{
-		this->txtCompiler->SetText(Text::CStringNN::FromPtr(s));
+		this->txtCompiler->SetText(Text::CStringZ::FromPtr(s));
 	}
 	if (this->pyCore.GetBuildInfo().SetTo(s))
 	{
-		this->txtBuildInfo->SetText(Text::CStringNN::FromPtr(s));
+		this->txtBuildInfo->SetText(Text::CStringZ::FromPtr(s));
 	}
 }
 

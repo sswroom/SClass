@@ -12,10 +12,10 @@ namespace UI
 			Bool hasTextColor;
 			UInt32 textColor;
 		public:
-			GTKLabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText);
+			GTKLabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText);
 			virtual ~GTKLabel();
 
-			virtual void SetText(Text::CStringNN text);
+			virtual void SetText(Text::CStringZ text);
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 			virtual Bool HasTextColor();
 			virtual UInt32 GetTextColor();

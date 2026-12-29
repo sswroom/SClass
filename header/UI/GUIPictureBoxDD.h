@@ -66,7 +66,7 @@ namespace UI
 		GUIPictureBoxDD(NN<GUICore> ui, NN<UI::GUIClientControl> parent, NN<Media::ColorManagerSess> colorSess, Bool allowEnlarge, Bool directMode);
 		virtual ~GUIPictureBoxDD();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 		virtual void ChangeMonitor(Optional<MonitorHandle> hMon);
 		virtual void SetDPI(Double hdpi, Double ddpi);

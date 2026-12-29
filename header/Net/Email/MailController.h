@@ -26,7 +26,7 @@ namespace Net
 		public:
 			virtual ~MailController() {};
 
-			virtual Bool Login(Text::CStringNN user, Text::CStringNN pwd, OutParam<Int32> userId) = 0;
+			virtual Bool Login(Text::CStringNZ user, Text::CStringNZ pwd, OutParam<Int32> userId) = 0;
 			virtual UIntOS GetMessageStat(Int32 userId, OutParam<UIntOS> size) = 0;
 			virtual Bool GetUnreadList(Int32 userId, NN<Data::ArrayListNative<UInt32>> unreadList) = 0;
 			virtual Bool GetMessageInfo(Int32 userId, UInt32 msgId, NN<MessageInfo> info) = 0;

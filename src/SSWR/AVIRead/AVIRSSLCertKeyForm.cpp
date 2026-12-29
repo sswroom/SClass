@@ -102,7 +102,7 @@ void __stdcall SSWR::AVIRead::AVIRSSLCertKeyForm::OnFileDrop(AnyType userObj, Da
 	}
 }
 
-void SSWR::AVIRead::AVIRSSLCertKeyForm::LoadFile(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRSSLCertKeyForm::LoadFile(Text::CStringNZ fileName)
 {
 	NN<Net::ASN1Data> asn1;
 	{

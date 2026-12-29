@@ -72,7 +72,7 @@ UIntOS UI::Win::WinListBox::AddItem(NN<Text::String> itemText, AnyType itemObj)
 	return i;
 }
 
-UIntOS UI::Win::WinListBox::AddItem(Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::Win::WinListBox::AddItem(Text::CStringZ itemText, AnyType itemObj)
 {
 	UIntOS i = Text::StrUTF8_WCharCnt(itemText.v);
 	UnsafeArray<WChar> s = MemAllocArr(WChar, i + 1);
@@ -114,7 +114,7 @@ UIntOS UI::Win::WinListBox::InsertItem(UIntOS index, NN<Text::String> itemText, 
 	return (UIntOS)i;
 }
 
-UIntOS UI::Win::WinListBox::InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::Win::WinListBox::InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(itemText.v);
 	IntOS i = SendMessage((HWND)hwnd.OrNull(), LB_INSERTSTRING, index, (LPARAM)wptr.Ptr());
@@ -257,7 +257,7 @@ WChar *UI::Win::WinListBox::GetItemText(WChar *buff, UIntOS index)
 	}
 }
 
-void UI::Win::WinListBox::SetItemText(UIntOS index, Text::CStringNN text)
+void UI::Win::WinListBox::SetItemText(UIntOS index, Text::CStringZ text)
 {
 	AnyType item = GetItem(index);
 	this->RemoveItem(index);

@@ -91,7 +91,7 @@ SSWR::AVIRead::AVIRSNSManagerForm::AVIRSNSManagerForm(Optional<UI::GUIClientCont
 	this->lvCurrItems->AddColumn(CSTR("Message"), 400);
 
 	UIntOS i = Net::SNS::SNSControl::ST_FIRST;
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	while (i <= Net::SNS::SNSControl::ST_LAST)
 	{
 		cstr = Net::SNS::SNSControl::SNSTypeGetName((Net::SNS::SNSControl::SNSType)i);

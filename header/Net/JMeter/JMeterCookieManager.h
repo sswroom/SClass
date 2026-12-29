@@ -9,7 +9,7 @@ namespace Net
 		class JMeterCookieManager : public JMeterListener
 		{
 		public:
-			JMeterCookieManager(Text::CStringNN name) : JMeterListener(name) { }
+			JMeterCookieManager(Text::CStringNZ name) : JMeterListener(name) { }
 			virtual ~JMeterCookieManager() { }
 
 			virtual AnyType IterationBegin(NN<JMeterIteration> iter) const;

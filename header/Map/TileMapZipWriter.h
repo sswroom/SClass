@@ -21,7 +21,7 @@ namespace Map
 		NN<Text::String> name;
 		UIntOS currLev;
 	public:
-		TileMapZipWriter(Text::CStringNN fileName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds);
+		TileMapZipWriter(Text::CStringNZ fileName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds);
 		virtual ~TileMapZipWriter();
 
 		virtual void BeginLevel(UIntOS level);

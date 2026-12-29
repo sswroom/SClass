@@ -24,7 +24,7 @@ NN<Text::String> UI::GUIFolderDialog::GetFolder() const
 	return Text::String::OrEmpty(this->dirName);
 }
 
-void UI::GUIFolderDialog::SetMessage(Text::CStringNN message)
+void UI::GUIFolderDialog::SetMessage(Text::CStringNZ message)
 {
 	OPTSTR_DEL(this->message);
 	this->message = Text::String::New(message);

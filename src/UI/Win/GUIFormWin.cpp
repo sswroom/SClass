@@ -514,7 +514,7 @@ UI::GUIForm::GUIForm(NN<UI::GUICore> ui, Optional<ControlHandle> hWnd) : UI::GUI
 	this->fs = false;
 }
 
-Optional<UI::GUIForm> UI::GUIForm::FindForm(NN<UI::GUICore> ui, Text::CStringNN formName)
+Optional<UI::GUIForm> UI::GUIForm::FindForm(NN<UI::GUICore> ui, Text::CStringZ formName)
 {
 	HWND hWnd;
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(formName.v);
@@ -763,7 +763,7 @@ void UI::GUIForm::Close()
 	DestroyWindow((HWND)hwnd.OrNull());
 }
 
-void UI::GUIForm::SetText(Text::CStringNN text)
+void UI::GUIForm::SetText(Text::CStringZ text)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(text.v);
 	SetWindowTextW((HWND)this->hwnd.OrNull(), wptr.Ptr());
@@ -872,7 +872,7 @@ Bool UI::GUIForm::IsChildVisible()
 	return true;
 }
 
-Text::CStringNN UI::GUIForm::GetObjectClass() const
+Text::CStringZ UI::GUIForm::GetObjectClass() const
 {
 	return CSTR("WinForm");
 }

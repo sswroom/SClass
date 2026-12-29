@@ -56,7 +56,7 @@ namespace Crypto
 			UnsafeArrayOpt<UTF8Char> GetResult(UnsafeArray<UTF8Char> resultBuff);
 			Bool Start(UnsafeArray<const UTF8Char> hashStr, UIntOS hashLen, UIntOS minLeng, UIntOS maxLeng);
 
-			static Text::CStringNN CharLimitGetName(CharLimit charLimit);
+			static Text::CStringZ CharLimitGetName(CharLimit charLimit);
 		};
 	}
 }

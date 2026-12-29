@@ -22,7 +22,7 @@ void __stdcall Media::Playlist::FreeEntry(NN<PlaylistEntry> ent)
 	MemFreeNN(ent);
 }
 
-Media::Playlist::Playlist(Text::CStringNN sourceName, NN<Parser::ParserList> parsers) : IO::ParsedObject(sourceName)
+Media::Playlist::Playlist(Text::CStringNZ sourceName, NN<Parser::ParserList> parsers) : IO::ParsedObject(sourceName)
 {
 	this->parsers = parsers;
 	this->player = nullptr;
@@ -48,7 +48,7 @@ IO::ParserType Media::Playlist::GetParserType() const
 	return IO::ParserType::Playlist;
 }
 
-Bool Media::Playlist::AddFile(Text::CStringNN fileName)
+Bool Media::Playlist::AddFile(Text::CStringNZ fileName)
 {
 	NN<Media::MediaFile> file;
 	{

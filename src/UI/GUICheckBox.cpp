@@ -9,7 +9,7 @@ UI::GUICheckBox::~GUICheckBox()
 {
 }
 
-Text::CStringNN UI::GUICheckBox::GetObjectClass() const
+Text::CStringZ UI::GUICheckBox::GetObjectClass() const
 {
 	return CSTR("CheckBox");
 }

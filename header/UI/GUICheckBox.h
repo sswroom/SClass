@@ -18,7 +18,7 @@ namespace UI
 		GUICheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUICheckBox();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		void EventCheckedChange(Bool newState);
 		void HandleCheckedChange(CheckedChangeHandler hdlr, AnyType obj);
 

@@ -15,7 +15,7 @@ namespace UI
 			WinLabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText);
 			virtual ~WinLabel();
 
-			virtual void SetText(Text::CStringNN text);
+			virtual void SetText(Text::CStringZ text);
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 			virtual Bool HasTextColor();
 			virtual UInt32 GetTextColor();

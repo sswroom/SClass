@@ -39,7 +39,7 @@ namespace SSWR
 		private:
 			typedef struct
 			{
-				Text::CStringNN fileName;
+				Text::CStringZ fileName;
 				NN<Text::String> filePath;
 				NN<Text::String> cacheFile;
 				ImageSetting setting;
@@ -105,12 +105,12 @@ namespace SSWR
 			void ThreadCancelTasks();
 			void EndFolder();
 			Bool GetCameraName(NN<Text::StringBuilderUTF8> sb, NN<Media::EXIFData> exif);
-			UnsafeArrayOpt<Double> GetCameraGamma(Text::CStringNN cameraName, OutParam<UInt32> gammaCnt);
+			UnsafeArrayOpt<Double> GetCameraGamma(Text::CStringNZ cameraName, OutParam<UInt32> gammaCnt);
 		public:
 			AVIRImageControl(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, NN<SSWR::AVIRead::AVIRCore> core, NN<UI::GUIForm> frm, NN<Media::ColorManagerSess> colorSess);
 			virtual ~AVIRImageControl();
 
-			virtual Text::CStringNN GetObjectClass() const;
+			virtual Text::CStringZ GetObjectClass() const;
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 
 			virtual void YUVParamChanged(NN<const Media::ColorHandler::YUVPARAM> yuvParam);
@@ -127,8 +127,8 @@ namespace SSWR
 			Bool SaveSetting();
 			void SetDispImageHandler(DispImageChanged hdlr, AnyType userObj);
 			void SetProgressHandler(ProgressUpdated hdlr, AnyType userObj);
-			Optional<Media::StaticImage> LoadImage(Text::CStringNN fileName);
-			Optional<Media::StaticImage> LoadOriImage(Text::CStringNN fileName);
+			Optional<Media::StaticImage> LoadImage(Text::CStringNZ fileName);
+			Optional<Media::StaticImage> LoadOriImage(Text::CStringNZ fileName);
 			void ApplySetting(NN<Media::StaticImage> srcImg, NN<Media::StaticImage> destImg, NN<ImageSetting> setting);
 			void UpdateImgPreview(NN<ImageStatus> img);
 			void UpdateImgSetting(NN<ImageSetting> setting);

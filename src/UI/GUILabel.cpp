@@ -9,7 +9,7 @@ UI::GUILabel::~GUILabel()
 {
 }
 
-Text::CStringNN UI::GUILabel::GetObjectClass() const
+Text::CStringZ UI::GUILabel::GetObjectClass() const
 {
 	return CSTR("Label");
 }

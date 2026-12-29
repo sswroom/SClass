@@ -5,7 +5,7 @@
 #include "Map/OSM/OSMTileMap.h"
 #include "Sync/MutexUsage.h"
 
-Map::TileMapOruxWriter::TileMapOruxWriter(Text::CStringNN fileName, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds)
+Map::TileMapOruxWriter::TileMapOruxWriter(Text::CStringNZ fileName, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

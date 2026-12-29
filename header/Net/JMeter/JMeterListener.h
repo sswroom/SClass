@@ -11,7 +11,7 @@ namespace Net
 		class JMeterListener : public JMeterElement
 		{
 		public:
-			JMeterListener(Text::CStringNN name) : JMeterElement(name) { }
+			JMeterListener(Text::CStringNZ name) : JMeterElement(name) { }
 			virtual ~JMeterListener() { }
 
 			virtual AnyType IterationBegin(NN<JMeterIteration> iter) const = 0;

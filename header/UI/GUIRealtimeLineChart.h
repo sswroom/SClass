@@ -31,12 +31,12 @@ namespace UI
 		GUIRealtimeLineChart(NN<GUICore> ui, NN<UI::GUIClientControl> parent, NN<Media::DrawEngine> eng, UIntOS lineCnt, UIntOS sampleCnt);
 		virtual ~GUIRealtimeLineChart();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 
 		void AddSample(Double *samples);
 		void SetLineColor(UIntOS lineId, UInt32 lineColor);
-		void SetUnit(Text::CStringNN unit);
+		void SetUnit(Text::CStringNZ unit);
 		void SetBGColor(UInt32 lineColor);
 		void SetFontColor(UInt32 fontColor);
 		void ClearChart();

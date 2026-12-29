@@ -12,7 +12,7 @@ namespace Net
 			NN<Text::String> name;
 
 		public:
-			JMeterElement(Text::CStringNN name) { this->name = Text::String::New(name); }
+			JMeterElement(Text::CStringNZ name) { this->name = Text::String::New(name); }
 			virtual ~JMeterElement() { this->name->Release(); }
 		};
 	}

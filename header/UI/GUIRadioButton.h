@@ -17,7 +17,7 @@ namespace UI
 		GUIRadioButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUIRadioButton();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		void EventSelectedChange(Bool newState);
 		void HandleSelectedChange(SelectedChangeHandler hdlr, AnyType userObj);
 

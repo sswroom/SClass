@@ -6,7 +6,7 @@ SSWR::AVIRead::MIMEViewer::AVIRUnknownViewer::AVIRUnknownViewer(NN<SSWR::AVIRead
 	this->obj = obj;
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("Unsupported MIME type: "));
-	Text::CStringNN contType = obj->GetContentType();
+	Text::CStringZ contType = obj->GetContentType();
 	sb.AppendC(contType.v, contType.leng);
 
 	this->lblMessage = ui->NewLabel(ctrl, sb.ToCString());

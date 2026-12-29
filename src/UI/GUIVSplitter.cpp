@@ -10,7 +10,7 @@ UI::GUIVSplitter::~GUIVSplitter()
 {
 }
 
-Text::CStringNN UI::GUIVSplitter::GetObjectClass() const
+Text::CStringZ UI::GUIVSplitter::GetObjectClass() const
 {
 	return CSTR("VSplitter");
 }

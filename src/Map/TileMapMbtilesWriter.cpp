@@ -5,7 +5,7 @@
 #include "Sync/MutexUsage.h"
 #include "Text/StringBuilderUTF8.h"
 
-Map::TileMapMbtilesWriter::TileMapMbtilesWriter(Text::CStringNN fileName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds)
+Map::TileMapMbtilesWriter::TileMapMbtilesWriter(Text::CStringNZ fileName, Map::TileMap::TileFormat format, UIntOS minLev, UIntOS maxLev, Math::RectAreaDbl bounds)
 {
 	NEW_CLASSNN(this->db, DB::SQLiteFile(fileName));
 	this->sess = nullptr;
@@ -80,7 +80,7 @@ Map::TileMapMbtilesWriter::~TileMapMbtilesWriter()
 	this->db.Delete();
 }
 
-void Map::TileMapMbtilesWriter::AddMetadata(Text::CStringNN key, Text::CStringNN value)
+void Map::TileMapMbtilesWriter::AddMetadata(Text::CStringNZ key, Text::CStringNZ value)
 {
 	DB::SQLBuilder sql(this->db->GetSQLType(), this->db->IsAxisAware(), this->db->GetTzQhr());
 	sql.AppendCmdC(CSTR("INSERT INTO metadata (name, value) VALUES ("));

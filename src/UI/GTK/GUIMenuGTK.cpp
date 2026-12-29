@@ -463,7 +463,7 @@ UI::GUIMenu::~GUIMenu()
 	}
 }
 
-UIntOS UI::GUIMenu::AddItem(Text::CStringNN name, UInt16 cmdId, KeyModifier keyModifier, UI::GUIControl::GUIKey shortcutKey)
+UIntOS UI::GUIMenu::AddItem(Text::CStringZ name, UInt16 cmdId, KeyModifier keyModifier, UI::GUIControl::GUIKey shortcutKey)
 {
 	UIntOS id = this->itemCnt++;
 	Char buff[128];
@@ -521,7 +521,7 @@ void UI::GUIMenu::AddSeperator()
 	gtk_widget_show(menuItem);
 }
 
-NN<UI::GUIMenu> UI::GUIMenu::AddSubMenu(Text::CStringNN name)
+NN<UI::GUIMenu> UI::GUIMenu::AddSubMenu(Text::CStringZ name)
 {
 	NN<UI::GUIMenu> subMenu;
 	NEW_CLASSNN(subMenu, UI::GUIMenu(true));

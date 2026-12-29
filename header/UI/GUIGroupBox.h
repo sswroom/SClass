@@ -14,7 +14,7 @@ namespace UI
 		virtual Math::Size2DDbl GetClientSize() = 0;
 
 		virtual Bool IsChildVisible();
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 		virtual void OnSizeChanged(Bool updateScn);
 	};

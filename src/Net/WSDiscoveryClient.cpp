@@ -46,7 +46,7 @@ void Net::WSDiscoveryClient::SetPacketHandler(Net::UDPServer::UDPPacketHdlr hdlr
 	this->packetHdlr = Data::CallbackStorage<Net::UDPServer::UDPPacketHdlr>(hdlr, userData);
 }
 
-Bool Net::WSDiscoveryClient::Probe(Text::CStringNN type, Text::CStringNN ns, Text::CStringNN nsName) const
+Bool Net::WSDiscoveryClient::Probe(Text::CStringNZ type, Text::CStringNZ ns, Text::CStringNZ nsName) const
 {
 	NN<Text::String> s;
 	Data::UUID uuid;

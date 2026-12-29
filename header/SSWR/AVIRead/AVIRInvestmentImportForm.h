@@ -40,7 +40,7 @@ namespace SSWR
 			static void __stdcall OnCancelClicked(AnyType userObj);
 			static void __stdcall OnFile(AnyType userObj, Data::DataArray<NN<Text::String>> files);
 		
-			void LoadFile(Text::CStringNN fileName);
+			void LoadFile(Text::CStringNZ fileName);
 		public:
 			AVIRInvestmentImportForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Bool invert);
 			virtual ~AVIRInvestmentImportForm();

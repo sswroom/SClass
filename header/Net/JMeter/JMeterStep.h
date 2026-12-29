@@ -17,7 +17,7 @@ namespace Net
 		class JMeterStep : public JMeterElement
 		{
 		public:
-			JMeterStep(Text::CStringNN name) : JMeterElement(name) { }
+			JMeterStep(Text::CStringNZ name) : JMeterElement(name) { }
 			virtual ~JMeterStep() { }
 
 			virtual Bool Step(NN<JMeterIteration> iter, NN<JMeterResult> result) const = 0;

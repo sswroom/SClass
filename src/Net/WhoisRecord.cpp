@@ -63,8 +63,8 @@ void Net::WhoisRecord::AddItem(UnsafeArray<const UTF8Char> item, UIntOS itemLen)
 			else
 			{
 				sptr[i] = 0;
-				this->startIP = Net::SocketUtil::GetIPAddr(Text::CStringNN(sptr, i));
-				this->endIP = Net::SocketUtil::GetIPAddr(Text::CStringNN(&sptr[i + 3], sb.GetLength() - i - 3));
+				this->startIP = Net::SocketUtil::GetIPAddr(Text::CStringNZ(sptr, i));
+				this->endIP = Net::SocketUtil::GetIPAddr(Text::CStringNZ(&sptr[i + 3], sb.GetLength() - i - 3));
 			}
 		}
 		else if (Text::StrStartsWithICaseC(item, itemLen, UTF8STRC("NetRange:")))
@@ -98,8 +98,8 @@ void Net::WhoisRecord::AddItem(UnsafeArray<const UTF8Char> item, UIntOS itemLen)
 			else
 			{
 				sptr[i] = 0;
-				this->startIP = Net::SocketUtil::GetIPAddr(Text::CStringNN(sptr, i));
-				this->endIP = Net::SocketUtil::GetIPAddr(Text::CStringNN(&sptr[i + 3], sb.GetLength() - i - 3));
+				this->startIP = Net::SocketUtil::GetIPAddr(Text::CStringNZ(sptr, i));
+				this->endIP = Net::SocketUtil::GetIPAddr(Text::CStringNZ(&sptr[i + 3], sb.GetLength() - i - 3));
 			}
 		}
 	}

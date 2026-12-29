@@ -300,7 +300,7 @@ Optional<IO::ConfigFile> IO::YAMLParser::ParseStream(NN<IO::Stream> stm)
 	return cfg;
 }
 
-Optional<IO::ConfigFile> IO::YAMLParser::ParseFile(Text::CStringNN fileName)
+Optional<IO::ConfigFile> IO::YAMLParser::ParseFile(Text::CStringNZ fileName)
 {
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())

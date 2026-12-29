@@ -113,7 +113,7 @@ void __stdcall SSWR::AVIRead::AVIRBluetoothLEForm::OnLEScanItem(AnyType userObj,
 	NN<BTDevice> dev;
 	Sync::MutexUsage mutUsage(me->devMut);
 	NN<Text::String> devName;
-	Text::CStringNN scanName;
+	Text::CStringZ scanName;
 	if (me->devMap.Get(mac).SetTo(dev))
 	{
 		dev->rssi = rssi;

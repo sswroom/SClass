@@ -68,6 +68,7 @@ test:
 @TestIFCParser
 @TestSQLParser
 @TestOrganWebPhoto
+@TestCSVTableWriter
 @TestPathW
 @TestJSONParse
 @TestJSONBuilder
@@ -1309,6 +1310,9 @@ TestSQLParser:
 TestOrganWebPhoto:
 @TestOrganWebPhoto.o
 @ConsoleStartup.o
+TestCSVTableWriter:
+@TestCSVTableWriter.o
+@ConsoleStartup.o
 TestPathW:
 @TestPathW.o
 @ConsoleStartup.o
@@ -1789,6 +1793,7 @@ TestIFCParser.o: ../../main/Test/Parser/TestIFCParser.cpp
 TestOSGBParser.o: ../../main/Test/Parser/TestOSGBParser.cpp
 TestSQLParser.o: ../../main/Test/Parser/TestSQLParser.cpp
 TestOrganWebPhoto.o: ../../main/Test/SSWR/TestOrganWebPhoto.cpp
+TestCSVTableWriter.o: ../../main/Test/IO/TestCSVTableWriter.cpp
 TestPathW.o: ../../main/Test/IO/TestPathW.cpp
 TestMyString.o: ../../main/Test/Text/TestMyString.cpp
 TestStrToUInt32Speed.o: ../../main/Test/Text/TestStrToUInt32Speed.cpp

@@ -38,7 +38,7 @@ Bool UI::GUITabPage::IsFormFocused()
 	return this->ctrl->IsFormFocused();
 }
 
-Text::CStringNN UI::GUITabPage::GetObjectClass() const
+Text::CStringZ UI::GUITabPage::GetObjectClass() const
 {
 	return CSTR("TabPage");
 }

@@ -66,7 +66,7 @@ UI::Win::WinButton::~WinButton()
 #endif
 }
 
-void UI::Win::WinButton::SetText(Text::CStringNN text)
+void UI::Win::WinButton::SetText(Text::CStringZ text)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(text.v);
 	SetWindowTextW((HWND)this->hwnd.OrNull(), wptr.Ptr());

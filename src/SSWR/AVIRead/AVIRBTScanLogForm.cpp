@@ -116,7 +116,7 @@ void SSWR::AVIRead::AVIRBTScanLogForm::LogUIUpdate()
 	logList.AddAll(this->btLog->GetRandomList());
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	UInt8 mac[8];
 	NN<Text::String> s;
 	UIntOS i;

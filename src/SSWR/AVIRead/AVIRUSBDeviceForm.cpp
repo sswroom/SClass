@@ -35,7 +35,7 @@ void __stdcall SSWR::AVIRead::AVIRUSBDeviceForm::OnDevicesSelChg(AnyType userObj
 		if (IO::DeviceDB::GetUSBInfo(usb->GetVendorId(), usb->GetProductId(), usb->GetRevision()).SetTo(dev))
 		{
 			me->txtDBName->SetText({(const UTF8Char*)dev->productName, Text::StrCharCntCh(dev->productName)});
-			Text::CStringNN vendorName = IO::DeviceDB::GetUSBVendorName(dev->vendorId);
+			Text::CStringZ vendorName = IO::DeviceDB::GetUSBVendorName(dev->vendorId);
 			me->txtVendorName->SetText(vendorName);
 		}
 		else

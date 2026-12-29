@@ -372,7 +372,7 @@ void SSWR::AVIRead::AVIRCoreWin::SaveData(NN<UI::GUIForm> ownerForm, NN<IO::Pars
 			k = 0;
 			while (fileExp->GetOutputName(k, sbuff1, sbuff2))
 			{
-				sfd->AddFilter(Text::CStringNN::FromPtr(sbuff2), Text::CStringNN::FromPtr(sbuff1));
+				sfd->AddFilter(Text::CStringZ::FromPtr(sbuff2), Text::CStringZ::FromPtr(sbuff1));
 				exp2.Add(fileExp);
 				k++;
 			}

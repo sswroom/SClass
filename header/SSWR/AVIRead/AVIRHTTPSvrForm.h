@@ -145,8 +145,8 @@ namespace SSWR
 			virtual void OnMonitorChanged();
 
 			void SetPort(Int32 port);
-			void SetDocPath(Text::CStringNN docPath);
-			void SetLogPath(Text::CStringNN logPath);
+			void SetDocPath(Text::CStringZ docPath);
+			void SetLogPath(Text::CStringZ logPath);
 			void SetBrowseDir(Bool browseDir);
 			void SetAllowProxy(Bool allowProxy);
 			void StartListen();

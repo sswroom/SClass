@@ -85,7 +85,7 @@ void __stdcall SSWR::AVIRead::AVIRDNSClientForm::OnAnswerSelChg(AnyType userObj)
 	Net::DNSClient::RequestAnswer *ans = (Net::DNSClient::RequestAnswer*)me->lbAnswer->GetSelectedItem().p;
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	NN<Text::String> s;
 	if (ans)
 	{

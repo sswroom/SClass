@@ -36,12 +36,12 @@ void __stdcall SSWR::AVIRead::AVIRJavaSpringForm::OnControllerSaveClicked(AnyTyp
 		{
 			Bool isMD = dlg->GetFileName()->EndsWithICase(UTF8STRC(".md")) ||
 				(!dlg->GetFileName()->EndsWithICase(UTF8STRC(".csv")) && dlg->GetFilterIndex() == 1);
-			Text::CStringNN columns[5] = {CSTR("Path"), CSTR("Request Method"), CSTR("Return Type"), CSTR("Source File"), CSTR("Declaration Name")};
+			Text::CStringNZ columns[5] = {CSTR("Path"), CSTR("Request Method"), CSTR("Return Type"), CSTR("Source File"), CSTR("Declaration Name")};
 			UnsafeArrayOpt<const UTF8Char> csvArr[5];
 			Text::StringBuilderUTF8 sb;
 			Text::Builder::MDTableBuilder md(sb);
 			if (isMD)
-				md.AppendHeader(Data::DataArray<Text::CStringNN>(columns, 5));
+				md.AppendHeader(Data::DataArray<Text::CStringNZ>(columns, 5));
 			else
 				sb.AppendC(UTF8STRC("Path,Request Method,Return Type,Source File,Declaration Name\r\n"));
 			UIntOS i = 0;
@@ -56,7 +56,7 @@ void __stdcall SSWR::AVIRead::AVIRJavaSpringForm::OnControllerSaveClicked(AnyTyp
 				columns[4] = req->declName->ToCString();
 				if (isMD)
 				{
-					md.AppendRow(Data::DataArray<Text::CStringNN>(columns, 5));
+					md.AppendRow(Data::DataArray<Text::CStringNZ>(columns, 5));
 				}
 				else
 				{
@@ -179,7 +179,7 @@ Optional<IO::ConfigFile> SSWR::AVIRead::AVIRJavaSpringForm::OpenManifest(NN<IO::
 	return nullptr;
 }
 
-Bool SSWR::AVIRead::AVIRJavaSpringForm::LoadJar(Text::CStringNN fileName, NN<IO::StreamData> fd)
+Bool SSWR::AVIRead::AVIRJavaSpringForm::LoadJar(Text::CStringZ fileName, NN<IO::StreamData> fd)
 {
 	UIntOS index = this->lvLib->AddItem(fileName, 0);
 	NN<IO::PackageFile> pkg;
@@ -230,7 +230,7 @@ Bool SSWR::AVIRead::AVIRJavaSpringForm::LoadJar(Text::CStringNN fileName, NN<IO:
 	return false;
 }
 
-Bool SSWR::AVIRead::AVIRJavaSpringForm::LoadPath(Text::CStringNN path)
+Bool SSWR::AVIRead::AVIRJavaSpringForm::LoadPath(Text::CStringZ path)
 {
 	IO::Path::PathType pt = IO::Path::GetPathType(path);
 	if (pt == IO::Path::PathType::Directory)

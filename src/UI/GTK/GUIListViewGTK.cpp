@@ -199,7 +199,7 @@ Bool UI::GUIListView::AddColumn(NN<Text::String> columnName, Double colWidth)
 	return this->AddColumn(columnName->ToCString(), colWidth);
 }
 
-Bool UI::GUIListView::AddColumn(Text::CStringNN columnName, Double colWidth)
+Bool UI::GUIListView::AddColumn(Text::CStringZ columnName, Double colWidth)
 {
 	NN<ClassData> data = this->clsData;
 	if (data->colCnt <= this->colCnt)
@@ -275,7 +275,7 @@ UIntOS UI::GUIListView::AddItem(NN<Text::String> text, AnyType itemObj)
 	return ret;
 }
 
-UIntOS UI::GUIListView::AddItem(Text::CStringNN text, AnyType itemObj)
+UIntOS UI::GUIListView::AddItem(Text::CStringZ text, AnyType itemObj)
 {
 	NN<ClassData> data = this->clsData;
 	NN<MyRow> row = MemAllocNN(MyRow);
@@ -299,7 +299,7 @@ UIntOS UI::GUIListView::AddItem(UnsafeArray<const WChar> text, AnyType itemObj)
 	return ret;
 }
 
-UIntOS UI::GUIListView::AddItem(Text::CStringNN text, AnyType itemObj, UIntOS imageIndex)
+UIntOS UI::GUIListView::AddItem(Text::CStringZ text, AnyType itemObj, UIntOS imageIndex)
 {
 	NN<ClassData> data = this->clsData;
 	NN<MyRow> row = MemAllocNN(MyRow);
@@ -321,7 +321,7 @@ Bool UI::GUIListView::SetSubItem(UIntOS row, UIntOS col, NN<Text::String> text)
 	return true;
 }
 
-Bool UI::GUIListView::SetSubItem(UIntOS row, UIntOS col, Text::CStringNN text)
+Bool UI::GUIListView::SetSubItem(UIntOS row, UIntOS col, Text::CStringZ text)
 {
 	NN<ClassData> data = this->clsData;
 	NN<MyRow> r;
@@ -375,7 +375,7 @@ UIntOS UI::GUIListView::InsertItem(UIntOS index, NN<Text::String> itemText, AnyT
 	return index;
 }
 
-UIntOS UI::GUIListView::InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::GUIListView::InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj)
 {
 	NN<ClassData> data = this->clsData;
 	NN<MyRow> row = MemAllocNN(MyRow);
@@ -639,7 +639,7 @@ void UI::GUIListView::EndUpdate()
 //	this->SetVisible(true);
 }
 
-Text::CStringNN UI::GUIListView::GetObjectClass() const
+Text::CStringZ UI::GUIListView::GetObjectClass() const
 {
 	return CSTR("ListView");
 }

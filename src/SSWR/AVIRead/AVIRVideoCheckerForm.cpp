@@ -23,7 +23,7 @@ void __stdcall SSWR::AVIRead::AVIRVideoCheckerForm::OnFileHandler(AnyType userOb
 	while (i < nFiles)
 	{
 		j = files[i]->LastIndexOf(IO::Path::PATH_SEPERATOR);
-		Text::CStringNN name = files[i]->ToCString().Substring(j + 1);
+		Text::CStringZ name = files[i]->ToCString().Substring(j + 1);
 		j = me->lvFiles->AddItem(name, 0);
 
 		file = MemAllocNN(FileQueue);

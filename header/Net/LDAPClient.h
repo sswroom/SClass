@@ -76,11 +76,11 @@ namespace Net
 		Bool Bind(Text::CString userDN, Text::CString password);
 		Bool Unbind();
 
-		Bool Search(Text::CStringNN baseObject, ScopeType scope, DerefType derefAliases, UInt32 sizeLimit, UInt32 timeLimit, Bool typesOnly, UnsafeArrayOpt<const UTF8Char> filter, NN<Data::ArrayListNN<SearchResObject>> results);
+		Bool Search(Text::CStringNZ baseObject, ScopeType scope, DerefType derefAliases, UInt32 sizeLimit, UInt32 timeLimit, Bool typesOnly, UnsafeArrayOpt<const UTF8Char> filter, NN<Data::ArrayListNN<SearchResObject>> results);
 
 		static void __stdcall SearchResultsFree(NN<Data::ArrayListNN<SearchResObject>> results);
 		static void __stdcall SearchResObjectFree(NN<SearchResObject> obj);
-		static void SearchResDisplay(Text::CStringNN type, Text::CStringNN value, NN<Text::StringBuilderUTF8> sb);
+		static void SearchResDisplay(Text::CStringNZ type, Text::CStringNZ value, NN<Text::StringBuilderUTF8> sb);
 	};
 }
 #endif

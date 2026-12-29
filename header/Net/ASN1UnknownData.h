@@ -7,7 +7,7 @@ namespace Net
 	class ASN1UnknownData : public Net::ASN1Data
 	{
 	public:
-		ASN1UnknownData(Text::CStringNN sourceName, Data::ByteArrayR buff);
+		ASN1UnknownData(Text::CStringNZ sourceName, Data::ByteArrayR buff);
 		virtual ~ASN1UnknownData();
 
 		virtual ASN1Type GetASN1Type() const;

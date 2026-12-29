@@ -162,7 +162,7 @@ void __stdcall SSWR::AVIRead::AVIRJMeterLogForm::OnExportClicked(AnyType userObj
 	}
 }
 
-void SSWR::AVIRead::AVIRJMeterLogForm::OpenFile(Text::CStringNN fileName)
+void SSWR::AVIRead::AVIRJMeterLogForm::OpenFile(Text::CStringZ fileName)
 {
 	this->log.Delete();
 	NN<IO::JMeterLog> log;

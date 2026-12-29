@@ -51,7 +51,7 @@ namespace SSWR
 			void AddRGBTrans(Media::CS::TransferType rgbType);
 			void AddColorPrimaries(Media::ColorProfile::ColorType colorType);
 			void UpdateColorDisp();
-			Bool OpenICC(Text::CStringNN iccFile);
+			Bool OpenICC(Text::CStringNZ iccFile);
 		public:
 			AVIRConsoleMediaPlayerForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRConsoleMediaPlayerForm();

@@ -56,7 +56,7 @@ namespace SSWR
 			static void __stdcall OnGenerateClicked(AnyType userObj);
 			static void __stdcall OnFileDrop(AnyType userObj, Data::DataArray<NN<Text::String>> files);
 
-			void LoadFile(Text::CStringNN fileName);
+			void LoadFile(Text::CStringNZ fileName);
 			void ClearCACerts();
 		public:
 			AVIRSSLCertKeyForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core, Optional<Net::SSLEngine> ssl, Optional<Crypto::Cert::X509Cert> cert, Optional<Crypto::Cert::X509File> key, NN<Data::ArrayListNN<Crypto::Cert::X509Cert>> caCerts);

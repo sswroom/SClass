@@ -162,7 +162,7 @@ namespace IO
 		NN<Text::String> devName;
 
 	public:
-		CodeScanner(Text::CStringNN devName);
+		CodeScanner(Text::CStringNZ devName);
 		virtual ~CodeScanner();
 
 		NN<Text::String> GetDevName() const;

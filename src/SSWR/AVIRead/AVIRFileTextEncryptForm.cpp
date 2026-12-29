@@ -62,7 +62,7 @@ void __stdcall SSWR::AVIRead::AVIRFileTextEncryptForm::OnConvertClicked(AnyType 
 		if (me->chkDecrypt->IsChecked())
 		{
 			UnsafeArray<UInt8> destBuff = MemAllocArr(UInt8, buffSize << 1);
-			UIntOS destSize = destEnc->DecodeBin(Text::CStringNN(srcBuff.Arr(), buffSize), destBuff);
+			UIntOS destSize = destEnc->DecodeBin(Text::CStringNZ(srcBuff.Arr(), buffSize), destBuff);
 			if (destSize == 0)
 			{
 				me->ui->ShowMsgOK(CSTR("Error in decrypting file"), CSTR("File Text Encrypt"), me);
@@ -93,7 +93,7 @@ void __stdcall SSWR::AVIRead::AVIRFileTextEncryptForm::OnDecryptChange(AnyType u
 		me->GenDestFileName(sb.ToCString(), newState);
 }
 
-void SSWR::AVIRead::AVIRFileTextEncryptForm::GenDestFileName(Text::CStringNN fileName, Bool decrypt)
+void SSWR::AVIRead::AVIRFileTextEncryptForm::GenDestFileName(Text::CStringNZ fileName, Bool decrypt)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(fileName);

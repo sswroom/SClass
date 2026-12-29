@@ -86,7 +86,7 @@ Bool Net::ASN1MIB::ParseObjectOID(NN<ModuleInfo> module, NN<ObjectInfo> obj, NN<
 		{
 			break;
 		}
-		else if ((i = module->objKeys.SortedIndexOfC(Text::CStringNN(csptr - 1, (UIntOS)(csptrEnd - csptr - 1)))) >= 0)
+		else if ((i = module->objKeys.SortedIndexOfC(Text::CStringNZ(csptr - 1, (UIntOS)(csptrEnd - csptr - 1)))) >= 0)
 		{
 			NN<ObjectInfo> refObj = module->objValues.GetItemNoCheck((UIntOS)i);
 			if (!refObj->parsed)
@@ -1686,7 +1686,7 @@ Bool Net::ASN1MIB::ApplyImports(NN<Text::StringBuilderUTF8> errMessage)
 	return true;
 }
 
-Bool Net::ASN1MIB::LoadFileInner(Text::CStringNN fileName, NN<Text::StringBuilderUTF8> errMessage, Bool postApply)
+Bool Net::ASN1MIB::LoadFileInner(Text::CStringZ fileName, NN<Text::StringBuilderUTF8> errMessage, Bool postApply)
 {
 	Text::StringBuilderUTF8 sbFileName;
 	NN<ModuleInfo> module;
@@ -1921,7 +1921,7 @@ Bool Net::ASN1MIB::IsType(UnsafeArray<const UTF8Char> s)
 	return true;
 }
 
-Bool Net::ASN1MIB::IsKnownType(Text::CStringNN s)
+Bool Net::ASN1MIB::IsKnownType(Text::CStringNZ s)
 {
 	if (s.Equals(UTF8STRC("OCTET STRING")) ||
 		s.Equals(UTF8STRC("END")) ||
@@ -1933,7 +1933,7 @@ Bool Net::ASN1MIB::IsKnownType(Text::CStringNN s)
 	return false;
 }
 
-Bool Net::ASN1MIB::IsUnknownType(Text::CStringNN s)
+Bool Net::ASN1MIB::IsUnknownType(Text::CStringZ s)
 {
 	return IsType(s.v) && !IsKnownType(s);
 }
@@ -2022,7 +2022,7 @@ NN<Net::ASN1MIB::ModuleInfo> Net::ASN1MIB::GetGlobalModule()
 	return this->globalModule;	
 }
 
-Optional<Net::ASN1MIB::ModuleInfo> Net::ASN1MIB::GetModuleByFileName(Text::CStringNN fileName)
+Optional<Net::ASN1MIB::ModuleInfo> Net::ASN1MIB::GetModuleByFileName(Text::CStringNZ fileName)
 {
 	NN<ModuleInfo> module;
 	UIntOS i = this->moduleMap.GetCount();
@@ -2074,7 +2074,7 @@ void Net::ASN1MIB::UnloadAll()
 	this->globalModule.objValues.Clear();
 }
 
-Bool Net::ASN1MIB::LoadFile(Text::CStringNN fileName, NN<Text::StringBuilderUTF8> errMessage)
+Bool Net::ASN1MIB::LoadFile(Text::CStringZ fileName, NN<Text::StringBuilderUTF8> errMessage)
 {
 	return LoadFileInner(fileName, errMessage, true);
 }

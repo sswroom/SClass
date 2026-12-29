@@ -443,7 +443,7 @@ UI::GUIMenu::~GUIMenu()
 	DestroyMenu((HMENU)this->hMenu);
 }
 
-UIntOS UI::GUIMenu::AddItem(Text::CStringNN name, UInt16 cmdId, KeyModifier keyModifier, UI::GUIControl::GUIKey shortcutKey)
+UIntOS UI::GUIMenu::AddItem(Text::CStringZ name, UInt16 cmdId, KeyModifier keyModifier, UI::GUIControl::GUIKey shortcutKey)
 {
 	UIntOS id = this->itemCnt++;
 	if (shortcutKey)
@@ -477,7 +477,7 @@ void UI::GUIMenu::AddSeperator()
 	AppendMenuW((HMENU)this->hMenu, MF_SEPARATOR, id, 0);
 }
 
-NN<UI::GUIMenu> UI::GUIMenu::AddSubMenu(Text::CStringNN name)
+NN<UI::GUIMenu> UI::GUIMenu::AddSubMenu(Text::CStringZ name)
 {
 	NN<UI::GUIMenu> subMenu;
 	NEW_CLASSNN(subMenu, UI::GUIMenu(true));

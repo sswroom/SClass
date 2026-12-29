@@ -57,7 +57,7 @@ void UtilUI::TextSearchForm::OnMonitorChanged()
 	this->SetDPI(this->monMgr->GetMonitorHDPI(this->GetHMonitor()), this->monMgr->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-void UtilUI::TextSearchForm::SetSearchText(Text::CStringNN txt)
+void UtilUI::TextSearchForm::SetSearchText(Text::CStringZ txt)
 {
 	this->txtSearch->SetText(txt);
 }

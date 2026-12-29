@@ -308,7 +308,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 		sptr = Text::StrHexBytes(sbuff, u8buff, charCnt, ' ');
 		this->txtUTF8Code->SetText(CSTRZP(sbuff, sptr));
 		u8buff[charCnt] = 0;
-		this->txtCurrChar->SetText(Text::CStringNN(u8buff, charCnt));
+		this->txtCurrChar->SetText(Text::CStringZ(u8buff, charCnt));
 		charCnt = (UIntOS)(Text::StrWriteChar(u16buff, (UTF32Char)charCode) - u16buff);
 		sptr = sbuff;
 		i = 0;
@@ -322,7 +322,7 @@ void SSWR::AVIRead::AVIRChineseForm::UpdateChar(UInt32 charCode)
 		NN<Text::Unicode::Block> blk;
 		if (Text::Unicode::GetBlock(charCode).SetTo(blk))
 		{
-			this->txtBlockName->SetText(Text::CStringNN(blk->name, blk->nameLen));
+			this->txtBlockName->SetText(Text::CStringZ(blk->name, blk->nameLen));
 			sptr = sbuff;
 			sptr = Text::StrHexVal32V(sptr, blk->beginCode);
 			*sptr++ = '-';
@@ -544,7 +544,7 @@ SSWR::AVIRead::AVIRChineseForm::AVIRChineseForm(Optional<UI::GUIClientControl> p
 	{
 		if (Text::Unicode::GetBlockByIndex(i).SetTo(blk))
 		{
-			this->cboCharBlock->AddItem(Text::CStringNN(blk->name, blk->nameLen), blk);
+			this->cboCharBlock->AddItem(Text::CStringZ(blk->name, blk->nameLen), blk);
 		}
 		i++;
 	}

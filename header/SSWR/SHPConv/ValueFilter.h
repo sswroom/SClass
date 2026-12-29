@@ -14,7 +14,7 @@ namespace SSWR
 			Int32 compareType;
 
 		public:
-			ValueFilter(UIntOS colIndex, Text::CStringNN val, Int32 compareType);
+			ValueFilter(UIntOS colIndex, Text::CStringNZ val, Int32 compareType);
 			virtual ~ValueFilter();
 
 			virtual Bool IsValid(Double left, Double top, Double right, Double bottom, NN<DB::DBReader> dbf) const;

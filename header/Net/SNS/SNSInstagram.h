@@ -22,7 +22,7 @@ namespace Net
 			Data::FastStringMapNN<SNSItem> itemMap;
 
 		public:
-			SNSInstagram(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent, Text::CStringNN channelId);
+			SNSInstagram(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Optional<Text::String> userAgent, Text::CStringNZ channelId);
 			virtual ~SNSInstagram();
 
 			virtual Bool IsError();

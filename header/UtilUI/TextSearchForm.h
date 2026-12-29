@@ -28,7 +28,7 @@ namespace UtilUI
 		virtual void OnShow();
 		virtual void OnMonitorChanged();
 
-		void SetSearchText(Text::CStringNN txt);
+		void SetSearchText(Text::CStringZ txt);
 	};
 }
 #endif

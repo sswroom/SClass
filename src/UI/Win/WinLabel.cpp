@@ -23,7 +23,7 @@ UI::Win::WinLabel::~WinLabel()
 {
 }
 
-void UI::Win::WinLabel::SetText(Text::CStringNN text)
+void UI::Win::WinLabel::SetText(Text::CStringZ text)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(text.v);
 	SetWindowTextW((HWND)this->hwnd.OrNull(), wptr.Ptr());

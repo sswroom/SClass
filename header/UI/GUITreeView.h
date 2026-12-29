@@ -26,7 +26,7 @@ namespace UI
 
 		public:
 			TreeItem(AnyType itemObj, NN<Text::String> txt);
-			TreeItem(AnyType itemObj, Text::CStringNN txt);
+			TreeItem(AnyType itemObj, Text::CStringNZ txt);
 			~TreeItem();
 
 			void AddChild(NN<TreeItem> child);
@@ -35,7 +35,7 @@ namespace UI
 			AnyType GetItemObj();
 			void SetHItem(AnyType hTreeItem);
 			AnyType GetHItem();
-			void SetText(Text::CStringNN txt);
+			void SetText(Text::CStringZ txt);
 			NN<Text::String> GetText() const;
 			UIntOS GetChildCount();
 			Optional<TreeItem> GetChild(UIntOS index);
@@ -73,7 +73,7 @@ namespace UI
 		virtual UI::EventState EventKeyDown(UI::GUIControl::GUIKey key, Bool ctrlDown);
 
 		Optional<TreeItem> InsertItem(Optional<TreeItem> parent, Optional<TreeItem> insertAfter, NN<Text::String> itemText, AnyType itemObj);
-		Optional<TreeItem> InsertItem(Optional<TreeItem> parent, Optional<TreeItem> insertAfter, Text::CStringNN itemText, AnyType itemObj);
+		Optional<TreeItem> InsertItem(Optional<TreeItem> parent, Optional<TreeItem> insertAfter, Text::CStringZ itemText, AnyType itemObj);
 		AnyType RemoveItem(NN<TreeItem> item);
 		void ClearItems();
 		UIntOS GetRootCount();
@@ -91,7 +91,7 @@ namespace UI
 		Optional<UI::GUITreeView::TreeItem> GetHighlightItem();
 		void BeginEdit(NN<TreeItem> item);
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 
 		virtual void HandleSelectionChange(UI::UIEvent hdlr, AnyType userObj);

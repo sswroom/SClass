@@ -155,7 +155,7 @@ UI::GUIRealtimeLineChart::~GUIRealtimeLineChart()
 	MemFree(this->lineColor);
 }
 
-Text::CStringNN UI::GUIRealtimeLineChart::GetObjectClass() const
+Text::CStringZ UI::GUIRealtimeLineChart::GetObjectClass() const
 {
 	return CSTR("RealtimeLineChart");
 }
@@ -195,7 +195,7 @@ void UI::GUIRealtimeLineChart::SetLineColor(UIntOS lineId, UInt32 lineColor)
 	}
 }
 
-void UI::GUIRealtimeLineChart::SetUnit(Text::CStringNN unit)
+void UI::GUIRealtimeLineChart::SetUnit(Text::CStringNZ unit)
 {
 	SDEL_TEXT(this->unit);
 	if (unit.leng != 0)

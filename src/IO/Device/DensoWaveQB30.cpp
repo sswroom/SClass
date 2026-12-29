@@ -56,7 +56,7 @@ void __stdcall IO::Device::DensoWaveQB30::RecvThread(NN<Sync::Thread> thread)
 							Text::StrConcatC(sbuff, me->recvBuff, i);
 							if (me->scanHdlr)
 							{
-								me->scanHdlr(me->scanHdlrObj, Text::CStringNN(sbuff, i));
+								me->scanHdlr(me->scanHdlrObj, Text::CStringNZ(sbuff, i));
 							}
 							me->stm->Write(CSTR("READOFF\r").ToByteArray());
 							Sync::SimpleThread::Sleep(me->scanDelay);

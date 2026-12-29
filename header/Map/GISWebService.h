@@ -15,7 +15,7 @@ namespace Map
 
 		virtual ~GISWebService() {};
 
-		virtual Bool ResponseException(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN exceptionCode, Text::CStringNN locator, Text::CStringNN exceptionText) = 0;
+		virtual Bool ResponseException(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ exceptionCode, Text::CStringNZ locator, Text::CStringNZ exceptionText) = 0;
 		virtual void AddRespHeaders(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp) = 0;
 	};
 }

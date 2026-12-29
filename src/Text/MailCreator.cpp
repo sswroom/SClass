@@ -12,7 +12,7 @@
 #include "Text/MIMEObj/TextMIMEObj.h"
 #include "Text/MIMEObj/UnknownMIMEObj.h"
 
-void Text::MailCreator::AppendStr(NN<Text::StringBuilderUTF8> sbc, Text::CStringNN s)
+void Text::MailCreator::AppendStr(NN<Text::StringBuilderUTF8> sbc, Text::CStringZ s)
 {
 	UnsafeArray<const UTF8Char> sptr;
 	UTF8Char c;
@@ -84,7 +84,7 @@ void Text::MailCreator::AppendStr(NN<Text::StringBuilderUTF8> sbc, const WChar *
 	}
 }
 
-Optional<Text::MIMEObject> Text::MailCreator::ParseContentHTML(UnsafeArray<const UInt8> buff, UIntOS buffSize, UInt32 codePage, Text::CStringNN htmlPath)
+Optional<Text::MIMEObject> Text::MailCreator::ParseContentHTML(UnsafeArray<const UInt8> buff, UIntOS buffSize, UInt32 codePage, Text::CStringNZ htmlPath)
 {
 	UIntOS j;
 	UIntOS endOfst = buffSize - 6;
@@ -262,8 +262,8 @@ void Text::MailCreator::SetFrom(const WChar *name, const WChar *address)
 
 void Text::MailCreator::SetFrom(Text::CString name, Text::CString address)
 {
-	Text::CStringNN nnname;
-	Text::CStringNN nnaddress;
+	Text::CStringZ nnname;
+	Text::CStringZ nnaddress;
 	if (!address.SetTo(nnaddress) || nnaddress.leng == 0)
 	{
 		OPTSTR_DEL(this->from);
@@ -414,7 +414,7 @@ void Text::MailCreator::SetSubject(NN<Text::String> subj)
 	this->subject = Text::String::New(sb.ToString(), sb.GetLength());
 }
 
-void Text::MailCreator::SetContentHTML(const WChar *content, Text::CStringNN htmlPath)
+void Text::MailCreator::SetContentHTML(const WChar *content, Text::CStringNZ htmlPath)
 {
 	NN<Text::MIMEObject> obj;
 	UIntOS strLen = Text::StrCharCnt(content);
@@ -429,7 +429,7 @@ void Text::MailCreator::SetContentHTML(const WChar *content, Text::CStringNN htm
 	MemFreeArr(buff);
 }
 
-void Text::MailCreator::SetContentHTML(NN<Text::String> content, Text::CStringNN htmlPath)
+void Text::MailCreator::SetContentHTML(NN<Text::String> content, Text::CStringNZ htmlPath)
 {
 	NN<Text::MIMEObject> obj;
 	if (ParseContentHTML(content->v, content->leng, 65001, htmlPath).SetTo(obj))
@@ -455,7 +455,7 @@ void Text::MailCreator::SetContentText(NN<Text::String> content)
 	this->content = obj;
 }
 
-Bool Text::MailCreator::SetContentFile(Text::CStringNN filePath)
+Bool Text::MailCreator::SetContentFile(Text::CStringNZ filePath)
 {
 	NN<Text::MIMEObject> obj;
 	UIntOS buffSize;
@@ -481,7 +481,7 @@ Bool Text::MailCreator::SetContentFile(Text::CStringNN filePath)
 	return false;
 }
 
-void Text::MailCreator::AddAttachment(Text::CStringNN fileName)
+void Text::MailCreator::AddAttachment(Text::CStringNZ fileName)
 {
 	NN<Text::MIMEObject> obj;
 	if (Text::MIMEObject::ParseFromFile(fileName).SetTo(obj))
@@ -521,7 +521,7 @@ NN<Text::MIMEObj::MailMessage> Text::MailCreator::CreateMail()
 		NN<Text::MIMEObj::MultipartMIMEObj> mpart;
 		NN<Text::MIMEObject> obj;
 		Text::StringBuilderUTF8 sbc;
-		Text::CStringNN contType;
+		Text::CStringZ contType;
 		UIntOS i;
 		UIntOS j;
 		UIntOS k;

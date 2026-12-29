@@ -23,7 +23,7 @@ namespace Net
 		Bool IsError() const;
 		// Invoked on the UDP worker; userData must remain valid until destruction.
 		void SetPacketHandler(Net::UDPServer::UDPPacketHdlr hdlr, AnyType userData);
-		Bool Probe(Text::CStringNN type, Text::CStringNN ns, Text::CStringNN nsName) const;
+		Bool Probe(Text::CStringNZ type, Text::CStringNZ ns, Text::CStringNZ nsName) const;
 	};
 }
 #endif

@@ -20,7 +20,7 @@ UI::GUIPictureBox::~GUIPictureBox()
 	this->resizer.Delete();
 }
 
-Text::CStringNN UI::GUIPictureBox::GetObjectClass() const
+Text::CStringZ UI::GUIPictureBox::GetObjectClass() const
 {
 	return CSTR("PictureBox");
 }

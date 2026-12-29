@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "SSWR/SHPConv/ValueFilter.h"
 
-SSWR::SHPConv::ValueFilter::ValueFilter(UIntOS colIndex, Text::CStringNN val, Int32 compareType)
+SSWR::SHPConv::ValueFilter::ValueFilter(UIntOS colIndex, Text::CStringNZ val, Int32 compareType)
 {
 	this->colIndex = colIndex;
 	this->value = Text::String::New(val);

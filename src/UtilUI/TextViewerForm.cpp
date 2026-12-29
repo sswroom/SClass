@@ -145,7 +145,7 @@ void UtilUI::TextViewerForm::OnMonitorChanged()
 	this->SetDPI(this->monMgr->GetMonitorHDPI(this->GetHMonitor()), this->monMgr->GetMonitorDDPI(this->GetHMonitor()));
 }
 
-Bool UtilUI::TextViewerForm::SearchText(Text::CStringNN txt)
+Bool UtilUI::TextViewerForm::SearchText(Text::CStringNZ txt)
 {
 	this->txtView->SearchText(txt);
 	return true;

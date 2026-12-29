@@ -30,9 +30,9 @@ namespace Python
 		virtual ~PythonObject();
 
 		IntOS GetRefCount() const;
-		Bool HasAttr(Text::CStringNN name) const;
-		Optional<PythonObject> GetAttr(Text::CStringNN name) const;
-		Bool SetAttr(Text::CStringNN name, Optional<PythonObject> obj) const;
+		Bool HasAttr(Text::CStringZ name) const;
+		Optional<PythonObject> GetAttr(Text::CStringZ name) const;
+		Bool SetAttr(Text::CStringZ name, Optional<PythonObject> obj) const;
 		AnyType GetObject() const;
 		virtual ObjectType GetObjectType() const;
 		void ToPythonString(NN<Text::StringBuilderUTF8> sb) const;
@@ -41,6 +41,6 @@ namespace Python
 		static Optional<PythonObject> FromPtr(AnyType obj);
 	};
 
-	Text::CStringNN ObjectTypeGetName(Python::ObjectType objType);
+	Text::CStringZ ObjectTypeGetName(Python::ObjectType objType);
 }
 #endif

@@ -152,7 +152,7 @@ namespace DB
 			rows->Add(newRow);
 		}
 
-		void SetColumn(UIntOS colIndex, Text::CStringNN colName, DB::DBUtil::ColType colType)
+		void SetColumn(UIntOS colIndex, Text::CStringNZ colName, DB::DBUtil::ColType colType)
 		{
 			UnsafeArray<UnsafeArrayOpt<const UTF8Char>> nncolNames;
 			UnsafeArray<DB::DBUtil::ColType> nncolTypes;
@@ -164,7 +164,7 @@ namespace DB
 			}
 		}
 
-		virtual Text::CStringNN GetClassName() const
+		virtual Text::CStringZ GetClassName() const
 		{
 			return CSTR("DBMSReader");
 		}
@@ -760,7 +760,7 @@ Bool DB::DBMS::StrLike(UnsafeArray<const UTF8Char> val, UnsafeArray<const UTF8Ch
 	}
 }
 
-Bool DB::DBMS::SysVarExist(NN<DB::DBMS::SessionInfo> sess, Text::CStringNN varName, AccessType atype)
+Bool DB::DBMS::SysVarExist(NN<DB::DBMS::SessionInfo> sess, Text::CStringZ varName, AccessType atype)
 {
 #if defined(VERBOSE)
 	printf("SysVarExist: %s\r\n", varName.v.Ptr());
@@ -789,7 +789,7 @@ Bool DB::DBMS::SysVarExist(NN<DB::DBMS::SessionInfo> sess, Text::CStringNN varNa
 	return false;
 }
 
-Bool DB::DBMS::SysVarGet(NN<Text::StringBuilderUTF8> sb, NN<DB::DBMS::SessionInfo> sess, Text::CStringNN varName)
+Bool DB::DBMS::SysVarGet(NN<Text::StringBuilderUTF8> sb, NN<DB::DBMS::SessionInfo> sess, Text::CStringNZ varName)
 {
 //	Bool isGlobal = false;
 	if (varName.EqualsICase(UTF8STRC("GLOBAL.")))
@@ -980,7 +980,7 @@ void DB::DBMS::SysVarColumn(NN<DB::DBMSReader> reader, UIntOS colIndex, UnsafeAr
 {
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN nncolName;
+	Text::CStringZ nncolName;
 	if (!colName.SetTo(nncolName) || nncolName.leng == 0)
 	{
 		sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("@@")), varName);
@@ -1036,7 +1036,7 @@ void DB::DBMS::SysVarColumn(NN<DB::DBMSReader> reader, UIntOS colIndex, UnsafeAr
 	reader->SetColumn(colIndex, nncolName, DB::DBUtil::CT_VarUTF8Char);
 }
 
-Bool DB::DBMS::SysVarSet(NN<DB::DBMS::SessionInfo> sess, Bool isGlobal, Text::CStringNN varName, Optional<Text::String> val)
+Bool DB::DBMS::SysVarSet(NN<DB::DBMS::SessionInfo> sess, Bool isGlobal, Text::CStringNZ varName, Optional<Text::String> val)
 {
 	NN<Text::String> nnval;
 	if (varName.EqualsICase(UTF8STRC("autocommit")))
@@ -1203,7 +1203,7 @@ Bool DB::DBMS::SysVarSet(NN<DB::DBMS::SessionInfo> sess, Bool isGlobal, Text::CS
 
 }
 
-Bool DB::DBMS::UserVarGet(NN<Text::StringBuilderUTF8> sb, NN<DB::DBMS::SessionInfo> sess, Text::CStringNN varName)
+Bool DB::DBMS::UserVarGet(NN<Text::StringBuilderUTF8> sb, NN<DB::DBMS::SessionInfo> sess, Text::CStringNZ varName)
 {
 	NN<Text::String> val;
 	if (sess->userVars.GetC(varName).SetTo(val))
@@ -1218,7 +1218,7 @@ void DB::DBMS::UserVarColumn(NN<DB::DBMSReader> reader, UIntOS colIndex, UnsafeA
 {
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN nncolName;
+	Text::CStringZ nncolName;
 	if (!colName.SetTo(nncolName) || nncolName.leng == 0)
 	{
 		sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("@")), varName);
@@ -1228,7 +1228,7 @@ void DB::DBMS::UserVarColumn(NN<DB::DBMSReader> reader, UIntOS colIndex, UnsafeA
 	reader->SetColumn(colIndex, nncolName, DB::DBUtil::CT_VarUTF8Char);
 }
 
-Bool DB::DBMS::UserVarSet(NN<DB::DBMS::SessionInfo> sess, Text::CStringNN varName, Optional<Text::String> val)
+Bool DB::DBMS::UserVarSet(NN<DB::DBMS::SessionInfo> sess, Text::CStringNZ varName, Optional<Text::String> val)
 {
 	NN<Text::String> nnval;
 	if (val.SetTo(nnval))
@@ -1313,7 +1313,7 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 			this->UserVarColumn(nnreader, colIndex, val + 1, colName);
 		}
 		Text::StringBuilderUTF8 sb;
-		Text::CStringNN s = Text::CStringNN::FromPtr(val + 1);
+		Text::CStringZ s = Text::CStringZ::FromPtr(val + 1);
 		if (!this->UserVarGet(sb, sess, s))
 		{
 			return nullptr;
@@ -1342,7 +1342,7 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 				else
 				{
 					valPtr.Set(val);
-					Text::CStringNN nncolName;
+					Text::CStringZ nncolName;
 					if (reader.SetTo(nnreader))
 						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:sb.ToCString(), DB::DBUtil::CT_VarUTF8Char);
 					return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1413,7 +1413,7 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 				}
 				else
 				{
-					Text::CStringNN nncolName;
+					Text::CStringZ nncolName;
 					valPtr.Set(val);
 					if (reader.SetTo(nnreader))
 						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:sb.ToCString(), DB::DBUtil::CT_VarUTF8Char);
@@ -1497,9 +1497,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 		while (Text::CharUtil::PtrIsWS(sptr));
 		if (*sptr == 0 || *sptr == ',')
 		{
-			Text::CStringNN nncolName;
+			Text::CStringZ nncolName;
 			if (reader.SetTo(nnreader))
-				nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), isDbl?DB::DBUtil::CT_Double:DB::DBUtil::CT_Int32);
+				nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), isDbl?DB::DBUtil::CT_Double:DB::DBUtil::CT_Int32);
 			valPtr.Set(sptr);
 			return Text::String::New(sb.ToString(), sb.GetLength());
 		}
@@ -1520,9 +1520,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 					iVal += Text::StrToInt32(sb.ToString());
 					sb.ClearStr();
 					sb.AppendI32(iVal);
-					Text::CStringNN nncolName;
+					Text::CStringZ nncolName;
 					if (reader.SetTo(nnreader))
-						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Int32);
+						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Int32);
 					valPtr.Set(sptr);
 					val2->Release();
 					return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1534,9 +1534,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 				dVal += sb.ToDoubleOr(0);
 				sb.ClearStr();
 				sb.AppendDouble(dVal);
-				Text::CStringNN nncolName;
+				Text::CStringZ nncolName;
 				if (reader.SetTo(nnreader))
-					nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Double);
+					nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Double);
 				valPtr.Set(sptr);
 				val2->Release();
 				return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1566,9 +1566,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 					iVal = Text::StrToInt32(sb.ToString()) - iVal;
 					sb.ClearStr();
 					sb.AppendI32(iVal);
-					Text::CStringNN nncolName;
+					Text::CStringZ nncolName;
 					if (reader.SetTo(nnreader))
-						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Int32);
+						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Int32);
 					valPtr.Set(sptr);
 					val2->Release();
 					return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1580,9 +1580,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 				dVal = sb.ToDoubleOr(0) - dVal;
 				sb.ClearStr();
 				sb.AppendDouble(dVal);
-				Text::CStringNN nncolName;
+				Text::CStringZ nncolName;
 				if (reader.SetTo(nnreader))
-					nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Double);
+					nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Double);
 				valPtr.Set(sptr);
 				val2->Release();
 				return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1612,9 +1612,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 					iVal = Text::StrToInt32(sb.ToString()) * iVal;
 					sb.ClearStr();
 					sb.AppendI32(iVal);
-					Text::CStringNN nncolName;
+					Text::CStringZ nncolName;
 					if (reader.SetTo(nnreader))
-						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Int32);
+						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Int32);
 					valPtr.Set(sptr);
 					val2->Release();
 					return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1626,9 +1626,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 				dVal = sb.ToDoubleOrNAN() * dVal;
 				sb.ClearStr();
 				sb.AppendDouble(dVal);
-				Text::CStringNN nncolName;
+				Text::CStringZ nncolName;
 				if (reader.SetTo(nnreader))
-					nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Double);
+					nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Double);
 				valPtr.Set(sptr);
 				val2->Release();
 				return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1658,9 +1658,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 					iVal = Text::StrToInt32(sb.ToString()) / iVal;
 					sb.ClearStr();
 					sb.AppendI32(iVal);
-					Text::CStringNN nncolName;
+					Text::CStringZ nncolName;
 					if (reader.SetTo(nnreader))
-						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Int32);
+						nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Int32);
 					valPtr.Set(sptr);
 					val2->Release();
 					return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1672,9 +1672,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 				dVal = sb.ToDoubleOrNAN() / dVal;
 				sb.ClearStr();
 				sb.AppendDouble(dVal);
-				Text::CStringNN nncolName;
+				Text::CStringZ nncolName;
 				if (reader.SetTo(nnreader))
-					nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Double);
+					nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Double);
 				valPtr.Set(sptr);
 				val2->Release();
 				return Text::String::New(sb.ToString(), sb.GetLength());
@@ -1742,9 +1742,9 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 							while (Text::CharUtil::PtrIsWS(sptr));
 							if (sptr[0] == ')')
 							{
-								Text::CStringNN nncolName;
+								Text::CStringZ nncolName;
 								if (reader.SetTo(nnreader))
-									nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringNN::FromPtr(val), DB::DBUtil::CT_Double);
+									nnreader->SetColumn(colIndex, (colName.SetTo(nncolName) && nncolName.leng > 0)?nncolName:Text::CStringZ::FromPtr(val), DB::DBUtil::CT_Double);
 								valPtr.Set(sptr + 1);
 								return Text::String::New(sb.ToString(), sb.GetLength());
 							}
@@ -1814,7 +1814,7 @@ Optional<Text::String> DB::DBMS::Evals(InOutParam<UnsafeArray<const UTF8Char>> v
 	}
 }
 
-DB::DBMS::DBMS(Text::CStringNN versionStr, NN<IO::LogTool> log)
+DB::DBMS::DBMS(Text::CStringNZ versionStr, NN<IO::LogTool> log)
 {
 	this->versionStr = Text::String::New(versionStr);
 	this->log = log;
@@ -1857,7 +1857,7 @@ NN<IO::LogTool> DB::DBMS::GetLogTool()
 	return this->log;
 }
 
-Bool DB::DBMS::UserAdd(Int32 userId, Text::CStringNN userName, Text::CStringNN password, Text::CStringNN host)
+Bool DB::DBMS::UserAdd(Int32 userId, Text::CStringZ userName, Text::CStringZ password, Text::CStringZ host)
 {
 	NN<DB::DBMS::LoginInfo> login;
 	NN<DB::DBMS::UserInfo> user;
@@ -1910,7 +1910,7 @@ Bool DB::DBMS::UserAdd(Int32 userId, Text::CStringNN userName, Text::CStringNN p
 	return succ;
 }
 
-Int32 DB::DBMS::UserLoginMySQL(Int32 sessId, Text::CStringNN userName, UnsafeArray<const UInt8> randomData, UnsafeArray<const UInt8> passHash, NN<const Net::SocketUtil::AddressInfo> addr, const DB::DBMS::SessionParam *param, UnsafeArrayOpt<const UTF8Char> database)
+Int32 DB::DBMS::UserLoginMySQL(Int32 sessId, Text::CStringNZ userName, UnsafeArray<const UInt8> randomData, UnsafeArray<const UInt8> passHash, NN<const Net::SocketUtil::AddressInfo> addr, const DB::DBMS::SessionParam *param, UnsafeArrayOpt<const UTF8Char> database)
 {
 	NN<DB::DBMS::LoginInfo> login;
 	NN<DB::DBMS::UserInfo> user;

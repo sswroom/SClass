@@ -123,7 +123,7 @@ NN<const Media::ProfiledResizer::ResizeProfile> Media::ProfiledResizer::GetProfi
 	return this->profiles.GetItemNoCheck(index);
 }
 
-Bool Media::ProfiledResizer::AddProfile(Text::CStringNN profileName, Text::CStringNN suffix, UInt32 targetSizeX, UInt32 targetSizeY, OutputType outType, UInt32 outParam, Text::CString watermark, SizeType sizeType)
+Bool Media::ProfiledResizer::AddProfile(Text::CStringNZ profileName, Text::CStringNZ suffix, UInt32 targetSizeX, UInt32 targetSizeY, OutputType outType, UInt32 outParam, Text::CString watermark, SizeType sizeType)
 {
 	NN<ResizeProfile> profile;
 	if (outType == OT_TIFF)
@@ -204,12 +204,12 @@ Bool Media::ProfiledResizer::RemoveProfile(UIntOS index)
 	return true;
 }
 
-void Media::ProfiledResizer::ProcessFile(Text::CStringNN fileName)
+void Media::ProfiledResizer::ProcessFile(Text::CStringNZ fileName)
 {
 	this->loader->AddFileName(fileName);
 }
 
-Bool Media::ProfiledResizer::SaveProfile(Text::CStringNN fileName)
+Bool Media::ProfiledResizer::SaveProfile(Text::CStringNZ fileName)
 {
 	UTF8Char sbuff[1024];
 	UTF8Char sbuff2[256];
@@ -266,7 +266,7 @@ Bool Media::ProfiledResizer::SaveProfile(Text::CStringNN fileName)
 	return true;
 }
 
-Bool Media::ProfiledResizer::LoadProfile(Text::CStringNN fileName)
+Bool Media::ProfiledResizer::LoadProfile(Text::CStringNZ fileName)
 {
 	UTF8Char sbuff[512];
 	UTF8Char sbuff2[32];

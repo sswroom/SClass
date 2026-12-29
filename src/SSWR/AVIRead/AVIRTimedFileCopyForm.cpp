@@ -252,7 +252,7 @@ SSWR::AVIRead::AVIRTimedFileCopyForm::~AVIRTimedFileCopyForm()
 
 }
 
-Text::CStringNN SSWR::AVIRead::AVIRTimedFileCopyForm::GetFormName() const
+Text::CStringZ SSWR::AVIRead::AVIRTimedFileCopyForm::GetFormName() const
 {
 	return CSTR("Timed File Copy");
 }

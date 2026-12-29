@@ -16,10 +16,10 @@ namespace IO
 
 		UnsafeArray<UTF8Char> GetLinkPath(UnsafeArray<UTF8Char> buff, Bool thisUser);
 		UIntOS GetLinkNames(NN<Data::ArrayListStringNN> nameList, Bool allUser, Bool thisUser);
-		Bool GetLinkDetail(Text::CStringNN linkName, NN<ProgramLink> link);
+		Bool GetLinkDetail(Text::CStringZ linkName, NN<ProgramLink> link);
 
-		Bool CreateLink(Bool thisUser, Text::CStringNN shortName, Text::CStringNN linkName, Text::CString comment, Text::CString categories, Text::CStringNN cmdLine);
-		Bool DeleteLink(Text::CStringNN linkName);
+		Bool CreateLink(Bool thisUser, Text::CStringNZ shortName, Text::CStringNZ linkName, Text::CString comment, Text::CString categories, Text::CStringZ cmdLine);
+		Bool DeleteLink(Text::CStringZ linkName);
 	};
 }
 

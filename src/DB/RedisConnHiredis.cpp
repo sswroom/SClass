@@ -70,7 +70,7 @@ Optional<DB::RedisConn::ReplyInfo> DB::RedisConn::SendCommand(Int32 argc, Unsafe
 
 }
 
-DB::RedisConn::RedisConn(NN<Net::TCPClientFactory> clif, Text::CStringNN host, UInt16 port)
+DB::RedisConn::RedisConn(NN<Net::TCPClientFactory> clif, Text::CStringNZ host, UInt16 port)
 {
 	this->context = nullptr;
 	this->host = Text::String::New(host);

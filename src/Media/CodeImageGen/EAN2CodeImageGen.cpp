@@ -27,7 +27,7 @@ UIntOS Media::CodeImageGen::EAN2CodeImageGen::GetMaxLength()
 	return 2;
 }
 
-Optional<Media::DrawImage> Media::CodeImageGen::EAN2CodeImageGen::GenCode(Text::CStringNN code, UIntOS codeWidth, NN<Media::DrawEngine> eng)
+Optional<Media::DrawImage> Media::CodeImageGen::EAN2CodeImageGen::GenCode(Text::CStringZ code, UIntOS codeWidth, NN<Media::DrawEngine> eng)
 {
 	UTF8Char sbuff[2];
 	UIntOS i = 2;
