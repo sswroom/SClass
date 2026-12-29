@@ -227,7 +227,7 @@ Bool UI::GTK::GTKFileDialog::ShowDialog(Optional<ControlHandle> ownerHandle)
 			while (i < filterCnt)
 			{
 				NN<Text::String> pattern;
-				if (this->patterns.GetItem(i).SetTo(pattern) && IO::Path::FilePathMatch(u8fname->v, u8fname->leng, pattern->v, pattern->leng))
+				if (this->patterns.GetItem(i).SetTo(pattern) && IO::Path::FilePathMatch(u8fname->ToCString(), pattern->ToCString()))
 				{
 					if (!found)
 					{

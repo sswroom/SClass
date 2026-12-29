@@ -122,7 +122,7 @@ void Media::MediaPlayerWebInterface::BrowseRequest(NN<Net::WebServer::WebRequest
 				writer.Write(CSTRZP(sbuff2, sptr2));
 				writer.Write(CSTR("</td><td>"));
 
-				sptr2 = IO::Path::GetFileExt(sbuff2, vfile->fileName->v, vfile->fileName->leng);
+				sptr2 = IO::Path::GetFileExt(sbuff2, vfile->fileName->ToCString());
 				Text::CStringZ mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr2));
 				writer.Write(mime);
 				writer.WriteLine(CSTR("</td></tr>"));

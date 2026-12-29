@@ -16,7 +16,7 @@ namespace IO
 				NN<IO::ViewFileBuffer> file;
 				UInt64 fileLength;
 				UInt64 currentOffset;
-				Text::CStringNN fileName;
+				Text::CStringZ fileName;
 				NN<Text::String> fullName;
 				UInt8 *fptr;
 
@@ -31,7 +31,7 @@ namespace IO
 
 		public:
 			FileViewData(NN<const FileViewData> fd, UInt64 offset, UInt64 length);
-			FileViewData(UnsafeArray<const UTF8Char> fileName);
+			FileViewData(Text::CStringZ fileName);
 			virtual ~FileViewData();
 
 			virtual UIntOS GetRealData(UInt64 offset, UIntOS length, Data::ByteArray buffer);

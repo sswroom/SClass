@@ -134,7 +134,7 @@ Bool IO::ServiceManager::ServiceDelete(Text::CStringZ svcName)
 		}
 		if (svcFile.SetTo(nnsvcFile) && nnsvcFile.leng > 8 && nnsvcFile.EndsWith(UTF8STRC(".service")))
 		{
-			if (IO::Path::DeleteFile(nnsvcFile.v))
+			if (IO::Path::DeleteFile(nnsvcFile))
 			{
 				sb.ClearStr();
 				Manage::Process::ExecuteProcess(CSTR("systemctl daemon-reload"), sb);

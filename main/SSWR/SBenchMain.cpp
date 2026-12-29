@@ -160,7 +160,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NEW_CLASSNN(mainEvt, Sync::Event(true));
 
 	IO::Path::GetProcessFileName(sbuff);
-	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("txt"));
+	sptr = IO::Path::ReplaceExt(sbuff, CSTR("txt"));
 	NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	NEW_CLASSNN(writer, Text::UTF8Writer(fs));
 

@@ -1,5 +1,6 @@
 #ifndef _SM_MAP_LEICA_LEICALEVELFILE
 #define _SM_MAP_LEICA_LEICALEVELFILE
+#include "Data/ArrayListNative.hpp"
 #include "Data/StringMapNN.hpp"
 #include "Map/Leica/LeicaGSIFile.h"
 
@@ -41,13 +42,13 @@ namespace Map
 			LeicaLevelFile();
 			virtual ~LeicaLevelFile();
 
-			void AddPointHeight(Text::CStringNN pointName, NN<HeightMeasure> height);
-			void AddMeasurement(Text::CStringNN pointName, NN<Measurement> point, UTF8Char pointId);
+			void AddPointHeight(Text::CStringNZ pointName, NN<HeightMeasure> height);
+			void AddMeasurement(Text::CStringNZ pointName, NN<Measurement> point, UTF8Char pointId);
 			void SetStartLevel(Double startLevel);
 			void SetEndLevel(Double endLevel);
 
 			virtual FileType GetFileType();
-			virtual Bool ExportExcel(NN<IO::SeekableStream> stm, Text::CStringNN fileName);
+			virtual Bool ExportExcel(NN<IO::SeekableStream> stm, Text::CStringNZ fileName);
 
 			UIntOS GetPointCnt();
 			Text::CString GetPointName(UIntOS index);
@@ -56,7 +57,7 @@ namespace Map
 			Optional<const Measurement> GetPointFore(UIntOS index);
 			Optional<const HeightMeasure> GetPointHeight(UIntOS index);
 
-			Bool CalcPointLevs(NN<Data::ArrayList<Double>> calcLevs, NN<Data::ArrayList<Double>> adjLevS, NN<Data::ArrayList<Double>> adjLevD);
+			Bool CalcPointLevs(NN<Data::ArrayListNative<Double>> calcLevs, NN<Data::ArrayListNative<Double>> adjLevS, NN<Data::ArrayListNative<Double>> adjLevD);
 
 			static void ClearMeasurement(NN<Measurement> measure);
 			static void ClearHeight(NN<HeightMeasure> height);

@@ -14,7 +14,7 @@ Text::HKSCSFix::HKSCSFix()
 	UnsafeArray<UTF8Char> sptr;
 	this->tab = 0;
 	IO::Path::GetProcessFileName(fileName);
-	sptr = IO::Path::GetFileDirectory(dir, fileName);
+	sptr = IO::Path::GetFileDirectory(dir, Text::CStringZ::FromPtr(fileName));
 	*sptr++ = IO::Path::PATH_SEPERATOR;
 	sptr = Text::StrConcatC(sptr, UTF8STRC("HKSCSTab.dat"));
 	IO::FileStream file(CSTRZP(dir, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);

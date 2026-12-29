@@ -89,11 +89,11 @@ Bool Exporter::CIPExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 		return false;
 	}
 	fileName.ConcatTo(sbuff);
-	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("cix"));
+	sptr = IO::Path::ReplaceExt(sbuff, CSTR("cix"));
 	IO::FileStream cix(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
-	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("ciu"));
+	sptr = IO::Path::ReplaceExt(sbuff, CSTR("ciu"));
 	IO::FileStream cib(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
-	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("blk"));
+	sptr = IO::Path::ReplaceExt(sbuff, CSTR("blk"));
 	IO::FileStream blk(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 
 

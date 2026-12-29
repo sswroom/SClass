@@ -102,7 +102,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SQLiteParser::ParseFileHdr(NN<IO:
 		}
 		else
 		{
-			IO::Path::DeleteFile(sbuff);
+			IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 			return nullptr;
 		}
 	}

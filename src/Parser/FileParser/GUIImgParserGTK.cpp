@@ -240,7 +240,7 @@ Optional<IO::ParsedObject> Parser::FileParser::GUIImgParser::ParseFileHdr(NN<IO:
 		if (pkgFile.SetTo(nnpkgFile))
 		{
 			fd->GetShortName().OrEmpty().ConcatTo(fileNameBuff);
-			sptr = IO::Path::ReplaceExt(UARR(fileNameBuff), UTF8STRC("tfw"));
+			sptr = IO::Path::ReplaceExt(UARR(fileNameBuff), CSTR("tfw"));
 			if (nnpkgFile->GetItemStmDataNew(CSTRZP(fileNameBuff, sptr)).SetTo(pkgFd))
 			{
 				Text::StringBuilderUTF8 sb;

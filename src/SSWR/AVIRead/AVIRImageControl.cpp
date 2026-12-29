@@ -306,7 +306,7 @@ void SSWR::AVIRead::AVIRImageControl::ExportQueued()
 			if (this->exportFmt == EF_JPG)
 			{
 				img->ToB8G8R8A8();
-				sptr2 = IO::Path::ReplaceExt(sptr, UTF8STRC("jpg"));
+				sptr2 = IO::Path::ReplaceExt(sptr, CSTR("jpg"));
 				IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 				Optional<IO::FileExporter::ParamData> param = jpgExporter.CreateParam(imgList);
 				if (!param.IsNull())
@@ -321,13 +321,13 @@ void SSWR::AVIRead::AVIRImageControl::ExportQueued()
 			}
 			else if (this->exportFmt == EF_TIF)
 			{
-				sptr2 = IO::Path::ReplaceExt(sptr, UTF8STRC("tif"));
+				sptr2 = IO::Path::ReplaceExt(sptr, CSTR("tif"));
 				IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 				tifExporter.ExportFile(fs, CSTRZP(sbuff, sptr2), imgList, nullptr);
 			}
 			else if (this->exportFmt == EF_JXL)
 			{
-				sptr2 = IO::Path::ReplaceExt(sptr, UTF8STRC("jxl"));
+				sptr2 = IO::Path::ReplaceExt(sptr, CSTR("jxl"));
 				IO::FileStream fs(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::NoWriteBuffer);
 				Optional<IO::FileExporter::ParamData> param = jxlExporter.CreateParam(imgList);
 				if (!param.IsNull())
@@ -391,13 +391,13 @@ void SSWR::AVIRead::AVIRImageControl::EndFolder()
 		{
 			if (pt == IO::Path::PathType::File)
 			{
-				IO::Path::DeleteFile(sbuff);
+				IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 			}
 		}
 		IO::Path::FindFileClose(sess);
 	}
 	sptr[-1] = 0;
-	IO::Path::RemoveDirectory(sbuff);
+	IO::Path::RemoveDirectory(Text::CStringZ::FromPtr(sbuff));
 	Sync::MutexUsage mutUsage(this->imgMut);
 	i = this->imgMap.GetCount();
 	while (i-- > 0)

@@ -14,7 +14,7 @@ void TestEmpty()
 {
 	UTF8Char fileName[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = IO::Path::GetRealPath(fileName, UTF8STRC("~/Progs/Temp/EmptyMe.xlsx"));
+	sptr = IO::Path::GetRealPath(fileName, CSTR("~/Progs/Temp/EmptyMe.xlsx"));
 	Workbook wb;
 	wb.AddWorksheet(CSTR("Sheet1"));
 	wb.AddWorksheet(CSTR("Sheet2"));
@@ -33,7 +33,7 @@ void TestChart()
 	UnsafeArray<UTF8Char> sptr;
 	UTF8Char sbuff2[32];
 	UnsafeArray<UTF8Char> sptr2;
-	sptr = IO::Path::GetRealPath(fileName, UTF8STRC("~/Progs/Temp/XLSXTest.xlsx"));
+	sptr = IO::Path::GetRealPath(fileName, CSTR("~/Progs/Temp/XLSXTest.xlsx"));
 
 	Workbook wb;
 	NN<WorkbookFont> font10 = wb.NewFont(CSTR("Arial"), 10, false);
@@ -102,7 +102,7 @@ void TestCols()
 {
 	UTF8Char fileName[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = IO::Path::GetRealPath(fileName, UTF8STRC("~/Progs/Temp/ColsMe.xlsx"));
+	sptr = IO::Path::GetRealPath(fileName, CSTR("~/Progs/Temp/ColsMe.xlsx"));
 	Workbook wb;
 	NN<WorkbookFont> font10 = wb.NewFont(CSTR("Arial"), 10, false);
 	NN<CellStyle> numStyle = wb.NewCellStyle(font10, Text::HAlignment::Left, Text::VAlignment::Center, CSTR("0.###"));
@@ -128,7 +128,7 @@ void TestColWidth()
 {
 	UTF8Char fileName[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = IO::Path::GetRealPath(fileName, UTF8STRC("~/Progs/Temp/ColWidthMe.xlsx"));
+	sptr = IO::Path::GetRealPath(fileName, CSTR("~/Progs/Temp/ColWidthMe.xlsx"));
 	Workbook wb;
 	NN<Worksheet> sheet = wb.AddWorksheet(CSTR("Sheet1"));
 	sheet->SetColWidth(0, 123.75, Math::Unit::Distance::DU_POINT);	//23.5714285714286 * 5.25
@@ -153,7 +153,7 @@ void TestBorder()
 {
 	UTF8Char fileName[512];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = IO::Path::GetRealPath(fileName, UTF8STRC("~/Progs/Temp/BorderMe.xlsx"));
+	sptr = IO::Path::GetRealPath(fileName, CSTR("~/Progs/Temp/BorderMe.xlsx"));
 	Workbook wb;
 	NN<Worksheet> sheet = wb.AddWorksheet(CSTR("Sheet1"));
 	NN<WorkbookFont> font = wb.NewFont(CSTR("Arial"), 10.0, false);

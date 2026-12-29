@@ -594,6 +594,7 @@ OSW.o: ../../src/IO/OSW.cpp
 PackageFile.o: ../../src/IO/PackageFile.cpp
 ParsedObject.o: ../../src/IO/ParsedObject.cpp
 PathL.o: ../../src/IO/PathL.cpp
+PathNull.o: ../../src/IO/PathNull.cpp
 PathW.o: ../../src/IO/PathW.cpp
 !-lpsapi
 PcapngWriter.o: ../../src/IO/PcapngWriter.cpp

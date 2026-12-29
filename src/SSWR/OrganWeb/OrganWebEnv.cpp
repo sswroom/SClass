@@ -62,7 +62,7 @@ void SSWR::OrganWeb::OrganWebEnv::CleanupDeletedFiles()
 			continue;
 		if (file->fileType == FileType::Audio)
 		{
-			sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("png"));
+			sptr = IO::Path::ReplaceExt(sbuff, CSTR("png"));
 			if (!this->DeleteUserfilePath(CSTRZP(sbuff, sptr)))
 				continue;
 		}
@@ -99,7 +99,7 @@ void SSWR::OrganWeb::OrganWebEnv::CleanupDeletedFiles()
 
 Bool SSWR::OrganWeb::OrganWebEnv::DeleteUserfilePath(Text::CStringZ path)
 {
-	if (!IO::Path::PathExists(path.v, path.leng) || IO::Path::DeleteFile(path.v))
+	if (!IO::Path::PathExists(path) || IO::Path::DeleteFile(path))
 		return true;
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("Cannot purge deleted photo file: "));

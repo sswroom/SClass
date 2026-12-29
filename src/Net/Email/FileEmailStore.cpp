@@ -185,7 +185,7 @@ Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::Ad
 	UIntOS j;
 	Text::StringBuilderUTF8 sb;
 	IO::Path::GetProcessFileName(sb);
-	IO::Path::AppendPath(sb, UTF8STRC("SMTP"));
+	IO::Path::AppendPath(sb, CSTR("SMTP"));
 	sb.AppendChar(IO::Path::PATH_SEPERATOR, 1);
 	sb.AppendI64(id);
 	sb.AppendC(UTF8STRC(".eml"));
@@ -271,7 +271,7 @@ Bool Net::Email::FileEmailStore::NewEmail(Int64 id, NN<const Net::SocketUtil::Ad
 	UnsafeArray<UTF8Char> sptr;
 	Text::StringBuilderUTF8 sb;
 	IO::Path::GetProcessFileName(sb);
-	IO::Path::AppendPath(sb, UTF8STRC("SMTP"));
+	IO::Path::AppendPath(sb, CSTR("SMTP"));
 	sb.AppendChar(IO::Path::PATH_SEPERATOR, 1);
 	sb.AppendI64(id);
 	sb.AppendC(UTF8STRC(".eml"));

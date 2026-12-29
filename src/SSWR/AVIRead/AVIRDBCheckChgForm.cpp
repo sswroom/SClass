@@ -116,7 +116,7 @@ void __stdcall SSWR::AVIRead::AVIRDBCheckChgForm::OnSQLClicked(AnyType userObj)
 		}
 		else
 		{
-			IO::Path::DeleteFile(dlg->GetFileName()->v);
+			IO::Path::DeleteFile(dlg->GetFileName()->ToCString());
 			me->txtStatus->SetText(CSTR("Error in generating SQL"));
 		}
 	}

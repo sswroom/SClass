@@ -2402,7 +2402,7 @@ Optional<Map::MapDrawLayer> Map::MapConfig2TGen::GetDrawLayer(Text::CStringZ nam
 	{
 		NN<Map::MapDrawLayer> lyr;
 		lyr = layerList->GetItemNoCheck(i);
-		if (IO::Path::FileNameCompare(name.v, lyr->GetName()->v) == 0)
+		if (IO::Path::FileNameCompare(name, lyr->GetName()->ToCString()) == 0)
 		{
 			return lyr;
 		}

@@ -132,7 +132,7 @@ UInt32 __stdcall Media::CUPSPrintDocument::PrintThread(AnyType userObj)
 	sptr2 = fileName;
 	cupsPrintFiles((Char*)sb1.ToPtr(), 1, (const Char**)&sptr2, (Char*)sb2.ToPtr(), 0, 0);
 
-	IO::Path::DeleteFile(fileName);
+	IO::Path::DeleteFile(Text::CStringZ::FromPtr(fileName));
 	me->hdlr->EndPrint(me);
 
 	me->running = false;

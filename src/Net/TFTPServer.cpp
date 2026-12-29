@@ -343,7 +343,7 @@ UInt32 __stdcall Net::TFTPServer::CheckThread(AnyType userObj)
 				if (sess->isWrite)
 				{
 					sess->stm->Close();
-					IO::Path::DeleteFile(sess->fileName->v);
+					IO::Path::DeleteFile(sess->fileName->ToCString());
 				}
 				me->ReleaseSess(sess);
 			}

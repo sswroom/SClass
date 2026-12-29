@@ -274,7 +274,7 @@ void IO::StmData::FileData::Close()
 			fdh->file.Delete();
 			if (fdh->deleteOnClose)
 			{
-				IO::Path::DeleteFile(fdh->fullName->v);
+				IO::Path::DeleteFile(fdh->fullName->ToCString());
 			}
 			fdh->fullName->Release();
 			fdh->filePath->Release();

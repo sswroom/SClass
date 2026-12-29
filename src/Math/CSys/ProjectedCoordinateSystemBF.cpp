@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "Math/CSys/ProjectedCoordinateSystemBF.h"
 
-Math::CSys::ProjectedCoordinateSystemBF::ProjectedCoordinateSystemBF(Text::CStringNN name, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, Double latAdj, Double lonAdj, NN<GeographicCoordinateSystemBF> gcs) : CoordinateSystemBF(name)
+Math::CSys::ProjectedCoordinateSystemBF::ProjectedCoordinateSystemBF(Text::CStringNZ name, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, Double latAdj, Double lonAdj, NN<GeographicCoordinateSystemBF> gcs) : CoordinateSystemBF(name)
 {
 	NEW_CLASSNN(this->falseEasting, Math::BigFloat(256, falseEasting));
 	NEW_CLASSNN(this->falseNorthing, Math::BigFloat(256, falseNorthing));

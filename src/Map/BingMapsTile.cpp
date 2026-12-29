@@ -204,7 +204,7 @@ void Map::BingMapsTile::SetHideLogo(Bool hideLogo)
 void Map::BingMapsTile::GetDefaultCacheDir(ImagerySet is, NN<Text::StringBuilderUTF8> sb)
 {
 	IO::Path::GetProcessFileName(sb);
-	IO::Path::AppendPath(sb, UTF8STRC("bingmaps"));
+	IO::Path::AppendPath(sb, CSTR("bingmaps"));
 	sb->AppendUTF8Char(IO::Path::PATH_SEPERATOR);
 	sb->Append(ImagerySetGetName(is));
 }

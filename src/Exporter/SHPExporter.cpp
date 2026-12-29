@@ -87,7 +87,7 @@ Bool Exporter::SHPExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 		return false;
 	}
 	fileName.ConcatTo(fileName2);
-	sptr = IO::Path::ReplaceExt(fileName2, UTF8STRC("shx"));
+	sptr = IO::Path::ReplaceExt(fileName2, CSTR("shx"));
 	NEW_CLASSNN(shx, IO::FileStream(CSTRZP(fileName2, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 	if (shx->IsError())
 	{
@@ -425,7 +425,7 @@ Bool Exporter::SHPExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	shx->Write(Data::ByteArrayR(buff, 100));
 	shx.Delete();
 
-	sptr = IO::Path::ReplaceExt(fileName2, UTF8STRC("dbf"));
+	sptr = IO::Path::ReplaceExt(fileName2, CSTR("dbf"));
 	{
 		IO::MemoryStream mstm;
 		Exporter::DBFExporter exporter;
@@ -436,7 +436,7 @@ Bool Exporter::SHPExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 		mstm.ReadToEnd(fs, 1048576);
 	}
 
-	sptr = IO::Path::ReplaceExt(fileName2, UTF8STRC("prj"));
+	sptr = IO::Path::ReplaceExt(fileName2, CSTR("prj"));
 	NN<Math::CSys::CoordinateSystem> csys = layer->GetCoordinateSystem();
 	UTF8Char projArr[1024];
 	Math::SRESRIWKTWriter wkt;

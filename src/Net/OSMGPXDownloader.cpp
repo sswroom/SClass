@@ -93,7 +93,7 @@ void Net::OSMGPXDownloader::ItemAdded(NN<Net::RSSItem> item)
 
 			if (totalSize > 1)
 				break;
-			IO::Path::DeleteFile(sbuff);
+			IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 			Sync::SimpleThread::Sleep(10000);
 		}
 	}

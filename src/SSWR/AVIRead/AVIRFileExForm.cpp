@@ -16,7 +16,7 @@ void __stdcall SSWR::AVIRead::AVIRFileExForm::OnSrcChanged(AnyType userObj)
 	pt = IO::Path::GetPathType(sb.ToCString());
 	if (pt == IO::Path::PathType::File)
 	{
-		fileSize = IO::Path::GetFileSize(sb.ToString());
+		fileSize = IO::Path::GetFileSize(sb.ToCString());
 		sb.ClearStr();
 		sb.AppendU64(fileSize);
 		me->txtFileSize->SetText(sb.ToCString());

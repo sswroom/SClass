@@ -40,7 +40,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			if (parser->ParseFile(fd, nullptr, IO::ParserType::Unknown).SetTo(pobj))
 			{
 				NN<IO::FileStream> fs;
-				sptr2 = IO::Path::ReplaceExt(sptr, UTF8STRC("kml"));
+				sptr2 = IO::Path::ReplaceExt(sptr, CSTR("kml"));
 				NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr2), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 				exporter->ExportFile(fs, CSTRZP(sbuff, sptr2), pobj, nullptr);
 				fs.Delete();

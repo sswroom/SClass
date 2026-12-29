@@ -25,7 +25,7 @@ Map::Leica::LeicaLevelFile::~LeicaLevelFile()
 	}
 }
 
-void Map::Leica::LeicaLevelFile::AddPointHeight(Text::CStringNN pointName, NN<HeightMeasure> height)
+void Map::Leica::LeicaLevelFile::AddPointHeight(Text::CStringNZ pointName, NN<HeightMeasure> height)
 {
 	NN<LevelPoint> point;
 	if (!this->pointMap.GetC(pointName).SetTo(point))
@@ -49,7 +49,7 @@ void Map::Leica::LeicaLevelFile::AddPointHeight(Text::CStringNN pointName, NN<He
 	}
 }
 
-void Map::Leica::LeicaLevelFile::AddMeasurement(Text::CStringNN pointName, NN<Measurement> point, UTF8Char pointId)
+void Map::Leica::LeicaLevelFile::AddMeasurement(Text::CStringNZ pointName, NN<Measurement> point, UTF8Char pointId)
 {
 	NN<LevelPoint> lpoint;
 	if (!this->pointMap.GetC(pointName).SetTo(lpoint))
@@ -92,7 +92,7 @@ Map::Leica::LeicaGSIFile::FileType Map::Leica::LeicaLevelFile::GetFileType()
 	return Map::Leica::LeicaGSIFile::FT_LEVEL;
 }
 
-Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::CStringNN fileName)
+Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::CStringNZ fileName)
 {
 	NN<Text::SpreadSheet::Workbook> wb;
 	NN<Text::SpreadSheet::Worksheet> ws;
@@ -114,16 +114,14 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	border.borderColor = 0xff0000ff;
 
 	style1 = wb->NewCellStyle();
-	style1->SetFont(wb->NewFont(CSTR("Arial"), 8, true));
-	style1->SetFontColor(0xff0000ff);
+	style1->SetFont(wb->NewFont(CSTR("Arial"), 8, true)->SetColor(0xff0000ff));
 	style1->SetHAlign(Text::HAlignment::Center);
 	style1->SetBorderBottom(border);
 	style1->SetBorderLeft(border);
 	style1->SetBorderRight(border);
 	style1->SetBorderTop(border);
 	style2 = wb->NewCellStyle();
-	style2->SetFont(wb->NewFont(CSTR("Arial"), 8, true));
-	style2->SetFontColor(0xff0000ff);
+	style2->SetFont(wb->NewFont(CSTR("Arial"), 8, true)->SetColor(0xff0000ff));
 	style2->SetHAlign(Text::HAlignment::Center);
 	style2->SetBorderBottom(border);
 	style2->SetBorderLeft(border);
@@ -131,8 +129,7 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	style2->SetBorderTop(border);
 	style2->SetFillColor(0xff00ff00, Text::SpreadSheet::CellStyle::FillPattern::FP_SOLID_FOREGROUND);
 	style3 = wb->NewCellStyle();
-	style3->SetFont(wb->NewFont(CSTR("Arial"), 8, true));
-	style3->SetFontColor(0xff0000ff);
+	style3->SetFont(wb->NewFont(CSTR("Arial"), 8, true)->SetColor(0xff0000ff));
 	style3->SetHAlign(Text::HAlignment::Center);
 	style3->SetBorderBottom(border);
 	style3->SetBorderLeft(border);
@@ -234,14 +231,12 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 
 	border.borderType = Text::SpreadSheet::BorderType::Thin;
 	style1 = wb->NewCellStyle();
-	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, false));
-	style1->SetFontColor(0xff0000ff);
+	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, false)->SetColor(0xff0000ff));
 	style1->SetHAlign(Text::HAlignment::Center);
 	style1->SetBorderLeft(border);
 	style1->SetBorderRight(border);
 	style2 = wb->NewCellStyle();
-	style2->SetFont(wb->NewFont(CSTR("Arial"), 10, true));
-	style2->SetFontColor(0xff3366ff);
+	style2->SetFont(wb->NewFont(CSTR("Arial"), 10, true)->SetColor(0xff3366ff));
 	style2->SetHAlign(Text::HAlignment::Center);
 	style2->SetDataFormat(CSTR("0.00000"));
 	style2->SetBorderLeft(border);
@@ -253,15 +248,13 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	style3->SetBorderLeft(border);
 	style3->SetBorderRight(border);
 	style4 = wb->NewCellStyle();
-	style4->SetFont(wb->NewFont(CSTR("Arial"), 10, true));
-	style4->SetFontColor(0xffff0000);
+	style4->SetFont(wb->NewFont(CSTR("Arial"), 10, true)->SetColor(0xffff0000));
 	style4->SetHAlign(Text::HAlignment::Center);
 	style4->SetDataFormat(CSTR("0.00000"));
 	style4->SetBorderLeft(border);
 	style4->SetBorderRight(border);
 	style5 = wb->NewCellStyle();
-	style5->SetFont(wb->NewFont(CSTR("Arial"), 10, true));
-	style5->SetFontColor(0xff0000ff);
+	style5->SetFont(wb->NewFont(CSTR("Arial"), 10, true)->SetColor(0xff0000ff));
 	style5->SetHAlign(Text::HAlignment::Center);
 	style5->SetDataFormat(CSTR("0.00000"));
 	style5->SetBorderLeft(border);
@@ -420,8 +413,7 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	style1->SetBorderTop(border);
 	style1->SetBorderRight(border);
 	style1->SetBorderBottom(border);
-	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, true));
-	style1->SetFontColor(0xff0000ff);
+	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, true)->SetColor(0xff0000ff));
 	style1->SetHAlign(Text::HAlignment::Center);
 	pointName = this->pointList.GetItemNoCheck(0)->pointName.Ptr()[0];
 	while (pointName.v[0] == '0')
@@ -440,8 +432,7 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	style1->SetBorderTop(border);
 	style1->SetBorderRight(border);
 	style1->SetBorderBottom(border);
-	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, true));
-	style1->SetFontColor(0xff0000ff);
+	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, true)->SetColor(0xff0000ff));
 	style1->SetHAlign(Text::HAlignment::Right);
 	style1->SetDataFormat(CSTR("0.00000"));
 	style2 = wb->NewCellStyle();
@@ -450,8 +441,7 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	style2->SetBorderTop(border);
 	style2->SetBorderRight(border);
 	style2->SetBorderBottom(border);
-	style2->SetFont(wb->NewFont(CSTR("Arial"), 12, true));
-	style2->SetFontColor(0xff0000ff);
+	style2->SetFont(wb->NewFont(CSTR("Arial"), 12, true)->SetColor(0xff0000ff));
 	style2->SetHAlign(Text::HAlignment::Right);
 	style2->SetDataFormat(CSTR("0.00 \"mm\""));
 	ws->SetCellDouble(2, 12, this->startLevel);
@@ -462,14 +452,12 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	Double misclosure = (this->startLevel * 100000 - this->endLevel * 100000) - (totalFSHeight - totalBSHeight);
 	Double adjustment = -misclosure / dHCount;
 	style1 = wb->NewCellStyle();
-	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, true));
-	style1->SetFontColor(0xff0000ff);
+	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, true)->SetColor(0xff0000ff));
 	style1->SetDataFormat(CSTR("0.## \"m\""));
 	style1->SetHAlign(Text::HAlignment::Right);
 	style3 = wb->NewCellStyle();
 	style3->SetFillColor(0xffccffcc, Text::SpreadSheet::CellStyle::FillPattern::FP_SOLID_FOREGROUND);
-	style3->SetFont(wb->NewFont(CSTR("Arial"), 10, true));
-	style3->SetFontColor(0xff0000ff);
+	style3->SetFont(wb->NewFont(CSTR("Arial"), 10, true)->SetColor(0xff0000ff));
 	style3->SetDataFormat(CSTR("0.0000 \"mm\""));
 	style3->SetHAlign(Text::HAlignment::Right);
 	ws->SetCellDouble(4, 11, misclosure * 0.01);
@@ -484,8 +472,7 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	ws->SetCellStyle(8, 11, style3);
 
 	style1 = wb->NewCellStyle();
-	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, true));
-	style1->SetFontColor(0xff0000ff);
+	style1->SetFont(wb->NewFont(CSTR("Arial"), 10, true)->SetColor(0xff0000ff));
 	style1->SetFillColor(0xffffff00, Text::SpreadSheet::CellStyle::FillPattern::FP_SOLID_FOREGROUND);
 	style1->SetHAlign(Text::HAlignment::Center);
 	ws->SetCellInt32(9, 11, dHCount);
@@ -519,7 +506,7 @@ Bool Map::Leica::LeicaLevelFile::ExportExcel(NN<IO::SeekableStream> stm, Text::C
 	}
 
 	Exporter::ExcelXMLExporter exporter;
-	succ = exporter.ExportFile(stm, fileName, wb, 0);
+	succ = exporter.ExportFile(stm, fileName, wb, nullptr);
 	wb.Delete();
 	return succ;
 }
@@ -549,11 +536,11 @@ Optional<const Map::Leica::LeicaLevelFile::Measurement> Map::Leica::LeicaLevelFi
 	if (this->pointList.GetItem(index).SetTo(point))
 	{
 		if (point->backPoint.heightDiff == -1)
-			return 0;
+			return nullptr;
 		else
 			return point->backPoint;
 	}
-	return 0;
+	return nullptr;
 }
 
 Optional<const Map::Leica::LeicaLevelFile::Measurement> Map::Leica::LeicaLevelFile::GetPointInter(UIntOS index)
@@ -562,11 +549,11 @@ Optional<const Map::Leica::LeicaLevelFile::Measurement> Map::Leica::LeicaLevelFi
 	if (this->pointList.GetItem(index).SetTo(point))
 	{
 		if (point->interPoint.heightDiff == -1)
-			return 0;
+			return nullptr;
 		else
 			return point->interPoint;
 	}
-	return 0;
+	return nullptr;
 }
 
 Optional<const Map::Leica::LeicaLevelFile::Measurement> Map::Leica::LeicaLevelFile::GetPointFore(UIntOS index)
@@ -575,11 +562,11 @@ Optional<const Map::Leica::LeicaLevelFile::Measurement> Map::Leica::LeicaLevelFi
 	if (this->pointList.GetItem(index).SetTo(point))
 	{
 		if (point->forePoint.heightDiff == -1)
-			return 0;
+			return nullptr;
 		else
 			return point->forePoint;
 	}
-	return 0;
+	return nullptr;
 }
 
 Optional<const Map::Leica::LeicaLevelFile::HeightMeasure> Map::Leica::LeicaLevelFile::GetPointHeight(UIntOS index)
@@ -589,10 +576,10 @@ Optional<const Map::Leica::LeicaLevelFile::HeightMeasure> Map::Leica::LeicaLevel
 	{
 		return point->height;
 	}
-	return 0;
+	return nullptr;
 }
 
-Bool Map::Leica::LeicaLevelFile::CalcPointLevs(NN<Data::ArrayList<Double>> calcLevs, NN<Data::ArrayList<Double>> adjLevS, NN<Data::ArrayList<Double>> adjLevD)
+Bool Map::Leica::LeicaLevelFile::CalcPointLevs(NN<Data::ArrayListNative<Double>> calcLevs, NN<Data::ArrayListNative<Double>> adjLevS, NN<Data::ArrayListNative<Double>> adjLevD)
 {
 	NN<LevelPoint> point;
 	UIntOS i;

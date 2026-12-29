@@ -568,7 +568,7 @@ Optional<IO::StreamData> IO::VirtualPackageFile::GetPItemStmDataNew(NN<const Pac
 		decomp.Delete();
 		if (diff)
 		{
-			IO::Path::DeleteFile(sbuff);
+			IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 			return nullptr;
 		}
 		else
@@ -943,7 +943,7 @@ Bool IO::VirtualPackageFile::CopyTo(UIntOS index, Text::CStringZ destPath, Bool 
 			decomp.Delete();
 			if (diff)
 			{
-				IO::Path::DeleteFile(sb.ToString());
+				IO::Path::DeleteFile(sb.ToCString());
 				succ = false;
 			}
 
@@ -999,7 +999,7 @@ Bool IO::VirtualPackageFile::CopyTo(UIntOS index, Text::CStringZ destPath, Bool 
 
 				if (!succ)
 				{
-					IO::Path::DeleteFile(sb.ToString());
+					IO::Path::DeleteFile(sb.ToCString());
 				}
 			}
 

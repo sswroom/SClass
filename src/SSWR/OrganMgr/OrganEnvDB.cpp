@@ -2275,7 +2275,7 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesWeb
 	recorder.Delete();
 	if (!succ)
 	{
-		IO::Path::DeleteFile(sbuff);
+		IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 		return SSWR::OrganMgr::OrganEnvDB::FS_ERROR;
 	}
 
@@ -2884,7 +2884,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveImages(NN<Data::ArrayListNN<OrganImages>> i
 			}
 			else
 			{
-				IO::Path::DeleteFile(sbuff);
+				IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 			}
 		}
 	}
@@ -3424,7 +3424,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::DelDataFile(NN<DataFileInfo> dataFile)
 	sptr = Text::StrConcatC(sptr, dataFile->fileName->v, dataFile->fileName->leng);
 	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 		return false;
-	IO::Path::DeleteFile(sbuff);
+	IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 	DB::SQLBuilder sql(db);
 	sql.AppendCmdC(CSTR("delete from datafile where id = "));
 	sql.AppendInt32(dataFile->id);
@@ -5002,10 +5002,10 @@ void SSWR::OrganMgr::OrganEnvDB::UpgradeDB2()
 			if (allSucc)
 			{
 				Text::StrConcatC(sptr, UTF8STRC("web"));
-				if (IO::Path::RemoveDirectory(sbuff))
+				if (IO::Path::RemoveDirectory(Text::CStringZ::FromPtr(sbuff)))
 				{
 					Text::StrConcatC(sptr, UTF8STRC("web.txt"));
-					IO::Path::DeleteFile(sbuff);
+					IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 				}
 			}
 		}

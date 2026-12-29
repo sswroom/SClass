@@ -983,7 +983,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			t1 = clk.GetTimeDiff();
 			fileGDB->CloseReader(r);
 
-			sptr = IO::Path::GetRealPath(sbuff, UTF8STRC("~/Progs/Temp/Lamppost.csv"));
+			sptr = IO::Path::GetRealPath(sbuff, CSTR("~/Progs/Temp/Lamppost.csv"));
 			{
 				IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 				clk.Start();

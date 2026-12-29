@@ -109,7 +109,7 @@ void IO::BTCapturer::StoreStatus()
 			UnsafeArray<const UTF8Char> lastFileName;
 			if (this->lastFileName.SetTo(lastFileName))
 			{
-				IO::Path::DeleteFile(lastFileName);
+				IO::Path::DeleteFile(Text::CStringZ::FromPtr(lastFileName));
 				Text::StrDelNew(lastFileName);
 			}
 			this->lastFileName = Text::StrCopyNewC(sbuff, (UIntOS)(sptr - sbuff));

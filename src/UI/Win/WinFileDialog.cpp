@@ -176,7 +176,7 @@ Bool UI::Win::WinFileDialog::ShowDialog(Optional<ControlHandle> ownerHandle)
 			i = 0;
 			while (i < filterCnt)
 			{
-				if (this->patterns.GetItem(i).SetTo(pattern) && IO::Path::FilePathMatch(u8fname->v, u8fname->leng, pattern->v, pattern->leng))
+				if (this->patterns.GetItem(i).SetTo(pattern) && IO::Path::FilePathMatch(u8fname->ToCString(), pattern->ToCString()))
 				{
 					if (!found)
 					{

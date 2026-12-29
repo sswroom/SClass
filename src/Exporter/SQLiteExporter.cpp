@@ -51,7 +51,9 @@ Bool Exporter::SQLiteExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStr
 	{
 		return false;
 	}
-	IO::Path::DeleteFile(fileName.v);
+	Text::StringBuilderUTF8 path;
+	path.Append(fileName);
+	IO::Path::DeleteFile(path.ToCString());
 	NN<DB::DBTool> destDB;
 	IO::LogTool log;
 	NN<DB::ReadingDB> sDB;

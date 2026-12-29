@@ -92,7 +92,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringZ dir)
 	submit.SetItemU32(CSTR("index"), 0);
 	CHECK(attachmentTool.Invoke(submit, session));
 	CHECK(session.GetDataText().SetTo(text) && text->Equals(UTF8STRC("Attachment will be submitted in the next message.")));
-	CHECK(IO::Path::DeleteFile(filePath.ToString()));
+	CHECK(IO::Path::DeleteFile(filePath.ToCString()));
 
 	input.SetItemU32(CSTR("srid"), 3857);
 	input.SetItemF64(CSTR("minX"), -100000);
@@ -108,7 +108,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringZ dir)
 	CHECK(engine->LoadImage(filePath.ToCString()).SetTo(image));
 	CHECK((image->PixelGet32(512, 384) & 0xffffff) != 0xffffff);
 	engine->DeleteImage(image);
-	CHECK(IO::Path::DeleteFile(filePath.ToString()));
+	CHECK(IO::Path::DeleteFile(filePath.ToCString()));
 
 	input.SetItemU32(CSTR("layer"), 1);
 	input.SetItemU32(CSTR("srid"), 4326);
@@ -138,7 +138,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringZ dir)
 	CHECK((image->PixelGet32(380, 100) & 0xffffff) != 0xffffff);
 	CHECK((image->PixelGet32(200, 100) & 0xffffff) == 0xffffff);
 	engine->DeleteImage(image);
-	CHECK(IO::Path::DeleteFile(filePath.ToString()));
+	CHECK(IO::Path::DeleteFile(filePath.ToCString()));
 
 	input.SetItemU32(CSTR("width"), 200);
 	input.SetItemU32(CSTR("height"), 400);
@@ -155,7 +155,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringZ dir)
 	CHECK((image->PixelGet32(190, 200) & 0xffffff) != 0xffffff);
 	CHECK((image->PixelGet32(100, 200) & 0xffffff) == 0xffffff);
 	engine->DeleteImage(image);
-	CHECK(IO::Path::DeleteFile(filePath.ToString()));
+	CHECK(IO::Path::DeleteFile(filePath.ToCString()));
 
 	Data::VariObject widthOnly(Data::VariObject::NameType::Field);
 	widthOnly.SetItemStr(CSTR("action"), U8STR("render"));
@@ -177,7 +177,7 @@ static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringZ dir)
 	CHECK((image->PixelGet32(150, 384) & 0xffffff) != 0xffffff);
 	CHECK((image->PixelGet32(299, 767) & 0xffffff) == 0xffffff);
 	engine->DeleteImage(image);
-	CHECK(IO::Path::DeleteFile(filePath.ToString()));
+	CHECK(IO::Path::DeleteFile(filePath.ToCString()));
 
 	tool.AddLayer(datumLayer);
 	input.SetItemU32(CSTR("layer"), 2);
@@ -192,12 +192,12 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	AI::AISession session(CSTR("test"), CSTR(""));
 	Text::CStringZ id = session.GetSessionId();
 	UTF8Char tempPath[512];
-	UnsafeArray<UTF8Char> end = IO::Path::GetTempFile(tempPath, id.v, id.leng);
+	UnsafeArray<UTF8Char> end = IO::Path::GetTempFile(tempPath, id);
 	Text::CStringZ dir = CSTRZP(tempPath, end);
 	if (!IO::Path::CreateDirectory(dir))
 		return 1;
 	NN<Media::DrawEngine> engine = Media::DrawEngineFactory::CreateDrawEngine();
 	Bool ok = TestTool(engine, dir);
 	engine.Delete();
-	return IO::Path::RemoveDirectory(tempPath) && ok ? 0 : 1;
+	return IO::Path::RemoveDirectory(Text::CStringZ::FromPtr(tempPath)) && ok ? 0 : 1;
 }

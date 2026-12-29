@@ -21,11 +21,11 @@ namespace Net
 		SMSGatewayIntersoft(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, NN<Text::EncodingFactory> encFact, Optional<IO::LogTool> log);
 		virtual ~SMSGatewayIntersoft();
 
-		virtual Bool IsTargetValid(Text::CStringNN targetNum);
-		virtual Bool SendSMS(Text::CStringNN targetNum, Text::CStringNN msg);
+		virtual Bool IsTargetValid(Text::CStringNZ targetNum);
+		virtual Bool SendSMS(Text::CStringNZ targetNum, Text::CStringNZ msg);
 
-		void SetAccount(Text::CStringNN userName, Text::CStringNN password);
-		Bool SendSMS(Text::CStringNN userName, Text::CStringNN password, Text::CStringNN targetNum, Text::CStringNN msg);
+		void SetAccount(Text::CStringNZ userName, Text::CStringNZ password);
+		Bool SendSMS(Text::CStringNZ userName, Text::CStringNZ password, Text::CStringNZ targetNum, Text::CStringNZ msg);
 	};
 }
 #endif

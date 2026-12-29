@@ -197,7 +197,7 @@ static Bool CheckGeoJSON(NN<AI::AIReadDBTool> tool, Text::CStringNZ path, Text::
 	IO::FileStream file(filePath.ToCString(), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	UIntOS length = file.Read(Data::ByteArray(bytes, sizeof(bytes)));
 	file.Close();
-	IO::Path::DeleteFile(filePath.ToString());
+	IO::Path::DeleteFile(filePath.ToCString());
 	NN<Text::JSONBase> actual;
 	NN<Text::JSONBase> wanted;
 	if (!Text::JSONBase::ParseJSON(Text::CStringNZ(bytes, length)).SetTo(actual))
@@ -377,7 +377,7 @@ static Bool CheckChart(NN<Media::DrawEngine> engine, NN<AI::AIReadDBTool> tool, 
 	{
 		valid = false;
 	}
-	IO::Path::DeleteFile(filePath.ToString());
+	IO::Path::DeleteFile(filePath.ToCString());
 	return valid;
 }
 
@@ -484,7 +484,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	AI::AIReadDBTool badGeoPath(geometryDB, CSTR(""), false, nullptr);
 	badGeoPath.SetAttachmentPath(missingPath.ToCString());
 	Bool geoExportFailed = CheckGeoError(badGeoPath, CSTR("SELECT 1 AS geom"), CSTR("map"), CSTR("sql2geojson: failed to export GeoJSON"));
-	CHECK(IO::Path::DeleteFile(missingPath.ToString()));
+	CHECK(IO::Path::DeleteFile(missingPath.ToCString()));
 	CHECK(exportFailed);
 	CHECK(geoExportFailed);
 

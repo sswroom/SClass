@@ -489,7 +489,7 @@ Bool IO::SMake::LoadConfigFile(Text::CStringNZ cfgFile)
 				sb.Replace('/', IO::Path::PATH_SEPERATOR);
 			}
 			str1 = sb.SubstrTrim(8);
-			if (IO::Path::IsSearchPattern(str1.v))
+			if (IO::Path::IsSearchPattern(str1.ToCString()))
 			{
 				IO::FileFindRecur srch(str1.ToCString());
 				Text::CString cstr;
@@ -709,7 +709,9 @@ Bool IO::SMake::ParseSource(NN<Data::FastStringMapNative<Int32>> objList,
 	}
 	if (skipCheck)
 	{
-		Data::Timestamp t = IO::Path::GetModifyTime(fileName.v);
+		Text::StringBuilderUTF8 path;
+		path.Append(fileName);
+		Data::Timestamp t = IO::Path::GetModifyTime(path.ToCString());
 		if (t.IsNull())
 		{
 			tmpSb->ClearStr();
@@ -923,7 +925,7 @@ Bool IO::SMake::ParseHeader(NN<Data::FastStringMapNative<Int32>> objList,
 	while (i == 2)
 	{
 		i = Text::StrSplitTrimP(sarr, 2, sarr[1], ':');
-		sptr = IO::Path::GetRealPath(sbuff, sarr[0].v, sarr[0].leng);
+		sptr = IO::Path::GetRealPath(sbuff, sarr[0].ToCString());
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 		sptr = headerFile->ConcatTo(sptr);
 
@@ -965,7 +967,7 @@ Bool IO::SMake::ParseHeader(NN<Data::FastStringMapNative<Int32>> objList,
 	}
 	tmpSb->AppendUTF8Char(IO::Path::PATH_SEPERATOR);
 	tmpSb->AppendC(currHeader, (UIntOS)(currHeaderEnd - currHeader));
-	sptr = IO::Path::GetRealPath(sbuff, tmpSb->ToString(), tmpSb->GetLength());
+	sptr = IO::Path::GetRealPath(sbuff, tmpSb->ToCString());
 	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::File)
 	{
 		if (headerList.SetTo(nnheaderList) && nnheaderList->SortedIndexOf(headerFile) < 0)
@@ -1357,13 +1359,13 @@ Bool IO::SMake::CompileProgInternal(NN<const ProgramItem> prog, Bool asmListing,
 			sb.Append(this->basePath);
 			if (srcFile->StartsWith('!'))
 			{
-				IO::Path::AppendPath(sb, srcFile->v + 1, srcFile->leng - 1);
+				IO::Path::AppendPath(sb, srcFile->ToCString().Substring(1));
 			}
 			else
 			{
-				IO::Path::AppendPath(sb, srcFile->v, srcFile->leng);
+				IO::Path::AppendPath(sb, srcFile->ToCString());
 			}
-			if ((dt1 = IO::Path::GetModifyTime(sb.ToString())).IsNull())
+			if ((dt1 = IO::Path::GetModifyTime(sb.ToCString())).IsNull())
 			{
 				sb.ClearStr();
 				sb.AppendC(UTF8STRC("Source file time cannot get: "));
@@ -1398,7 +1400,7 @@ Bool IO::SMake::CompileProgInternal(NN<const ProgramItem> prog, Bool asmListing,
 			sb.AppendC(UTF8STRC(OBJECTPATH));
 			sb.AppendUTF8Char(IO::Path::PATH_SEPERATOR);
 			sb.Append(subProg->name);
-			if (!(dt2 = IO::Path::GetModifyTime(sb.ToString())).IsNull())
+			if (!(dt2 = IO::Path::GetModifyTime(sb.ToCString())).IsNull())
 			{
 				thisTime = dt2.ToTicks();
 				if (thisTime >= lastTime)
@@ -1599,7 +1601,7 @@ Bool IO::SMake::CompileProgInternal(NN<const ProgramItem> prog, Bool asmListing,
 	{
 		skipLink = true;
 	}
-	else if (!(dt2 = IO::Path::GetModifyTime(sb.ToString())).IsNull())
+	else if (!(dt2 = IO::Path::GetModifyTime(sb.ToCString())).IsNull())
 	{
 		thisTime = dt2.ToTicks();
 		if (thisTime >= latestTime)
@@ -1699,10 +1701,10 @@ Bool IO::SMake::CompileProgInternal(NN<const ProgramItem> prog, Bool asmListing,
 			}
 			if (!this->ExecuteCmd(sb.ToCString()))
 			{
-				IO::Path::DeleteFile((const UTF8Char*)"filelist.txt");
+				IO::Path::DeleteFile(CSTR("filelist.txt"));
 				return false;
 			}
-			IO::Path::DeleteFile((const UTF8Char*)"filelist.txt");
+			IO::Path::DeleteFile(CSTR("filelist.txt"));
 		}
 		else if (this->asyncMode)
 		{
@@ -2045,7 +2047,7 @@ void IO::SMake::CleanFiles()
 		{
 			if (pt == IO::Path::PathType::File)
 			{
-				IO::Path::DeleteFile(sbuff);
+				IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 			}
 		}
 		IO::Path::FindFileClose(sess);

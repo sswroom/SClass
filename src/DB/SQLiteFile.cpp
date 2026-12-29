@@ -63,7 +63,7 @@ DB::SQLiteFile::~SQLiteFile()
 	sqlite3_shutdown();
 	if (this->delOnClose)
 	{
-		IO::Path::DeleteFile(this->fileName->v);
+		IO::Path::DeleteFile(this->fileName->ToCString());
 	}
 	this->fileName->Release();
 	OPTSTR_DEL(this->lastErrMsg);

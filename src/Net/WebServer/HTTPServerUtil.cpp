@@ -305,7 +305,7 @@ Bool Net::WebServer::HTTPServerUtil::ResponseFile(NN<Net::WebServer::WebRequest>
 		}
 	}
 
-	sptr2 = IO::Path::GetFileExt(sbuff, fileName.v, fileName.leng);
+	sptr2 = IO::Path::GetFileExt(sbuff, fileName);
 	mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr2));
 
 	sizeLeft = fs.GetLength();

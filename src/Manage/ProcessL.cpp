@@ -650,7 +650,7 @@ Data::Timestamp Manage::Process::GetStartTime()
 {
 	UTF8Char sbuff[128];
 	Text::StrUIntOS(Text::StrConcatC(sbuff, UTF8STRC("/proc/")), this->procId);
-	return IO::Path::GetModifyTime(sbuff);
+	return IO::Path::GetModifyTime(Text::CStringZ::FromPtr(sbuff));
 }
 
 UIntOS Manage::Process::GetHandles(NN<Data::ArrayListNative<HandleInfo>> handleList)

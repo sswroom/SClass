@@ -117,7 +117,7 @@ SSWR::ServerMonitor::ServerMonitorCore::ServerMonitorCore() : checkThread(CheckT
 	this->log.AddFileLog(CSTRZP(sbuff, sptr), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Raw, nullptr, false);
 
 	sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
-	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("cfg"));
+	sptr = IO::Path::ReplaceExt(sbuff, CSTR("cfg"));
 	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) != IO::Path::PathType::File)
 	{
 		IO::FileStream fs(CSTRZP(sbuff, sptr), IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);

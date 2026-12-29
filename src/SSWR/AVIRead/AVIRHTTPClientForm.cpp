@@ -127,7 +127,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 			me->reqBody = MemAlloc(UInt8, me->reqBodyLen);
 			fs.Read(Data::ByteArray((UInt8*)me->reqBody.Ptr(), me->reqBodyLen));
 		}
-		sptr = IO::Path::GetFileExt(sbuff, fileName->v, fileName->leng);
+		sptr = IO::Path::GetFileExt(sbuff, fileName->ToCString());
 		if (sptr != sbuff)
 		{
 			mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr));
@@ -199,7 +199,7 @@ void __stdcall SSWR::AVIRead::AVIRHTTPClientForm::OnRequestClicked(AnyType userO
 				mstm.Write(CSTRZP(sbuff, sptr).ToByteArray());
 				mstm.Write(CSTR("\"\r\n").ToByteArray());
 
-				sptr = IO::Path::GetFileExt(sbuff, &s->v[k], s->leng - k);
+				sptr = IO::Path::GetFileExt(sbuff, s->ToCString().Substring(k));
 				mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr));
 				mstm.Write(CSTR("Content-Type: ").ToByteArray());
 				mstm.Write(mime.ToByteArray());

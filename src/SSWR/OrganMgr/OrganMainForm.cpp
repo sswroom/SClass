@@ -847,7 +847,7 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnImageClipboardClicked(AnyType us
 					clipboard.GetDataText(urlFmt, urlSb);
 					clipboard.GetDataText(filePathFmt, fileNameSb);
 
-					if (IO::Path::GetFileSize(fileNameSb.ToString()) > 0)
+					if (IO::Path::GetFileSize(fileNameSb.ToCString()) > 0)
 					{
 						{
 							IO::FileStream fs(fileNameSb.ToCString(), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);

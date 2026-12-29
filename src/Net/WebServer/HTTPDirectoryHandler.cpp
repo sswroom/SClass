@@ -233,7 +233,7 @@ void Net::WebServer::HTTPDirectoryHandler::ResponsePackageFile(NN<Net::WebServer
 			}
 			else
 			{
-				sptr2 = IO::Path::GetFileExt(sbuff2, sbuff, (UIntOS)(sptr - sbuff));
+				sptr2 = IO::Path::GetFileExt(sbuff2, CSTRP(sbuff, sptr));
 				Text::CStringZ mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr2));
 				sbOut.AppendNE(mime.v, mime.leng);
 				sbOut.AppendNE(UTF8STRC("</td><td>"));
@@ -257,7 +257,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::ResponsePackageFileItem(NN<Net::WebSe
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
 	UInt8 compBuff[10];
-	sptr = IO::Path::GetFileExt(sbuff, pitem->name->v, pitem->name->leng);
+	sptr = IO::Path::GetFileExt(sbuff, pitem->name->ToCString());
 	Text::CStringZ mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr));
 
 	if (pitem->itemType == IO::PackFileItem::PackItemType::Compressed && pitem->compInfo->compMethod == Data::Compress::Decompressor::CM_DEFLATE)
@@ -744,7 +744,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 			UInt64 sizeLeft;
 			NN<Text::String> hdrVal;
 
-			sptr3 = IO::Path::GetFileExt(sbuff, sptr, sptrLen);
+			sptr3 = IO::Path::GetFileExt(sbuff, Text::CStringNZ(sptr, sptrLen));
 			IO::FileStream fs({sptr, sptrLen}, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
 			Data::Timestamp t;
 			t = fs.GetModifyTime();
@@ -1100,7 +1100,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 								}
 								else
 								{
-									sptr4 = IO::Path::GetFileExt(sbuff2, sptr2, (UIntOS)(sptr3 - sptr2));
+									sptr4 = IO::Path::GetFileExt(sbuff2, CSTRP(sptr2, sptr3));
 									mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr4));
 									sbOut.AppendNE2(mime.v, mime.leng, UTF8STRC("</td><td>"));
 									sbOut.AppendU64(fileSize);
@@ -1200,7 +1200,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 							}
 							else
 							{
-								sptr3 = IO::Path::GetFileExt(sbuff2, ent->fileName->v, ent->fileName->leng);
+								sptr3 = IO::Path::GetFileExt(sbuff2, ent->fileName->ToCString());
 								mime = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff2, sptr3));
 								sbOut.AppendNE2(mime.v, mime.leng, UTF8STRC("</td><td>"));
 								sbOut.AppendU64(ent->fileSize);
@@ -1317,7 +1317,7 @@ Bool Net::WebServer::HTTPDirectoryHandler::DoFileRequest(NN<Net::WebServer::WebR
 			mutUsage.EndUse();
 		}
 
-		sptr3 = IO::Path::GetFileExt(sbuff, sptr, sptrLen);
+		sptr3 = IO::Path::GetFileExt(sbuff, Text::CStringNZ(sptr, sptrLen));
 
 		Bool partial = false;
 		sizeLeft = fs.GetLength();

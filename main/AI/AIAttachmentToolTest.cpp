@@ -107,8 +107,8 @@ static Bool TestDBOutput(Text::CStringZ path)
 	outputDir.AppendUTF8Char(IO::Path::PATH_SEPERATOR);
 	outputDir.AppendC(relativePath.v, slash);
 	Bool exists = IO::Path::GetPathType(filePath.ToCString()) == IO::Path::PathType::File;
-	Bool deleted = IO::Path::DeleteFile(filePath.ToString());
-	Bool removedDir = IO::Path::RemoveDirectory(outputDir.ToString());
+	Bool deleted = IO::Path::DeleteFile(filePath.ToCString());
+	Bool removedDir = IO::Path::RemoveDirectory(outputDir.ToCString());
 	return ok && exists && deleted && removedDir;
 }
 
@@ -137,7 +137,7 @@ static Bool TestMarkdownOutput(Text::CStringNZ path)
 		ok = ok && tool.Invoke(input, session) && session.GetDataText().SetTo(text) &&
 			Text::StrIndexOf(text->v, U8STR("\"line\":\"needle\"")) != INVALID_INDEX;
 	}
-	Bool removed = IO::Path::DeleteFile(filePath.ToString());
+	Bool removed = IO::Path::DeleteFile(filePath.ToCString());
 	CHECK(ok && removed);
 	return true;
 }
@@ -283,7 +283,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	AI::AISession unique(CSTR("test"), CSTR(""));
 	Text::CStringZ id = unique.GetSessionId();
 	UTF8Char tempPath[512];
-	UnsafeArray<UTF8Char> tempEnd = IO::Path::GetTempFile(tempPath, id.v, id.leng);
+	UnsafeArray<UTF8Char> tempEnd = IO::Path::GetTempFile(tempPath, id);
 	Text::CStringZ dir = CSTRZP(tempPath, tempEnd);
 	if (!IO::Path::CreateDirectory(dir))
 		return 1;
@@ -306,9 +306,9 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	}
 	written = written && WriteLargeFile(largePath.ToCString(), 20 * 1024 * 1024 + 1);
 	Bool passed = written && TestOutput() && TestDBOutput(dir) && TestMarkdownOutput(dir) && TestAttachment(dir);
-	Bool removedImage = IO::Path::DeleteFile(imagePath.ToString());
-	Bool removedPdf = IO::Path::DeleteFile(pdfPath.ToString());
-	Bool removedLarge = IO::Path::DeleteFile(largePath.ToString());
-	Bool removedDir = IO::Path::RemoveDirectory(tempPath);
+	Bool removedImage = IO::Path::DeleteFile(imagePath.ToCString());
+	Bool removedPdf = IO::Path::DeleteFile(pdfPath.ToCString());
+	Bool removedLarge = IO::Path::DeleteFile(largePath.ToCString());
+	Bool removedDir = IO::Path::RemoveDirectory(Text::CStringZ::FromPtr(tempPath));
 	return passed && removedImage && removedPdf && removedLarge && removedDir ? 0 : 1;
 }

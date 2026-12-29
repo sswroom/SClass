@@ -56,7 +56,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 #endif
 
 	IO::Path::GetProcessFileName(sbuff);
-	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("log"));
+	sptr = IO::Path::ReplaceExt(sbuff, CSTR("log"));
 	Manage::ExceptionRecorder exHdlr(CSTRZP(sbuff, sptr), Manage::ExceptionRecorder::EA_CLOSE);
 	if (Core::ProgControl::CreateGUICore(progCtrl).SetTo(ui))
 	{

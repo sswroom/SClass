@@ -283,7 +283,7 @@ Bool IO::ProgramLinkManager::DeleteLink(Text::CStringZ linkName)
 	}
 	if (IO::Path::GetPathType(CSTRZP(sbuff, sptr)) == IO::Path::PathType::File)
 	{
-		return IO::Path::DeleteFile(sbuff);
+		return IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 	}
 	return false;
 }

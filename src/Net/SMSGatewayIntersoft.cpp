@@ -15,8 +15,8 @@ Net::SMSGatewayIntersoft::SMSGatewayIntersoft(NN<Net::SocketFactory> sockf, Opti
 	this->ssl = ssl;
 	this->log = log;
 	this->encFact = encFact;
-	this->userName = 0;
-	this->password = 0;
+	this->userName = nullptr;
+	this->password = nullptr;
 }
 
 Net::SMSGatewayIntersoft::~SMSGatewayIntersoft()
@@ -25,7 +25,7 @@ Net::SMSGatewayIntersoft::~SMSGatewayIntersoft()
 	OPTSTR_DEL(this->password);
 }
 
-Bool Net::SMSGatewayIntersoft::IsTargetValid(Text::CStringNN targetNum)
+Bool Net::SMSGatewayIntersoft::IsTargetValid(Text::CStringNZ targetNum)
 {
 	if (!targetNum.StartsWith(UTF8STRC("+852")))
 	{
@@ -39,7 +39,7 @@ Bool Net::SMSGatewayIntersoft::IsTargetValid(Text::CStringNN targetNum)
 
 }
 
-Bool Net::SMSGatewayIntersoft::SendSMS(Text::CStringNN targetNum, Text::CStringNN msg)
+Bool Net::SMSGatewayIntersoft::SendSMS(Text::CStringNZ targetNum, Text::CStringNZ msg)
 {
 	NN<Text::String> userName;
 	NN<Text::String> password;
@@ -50,7 +50,7 @@ Bool Net::SMSGatewayIntersoft::SendSMS(Text::CStringNN targetNum, Text::CStringN
 	return this->SendSMS(userName->ToCString(), password->ToCString(), targetNum, msg);
 }
 
-void Net::SMSGatewayIntersoft::SetAccount(Text::CStringNN userName, Text::CStringNN password)
+void Net::SMSGatewayIntersoft::SetAccount(Text::CStringNZ userName, Text::CStringNZ password)
 {
 	if (userName.leng > 0 && password.leng > 0)
 	{
@@ -61,7 +61,7 @@ void Net::SMSGatewayIntersoft::SetAccount(Text::CStringNN userName, Text::CStrin
 	}
 }
 
-Bool Net::SMSGatewayIntersoft::SendSMS(Text::CStringNN userName, Text::CStringNN password, Text::CStringNN targetNum, Text::CStringNN msg)
+Bool Net::SMSGatewayIntersoft::SendSMS(Text::CStringNZ userName, Text::CStringNZ password, Text::CStringNZ targetNum, Text::CStringNZ msg)
 {
 	UTF8Char sbuff[2048];
 	UnsafeArray<UTF8Char> sptr;
@@ -71,16 +71,16 @@ Bool Net::SMSGatewayIntersoft::SendSMS(Text::CStringNN userName, Text::CStringNN
 	}
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(UTF8STRC("https://login.speedfax.net/SMSWS/sms.asmx/AddMessage?UserName="));
-	sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, userName.v);
+	sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, userName);
 	sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	sb.AppendC(UTF8STRC("&Password="));
-	sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, password.v);
+	sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, password);
 	sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	sb.AppendC(UTF8STRC("&MobileNumber="));
-	sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, &targetNum.v[4]);
+	sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, targetNum.Substring(4));
 	sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	sb.AppendC(UTF8STRC("&Message="));
-	sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, msg.v);
+	sptr = Text::TextBinEnc::FormEncoding::FormEncode(sbuff, msg);
 	sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	sb.AppendC(UTF8STRC("&ScheduleTime="));
 

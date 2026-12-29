@@ -1480,7 +1480,7 @@ Int32 Manage::Process::ExecuteProcessW(UnsafeArray<const WChar> cmd, NN<Text::St
 	PROCESS_INFORMATION procInfo;
 	STARTUPINFOW startInfo;
 	BOOL createRet;
-	sptr = IO::Path::GetTempFile(tmpFile, UTF8STRC("ProcessTmp"));
+	sptr = IO::Path::GetTempFile(tmpFile, CSTR("ProcessTmp"));
 	sptr = Text::StrUInt32(sptr, (UInt32)GetCurrProcId());
 	sptr = Text::StrConcatC(sptr, UTF8STRC("_"));
 	sptr = Text::StrInt32(sptr, Sync::Interlocked::IncrementI32(Process_ExecFileId));

@@ -21,7 +21,7 @@ namespace Math
 			NN<GeographicCoordinateSystemBF> gcs;
 
 		public:
-			ProjectedCoordinateSystemBF(Text::CStringNN name, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, Double latAdj, Double lonAdj, NN<GeographicCoordinateSystemBF> gcs);
+			ProjectedCoordinateSystemBF(Text::CStringNZ name, Double falseEasting, Double falseNorthing, Double centralMeridian, Double latitudeOfOrigin, Double scaleFactor, Double latAdj, Double lonAdj, NN<GeographicCoordinateSystemBF> gcs);
 			virtual ~ProjectedCoordinateSystemBF();
 
 			virtual void CalSurfaceDistanceXY(NN<const Math::BigFloat> x1, NN<const Math::BigFloat> y1, NN<const Math::BigFloat> x2, NN<const Math::BigFloat> y2, NN<Math::BigFloat> dist, Math::Unit::Distance::DistanceUnit unit) const;

@@ -221,7 +221,7 @@ Bool Media::ProfiledResizer::SaveProfile(Text::CStringNZ fileName)
 	if (fileName.leng == 0)
 	{
 		IO::Path::GetProcessFileName(sbuff);
-		sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("prof"));
+		sptr = IO::Path::ReplaceExt(sbuff, CSTR("prof"));
 		fileName = CSTRZP(sbuff, sptr);
 	}
 	IO::FileStream fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -282,7 +282,7 @@ Bool Media::ProfiledResizer::LoadProfile(Text::CStringNZ fileName)
 	if (fileName.leng == 0)
 	{
 		IO::Path::GetProcessFileName(sbuff);
-		sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("prof"));
+		sptr = IO::Path::ReplaceExt(sbuff, CSTR("prof"));
 		NEW_CLASSNN(csv, DB::CSVFile(CSTRZP(sbuff, sptr), 65001));
 	}
 	else

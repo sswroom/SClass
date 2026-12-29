@@ -261,18 +261,16 @@ void Media::OpenSLESRenderer::OnEvent()
 	this->playEvt->Set();
 }
 
-Media::OpenSLESRenderer::OpenSLESRenderer(UnsafeArrayOpt<const UTF8Char> devName)
+Media::OpenSLESRenderer::OpenSLESRenderer(Text::CStringOptNZ devName)
 {
-	UnsafeArray<const UTF8Char> nndevName;
+	Text::CStringNZ nndevName;
 	if (!devName.SetTo(nndevName))
 	{
-		UTF8Char sbuff[16];
-		Text::StrInt32(sbuff, 0);
-		this->devName = Text::StrCopyNew(sbuff);
+		this->devName = Text::String::New(CSTR("0"));
 	}
 	else
 	{
-		this->devName = Text::StrCopyNew(nndevName);
+		this->devName = Text::String::New(nndevName);
 	}
 	this->audsrc = nullptr;
 	this->playing = false;
@@ -292,7 +290,7 @@ Media::OpenSLESRenderer::~OpenSLESRenderer()
 	}
 	ClassData *clsData = (ClassData*)this->hand;
 	MemFree(clsData);
-	Text::StrDelNew(this->devName);
+	this->devName->Release();
 }
 
 Bool Media::OpenSLESRenderer::IsError()

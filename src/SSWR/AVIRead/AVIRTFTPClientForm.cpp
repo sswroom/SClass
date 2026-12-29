@@ -77,7 +77,7 @@ void __stdcall SSWR::AVIRead::AVIRTFTPClientForm::OnRecvClick(AnyType userObj)
 			else
 			{
 				fs.Close();
-				IO::Path::DeleteFile(sbuff);
+				IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 				me->ui->ShowMsgOK(CSTR("Error in saving file"), CSTR("TFTP Client"), me);
 			}
 		}

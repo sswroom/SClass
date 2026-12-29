@@ -18,8 +18,8 @@
 
 Bool SSWR::DownloadMonitor::DownMonCore::FFMPEGMux(UnsafeArray<const UTF8Char> videoFile, UnsafeArray<const UTF8Char> audioFile, UnsafeArray<const UTF8Char> outFile)
 {
-	UInt64 fileSize1 = IO::Path::GetFileSize(videoFile);
-	UInt64 fileSize2 = IO::Path::GetFileSize(audioFile);
+	UInt64 fileSize1 = IO::Path::GetFileSize(Text::CStringZ::FromPtr(videoFile));
+	UInt64 fileSize2 = IO::Path::GetFileSize(Text::CStringZ::FromPtr(audioFile));
 	if (fileSize1 < 1024)
 		return false;
 	if (fileSize2 < 1024)
@@ -40,7 +40,7 @@ Bool SSWR::DownloadMonitor::DownMonCore::FFMPEGMux(UnsafeArray<const UTF8Char> v
 	{
 		Sync::SimpleThread::Sleep(100);
 	}
-	fileSize2 = IO::Path::GetFileSize(outFile);
+	fileSize2 = IO::Path::GetFileSize(Text::CStringZ::FromPtr(outFile));
 	if ((Double)fileSize1 > (Double)fileSize2 * 0.9 && (Double)fileSize1 < (Double)fileSize2 * 1.1)
 	{
 		return true;
@@ -53,8 +53,8 @@ Bool SSWR::DownloadMonitor::DownMonCore::FFMPEGMux(UnsafeArray<const UTF8Char> v
 
 Bool SSWR::DownloadMonitor::DownMonCore::FFMPEGMuxAAC(UnsafeArray<const UTF8Char> videoFile, UnsafeArray<const UTF8Char> audioFile, UnsafeArray<const UTF8Char> outFile)
 {
-	UInt64 fileSize1 = IO::Path::GetFileSize(videoFile);
-	UInt64 fileSize2 = IO::Path::GetFileSize(audioFile);
+	UInt64 fileSize1 = IO::Path::GetFileSize(Text::CStringZ::FromPtr(videoFile));
+	UInt64 fileSize2 = IO::Path::GetFileSize(Text::CStringZ::FromPtr(audioFile));
 	if (fileSize1 < 1024)
 		return false;
 	if (fileSize2 < 1024)
@@ -75,7 +75,7 @@ Bool SSWR::DownloadMonitor::DownMonCore::FFMPEGMuxAAC(UnsafeArray<const UTF8Char
 	{
 		Sync::SimpleThread::Sleep(100);
 	}
-	fileSize2 = IO::Path::GetFileSize(outFile);
+	fileSize2 = IO::Path::GetFileSize(Text::CStringZ::FromPtr(outFile));
 	if ((Double)fileSize1 > (Double)fileSize2 * 0.9 && (Double)fileSize1 < (Double)fileSize2 * 1.1)
 	{
 		return true;
@@ -166,8 +166,8 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".aac"));
 					if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 					{
-						fileSize = IO::Path::GetFileSize(sbuff);
-						fileSize2 = IO::Path::GetFileSize(sbuff2);
+						fileSize = IO::Path::GetFileSize(Text::CStringZ::FromPtr(sbuff));
+						fileSize2 = IO::Path::GetFileSize(Text::CStringZ::FromPtr(sbuff2));
 						if (fileSize >= 1024 && fileSize2 >= 1024)
 						{
 							sptr3 = this->ytPath->ConcatTo(sbuff3);
@@ -183,12 +183,12 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 								this->chkStatus = CS_VALIDATING;
 								if (VideoValid({sbuff3, (UIntOS)(sptr3 - sbuff3)}))
 								{
-									IO::Path::DeleteFile(sbuff);
-									IO::Path::DeleteFile(sbuff2);
+									IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
+									IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff2));
 								}
 								else
 								{
-									IO::Path::DeleteFile(sbuff3);
+									IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff3));
 								}
 								this->chkStatus = CS_CHECKING;
 							}
@@ -222,8 +222,8 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 					sptr2 = Text::StrConcatC(sptr2, UTF8STRC(".opus"));
 					if (IO::Path::GetPathType(CSTRZP(sbuff2, sptr2)) == IO::Path::PathType::File)
 					{
-						fileSize = IO::Path::GetFileSize(sbuff);
-						fileSize2 = IO::Path::GetFileSize(sbuff2);
+						fileSize = IO::Path::GetFileSize(Text::CStringZ::FromPtr(sbuff));
+						fileSize2 = IO::Path::GetFileSize(Text::CStringZ::FromPtr(sbuff2));
 						if (fileSize >= 1024 && fileSize2 >= 1024)
 						{
 							sptr3 = this->ytPath->ConcatTo(sbuff3);
@@ -239,12 +239,12 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 								this->chkStatus = CS_VALIDATING;
 								if (VideoValid({sbuff3, (UIntOS)(sptr3 - sbuff3)}))
 								{
-									IO::Path::DeleteFile(sbuff);
-									IO::Path::DeleteFile(sbuff2);
+									IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
+									IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff2));
 								}
 								else
 								{
-									IO::Path::DeleteFile(sbuff3);
+									IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff3));
 
 									sptr2 = errPath->ConcatTo(sbuff2);
 									if (sptr2[-1] != IO::Path::PATH_SEPERATOR)
@@ -332,7 +332,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 						this->chkStatus = CS_VALIDATING;
 						if (VideoValid(CSTRZP(sbuff2, sptr2)))
 						{
-							IO::Path::DeleteFile(sbuff);
+							IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 							Text::StrConcatC(sbuff, sbuff2, (UIntOS)(sptr2 - sbuff2));
 
 							Int32 webType = 0;
@@ -358,7 +358,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 						}
 						else
 						{
-							IO::Path::DeleteFile(sbuff);
+							IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 
 							sptr2 = errPath->ConcatTo(sbuff2);
 							if (sptr2[-1] != IO::Path::PATH_SEPERATOR)
@@ -397,7 +397,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 							this->chkStatus = CS_VALIDATING;
 							if (VideoValid(CSTRZP(sbuff2, sptr2)))
 							{
-								IO::Path::DeleteFile(sbuff);
+								IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 								Text::StrConcatC(sbuff, sbuff2, (UIntOS)(sptr2 - sbuff2));
 
 								Int32 webType = 0;
@@ -423,7 +423,7 @@ void SSWR::DownloadMonitor::DownMonCore::ProcessDir(NN<Text::String> downPath, N
 							}
 							else
 							{
-								IO::Path::DeleteFile(sbuff);
+								IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 
 								sptr2 = errPath->ConcatTo(sbuff2);
 								if (sptr2[-1] != IO::Path::PATH_SEPERATOR)

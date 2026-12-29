@@ -57,7 +57,9 @@ Bool Exporter::MDBExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	{
 		return false;
 	}
-	IO::Path::DeleteFile(fileName.v);
+	Text::StringBuilderUTF8 path;
+	path.Append(fileName);
+	IO::Path::DeleteFile(path.ToCString());
 	if (!DB::MDBFileConn::CreateMDBFile(fileName))
 	{
 		return false;

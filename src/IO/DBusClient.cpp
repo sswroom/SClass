@@ -23,8 +23,8 @@ struct IO::DBusClient::ProxyData
 {
 	Int32 refCount;
 	NN<IO::DBusClient> client;
-	const Char *objPath;
-	const Char *interface;
+	UnsafeArray<const Char> objPath;
+	UnsafeArray<const Char> interface;
 	NN<Data::StringMapNN<PropInfo>> propList;
 	UIntOS watch;
 	PropertyFunction propFunc;
@@ -218,7 +218,7 @@ Bool IO::DBusClient::OnPropertiesChanged(NN<IO::DBusManager> dbusManager, NN<IO:
 
 		dbus_message_iter_get_basic(&entry, &name);
 
-		proxy->propList->RemoveC(Text::CStringNN::FromPtr((const UTF8Char*)name));
+		proxy->propList->RemoveC(Text::CStringZ::FromPtr((const UTF8Char*)name));
 
 		if (proxy->propFunc)
 			proxy->propFunc(proxy, (const UTF8Char*)name, NULL, proxy->propData);
@@ -351,10 +351,10 @@ void IO::DBusClient::ParseProperties(const Char *path, const Char *interface, vo
 	NN<ProxyData> proxy;
 	Optional<ProxyData> optProxy;
 
-	if (Text::StrEquals(interface, DBUS_INTERFACE_INTROSPECTABLE))
+	if (Text::StrEqualsCh(interface, DBUS_INTERFACE_INTROSPECTABLE))
 		return;
 
-	if (Text::StrEquals(interface, DBUS_INTERFACE_PROPERTIES))
+	if (Text::StrEqualsCh(interface, DBUS_INTERFACE_PROPERTIES))
 		return;
 
 	optProxy = this->ProxyLookup(0, path, interface);
@@ -424,13 +424,13 @@ void IO::DBusClient::RefreshProperties()
 void IO::DBusClient::GetAllProperties(NN<ProxyData> proxy)
 {
 	NN<ClassData> client = this->clsData;
-	const Char *serviceName = client->serviceName;
+	UnsafeArray<const UTF8Char> serviceName;
 	DBusMessage *msg;
 
-	if (proxy->getAllCall)
+	if (proxy->getAllCall || !client->serviceName.SetTo(serviceName))
 		return;
 
-	msg = dbus_message_new_method_call(serviceName, proxy->objPath, DBUS_INTERFACE_PROPERTIES, "GetAll");
+	msg = dbus_message_new_method_call((const Char*)serviceName.Ptr(), proxy->objPath.Ptr(), DBUS_INTERFACE_PROPERTIES, "GetAll");
 	if (msg == NULL)
 		return;
 
@@ -461,7 +461,7 @@ void IO::DBusClient::AddProperty(NN<ProxyData> proxy, UnsafeArray<const UTF8Char
 
 	dbus_message_iter_recurse(iter, &value);
 
-	if (proxy->propList->GetC(Text::CStringNN::FromPtr(name)).SetTo(prop))
+	if (proxy->propList->GetC(Text::CStringZ::FromPtr(name)).SetTo(prop))
 	{
 		this->PropEntryUpdate(prop, &value);
 	}
@@ -469,7 +469,7 @@ void IO::DBusClient::AddProperty(NN<ProxyData> proxy, UnsafeArray<const UTF8Char
 	{
 		if (!this->PropEntryNew(name, &value).SetTo(prop))
 			return;
-		proxy->propList->PutC(Text::CStringNN::FromPtr(prop->name), prop);
+		proxy->propList->PutC(Text::CStringZ::FromPtr(prop->name), prop);
 	}
 
 	if (proxy->propFunc)
@@ -492,7 +492,7 @@ void IO::DBusClient::GetManagedObjects()
 	if (!client->connected)
 		return;
 
-	if ((!client->proxyAdded && !client->proxyRemoved) || !client->rootPath)
+	if ((!client->proxyAdded && !client->proxyRemoved) || client->rootPath.IsNull())
 	{
 		this->RefreshProperties();
 		return;
@@ -501,7 +501,7 @@ void IO::DBusClient::GetManagedObjects()
 	if (client->getObjectsCall != NULL)
 		return;
 
-	msg = dbus_message_new_method_call(client->serviceName, client->rootPath, DBUS_INTERFACE_OBJECT_MANAGER, "GetManagedObjects");
+	msg = dbus_message_new_method_call((const Char*)client->serviceName.Ptr(), (const Char*)client->rootPath.Ptr(), DBUS_INTERFACE_OBJECT_MANAGER, "GetManagedObjects");
 	if (msg == NULL)
 		return;
 
@@ -561,9 +561,9 @@ Optional<IO::DBusClient::ProxyData> IO::DBusClient::ProxyNew(const Char *path, c
 
 	proxy = MemAllocNN(ProxyData);
 	proxy.ZeroContent();
-	proxy->client = this;
-	proxy->objPath = Text::StrCopyNew(path);
-	proxy->interface = Text::StrCopyNew(interface);
+	proxy->client = *this;
+	proxy->objPath = Text::StrCopyNewCh(path);
+	proxy->interface = Text::StrCopyNewCh(interface);
 
 	NEW_CLASSNN(proxy->propList, Data::StringMapNN<PropInfo>());
 	proxy->watch = client->dbusMgr->AddPropertiesWatch(client->serviceName, proxy->objPath, proxy->interface, OnPropertiesChanged, proxy.Ptr(), NULL);

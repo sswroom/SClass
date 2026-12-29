@@ -494,7 +494,7 @@ Bool IO::DirectoryPackage::DeleteItem(UIntOS index)
 	IO::Path::PathType pt = IO::Path::GetPathType(file.fileName->ToCString());
 	if (pt == IO::Path::PathType::File)
 	{
-		if (IO::Path::DeleteFile(file.fileName->v))
+		if (IO::Path::DeleteFile(file.fileName->ToCString()))
 		{
 			file.fileName->Release();
 			this->files.RemoveAt(index);

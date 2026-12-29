@@ -10,7 +10,7 @@ namespace Math
 		class CoordinateSystemBF
 		{
 		protected:
-			CoordinateSystemBF(Text::CStringNN name);
+			CoordinateSystemBF(Text::CStringNZ name);
 		public:
 			virtual ~CoordinateSystemBF();
 

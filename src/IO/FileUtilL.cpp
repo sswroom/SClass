@@ -468,7 +468,7 @@ Bool IO::FileUtil::MoveDir(Text::CStringZ srcDir, Text::CStringZ destDir, FileEx
 		IO::Path::FindFileClose(sess);
 		if (succ)
 		{
-			IO::Path::RemoveDirectory(srcDir.v);
+			IO::Path::RemoveDirectory(srcDir);
 		}
 	}
 	else
@@ -612,7 +612,7 @@ Bool IO::FileUtil::DeleteDir(UnsafeArray<UTF8Char> dir, UnsafeArray<UTF8Char> di
 	if (succ)
 	{
 		dirEnd[-1] = 0;
-		succ = succ && IO::Path::RemoveDirectory(dir);
+		succ = succ && IO::Path::RemoveDirectory(CSTRZP(dir, dirEnd - 1));
 	}
 	IO::Path::FindFileClose(sess);
 	return succ;

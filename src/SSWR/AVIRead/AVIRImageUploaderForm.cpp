@@ -12,7 +12,7 @@ void __stdcall SSWR::AVIRead::AVIRImageUploaderForm::OnFileDrop(AnyType userObj,
 	UIntOS j;
 	while (i < fileCnt)
 	{
-		UInt64 fileSize = IO::Path::GetFileSize(files[i]->v);
+		UInt64 fileSize = IO::Path::GetFileSize(files[i]->ToCString());
 		if (fileSize > 0)
 		{
 			NN<FileItem> file = MemAllocNN(FileItem);

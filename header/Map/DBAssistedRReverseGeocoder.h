@@ -28,7 +28,7 @@ namespace Map
 	private:
 		IntOS GetLangIndex(UInt32 lcid);
 	public:
-		DBAssistedRReverseGeocoder(Text::CStringNN dsn, Text::CString uid, Text::CString pwd, NN<IO::LogTool> log, Optional<IO::Writer> errWriter);
+		DBAssistedRReverseGeocoder(Text::CStringNZ dsn, Text::CString uid, Text::CString pwd, NN<IO::LogTool> log, Optional<IO::Writer> errWriter);
 		virtual ~DBAssistedRReverseGeocoder();
 
 		virtual UnsafeArrayOpt<UTF8Char> SearchName(UnsafeArray<UTF8Char> buff, UIntOS buffSize, Math::Coord2DDbl pos, UInt32 lcid);

@@ -676,18 +676,18 @@ void IO::DBusManager::PrintArguments(NN<Text::StringBuilderUTF8> sb, const ArgIn
 	while (args && args->name)
 	{
 		sb->Append(CSTR("<arg name="));
-		s = Text::XML::ToNewAttrText((const UTF8Char*)args->name);
+		s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr((const UTF8Char*)args->name));
 		sb->Append(s);
 		s->Release();
 		sb->Append(CSTR(" type="));
-		s = Text::XML::ToNewAttrText((const UTF8Char*)args->signature);
+		s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr((const UTF8Char*)args->signature));
 		sb->Append(s);
 		s->Release();
 
 		if (direction)
 		{
 			sb->Append(CSTR(" direction="));
-			s = Text::XML::ToNewAttrText((const UTF8Char*)direction);
+			s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr((const UTF8Char*)direction));
 			sb->Append(s);
 			s->Release();
 			sb->Append(CSTR("/>\n"));
@@ -713,7 +713,7 @@ void IO::DBusManager::GenerateInterfaceXml(NN<Text::StringBuilderUTF8> sb, NN<In
 		if (!this->CheckExperimental(method->flags, MF_EXPERIMENTAL))
 		{
 			sb->Append(CSTR("<method name="));
-			s = Text::XML::ToNewAttrText((const UTF8Char*)method->name);
+			s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr((const UTF8Char*)method->name));
 			sb->Append(s);
 			s->Release();
 			sb->Append(CSTR(">"));
@@ -739,7 +739,7 @@ void IO::DBusManager::GenerateInterfaceXml(NN<Text::StringBuilderUTF8> sb, NN<In
 			if (!this->CheckExperimental(signal->flags, SF_EXPERIMENTAL))
 			{
 				sb->Append(CSTR("<signal name="));
-				s = Text::XML::ToNewAttrText(name);
+				s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr(name));
 				sb->Append(s);
 				s->Release();
 				sb->Append(CSTR(">"));
@@ -761,11 +761,11 @@ void IO::DBusManager::GenerateInterfaceXml(NN<Text::StringBuilderUTF8> sb, NN<In
 			if (!this->CheckExperimental(property->flags, PF_EXPERIMENTAL))
 			{
 				sb->Append(CSTR("<property name="));
-				s = Text::XML::ToNewAttrText((const UTF8Char*)property->name);
+				s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr((const UTF8Char*)property->name));
 				sb->Append(s);
 				s->Release();
 				sb->Append(CSTR(" type="));
-				s = Text::XML::ToNewAttrText((const UTF8Char*)property->type);
+				s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr((const UTF8Char*)property->type));
 				sb->Append(s);
 				s->Release();
 				sb->Append(CSTR(" access=\""));
@@ -802,7 +802,7 @@ void IO::DBusManager::GenerateIntrospectionXml(NN<GenericData> data, const Char 
 		NN<InterfaceData> iface = data->interfaces->GetItemNoCheck(i);
 
 		sb.Append(CSTR("<interface name="));
-		s = Text::XML::ToNewAttrText(iface->name);
+		s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr(iface->name));
 		sb.Append(s);
 		s->Release();
 		sb.Append(CSTR(">"));
@@ -819,7 +819,7 @@ void IO::DBusManager::GenerateIntrospectionXml(NN<GenericData> data, const Char 
 		while (children[i])
 		{
 			sb.Append(CSTR("<node name="));
-			s = Text::XML::ToNewAttrText((const UTF8Char*)children[i]);
+			s = Text::XML::ToNewAttrText(Text::CStringZ::FromPtr((const UTF8Char*)children[i]));
 			sb.Append(s);
 			s->Release();
 			sb.Append(CSTR("/>"));

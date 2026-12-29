@@ -10,7 +10,7 @@
 #include "IO/FileViewStream.h"
 #include "Manage/HiResClock.h"
 #include "Map/CIPLayer.h"
-#include "Math/CoordinateSystemManager.h"
+#include "Math/CSys/CoordinateSystemManager.h"
 #include "Math/Math_C.h"
 #include "Math/Geometry/Point.h"
 #include "Sync/Event.h"
@@ -20,7 +20,7 @@
 #include "Text/MyStringW.h"
 #include "Text/StringBuilderW.h"
 
-Map::CIPLayer::CIPLayer(Text::CStringNN layerName) : Map::MapDrawLayer(layerName, 0, layerName, Math::CoordinateSystemManager::CreateWGS84Csys())
+Map::CIPLayer::CIPLayer(Text::CStringNZ layerName) : Map::MapDrawLayer(layerName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	UTF8Char fname[256];
 	UnsafeArray<UTF8Char> sptr;

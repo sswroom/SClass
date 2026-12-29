@@ -3,23 +3,23 @@
 #include "Data/ArrayListCStrFast.h"
 #include "Text/MyString.h"
 
-Data::ArrayListCStrFast::ArrayListCStrFast() : Data::SortableArrayList<Text::CStringNN>()
+Data::ArrayListCStrFast::ArrayListCStrFast() : Data::SortableArrayListObj<Text::CStringZ>()
 {
 }
 
-Data::ArrayListCStrFast::ArrayListCStrFast(UIntOS capacity) : Data::SortableArrayList<Text::CStringNN>(capacity)
+Data::ArrayListCStrFast::ArrayListCStrFast(UIntOS capacity) : Data::SortableArrayListObj<Text::CStringZ>(capacity)
 {
 }
 
-NN<Data::ArrayList<Text::CStringNN>> Data::ArrayListCStrFast::Clone() const
+NN<Data::ArrayListObj<Text::CStringZ>> Data::ArrayListCStrFast::Clone() const
 {
-	NN<Data::ArrayList<Text::CStringNN>> newArr;
+	NN<Data::ArrayListObj<Text::CStringZ>> newArr;
 	NEW_CLASSNN(newArr, Data::ArrayListCStrFast(this->capacity));
 	newArr->AddAll(*this);
 	return newArr;
 }
 
-IntOS Data::ArrayListCStrFast::Compare(Text::CStringNN obj1, Text::CStringNN obj2) const
+IntOS Data::ArrayListCStrFast::Compare(Text::CStringZ obj1, Text::CStringZ obj2) const
 {
 	return obj1.CompareToFast(obj2);
 }

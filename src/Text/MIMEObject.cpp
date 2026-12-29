@@ -89,7 +89,7 @@ Optional<Text::MIMEObject> Text::MIMEObject::ParseFromFile(Text::CStringNZ fileN
 	Optional<Text::MIMEObject> obj;
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
-	sptr = IO::Path::GetFileExt(sbuff, fileName.v, fileName.leng);
+	sptr = IO::Path::GetFileExt(sbuff, fileName);
 	contentType = Net::MIME::GetMIMEFromExt(CSTRZP(sbuff, sptr));
 	IO::StmData::FileData fd(fileName, false);
 	if (fd.GetDataSize() <= 0)

@@ -213,13 +213,13 @@ void Net::SNS::SNSManager::ChannelAddMessage(NN<Net::SNS::SNSManager::ChannelDat
 					if (cli->GetContentLength() > 0 && cli->GetContentLength() != leng)
 					{
 						printf("Image download failed: %lld != %lld, url: %s\r\n", cli->GetContentLength(), leng, sarr[0].v.Ptr());
-						IO::Path::DeleteFile(sbuff);
+						IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 						retryCnt++;
 					}
 					else if (cli->GetContentLength() == 0 && leng == 0)
 					{
 						printf("Image download failed: HTTP Status = %d, url: %s\r\n", cli->GetRespStatus(), sarr[0].v.Ptr());
-						IO::Path::DeleteFile(sbuff);
+						IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 						retryCnt = 5;
 					}
 					else
@@ -270,12 +270,12 @@ void Net::SNS::SNSManager::ChannelAddMessage(NN<Net::SNS::SNSManager::ChannelDat
 					if (cli->GetContentLength() > 0 && cli->GetContentLength() != leng)
 					{
 						printf("Video download failed: %lld != %lld, url: %s\r\n", cli->GetContentLength(), leng, sarr[0].v.Ptr());
-						IO::Path::DeleteFile(sbuff);
+						IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 					}
 					else if (cli->GetContentLength() == 0 && leng == 0)
 					{
 						printf("Video download failed: HTTP Status = %d, url: %s\r\n", cli->GetRespStatus(), sarr[0].v.Ptr());
-						IO::Path::DeleteFile(sbuff);
+						IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 					}
 					else
 					{

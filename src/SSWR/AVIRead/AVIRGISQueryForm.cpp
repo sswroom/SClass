@@ -516,7 +516,7 @@ void __stdcall SSWR::AVIRead::AVIRGISQueryForm::DownThread(NN<Sync::Thread> thre
 					}
 					if (len == 0)
 					{
-						IO::Path::DeleteFile(sb.v);
+						IO::Path::DeleteFile(sb.ToCString());
 					}
 					else
 					{

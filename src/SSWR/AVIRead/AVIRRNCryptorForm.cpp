@@ -52,7 +52,7 @@ void __stdcall SSWR::AVIRead::AVIRRNCryptorForm::OnProcessClicked(AnyType userOb
 		if (!succ)
 		{
 			me->ui->ShowMsgOK(CSTR("Error in decrypting file"), CSTR("RNCryptor"), me);
-			IO::Path::DeleteFile(sbSrcFile.ToString());
+			IO::Path::DeleteFile(sbSrcFile.ToCString());
 		}
 	}
 	else
@@ -93,7 +93,7 @@ void __stdcall SSWR::AVIRead::AVIRRNCryptorForm::OnProcessClicked(AnyType userOb
 		if (!succ)
 		{
 			me->ui->ShowMsgOK(CSTR("Error in encrypting file"), CSTR("RNCryptor"), me);
-			IO::Path::DeleteFile(sbSrcFile.ToString());
+			IO::Path::DeleteFile(sbSrcFile.ToCString());
 		}
 	}
 }

@@ -117,9 +117,10 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Data::UUID uuid;
 	uuid.GenerateV4();
 	UTF8Char id[37];
-	uuid.ToString(id);
+	UnsafeArray<UTF8Char> end;
+	end = uuid.ToString(id);
 	UTF8Char path[512];
-	UnsafeArray<UTF8Char> end = IO::Path::GetTempFile(path, id, 36);
+	end = IO::Path::GetTempFile(path, CSTRZP(id, end));
 	Text::CStringZ fileName = CSTRZP(path, end);
 	Bool ok = WriteFile(fileName, CSTR("[{\"name\":\"roads\",\"description\":\"Roads\",\"type\":\"WMS\",\"url\":\"https://example.com/wms?layers=roads\",\"cql\":\"active=1\"},{\"name\":\"base\",\"type\":\"ESRIMapServer\",\"url\":\"https://example.com/MapServer\"}]"));
 	if (ok)
@@ -142,7 +143,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		AI::AIMapSourceTool malformed(fileName);
 		ok = ok && !malformed.IsValid();
 	}
-	Bool removed = IO::Path::DeleteFile(fileName.v);
+	Bool removed = IO::Path::DeleteFile(fileName);
 	AI::AIMapSourceTool missing(fileName);
 	UIntOS argc;
 	UnsafeArray<UnsafeArray<UTF8Char>> argv = progCtrl->GetCommandLines(progCtrl, argc);

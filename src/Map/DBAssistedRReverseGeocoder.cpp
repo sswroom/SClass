@@ -32,7 +32,7 @@ IntOS Map::DBAssistedRReverseGeocoder::GetLangIndex(UInt32 lcid)
 	return -i - 1;
 }
 
-Map::DBAssistedRReverseGeocoder::DBAssistedRReverseGeocoder(Text::CStringNN dsn, Text::CString uid, Text::CString pwd, NN<IO::LogTool> log, Optional<IO::Writer> errWriter)
+Map::DBAssistedRReverseGeocoder::DBAssistedRReverseGeocoder(Text::CStringNZ dsn, Text::CString uid, Text::CString pwd, NN<IO::LogTool> log, Optional<IO::Writer> errWriter)
 {
 	this->conn = DB::ODBCConn::CreateDBTool(dsn, uid, pwd, nullptr, log, CSTR("MAPDB: "));
 	this->errWriter = errWriter;

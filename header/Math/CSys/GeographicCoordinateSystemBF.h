@@ -18,7 +18,7 @@ namespace Math
 			CoordinateSystemManager::GeoCoordSysType gcst;
 
 		public:
-			GeographicCoordinateSystemBF(Text::CStringNN name, NN<const Math::BigFloat> semiMajorAxisMeter, NN<const Math::BigFloat> inverseFlattening, CoordinateSystemManager::GeoCoordSysType gcst);
+			GeographicCoordinateSystemBF(Text::CStringNZ name, NN<const Math::BigFloat> semiMajorAxisMeter, NN<const Math::BigFloat> inverseFlattening, CoordinateSystemManager::GeoCoordSysType gcst);
 			virtual ~GeographicCoordinateSystemBF();
 
 			virtual void CalSurfaceDistanceXY(NN<const Math::BigFloat> x1, NN<const Math::BigFloat> y1, NN<const Math::BigFloat> x2, NN<const Math::BigFloat> y2, NN<Math::BigFloat> dist, Math::Unit::Distance::DistanceUnit unit) const;

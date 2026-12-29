@@ -11,6 +11,11 @@ UTF8Char IO::Path::PATH_SEPERATOR = (UTF8Char)'/';
 UnsafeArray<const UTF8Char> IO::Path::ALL_FILES = U8STR("*");
 UIntOS IO::Path::ALL_FILES_LEN = 1;
 
+UnsafeArray<UTF8Char> IO::Path::GetTempFile(UnsafeArray<UTF8Char> buff, Text::CStringNZ fileName)
+{
+	return buff;
+}
+
 UnsafeArray<WChar> IO::Path::GetTempFileW(UnsafeArray<WChar> buff, UnsafeArray<const WChar> fileName)
 {
 	return buff;
@@ -26,7 +31,17 @@ Bool IO::Path::CreateDirectoryW(UnsafeArray<const WChar> dirInput)
 	return false;
 }
 
+Bool IO::Path::RemoveDirectory(Text::CStringZ dir)
+{
+	return false;
+}
+
 Bool IO::Path::RemoveDirectoryW(UnsafeArray<const WChar> dir)
+{
+	return false;
+}
+
+Bool IO::Path::DeleteFile(Text::CStringZ fileName)
 {
 	return false;
 }
@@ -36,9 +51,19 @@ Bool IO::Path::DeleteFileW(UnsafeArray<const WChar> fileName)
 	return false;
 }
 
+IntOS IO::Path::FileNameCompare(Text::CStringNZ file1, Text::CStringNZ file2)
+{
+	return file1.CompareTo(file2);
+}
+
 IntOS IO::Path::FileNameCompareW(UnsafeArray<const WChar> file1, UnsafeArray<const WChar> file2)
 {
 	return Text::StrCompare(file1, file2);
+}
+
+UnsafeArray<UTF8Char> IO::Path::GetFileDirectory(UnsafeArray<UTF8Char> buff, Text::CStringZ fileName)
+{
+	return fileName.ConcatTo(buff);
 }
 
 UnsafeArray<WChar> IO::Path::GetFileDirectoryW(UnsafeArray<WChar> buff, UnsafeArray<const WChar> fileName)
@@ -61,7 +86,7 @@ Bool IO::Path::GetProcessFileName(NN<Text::StringBuilderUTF8> sb)
 	return false;
 }
 
-UnsafeArray<UTF8Char> IO::Path::ReplaceExt(UnsafeArray<UTF8Char> fileName, UnsafeArray<const UTF8Char> ext, UIntOS extLen)
+UnsafeArray<UTF8Char> IO::Path::ReplaceExt(UnsafeArray<UTF8Char> fileName, Text::CStringNZ ext)
 {
 	UnsafeArrayOpt<UTF8Char> oldExt = nullptr;
 	UnsafeArray<UTF8Char> nnoldExt;
@@ -82,7 +107,7 @@ UnsafeArray<UTF8Char> IO::Path::ReplaceExt(UnsafeArray<UTF8Char> fileName, Unsaf
 		nnoldExt = fileName;
 		nnoldExt[-1] = '.';
 	}
-	return Text::StrConcatC(nnoldExt, ext, extLen);
+	return ext.ConcatTo(nnoldExt);
 }
 
 UnsafeArray<WChar> IO::Path::ReplaceExtW(UnsafeArray<WChar> fileName, UnsafeArray<const WChar> ext)
@@ -109,14 +134,30 @@ UnsafeArray<WChar> IO::Path::ReplaceExtW(UnsafeArray<WChar> fileName, UnsafeArra
 	return Text::StrConcat(nnoldExt, ext);
 }
 
+UnsafeArray<UTF8Char> IO::Path::GetFileExt(UnsafeArray<UTF8Char> fileBuff, Text::CStringNZ path)
+{
+	if (path.leng >= 4 && path.v[path.leng - 4] == '.')
+		return Text::StrConcatC(fileBuff, &path.v[path.leng - 3], 3);
+	UIntOS i = path.leng;
+	while (i-- > 0)
+	{
+		if (path.v[i] == '.')
+			return Text::StrConcatC(fileBuff, &path.v[i + 1], path.leng - i - 1);
+		if (path.v[i] == '/')
+			break;
+	}
+	*fileBuff = 0;
+	return fileBuff;
+}
+
 UnsafeArray<WChar> IO::Path::GetFileExtW(UnsafeArray<WChar> fileBuff, UnsafeArray<const WChar> path)
 {
-	UIntOS i = Text::StrLastIndexOfChar(path, '/');
+	UIntOS i = Text::StrLastIndexOfCharW(path, '/');
 	if (i != INVALID_INDEX)
 	{
 		path = &path[i + 1];
 	}
-	i = Text::StrLastIndexOfChar(path, '.');
+	i = Text::StrLastIndexOfCharW(path, '.');
 	if (i != INVALID_INDEX)
 	{
 		return Text::StrConcat(fileBuff, &path[i + 1]);
@@ -131,18 +172,18 @@ UnsafeArray<WChar> IO::Path::AppendPathW(UnsafeArray<WChar> path, UnsafeArray<co
 {
 	if (toAppend[0] == '/')
 		return Text::StrConcat(path, toAppend);
-	UIntOS i = Text::StrLastIndexOfChar(path, '/');
+	UIntOS i = Text::StrLastIndexOfCharW(path, (WChar)'/');
 	if (GetPathTypeW(path) == IO::Path::PathType::File && i != INVALID_INDEX)
 	{
 		path[i] = 0;
-		i = Text::StrLastIndexOfChar(path, '/');
+		i = Text::StrLastIndexOfCharW(path, (WChar)'/');
 	}
 	while (Text::StrStartsWith(toAppend, L"../"))
 	{
 		if (i != INVALID_INDEX)
 		{
 			path[i] = 0;
-			i = Text::StrLastIndexOfChar(path, '/');
+			i = Text::StrLastIndexOfCharW(path, (WChar)'/');
 		}
 		toAppend += 3;
 	}
@@ -151,12 +192,12 @@ UnsafeArray<WChar> IO::Path::AppendPathW(UnsafeArray<WChar> path, UnsafeArray<co
 	return Text::StrConcat(&path[i + 1], toAppend);
 }
 
-Bool IO::Path::AppendPath(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> toAppend, UIntOS toAppendLen)
+Bool IO::Path::AppendPath(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ toAppend)
 {
-	if (toAppend[0] == '/')
+	if (toAppend.leng > 0 && toAppend.v[0] == '/')
 	{
 		sb->ClearStr();
-		sb->AppendC(toAppend, toAppendLen);
+		sb->Append(toAppend);
 		return true;
 	}
 	UIntOS i = Text::StrLastIndexOfCharC(sb->ToString(), sb->GetLength(), '/');
@@ -165,18 +206,17 @@ Bool IO::Path::AppendPath(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8
 		sb->RemoveChars(sb->GetLength() - i);
 		i = Text::StrLastIndexOfCharC(sb->ToString(), sb->GetLength(), '/');
 	}
-	while (Text::StrStartsWithC(toAppend, toAppendLen, UTF8STRC("../")))
+	while (toAppend.StartsWith(UTF8STRC("../")))
 	{
 		if (i != INVALID_INDEX)
 		{
 			sb->RemoveChars(sb->GetLength() - i);
 			i = Text::StrLastIndexOfCharC(sb->ToString(), sb->GetLength(), '/');
 		}
-		toAppend += 3;
-		toAppendLen -= 3;
+		toAppend = toAppend.Substring(3);
 	}
 	sb->AppendUTF8Char('/');
-	sb->AppendC(toAppend, toAppendLen);
+	sb->Append(toAppend);
 	return true;
 }
 
@@ -204,6 +244,11 @@ void IO::Path::FindFileClose(NN<IO::Path::FindFileSession> session)
 {
 }
 
+IO::Path::PathType IO::Path::GetPathType(Text::CStringZ path)
+{
+	return IO::Path::PathType::Unknown;
+}
+
 IO::Path::PathType IO::Path::GetPathTypeW(UnsafeArray<const WChar> path)
 {
 	return IO::Path::PathType::Unknown;
@@ -214,7 +259,7 @@ Bool IO::Path::IsSymlink(Text::CStringZ path)
 	return false;
 }
 
-Bool IO::Path::PathExists(UnsafeArray<const UTF8Char> path, UIntOS pathLen)
+Bool IO::Path::PathExists(Text::CStringZ path)
 {
 	return false;
 }
@@ -229,12 +274,12 @@ UnsafeArray<WChar> IO::Path::GetFullPathW(UnsafeArray<WChar> buff, UnsafeArray<c
 	return Text::StrConcat(buff, path);
 }
 
-Bool IO::Path::FilePathMatch(UnsafeArray<const UTF8Char> path, UIntOS pathLen, UnsafeArray<const UTF8Char> searchPattern, UIntOS patternLen)
+Bool IO::Path::FilePathMatch(Text::CStringZ path, Text::CStringZ searchPattern)
 {
 	UTF8Char sbuff[256];
-	UIntOS i = Text::StrLastIndexOfCharC(path, pathLen, '/');
-	UnsafeArray<const UTF8Char> fileName = &path[i + 1];
-	Text::StrConcatC(sbuff, searchPattern, patternLen);
+	UIntOS i = path.LastIndexOf('/');
+	UnsafeArray<const UTF8Char> fileName = &path.v[i + 1];
+	searchPattern.ConcatTo(sbuff);
 	Bool isWC = false;
 	UnsafeArrayOpt<UTF8Char> patternStart = nullptr;
 	UnsafeArray<UTF8Char> nnpatternStart;
@@ -269,7 +314,7 @@ Bool IO::Path::FilePathMatch(UnsafeArray<const UTF8Char> path, UIntOS pathLen, U
 				*currPattern = 0;
 				if ((i = Text::StrIndexOf(fileName, nnpatternStart)) == INVALID_INDEX)
 					return false;
-				fileName += i + (currPattern - nnpatternStart);
+				fileName += i + (UIntOS)(currPattern - nnpatternStart);
 				patternStart = nullptr;
 				isWC = false;
 			}
@@ -310,7 +355,7 @@ Bool IO::Path::FilePathMatch(UnsafeArray<const UTF8Char> path, UIntOS pathLen, U
 Bool IO::Path::FilePathMatchW(UnsafeArray<const WChar> path, UnsafeArray<const WChar> searchPattern)
 {
 	WChar wbuff[256];
-	UIntOS i = Text::StrLastIndexOfChar(path, '/');
+	UIntOS i = Text::StrLastIndexOfCharW(path, (WChar)'/');
 	const WChar *fileName = &path[i + 1];
 	Text::StrConcat(wbuff, searchPattern);
 	Bool isWC = false;
@@ -384,6 +429,11 @@ Bool IO::Path::FilePathMatchW(UnsafeArray<const WChar> path, UnsafeArray<const W
 	}
 }
 
+UInt64 IO::Path::GetFileSize(Text::CStringZ path)
+{
+	return 0;
+}
+
 UInt64 IO::Path::GetFileSizeW(UnsafeArray<const WChar> path)
 {
 	return 0;
@@ -410,7 +460,7 @@ Bool IO::Path::GetFileTime(Text::CStringZ path, OptOut<Data::Timestamp> modTime,
 	return false;
 }
 
-Data::Timestamp IO::Path::GetModifyTime(UnsafeArray<const UTF8Char> path)
+Data::Timestamp IO::Path::GetModifyTime(Text::CStringZ path)
 {
 	return Data::Timestamp(0);
 }
@@ -420,27 +470,33 @@ UnsafeArrayOpt<WChar> IO::Path::GetCurrDirectoryW(UnsafeArray<WChar> buff)
 	return nullptr;
 }
 
+Bool IO::Path::SetCurrDirectory(Text::CStringZ path)
+{
+	return false;
+}
+
 Bool IO::Path::SetCurrDirectoryW(UnsafeArray<const WChar> path)
 {
 	return false;
 }
 
-Bool IO::Path::IsSearchPattern(UnsafeArray<const UTF8Char> path)
+Bool IO::Path::IsSearchPattern(Text::CStringNZ path)
 {
-	Bool isSrch = false;
-	UTF8Char c;
-	while ((c = *path++) != 0)
+	UIntOS i = 0;
+	while (i < path.leng)
 	{
-		if (c == '*' || c == '?')
+		if (path.v[i] == 0)
+			return false;
+		if (path.v[i] == '*' || path.v[i] == '?')
 		{
-			isSrch = true;
-			break;
+			return true;
 		}
+		i++;
 	}
-	return isSrch;
+	return false;
 }
 
-UnsafeArray<UTF8Char> IO::Path::GetRealPath(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> path, UIntOS pathLen)
+UnsafeArray<UTF8Char> IO::Path::GetRealPath(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ path)
 {
-	return Text::StrConcatC(sbuff, path, pathLen);
+	return path.ConcatTo(sbuff);
 }

@@ -1342,7 +1342,7 @@ SSWR::SMonitor::SMonitorSvrCore::SMonitorSvrCore(NN<IO::Writer> writer, NN<Media
 
 					sb.ClearStr();
 					IO::Path::GetProcessFileName(sb);
-					IO::Path::AppendPath(sb, UTF8STRC("files"));
+					IO::Path::AppendPath(sb, CSTR("files"));
 					NEW_CLASSNN(fileshdlr, Net::WebServer::HTTPDirectoryHandler(sb.ToCString(), false, 0, false));
 					shdlr->HandlePath(CSTR("/files"), fileshdlr, true);
 					hdlr->HandlePath(CSTR("/monitor"), shdlr, true);
@@ -1355,7 +1355,7 @@ SSWR::SMonitor::SMonitorSvrCore::SMonitorSvrCore(NN<IO::Writer> writer, NN<Media
 					}
 					sb.ClearStr();
 					IO::Path::GetProcessFileName(sb);
-					IO::Path::AppendPath(sb, UTF8STRC("node_modules"));
+					IO::Path::AppendPath(sb, CSTR("node_modules"));
 					NEW_CLASSNN(jshdlr, Net::WebServer::NodeModuleHandler(sb.ToCString(), 0));
 					hdlr->HandlePath(CSTR("/js"), jshdlr, true);
 

@@ -27,7 +27,7 @@ Optional<IO::ConfigFile> IO::IniFile::ParseProgConfig(UInt32 codePage)
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	IO::Path::GetProcessFileName(sbuff);
-	sptr = IO::Path::ReplaceExt(sbuff, UTF8STRC("cfg"));
+	sptr = IO::Path::ReplaceExt(sbuff, CSTR("cfg"));
 	return Parse(CSTRZP(sbuff, sptr), codePage);
 }
 

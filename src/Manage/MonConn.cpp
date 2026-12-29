@@ -315,7 +315,7 @@ Manage::MonConn::MonConn(EventHandler hdlr, AnyType userObj, NN<Net::TCPClientFa
 	SetErrorMode(SEM_FAILCRITICALERRORS | SEM_NOALIGNMENTFAULTEXCEPT | SEM_NOGPFAULTERRORBOX);
 #endif
 
-	sptr = IO::Path::GetTempFile(buff, UTF8STRC("SvrMonitor.dat"));
+	sptr = IO::Path::GetTempFile(buff, CSTR("SvrMonitor.dat"));
 	{
 		IO::FileStream file(CSTRZP(buff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 		if (!file.IsError())

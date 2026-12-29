@@ -14,12 +14,12 @@ UnsafeArrayOpt<UTF8Char> Media::AudioDevice::GetDeviceName(UnsafeArray<UTF8Char>
 	return Media::OpenSLESRenderer::GetDeviceName(Text::StrConcatC(buff, UTF8STRC("OpenSLES: ")), devNo);
 }
 
-Optional<Media::AudioRenderer> Media::AudioDevice::CreateRenderer(Text::CStringNN devName)
+Optional<Media::AudioRenderer> Media::AudioDevice::CreateRenderer(Text::CStringZ devName)
 {
 	Optional<Media::AudioRenderer> renderer = nullptr;
 	if (devName.StartsWith(UTF8STRC("OpenSLES: ")))
 	{
-		NEW_CLASSOPT(renderer, Media::OpenSLESRenderer(devName.v + 10));
+		NEW_CLASSOPT(renderer, Media::OpenSLESRenderer(devName.Substring(10)));
 	}
 	return renderer;
 }
@@ -35,13 +35,13 @@ Media::AudioDevice::~AudioDevice()
 	this->rendererList.DeleteAll();
 }
 
-Bool Media::AudioDevice::AddDevice(Text::CStringNN devName)
+Bool Media::AudioDevice::AddDevice(Text::CStringZ devName)
 {
 	NN<Media::AudioRenderer> renderer;
 	Bool ret = false;
 	if (devName.StartsWith(UTF8STRC("OpenSLES: ")))
 	{
-		NEW_CLASSNN(renderer, Media::OpenSLESRenderer(devName.v + 6));
+		NEW_CLASSNN(renderer, Media::OpenSLESRenderer(devName.Substring(10)));
 		if (renderer->IsError())
 		{
 			renderer.Delete();

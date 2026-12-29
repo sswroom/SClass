@@ -267,5 +267,5 @@ Bool IO::ProgramLinkManager::DeleteLink(Text::CStringZ linkName)
 	}
 	if (linkName.IndexOf(UTF8STRC("..")) != INVALID_INDEX)
 		return false;
-	return IO::Path::DeleteFile(sbuff);
+	return IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 }

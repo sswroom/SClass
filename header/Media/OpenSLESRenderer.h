@@ -9,7 +9,7 @@ namespace Media
 	{
 	private:
 		Optional<Media::AudioSource> audsrc;
-		UnsafeArray<const UTF8Char> devName;
+		NN<Text::String> devName;
 		Bool playing;
 		Bool threadInit;
 		Bool stopPlay;
@@ -30,7 +30,7 @@ namespace Media
 		
 		void OnEvent();
 
-		OpenSLESRenderer(UnsafeArrayOpt<const UTF8Char> devName);
+		OpenSLESRenderer(Text::CStringOptNZ devName);
 		virtual ~OpenSLESRenderer();
 
 		virtual Bool IsError();

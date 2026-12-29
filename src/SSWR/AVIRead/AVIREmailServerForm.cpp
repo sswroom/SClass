@@ -202,11 +202,11 @@ void __stdcall SSWR::AVIRead::AVIREmailServerForm::OnLogFileClicked(AnyType user
 	IO::Path::GetProcessFileName(sb);
 	if (IO::Path::PATH_SEPERATOR == '\\')
 	{
-		IO::Path::AppendPath(sb, UTF8STRC("log\\SMTP"));
+		IO::Path::AppendPath(sb, CSTR("log\\SMTP"));
 	}
 	else
 	{
-		IO::Path::AppendPath(sb, UTF8STRC("log/SMTP"));
+		IO::Path::AppendPath(sb, CSTR("log/SMTP"));
 	}
 	me->log.AddFileLog(sb.ToCString(), IO::LogHandler::LogType::PerDay, IO::LogHandler::LogGroup::PerMonth, IO::LogHandler::LogLevel::Command, "yyyy-MM-dd HH:mm:ss.fff", false);
 	me->btnLogFile->SetEnabled(false);

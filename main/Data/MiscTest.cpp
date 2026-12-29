@@ -1121,7 +1121,7 @@ Int32 RoadNetworkSPTest()
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	Text::CStringZ fileName = CSTR("~/Map/HK/RdNet_IRNP.gdb.zip");
-	sptr = IO::Path::GetRealPath(sbuff, fileName.v, fileName.leng);
+	sptr = IO::Path::GetRealPath(sbuff, fileName);
 	Math::ArcGISPRJParser prjParser;
 	Map::HKRoadNetwork2 rdNet(CSTRZP(sbuff, sptr), prjParser);
 	if (rdNet.IsError())

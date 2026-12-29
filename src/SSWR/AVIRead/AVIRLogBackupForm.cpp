@@ -110,7 +110,7 @@ void __stdcall SSWR::AVIRead::AVIRLogBackupForm::OnStartClicked(AnyType userObj)
 				pt = IO::Path::GetPathType(s->ToCString());
 				if (pt == IO::Path::PathType::File)
 				{
-					IO::Path::DeleteFile(s->v);
+					IO::Path::DeleteFile(s->ToCString());
 				}
 				else if (pt == IO::Path::PathType::Directory)
 				{
@@ -121,7 +121,7 @@ void __stdcall SSWR::AVIRead::AVIRLogBackupForm::OnStartClicked(AnyType userObj)
 		}
 		else
 		{
-			IO::Path::DeleteFile(sbuff);
+			IO::Path::DeleteFile(Text::CStringZ::FromPtr(sbuff));
 			logGrp->fileNames.FreeAll();
 		}
 		logGrp->logName->Release();

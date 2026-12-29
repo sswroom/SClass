@@ -269,7 +269,7 @@ Bool AI::AIMapLayerTool::Invoke(NN<Data::VariObject> input, NN<AISession> sessio
 	this->engine->DeleteImage(image);
 	if (!saved)
 	{
-		if (created && !IO::Path::DeleteFile(filePath.ToString()))
+		if (created && !IO::Path::DeleteFile(filePath.ToCString()))
 			printf("AIMapLayerTool: failed to remove incomplete image\n");
 		session->SetDataText(CSTR("Failed to save map image."));
 		return true;

@@ -39,7 +39,7 @@ void __stdcall SSWR::AVIRead::AVIRCameraControlForm::OnDownloadClicked(AnyType u
 			}
 			if (!succ)
 			{
-				IO::Path::DeleteFile(dlg->GetFileName()->v);
+				IO::Path::DeleteFile(dlg->GetFileName()->ToCString());
 				me->ui->ShowMsgOK(CSTR("Error in downloading the file"), CSTR("Camera Control"), me);
 			}
 		}
@@ -77,7 +77,7 @@ void __stdcall SSWR::AVIRead::AVIRCameraControlForm::OnDownloadClicked(AnyType u
 				}
 				if (!succ)
 				{
-					IO::Path::DeleteFile(sb.ToString());
+					IO::Path::DeleteFile(sb.ToCString());
 					sb.ClearStr();
 					sb.AppendC(UTF8STRC("Error in downloading "));
 					sb.AppendC(file->fileName2, file->fileNameLen);

@@ -793,7 +793,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				sb.AppendC(UTF8STRC(" rows of records loaded"));
 				console.WriteLine(sb.ToCString());
 
-				sptr = IO::Path::GetRealPath(sbuff, UTF8STRC("~/Progs/Temp/LamppostData.ddf"));
+				sptr = IO::Path::GetRealPath(sbuff, CSTR("~/Progs/Temp/LamppostData.ddf"));
 				if (DB::DBDataFile<LamppostData>::SaveFile(CSTRZP(sbuff, sptr), dataList, cls))
 				{
 					console.WriteLine(CSTR("File saved"));

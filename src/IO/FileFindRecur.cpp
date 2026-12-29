@@ -65,7 +65,7 @@ Text::CString IO::FileFindRecur::NextFile(IO::Path::PathType *pt)
 					return nullptr;
 				}
 				i--;
-				if (this->srchParts[i].sess.SetTo(sess) && IO::Path::IsSearchPattern(this->srcStrs[i].v) && this->srchParts[i].buffPtr.SetTo(buffPtr))
+				if (this->srchParts[i].sess.SetTo(sess) && IO::Path::IsSearchPattern(this->srcStrs[i].ToCString()) && this->srchParts[i].buffPtr.SetTo(buffPtr))
 				{
 					if (IO::Path::FindNextFile(buffPtr, sess, 0, thisPt, 0).SetTo(sptr))
 					{
@@ -89,7 +89,7 @@ Text::CString IO::FileFindRecur::NextFile(IO::Path::PathType *pt)
 			}
 			this->srchParts[i].buffPtr = sptr;
 			sptr = this->srcStrs[i].ConcatTo(sptr);
-			if (IO::Path::IsSearchPattern(this->srcStrs[i].v))
+			if (IO::Path::IsSearchPattern(this->srcStrs[i].ToCString()))
 			{
 				this->srchParts[i].sess = IO::Path::FindFile(CSTRZP(this->currBuff, sptr));
 				if (this->srchParts[i].sess.SetTo(sess) && this->srchParts[i].buffPtr.SetTo(buffPtr))
@@ -108,7 +108,7 @@ Text::CString IO::FileFindRecur::NextFile(IO::Path::PathType *pt)
 								return nullptr;
 							}
 							i--;
-							if (this->srchParts[i].sess.SetTo(sess) && IO::Path::IsSearchPattern(this->srcStrs[i].v) && this->srchParts[i].buffPtr.SetTo(buffPtr))
+							if (this->srchParts[i].sess.SetTo(sess) && IO::Path::IsSearchPattern(this->srcStrs[i].ToCString()) && this->srchParts[i].buffPtr.SetTo(buffPtr))
 							{
 								if (IO::Path::FindNextFile(buffPtr, sess, 0, thisPt, 0).SetTo(sptr))
 								{
@@ -132,7 +132,7 @@ Text::CString IO::FileFindRecur::NextFile(IO::Path::PathType *pt)
 							return nullptr;
 						}
 						i--;
-						if (this->srchParts[i].sess.SetTo(sess) && IO::Path::IsSearchPattern(this->srcStrs[i].v) && this->srchParts[i].buffPtr.SetTo(buffPtr))
+						if (this->srchParts[i].sess.SetTo(sess) && IO::Path::IsSearchPattern(this->srcStrs[i].ToCString()) && this->srchParts[i].buffPtr.SetTo(buffPtr))
 						{
 							if (IO::Path::FindNextFile(buffPtr, sess, 0, thisPt, 0).SetTo(sptr))
 							{

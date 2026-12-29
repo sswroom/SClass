@@ -2368,7 +2368,7 @@ Optional<IO::ParsedObject> Parser::FileParser::TIFFParser::ParseFileHdr(NN<IO::S
 		if (pkgFile.SetTo(nnpkgFile))
 		{
 			fd->GetShortName().OrEmpty().ConcatTo(fileNameBuff);
-			sptr = IO::Path::ReplaceExt(UARR(fileNameBuff), UTF8STRC("tfw"));
+			sptr = IO::Path::ReplaceExt(UARR(fileNameBuff), CSTR("tfw"));
 			if (nnpkgFile->GetItemStmDataNew(CSTRZP(fileNameBuff, sptr)).SetTo(pkgFd))
 			{
 				Text::StringBuilderUTF8 sb;
@@ -2413,7 +2413,7 @@ Optional<IO::ParsedObject> Parser::FileParser::TIFFParser::ParseFileHdr(NN<IO::S
 		if (!valid && fd->IsFullFile())
 		{
 			fd->GetFullFileName()->ConcatTo(fileNameBuff);
-			sptr = IO::Path::ReplaceExt(UARR(fileNameBuff), UTF8STRC("tfw"));
+			sptr = IO::Path::ReplaceExt(UARR(fileNameBuff), CSTR("tfw"));
 			if (IO::Path::GetPathType(CSTRZP(fileNameBuff, sptr)) == IO::Path::PathType::File)
 			{
 				Text::StringBuilderUTF8 sb;

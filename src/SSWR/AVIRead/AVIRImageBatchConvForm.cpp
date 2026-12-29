@@ -94,7 +94,7 @@ void __stdcall SSWR::AVIRead::AVIRImageBatchConvForm::OnConvertClicked(AnyType u
 			if (pt == IO::Path::PathType::File && !Text::StrEndsWithICaseC(sptr, (UIntOS)(sptrEnd - sptr), ext.v, ext.leng))
 			{
 				Text::StrConcatC(sptr2, sptr, (UIntOS)(sptrEnd - sptr));
-				sptr2End = IO::Path::ReplaceExt(sptr2, ext.v, ext.leng);
+				sptr2End = IO::Path::ReplaceExt(sptr2, ext);
 				me->MTConvertFile(csess, CSTRZP(sbuff, sptrEnd), CSTRZP(sbuff2, sptr2End));
 			}
 			if (!csess.succ)

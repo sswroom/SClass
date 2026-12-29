@@ -90,7 +90,7 @@ UInt32 __stdcall Net::HTTPData::LoadThread(AnyType userObj)
 					fdh->file = nullptr;
 					fdh->fileLength = 0;
 					mutUsage.EndUse();
-					IO::Path::DeleteFile(fdh->localFile->v);
+					IO::Path::DeleteFile(fdh->localFile->ToCString());
 					break;
 				}
 				Sync::MutexUsage mutUsage(fdh->mut);

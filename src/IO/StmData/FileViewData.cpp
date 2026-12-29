@@ -4,7 +4,7 @@
 #include "IO/StmData/FileViewData.h"
 #include "Sync/MutexUsage.h"
 
-IO::StmData::FileViewData::FileViewData(UnsafeArray<const UTF8Char> fname)
+IO::StmData::FileViewData::FileViewData(Text::CStringZ fname)
 {
 	fdh = nullptr;
 	NN<IO::ViewFileBuffer> file;
@@ -26,19 +26,15 @@ IO::StmData::FileViewData::FileViewData(UnsafeArray<const UTF8Char> fname)
 		fdh->objectCnt = 1;
 		fdh->fptr = (UInt8*)file->GetPointer().Ptr();
 		dataOffset = 0;
-		UnsafeArray<const UTF8Char> name2;
-		UnsafeArray<const UTF8Char> name;
+		Text::CStringZ name2;
+		Text::CStringZ name;
 		UnsafeArray<UTF8Char> dname;
 		name = name2 = fname;
-		while (*name++)
-			if (*name == IO::Path::PATH_SEPERATOR)
-				fname = name;
-		fdh->fullName = Text::String::New((UIntOS)(name - name2 - 1));
-		fdh->fileName.v = dname = fdh->fullName->v;
-		while ((*dname++ = *name2++) != 0)
-			if (dname[-1] == IO::Path::PATH_SEPERATOR)
-				fdh->fileName.v = dname;
-		fdh->fileName.leng = (UIntOS)(fdh->fullName->GetEndPtr() - fdh->fileName.v.Ptr());
+		UIntOS i = name.LastIndexOf(IO::Path::PATH_SEPERATOR);
+		if (i == INVALID_INDEX)
+			i = 0;
+		fdh->fullName = Text::String::New(fname);
+		fdh->fileName = fdh->fullName->ToCString().Substring(i + 1);
 	}
 }
 
