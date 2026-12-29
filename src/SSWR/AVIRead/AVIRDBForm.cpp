@@ -669,6 +669,18 @@ SSWR::AVIRead::AVIRDBForm::AVIRDBForm(Optional<UI::GUIClientControl> parent, NN<
 			i++;
 		}
 	}
+	else if (db->GetDatabaseNames(this->dbNames) > 0)
+	{
+		mnu = this->mnuMain->AddSubMenu(CSTR("&Database"));
+		Data::ArrayIterator<NN<Text::String>> it = this->dbNames.Iterator();
+		UIntOS i = 0;
+		while (it.HasNext())
+		{
+			NN<Text::String> dbName = it.Next();
+			mnu->AddItem(dbName->ToCString(), (UInt16)(MNU_DATABASE_START + i), UI::GUIMenu::KM_NONE, UI::GUIControl::GK_NONE);
+			i++;
+		}
+	}
 	this->SetMenu(this->mnuMain);
 
 	this->UpdateSchemas();
@@ -770,10 +782,13 @@ void SSWR::AVIRead::AVIRDBForm::EventMenuClicked(UInt16 cmdId)
 	NN<DB::ReadingDBTool> dbt;
 	if (cmdId >= MNU_DATABASE_START)
 	{
-		if (this->dbt.SetTo(dbt) && dbt->ChangeDatabase(Text::String::OrEmpty(this->dbNames.GetItem((UIntOS)cmdId - MNU_DATABASE_START))->ToCString()))
+		if (this->dbt.SetTo(dbt))
 		{
-			this->UpdateTables();
+			if (dbt->ChangeDatabase(Text::String::OrEmpty(this->dbNames.GetItem((UIntOS)cmdId - MNU_DATABASE_START))->ToCString()))
+				this->UpdateTables();
 		}
+		else if (db->ChangeDatabase(Text::String::OrEmpty(this->dbNames.GetItem((UIntOS)cmdId - MNU_DATABASE_START))->ToCString()))
+			this->UpdateTables();
 		return;
 	}
 	switch (cmdId)
