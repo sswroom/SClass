@@ -511,7 +511,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 								DB::DBUtil::ColType colType = DB::DBUtil::ParseColType(sqlType, sb2.ToString(), colSize, colDP);
 								if (colType == DB::DBUtil::CT_Unknown)
 								{
-									printf("SQLCommand: Unsupported column type: %s\r\n", sb2.ToPtr());
+									printf("SQLCommand: Unsupported column type: (%s) %s\r\n", DB::SQLTypeGetName(sqlType).v.Ptr(), sb2.ToPtr());
 									col.Delete();
 									break;
 								}

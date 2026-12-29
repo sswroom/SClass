@@ -2478,7 +2478,7 @@ DB::DBUtil::ColType DB::DBUtil::ParseColType(DB::SQLType sqlType, UnsafeArray<co
 	typeNameLen = Text::StrCharCnt(tName);
 	Text::StrConcatC(typeName, tName, typeNameLen);
 
-	if (sqlType == DB::SQLType::MySQL)
+	if (sqlType == DB::SQLType::MySQL || sqlType == DB::SQLType::MySQLU8MB4)
 	{
 		if (Text::StrStartsWithC(typeName, typeNameLen, UTF8STRC("varchar")))
 		{

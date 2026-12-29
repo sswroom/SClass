@@ -43,7 +43,7 @@ void Parser::FileParser::SQLParser::AddSQLLineComment(NN<DB::SQL::SQLFile> sqlFi
 	{
 		if (comment->Equals(CSTR(" PostgreSQL database dump")))
 			sqlType = DB::SQLType::PostgreSQL;
-		else if (comment->Equals(CSTR(" MySQL dump")))
+		else if (comment->StartsWith(CSTR(" MySQL dump")))
 			sqlType = DB::SQLType::MySQL;
 		else if (comment->StartsWith(CSTR(" MariaDB dump")))
 			sqlType = DB::SQLType::MySQL;
