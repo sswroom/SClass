@@ -322,7 +322,7 @@ void IO::GPIOControl::ClearEvent(UIntOS pinNum)
 {
 }
 
-static Text::CStringNN GPIOControl_Func0[] = {
+static Text::CStringZ GPIOControl_Func0[] = {
 	CSTR("i2ssdi"),
 	CSTR("i2ssdo"),
 	CSTR("i2sws"),
@@ -376,7 +376,7 @@ static Text::CStringNN GPIOControl_Func0[] = {
 	CSTR("rxd1"),
 };
 
-static Text::CStringNN GPIOControl_Func2[] = {
+static Text::CStringZ GPIOControl_Func2[] = {
 	CSTR("pcmdrx"),
 	CSTR("pcmdtx"),
 	CSTR("pcmclk"),
@@ -430,7 +430,7 @@ static Text::CStringNN GPIOControl_Func2[] = {
 	CSTR("pwm_ch1"),
 };
 
-static Text::CStringNN GPIOControl_Func3[] = {
+static Text::CStringZ GPIOControl_Func3[] = {
 	CSTR("antsel[5]"),
 	CSTR("antsel[4]"),
 	CSTR("antsel[3]"),
@@ -484,7 +484,7 @@ static Text::CStringNN GPIOControl_Func3[] = {
 	CSTR("antsel[0]"),
 };
 
-Text::CStringNN IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinState)
+Text::CStringZ IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinState)
 {
 	if (pinNum >= 47)
 	{

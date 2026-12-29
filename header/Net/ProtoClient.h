@@ -35,7 +35,7 @@ namespace Net
 
 		static UInt32 __stdcall ProtoThread(AnyType userObj);
 	public:
-		ProtoClient(NN<Net::SocketFactory> sockf, Text::CStringNN cliAddr, UInt16 cliPort, IO::ProtocolHandler *proto, IProtoClientHandler *cliHdlr);
+		ProtoClient(NN<Net::SocketFactory> sockf, Text::CStringNZ cliAddr, UInt16 cliPort, IO::ProtocolHandler *proto, IProtoClientHandler *cliHdlr);
 		~ProtoClient();
 
 		void Start();

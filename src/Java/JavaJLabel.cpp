@@ -12,7 +12,7 @@ Java::JavaJLabel::JavaJLabel() : JavaJComponent(NewObject())
 {
 }
 
-Java::JavaJLabel::JavaJLabel(Text::CStringNN text) : JavaJComponent(NewObject(text))
+Java::JavaJLabel::JavaJLabel(Text::CStringZ text) : JavaJComponent(NewObject(text))
 {
 }
 
@@ -21,7 +21,7 @@ Java::JavaJLabel::~JavaJLabel()
 
 }
 
-void Java::JavaJLabel::SetText(Text::CStringNN text)
+void Java::JavaJLabel::SetText(Text::CStringZ text)
 {
 	if (setText == 0)
 		setText = jniEnv->GetMethodID(jniEnv->GetObjectClass(this->me), "setText", "(Ljava/lang/String;)V");
@@ -42,7 +42,7 @@ jobject Java::JavaJLabel::NewObject()
 	return jniEnv->NewObject(cls, mid);
 }
 
-jobject Java::JavaJLabel::NewObject(Text::CStringNN text)
+jobject Java::JavaJLabel::NewObject(Text::CStringZ text)
 {
 	jclass cls = GetClass();
 	jmethodID mid = jniEnv->GetMethodID(cls, "<init>", "(Ljava/lang/String;)V");

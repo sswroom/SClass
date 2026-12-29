@@ -4878,7 +4878,7 @@ Manage::DasmARM::~DasmARM()
 	MemFreeArr(this->codesT);
 }
 
-Text::CStringNN Manage::DasmARM::GetHeader(Bool fullRegs) const
+Text::CStringZ Manage::DasmARM::GetHeader(Bool fullRegs) const
 {
 	if (fullRegs)
 	{

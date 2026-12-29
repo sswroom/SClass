@@ -64,7 +64,7 @@ UI::GUIControl::MouseButton Java::JavaMouseEvent::Button2MouseButton(Button btn)
 {
 	if ((IntOS)btn == 0)
 	{
-		return UI::GUIControl::MBTN_LEFT;
+		return UI::GUIControl::MouseButton::Left;
 	}
 	else
 	{

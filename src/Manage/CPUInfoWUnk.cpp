@@ -109,22 +109,22 @@ Bool Manage::CPUInfo::GetCPUTCC(OutParam<Double> temp)
 	return false;
 }
 
-Text::CStringNN Manage::CPUInfo::GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand, UInt8 descType)
+Text::CStringZ Manage::CPUInfo::GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand, UInt8 descType)
 {
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureShortName(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureShortName(UIntOS index)
 {
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureName(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureName(UIntOS index)
 {
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureDesc(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureDesc(UIntOS index)
 {
 	return CSTR("Unknown");
 }

@@ -10,13 +10,13 @@ namespace Java
 	private:
 		static jmethodID setLineWrap;
 	public:
-		JavaJTextArea(Text::CStringNN text);
+		JavaJTextArea(Text::CStringZ text);
 		virtual ~JavaJTextArea();
 
 		void SetLineWrap(Bool wrap);
 
 		static jclass GetClass();
-		static jobject NewObject(Text::CStringNN text);
+		static jobject NewObject(Text::CStringZ text);
 	};
 }
 #endif

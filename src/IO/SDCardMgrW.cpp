@@ -181,7 +181,7 @@ Optional<IO::SDCardInfo> SDCardMgr_ReadInfo(const WChar *path)
 	return sdcard;
 }
 
-Bool SDCardMgr_ReadId(Text::CStringNN fileName, UInt8 *buff)
+Bool SDCardMgr_ReadId(Text::CStringNZ fileName, UInt8 *buff)
 {
 	UIntOS i;
 	Bool ret = false;

@@ -21,7 +21,7 @@ void UI::Win::WinRadioButton::ChangeSelected(Bool selVal)
 	this->EventSelectedChange(selVal);
 }
 
-UI::Win::WinRadioButton::WinRadioButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool selected) : UI::GUIRadioButton(ui, parent)
+UI::Win::WinRadioButton::WinRadioButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool selected) : UI::GUIRadioButton(ui, parent)
 {
 	this->selected = false;
 

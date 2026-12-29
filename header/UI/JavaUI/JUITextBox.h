@@ -11,7 +11,7 @@ namespace UI
 		private:
 			Bool multiline;
 		public:
-			JUITextBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool isMultiline);
+			JUITextBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool isMultiline);
 			virtual ~JUITextBox();
 
 			virtual void SetReadOnly(Bool isReadOnly);

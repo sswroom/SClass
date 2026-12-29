@@ -170,7 +170,7 @@ void UI::DObj::SizedOverlayDObj::SetSize(Math::Size2D<UIntOS> size)
 	this->dispImg.Delete();	
 }
 
-void UI::DObj::SizedOverlayDObj::SetImage(Text::CStringNN fileName, NN<Parser::ParserList> parsers)
+void UI::DObj::SizedOverlayDObj::SetImage(Text::CStringNZ fileName, NN<Parser::ParserList> parsers)
 {
 	Optional<Media::ImageList> imgList;
 	{

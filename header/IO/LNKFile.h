@@ -13,7 +13,7 @@ namespace IO
 
 		void InitBuff(UnsafeArray<const UInt8> buff, UIntOS buffSize);
 	public:
-		LNKFile(Text::CStringNN fileName);
+		LNKFile(Text::CStringNZ fileName);
 		LNKFile(UnsafeArray<const UInt8> buff, UIntOS buffSize);
 		~LNKFile();
 

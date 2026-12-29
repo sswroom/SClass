@@ -7,7 +7,7 @@ enum class CondType
 {
 	Times
 };
-webdriverxx::By SeleniumIDERunner_ParseBy(Text::CStringNN target)
+webdriverxx::By SeleniumIDERunner_ParseBy(Text::CStringZ target)
 {
 	if (target.StartsWith(CSTR("xpath=")))
 	{
@@ -36,21 +36,25 @@ webdriverxx::Element SeleniumIDERunner_WaitForElement(webdriverxx::WebDriver &dr
 	return webdriverxx::WaitForValue(elementFinder, dur);
 }
 
-IO::SeleniumIDERunner::SeleniumIDERunner(NN<Net::TCPClientFactory> clif)
+IO::SeleniumIDERunner::SeleniumIDERunner(NN<Net::TCPClientFactory> clif, UInt16 port)
 {
 	this->clif = clif;
 	this->lastErrorIndex = INVALID_INDEX;
-	this->lastErrorMsg = 0;
-	this->url = Text::String::New(UTF8STRC("http://localhost:4444/wd/hub"));
+	this->lastErrorMsg = nullptr;
+	Text::StringBuilderUTF8 sb;
+	sb.AppendC(UTF8STRC("http://localhost:"));
+	sb.AppendU16(port);
+	sb.AppendC(UTF8STRC("/wd/hub"));
+	this->webdriverURL = Text::String::New(sb.ToCString());
 }
 
 IO::SeleniumIDERunner::~SeleniumIDERunner()
 {
 	OPTSTR_DEL(this->lastErrorMsg);
-	this->url->Release();
+	this->webdriverURL->Release();
 }
 
-Bool IO::SeleniumIDERunner::Run(NN<SeleniumTest> test, Text::CString mobileDevice, Optional<GPSPosition> location, StepStatusHandler statusHdlr, AnyType userObj)
+Bool IO::SeleniumIDERunner::Run(NN<SeleniumTest> test, BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNZ url, NN<RunOptions> options, StepStatusHandler statusHdlr, AnyType userObj)
 {
 	UIntOS currIndex = INVALID_INDEX;
 	NN<IO::SeleniumCommand> command;
@@ -70,7 +74,7 @@ Bool IO::SeleniumIDERunner::Run(NN<SeleniumTest> test, Text::CString mobileDevic
 		webdriverxx::ChromeOptions options;
 		webdriverxx::Chrome chrome;
 		webdriverxx::Timeouts to;
-		Text::CStringNN nnmobileDevice;
+		Text::CStringZ nnmobileDevice;
 		if (mobileDevice.SetTo(nnmobileDevice))
 		{
 			webdriverxx::chrome::MobileEmulation me;
@@ -81,7 +85,7 @@ Bool IO::SeleniumIDERunner::Run(NN<SeleniumTest> test, Text::CString mobileDevic
 		options.SetArgs({"start-maximized"});
 		chrome.SetChromeOptions(options);
 		chrome.SetTimeouts(to);
-		webdriverxx::WebDriver driver = webdriverxx::Start(chrome, (const Char*)this->url->v.Ptr());
+		webdriverxx::WebDriver driver = webdriverxx::Start(chrome, (const Char*)this->webdriverURL->v.Ptr());
 		if (location.SetTo(nnlocation))
 		{
 			driver.ExecuteCdpCommand("Emulation.setGeolocationOverride", webdriverxx::JsonObject()
@@ -270,7 +274,7 @@ Bool IO::SeleniumIDERunner::Run(NN<SeleniumTest> test, Text::CString mobileDevic
 	}
 	catch (webdriverxx::WebDriverException &ex)
 	{
-		Text::CStringNN cmd = CSTR("init");
+		Text::CStringZ cmd = CSTR("init");
 		if (test->GetCommand(currIndex).SetTo(command) && command->GetCommand().SetTo(s))
 		{
 			cmd = s->ToCString();
@@ -294,7 +298,7 @@ void IO::SeleniumIDERunner::FillMobileItemSelector(NN<UI::ItemSelector> selector
 	while (curr != end)
 	{
 		std::string s = *curr;
-		Text::CStringNN cs = Text::CStringNN((const UTF8Char*)s.c_str(), s.length());
+		Text::CStringZ cs = Text::CStringZ((const UTF8Char*)s.c_str(), s.length());
 		selector->AddItem(cs, 0);
 		curr++;
 	}

@@ -14,5 +14,5 @@ Media::ScreenCapturer::~ScreenCapturer()
 
 Optional<Media::StaticImage> Media::ScreenCapturer::CaptureScreen(Optional<MonitorHandle> hMon)
 {
-	return 0;
+	return nullptr;
 }

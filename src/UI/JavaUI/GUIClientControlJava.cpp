@@ -133,7 +133,7 @@ void UI::GUIClientControl::UpdateChildrenSize(Bool redraw)
 	{
 		ctrl = this->children.GetItemNoCheck(i);
 		dt = ctrl->GetDockType();
-		if (dt == UI::GUIControl::DOCK_NONE)
+		if (dt == UI::GUIControl::DockType::None)
 		{
 			ctrl->UpdatePos(false);
 		}

@@ -26,7 +26,7 @@ namespace Java
 
 		void SetExtendedState(ExtendedState state);
 		void SetResizable(Bool resizable);
-		void SetTitle(Text::CStringNN title);
+		void SetTitle(Text::CStringZ title);
 
 		static jclass GetClass();
 	};

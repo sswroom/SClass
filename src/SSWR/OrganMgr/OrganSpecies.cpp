@@ -64,7 +64,7 @@ Optional<Text::String> SSWR::OrganMgr::OrganSpecies::GetEName() const
 	return this->eName;
 }
 
-void SSWR::OrganMgr::OrganSpecies::SetSName(Text::CStringNN sName)
+void SSWR::OrganMgr::OrganSpecies::SetSName(Text::CStringNZ sName)
 {
 	OPTSTR_DEL(this->sName);
 	this->sName = Text::String::New(sName);

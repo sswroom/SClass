@@ -36,7 +36,7 @@ UIntOS IO::FileStream::Read(const Data::ByteArray &buff)
 	return 0;
 }
 
-UIntOS IO::FileStream::Write(const UInt8 *buff, UIntOS size)
+UIntOS IO::FileStream::Write(Data::ByteArrayR buff)
 {
 	return 0;
 }
@@ -88,15 +88,15 @@ Int32 IO::FileStream::GetErrCode()
 {
 }
 
-void IO::FileStream::GetFileTimes(Data::DateTime *creationTime, Data::DateTime *lastAccessTime, Data::DateTime *lastWriteTime)
+void IO::FileStream::GetFileTimes(Optional<Data::DateTime> creationTime, Optional<Data::DateTime> lastAccessTime, Optional<Data::DateTime> lastWriteTime)
 {
 }
 
-void IO::FileStream::SetFileTimes(Data::DateTime *creationTime, Data::DateTime *lastAccessTime, Data::DateTime *lastWriteTime)
+void IO::FileStream::SetFileTimes(Optional<Data::DateTime> creationTime, Optional<Data::DateTime> lastAccessTime, Optional<Data::DateTime> lastWriteTime)
 {
 }
 
-UIntOS IO::FileStream::LoadFile(Text::CStringNN fileName, UInt8 *buff, UIntOS maxBuffSize)
+UIntOS IO::FileStream::LoadFile(Text::CStringNZ fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize)
 {
 	IO::FileStream fs(fileName, FileMode::ReadOnly, FileShare::DenyNone, BufferType::Normal);
 	if (fs.IsError())

@@ -8,7 +8,7 @@ extern "C"
 
 jmethodID Java::JavaJPasswordField::setEchoChar = 0;
 
-Java::JavaJPasswordField::JavaJPasswordField(Text::CStringNN text) : JavaJTextField(NewObject(text))
+Java::JavaJPasswordField::JavaJPasswordField(Text::CStringZ text) : JavaJTextField(NewObject(text))
 {
 	this->SetEchoChar(0);
 }
@@ -29,7 +29,7 @@ jclass Java::JavaJPasswordField::GetClass()
 	return jniEnv->FindClass("javax/swing/JPasswordField");
 }
 
-jobject Java::JavaJPasswordField::NewObject(Text::CStringNN text)
+jobject Java::JavaJPasswordField::NewObject(Text::CStringZ text)
 {
 	jclass cls = GetClass();
 	jmethodID mid = jniEnv->GetMethodID(cls, "<init>", "(Ljava/lang/String;)V");

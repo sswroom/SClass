@@ -16,7 +16,7 @@ namespace Java
 		virtual ~JavaAbstractButton();
 
 		void AddActionListener(NN<JavaActionListener> l);
-		void SetText(Text::CStringNN text);
+		void SetText(Text::CStringZ text);
 
 		static jclass GetClass();
 	};

@@ -189,7 +189,7 @@ void DB::ODBCConn::Dispose()
 	delete this;
 }
 
-IntOS DB::ODBCConn::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::ODBCConn::ExecuteNonQuery(Text::CStringZ sql)
 {
 	this->lastDataError = DB::DBConn::DataError::ConnError;
 	return -2;
@@ -201,7 +201,7 @@ IntOS DB::ODBCConn::ExecuteNonQuery(Text::CStringNN sql)
 	return -2;
 }*/
 
-Optional<DB::DBReader> DB::ODBCConn::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::ODBCConn::ExecuteReader(Text::CStringZ sql)
 {
 	this->lastDataError = DB::DBConn::DataError::ConnError;
 	return nullptr;
@@ -279,7 +279,7 @@ UIntOS DB::ODBCConn::QueryTableNames(Text::CString schemaName, NN<Data::ArrayLis
 	return 0;
 }
 
-Optional<DB::DBReader> DB::ODBCConn::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::ODBCConn::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	return nullptr;
 }

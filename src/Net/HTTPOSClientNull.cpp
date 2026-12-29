@@ -50,14 +50,14 @@ Bool Net::HTTPOSClient::Recover()
 	return false;
 }
 
-Bool Net::HTTPOSClient::Connect(Text::CStringNN url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders)
+Bool Net::HTTPOSClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod method, OptOut<Double> timeDNS, OptOut<Double> timeConn, Bool defHeaders)
 {
 	timeDNS.Set(-1);
 	timeConn.Set(-1);
 	return false;
 }
 
-void Net::HTTPOSClient::AddHeaderC(Text::CStringNN name, Text::CStringOptNZ value)
+void Net::HTTPOSClient::AddHeaderC(Text::CStringNZ name, Text::CStringOptNZ value)
 {
 }
 

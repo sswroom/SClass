@@ -10,13 +10,10 @@ Manage::CPUInfo::CPUInfo()
 	this->familyId = 0;
 	this->model = 0;
 	this->steppingId = 0;
-	this->clsData = 0;
 }
 
 Manage::CPUInfo::~CPUInfo()
 {
-	if (this->clsData)
-		Text::StrDelNew((const UTF8Char*)this->clsData);
 }
 
 Manage::CPUVendor::CPU_BRAND Manage::CPUInfo::GetBrand()
@@ -82,10 +79,6 @@ void Manage::CPUInfo::GetFeatureFlags(OutParam<Int32> flag1, OutParam<Int32> fla
 
 UnsafeArrayOpt<UTF8Char> Manage::CPUInfo::GetCPUName(UnsafeArray<UTF8Char> sbuff)
 {
-	if (this->clsData)
-	{
-		return Text::StrConcat(sbuff, (const UTF8Char*)this->clsData);
-	}
 	return nullptr;
 }
 
@@ -104,22 +97,22 @@ Bool Manage::CPUInfo::GetCPUTCC(OutParam<Double> temp)
 	return false;
 }
 
-Text::CStringNN Manage::CPUInfo::GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand, UInt8 descType)
+Text::CStringZ Manage::CPUInfo::GetCacheInfo(Manage::CPUVendor::CPU_BRAND brand, UInt8 descType)
 {
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureShortName(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureShortName(UIntOS index)
 {
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureName(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureName(UIntOS index)
 {
 	return CSTR("Unknown");
 }
 
-Text::CStringNN Manage::CPUInfo::GetFeatureDesc(UIntOS index)
+Text::CStringZ Manage::CPUInfo::GetFeatureDesc(UIntOS index)
 {
 	return CSTR("Unknown");
 }

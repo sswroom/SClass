@@ -51,7 +51,7 @@ namespace SSWR
 		NN<UI::ListBoxLogger> logger;
 		Optional<Text::String> notifyCmd;
 
-		void AddProg(Text::CStringNN progName, Text::CString progPath);
+		void AddProg(Text::CStringNZ progName, Text::CString progPath);
 		Bool SearchProcId(NN<ProgInfo> prog);
 		void SetByProcId(ProgInfo *prog, UIntOS procId);
 		void LoadProgList();

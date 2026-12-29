@@ -585,7 +585,7 @@ Text::CString GPIOControl_Func2[] = {
 	CSTR("Unknown"),
 };
 
-Text::CStringNN IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinState)
+Text::CStringZ IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinState)
 {
 /*	if (pinNum >= 73 || pinState > 8)
 	{

@@ -22,7 +22,7 @@ namespace Data
 		UTF8Char nodeKey[1];
 	};
 
-	template <class T> class BTreeStringMapNative : public DataMap<Text::CStringNN, T>
+	template <class T> class BTreeStringMapNative : public DataMap<Text::CStringNZ, T>
 	{
 	protected:
 		NN<Crypto::Hash::CRC32RC> crc;
@@ -31,22 +31,22 @@ namespace Data
 	protected:
 		void OptimizeNode(NN<BTreeStringNativeNode<T>> node);
 		void ReleaseNodeTree(NN<BTreeStringNativeNode<T>> node);
-		NN<BTreeStringNativeNode<T>> NewNode(Text::CStringNN key, UInt32 hash, T val);
-		virtual T PutNode(NN<BTreeStringNativeNode<T>> node, Text::CStringNN key, UInt32 hash, T val);
+		NN<BTreeStringNativeNode<T>> NewNode(Text::CStringNZ key, UInt32 hash, T val);
+		virtual T PutNode(NN<BTreeStringNativeNode<T>> node, Text::CStringNZ key, UInt32 hash, T val);
 		Optional<BTreeStringNativeNode<T>> RemoveNode(NN<BTreeStringNativeNode<T>> node);
 		void FillArr(UnsafeArray<T> *arr, Optional<BTreeStringNativeNode<T>> node);
-		void FillNameArr(UnsafeArray<Text::CStringNN> *arr, Optional<BTreeStringNativeNode<T>> node);
+		void FillNameArr(UnsafeArray<Text::CStringNZ> *arr, Optional<BTreeStringNativeNode<T>> node);
 		virtual UInt32 CalHash(UnsafeArray<const UTF8Char> key, UIntOS keyLen) const;
 	public:
 		BTreeStringMapNative();
 		virtual ~BTreeStringMapNative();
 
-		virtual T Put(Text::CStringNN key, T val);
-		virtual T Get(Text::CStringNN key) const;
-		virtual T Remove(Text::CStringNN key);
+		virtual T Put(Text::CStringNZ key, T val);
+		virtual T Get(Text::CStringNZ key) const;
+		virtual T Remove(Text::CStringNZ key);
 		virtual Bool IsEmpty() const;
 		virtual UnsafeArray<T> ToArray(OutParam<UIntOS> objCnt);
-		virtual UnsafeArray<Text::CStringNN> ToNameArray(OutParam<UIntOS> objCnt);
+		virtual UnsafeArray<Text::CStringNZ> ToNameArray(OutParam<UIntOS> objCnt);
 		virtual void Clear();
 	};
 
@@ -94,7 +94,7 @@ namespace Data
 		MemFreeNN(node);
 	}
 
-	template <class T> NN<BTreeStringNativeNode<T>> BTreeStringMapNative<T>::NewNode(Text::CStringNN key, UInt32 hash, T val)
+	template <class T> NN<BTreeStringNativeNode<T>> BTreeStringMapNative<T>::NewNode(Text::CStringNZ key, UInt32 hash, T val)
 	{
 		BTreeStringNativeNode<T> *node = (BTreeStringNativeNode<T> *)MAlloc(sizeof(BTreeStringNativeNode<T>) + sizeof(UTF8Char) * key.leng);
 		node->nodeCnt = 0;
@@ -109,7 +109,7 @@ namespace Data
 		return NN<BTreeStringNativeNode<T>>::FromPtr(node);
 	}
 
-	template <class T> T BTreeStringMapNative<T>::PutNode(NN<BTreeStringNativeNode<T>> node, Text::CStringNN key, UInt32 hash, T val)
+	template <class T> T BTreeStringMapNative<T>::PutNode(NN<BTreeStringNativeNode<T>> node, Text::CStringNZ key, UInt32 hash, T val)
 	{
 		NN<BTreeStringNativeNode<T>> tmpNode;
 		NN<BTreeStringNativeNode<T>> leftNode;
@@ -372,7 +372,7 @@ namespace Data
 		FillArr(arr, nnnode->rightNode);
 	}
 
-	template <class T> void BTreeStringMapNative<T>::FillNameArr(UnsafeArray<Text::CStringNN> *arr, Optional<BTreeStringNativeNode<T>> node)
+	template <class T> void BTreeStringMapNative<T>::FillNameArr(UnsafeArray<Text::CStringNZ> *arr, Optional<BTreeStringNativeNode<T>> node)
 	{
 		NN<BTreeStringNativeNode<T>> nnnode;
 		if (!node.SetTo(nnnode))
@@ -383,7 +383,7 @@ namespace Data
 		FillNameArr(arr, nnnode->rightNode);
 	}
 
-	template <class T> BTreeStringMapNative<T>::BTreeStringMapNative() : DataMap<Text::CStringNN, T>()
+	template <class T> BTreeStringMapNative<T>::BTreeStringMapNative() : DataMap<Text::CStringNZ, T>()
 	{
 		rootNode = nullptr;
 		NEW_CLASSNN(crc, Crypto::Hash::CRC32RC());
@@ -400,7 +400,7 @@ namespace Data
 		crc.Delete();
 	}
 
-	template <class T> T BTreeStringMapNative<T>::Put(Text::CStringNN key, T val)
+	template <class T> T BTreeStringMapNative<T>::Put(Text::CStringNZ key, T val)
 	{
 		NN<BTreeStringNativeNode<T>> rootNode;
 		UInt32 hash = CalHash(key.v, key.leng);
@@ -417,7 +417,7 @@ namespace Data
 		}
 	}
 
-	template <class T> T BTreeStringMapNative<T>::Get(Text::CStringNN key) const
+	template <class T> T BTreeStringMapNative<T>::Get(Text::CStringNZ key) const
 	{
 		UInt32 hash = CalHash(key.v, key.leng);
 		Optional<BTreeStringNativeNode<T>> node = this->rootNode;
@@ -453,7 +453,7 @@ namespace Data
 		return (T)0;
 	}
 
-	template <class T> T BTreeStringMapNative<T>::Remove(Text::CStringNN key)
+	template <class T> T BTreeStringMapNative<T>::Remove(Text::CStringNZ key)
 	{
 		NN<BTreeStringNativeNode<T>> rootNode;
 		if (!this->rootNode.SetTo(rootNode))
@@ -533,7 +533,7 @@ namespace Data
 		return outArr;
 	}
 
-	template <class T> UnsafeArray<Text::CStringNN> BTreeStringMapNative<T>::ToNameArray(OutParam<UIntOS> objCnt)
+	template <class T> UnsafeArray<Text::CStringNZ> BTreeStringMapNative<T>::ToNameArray(OutParam<UIntOS> objCnt)
 	{
 		UIntOS cnt = 0;
 		NN<BTreeStringNativeNode<T>> rootNode;
@@ -541,8 +541,8 @@ namespace Data
 		{
 			cnt = (UIntOS)rootNode->nodeCnt + 1;
 		}
-		UnsafeArray<Text::CStringNN> outArr = MemAllocArr(Text::CStringNN, cnt);
-		UnsafeArray<Text::CStringNN> tmpArr = outArr;
+		UnsafeArray<Text::CStringNZ> outArr = MemAllocArr(Text::CStringNZ, cnt);
+		UnsafeArray<Text::CStringNZ> tmpArr = outArr;
 		FillNameArr(&tmpArr, this->rootNode);
 		objCnt.Set(cnt);
 		return outArr;

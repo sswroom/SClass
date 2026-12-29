@@ -30,7 +30,7 @@ namespace SSWR
 			static void __stdcall OnCategoryChg(AnyType userObj);
 			static void __stdcall OnContentClick(AnyType userObj);
 
-			static NN<MenuInfo> __stdcall NewMenuItem(Text::CStringNN name, Int32 item);
+			static NN<MenuInfo> __stdcall NewMenuItem(Text::CStringZ name, Int32 item);
 		public:
 			AVIRCEBaseForm(Optional<UI::GUIClientControl> parent, NN<UI::GUICore> ui, NN<SSWR::AVIRead::AVIRCore> core);
 			virtual ~AVIRCEBaseForm();

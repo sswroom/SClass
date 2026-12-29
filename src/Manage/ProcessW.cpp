@@ -1233,7 +1233,7 @@ Optional<Manage::Process::FindProcSess> Manage::Process::FindProcess(Text::CStri
 		return nullptr;
 	sess = MemAllocNN(Manage::Process::FindProcSess);
 	sess->hand = hand;
-	Text::CStringNN nnprocessName;
+	Text::CStringZ nnprocessName;
 	if (!processName.SetTo(nnprocessName) || nnprocessName.leng == 0)
 	{
 		sess->fileName = nullptr;

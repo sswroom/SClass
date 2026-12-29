@@ -15,7 +15,7 @@ struct IO::PCIInfo::ClassData
 {
 	UInt16 vendorId;
 	UInt16 productId;
-	Text::CStringNN dispName;
+	Text::CStringZ dispName;
 };
 
 IO::PCIInfo::PCIInfo(NN<ClassData> srcData)

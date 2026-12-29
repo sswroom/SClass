@@ -5,7 +5,7 @@
 #include "Text/MyStringW.h"
 #include <windows.h>
 
-IO::ViewFileBuffer::ViewFileBuffer(UnsafeArray<const UTF8Char> fileName)
+IO::ViewFileBuffer::ViewFileBuffer(Text::CStringZ fileName)
 {
 	SECURITY_ATTRIBUTES secAttr;
 	secAttr.nLength = sizeof(secAttr);
@@ -14,7 +14,7 @@ IO::ViewFileBuffer::ViewFileBuffer(UnsafeArray<const UTF8Char> fileName)
 
 	this->filePtr = nullptr;
 	WChar wbuff[512];
-	Text::StrUTF8_WChar(wbuff, fileName, 0);
+	Text::StrUTF8_WCharC(wbuff, fileName.v, fileName.leng, 0);
 
 	fileHandle = CreateFileW(wbuff, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE, &secAttr, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_RANDOM_ACCESS, 0);
 	if (fileHandle == 0)

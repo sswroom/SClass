@@ -39,7 +39,7 @@ extern "C"
 
 UI::JavaUI::JUICore::JUICore()
 {
-	this->monMgr = 0;
+	this->monMgr = nullptr;
 	this->toExit = false;
 }
 
@@ -210,24 +210,24 @@ Int32 UI::JavaUI::JUICore::GetScrollBarSize()
 	return 16;
 }
 
-void UI::JavaUI::JUICore::ShowMsgOK(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+void UI::JavaUI::JUICore::ShowMsgOK(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	UI::JavaUI::JUIMessageDialog::ShowOK(message, title, ctrl);
 }
 
-Bool UI::JavaUI::JUICore::ShowMsgYesNo(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+Bool UI::JavaUI::JUICore::ShowMsgYesNo(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	return UI::JavaUI::JUIMessageDialog::ShowYesNo(message, title, ctrl);
 }
 
-NN<UI::GUIButton> UI::JavaUI::JUICore::NewButton(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUIButton> UI::JavaUI::JUICore::NewButton(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::JavaUI::JUIButton> ctrl;
 	NEW_CLASSNN(ctrl, UI::JavaUI::JUIButton(*this, parent, text));
 	return ctrl;
 }
 
-NN<UI::GUICheckBox> UI::JavaUI::JUICore::NewCheckBox(NN<GUIClientControl> parent, Text::CStringNN text, Bool checked)
+NN<UI::GUICheckBox> UI::JavaUI::JUICore::NewCheckBox(NN<GUIClientControl> parent, Text::CStringZ text, Bool checked)
 {
 	NN<UI::JavaUI::JUICheckBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::JavaUI::JUICheckBox(*this, parent, text, checked));
@@ -255,7 +255,7 @@ NN<UI::GUIDateTimePicker> UI::JavaUI::JUICore::NewDateTimePicker(NN<GUIClientCon
 	return ctrl;
 }
 
-NN<UI::GUIGroupBox> UI::JavaUI::JUICore::NewGroupBox(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUIGroupBox> UI::JavaUI::JUICore::NewGroupBox(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::JavaUI::JUIGroupBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::JavaUI::JUIGroupBox(*this, parent, text));
@@ -269,7 +269,7 @@ NN<UI::GUIHScrollBar> UI::JavaUI::JUICore::NewHScrollBar(NN<GUIClientControl> pa
 	return ctrl;
 }
 
-NN<UI::GUILabel> UI::JavaUI::JUICore::NewLabel(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUILabel> UI::JavaUI::JUICore::NewLabel(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::JavaUI::JUILabel> ctrl;
 	NEW_CLASSNN(ctrl, UI::JavaUI::JUILabel(*this, parent, text));
@@ -304,7 +304,7 @@ NN<UI::GUIProgressBar> UI::JavaUI::JUICore::NewProgressBar(NN<GUIClientControl> 
 	return ctrl;
 }
 
-NN<UI::GUIRadioButton> UI::JavaUI::JUICore::NewRadioButton(NN<GUIClientControl> parent, Text::CStringNN initText, Bool selected)
+NN<UI::GUIRadioButton> UI::JavaUI::JUICore::NewRadioButton(NN<GUIClientControl> parent, Text::CStringZ initText, Bool selected)
 {
 	NN<UI::JavaUI::JUIRadioButton> ctrl;
 	NEW_CLASSNN(ctrl, UI::JavaUI::JUIRadioButton(*this, parent, initText, selected));
@@ -325,14 +325,14 @@ NN<UI::GUITabControl> UI::JavaUI::JUICore::NewTabControl(NN<GUIClientControl> pa
 	return ctrl;
 }
 
-NN<UI::GUITextBox> UI::JavaUI::JUICore::NewTextBox(NN<GUIClientControl> parent, Text::CStringNN initText)
+NN<UI::GUITextBox> UI::JavaUI::JUICore::NewTextBox(NN<GUIClientControl> parent, Text::CStringZ initText)
 {
 	NN<UI::JavaUI::JUITextBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::JavaUI::JUITextBox(*this, parent, initText, false));
 	return ctrl;
 }
 
-NN<UI::GUITextBox> UI::JavaUI::JUICore::NewTextBox(NN<GUIClientControl> parent, Text::CStringNN initText, Bool multiLine)
+NN<UI::GUITextBox> UI::JavaUI::JUICore::NewTextBox(NN<GUIClientControl> parent, Text::CStringZ initText, Bool multiLine)
 {
 	NN<UI::JavaUI::JUITextBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::JavaUI::JUITextBox(*this, parent, initText, multiLine));

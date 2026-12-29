@@ -296,7 +296,7 @@ void UI::GUIControl::SetRect(Double left, Double top, Double width, Double heigh
 void UI::GUIControl::SetFont(Text::CString name, Double ptSize, Bool isBold)
 {
 	OPTSTR_DEL(this->fontName);
-	Text::CStringNN nnname;
+	Text::CStringZ nnname;
 	if (name.SetTo(nnname))
 	{
 		this->fontName = Text::String::New(nnname);
@@ -702,7 +702,7 @@ Optional<UI::GUIClientControl> UI::GUIControl::GetParent()
 Optional<UI::GUIForm> UI::GUIControl::GetRootForm()
 {
 	UI::GUIControl *ctrl = this;
-	Text::CStringNN objCls;
+	Text::CStringZ objCls;
 	while (ctrl)
 	{
 		objCls = ctrl->GetObjectClass();

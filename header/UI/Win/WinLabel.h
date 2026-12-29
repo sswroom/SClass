@@ -12,7 +12,7 @@ namespace UI
 			Bool hasTextColor;
 			UInt32 textColor;
 		public:
-			WinLabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText);
+			WinLabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText);
 			virtual ~WinLabel();
 
 			virtual void SetText(Text::CStringZ text);

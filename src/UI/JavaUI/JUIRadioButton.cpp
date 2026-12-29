@@ -1,7 +1,6 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
 #include "Text/MyString.h"
-#include "Data/ArrayList.hpp"
 #include "UI/JavaUI/JUIRadioButton.h"
 
 void UI::JavaUI::JUIRadioButton::ChangeSelected(Bool selVal)
@@ -19,7 +18,7 @@ void UI::JavaUI::JUIRadioButton::ChangeSelected(Bool selVal)
 	this->EventSelectedChange(selVal);
 }
 
-UI::JavaUI::JUIRadioButton::JUIRadioButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool selected) : UI::GUIRadioButton(ui, parent)
+UI::JavaUI::JUIRadioButton::JUIRadioButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool selected) : UI::GUIRadioButton(ui, parent)
 {
 	this->selected = selected;
 }

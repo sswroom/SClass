@@ -112,7 +112,7 @@ UInt32 __stdcall Map::ReverseGeocoderClient::MonThread(AnyType userObj)
 	return 0;
 }
 
-Map::ReverseGeocoderClient::ReverseGeocoderClient(NN<Net::SocketFactory> sockf, Text::CStringNN host, UInt16 port, NN<Map::ReverseGeocoder> revGeo, NN<IO::Writer> errWriter) : protocol(*this)
+Map::ReverseGeocoderClient::ReverseGeocoderClient(NN<Net::SocketFactory> sockf, Text::CStringNZ host, UInt16 port, NN<Map::ReverseGeocoder> revGeo, NN<IO::Writer> errWriter) : protocol(*this)
 {
 	this->sockf = sockf;
 	this->host = Text::String::New(host);

@@ -8,11 +8,11 @@ namespace Java
 	class JavaJButton : public JavaAbstractButton
 	{
 	public:
-		JavaJButton(Text::CStringNN text);
+		JavaJButton(Text::CStringZ text);
 		virtual ~JavaJButton();
 
 		static jclass GetClass();
-		static jobject NewObject(Text::CStringNN text);
+		static jobject NewObject(Text::CStringZ text);
 	};
 }
 #endif

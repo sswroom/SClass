@@ -224,7 +224,7 @@ SSWR::OrganMgr::OrganEnv::ErrorType SSWR::OrganMgr::OrganEnv::GetErrorType()
 	return this->errType;
 }
 
-Text::CStringNN SSWR::OrganMgr::OrganEnv::GetLang(Text::CStringNN name)
+Text::CStringZ SSWR::OrganMgr::OrganEnv::GetLang(Text::CStringZ name)
 {
 	NN<IO::ConfigFile> langFile;
 	if (!this->langFile.SetTo(langFile))
@@ -604,13 +604,13 @@ void __stdcall SSWR::OrganMgr::OrganEnv::FreeCategory(NN<Category> cate)
 	MemFreeNN(cate);
 }
 
-Optional<Media::EXIFData> SSWR::OrganMgr::OrganEnv::ParseJPGExif(Text::CStringNN fileName)
+Optional<Media::EXIFData> SSWR::OrganMgr::OrganEnv::ParseJPGExif(Text::CStringNZ fileName)
 {
 	IO::StmData::FileData fd(fileName, false);
 	return Media::JPEGFile::ParseJPEGExif(fd);
 }
 
-Optional<Media::EXIFData> SSWR::OrganMgr::OrganEnv::ParseTIFExif(Text::CStringNN fileName)
+Optional<Media::EXIFData> SSWR::OrganMgr::OrganEnv::ParseTIFExif(Text::CStringNZ fileName)
 {
 	return nullptr;
 	//////////////////////////////////

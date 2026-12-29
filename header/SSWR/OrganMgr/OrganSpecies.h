@@ -36,7 +36,7 @@ namespace SSWR
 			Optional<Text::String> GetCName() const;
 			void SetEName(Text::CString eName);
 			Optional<Text::String> GetEName() const;
-			void SetSName(Text::CStringNN sName);
+			void SetSName(Text::CStringNZ sName);
 			Optional<Text::String> GetSName() const;
 			void SetGroupId(Int32 groupId);
 			Int32 GetGroupId() const;

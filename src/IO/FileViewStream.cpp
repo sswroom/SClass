@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "IO/FileViewStream.h"
 
-IO::FileViewStream::FileViewStream(Text::CStringNN fileName) : IO::SeekableStream(fileName)
+IO::FileViewStream::FileViewStream(Text::CStringNZ fileName) : IO::SeekableStream(fileName)
 {
 	NN<IO::ViewFileBuffer> vfb;
 	NEW_CLASSNN(vfb, IO::ViewFileBuffer(fileName.v));

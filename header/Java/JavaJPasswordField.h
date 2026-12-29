@@ -9,13 +9,13 @@ namespace Java
 	private:
 		static jmethodID setEchoChar;
 	public:
-		JavaJPasswordField(Text::CStringNN text);
+		JavaJPasswordField(Text::CStringZ text);
 		virtual ~JavaJPasswordField();
 
 		void SetEchoChar(UTF16Char c);
 
 		static jclass GetClass();
-		static jobject NewObject(Text::CStringNN text);
+		static jobject NewObject(Text::CStringZ text);
 	};
 }
 #endif

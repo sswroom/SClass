@@ -14,12 +14,12 @@ void IO::DebugWriter::Flush()
 {
 }
 
-Bool IO::DebugWriter::Write(Text::CStringNN str)
+Bool IO::DebugWriter::Write(Text::CStringZ str)
 {
 	return true;
 }
 
-Bool IO::DebugWriter::WriteLine(Text::CStringNN str)
+Bool IO::DebugWriter::WriteLine(Text::CStringZ str)
 {
 	return true;
 }

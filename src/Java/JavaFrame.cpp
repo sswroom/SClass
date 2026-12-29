@@ -32,7 +32,7 @@ void Java::JavaFrame::SetResizable(Bool resizable)
 	jniEnv->CallVoidMethod(this->me, setResizable, resizable);
 }
 
-void Java::JavaFrame::SetTitle(Text::CStringNN title)
+void Java::JavaFrame::SetTitle(Text::CStringZ title)
 {
 	if (setTitle == 0)
 		setTitle = jniEnv->GetMethodID(jniEnv->GetObjectClass(this->me), "setTitle", "(Ljava/lang/String;)V");

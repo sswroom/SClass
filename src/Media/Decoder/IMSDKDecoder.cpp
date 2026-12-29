@@ -474,7 +474,7 @@ public:
 		}
 	}
 
-	virtual Text::CStringNN GetFilterName()
+	virtual Text::CStringZ GetFilterName()
 	{
 		return CSTR("IMSDKDecoder");
 	}

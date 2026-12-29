@@ -317,7 +317,7 @@ NN<Text::String> SSWR::OrganMgr::OrganEnvDB::GetCacheDir()
 	return this->cfgCacheDir;
 }
 
-Text::CStringNN SSWR::OrganMgr::OrganEnvDB::GetMapFont()
+Text::CStringZ SSWR::OrganMgr::OrganEnvDB::GetMapFont()
 {
 	NN<Text::String> s;
 	if (this->cfgMapFont.SetTo(s))
@@ -625,7 +625,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetSpeciesImages(NN<Data::ArrayListNN<OrganIm
 	Text::PString cols[4];
 	Int32 newFlags = 0;
 	Text::CString coverName = OPTSTR_CSTR(sp->GetPhoto());
-	Text::CStringNN nncoverName;
+	Text::CStringZ nncoverName;
 	Int32 coverId = sp->GetPhotoId();
 	Int32 coverWId = sp->GetPhotoWId();
 	NN<IO::Path::FindFileSession> sess;
@@ -1333,7 +1333,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::CreateSpeciesDir(NN<OrganSpecies> sp)
 	return IO::Path::CreateDirectory(CSTRZP(sbuff, sptr));
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(Text::CStringNN sName)
+Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(Text::CStringNZ sName)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -1351,7 +1351,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesExist(Text::CStringNN sName)
 	return found;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::IsBookSpeciesExist(Text::CStringNN sName, NN<Text::StringBuilderUTF8> sb)
+Bool SSWR::OrganMgr::OrganEnvDB::IsBookSpeciesExist(Text::CStringNZ sName, NN<Text::StringBuilderUTF8> sb)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -1471,7 +1471,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::DelSpecies(NN<OrganSpecies> sp)
 	return succ;
 }
 
-SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFile(NN<OrganSpecies> sp, Text::CStringNN fileName, Bool firstPhoto, Bool moveFile, OptOut<Int32> fileId)
+SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFile(NN<OrganSpecies> sp, Text::CStringZ fileName, Bool firstPhoto, Bool moveFile, OptOut<Int32> fileId)
 {
 	UIntOS i = fileName.LastIndexOf(IO::Path::PATH_SEPERATOR);
 	UIntOS j;
@@ -1578,8 +1578,8 @@ SSWR::OrganMgr::OrganEnvDB::FileStatus SSWR::OrganMgr::OrganEnvDB::AddSpeciesFil
 							}
 							Text::CString cstr;
 							Text::CString cstr2;
-							Text::CStringNN nncstr;
-							Text::CStringNN nncstr2;
+							Text::CStringZ nncstr;
+							Text::CStringZ nncstr2;
 							cstr = exif->GetPhotoMake();
 							cstr2 = exif->GetPhotoModel();
 							if (cstr.SetTo(nncstr) && cstr2.SetTo(nncstr2))
@@ -2800,7 +2800,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::MoveImages(NN<Data::ArrayListNN<OrganImages>> i
 	if (moveWeb)
 	{
 		Text::StringBuilderUTF8 sb;
-		Text::CStringNN name;
+		Text::CStringZ name;
 		UnsafeArrayOpt<const UTF8Char> srcDir = nullptr;
 		sptr[0] = IO::Path::PATH_SEPERATOR;
 		sptr = Text::StrConcatC(sptr + 1, UTF8STRC("web.txt"));
@@ -2955,7 +2955,7 @@ UIntOS SSWR::OrganMgr::OrganEnvDB::GetWebUsers(NN<Data::ArrayListNN<OrganWebUser
 	return userList->GetCount() - initCnt;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(Text::CStringNN userName, Text::CStringNN pwd, Text::CStringNN watermark, UserType userType)
+Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(Text::CStringNZ userName, Text::CStringNZ pwd, Text::CStringNZ watermark, UserType userType)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -2994,7 +2994,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::AddWebUser(Text::CStringNN userName, Text::CStr
 	return db->ExecuteNonQuery(sql.ToCString()) >= 1;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, Text::CStringNN userName, Text::CString pwd, Text::CStringNN watermark)
+Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, Text::CStringNZ userName, Text::CString pwd, Text::CStringNZ watermark)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -3017,7 +3017,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::ModifyWebUser(Int32 id, Text::CStringNN userNam
 	sql.Clear();
 	sql.AppendCmdC(CSTR("update webuser set userName = "));
 	sql.AppendStr(userName);
-	Text::CStringNN nnpwd;
+	Text::CStringZ nnpwd;
 	if (pwd.SetTo(nnpwd))
 	{
 		UInt8 md5Value[16];
@@ -3074,7 +3074,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::IsSpeciesBookExist(Int32 speciesId, Int32 bookI
 	return found;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::NewSpeciesBook(Int32 speciesId, Int32 bookId, Text::CStringNN dispName)
+Bool SSWR::OrganMgr::OrganEnvDB::NewSpeciesBook(Int32 speciesId, Int32 bookId, Text::CStringNZ dispName)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -3189,7 +3189,7 @@ Int32 SSWR::OrganMgr::OrganEnvDB::NewBook(Text::CString title, Text::CString aut
 	return id;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::AddDataFile(Text::CStringNN fileName)
+Bool SSWR::OrganMgr::OrganEnvDB::AddDataFile(Text::CStringZ fileName)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -3625,7 +3625,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::GetUserFilePath(NN<UserFileInfo> userFile, NN<T
 	return true;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileDesc(NN<UserFileInfo> userFile, Text::CStringNN descript)
+Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileDesc(NN<UserFileInfo> userFile, Text::CStringNZ descript)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -3645,7 +3645,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileDesc(NN<UserFileInfo> userFile, T
 	return succ;
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileLoc(NN<UserFileInfo> userFile, Text::CStringNN location)
+Bool SSWR::OrganMgr::OrganEnvDB::UpdateUserFileLoc(NN<UserFileInfo> userFile, Text::CStringNZ location)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -3800,7 +3800,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::TripAdd(const Data::Timestamp &fromDate, const 
 	}
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::LocationUpdate(Int32 locId, Text::CStringNN engName, Text::CStringNN chiName)
+Bool SSWR::OrganMgr::OrganEnvDB::LocationUpdate(Int32 locId, Text::CStringNZ engName, Text::CStringNZ chiName)
 {
 	NN<Location> loc;
 	if (!this->LocationGet(locId).SetTo(loc))
@@ -3828,7 +3828,7 @@ Bool SSWR::OrganMgr::OrganEnvDB::LocationUpdate(Int32 locId, Text::CStringNN eng
 	}
 }
 
-Bool SSWR::OrganMgr::OrganEnvDB::LocationAdd(Int32 locId, Text::CStringNN engName, Text::CStringNN chiName)
+Bool SSWR::OrganMgr::OrganEnvDB::LocationAdd(Int32 locId, Text::CStringNZ engName, Text::CStringNZ chiName)
 {
 	Int32 lType;
 	if (locId == 0)
@@ -4142,7 +4142,7 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseSpImage(NN<OrganSpec
 		return nullptr;
 	}
 
-	Text::CStringNN nncoverName;
+	Text::CStringZ nncoverName;
 	if (coverName.SetTo(nncoverName) && nncoverName.v[0] == '*')
 	{
 		coverName = nncoverName.Substring(1);
@@ -4344,7 +4344,7 @@ Optional<Media::ImageList> SSWR::OrganMgr::OrganEnvDB::ParseWebImage(NN<WebFileI
 	return nullptr;
 }
 
-Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Text::CStringNN searchStr, UnsafeArray<UTF8Char> resultStr, UIntOS resultStrBuffSize, Int32 *parentId)
+Optional<SSWR::OrganMgr::OrganGroup> SSWR::OrganMgr::OrganEnvDB::SearchObject(Text::CStringNZ searchStr, UnsafeArray<UTF8Char> resultStr, UIntOS resultStrBuffSize, Int32 *parentId)
 {
 	Optional<OrganGroup> foundGroup = nullptr;
 	NN<OrganGroup> group;

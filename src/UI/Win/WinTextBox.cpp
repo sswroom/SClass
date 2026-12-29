@@ -50,7 +50,7 @@ UI::EventState __stdcall UI::Win::WinTextBox::OnKeyDown(AnyType userObj, UInt32 
 	return UI::EventState::ContinueEvent;
 }
 
-UI::Win::WinTextBox::WinTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText) : UI::GUITextBox(ui, parent)
+UI::Win::WinTextBox::WinTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText) : UI::GUITextBox(ui, parent)
 {
 	UInt32 style = WS_BORDER | WS_TABSTOP | WS_CHILD | ES_AUTOHSCROLL;
 	if (parent->IsChildVisible())
@@ -62,7 +62,7 @@ UI::Win::WinTextBox::WinTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> par
 	this->HandleKeyDown(OnKeyDown, this);
 }
 
-UI::Win::WinTextBox::WinTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool isMultiline) : UI::GUITextBox(ui, parent)
+UI::Win::WinTextBox::WinTextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool isMultiline) : UI::GUITextBox(ui, parent)
 {
 	UInt32 style = WS_BORDER | WS_TABSTOP | WS_CHILD | ES_AUTOHSCROLL;
 	if (parent->IsChildVisible())
@@ -99,7 +99,7 @@ void UI::Win::WinTextBox::SetText(Text::CStringZ txt)
 	Text::StrDelNew(wptr);
 }
 
-void UI::Win::WinTextBox::SetUnixText(Text::CStringNN text)
+void UI::Win::WinTextBox::SetUnixText(Text::CStringZ text)
 {
 	Text::StringBuilderW sb;
 	UIntOS i = 0;

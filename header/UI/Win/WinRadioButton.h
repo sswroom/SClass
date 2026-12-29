@@ -13,7 +13,7 @@ namespace UI
 
 			void ChangeSelected(Bool selVal);
 		public:
-			WinRadioButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool selected);
+			WinRadioButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool selected);
 			virtual ~WinRadioButton();
 
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);

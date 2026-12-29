@@ -379,7 +379,7 @@ void SSWR::DiscDB::DiscDBBurntDiscForm::BurntFileUpdateVideo(NN<BurntFile> file)
 	}
 }
 
-NN<SSWR::DiscDB::DiscDBBurntDiscForm::BurntFile> SSWR::DiscDB::DiscDBBurntDiscForm::BurntFileNew(Text::CStringNN fileName, Text::CStringNN relPath, UInt64 fileSize)
+NN<SSWR::DiscDB::DiscDBBurntDiscForm::BurntFile> SSWR::DiscDB::DiscDBBurntDiscForm::BurntFileNew(Text::CStringZ fileName, Text::CStringNZ relPath, UInt64 fileSize)
 {
 	NN<BurntFile> file;
 	file = MemAllocNN(BurntFile);
@@ -495,7 +495,7 @@ void SSWR::DiscDB::DiscDBBurntDiscForm::BurntFileFree(NN<BurntFile> file)
 	MemFreeNN(file);
 }
 
-NN<SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols> SSWR::DiscDB::DiscDBBurntDiscForm::MovieColsNew(Text::CStringNN fileName)
+NN<SSWR::DiscDB::DiscDBBurntDiscForm::MovieCols> SSWR::DiscDB::DiscDBBurntDiscForm::MovieColsNew(Text::CStringZ fileName)
 {
 	WChar fname[512];
 	WChar *mainTitle;

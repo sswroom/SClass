@@ -8,7 +8,7 @@ struct Net::SSHConn::ClassData
 {
 };
 
-Net::SSHConn::SSHConn(NN<Net::SocketFactory> sockf, Text::CStringNN host, UInt16 port, Data::Duration timeout)
+Net::SSHConn::SSHConn(NN<Net::SocketFactory> sockf, Text::CStringNZ host, UInt16 port, Data::Duration timeout)
 {
 	this->sockf = sockf;
 	this->clsData = MemAllocNN(ClassData);
@@ -50,17 +50,17 @@ UnsafeArrayOpt<const UTF8Char> Net::SSHConn::GetActiveAlgorithm(SSHMethodType me
 	return nullptr;
 }
 
-Bool Net::SSHConn::GetAuthMethods(Text::CStringNN userName, NN<Data::ArrayListStringNN> authMeth)
+Bool Net::SSHConn::GetAuthMethods(Text::CStringNZ userName, NN<Data::ArrayListStringNN> authMeth)
 {
 	return false;
 }
 
-Bool Net::SSHConn::AuthPassword(Text::CStringNN userName, Text::CStringNN password)
+Bool Net::SSHConn::AuthPassword(Text::CStringNZ userName, Text::CStringNZ password)
 {
 	return false;
 }
 
-Optional<Net::SSHTCPChannel> Net::SSHConn::RemoteConnect(Optional<Socket> sourceSoc, Text::CStringNN remoteHost, UInt16 remotePort)
+Optional<Net::SSHTCPChannel> Net::SSHConn::RemoteConnect(Optional<Socket> sourceSoc, Text::CStringZ remoteHost, UInt16 remotePort)
 {
 	return nullptr;
 }

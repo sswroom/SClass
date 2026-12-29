@@ -9,7 +9,7 @@ Media::OCREngine::~OCREngine()
 {
 }
 
-void Media::OCREngine::ChangeLanguage(Text::CStringNN lang)
+void Media::OCREngine::ChangeLanguage(Text::CStringNZ lang)
 {
 }
 

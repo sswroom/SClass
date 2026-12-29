@@ -12,12 +12,12 @@ IO::ConsoleWriter::~ConsoleWriter()
 {
 }
 
-Bool IO::ConsoleWriter::Write(Text::CStringNN str)
+Bool IO::ConsoleWriter::Write(Text::CStringZ str)
 {
 	return false;
 }
 
-Bool IO::ConsoleWriter::WriteLine(Text::CStringNN str)
+Bool IO::ConsoleWriter::WriteLine(Text::CStringZ str)
 {
 	return false;
 }

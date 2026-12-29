@@ -44,7 +44,7 @@ namespace UI
 
 			void SetFrameDelay(IntOS frameDelay);
 			void SetSize(Math::Size2D<UIntOS> size);
-			void SetImage(Text::CStringNN fileName, NN<Parser::ParserList> parsers);
+			void SetImage(Text::CStringNZ fileName, NN<Parser::ParserList> parsers);
 		};
 	}
 }

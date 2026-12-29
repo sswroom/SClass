@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "UI/JavaUI/JUIGroupBox.h"
 
-UI::JavaUI::JUIGroupBox::JUIGroupBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN name) : GUIGroupBox(ui, parent)
+UI::JavaUI::JUIGroupBox::JUIGroupBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ name) : GUIGroupBox(ui, parent)
 {
 }
 

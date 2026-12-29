@@ -40,7 +40,7 @@ void Java::JavaJTextComponent::SetEditable(Bool b)
 	jniEnv->CallVoidMethod(this->me, setEditable, b);
 }
 
-void Java::JavaJTextComponent::SetText(Text::CStringNN t)
+void Java::JavaJTextComponent::SetText(Text::CStringZ t)
 {
 	if (setText == 0)
 		setText = jniEnv->GetMethodID(jniEnv->GetObjectClass(this->me), "setText", "(Ljava/lang/String;)V");

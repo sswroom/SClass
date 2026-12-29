@@ -18,7 +18,7 @@ IO::ConsoleWriter::~ConsoleWriter()
 {
 }
 
-Bool IO::ConsoleWriter::Write(Text::CStringNN str)
+Bool IO::ConsoleWriter::Write(Text::CStringZ str)
 {
 	UIntOS nChar = str.leng;
 	UnsafeArray<const UTF8Char> s = str.v;
@@ -30,7 +30,7 @@ Bool IO::ConsoleWriter::Write(Text::CStringNN str)
 	return true;
 }
 
-Bool IO::ConsoleWriter::WriteLine(Text::CStringNN str)
+Bool IO::ConsoleWriter::WriteLine(Text::CStringZ str)
 {
 	UIntOS nChar = str.leng;
 	UnsafeArray<const UTF8Char> s = str.v;

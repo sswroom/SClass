@@ -56,7 +56,7 @@ IO::ConsoleWriter::~ConsoleWriter()
 	this->clsData.Delete();
 }
 
-Bool IO::ConsoleWriter::Write(Text::CStringNN s)
+Bool IO::ConsoleWriter::Write(Text::CStringZ s)
 {
 	UInt32 outChars = 0;
 	UInt32 nChar;
@@ -107,7 +107,7 @@ Bool IO::ConsoleWriter::Write(Text::CStringNN s)
 	}
 }
 
-Bool IO::ConsoleWriter::WriteLine(Text::CStringNN s)
+Bool IO::ConsoleWriter::WriteLine(Text::CStringZ s)
 {
 	UInt32 outChars = 0;
 	UInt32 nChar;

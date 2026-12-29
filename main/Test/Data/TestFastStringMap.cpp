@@ -2,6 +2,7 @@
 #include "Core/Core.h"
 //#include "Data/BTreeMapNative.hpp"
 #include "Data/FastStringMapNative.hpp"
+#include "Data/ICaseBTreeStringMapNative.hpp"
 #include "Data/StringHashMap.hpp"
 #include "Data/StringMapNative.hpp"
 #include "Text/MyString.h"
@@ -40,6 +41,19 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			return 1;
 		}
 		val++;
+	}
+
+	Data::ICaseBTreeStringMapNative<UInt32> caseMap;
+	UTF8Char key[] = {'A', 'b', 'C', 'X'};
+	UTF8Char lookup[] = {'a', 'B', 'c', 'Y'};
+	if (caseMap.Put(Text::CStringNZ(key, 3), 123) != 0 ||
+		caseMap.Get(Text::CStringNZ(lookup, 3)) != 123 ||
+		caseMap.Get(Text::CStringNZ(lookup, 4)) != 0 ||
+		caseMap.Put(Text::CStringNZ(lookup, 3), 456) != 123 ||
+		caseMap.Remove(Text::CStringNZ(key, 3)) != 456 ||
+		!caseMap.IsEmpty())
+	{
+		return 1;
 	}
 
 	return 0;

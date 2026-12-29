@@ -242,7 +242,7 @@ void IO::FileStream::SetFileTimes(Optional<Data::DateTime> creationTime, Optiona
 {
 }
 
-UIntOS IO::FileStream::LoadFile(Text::CStringNN fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize)
+UIntOS IO::FileStream::LoadFile(Text::CStringNZ fileName, UnsafeArray<UInt8> buff, UIntOS maxBuffSize)
 {
 	IO::FileStream fs(fileName, FileMode::ReadOnly, FileShare::DenyNone, BufferType::Normal);
 	if (fs.IsError())

@@ -6,7 +6,7 @@ extern "C"
 	extern JNIEnv *jniEnv;
 }
 
-Java::JavaJButton::JavaJButton(Text::CStringNN text) : JavaAbstractButton(NewObject(text))
+Java::JavaJButton::JavaJButton(Text::CStringZ text) : JavaAbstractButton(NewObject(text))
 {
 }
 
@@ -19,7 +19,7 @@ jclass Java::JavaJButton::GetClass()
 	return jniEnv->FindClass("javax/swing/JButton");
 }
 
-jobject Java::JavaJButton::NewObject(Text::CStringNN text)
+jobject Java::JavaJButton::NewObject(Text::CStringZ text)
 {
 	jclass cls = GetClass();
 	jmethodID mid = jniEnv->GetMethodID(cls, "<init>", "(Ljava/lang/String;)V");

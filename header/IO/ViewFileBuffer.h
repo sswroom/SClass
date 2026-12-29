@@ -1,6 +1,7 @@
 #ifndef _SM_IO_VIEWFILEBUFFER
 #define _SM_IO_VIEWFILEBUFFER
 #include "IO/FileBuffer.h"
+#include "Text/CString.h"
 
 namespace IO
 {
@@ -12,7 +13,7 @@ namespace IO
 		void *mapHandle;
 
 	public:
-		ViewFileBuffer(UnsafeArray<const UTF8Char> fileName);
+		ViewFileBuffer(Text::CStringZ fileName);
 		virtual ~ViewFileBuffer();
 
 		virtual UnsafeArrayOpt<UInt8> GetPointer();

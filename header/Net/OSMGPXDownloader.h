@@ -16,7 +16,7 @@ namespace Net
 		NN<IO::Writer> writer;
 
 	public:
-		OSMGPXDownloader(NN<Net::SocketFactory> sockf, Text::CStringNN storeDir, NN<IO::Writer> writer);
+		OSMGPXDownloader(NN<Net::SocketFactory> sockf, Text::CStringNZ storeDir, NN<IO::Writer> writer);
 		virtual ~OSMGPXDownloader();
 
 		virtual void ItemAdded(NN<Net::RSSItem> item);

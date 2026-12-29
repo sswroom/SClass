@@ -34,7 +34,7 @@ namespace Map
 		static UInt32 __stdcall ClientThread(AnyType userObj);
 		static UInt32 __stdcall MonThread(AnyType userObj);
 	public:
-		ReverseGeocoderClient(NN<Net::SocketFactory> sockf, Text::CStringNN host, UInt16 port, NN<Map::ReverseGeocoder> revGeo, NN<IO::Writer> errWriter);
+		ReverseGeocoderClient(NN<Net::SocketFactory> sockf, Text::CStringNZ host, UInt16 port, NN<Map::ReverseGeocoder> revGeo, NN<IO::Writer> errWriter);
 		virtual ~ReverseGeocoderClient();
 
 		virtual void DataParsed(NN<IO::Stream> stm, AnyType stmObj, Int32 cmdType, Int32 seqId, UnsafeArray<const UInt8> cmd, UIntOS cmdSize);

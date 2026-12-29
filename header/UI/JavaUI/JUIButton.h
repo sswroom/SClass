@@ -9,7 +9,7 @@ namespace UI
 		class JUIButton : public UI::GUIButton
 		{
 		public:
-			JUIButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN txt);
+			JUIButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ txt);
 			virtual ~JUIButton();
 
 			virtual void SetText(Text::CStringZ text);

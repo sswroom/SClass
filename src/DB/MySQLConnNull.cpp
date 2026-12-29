@@ -68,7 +68,7 @@ Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif,
 	}
 }
 
-Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNN serverName, Text::CString dbName, Text::CStringNN uid, Text::CStringNN pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4)
+Optional<DB::DBTool> DB::MySQLConn::CreateDBTool(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverName, Text::CString dbName, Text::CStringNZ uid, Text::CStringNZ pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool utf8mb4)
 {
 	NN<Net::MySQLTCPClient> conn;
 	NN<DB::DBTool> db;

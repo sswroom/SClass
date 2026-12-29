@@ -6,7 +6,7 @@
 #include "Sync/SimpleThread.h"
 #include "Sync/ThreadUtil.h"
 
-Net::OSMGPXDownloader::OSMGPXDownloader(NN<Net::SocketFactory> sockf, Text::CStringNN storeDir, NN<IO::Writer> writer)
+Net::OSMGPXDownloader::OSMGPXDownloader(NN<Net::SocketFactory> sockf, Text::CStringNZ storeDir, NN<IO::Writer> writer)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

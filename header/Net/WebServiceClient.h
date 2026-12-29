@@ -31,10 +31,10 @@ namespace Net
 		Optional<Text::String> responseVal;
 
 	public:
-		WebServiceClient(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, Text::CStringNN serviceAddr, Text::CStringNN serviceName, Text::CStringNN targetNS);
+		WebServiceClient(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, Text::CStringNZ serviceAddr, Text::CStringNZ serviceName, Text::CStringNZ targetNS);
 		~WebServiceClient();
 
-		void AddParam(Text::CStringNN paramName, Text::CStringNN paramVal);
+		void AddParam(Text::CStringNZ paramName, Text::CStringNZ paramVal);
 		void SetSOAPAction(Text::CString soapAction);
 		Bool Request(RequestType rt);
 		Optional<Text::String> GetResponseVal();

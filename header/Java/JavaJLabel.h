@@ -13,14 +13,14 @@ namespace Java
 
 	public:
 		JavaJLabel();
-		JavaJLabel(Text::CStringNN text);
+		JavaJLabel(Text::CStringZ text);
 		virtual ~JavaJLabel();
 
-		void SetText(Text::CStringNN text);
+		void SetText(Text::CStringZ text);
 
 		static jclass GetClass();
 		static jobject NewObject();
-		static jobject NewObject(Text::CStringNN text);
+		static jobject NewObject(Text::CStringZ text);
 	};
 }
 #endif

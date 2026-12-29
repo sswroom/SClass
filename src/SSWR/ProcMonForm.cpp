@@ -9,7 +9,7 @@
 #include "Text/UTF8Reader.h"
 #include "Text/UTF8Writer.h"
 
-void SSWR::ProcMonForm::AddProg(Text::CStringNN progName, Text::CString progPath)
+void SSWR::ProcMonForm::AddProg(Text::CStringNZ progName, Text::CString progPath)
 {
 	NN<SSWR::ProcMonForm::ProgInfo> prog;
 	prog = MemAllocNN(ProgInfo);

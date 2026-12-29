@@ -262,7 +262,7 @@ Double SSWR::DiscDB::DiscDBEnv::GetMonitorDDPI(Optional<MonitorHandle> hMon)
 	return this->monMgr->GetMonitorDDPI(hMon);
 }
 
-Optional<const SSWR::DiscDB::DiscDBEnv::BurntDiscInfo> SSWR::DiscDB::DiscDBEnv::NewBurntDisc(Text::CStringNN discId, Text::CStringNN discTypeId, const Data::Timestamp &ts)
+Optional<const SSWR::DiscDB::DiscDBEnv::BurntDiscInfo> SSWR::DiscDB::DiscDBEnv::NewBurntDisc(Text::CStringNZ discId, Text::CStringNZ discTypeId, const Data::Timestamp &ts)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -300,17 +300,17 @@ UIntOS SSWR::DiscDB::DiscDBEnv::GetBurntDiscs(NN<Data::ArrayListNN<BurntDiscInfo
 	return this->discMap.GetCount();
 }
 
-Optional<const SSWR::DiscDB::DiscDBEnv::BurntDiscInfo> SSWR::DiscDB::DiscDBEnv::GetBurntDisc(Text::CStringNN discId)
+Optional<const SSWR::DiscDB::DiscDBEnv::BurntDiscInfo> SSWR::DiscDB::DiscDBEnv::GetBurntDisc(Text::CStringNZ discId)
 {
 	return this->discMap.GetC(discId);
 }
 
-IntOS SSWR::DiscDB::DiscDBEnv::GetBurntDiscIndex(Text::CStringNN discId)
+IntOS SSWR::DiscDB::DiscDBEnv::GetBurntDiscIndex(Text::CStringNZ discId)
 {
 	return this->discMap.IndexOfC(discId);
 }
 
-	Bool SSWR::DiscDB::DiscDBEnv::NewBurntFile(Text::CStringNN discId, UIntOS fileId, Text::CStringNN name, UInt64 fileSize, Text::CString category, Int32 videoId)
+	Bool SSWR::DiscDB::DiscDBEnv::NewBurntFile(Text::CStringNZ discId, UIntOS fileId, Text::CStringNZ name, UInt64 fileSize, Text::CString category, Int32 videoId)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -390,12 +390,12 @@ Optional<const SSWR::DiscDB::DiscDBEnv::DVDTypeInfo> SSWR::DiscDB::DiscDBEnv::Ge
 	return this->dvdTypeMap.GetItem(index);
 }
 
-IntOS SSWR::DiscDB::DiscDBEnv::GetDVDTypeIndex(Text::CStringNN discTypeID)
+IntOS SSWR::DiscDB::DiscDBEnv::GetDVDTypeIndex(Text::CStringNZ discTypeID)
 {
 	return this->dvdTypeMap.IndexOfC(discTypeID);
 }
 
-Bool SSWR::DiscDB::DiscDBEnv::ModifyDVDType(Text::CStringNN discTypeID, Text::CStringNN name, Text::CStringNN desc)
+Bool SSWR::DiscDB::DiscDBEnv::ModifyDVDType(Text::CStringNZ discTypeID, Text::CStringNZ name, Text::CStringNZ desc)
 {
 	NN<DVDTypeInfo> dvdType;
 	if (!this->dvdTypeMap.GetC(discTypeID).SetTo(dvdType))
@@ -425,7 +425,7 @@ Bool SSWR::DiscDB::DiscDBEnv::ModifyDVDType(Text::CStringNN discTypeID, Text::CS
 	return false;
 }
 
-Optional<const SSWR::DiscDB::DiscDBEnv::DVDTypeInfo> SSWR::DiscDB::DiscDBEnv::NewDVDType(Text::CStringNN discTypeID, Text::CStringNN name, Text::CStringNN desc)
+Optional<const SSWR::DiscDB::DiscDBEnv::DVDTypeInfo> SSWR::DiscDB::DiscDBEnv::NewDVDType(Text::CStringNZ discTypeID, Text::CStringNZ name, Text::CStringNZ desc)
 {
 	NN<DVDTypeInfo> dvdType;
 	if (this->dvdTypeMap.GetC(discTypeID).SetTo(dvdType))
@@ -459,7 +459,7 @@ UIntOS SSWR::DiscDB::DiscDBEnv::GetCategories(NN<Data::ArrayListNN<CategoryInfo>
 	return this->cateMap.GetCount();
 }
 
-Optional<const SSWR::DiscDB::DiscDBEnv::DiscTypeInfo> SSWR::DiscDB::DiscDBEnv::GetDiscType(Text::CStringNN discTypeId)
+Optional<const SSWR::DiscDB::DiscDBEnv::DiscTypeInfo> SSWR::DiscDB::DiscDBEnv::GetDiscType(Text::CStringNZ discTypeId)
 {
 	return this->discTypeMap.GetC(discTypeId);
 }
@@ -492,7 +492,7 @@ UIntOS SSWR::DiscDB::DiscDBEnv::GetDiscTypesByBrand(NN<Data::ArrayListNN<const D
 	return ret;
 }
 
-Int32 SSWR::DiscDB::DiscDBEnv::NewDVDVideo(Text::CStringNN anime, Text::CString series, Text::CString volume, Text::CStringNN dvdType)
+Int32 SSWR::DiscDB::DiscDBEnv::NewDVDVideo(Text::CStringNZ anime, Text::CString series, Text::CString volume, Text::CStringNZ dvdType)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -535,7 +535,7 @@ Optional<const SSWR::DiscDB::DiscDBEnv::DVDVideoInfo> SSWR::DiscDB::DiscDBEnv::G
 	return this->dvdVideoMap.Get(videoId);
 }
 
-Bool SSWR::DiscDB::DiscDBEnv::NewMovies(Text::CStringNN discId, UIntOS fileId, Text::CStringNN mainTitle, NN<Text::String> type, Text::CString chapter, Text::CString chapterTitle, Text::CString videoFormat, Int32 width, Int32 height, Int32 fps, Int32 length, Text::CString audioFormat, Int32 samplingRate, Int32 bitRate, Text::CString aspectRatio, Text::CString remark)
+Bool SSWR::DiscDB::DiscDBEnv::NewMovies(Text::CStringNZ discId, UIntOS fileId, Text::CStringNZ mainTitle, NN<Text::String> type, Text::CString chapter, Text::CString chapterTitle, Text::CString videoFormat, Int32 width, Int32 height, Int32 fps, Int32 length, Text::CString audioFormat, Int32 samplingRate, Int32 bitRate, Text::CString aspectRatio, Text::CString remark)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))

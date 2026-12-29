@@ -9,8 +9,8 @@ namespace UI
 		class WinMessageDialog
 		{
 		public:
-			static void ShowOK(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl);
-			static Bool ShowYesNo(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl);
+			static void ShowOK(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl);
+			static Bool ShowYesNo(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl);
 		};
 	}
 }

@@ -141,7 +141,7 @@ Optional<Media::DrawImage> Media::GDEngine::CreateImage32(Math::Size2D<UIntOS> s
 	return img;
 }
 
-Optional<Media::DrawImage> Media::GDEngine::LoadImage(Text::CStringNN fileName)
+Optional<Media::DrawImage> Media::GDEngine::LoadImage(Text::CStringNZ fileName)
 {
 	FILE *f;
 	NN<DrawImage> img;
@@ -369,7 +369,7 @@ Double Media::GDPen::GetThick()
 	return this->thick;
 }
 
-Media::GDFont::GDFont(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle style)
+Media::GDFont::GDFont(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle style)
 {
 	this->name = Text::String::New(name);
 	this->pxSize = pxSize;
@@ -535,7 +535,7 @@ Bool Media::GDImage::DrawRect(Math::Coord2DDbl tl, Math::Size2DDbl size, Optiona
 	return true;
 }
 
-Bool Media::GDImage::DrawString(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b)
+Bool Media::GDImage::DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b)
 {
 	gdImagePtr im = this->imgPtr.GetOpt<gdImage>().OrNull();
 	NN<GDBrush> brush = NN<GDBrush>::ConvertFrom(b);
@@ -591,14 +591,14 @@ NN<Media::DrawBrush> Media::GDImage::NewBrushARGB(UInt32 color)
 	return b;
 }
 
-NN<Media::DrawFont> Media::GDImage::NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::GDImage::NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<GDFont> f;
 	NEW_CLASSNN(f, GDFont(name, ptSize * 96 / 72, fontStyle));
 	return f;
 }
 
-NN<Media::DrawFont> Media::GDImage::NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
+NN<Media::DrawFont> Media::GDImage::NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage)
 {
 	NN<GDFont> f;
 	NEW_CLASSNN(f, GDFont(name, pxSize, fontStyle));
@@ -620,7 +620,7 @@ void Media::GDImage::DelFont(NN<DrawFont> f)
 	NN<GDFont>::ConvertFrom(f).Delete();
 }
 
-Math::Size2DDbl Media::GDImage::GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt)
+Math::Size2DDbl Media::GDImage::GetTextSize(NN<DrawFont> fnt, Text::CStringNZ txt)
 {
 	NN<GDFont> f = NN<GDFont>::ConvertFrom(fnt);
 	int brect[8];

@@ -72,8 +72,8 @@ namespace SSWR
 
 			Bool FFMPEGMux(UnsafeArray<const UTF8Char> videoFile, UnsafeArray<const UTF8Char> audioFile, UnsafeArray<const UTF8Char> outFile);
 			Bool FFMPEGMuxAAC(UnsafeArray<const UTF8Char> videoFile, UnsafeArray<const UTF8Char> audioFile, UnsafeArray<const UTF8Char> outFile);
-			Bool ExtractZIP(Text::CStringNN zipFile, Text::CStringNN mp4File);
-			Bool VideoValid(Text::CStringNN fileName);
+			Bool ExtractZIP(Text::CStringNZ zipFile, Text::CStringZ mp4File);
+			Bool VideoValid(Text::CStringNZ fileName);
 			void ProcessDir(NN<Text::String> downPath, NN<Text::String> succPath, NN<Text::String> errPath);
 			static void __stdcall CheckThread(NN<Sync::Thread> thread);
 
@@ -92,7 +92,7 @@ namespace SSWR
 			static void __stdcall FileFree(NN<FileInfo> file);
 			Bool FileAdd(Int32 id, Int32 webType, NN<Text::String> dbName);
 			Optional<FileInfo> FileGet(Int32 id, Int32 webType, NN<Sync::MutexUsage> mutUsage);
-			Int32 FileGetByName(Text::CStringNN fileName, OutParam<Int32> webType);
+			Int32 FileGetByName(Text::CStringNZ fileName, OutParam<Int32> webType);
 			Bool FileEnd(Int32 id, Int32 webType);
 			Bool FileStart(Int32 id, Int32 webType, Optional<ControlHandle> formHand);
 			Int32 FileGetMaxId(Int32 webType);

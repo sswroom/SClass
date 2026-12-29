@@ -13,7 +13,7 @@ namespace UI
 			Bool hasTextColor;
 			UInt32 textColor;
 		public:
-			JUILabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText);
+			JUILabel(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText);
 			virtual ~JUILabel();
 
 			virtual void SetText(Text::CStringZ text);

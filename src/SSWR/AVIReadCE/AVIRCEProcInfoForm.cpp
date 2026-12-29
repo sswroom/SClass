@@ -380,7 +380,7 @@ void SSWR::AVIReadCE::AVIRCEProcInfoForm::UpdateProcHeapDetail(Int32 heapId)
 		UIntOS i;
 		UIntOS j;
 		UIntOS k;
-		Text::CStringNN tStr;
+		Text::CStringZ tStr;
 
 		proc.GetHeaps(heapList, heapId, 50);
 

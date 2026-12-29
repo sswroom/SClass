@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "UI/JavaUI/JUICheckBox.h"
 
-UI::JavaUI::JUICheckBox::JUICheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool checked) : UI::GUICheckBox(ui, parent)
+UI::JavaUI::JUICheckBox::JUICheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNZ initText, Bool checked) : UI::GUICheckBox(ui, parent)
 {
 }
 

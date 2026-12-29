@@ -18,7 +18,7 @@ public:
 	Aws::Client::ClientConfiguration clientConfiguration;
 };
 
-Net::Email::AWSEmailClient::AWSEmailClient(Text::CStringNN region)
+Net::Email::AWSEmailClient::AWSEmailClient(Text::CStringZ region)
 {
 	NEW_CLASSNN(this->clsData, ClassData());
 	if (Sync::Interlocked::IncrementI32(initCnt) == 1)
@@ -37,12 +37,12 @@ Net::Email::AWSEmailClient::~AWSEmailClient()
 	this->clsData.Delete();
 }
 
-void Net::Email::AWSEmailClient::SetProxy(Text::CStringNN proxyHost, UInt16 port, Text::CString username, Text::CString password)
+void Net::Email::AWSEmailClient::SetProxy(Text::CStringZ proxyHost, UInt16 port, Text::CString username, Text::CString password)
 {
 	this->clsData->clientConfiguration.proxyHost = (const Char*)proxyHost.v.Ptr();
 	this->clsData->clientConfiguration.proxyPort = port;
-	Text::CStringNN proxyUser;
-	Text::CStringNN proxyPwd;
+	Text::CStringZ proxyUser;
+	Text::CStringZ proxyPwd;
 	if (username.SetTo(proxyUser) && password.SetTo(proxyPwd))
 	{
 		this->clsData->clientConfiguration.proxyUserName = (const Char*)proxyUser.v.Ptr();
@@ -53,7 +53,7 @@ void Net::Email::AWSEmailClient::SetProxy(Text::CStringNN proxyHost, UInt16 port
 Bool Net::Email::AWSEmailClient::Send(NN<Net::Email::EmailMessage> message)
 {
 	NN<Net::Email::EmailMessage::EmailAddress> fromAddr;
-	Text::CStringNN subject;
+	Text::CStringZ subject;
 	if (!message->GetFrom().SetTo(fromAddr) || !message->GetSubject().SetTo(subject))
 	{
 		return false;

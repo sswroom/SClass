@@ -11,7 +11,7 @@ struct IO::USBInfo::ClassData
 	UInt16 idVendor;
 	UInt16 idProduct;
 	UInt16 bcdDevice;
-	Text::CStringNN dispName;
+	Text::CStringZ dispName;
 };
 
 IO::USBInfo::USBInfo(NN<ClassData> info)
@@ -51,7 +51,7 @@ Text::CStringZ IO::USBInfo::GetDispName()
 	return this->clsData->dispName;
 }
 
-UInt16 USBInfo_ReadI16(Text::CStringNN fileName)
+UInt16 USBInfo_ReadI16(Text::CStringNZ fileName)
 {
 	UInt8 buff[33];
 	UIntOS readSize;

@@ -7,7 +7,7 @@ UI::DObj::LabelDObj::LabelDObj(NN<Media::DrawEngine> deng, Text::CString txt, Te
 	this->deng = deng;
 	this->txtChg = true;
 	this->txt = Text::String::NewOrNull(txt);
-	Text::CStringNN nnfontName;
+	Text::CStringZ nnfontName;
 	if (fontName.SetTo(nnfontName) && nnfontName.leng > 0)
 	{
 		this->fontName = Text::String::New(nnfontName);
@@ -76,7 +76,7 @@ void UI::DObj::LabelDObj::OnMouseClick()
 void UI::DObj::LabelDObj::SetFont(Text::CString fontName, Double fontSizePx)
 {
 	Sync::MutexUsage mutUsage(this->txtMut);
-	Text::CStringNN nnfontName;
+	Text::CStringZ nnfontName;
 	if (!fontName.SetTo(nnfontName) || nnfontName.leng == 0)
 	{
 		nnfontName = CSTR("Arial");
@@ -97,7 +97,7 @@ void UI::DObj::LabelDObj::SetFont(Text::CString fontName, Double fontSizePx)
 void UI::DObj::LabelDObj::SetText(Text::CString txt)
 {
 	Sync::MutexUsage mutUsage(this->txtMut);
-	Text::CStringNN nntxt;
+	Text::CStringZ nntxt;
 	NN<Text::String> nnthisTxt;
 	if (!this->txt.SetTo(nnthisTxt) && txt.leng == 0)
 		return;

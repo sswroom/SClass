@@ -248,7 +248,7 @@ void IO::GPIOControl::ClearEvent(UIntOS pinNum)
 {
 }
 
-static Text::CStringNN GPIOControl_Func2[] = {
+static Text::CStringZ GPIOControl_Func2[] = {
 	//PortC
 	CSTR("NAND_WE"),
 	CSTR("NAND_ALE"),
@@ -363,7 +363,7 @@ static Text::CStringNN GPIOControl_Func2[] = {
 	CSTR("Reserved"),
 };
 
-static Text::CStringNN GPIOControl_Func3[] = {
+static Text::CStringZ GPIOControl_Func3[] = {
 	//PortC
 	CSTR("Reserved"),
 	CSTR("SDC2_DS"),
@@ -478,7 +478,7 @@ static Text::CStringNN GPIOControl_Func3[] = {
 	CSTR("Reserved"),
 };
 
-static Text::CStringNN GPIOControl_Func4[] = {
+static Text::CStringZ GPIOControl_Func4[] = {
 	//PortC
 	CSTR("SPI0_CLK"),
 	CSTR("Reserved"),
@@ -593,7 +593,7 @@ static Text::CStringNN GPIOControl_Func4[] = {
 	CSTR("Reserved"),
 };
 
-static Text::CStringNN GPIOControl_Func5[] = {
+static Text::CStringZ GPIOControl_Func5[] = {
 	//PortC
 	CSTR("Reserved"),
 	CSTR("Reserved"),
@@ -708,7 +708,7 @@ static Text::CStringNN GPIOControl_Func5[] = {
 	CSTR("Reserved"),
 };
 
-static Text::CStringNN GPIOControl_Func6[] = {
+static Text::CStringZ GPIOControl_Func6[] = {
 	//PortC
 	CSTR("Reserved"),
 	CSTR("Reserved"),
@@ -823,7 +823,7 @@ static Text::CStringNN GPIOControl_Func6[] = {
 	CSTR("S_PM_EINT4"),
 };
 
-Text::CStringNN IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinMode)
+Text::CStringZ IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinMode)
 {
 	if (pinMode == 0)
 	{

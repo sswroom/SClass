@@ -6,7 +6,7 @@ extern "C"
 	extern JNIEnv *jniEnv;
 }
 
-Java::JavaJTextField::JavaJTextField(Text::CStringNN text) : JavaJTextComponent(NewObject(text))
+Java::JavaJTextField::JavaJTextField(Text::CStringZ text) : JavaJTextComponent(NewObject(text))
 {
 }
 
@@ -23,7 +23,7 @@ jclass Java::JavaJTextField::GetClass()
 	return jniEnv->FindClass("javax/swing/JTextField");
 }
 
-jobject Java::JavaJTextField::NewObject(Text::CStringNN text)
+jobject Java::JavaJTextField::NewObject(Text::CStringZ text)
 {
 	jclass cls = GetClass();
 	jmethodID mid = jniEnv->GetMethodID(cls, "<init>", "(Ljava/lang/String;)V");

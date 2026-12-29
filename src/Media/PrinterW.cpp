@@ -327,12 +327,12 @@ Media::Printer::Printer(NN<Text::String> printerName)
 	}
 }
 
-Media::Printer::Printer(Text::CStringNN printerName)
+Media::Printer::Printer(Text::CStringNZ printerName)
 {
 	this->devMode = 0;
 	this->hPrinter = 0;
 	this->printerName = Text::String::New(printerName);
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(printerName.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(printerName.v, printerName.leng);
 	if (OpenPrinterW((LPWSTR)wptr.Ptr(), &hPrinter, 0) == 0)
 	{
 		Text::StrDelNew(wptr);

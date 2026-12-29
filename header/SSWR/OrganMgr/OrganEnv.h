@@ -225,9 +225,9 @@ namespace SSWR
 			NN<Media::ColorManager> GetColorManager();
 			NN<Media::MonitorMgr> GetMonitorMgr();
 			ErrorType GetErrorType();
-			Text::CStringNN GetLang(Text::CStringNN name);
+			Text::CStringZ GetLang(Text::CStringZ name);
 			virtual NN<Text::String> GetCacheDir() = 0;
-			virtual Text::CStringNN GetMapFont() = 0;
+			virtual Text::CStringZ GetMapFont() = 0;
 
 			UIntOS GetCategories(NN<Data::ArrayListNN<Category>> categories);
 			virtual UIntOS GetGroupItems(NN<Data::ArrayListNN<OrganGroupItem>> items, Optional<OrganGroup> grp) = 0;
@@ -242,11 +242,11 @@ namespace SSWR
 //			OrganTripList *GetTripList();
 			virtual UnsafeArray<UTF8Char> GetSpeciesDir(NN<OrganSpecies> sp, UnsafeArray<UTF8Char> sbuff) = 0; /////////////////
 //			virtual Bool CreateSpeciesDir(OrganSpecies *sp) = 0; ////////////////////////
-			virtual Bool IsSpeciesExist(Text::CStringNN sName) = 0;
-			virtual Bool IsBookSpeciesExist(Text::CStringNN sName, NN<Text::StringBuilderUTF8> sb) = 0;
+			virtual Bool IsSpeciesExist(Text::CStringNZ sName) = 0;
+			virtual Bool IsBookSpeciesExist(Text::CStringNZ sName, NN<Text::StringBuilderUTF8> sb) = 0;
 			virtual Bool AddSpecies(NN<OrganSpecies> sp) = 0;
 			virtual Bool DelSpecies(NN<OrganSpecies> sp) = 0;
-			virtual FileStatus AddSpeciesFile(NN<OrganSpecies> sp, Text::CStringNN fileName, Bool firstPhoto, Bool moveFile, OptOut<Int32> fileId) = 0;
+			virtual FileStatus AddSpeciesFile(NN<OrganSpecies> sp, Text::CStringZ fileName, Bool firstPhoto, Bool moveFile, OptOut<Int32> fileId) = 0;
 			virtual FileStatus AddSpeciesWebFile(NN<OrganSpecies> sp, NN<Text::String> srcURL, NN<Text::String> imgURL, NN<IO::Stream> stm, UnsafeArrayOpt<UTF8Char> webFileName) = 0;
 			virtual Bool UpdateSpeciesWebFile(NN<OrganSpecies> sp, NN<WebFileInfo> wfile, NN<Text::String> srcURL, NN<Text::String> location) = 0;
 			Bool SetSpeciesImg(NN<OrganSpecies> sp, NN<OrganImageItem> img);
@@ -265,20 +265,20 @@ namespace SSWR
 			virtual Bool CombineSpecies(NN<OrganSpecies> destSp, NN<OrganSpecies> srcSp) = 0;
 
 			virtual UIntOS GetWebUsers(NN<Data::ArrayListNN<OrganWebUser>> userList) = 0;
-			virtual Bool AddWebUser(Text::CStringNN userName, Text::CStringNN pwd, Text::CStringNN watermark, UserType userType) = 0;
-			virtual Bool ModifyWebUser(Int32 id, Text::CStringNN userName, Text::CString pwd, Text::CStringNN watermark) = 0;
+			virtual Bool AddWebUser(Text::CStringNZ userName, Text::CStringNZ pwd, Text::CStringNZ watermark, UserType userType) = 0;
+			virtual Bool ModifyWebUser(Int32 id, Text::CStringNZ userName, Text::CString pwd, Text::CStringNZ watermark) = 0;
 			virtual void ReleaseWebUsers(NN<Data::ArrayListNN<OrganWebUser>> userList) = 0;
 
 			UIntOS GetBooksAll(NN<Data::ArrayListNN<OrganBook>> items);
 			UIntOS GetBooksOfYear(NN<Data::ArrayListNN<OrganBook>> items, Int32 year);
 			virtual Bool IsSpeciesBookExist(Int32 speciesId, Int32 bookId) = 0;
-			virtual Bool NewSpeciesBook(Int32 speciesId, Int32 bookId, Text::CStringNN dispName) = 0;
+			virtual Bool NewSpeciesBook(Int32 speciesId, Int32 bookId, Text::CStringNZ dispName) = 0;
 			virtual UIntOS GetSpeciesBooks(NN<Data::ArrayListNN<SpeciesBook>> items, Int32 speciesId) = 0;
 			virtual void ReleaseSpeciesBooks(NN<Data::ArrayListNN<SpeciesBook>> items) = 0;
 			virtual Int32 NewBook(Text::CString title, Text::CString author, Text::CString press, const Data::Timestamp &publishDate, Text::CString url) = 0;
 
 			NN<WebUserInfo> GetWebUser(Int32 userId);
-			virtual Bool AddDataFile(Text::CStringNN fileName) = 0;
+			virtual Bool AddDataFile(Text::CStringZ fileName) = 0;
 			NN<Data::ArrayListNN<DataFileInfo>> GetDataFiles();
 			virtual Bool DelDataFile(NN<DataFileInfo> dataFile) = 0;
 			static void __stdcall ReleaseDataFile(NN<DataFileInfo> dataFile);
@@ -292,8 +292,8 @@ namespace SSWR
 			virtual Bool UpdateUserFilePos(NN<UserFileInfo> userFile, const Data::Timestamp &captureTime, Double lat, Double lon) = 0;
 			UIntOS GetUserFiles(NN<Data::ArrayListNN<UserFileInfo>> userFiles, const Data::Timestamp &fromTime, const Data::Timestamp &toTime);
 			virtual Bool GetUserFilePath(NN<UserFileInfo> userFile, NN<Text::StringBuilderUTF8> sb) = 0;
-			virtual Bool UpdateUserFileDesc(NN<UserFileInfo> userFile, Text::CStringNN descript) = 0;
-			virtual Bool UpdateUserFileLoc(NN<UserFileInfo> userFile, Text::CStringNN location) = 0;
+			virtual Bool UpdateUserFileDesc(NN<UserFileInfo> userFile, Text::CStringNZ descript) = 0;
+			virtual Bool UpdateUserFileLoc(NN<UserFileInfo> userFile, Text::CStringNZ location) = 0;
 			virtual void UpdateWebFileCrop(NN<WebFileInfo> userFile, Double cropLeft, Double cropTop, Double cropRight, Double cropBottom) = 0;
 
 		protected:
@@ -308,8 +308,8 @@ namespace SSWR
 			IntOS LocationGetIndex(Int32 locId);
 			Optional<Location> LocationGet(Int32 locId);
 			NN<Data::ArrayListNN<Location>> LocationGetSub(Int32 locId);
-			virtual Bool LocationUpdate(Int32 locId, Text::CStringNN engName, Text::CStringNN chiName) = 0;
-			virtual Bool LocationAdd(Int32 locId, Text::CStringNN engName, Text::CStringNN chiName) = 0;
+			virtual Bool LocationUpdate(Int32 locId, Text::CStringNZ engName, Text::CStringNZ chiName) = 0;
+			virtual Bool LocationAdd(Int32 locId, Text::CStringNZ engName, Text::CStringNZ chiName) = 0;
 			IntOS LocationGetTypeIndex(Int32 lType);
 
 			Optional<SpeciesInfo> GetSpeciesInfo(Int32 speciesId);
@@ -325,14 +325,14 @@ namespace SSWR
 			virtual Optional<Media::ImageList> ParseFileImage(NN<UserFileInfo> userFile) = 0;
 			virtual Optional<Media::ImageList> ParseWebImage(NN<WebFileInfo> webFile) = 0;
 			Optional<Text::String> GetLocName(Int32 userId, const Data::Timestamp &ts, UI::GUIForm *ownerFrm, NN<UI::GUICore> ui);
-			virtual Optional<OrganGroup> SearchObject(Text::CStringNN searchStr, UnsafeArray<UTF8Char> resultStr, UIntOS resultStrBuffSize, Int32 *parentId) = 0;
+			virtual Optional<OrganGroup> SearchObject(Text::CStringNZ searchStr, UnsafeArray<UTF8Char> resultStr, UIntOS resultStrBuffSize, Int32 *parentId) = 0;
 
 			void SetCurrCategory(NN<Category> currCate);
 		protected:
 			virtual void LoadGroupTypes() = 0;
 			static void __stdcall FreeCategory(NN<Category> cate);
-			Optional<Media::EXIFData> ParseJPGExif(Text::CStringNN fileName);
-			Optional<Media::EXIFData> ParseTIFExif(Text::CStringNN fileName);
+			Optional<Media::EXIFData> ParseJPGExif(Text::CStringNZ fileName);
+			Optional<Media::EXIFData> ParseTIFExif(Text::CStringNZ fileName);
 
 		public:
 			void ExportWeb(UnsafeArray<const UTF8Char> exportDir, Bool includeWebPhoto, Bool includeNoPhoto, Int32 locId, UIntOS *photoCnt, UIntOS     *speciesCnt);

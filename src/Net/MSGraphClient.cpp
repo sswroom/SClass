@@ -45,7 +45,7 @@ Bool Net::MSGraphAccessToken::IsExpired()
 }
 
 /*
-Text::CStringNN Net::MSGraphEventMessageRequest::knownTypes[] = {
+Text::CStringZ Net::MSGraphEventMessageRequest::knownTypes[] = {
 	CSTR("@odata.etag"),
 	CSTR("@odata.type"),
 	CSTR("allowNewTimeProposals"),
@@ -117,7 +117,7 @@ Optional<Net::MSGraphEventMessageRequest> Net::MSGraphEventMessageRequest::Parse
 	return nullptr;
 }
 
-Bool Net::MSGraphEventMessageRequest::IsKnownType(Text::CStringNN type)
+Bool Net::MSGraphEventMessageRequest::IsKnownType(Text::CStringNZ type)
 {
 	IntOS i = 0;
 	IntOS j = (sizeof(knownTypes) / sizeof(knownTypes[0])) - 1;

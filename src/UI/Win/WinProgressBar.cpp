@@ -34,7 +34,7 @@ IntOS UI::Win::WinProgressBar::OnNotify(UInt32 code, IntOS lParam)
 	return 0;
 }
 
-void UI::Win::WinProgressBar::ProgressStart(Text::CStringNN name, UInt64 count)
+void UI::Win::WinProgressBar::ProgressStart(Text::CStringZ name, UInt64 count)
 {
 	this->totalCnt = count;
 	SendMessage((HWND)this->hwnd.OrNull(), PBM_SETPOS, 0, 0);

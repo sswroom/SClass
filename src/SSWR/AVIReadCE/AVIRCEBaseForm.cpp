@@ -81,7 +81,7 @@ void __stdcall SSWR::AVIReadCE::AVIRCEBaseForm::FileHandler(AnyType userObj, Dat
 	while (i < files.GetCount())
 	{
 		UIntOS fileNameLen = Text::StrCharCnt(files[i]);
-		pt = IO::Path::GetPathType(Text::CStringNN(files[i], fileNameLen));
+		pt = IO::Path::GetPathType(Text::CStringZ(files[i], fileNameLen));
 		if (pt == IO::Path::PathType::Directory)
 		{
 			NEW_CLASSNN(pkg, IO::DirectoryPackage({files[i], fileNameLen}));
@@ -138,7 +138,7 @@ void __stdcall SSWR::AVIReadCE::AVIRCEBaseForm::OnContentClick(AnyType userObj)
 	}
 }
 
-NN<SSWR::AVIReadCE::AVIRCEBaseForm::MenuInfo> __stdcall SSWR::AVIReadCE::AVIRCEBaseForm::NewMenuItem(Text::CStringNN name, Int32 item)
+NN<SSWR::AVIReadCE::AVIRCEBaseForm::MenuInfo> __stdcall SSWR::AVIReadCE::AVIRCEBaseForm::NewMenuItem(Text::CStringZ name, Int32 item)
 {
 	NN<MenuInfo> info;
 	info = MemAllocNN(MenuInfo);

@@ -88,7 +88,7 @@ UInt32 __stdcall Net::ProtoClient::ProtoThread(AnyType userObj)
 	return 0;
 }
 
-Net::ProtoClient::ProtoClient(NN<Net::SocketFactory> sockf, Text::CStringNN cliAddr, UInt16 cliPort, IO::ProtocolHandler *proto, Net::ProtoClient::IProtoClientHandler *cliHdlr)
+Net::ProtoClient::ProtoClient(NN<Net::SocketFactory> sockf, Text::CStringNZ cliAddr, UInt16 cliPort, IO::ProtocolHandler *proto, Net::ProtoClient::IProtoClientHandler *cliHdlr)
 {
 	this->sockf = sockf;
 	this->cli = nullptr;

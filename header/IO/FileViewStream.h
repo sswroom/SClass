@@ -14,7 +14,7 @@ namespace IO
 		UnsafeArrayOpt<UInt8> fptr;
 
 	public:
-		FileViewStream(Text::CStringNN fileName);
+		FileViewStream(Text::CStringNZ fileName);
 		virtual ~FileViewStream();
 
 		virtual Bool IsDown() const;

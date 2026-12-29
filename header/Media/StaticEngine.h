@@ -18,7 +18,7 @@ namespace Media
 		virtual ~StaticEngine();
 
 		virtual Optional<DrawImage> CreateImage32(Math::Size2D<UIntOS> size, Media::AlphaType atype);
-		virtual Optional<DrawImage> LoadImage(Text::CStringNN fileName);
+		virtual Optional<DrawImage> LoadImage(Text::CStringNZ fileName);
 		virtual Optional<DrawImage> LoadImageW(UnsafeArray<const WChar> fileName);
 		virtual Optional<DrawImage> LoadImageStream(NN<IO::SeekableStream> stm); /////////////////////////
 		virtual Optional<DrawImage> ConvImage(NN<Media::RasterImage> img, Optional<Media::ColorSess> colorSess);
@@ -80,26 +80,26 @@ namespace Media
 		virtual Bool DrawRect(Double x, Double y, Double w, Double h, Optional<DrawPen> p, Optional<DrawBrush> b) = 0;
 		virtual Bool DrawEllipse(Double tlx, Double tly, Double w, Double h, Optional<DrawPen> p, Optional<DrawBrush> b) = 0;
 		virtual Bool DrawString(Math::Coord2DDbl tl, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b) = 0;
-		virtual Bool DrawString(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b) = 0;
+		virtual Bool DrawString(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b) = 0;
 		virtual Bool DrawStringRot(Math::Coord2DDbl center, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW) = 0;
-		virtual Bool DrawStringRot(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW) = 0;
+		virtual Bool DrawStringRot(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW) = 0;
 		virtual Bool DrawStringB(Math::Coord2DDbl tl, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize) = 0;
-		virtual Bool DrawStringB(Math::Coord2DDbl tl, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize) = 0;
+		virtual Bool DrawStringB(Math::Coord2DDbl tl, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, UIntOS buffSize) = 0;
 		virtual Bool DrawStringRotB(Math::Coord2DDbl center, NN<Text::String> str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize) = 0;
-		virtual Bool DrawStringRotB(Math::Coord2DDbl center, Text::CStringNN str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize) = 0;*/
+		virtual Bool DrawStringRotB(Math::Coord2DDbl center, Text::CStringNZ str, NN<DrawFont> f, NN<DrawBrush> b, Double angleDegreeACW, UIntOS buffSize) = 0;*/
 		virtual Bool DrawImagePt(NN<DrawImage> img, Math::Coord2DDbl tl);
 		virtual Bool DrawImagePt2(NN<Media::StaticImage> img, Math::Coord2DDbl tl);
 		virtual Bool DrawImagePt3(NN<DrawImage> img, Math::Coord2DDbl destTL, Math::Coord2DDbl srcTL, Math::Size2DDbl srcSize);
 
 		virtual NN<DrawPen> NewPenARGB(UInt32 color, Double thick, UnsafeArrayOpt<UInt8> pattern, UIntOS nPattern);
 		virtual NN<DrawBrush> NewBrushARGB(UInt32 color);
-/*		virtual NN<DrawFont> NewFontPt(Text::CStringNN name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage) = 0; // 72 dpi size
-		virtual NN<DrawFont> NewFontPx(Text::CStringNN name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage) = 0; // Actual size*/
+/*		virtual NN<DrawFont> NewFontPt(Text::CStringNZ name, Double ptSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage) = 0; // 72 dpi size
+		virtual NN<DrawFont> NewFontPx(Text::CStringNZ name, Double pxSize, Media::DrawEngine::DrawFontStyle fontStyle, UInt32 codePage) = 0; // Actual size*/
 		virtual void DelPen(NN<DrawPen> p);
 		virtual void DelBrush(NN<DrawBrush> b);
 //		virtual void DelFont(NN<DrawFont> f) = 0;
 
-/*		virtual Math::Size2DDbl GetTextSize(NN<DrawFont> fnt, Text::CStringNN txt) = 0;
+/*		virtual Math::Size2DDbl GetTextSize(NN<DrawFont> fnt, Text::CStringNZ txt) = 0;
 		virtual void SetTextAlign(Media::DrawEngine::DrawPos pos) = 0;
 		virtual void GetStringBound(UnsafeArray<Int32> pos, IntOS centX, IntOS centY, UnsafeArray<const UTF8Char> str, NN<DrawFont> f, OutParam<IntOS> drawX, OutParam<IntOS> drawY) = 0;
 		virtual void GetStringBoundRot(UnsafeArray<Int32> pos, Double centX, Double centY, UnsafeArray<const UTF8Char> str, NN<DrawFont> f, Double angleDegree, OutParam<IntOS> drawX, OutParam<IntOS> drawY) = 0;

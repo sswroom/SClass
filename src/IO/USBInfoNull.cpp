@@ -11,7 +11,7 @@ struct IO::USBInfo::ClassData
 {
 	UInt16 vendorId;
 	UInt16 productId;
-	Text::CStringNN dispName;
+	Text::CStringZ dispName;
 };
 
 IO::USBInfo::USBInfo(NN<ClassData> info)

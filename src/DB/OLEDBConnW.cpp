@@ -277,7 +277,7 @@ void DB::OLEDBConn::Close()
 {
 }
 
-IntOS DB::OLEDBConn::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::OLEDBConn::ExecuteNonQuery(Text::CStringZ sql)
 {
 	NN<ClassData> data = this->clsData;
 	if (data->pSession == 0)
@@ -528,14 +528,14 @@ UIntOS DB::OLEDBConn::QueryTableNames(Text::CString schemaName, NN<Data::ArrayLi
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> DB::OLEDBConn::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::OLEDBConn::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	UTF8Char tmpBuff[256];
 	UnsafeArray<UTF8Char> sptr = tableName.ConcatTo(Text::StrConcatC(tmpBuff, UTF8STRC("select * from ")));
 	return ExecuteReader(CSTRZP(tmpBuff, sptr));
 }
 
-Optional<DB::DBReader> DB::OLEDBConn::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::OLEDBConn::ExecuteReader(Text::CStringZ sql)
 {
 	NN<ClassData> data = this->clsData;
 	if (data->pSession == 0)
@@ -868,7 +868,7 @@ DB::OLEDBReader::~OLEDBReader()
 	MemFreeNN(this->clsData);
 }
 
-Text::CStringNN DB::OLEDBReader::GetClassName() const
+Text::CStringZ DB::OLEDBReader::GetClassName() const
 {
 	return CSTR("OLEDBReader");
 }

@@ -23,7 +23,7 @@ void UI::JavaUI::JUIComboBox::SetText(Text::CStringZ text)
 
 UnsafeArrayOpt<UTF8Char> UI::JavaUI::JUIComboBox::GetText(UnsafeArray<UTF8Char> buff)
 {
-	return 0;
+	return nullptr;
 }
 
 Bool UI::JavaUI::JUIComboBox::GetText(NN<Text::StringBuilderUTF8> sb)

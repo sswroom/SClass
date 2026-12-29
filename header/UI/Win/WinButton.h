@@ -15,7 +15,7 @@ namespace UI
 
 			static IntOS __stdcall BTNWndProc(void *hWnd, UInt32 msg, UInt32 wParam, IntOS lParam);
 		public:
-			WinButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN txt);
+			WinButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ txt);
 			virtual ~WinButton();
 
 			virtual void SetText(Text::CStringZ text);

@@ -99,26 +99,26 @@ namespace SSWR
 			Double GetMonitorHDPI(Optional<MonitorHandle> hMon);
 			Double GetMonitorDDPI(Optional<MonitorHandle> hMon);
 
-			Optional<const BurntDiscInfo> NewBurntDisc(Text::CStringNN discId, Text::CStringNN discTypeId, const Data::Timestamp &ts);
+			Optional<const BurntDiscInfo> NewBurntDisc(Text::CStringNZ discId, Text::CStringNZ discTypeId, const Data::Timestamp &ts);
 			UIntOS GetBurntDiscs(NN<Data::ArrayListNN<BurntDiscInfo>> discList);
-			Optional<const BurntDiscInfo> GetBurntDisc(Text::CStringNN discId);
-			IntOS GetBurntDiscIndex(Text::CStringNN discId);
-			Bool NewBurntFile(Text::CStringNN discId, UIntOS fileId, Text::CStringNN name, UInt64 fileSize, Text::CString category, Int32 videoId);
+			Optional<const BurntDiscInfo> GetBurntDisc(Text::CStringNZ discId);
+			IntOS GetBurntDiscIndex(Text::CStringNZ discId);
+			Bool NewBurntFile(Text::CStringNZ discId, UIntOS fileId, Text::CStringNZ name, UInt64 fileSize, Text::CString category, Int32 videoId);
 			UIntOS GetBurntFiles(Text::CString discId, NN<Data::ArrayListNN<DiscFileInfo>> fileList);
 			void FreeBurntFiles(NN<Data::ArrayListNN<DiscFileInfo>> fileList);
 			UIntOS GetDVDTypeCount();
 			Optional<const DVDTypeInfo> GetDVDType(UIntOS index);
-			IntOS GetDVDTypeIndex(Text::CStringNN discTypeID);
-			Bool ModifyDVDType(Text::CStringNN discTypeID, Text::CStringNN name, Text::CStringNN desc);
-			Optional<const DVDTypeInfo> NewDVDType(Text::CStringNN discTypeID, Text::CStringNN name, Text::CStringNN desc);
+			IntOS GetDVDTypeIndex(Text::CStringNZ discTypeID);
+			Bool ModifyDVDType(Text::CStringNZ discTypeID, Text::CStringNZ name, Text::CStringNZ desc);
+			Optional<const DVDTypeInfo> NewDVDType(Text::CStringNZ discTypeID, Text::CStringNZ name, Text::CStringNZ desc);
 			UIntOS GetCategories(NN<Data::ArrayListNN<CategoryInfo>> cateList);
-			Optional<const DiscTypeInfo> GetDiscType(Text::CStringNN discTypeId);
+			Optional<const DiscTypeInfo> GetDiscType(Text::CStringNZ discTypeId);
 			UIntOS GetDiscTypes(NN<Data::ArrayListNN<DiscTypeInfo>> discTypeList);
 			UIntOS GetDiscTypesByBrand(NN<Data::ArrayListNN<const DiscTypeInfo>> discTypeList, UnsafeArray<const UTF8Char> brand, UIntOS brandLen);
-			Int32 NewDVDVideo(Text::CStringNN anime, Text::CString series, Text::CString volume, Text::CStringNN dvdType);
+			Int32 NewDVDVideo(Text::CStringNZ anime, Text::CString series, Text::CString volume, Text::CStringNZ dvdType);
 			UIntOS GetDVDVideos(NN<Data::ArrayListNN<DVDVideoInfo>> dvdVideoList);
 			Optional<const DVDVideoInfo> GetDVDVideo(Int32 videoId);
-			Bool NewMovies(Text::CStringNN discId, UIntOS fileId, Text::CStringNN mainTitle, NN<Text::String> type, Text::CString chapter, Text::CString chapterTitle, Text::CString videoFormat, Int32 width, Int32 height, Int32 fps, Int32 length, Text::CString audioFormat, Int32 samplingRate, Int32 bitRate, Text::CString aspectRatio, Text::CString remark);
+			Bool NewMovies(Text::CStringNZ discId, UIntOS fileId, Text::CStringNZ mainTitle, NN<Text::String> type, Text::CString chapter, Text::CString chapterTitle, Text::CString videoFormat, Int32 width, Int32 height, Int32 fps, Int32 length, Text::CString audioFormat, Int32 samplingRate, Int32 bitRate, Text::CString aspectRatio, Text::CString remark);
 			Bool AddMD5(NN<IO::StreamData> fd);
 		};
 	}

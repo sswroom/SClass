@@ -9,7 +9,7 @@ namespace UI
 		class JUICheckBox : public GUICheckBox
 		{
 		public:
-			JUICheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool checked);
+			JUICheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNZ initText, Bool checked);
 			virtual ~JUICheckBox();
 
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);

@@ -8,7 +8,7 @@
 #include "UI/GUIForm.h"
 #include "UI/JavaUI/JUITextBox.h"
 
-UI::JavaUI::JUITextBox::JUITextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool isMultiline) : UI::GUITextBox(ui, parent)
+UI::JavaUI::JUITextBox::JUITextBox(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool isMultiline) : UI::GUITextBox(ui, parent)
 {
 	NN<Java::JavaJTextComponent> txt;
 	if (isMultiline)
@@ -64,7 +64,7 @@ UnsafeArrayOpt<UTF8Char> UI::JavaUI::JUITextBox::GetText(UnsafeArray<UTF8Char> b
 		Java::JavaString s = txt->GetText();
 		return s.Get(buff);
 	}
-	return 0;
+	return nullptr;
 }
 
 Bool UI::JavaUI::JUITextBox::GetText(NN<Text::StringBuilderUTF8> sb)

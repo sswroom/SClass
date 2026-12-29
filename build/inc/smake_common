@@ -267,6 +267,7 @@ console:
 @NetRAWCapture
 @NetRAWLogger
 @OAuth2Test
+@ONVIFTest
 @PingMonitor
 @PingScan
 @PingTest

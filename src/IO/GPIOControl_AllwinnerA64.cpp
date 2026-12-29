@@ -200,7 +200,7 @@ void IO::GPIOControl::ClearEvent(UIntOS pinNum)
 {
 }
 
-static Text::CStringNN GPIOControl_Func2[] = {
+static Text::CStringZ GPIOControl_Func2[] = {
 	//PortB
 	CSTR("UART2_TX"),
 	CSTR("UART2_RX"),
@@ -325,7 +325,7 @@ static Text::CStringNN GPIOControl_Func2[] = {
 	CSTR("MIC_DATA"),
 };
 
-static Text::CStringNN GPIOControl_Func3[] = {
+static Text::CStringZ GPIOControl_Func3[] = {
 	//PortB
 	CSTR("Reserved"),
 	CSTR("Reserved"),
@@ -450,7 +450,7 @@ static Text::CStringNN GPIOControl_Func3[] = {
 	CSTR("Reserved"),
 };
 
-static Text::CStringNN GPIOControl_Func4[] = {
+static Text::CStringZ GPIOControl_Func4[] = {
 	//PortB
 	CSTR("JTAG_MS0"),
 	CSTR("JTAG_CK0"),
@@ -575,7 +575,7 @@ static Text::CStringNN GPIOControl_Func4[] = {
 	CSTR("jtdi_k"),
 };
 
-static Text::CStringNN GPIOControl_Func5[] = {
+static Text::CStringZ GPIOControl_Func5[] = {
 	//PortB
 	CSTR("Reserved"),
 	CSTR("SIM_PWREN"),
@@ -700,7 +700,7 @@ static Text::CStringNN GPIOControl_Func5[] = {
 	CSTR("Reserved"),
 };
 
-static Text::CStringNN GPIOControl_Func6[] = {
+static Text::CStringZ GPIOControl_Func6[] = {
 	//PortB
 	CSTR("PB_EINT0"),
 	CSTR("PB_EINT1"),
@@ -825,7 +825,7 @@ static Text::CStringNN GPIOControl_Func6[] = {
 	CSTR("PH_EINT11"),
 };
 
-Text::CStringNN IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinMode)
+Text::CStringZ IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinMode)
 {
 	if (pinMode == 0)
 	{

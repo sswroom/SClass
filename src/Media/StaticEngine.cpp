@@ -32,7 +32,7 @@ Optional<Media::DrawImage> Media::StaticEngine::CreateImage32(Math::Size2D<UIntO
 	return nullptr;
 }
 
-Optional<Media::DrawImage> Media::StaticEngine::LoadImage(Text::CStringNN fileName)
+Optional<Media::DrawImage> Media::StaticEngine::LoadImage(Text::CStringNZ fileName)
 {
 	Optional<Media::ImageList> imgList = nullptr;
 	NN<Media::ImageList> nnimgList;

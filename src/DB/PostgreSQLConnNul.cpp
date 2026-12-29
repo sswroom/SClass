@@ -24,7 +24,7 @@ DB::PostgreSQLConn::PostgreSQLConn(NN<Text::String> server, UInt16 port, Optiona
 	this->Connect();
 }
 
-DB::PostgreSQLConn::PostgreSQLConn(Text::CStringNN server, UInt16 port, Text::CString uid, Text::CString pwd, Text::CStringNN database, NN<IO::LogTool> log) : DBConn(server)
+DB::PostgreSQLConn::PostgreSQLConn(Text::CStringNZ server, UInt16 port, Text::CString uid, Text::CString pwd, Text::CStringNZ database, NN<IO::LogTool> log) : DBConn(server)
 {
 	this->tzQhr = 0;
 	this->log = log;
@@ -73,12 +73,12 @@ void DB::PostgreSQLConn::Dispose()
 	DEL_CLASS(this);
 }
 
-IntOS DB::PostgreSQLConn::ExecuteNonQuery(Text::CStringNN sql)
+IntOS DB::PostgreSQLConn::ExecuteNonQuery(Text::CStringZ sql)
 {
 	return -2;
 }
 
-Optional<DB::DBReader> DB::PostgreSQLConn::ExecuteReader(Text::CStringNN sql)
+Optional<DB::DBReader> DB::PostgreSQLConn::ExecuteReader(Text::CStringZ sql)
 {
 	return nullptr;
 }
@@ -179,11 +179,10 @@ UIntOS DB::PostgreSQLConn::QueryTableNames(Text::CString schemaName, NN<Data::Ar
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> DB::PostgreSQLConn::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::PostgreSQLConn::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
-	UnsafeArray<UTF8Char> sptr2;
 	Text::StringBuilderUTF8 sb;
 	NN<Data::ArrayListStringNN> nncolumnNames;
 	NN<Data::QueryConditions> nncondition;
@@ -202,7 +201,7 @@ Optional<DB::DBReader> DB::PostgreSQLConn::QueryTableData(Text::CString schemaNa
 		{
 			if (found)
 				sb.AppendUTF8Char(',');
-			sptr = DB::DBUtil::SDBColUTF8(sbuff, it.Next()->v, DB::SQLType::PostgreSQL);
+			sptr = DB::DBUtil::SDBCol(sbuff, it.Next()->ToCString(), DB::SQLType::PostgreSQL);
 			sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 			found = true;
 		}
@@ -211,16 +210,15 @@ Optional<DB::DBReader> DB::PostgreSQLConn::QueryTableData(Text::CString schemaNa
 	i = 0;
 	while (true)
 	{
-		j = Text::StrIndexOfChar(&tableName.v[i], '.');
+		j = tableName.Substring(i).IndexOf('.');
 		if (j == INVALID_INDEX)
 		{
-			sptr = DB::DBUtil::SDBColUTF8(sbuff, &tableName.v[i], DB::SQLType::PostgreSQL);
+			sptr = DB::DBUtil::SDBCol(sbuff, tableName.Substring(i), DB::SQLType::PostgreSQL);
 			sb.AppendP(sbuff, sptr);
 			break;
 		}
-		sptr = Text::StrConcatC(sbuff, &tableName.v[i], (UIntOS)j);
-		sptr2 = DB::DBUtil::SDBColUTF8(sptr + 1, sbuff, DB::SQLType::PostgreSQL);
-		sb.AppendP(sptr + 1, sptr2);
+		sptr = DB::DBUtil::SDBCol(sbuff, Text::CStringNZ(&tableName.v[i], j), DB::SQLType::PostgreSQL);
+		sb.AppendP(sbuff, sptr);
 		sb.AppendUTF8Char('.');
 		i += j + 1;
 	}
@@ -230,7 +228,7 @@ Optional<DB::DBReader> DB::PostgreSQLConn::QueryTableData(Text::CString schemaNa
 		Data::ArrayListNN<Data::Conditions::BooleanObject> cliCond;
 		nncondition->ToWhereClause(sb, DB::SQLType::PostgreSQL, 0, 100, cliCond);
 	}
-	Text::CStringNN nnordering;
+	Text::CStringZ nnordering;
 	if (ordering.SetTo(nnordering) && nnordering.leng > 0)
 	{
 		sb.AppendC(UTF8STRC(" order by "));
@@ -279,7 +277,7 @@ Optional<Text::String> DB::PostgreSQLConn::GetConnPWD() const
 	return this->pwd;
 }
 
-Bool DB::PostgreSQLConn::ChangeDatabase(Text::CStringNN databaseName)
+Bool DB::PostgreSQLConn::ChangeDatabase(Text::CStringNZ databaseName)
 {
 	return false;
 }
@@ -417,7 +415,7 @@ Optional<DB::DBTool> DB::PostgreSQLConn::CreateDBTool(NN<Text::String> serverNam
 	return db;
 }
 
-Optional<DB::DBTool> DB::PostgreSQLConn::CreateDBTool(Text::CStringNN serverName, UInt16 port, Text::CStringNN dbName, Text::CString uid, Text::CString pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool continueOnConnError)
+Optional<DB::DBTool> DB::PostgreSQLConn::CreateDBTool(Text::CStringNZ serverName, UInt16 port, Text::CStringNZ dbName, Text::CString uid, Text::CString pwd, NN<IO::LogTool> log, Text::CString logPrefix, Bool continueOnConnError)
 {
 	NN<DB::PostgreSQLConn> conn;
 	NEW_CLASSNN(conn, DB::PostgreSQLConn(serverName, port, uid, pwd, dbName, log));

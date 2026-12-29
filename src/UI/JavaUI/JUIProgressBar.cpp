@@ -1,6 +1,5 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
-#include "Data/ArrayList.hpp"
 #include "Text/CSSBuilder.h"
 #include "UI/JavaUI/JUIProgressBar.h"
 
@@ -18,7 +17,7 @@ IntOS UI::JavaUI::JUIProgressBar::OnNotify(UInt32 code, IntOS lParam)
 	return 0;
 }
 
-void UI::JavaUI::JUIProgressBar::ProgressStart(Text::CStringNN name, UInt64 count)
+void UI::JavaUI::JUIProgressBar::ProgressStart(Text::CStringZ name, UInt64 count)
 {
 	this->totalCnt = count;
 }

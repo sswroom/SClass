@@ -4,7 +4,7 @@
 
 Int32 DB::MongoDB::initCnt = 0;
 
-DB::MongoDB::MongoDB(Text::CStringNN url, Text::CString database, Optional<IO::LogTool> log) : DB::ReadingDB(url)
+DB::MongoDB::MongoDB(Text::CStringNZ url, Text::CString database, Optional<IO::LogTool> log) : DB::ReadingDB(url)
 {
 }
 
@@ -17,12 +17,12 @@ UIntOS DB::MongoDB::QueryTableNames(Text::CString schemaName, NN<Data::ArrayList
 	return 0;
 }
 
-Optional<DB::DBReader> DB::MongoDB::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> DB::MongoDB::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	return nullptr;
 }
 
-Optional<DB::TableDef> DB::MongoDB::GetTableDef(Text::CString schemaName, Text::CStringNN tableName)
+Optional<DB::TableDef> DB::MongoDB::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	return nullptr;
 }
@@ -58,7 +58,7 @@ void DB::MongoDB::FreeDatabaseNames(NN<Data::ArrayListStringNN> names)
 {
 }
 
-void DB::MongoDB::BuildURL(NN<Text::StringBuilderUTF8> out, Text::CString userName, Text::CString password, Text::CStringNN host, UInt16 port)
+void DB::MongoDB::BuildURL(NN<Text::StringBuilderUTF8> out, Text::CString userName, Text::CString password, Text::CStringNZ host, UInt16 port)
 {
 }
 

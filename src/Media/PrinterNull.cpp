@@ -21,7 +21,7 @@ Media::Printer::Printer(NN<Text::String> printerName)
 {
 }
 
-Media::Printer::Printer(Text::CStringNN printerName)
+Media::Printer::Printer(Text::CStringNZ printerName)
 {
 }
 

@@ -79,13 +79,13 @@ IO::SimpleFileWriter::~SimpleFileWriter()
 	CloseHandle((HANDLE)handle);
 }
 
-Bool IO::SimpleFileWriter::Write(Text::CStringNN str)
+Bool IO::SimpleFileWriter::Write(Text::CStringZ str)
 {
 	UIntOS writeCnt = WriteBuff(str.v, str.leng);
 	return writeCnt > 0;
 }
 
-Bool IO::SimpleFileWriter::WriteLine(Text::CStringNN str)
+Bool IO::SimpleFileWriter::WriteLine(Text::CStringZ str)
 {
 	UIntOS writeCnt = WriteBuff(str.v, str.leng);
 	UInt8 buff[2];

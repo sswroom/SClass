@@ -10,7 +10,7 @@ struct IO::PCIInfo::ClassData
 {
 	UInt16 vendorId;
 	UInt16 productId;
-	Text::CStringNN dispName;
+	Text::CStringZ dispName;
 };
 
 IO::PCIInfo::PCIInfo(NN<ClassData> info)
@@ -40,12 +40,12 @@ UInt16 IO::PCIInfo::GetProductId()
 	return this->clsData->productId;
 }
 
-Text::CStringNN IO::PCIInfo::GetDispName()
+Text::CStringZ IO::PCIInfo::GetDispName()
 {
 	return this->clsData->dispName;
 }
 
-UInt16 PCIInfo_ReadI16(Text::CStringNN fileName)
+UInt16 PCIInfo_ReadI16(Text::CStringNZ fileName)
 {
 	UInt8 buff[33];
 	UIntOS readSize;

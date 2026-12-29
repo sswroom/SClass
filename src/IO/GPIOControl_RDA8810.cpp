@@ -184,7 +184,7 @@ void IO::GPIOControl::ClearEvent(UIntOS pinNum)
 {
 }
 
-Text::CStringNN IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinMode)
+Text::CStringZ IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinMode)
 {
 	if (pinMode == 0)
 	{

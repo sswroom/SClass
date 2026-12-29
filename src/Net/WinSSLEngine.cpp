@@ -957,7 +957,7 @@ Bool Net::WinSSLEngine::InitServer(Method method, void *cred, void *hRootStore)
 	return status == 0;
 }
 
-Optional<Net::SSLClient> Net::WinSSLEngine::CreateClientConn(void* sslObj, NN<Socket> s, Text::CStringNN hostName, OptOut<ErrorType> err)
+Optional<Net::SSLClient> Net::WinSSLEngine::CreateClientConn(void* sslObj, NN<Socket> s, Text::CStringZ hostName, OptOut<ErrorType> err)
 {
 	CtxtHandle ctxt;
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(hostName.v);
@@ -1477,12 +1477,12 @@ Bool Net::WinSSLEngine::ServerSetRequireClientCert(ClientCertType cliCert)
 	return true;
 }
 
-Bool Net::WinSSLEngine::ServerSetClientCA(Text::CStringNN clientCA)
+Bool Net::WinSSLEngine::ServerSetClientCA(Text::CStringZ clientCA)
 {
 	return false;
 }
 
-Bool Net::WinSSLEngine::ServerAddALPNSupport(Text::CStringNN proto)
+Bool Net::WinSSLEngine::ServerAddALPNSupport(Text::CStringZ proto)
 {
 	return false;
 }
@@ -1538,7 +1538,7 @@ Bool Net::WinSSLEngine::ClientSetCertASN1(NN<Crypto::Cert::X509Cert> certASN1, N
 	return true;
 }
 
-Optional<Net::SSLClient> Net::WinSSLEngine::ClientConnect(Text::CStringNN hostName, UInt16 port, OptOut<ErrorType> err, Data::Duration timeout)
+Optional<Net::SSLClient> Net::WinSSLEngine::ClientConnect(Text::CStringZ hostName, UInt16 port, OptOut<ErrorType> err, Data::Duration timeout)
 {
 	if (!this->clsData->cliInit)
 	{
@@ -1572,7 +1572,7 @@ Optional<Net::SSLClient> Net::WinSSLEngine::ClientConnect(Text::CStringNN hostNa
 	return nullptr;
 }
 
-Optional<Net::SSLClient> Net::WinSSLEngine::ClientInit(NN<Socket> s, Text::CStringNN hostName, OptOut<ErrorType> err)
+Optional<Net::SSLClient> Net::WinSSLEngine::ClientInit(NN<Socket> s, Text::CStringZ hostName, OptOut<ErrorType> err)
 {
 	if (!this->clsData->cliInit)
 	{
@@ -1594,7 +1594,7 @@ UnsafeArray<UTF8Char> Net::WinSSLEngine::GetErrorDetail(UnsafeArray<UTF8Char> sb
 	return sbuff;
 }
 
-Bool Net::WinSSLEngine::GenerateCert(Text::CString country, Text::CString company, Text::CStringNN commonName, OutParam<NN<Crypto::Cert::X509Cert>> certASN1, OutParam<NN<Crypto::Cert::X509File>> keyASN1, UIntOS keyLength)
+Bool Net::WinSSLEngine::GenerateCert(Text::CString country, Text::CString company, Text::CStringZ commonName, OutParam<NN<Crypto::Cert::X509Cert>> certASN1, OutParam<NN<Crypto::Cert::X509File>> keyASN1, UIntOS keyLength)
 {
 	HCRYPTKEY hKey;
 	HCRYPTPROV hProv;
@@ -1623,7 +1623,7 @@ Bool Net::WinSSLEngine::GenerateCert(Text::CString country, Text::CString compan
 
 	Text::StringBuilderW sb;
 	Bool found = false;
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (country.SetTo(nns))
 	{
 		if (found) sb.AppendC(UTF8STRC(", "));

@@ -9,7 +9,7 @@ namespace UI
 		class JUIGroupBox : public GUIGroupBox
 		{
 		public:
-			JUIGroupBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN name);
+			JUIGroupBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ name);
 			virtual ~JUIGroupBox();
 
 			virtual Math::Coord2DDbl GetClientOfst();

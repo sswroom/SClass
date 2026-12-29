@@ -30,7 +30,7 @@ Bool Exporter::AVIFExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char> n
 	return false;
 }
 
-Bool Exporter::AVIFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::AVIFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	return false;
 }

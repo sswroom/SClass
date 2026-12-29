@@ -13,7 +13,7 @@ IO::DebugWriter::~DebugWriter()
 {
 }
 
-Bool IO::DebugWriter::Write(Text::CStringNN str)
+Bool IO::DebugWriter::Write(Text::CStringZ str)
 {
 
 	UIntOS strLen = Text::StrUTF8_WCharCntC(str.v, str.leng);
@@ -25,7 +25,7 @@ Bool IO::DebugWriter::Write(Text::CStringNN str)
 	return true;
 }
 
-Bool IO::DebugWriter::WriteLine(Text::CStringNN str)
+Bool IO::DebugWriter::WriteLine(Text::CStringZ str)
 {
 	UIntOS strLen = Text::StrUTF8_WCharCntC(str.v, str.leng);
 	UnsafeArray<WChar> wstr = MemAllocArr(WChar, strLen + 3);

@@ -102,7 +102,7 @@ Net::HTTPOSClient::HTTPOSClient(NN<Net::TCPClientFactory> clif, Text::CString us
 //	this->timeOutMS = 5000;
 	this->dataBuff = MemAllocArr(UInt8, BUFFSIZE);
 	NEW_CLASSNN(this->reqMstm, IO::MemoryStream(1024));
-	Text::CStringNN nnuserAgent;
+	Text::CStringZ nnuserAgent;
 	if (!userAgent.SetTo(nnuserAgent))
 	{
 		nnuserAgent = CSTR("sswr/1.0");
@@ -251,7 +251,6 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod
 
 	UIntOS i;
 	Text::CStringNZ ptr1;
-	UnsafeArrayOpt<const UTF8Char> ptr2;
 	UnsafeArray<UTF8Char> ptrs[2];
 	UInt16 port;
 	UInt16 defPort;
@@ -275,14 +274,14 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod
 		{
 			MemCopyNO(urltmp, ptr1.v.Ptr(), i * sizeof(UTF8Char));
 			urltmp[i] = 0;
-			ptr2 = &ptr1[i];
+			ptr1 = ptr1.Substring(i);
 		}
 		else
 		{
 			i = url.leng - 7;
-			ptr2 = nullptr;
 			MemCopyNO(urltmp, ptr1.v.Ptr(), i * sizeof(UTF8Char));
 			urltmp[i] = 0;
+			ptr1 = CSTR("/");
 		}
 		Text::TextBinEnc::URIEncoding::URIDecode(urltmp, urltmp);
 		defPort = 80;
@@ -295,14 +294,14 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod
 		{
 			MemCopyNO(urltmp, ptr1.v.Ptr(), i * sizeof(UTF8Char));
 			urltmp[i] = 0;
-			ptr2 = &ptr1[i];
+			ptr1 = ptr1.Substring(i);
 		}
 		else
 		{
 			i = url.leng - 8;
-			ptr2 = nullptr;
 			MemCopyNO(urltmp, ptr1.v.Ptr(), i * sizeof(UTF8Char));
 			urltmp[i] = 0;
+			ptr1 = CSTR("/");
 		}
 		Text::TextBinEnc::URIEncoding::URIDecode(urltmp, urltmp);
 		defPort = 443;
@@ -415,12 +414,7 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod
 		return false;
 	}
 
-	if (!ptr2.SetTo(ptr1))
-	{
-		ptr1 = (const UTF8Char*)"/";
-	}
-
-	UnsafeArray<const WChar> target = Text::StrToWCharNew(ptr1);
+	UnsafeArray<const WChar> target = Text::StrToWCharNew(ptr1.v, ptr1.leng);
 	UnsafeArray<const WChar> wmethod;
 	if (method == Net::WebUtil::RequestMethod::HTTP_POST)
 	{
@@ -466,7 +460,7 @@ Bool Net::HTTPOSClient::Connect(Text::CStringNZ url, Net::WebUtil::RequestMethod
 	return true;
 }
 
-void Net::HTTPOSClient::AddHeaderC(Text::CStringNN name, Text::CString value)
+void Net::HTTPOSClient::AddHeaderC(Text::CStringNZ name, Text::CStringOptNZ value)
 {
 	NN<ClassData> data = this->clsData;
 	if (data->hRequest && !writing)

@@ -15,7 +15,7 @@ namespace SSWR
 			NN<Text::String> eName;
 
 		public:
-			OrganGroupType(Int32 seq, Text::CStringNN cName, Text::CStringNN eName);
+			OrganGroupType(Int32 seq, Text::CStringNZ cName, Text::CStringNZ eName);
 			~OrganGroupType();
 
 			Int32 GetSeq();

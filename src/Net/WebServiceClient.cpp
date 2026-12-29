@@ -10,7 +10,7 @@
 #include "Text/UTF8Writer.h"
 #include "Text/TextBinEnc/FormEncoding.h"
 
-Net::WebServiceClient::WebServiceClient(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, Text::CStringNN serviceAddr, Text::CStringNN serviceName, Text::CStringNN targetNS)
+Net::WebServiceClient::WebServiceClient(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, Text::CStringNZ serviceAddr, Text::CStringNZ serviceName, Text::CStringNZ targetNS)
 {
 	this->sockf = sockf;
 	this->ssl = ssl;
@@ -40,7 +40,7 @@ Net::WebServiceClient::~WebServiceClient()
 	OPTSTR_DEL(this->responseVal);
 }
 
-void Net::WebServiceClient::AddParam(Text::CStringNN paramName, Text::CStringNN paramVal)
+void Net::WebServiceClient::AddParam(Text::CStringNZ paramName, Text::CStringNZ paramVal)
 {
 	NN<ParamInfo> param;
 	param = MemAllocNN(ParamInfo);
@@ -79,11 +79,11 @@ Bool Net::WebServiceClient::Request(RequestType rt)
 		writer->Write(CSTR("<soap:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">"));
 		writer->Write(CSTR("<soap:Body>"));
 		writer->Write(CSTR("<"));
-		s = Text::XML::ToNewXMLText(this->serviceName->v);
+		s = Text::XML::ToNewXMLText(this->serviceName->ToCString());
 		writer->Write(s->ToCString());
 		s->Release();
 		writer->Write(CSTR(" xmlns="));
-		s = Text::XML::ToNewAttrText(this->targetNS->v);
+		s = Text::XML::ToNewAttrText(this->targetNS->ToCString());
 		writer->Write(s->ToCString());
 		s->Release();
 		writer->Write(CSTR(">"));
@@ -94,24 +94,24 @@ Bool Net::WebServiceClient::Request(RequestType rt)
 		{
 			param = this->paramList.GetItemNoCheck(i);
 			writer->Write(CSTR("<"));
-			s = Text::XML::ToNewXMLText(param->name->v);
+			s = Text::XML::ToNewXMLText(param->name->ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			writer->Write(CSTR(">"));
 
-			s = Text::XML::ToNewXMLTextLite(UnsafeArray<const UInt8>(param->val->v));
+			s = Text::XML::ToNewXMLTextLite(param->val->ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			
 			writer->Write(CSTR("</"));
-			s = Text::XML::ToNewXMLText(param->name->v);
+			s = Text::XML::ToNewXMLText(param->name->ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			writer->Write(CSTR(">"));
 			i++;
 		}
 		writer->Write(CSTR("</"));
-		s = Text::XML::ToNewXMLText(this->serviceName->v);
+		s = Text::XML::ToNewXMLText(this->serviceName->ToCString());
 		writer->Write(s->ToCString());
 		s->Release();
 		writer->Write(CSTR(">"));
@@ -127,7 +127,7 @@ Bool Net::WebServiceClient::Request(RequestType rt)
 		else
 		{
 			sbuff[0] = '\"';
-			sptr = Text::TextBinEnc::FormEncoding::FormEncode(&sbuff[1], s->v);
+			sptr = Text::TextBinEnc::FormEncoding::FormEncode(&sbuff[1], s->ToCString());
 			*sptr++ = '\"';
 			*sptr = 0;
 			cli->AddHeaderC(CSTR("SOAPAction"), CSTRZP(sbuff, sptr));
@@ -228,11 +228,11 @@ Bool Net::WebServiceClient::Request(RequestType rt)
 		writer->Write(CSTR("<soap12:Envelope xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns:xsd=\"http://www.w3.org/2001/XMLSchema\" xmlns:soap12=\"http://www.w3.org/2003/05/soap-envelope\">"));
 		writer->Write(CSTR("<soap12:Body>"));
 		writer->Write(CSTR("<"));
-		s = Text::XML::ToNewXMLText(this->serviceName->v);
+		s = Text::XML::ToNewXMLText(this->serviceName->ToCString());
 		writer->Write(s->ToCString());
 		s->Release();
 		writer->Write(CSTR(" xmlns="));
-		s = Text::XML::ToNewAttrText(this->targetNS->v);
+		s = Text::XML::ToNewAttrText(this->targetNS->ToCString());
 		writer->Write(s->ToCString());
 		s->Release();
 		writer->Write(CSTR(">"));
@@ -243,24 +243,24 @@ Bool Net::WebServiceClient::Request(RequestType rt)
 		{
 			param = this->paramList.GetItemNoCheck(i);
 			writer->Write(CSTR("<"));
-			s = Text::XML::ToNewXMLText(param->name->v);
+			s = Text::XML::ToNewXMLText(param->name->ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			writer->Write(CSTR(">"));
 
-			s = Text::XML::ToNewXMLTextLite(UnsafeArray<const UInt8>(param->val->v));
+			s = Text::XML::ToNewXMLTextLite(param->val->ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			
 			writer->Write(CSTR("</"));
-			s = Text::XML::ToNewXMLText(param->name->v);
+			s = Text::XML::ToNewXMLText(param->name->ToCString());
 			writer->Write(s->ToCString());
 			s->Release();
 			writer->Write(CSTR(">"));
 			i++;
 		}
 		writer->Write(CSTR("</"));
-		s = Text::XML::ToNewXMLText(this->serviceName->v);
+		s = Text::XML::ToNewXMLText(this->serviceName->ToCString());
 		writer->Write(s->ToCString());
 		s->Release();
 		writer->Write(CSTR(">"));

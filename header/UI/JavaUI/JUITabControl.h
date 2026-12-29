@@ -19,12 +19,12 @@ namespace UI
 			virtual ~JUITabControl();
 
 			virtual NN<GUITabPage> AddTabPage(NN<Text::String> itemText);
-			virtual NN<GUITabPage> AddTabPage(Text::CStringNN itemText);
+			virtual NN<GUITabPage> AddTabPage(Text::CStringZ itemText);
 			virtual void SetSelectedIndex(UIntOS index);
 			virtual void SetSelectedPage(NN<GUITabPage> page);
 			virtual UIntOS GetSelectedIndex();
 			virtual Optional<GUITabPage> GetSelectedPage();
-			virtual void SetTabPageName(UIntOS index, Text::CStringNN name);
+			virtual void SetTabPageName(UIntOS index, Text::CStringZ name);
 			virtual UnsafeArrayOpt<UTF8Char> GetTabPageName(UIntOS index, UnsafeArray<UTF8Char> buff);
 			virtual Math::RectArea<IntOS> GetTabPageRect();
 

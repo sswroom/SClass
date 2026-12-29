@@ -24,7 +24,7 @@ void Java::JavaAbstractButton::AddActionListener(NN<JavaActionListener> l)
 	jniEnv->CallVoidMethod(this->me, addActionListener, l->ToObject()->GetJObject());
 }
 
-void Java::JavaAbstractButton::SetText(Text::CStringNN text)
+void Java::JavaAbstractButton::SetText(Text::CStringZ text)
 {
 	if (setText == 0)
 		setText = jniEnv->GetMethodID(jniEnv->GetObjectClass(this->me), "setText", "(Ljava/lang/String;)V");

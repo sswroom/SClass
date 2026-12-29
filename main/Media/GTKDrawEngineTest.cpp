@@ -4,7 +4,7 @@
 #include <pango/pangocairo.h>
 #include <string.h>
 
-static Bool TestDraw(NN<Media::GTKDrawImage> img, NN<Media::DrawFont> font, NN<Media::DrawBrush> brush, Text::CStringNN text, Bool rotated, Bool italic)
+static Bool TestDraw(NN<Media::GTKDrawImage> img, NN<Media::DrawFont> font, NN<Media::DrawBrush> brush, Text::CStringNZ text, Bool rotated, Bool italic)
 {
 	cairo_surface_t *reference = cairo_image_surface_create(CAIRO_FORMAT_ARGB32, 256, 128);
 	cairo_t *cr = cairo_create(reference);
@@ -77,18 +77,18 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NN<Media::DrawFont> clone = img->CloneFont(boldFont);
 	NN<Media::DrawBrush> brush = img->NewBrushARGB(0xffffffff);
 	const UTF8Char text[] = "A\xe4\xb8\xad\xf0\xa0\x80\x80Z";
-	Bool ok = TestDraw(img, font, brush, Text::CStringNN(text, sizeof(text) - 2), false, true);
+	Bool ok = TestDraw(img, font, brush, Text::CStringNZ(text, sizeof(text) - 2), false, true);
 	cairo_t *cr = (cairo_t*)img->GetCairo();
 	cairo_save(cr);
 	cairo_set_operator(cr, CAIRO_OPERATOR_CLEAR);
 	cairo_paint(cr);
 	cairo_restore(cr);
-	ok = TestDraw(img, clone, brush, Text::CStringNN(text, sizeof(text) - 2), true, false) && ok;
+	ok = TestDraw(img, clone, brush, Text::CStringNZ(text, sizeof(text) - 2), true, false) && ok;
 	cairo_save(cr);
 	cairo_set_operator(cr, CAIRO_OPERATOR_CLEAR);
 	cairo_paint(cr);
 	cairo_restore(cr);
-	ok = img->DrawStringB(Math::Coord2DDbl(10, 10), Text::CStringNN(text, sizeof(text) - 2), font, brush, 2) && ok;
+	ok = img->DrawStringB(Math::Coord2DDbl(10, 10), Text::CStringNZ(text, sizeof(text) - 2), font, brush, 2) && ok;
 	cairo_surface_t *surface = (cairo_surface_t*)img->GetSurface();
 	cairo_surface_flush(surface);
 	const UInt32 *pixels = (const UInt32*)cairo_image_surface_get_data(surface);

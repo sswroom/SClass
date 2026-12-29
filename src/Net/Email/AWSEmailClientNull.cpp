@@ -6,7 +6,7 @@ class Net::Email::AWSEmailClient::ClassData
 {
 };
 
-Net::Email::AWSEmailClient::AWSEmailClient(Text::CStringNZ region)
+Net::Email::AWSEmailClient::AWSEmailClient(Text::CStringZ region)
 {
 	NEW_CLASSNN(this->clsData, ClassData());
 }
@@ -16,7 +16,7 @@ Net::Email::AWSEmailClient::~AWSEmailClient()
 	this->clsData.Delete();
 }
 
-void Net::Email::AWSEmailClient::SetProxy(Text::CStringNZ proxyHost, UInt16 port, Text::CString username, Text::CString password)
+void Net::Email::AWSEmailClient::SetProxy(Text::CStringZ proxyHost, UInt16 port, Text::CString username, Text::CString password)
 {
 }
 

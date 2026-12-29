@@ -10,7 +10,7 @@ namespace IO
 		void *hand;
 
 	public:
-		DeviceStream(Text::CStringNN devPath);
+		DeviceStream(Text::CStringNZ devPath);
 		virtual ~DeviceStream();
 
 		virtual Bool IsDown() const;

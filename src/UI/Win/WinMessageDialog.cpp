@@ -5,7 +5,7 @@
 #include "UI/Win/WinMessageDialog.h"
 #include <windows.h>
 
-void UI::Win::WinMessageDialog::ShowOK(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+void UI::Win::WinMessageDialog::ShowOK(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	HWND hwnd = 0;
 	NN<GUIControl> nnctrl;
@@ -18,7 +18,7 @@ void UI::Win::WinMessageDialog::ShowOK(Text::CStringNN message, Text::CStringNN 
 	Text::StrDelNew(wtitle);
 }
 
-Bool UI::Win::WinMessageDialog::ShowYesNo(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+Bool UI::Win::WinMessageDialog::ShowYesNo(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	HWND hwnd = 0;
 	NN<GUIControl> nnctrl;

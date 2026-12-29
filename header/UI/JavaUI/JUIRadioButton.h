@@ -13,7 +13,7 @@ namespace UI
 
 			void ChangeSelected(Bool selVal);
 		public:
-			JUIRadioButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool selected);
+			JUIRadioButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool selected);
 			virtual ~JUIRadioButton();
 
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);

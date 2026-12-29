@@ -36,7 +36,7 @@ IntOS __stdcall UI::Win::WinButton::BTNWndProc(void *hWnd, UInt32 msg, UInt32 wP
 	return 0;
 }
 
-UI::Win::WinButton::WinButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN txt) : UI::GUIButton(ui, parent)
+UI::Win::WinButton::WinButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ txt) : UI::GUIButton(ui, parent)
 {
 	UInt32 style = WS_CHILD | WS_TABSTOP;
 	if (parent->IsChildVisible())
@@ -76,7 +76,7 @@ void UI::Win::WinButton::SetText(Text::CStringZ text)
 void UI::Win::WinButton::SetFont(Text::CString fontName, Double fontHeightPt, Bool isBold)
 {
 	OPTSTR_DEL(this->fontName);
-	Text::CStringNN nnname;
+	Text::CStringZ nnname;
 	if (fontName.SetTo(nnname))
 	{
 		this->fontName = Text::String::New(nnname);

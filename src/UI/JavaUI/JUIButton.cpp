@@ -26,19 +26,19 @@ void __stdcall JUIButton_ButtonClick(AnyType userObj)
 	userObj.GetNN<UI::JavaUI::JUIButton>()->EventButtonClick();
 }
 
-Bool __stdcall JUIButton_ButtonDown(AnyType userObj, Math::Coord2D<IntOS> scnCoord, UI::GUIControl::MouseButton btn)
+UI::EventState __stdcall JUIButton_ButtonDown(AnyType userObj, Math::Coord2D<IntOS> scnCoord, UI::GUIControl::MouseButton btn)
 {
 	userObj.GetNN<UI::JavaUI::JUIButton>()->EventButtonDown();
-	return false;
+	return UI::EventState::ContinueEvent;
 }
 
-Bool __stdcall JUIButton_ButtonUp(AnyType userObj, Math::Coord2D<IntOS> scnCoord, UI::GUIControl::MouseButton btn)
+UI::EventState __stdcall JUIButton_ButtonUp(AnyType userObj, Math::Coord2D<IntOS> scnCoord, UI::GUIControl::MouseButton btn)
 {
 	userObj.GetNN<UI::JavaUI::JUIButton>()->EventButtonUp();
-	return false;
+	return UI::EventState::ContinueEvent;
 }
 
-UI::JavaUI::JUIButton::JUIButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN label) : UI::GUIButton(ui, parent)
+UI::JavaUI::JUIButton::JUIButton(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ label) : UI::GUIButton(ui, parent)
 {
 	NN<Java::JavaJButton> btn;
 	NEW_CLASSNN(btn, Java::JavaJButton(label));

@@ -6,7 +6,7 @@ extern "C"
 	extern JNIEnv *jniEnv;
 }
 
-void Java::JavaJOptionPane::ShowMessageDialog(Optional<JavaComponent> parentComponent, Text::CStringNN message, Text::CStringNN title, MessageType messageType)
+void Java::JavaJOptionPane::ShowMessageDialog(Optional<JavaComponent> parentComponent, Text::CStringZ message, Text::CStringZ title, MessageType messageType)
 {
 	jclass cls = GetClass();
 	jmethodID meth = jniEnv->GetStaticMethodID(cls, "showMessageDialog", "(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;I)V");
@@ -23,7 +23,7 @@ void Java::JavaJOptionPane::ShowMessageDialog(Optional<JavaComponent> parentComp
 	jniEnv->DeleteLocalRef(s2);
 }
 
-Java::JavaJOptionPane::SelectedOption Java::JavaJOptionPane::ShowConfirmDialog(Optional<JavaComponent> parentComponent, Text::CStringNN message, Text::CStringNN title, OptionType optionType, MessageType messageType)
+Java::JavaJOptionPane::SelectedOption Java::JavaJOptionPane::ShowConfirmDialog(Optional<JavaComponent> parentComponent, Text::CStringZ message, Text::CStringZ title, OptionType optionType, MessageType messageType)
 {
 	jclass cls = GetClass();
 	jmethodID meth = jniEnv->GetStaticMethodID(cls, "showConfirmDialog", "(Ljava/awt/Component;Ljava/lang/Object;Ljava/lang/String;II)V");

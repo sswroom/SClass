@@ -437,7 +437,7 @@ Text::CStringZ Text::CPPText::GetCppType(Data::VariItem::ItemType itemType, Bool
 			return CSTR("Optional<Text::String>");
 	case Data::VariItem::ItemType::CStr:
 		if (notNull)
-			return CSTR("Text::CStringNN");
+			return CSTR("Text::CStringZ");
 		else
 			return CSTR("Text::CString");
 	case Data::VariItem::ItemType::Timestamp:

@@ -86,7 +86,7 @@ Bool SSWR::DownloadMonitor::DownMonCore::FFMPEGMuxAAC(UnsafeArray<const UTF8Char
 	}
 }
 
-Bool SSWR::DownloadMonitor::DownMonCore::ExtractZIP(Text::CStringNN zipFile, Text::CStringNN mp4File)
+Bool SSWR::DownloadMonitor::DownMonCore::ExtractZIP(Text::CStringNZ zipFile, Text::CStringZ mp4File)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -108,7 +108,7 @@ Bool SSWR::DownloadMonitor::DownMonCore::ExtractZIP(Text::CStringNN zipFile, Tex
 	return valid;
 }
 
-Bool SSWR::DownloadMonitor::DownMonCore::VideoValid(Text::CStringNN fileName)
+Bool SSWR::DownloadMonitor::DownMonCore::VideoValid(Text::CStringNZ fileName)
 {
 	NN<Media::MediaFile> mediaFile;
 	Bool valid = false;
@@ -614,7 +614,7 @@ Optional<SSWR::DownloadMonitor::DownMonCore::FileInfo> SSWR::DownloadMonitor::Do
 	return file;
 }
 
-Int32 SSWR::DownloadMonitor::DownMonCore::FileGetByName(Text::CStringNN fileName, OutParam<Int32> webType)
+Int32 SSWR::DownloadMonitor::DownMonCore::FileGetByName(Text::CStringNZ fileName, OutParam<Int32> webType)
 {
 	Int32 id = 0;
 	NN<SSWR::DownloadMonitor::DownMonCore::FileInfo> file;

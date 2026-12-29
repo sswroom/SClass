@@ -7,14 +7,14 @@
 
 #include <windows.h>
 
-IO::DeviceStream::DeviceStream(Text::CStringNN devPath) : IO::Stream(devPath)
+IO::DeviceStream::DeviceStream(Text::CStringNZ devPath) : IO::Stream(devPath)
 {
 	SECURITY_ATTRIBUTES attr;
 	attr.nLength = sizeof(attr);
 	attr.bInheritHandle = true;
 	attr.lpSecurityDescriptor = 0;
 
-	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(devPath.v);
+	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(devPath.v, devPath.leng);
 	this->hand = CreateFileW(wptr.Ptr(), 0xC0000000, FILE_SHARE_WRITE | FILE_SHARE_READ, &attr, OPEN_EXISTING, 0, 0);
 	Text::StrDelNew(wptr);
 }

@@ -61,7 +61,7 @@ UIntOS UI::JavaUI::JUIListBox::GetSelectedIndex()
 	return INVALID_INDEX;
 }
 
-Bool UI::JavaUI::JUIListBox::GetSelectedIndices(NN<Data::ArrayList<UInt32>> indices)
+Bool UI::JavaUI::JUIListBox::GetSelectedIndices(NN<Data::ArrayListNative<UInt32>> indices)
 {
 	return false;
 }
@@ -73,17 +73,17 @@ AnyType UI::JavaUI::JUIListBox::GetSelectedItem()
 
 UnsafeArrayOpt<UTF8Char> UI::JavaUI::JUIListBox::GetSelectedItemText(UnsafeArray<UTF8Char> buff)
 {
-	return 0;
+	return nullptr;
 }
 
 Optional<Text::String> UI::JavaUI::JUIListBox::GetSelectedItemTextNew()
 {
-	return 0;
+	return nullptr;
 }
 
 UnsafeArrayOpt<UTF8Char> UI::JavaUI::JUIListBox::GetItemText(UnsafeArray<UTF8Char> buff, UIntOS index)
 {
-	return 0;
+	return nullptr;
 }
 
 void UI::JavaUI::JUIListBox::SetItemText(UIntOS index, Text::CStringZ text)
@@ -92,7 +92,7 @@ void UI::JavaUI::JUIListBox::SetItemText(UIntOS index, Text::CStringZ text)
 
 Optional<Text::String> UI::JavaUI::JUIListBox::GetItemTextNew(UIntOS index)
 {
-	return 0;
+	return nullptr;
 }
 
 IntOS UI::JavaUI::JUIListBox::GetItemHeight()

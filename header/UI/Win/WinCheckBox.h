@@ -11,7 +11,7 @@ namespace UI
 		private:
 			Bool checked;
 		public:
-			WinCheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool checked);
+			WinCheckBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool checked);
 			virtual ~WinCheckBox();
 
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);

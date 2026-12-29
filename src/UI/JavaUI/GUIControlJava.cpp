@@ -11,8 +11,11 @@ UI::GUIControl::GUIControl(NN<UI::GUICore> ui, Optional<GUIClientControl> parent
 	this->ui = ui;
 	this->parent = parent;
 	this->selfResize = false;
-	this->dockType = UI::GUIControl::DOCK_NONE;
+	this->dockType = UI::GUIControl::DockType::None;
 	this->hFont = 0;
+	this->fontName = nullptr;
+	this->fontHeightPt = 0;
+	this->fontIsBold = false;
 	this->hdpi = 96.0;
 	this->ddpi = 96.0;
 	this->lxPos = 0;
@@ -25,6 +28,7 @@ UI::GUIControl::GUIControl(NN<UI::GUICore> ui, Optional<GUIClientControl> parent
 
 UI::GUIControl::~GUIControl()
 {
+	OPTSTR_DEL(this->fontName);
 /*	if (this->dropHdlr)
 	{
 		UI::GUIDragDropGTK *dragDrop = (UI::GUIDragDropGTK*)this->dropHdlr;
@@ -66,7 +70,7 @@ void UI::GUIControl::SetText(Text::CStringZ text)
 UnsafeArrayOpt<UTF8Char> UI::GUIControl::GetText(UnsafeArray<UTF8Char> buff)
 {
 	////////////////////////////////
-	return 0;
+	return nullptr;
 }
 
 Bool UI::GUIControl::GetText(NN<Text::StringBuilderUTF8> sb)
@@ -207,8 +211,17 @@ void UI::GUIControl::SetRect(Double left, Double top, Double width, Double heigh
 	this->SetArea(left, top, left + width, top + height, updateScn);
 }
 
-void UI::GUIControl::SetFont(UnsafeArrayOpt<const UTF8Char> name, UIntOS nameLen, Double size, Bool isBold)
+void UI::GUIControl::SetFont(Text::CString name, Double size, Bool isBold)
 {
+	OPTSTR_DEL(this->fontName);
+	Text::CStringZ nnname;
+	if (name.SetTo(nnname))
+	{
+		this->fontName = Text::String::New(nnname);
+	}
+	this->fontHeightPt = size;
+	this->fontIsBold = isBold;
+	this->InitFont();
 /*	PangoFontDescription *font = pango_font_description_new();
 	if (name)
 	{
@@ -409,7 +422,7 @@ Optional<UI::GUIClientControl> UI::GUIControl::GetParent()
 Optional<UI::GUIForm> UI::GUIControl::GetRootForm()
 {
 	NN<UI::GUIControl> ctrl = *this;
-	Text::CStringNN objCls;
+	Text::CStringZ objCls;
 	while (true)
 	{
 		objCls = ctrl->GetObjectClass();
@@ -419,7 +432,7 @@ Optional<UI::GUIForm> UI::GUIControl::GetRootForm()
 				return NN<UI::GUIForm>::ConvertFrom(ctrl);
 		}
 		if (!Optional<GUIControl>::ConvertFrom(ctrl->GetParent()).SetTo(ctrl))
-			return 0;
+			return nullptr;
 	}
 }
 
@@ -435,7 +448,7 @@ Optional<ControlHandle> UI::GUIControl::GetDisplayHandle()
 
 Optional<MonitorHandle> UI::GUIControl::GetHMonitor()
 {
-	return 0;
+	return nullptr;
 /*
 #if GDK_MAJOR_VERSION > 3 || (GDK_MAJOR_VERSION == 3 && GDK_MINOR_VERSION >= 22)
 	GdkDisplay *display = gtk_widget_get_display((GtkWidget*)this->hwnd);
@@ -518,7 +531,7 @@ Optional<Media::DrawFont> UI::GUIControl::CreateDrawFont(NN<Media::DrawImage> im
 	NN<Media::DrawFont> fnt;
 	NN<Text::String> fontName;
 	if (!fnt.Set((Media::DrawFont*)this->GetFont()))
-		return 0;
+		return nullptr;
 	if (!this->fontName.SetTo(fontName))
 	{
 		return img->CloneFont(fnt);
@@ -1036,7 +1049,7 @@ UI::GUIControl::DragErrorType UI::GUIControl::HandleDropEvents(NN<UI::GUIDropHan
 		NEW_CLASSNN(dragDrop, UI::GUIDragDropGTK(this->hwnd, hdlr));
 		this->dropHdlr = dragDrop.Ptr();
 	}*/
-	return UI::GUIControl::DET_NOERROR;
+	return UI::GUIControl::DragErrorType::NoError;
 }
 
 void UI::GUIControl::DestroyObject()

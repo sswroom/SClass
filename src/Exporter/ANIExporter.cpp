@@ -47,82 +47,84 @@ IntOS Exporter::ANIExporter::CalcBuffSize(NN<Media::ImageList> imgList)
 	UInt32 imgDelay;
 	IntOS imgSize;
 	IntOS maskSize;
-	NN<Media::RasterImage> img;
+	NN<Media::Image> img;
+	NN<Media::RasterImage> rimg;
 	IntOS retSize = 6;
 	i = 0;
 	j = imgList->GetCount();
 	while (i < j)
 	{
-		if (!imgList->GetImage(i, imgDelay).SetTo(img))
+		if (!imgList->GetImage2(i, imgDelay).SetTo(img) || img->GetImageType() != Media::ImageType::Raster)
 			return 0;
-		if (img->info.fourcc != 0)
-		{
-			return 0;
-		}
-		if (img->info.dispSize.x <= 0 || img->info.dispSize.x > 256 || img->info.dispSize.y <= 0 || img->info.dispSize.y > 256)
+		rimg = NN<Media::RasterImage>::ConvertFrom(img);
+		if (rimg->info.fourcc != 0)
 		{
 			return 0;
 		}
-		if (img->info.pf == Media::PF_B8G8R8A8)
+		if (rimg->info.dispSize.x <= 0 || rimg->info.dispSize.x > 256 || rimg->info.dispSize.y <= 0 || rimg->info.dispSize.y > 256)
 		{
-			imgSize = img->info.dispSize.x * 4;
-			retSize += 16 + 40 + imgSize * img->info.dispSize.y;
+			return 0;
 		}
-		else if (img->info.pf == Media::PF_B8G8R8A1)
+		if (rimg->info.pf == Media::PF_B8G8R8A8)
 		{
-			imgSize = img->info.dispSize.x * 3;
+			imgSize = rimg->info.dispSize.x * 4;
+			retSize += 16 + 40 + imgSize * rimg->info.dispSize.y;
+		}
+		else if (rimg->info.pf == Media::PF_B8G8R8A1)
+		{
+			imgSize = rimg->info.dispSize.x * 3;
 			if (imgSize & 3)
 			{
 				imgSize += 4 - (imgSize & 3);
 			}
-			maskSize = (img->info.dispSize.x + 7) >> 3;
+			maskSize = (rimg->info.dispSize.x + 7) >> 3;
 			if (maskSize & 3)
 			{
 				maskSize += 4 - (maskSize & 3);
 			}
-			retSize += 16 + 40 + (imgSize + maskSize) * img->info.dispSize.y;
+			retSize += 16 + 40 + (imgSize + maskSize) * rimg->info.dispSize.y;
 		}
-		else if (img->info.pf == Media::PF_PAL_1_A1)
+		else if (rimg->info.pf == Media::PF_PAL_1_A1)
 		{
-			imgSize = (img->info.dispSize.x + 7) >> 3;
+			imgSize = (rimg->info.dispSize.x + 7) >> 3;
 			if (imgSize & 3)
 			{
 				imgSize += 4 - (imgSize & 3);
 			}
-			maskSize = (img->info.dispSize.x + 7) >> 3;
+			maskSize = (rimg->info.dispSize.x + 7) >> 3;
 			if (maskSize & 3)
 			{
 				maskSize += 4 - (maskSize & 3);
 			}
-			retSize += 16 + 40 + 8 + (imgSize + maskSize) * img->info.dispSize.y;
+			retSize += 16 + 40 + 8 + (imgSize + maskSize) * rimg->info.dispSize.y;
 		}
-		else if (img->info.pf == Media::PF_PAL_4_A1)
+		else if (rimg->info.pf == Media::PF_PAL_4_A1)
 		{
-			imgSize = (img->info.dispSize.x + 1) >> 1;
+			imgSize = (rimg->info.dispSize.x + 1) >> 1;
 			if (imgSize & 3)
 			{
 				imgSize += 4 - (imgSize & 3);
 			}
-			maskSize = (img->info.dispSize.x + 7) >> 3;
+			maskSize = (rimg->info.dispSize.x + 7) >> 3;
 			if (maskSize & 3)
 			{
 				maskSize += 4 - (maskSize & 3);
 			}
-			retSize += 16 + 40 + 64 + (imgSize + maskSize) * img->info.dispSize.y;
+			retSize += 16 + 40 + 64 + (imgSize + maskSize) * rimg->info.dispSize.y;
 		}
-		else if (img->info.pf == Media::PF_PAL_8_A1)
+		else if (rimg->info.pf == Media::PF_PAL_8_A1)
 		{
-			imgSize = img->info.dispSize.x;
+			imgSize = rimg->info.dispSize.x;
 			if (imgSize & 3)
 			{
 				imgSize += 4 - (imgSize & 3);
 			}
-			maskSize = (img->info.dispSize.x + 7) >> 3;
+			maskSize = (rimg->info.dispSize.x + 7) >> 3;
 			if (maskSize & 3)
 			{
 				maskSize += 4 - (maskSize & 3);
 			}
-			retSize += 16 + 40 + 1024 + (imgSize + maskSize) * img->info.dispSize.y;
+			retSize += 16 + 40 + 1024 + (imgSize + maskSize) * rimg->info.dispSize.y;
 		}
 		else
 		{
@@ -173,7 +175,7 @@ IntOS Exporter::ANIExporter::BuildBuff(UnsafeArray<UInt8> buff, NN<Media::ImageL
 	while (i < j)
 	{
 		imgList->ToStaticImage(i);
-		if (!Optional<Media::StaticImage>::ConvertFrom(imgList->GetImage(i, imgDelay)).SetTo(img))
+		if (!Optional<Media::StaticImage>::ConvertFrom(imgList->GetImage2(i, imgDelay)).SetTo(img))
 			return 0;
 		if (img->info.fourcc != 0)
 		{
@@ -637,7 +639,7 @@ IO::FileExporter::SupportType Exporter::ANIExporter::IsObjectSupported(NN<IO::Pa
 		return IO::FileExporter::SupportType::NotSupported;
 	NN<Media::ImageList> imgList = NN<Media::ImageList>::ConvertFrom(pobj);
 	UInt32 imgTime;
-	NN<Media::RasterImage> img;
+	NN<Media::Image> img;
 	UIntOS i = imgList->GetCount();
 	if (i <= 0)
 	{
@@ -646,7 +648,7 @@ IO::FileExporter::SupportType Exporter::ANIExporter::IsObjectSupported(NN<IO::Pa
 	
 	while (i-- > 0)
 	{
-		if (!imgList->GetImage(0, imgTime).SetTo(img) || !img->HasHotSpot() || !ImageSupported(img))
+		if (!imgList->GetImage2(0, imgTime).SetTo(img) || img->GetImageType() != Media::ImageType::Raster || !NN<Media::RasterImage>::ConvertFrom(img)->HasHotSpot() || !ImageSupported(img))
 		{
 			return IO::FileExporter::SupportType::NotSupported;
 		}
@@ -669,7 +671,7 @@ void Exporter::ANIExporter::SetCodePage(UInt32 codePage)
 {
 }
 
-Bool Exporter::ANIExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::ANIExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	if (pobj->GetParserType() != IO::ParserType::ImageList)
 		return 0;

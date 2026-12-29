@@ -48,7 +48,7 @@ namespace SSWR
 			static void __stdcall OnTimerTick(AnyType userObj);
 			static void __stdcall OnDebugClosed(AnyType userObj, NN<UI::GUIForm> frm);
 		public:
-			Bool OpenFile(Text::CStringNN fileName, IO::ParserType targetType);
+			Bool OpenFile(Text::CStringNZ fileName, IO::ParserType targetType);
 			Bool OpenVideo(NN<Media::MediaFile> mf);
 		private:
 			void SwitchAudio(UIntOS audIndex);

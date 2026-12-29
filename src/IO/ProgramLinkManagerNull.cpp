@@ -19,17 +19,17 @@ UIntOS IO::ProgramLinkManager::GetLinkNames(NN<Data::ArrayListStringNN> nameList
 	return 0;
 }
 
-Bool IO::ProgramLinkManager::GetLinkDetail(Text::CStringNN linkName, NN<IO::ProgramLink> link)
+Bool IO::ProgramLinkManager::GetLinkDetail(Text::CStringZ linkName, NN<IO::ProgramLink> link)
 {
 	return false;
 }
 
-Bool IO::ProgramLinkManager::CreateLink(Bool thisUser, Text::CStringNN shortName, Text::CStringNN linkName, Text::CString comment, Text::CString categories, Text::CStringNN cmdLine)
+Bool IO::ProgramLinkManager::CreateLink(Bool thisUser, Text::CStringNZ shortName, Text::CStringNZ linkName, Text::CString comment, Text::CString categories, Text::CStringZ cmdLine)
 {
 	return false;
 }
 
-Bool IO::ProgramLinkManager::DeleteLink(Text::CStringNN linkName)
+Bool IO::ProgramLinkManager::DeleteLink(Text::CStringZ linkName)
 {
 	return false;
 }

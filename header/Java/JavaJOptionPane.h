@@ -34,8 +34,8 @@ namespace Java
 			PLAIN_MESSAGE = -1
 		};
 
-		static void ShowMessageDialog(Optional<JavaComponent> parentComponent, Text::CStringNN message, Text::CStringNN title, MessageType messageType);
-		static SelectedOption ShowConfirmDialog(Optional<JavaComponent> parentComponent, Text::CStringNN message, Text::CStringNN title, OptionType optionType, MessageType messageType);
+		static void ShowMessageDialog(Optional<JavaComponent> parentComponent, Text::CStringZ message, Text::CStringZ title, MessageType messageType);
+		static SelectedOption ShowConfirmDialog(Optional<JavaComponent> parentComponent, Text::CStringZ message, Text::CStringZ title, OptionType optionType, MessageType messageType);
 		static jclass GetClass();
 		static Int32 OptionTypeGetInt(OptionType optionType);
 		static Int32 MessageTypeGetInt(MessageType messageType);

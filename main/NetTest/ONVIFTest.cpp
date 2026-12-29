@@ -32,7 +32,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	}
 
 	Net::OSSocketFactory sockf(false);
-	Text::CStringNN endpoint = Text::CStringNN::FromPtr(argv[1]);
+	Text::CStringZ endpoint = Text::CStringZ::FromPtr(argv[1]);
 	if (endpoint.Equals(UTF8STRC("--discover")))
 	{
 		if (argc != 2)
@@ -78,7 +78,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	Text::CString username = nullptr;
 	if (argc == 3)
 	{
-		username = Text::CStringNN::FromPtr(argv[2]);
+		username = Text::CStringZ::FromPtr(argv[2]);
 		if (username.leng == 0)
 		{
 			printf("Username must not be empty.\n");

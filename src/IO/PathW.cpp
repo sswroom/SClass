@@ -59,7 +59,7 @@ UnsafeArray<WChar> IO::Path::GetTempFileW(UnsafeArray<WChar> buff, UnsafeArray<c
 	return Text::StrConcat(Text::StrConcat(buff, tmpBuff), fileName);
 }
 
-Bool IO::Path::IsDirectoryExist(Text::CStringNN dir)
+Bool IO::Path::IsDirectoryExist(Text::CStringZ dir)
 {
 	WChar wbuff[256];
 	UInt32 ret;
@@ -89,7 +89,7 @@ Bool IO::Path::IsDirectoryExistW(UnsafeArray<const WChar> dir)
 		return (ret & FILE_ATTRIBUTE_DIRECTORY) != 0;
 }
 
-Bool IO::Path::CreateDirectory(Text::CStringNN dirInput)
+Bool IO::Path::CreateDirectory(Text::CStringZ dirInput)
 {
 	WChar dir[MAX_PATH];
 	Text::StrUTF8_WChar(dir, dirInput.v, 0);
@@ -905,7 +905,7 @@ void IO::Path::FindFileClose(NN<IO::Path::FindFileSession> sess)
 	MemFreeNN(sess);
 }
 
-IO::Path::PathType IO::Path::GetPathType(Text::CStringNN path)
+IO::Path::PathType IO::Path::GetPathType(Text::CStringZ path)
 {
 	WChar wbuff[256];
 	
@@ -963,7 +963,7 @@ IO::Path::PathType IO::Path::GetPathTypeW(UnsafeArray<const WChar> path)
 #endif
 }
 
-Bool IO::Path::IsSymlink(Text::CStringNN path)
+Bool IO::Path::IsSymlink(Text::CStringZ path)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(path.v);
 	UInt32 attr = GetFileAttributesW(wptr.Ptr());
@@ -1253,7 +1253,7 @@ UnsafeArrayOpt<UTF8Char> IO::Path::GetUserHome(UnsafeArray<UTF8Char> buff)
 	return Manage::EnvironmentVar::GetEnvValue(buff, CSTR("HOMEPATH"));
 }
 
-Bool IO::Path::GetFileTime(Text::CStringNN path, OptOut<Data::Timestamp> modTime, OptOut<Data::Timestamp> createTime, OptOut<Data::Timestamp> accessTime)
+Bool IO::Path::GetFileTime(Text::CStringZ path, OptOut<Data::Timestamp> modTime, OptOut<Data::Timestamp> createTime, OptOut<Data::Timestamp> accessTime)
 {
 	WIN32_FIND_DATAW fd;
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(path.v);
@@ -1277,7 +1277,7 @@ Bool IO::Path::GetFileTime(Text::CStringNN path, OptOut<Data::Timestamp> modTime
 	return true;
 }
 
-UInt32 IO::Path::GetFileUnixAttr(Text::CStringNN path)
+UInt32 IO::Path::GetFileUnixAttr(Text::CStringZ path)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(path.v);
 	DWORD attr = GetFileAttributesW(wptr.Ptr());

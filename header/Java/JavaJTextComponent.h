@@ -19,7 +19,7 @@ namespace Java
 		JavaString GetText();
 		void SelectAll();
 		void SetEditable(Bool b);
-		void SetText(Text::CStringNN t);
+		void SetText(Text::CStringZ t);
 
 		static jclass GetClass();
 	};

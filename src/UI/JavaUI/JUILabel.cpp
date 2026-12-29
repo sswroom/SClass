@@ -5,7 +5,7 @@
 #include "UI/GUIClientControl.h"
 #include "UI/JavaUI/JUILabel.h"
 
-UI::JavaUI::JUILabel::JUILabel(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN label) : UI::GUILabel(ui, parent)
+UI::JavaUI::JUILabel::JUILabel(NN<UI::GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ label) : UI::GUILabel(ui, parent)
 {
 	NN<Java::JavaJLabel> lbl;
 	NEW_CLASSNN(lbl, Java::JavaJLabel(label));

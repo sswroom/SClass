@@ -16,10 +16,10 @@ namespace Net
 			NN<ClassData> clsData;
 			static Int32 initCnt;
 		public:
-			AWSEmailClient(Text::CStringNZ region);
+			AWSEmailClient(Text::CStringZ region);
 			virtual ~AWSEmailClient();
 
-			void SetProxy(Text::CStringNZ proxyHost, UInt16 port, Text::CString username, Text::CString password);
+			void SetProxy(Text::CStringZ proxyHost, UInt16 port, Text::CString username, Text::CString password);
 
 			virtual Bool Send(NN<Net::Email::EmailMessage> message);
 		};

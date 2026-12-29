@@ -27,10 +27,10 @@ Bool Exporter::GUITIFExporter::GetOutputName(UIntOS index, UnsafeArray<UTF8Char>
 	return false;
 }
 
-Bool Exporter::GUITIFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNN fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
+Bool Exporter::GUITIFExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CStringNZ fileName, NN<IO::ParsedObject> pobj, Optional<ParamData> param)
 {
 	Exporter::TIFFExporter exporter;
-	return exporter.ExportFile(stm, fileName, pobj, 0);
+	return exporter.ExportFile(stm, fileName, pobj, nullptr);
 }
 
 UIntOS Exporter::GUITIFExporter::GetParamCnt()
@@ -38,26 +38,26 @@ UIntOS Exporter::GUITIFExporter::GetParamCnt()
 	return 0;
 }
 
-void *Exporter::GUITIFExporter::CreateParam(IO::ParsedObject *pobj)
+Optional<IO::FileExporter::ParamData> Exporter::GUITIFExporter::CreateParam(NN<IO::ParsedObject> pobj)
 {
-	return 0;
+	return nullptr;
 }
 
-void Exporter::GUITIFExporter::DeleteParam(void *param)
+void Exporter::GUITIFExporter::DeleteParam(Optional<ParamData> param)
 {
 }
 
-Bool Exporter::GUITIFExporter::GetParamInfo(UIntOS index, ParamInfo *info)
-{
-	return false;
-}
-
-Bool Exporter::GUITIFExporter::SetParamBool(void *param, UIntOS index, Bool val)
+Bool Exporter::GUITIFExporter::GetParamInfo(UIntOS index, NN<ParamInfo> info)
 {
 	return false;
 }
 
-Bool Exporter::GUITIFExporter::GetParamBool(void *param, UIntOS index)
+Bool Exporter::GUITIFExporter::SetParamBool(Optional<ParamData> param, UIntOS index, Bool val)
+{
+	return false;
+}
+
+Bool Exporter::GUITIFExporter::GetParamBool(Optional<ParamData> param, UIntOS index)
 {
 	return false;
 }

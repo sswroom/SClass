@@ -19,7 +19,7 @@ void IO::LNKFile::InitBuff(UnsafeArray<const UInt8> buff, UIntOS buffSize)
 	MemCopyNO(newBuff.Ptr(), buff.Ptr(), buffSize);
 }
 
-IO::LNKFile::LNKFile(Text::CStringNN fileName)
+IO::LNKFile::LNKFile(Text::CStringNZ fileName)
 {
 	this->buff = nullptr;
 	this->buffSize = 0;

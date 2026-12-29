@@ -124,7 +124,7 @@ NN<UI::GUITabPage> UI::Win::WinTabControl::AddTabPage(NN<Text::String> tabName)
 	return page;
 }
 
-NN<UI::GUITabPage> UI::Win::WinTabControl::AddTabPage(Text::CStringNN tabName)
+NN<UI::GUITabPage> UI::Win::WinTabControl::AddTabPage(Text::CStringZ tabName)
 {
 	UIntOS index;
 	TCITEMW item;
@@ -188,7 +188,7 @@ Optional<UI::GUITabPage> UI::Win::WinTabControl::GetSelectedPage()
 	return this->tabPages.GetItem(this->selIndex);
 }
 
-void UI::Win::WinTabControl::SetTabPageName(UIntOS index, Text::CStringNN name)
+void UI::Win::WinTabControl::SetTabPageName(UIntOS index, Text::CStringZ name)
 {
 	TCITEMW item;
 	item.mask = TCIF_TEXT;

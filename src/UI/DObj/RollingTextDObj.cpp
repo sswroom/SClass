@@ -205,7 +205,7 @@ UI::DObj::RollingTextDObj::RollingTextDObj(NN<Media::DrawEngine> deng, Text::CSt
 {
 	this->deng = deng;
 	this->txt = Text::String::NewOrNull(txt);
-	Text::CStringNN nnfontName;
+	Text::CStringZ nnfontName;
 	if (fontName.SetTo(nnfontName) && nnfontName.leng > 0)
 	{
 		this->fontName = Text::String::New(nnfontName);

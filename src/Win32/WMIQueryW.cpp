@@ -2,6 +2,7 @@
 #include "MyMemory.h"
 #include "Text/MyString.h"
 #include "Text/MyStringW.h"
+#include "Text/StringBuilderUTF8.h"
 #include "Win32/WMIQuery.h"
 #include <wchar.h>
 #include <initguid.h>
@@ -100,7 +101,7 @@ void Win32::WMIQuery::Close()
 	}
 }
 
-IntOS Win32::WMIQuery::ExecuteNonQuery(Text::CStringNN sql)
+IntOS Win32::WMIQuery::ExecuteNonQuery(Text::CStringZ sql)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(sql.v);
 	IntOS ret = this->ExecuteNonQueryW(wptr);
@@ -114,7 +115,7 @@ IntOS Win32::WMIQuery::ExecuteNonQueryW(UnsafeArray<const WChar> sql)
 	return -2;
 }
 
-Optional<DB::DBReader> Win32::WMIQuery::ExecuteReader(Text::CStringNN sqlCmd)
+Optional<DB::DBReader> Win32::WMIQuery::ExecuteReader(Text::CStringZ sqlCmd)
 {
 	UnsafeArray<const WChar> wptr = Text::StrToWCharNew(sqlCmd.v);
 	Optional<DB::DBReader> r = this->ExecuteReaderW(wptr);
@@ -206,11 +207,12 @@ UIntOS Win32::WMIQuery::QueryTableNames(Text::CString schemaName, NN<Data::Array
 	return names->GetCount() - initCnt;
 }
 
-Optional<DB::DBReader> Win32::WMIQuery::QueryTableData(Text::CString schemaName, Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
+Optional<DB::DBReader> Win32::WMIQuery::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS ofst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
-	WChar wbuff[256];
-	Text::StrUTF8_WChar(Text::StrConcat(wbuff, L"SELECT * FROM "), tableName.v, 0);
-	return this->ExecuteReaderW(wbuff);
+	Text::StringBuilderUTF8 sb;
+	sb.AppendC(UTF8STRC("SELECT * FROM "));
+	sb.Append(tableName);
+	return this->ExecuteReader(sb.ToCString());
 }
 
 void Win32::WMIQuery::CloseReader(NN<DB::DBReader> reader)

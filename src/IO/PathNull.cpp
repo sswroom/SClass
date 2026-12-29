@@ -180,7 +180,7 @@ Bool IO::Path::AppendPath(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8
 	return true;
 }
 
-Optional<IO::Path::FindFileSession> IO::Path::FindFile(Text::CStringNN path)
+Optional<IO::Path::FindFileSession> IO::Path::FindFile(Text::CStringNZ path)
 {
 	return nullptr;
 }
@@ -209,7 +209,7 @@ IO::Path::PathType IO::Path::GetPathTypeW(UnsafeArray<const WChar> path)
 	return IO::Path::PathType::Unknown;
 }
 
-Bool IO::Path::IsSymlink(Text::CStringNN path)
+Bool IO::Path::IsSymlink(Text::CStringZ path)
 {
 	return false;
 }
@@ -405,7 +405,7 @@ UnsafeArrayOpt<WChar> IO::Path::GetOSPathW(UnsafeArray<WChar> buff)
 }
 
 
-Bool IO::Path::GetFileTime(Text::CStringNN path, OptOut<Data::Timestamp> modTime, OptOut<Data::Timestamp> createTime, OptOut<Data::Timestamp> accessTime)
+Bool IO::Path::GetFileTime(Text::CStringZ path, OptOut<Data::Timestamp> modTime, OptOut<Data::Timestamp> createTime, OptOut<Data::Timestamp> accessTime)
 {
 	return false;
 }

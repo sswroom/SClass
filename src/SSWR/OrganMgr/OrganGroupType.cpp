@@ -3,7 +3,7 @@
 #include "SSWR/OrganMgr/OrganGroupType.h"
 #include "Text/MyString.h"
 
-SSWR::OrganMgr::OrganGroupType::OrganGroupType(Int32 seq, Text::CStringNN cName, Text::CStringNN eName)
+SSWR::OrganMgr::OrganGroupType::OrganGroupType(Int32 seq, Text::CStringNZ cName, Text::CStringNZ eName)
 {
 	this->seq = seq;
 	this->cName = Text::String::New(cName.v, cName.leng);

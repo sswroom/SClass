@@ -284,7 +284,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 					cpuModel = Manage::CPUDB::ParseCPUInfo(mstm);
 				}
 
-				Text::CStringNN nncpuModel;
+				Text::CStringZ nncpuModel;
 				if (cpuModel.SetTo(nncpuModel))
 				{
 					msg = CSTRZP(fileName, fileNameEnd);
@@ -424,7 +424,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 	return true;
 }
 
-Bool SSWR::Benchmark::BenchmarkWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool SSWR::Benchmark::BenchmarkWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	if (this->DoRequest(req, resp, subReq))
 	{

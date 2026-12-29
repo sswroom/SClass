@@ -8,7 +8,7 @@ extern "C"
 
 jmethodID Java::JavaJTextArea::setLineWrap = 0;
 
-Java::JavaJTextArea::JavaJTextArea(Text::CStringNN text) : JavaJTextComponent(NewObject(text))
+Java::JavaJTextArea::JavaJTextArea(Text::CStringZ text) : JavaJTextComponent(NewObject(text))
 {
 }
 
@@ -28,7 +28,7 @@ jclass Java::JavaJTextArea::GetClass()
 	return jniEnv->FindClass("javax/swing/JTextArea");
 }
 
-jobject Java::JavaJTextArea::NewObject(Text::CStringNN text)
+jobject Java::JavaJTextArea::NewObject(Text::CStringZ text)
 {
 	jclass cls = GetClass();
 	jmethodID mid = jniEnv->GetMethodID(cls, "<init>", "(Ljava/lang/String;)V");

@@ -255,24 +255,24 @@ Int32 UI::Win::WinCore::GetScrollBarSize()
 	return GetSystemMetrics(SM_CYHSCROLL);
 }
 
-void UI::Win::WinCore::ShowMsgOK(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+void UI::Win::WinCore::ShowMsgOK(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	UI::Win::WinMessageDialog::ShowOK(message, title, ctrl);
 }
 
-Bool UI::Win::WinCore::ShowMsgYesNo(Text::CStringNN message, Text::CStringNN title, Optional<UI::GUIControl> ctrl)
+Bool UI::Win::WinCore::ShowMsgYesNo(Text::CStringZ message, Text::CStringZ title, Optional<UI::GUIControl> ctrl)
 {
 	return UI::Win::WinMessageDialog::ShowYesNo(message, title, ctrl);
 }
 
-NN<UI::GUIButton> UI::Win::WinCore::NewButton(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUIButton> UI::Win::WinCore::NewButton(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::Win::WinButton> ctrl;
 	NEW_CLASSNN(ctrl, UI::Win::WinButton(*this, parent, text));
 	return ctrl;
 }
 
-NN<UI::GUICheckBox> UI::Win::WinCore::NewCheckBox(NN<GUIClientControl> parent, Text::CStringNN text, Bool checked)
+NN<UI::GUICheckBox> UI::Win::WinCore::NewCheckBox(NN<GUIClientControl> parent, Text::CStringZ text, Bool checked)
 {
 	NN<UI::Win::WinCheckBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::Win::WinCheckBox(*this, parent, text, checked));
@@ -300,7 +300,7 @@ NN<UI::GUIDateTimePicker> UI::Win::WinCore::NewDateTimePicker(NN<GUIClientContro
 	return ctrl;
 }
 
-NN<UI::GUIGroupBox> UI::Win::WinCore::NewGroupBox(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUIGroupBox> UI::Win::WinCore::NewGroupBox(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::Win::WinGroupBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::Win::WinGroupBox(*this, parent, text));
@@ -314,7 +314,7 @@ NN<UI::GUIHScrollBar> UI::Win::WinCore::NewHScrollBar(NN<GUIClientControl> paren
 	return ctrl;
 }
 
-NN<UI::GUILabel> UI::Win::WinCore::NewLabel(NN<GUIClientControl> parent, Text::CStringNN text)
+NN<UI::GUILabel> UI::Win::WinCore::NewLabel(NN<GUIClientControl> parent, Text::CStringZ text)
 {
 	NN<UI::Win::WinLabel> ctrl;
 	NEW_CLASSNN(ctrl, UI::Win::WinLabel(*this, parent, text));
@@ -349,7 +349,7 @@ NN<UI::GUIProgressBar> UI::Win::WinCore::NewProgressBar(NN<GUIClientControl> par
 	return ctrl;
 }
 
-NN<UI::GUIRadioButton> UI::Win::WinCore::NewRadioButton(NN<GUIClientControl> parent, Text::CStringNN initText, Bool selected)
+NN<UI::GUIRadioButton> UI::Win::WinCore::NewRadioButton(NN<GUIClientControl> parent, Text::CStringZ initText, Bool selected)
 {
 	NN<UI::Win::WinRadioButton> ctrl;
 	NEW_CLASSNN(ctrl, UI::Win::WinRadioButton(*this, parent, initText, selected));
@@ -370,14 +370,14 @@ NN<UI::GUITabControl> UI::Win::WinCore::NewTabControl(NN<GUIClientControl> paren
 	return ctrl;
 }
 
-NN<UI::GUITextBox> UI::Win::WinCore::NewTextBox(NN<GUIClientControl> parent, Text::CStringNN initText)
+NN<UI::GUITextBox> UI::Win::WinCore::NewTextBox(NN<GUIClientControl> parent, Text::CStringZ initText)
 {
 	NN<UI::Win::WinTextBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::Win::WinTextBox(*this, parent, initText, false));
 	return ctrl;
 }
 
-NN<UI::GUITextBox> UI::Win::WinCore::NewTextBox(NN<GUIClientControl> parent, Text::CStringNN initText, Bool multiLine)
+NN<UI::GUITextBox> UI::Win::WinCore::NewTextBox(NN<GUIClientControl> parent, Text::CStringZ initText, Bool multiLine)
 {
 	NN<UI::Win::WinTextBox> ctrl;
 	NEW_CLASSNN(ctrl, UI::Win::WinTextBox(*this, parent, initText, multiLine));

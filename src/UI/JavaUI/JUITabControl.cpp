@@ -18,15 +18,15 @@ UI::JavaUI::JUITabControl::~JUITabControl()
 NN<UI::GUITabPage> UI::JavaUI::JUITabControl::AddTabPage(NN<Text::String> tabName)
 {
 	NN<UI::GUITabPage> tp;
-	NEW_CLASSNN(tp, UI::GUITabPage(this->ui, 0, *this, this->tabPages.GetCount()));
+	NEW_CLASSNN(tp, UI::GUITabPage(this->ui, nullptr, *this, this->tabPages.GetCount()));
 	this->tabPages.Add(tp);
 	return tp;
 }
 
-NN<UI::GUITabPage> UI::JavaUI::JUITabControl::AddTabPage(Text::CStringNN tabName)
+NN<UI::GUITabPage> UI::JavaUI::JUITabControl::AddTabPage(Text::CStringZ tabName)
 {
 	NN<UI::GUITabPage> tp;
-	NEW_CLASSNN(tp, UI::GUITabPage(this->ui, 0, *this, this->tabPages.GetCount()));
+	NEW_CLASSNN(tp, UI::GUITabPage(this->ui, nullptr, *this, this->tabPages.GetCount()));
 	this->tabPages.Add(tp);
 	return tp;
 }
@@ -62,7 +62,7 @@ Optional<UI::GUITabPage> UI::JavaUI::JUITabControl::GetSelectedPage()
 	return this->tabPages.GetItem(this->selIndex);
 }
 
-void UI::JavaUI::JUITabControl::SetTabPageName(UIntOS index, Text::CStringNN name)
+void UI::JavaUI::JUITabControl::SetTabPageName(UIntOS index, Text::CStringZ name)
 {
 	NN<UI::GUITabPage> tp;
 	if (!this->tabPages.GetItem(index).SetTo(tp))
@@ -73,8 +73,8 @@ UnsafeArrayOpt<UTF8Char> UI::JavaUI::JUITabControl::GetTabPageName(UIntOS index,
 {
 	NN<UI::GUITabPage> tp;
 	if (!this->tabPages.GetItem(index).SetTo(tp))
-		return 0;
-	return 0;
+		return nullptr;
+	return nullptr;
 }
 
 Math::RectArea<IntOS> UI::JavaUI::JUITabControl::GetTabPageRect()

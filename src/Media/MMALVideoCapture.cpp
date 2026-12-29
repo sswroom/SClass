@@ -182,7 +182,7 @@ UnsafeArrayOpt<UTF8Char> Media::MMALVideoCapture::GetSourceName(UnsafeArray<UTF8
 	return Text::StrConcatC(buff, UTF8STRC("Broadcom VC Camera"));
 }
 
-Text::CString Media::MMALVideoCapture::GetFilterName()
+Text::CStringZ Media::MMALVideoCapture::GetFilterName()
 {
 	return CSTR("MMALVideoCapture");
 }

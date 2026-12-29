@@ -38,7 +38,7 @@ namespace SSWR
 			{
 				NN<Text::String> fname;
 				UInt64 fSize;
-				Text::CStringNN cate;
+				Text::CStringZ cate;
 				Int32 videoId;
 				Bool video;
 				Optional<MovieCols> anime;
@@ -94,10 +94,10 @@ namespace SSWR
 			UInt64 SearchSubDir(UnsafeArray<const UTF8Char> absPath, UnsafeArray<const UTF8Char> relPath, UInt64 maxSize);
 
 			void BurntFileUpdateVideo(NN<BurntFile> file);
-			NN<BurntFile> BurntFileNew(Text::CStringNN fileName, Text::CStringNN relPath, UInt64 fileSize);
+			NN<BurntFile> BurntFileNew(Text::CStringZ fileName, Text::CStringNZ relPath, UInt64 fileSize);
 			static void __stdcall BurntFileFree(NN<BurntFile> file);
 
-			NN<MovieCols> MovieColsNew(Text::CStringNN fileName); //
+			NN<MovieCols> MovieColsNew(Text::CStringZ fileName); //
 			static void MovieColsFree(NN<MovieCols> anime);
 
 			static void __stdcall OnBrowseClicked(AnyType userObj);

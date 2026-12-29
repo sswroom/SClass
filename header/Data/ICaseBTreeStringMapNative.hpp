@@ -7,17 +7,17 @@ namespace Data
 	template <class T> class ICaseBTreeStringMapNative : public Data::BTreeStringMapNative<T>
 	{
 	protected:
-		T PutNode(NN<BTreeStringNativeNode<T>> node, Text::CStringNN key, UInt32 hash, T val);
+		T PutNode(NN<BTreeStringNativeNode<T>> node, Text::CStringNZ key, UInt32 hash, T val);
 		virtual UInt32 CalHash(UnsafeArray<const UTF8Char> key, UIntOS keyLen) const;
 	public:
 		ICaseBTreeStringMapNative();
 		virtual ~ICaseBTreeStringMapNative();
 
-		virtual T Get(Text::CStringNN key) const;
-		virtual T Remove(Text::CStringNN key);
+		virtual T Get(Text::CStringNZ key) const;
+		virtual T Remove(Text::CStringNZ key);
 	};
 
-	template <class T> T ICaseBTreeStringMapNative<T>::PutNode(NN<BTreeStringNativeNode<T>> node, Text::CStringNN key, UInt32 hash, T val)
+	template <class T> T ICaseBTreeStringMapNative<T>::PutNode(NN<BTreeStringNativeNode<T>> node, Text::CStringNZ key, UInt32 hash, T val)
 	{
 		NN<BTreeStringNativeNode<T>> leftNode;
 		NN<BTreeStringNativeNode<T>> rightNode;
@@ -26,7 +26,7 @@ namespace Data
 		IntOS i;
 		if (node->nodeHash == hash)
 		{
-			i = Text::StrCompareICase(node->nodeKey, key.v);
+			i = Text::StrCompareICaseC(node->nodeKey, node->keyLen, key.v, key.leng);
 		}
 		else if (node->nodeHash > hash)
 		{
@@ -159,7 +159,7 @@ namespace Data
 	{
 	}
 
-	template <class T> T ICaseBTreeStringMapNative<T>::Get(Text::CStringNN key) const
+	template <class T> T ICaseBTreeStringMapNative<T>::Get(Text::CStringNZ key) const
 	{
 		UInt32 hash = CalHash(key.v, key.leng);
 		Optional<BTreeStringNativeNode<T>> node = this->rootNode;
@@ -169,7 +169,7 @@ namespace Data
 			IntOS i;
 			if (nnnode->nodeHash == hash)
 			{
-				i = Text::StrCompareICase(nnnode->nodeKey, key.v);
+				i = Text::StrCompareICaseC(nnnode->nodeKey, nnnode->keyLen, key.v, key.leng);
 			}
 			else if (nnnode->nodeHash > hash)
 			{
@@ -195,7 +195,7 @@ namespace Data
 		return 0;
 	}
 
-	template <class T> T ICaseBTreeStringMapNative<T>::Remove(Text::CStringNN key)
+	template <class T> T ICaseBTreeStringMapNative<T>::Remove(Text::CStringNZ key)
 	{
 		NN<BTreeStringNativeNode<T>> rootNode;
 		if (!this->rootNode.SetTo(rootNode))
@@ -217,7 +217,7 @@ namespace Data
 				IntOS i;
 				if (nnnode->nodeHash == hash)
 				{
-					i = Text::StrCompareICase(nnnode->nodeKey, key.v);
+					i = Text::StrCompareICaseC(nnnode->nodeKey, nnnode->keyLen, key.v, key.leng);
 				}
 				else if (nnnode->nodeHash > hash)
 				{
