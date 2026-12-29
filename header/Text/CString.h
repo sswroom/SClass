@@ -23,7 +23,7 @@ namespace Text
 {
 	struct CStringZ;
 	struct CStringNZ;
-	typedef CStringZ CStringNN;
+	//typedef CStringZ CStringNN;
 	struct CString
 	{
 		UnsafeArrayOpt<const UTF8Char> v;

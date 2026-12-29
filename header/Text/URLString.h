@@ -15,9 +15,8 @@ namespace Text
 		static UnsafeArray<UTF8Char> GetURLPath(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url);
 		static UnsafeArray<UTF8Char> GetURLPathSvr(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen);
 		static UnsafeArray<UTF8Char> GetURLQueryString(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen);
-		static Text::CStringNN GetURLPathQuery(Text::CStringNN url);
-
-		static UnsafeArrayOpt<UTF8Char> AppendURLPath(UnsafeArray<UTF8Char> sbuff, UnsafeArray<UTF8Char> sbuffEnd, Text::CStringNN path);
+		static Text::CStringNZ GetURLPathQuery(Text::CStringNZ url);
+		static UnsafeArrayOpt<UTF8Char> AppendURLPath(UnsafeArray<UTF8Char> sbuff, UnsafeArray<UTF8Char> sbuffEnd, Text::CStringNZ path);
 	};
 }
 #endif

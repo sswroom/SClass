@@ -202,7 +202,7 @@ Text::Locale::~Locale()
 {
 }
 
-Optional<Text::Locale::LocaleEntry> Text::Locale::GetLocaleEntryByName(Text::CStringNN name)
+Optional<Text::Locale::LocaleEntry> Text::Locale::GetLocaleEntryByName(Text::CStringNZ name)
 {
 	UTF8Char sbuff[6];
 	if (name.leng > 5)
@@ -210,5 +210,5 @@ Optional<Text::Locale::LocaleEntry> Text::Locale::GetLocaleEntryByName(Text::CSt
 		return nullptr;
 	}
 	Text::StrToLowerC(sbuff, name.v, name.leng);
-	return this->names.GetC(Text::CStringNN(sbuff, name.leng));
+	return this->names.GetC(Text::CStringNZ(sbuff, name.leng));
 }

@@ -72,11 +72,11 @@ namespace Net
 			Bool IsError();
 			NN<Text::String> GetServerName() const;
 			UInt16 GetListenPort();
-			void SetClientLog(Text::CStringNN logFile);
+			void SetClientLog(Text::CStringNZ logFile);
 			void SetAccessLog(Optional<IO::LogTool> accLog, IO::LogHandler::LogLevel accLogLev);
 			void SetRequestLog(Optional<WebRequestLogger> reqLog);
 			void LogAccess(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Double time);
-			void LogMessageC(Optional<Net::WebServer::WebRequest> req, Text::CStringNN msg);
+			void LogMessageC(Optional<Net::WebServer::WebRequest> req, Text::CStringNZ msg);
 			void AddProxyConn(NN<Net::WebServer::WebConnection> conn, NN<Net::TCPClient> proxyCli);
 			void HandleTimeout(TimeoutHandler hdlr, AnyType userObj);
 

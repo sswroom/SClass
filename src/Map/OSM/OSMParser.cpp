@@ -18,7 +18,7 @@ typedef struct
 	Double lon;
 } OSMNodeInfo;
 
-NN<Map::MapDrawLayer> Map::OSM::OSMParser::ParseLayerNode(NN<Text::XMLReader> reader, Text::CStringNN fileName)
+NN<Map::MapDrawLayer> Map::OSM::OSMParser::ParseLayerNode(NN<Text::XMLReader> reader, Text::CStringNZ fileName)
 {
 	Data::FastMapNN<Int64, OSMNodeInfo> nodeMap;
 	NN<OSMNodeInfo> node;
@@ -1388,7 +1388,7 @@ NN<Map::MapDrawLayer> Map::OSM::OSMParser::ParseLayerNode(NN<Text::XMLReader> re
 	return layerList;
 }
 
-NN<Map::OSM::OSMData> Map::OSM::OSMParser::ParseOSMNode(NN<Text::XMLReader> reader, Text::CStringNN fileName)
+NN<Map::OSM::OSMData> Map::OSM::OSMParser::ParseOSMNode(NN<Text::XMLReader> reader, Text::CStringNZ fileName)
 {
 	UIntOS i;
 	NN<Text::String> nodeText;

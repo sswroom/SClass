@@ -5,7 +5,7 @@
 #include "IO/FileStream.h"
 #include "Text/JSONBuilder.h"
 
-AI::AIMapSourceTool::AIMapSourceTool(Text::CStringNN fileName) : sources(nullptr), maxToolSize(8192)
+AI::AIMapSourceTool::AIMapSourceTool(Text::CStringNZ fileName) : sources(nullptr), maxToolSize(8192)
 {
 	IO::FileStream file(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (file.IsError())
@@ -84,7 +84,7 @@ Bool AI::AIMapSourceTool::IsValid() const
 	return !this->sources.IsNull();
 }
 
-Text::CStringNN AI::AIMapSourceTool::GetName() const
+Text::CStringZ AI::AIMapSourceTool::GetName() const
 {
 	return CSTR("map_source");
 }

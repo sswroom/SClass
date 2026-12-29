@@ -24,14 +24,14 @@ namespace AI
 		Bool valid;
 		Bool foundLayer;
 
-		static Bool ParseSheetNo(Text::CStringNN name, UInt32 maxNumber, OutParam<UInt32> key);
+		static Bool ParseSheetNo(Text::CStringNZ name, UInt32 maxNumber, OutParam<UInt32> key);
 		Bool LoadLayer(NN<Map::MapDrawLayer> layer);
 	public:
 		// Takes a snapshot of the first layer with a SHEETNO column in a collection.
 		// The supplied layer may be released after construction.
 		AISheetNoTool(NN<Map::MapDrawLayer> layer);
 		virtual ~AISheetNoTool();
-		virtual Text::CStringNN GetName() const;
+		virtual Text::CStringZ GetName() const;
 		virtual void GetDescription(NN<Text::StringBuilderUTF8> sb) const;
 		virtual void GetParameters(NN<Net::OpenAIToolParameters> parameters) const;
 		virtual void SetMaxToolSize(UIntOS maxToolSize);

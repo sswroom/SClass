@@ -9,7 +9,7 @@
 
 #define CHECK(expr) if (!(expr)) { printf("AIMapSourceToolTest: failed at line %d\n", __LINE__); return false; }
 
-static Bool WriteFile(Text::CStringNN path, Text::CStringNN text)
+static Bool WriteFile(Text::CStringNZ path, Text::CStringNZ text)
 {
 	IO::FileStream file(path, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	return !file.IsError() && file.Write(text.ToByteArray()) == text.leng && !file.IsError();
@@ -22,7 +22,7 @@ static Optional<Text::JSONBase> SessionLayers(NN<AI::AISession> session)
 	return Text::JSONBase::ParseJSON(json.Build());
 }
 
-static Bool TestTool(Text::CStringNN path)
+static Bool TestTool(Text::CStringNZ path)
 {
 	AI::AIMapSourceTool tool(path);
 	CHECK(tool.IsValid());
@@ -85,7 +85,7 @@ static Bool TestTool(Text::CStringNN path)
 	return true;
 }
 
-static Bool TestConfiguredFile(Text::CStringNN path)
+static Bool TestConfiguredFile(Text::CStringNZ path)
 {
 	AI::AIMapSourceTool tool(path);
 	CHECK(tool.IsValid());

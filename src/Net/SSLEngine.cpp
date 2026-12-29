@@ -111,7 +111,7 @@ Net::SSLEngine::~SSLEngine()
 	}
 }
 
-Bool Net::SSLEngine::ServerSetCerts(Text::CStringNN certFile, Text::CStringNN keyFile, Text::CString caFile)
+Bool Net::SSLEngine::ServerSetCerts(Text::CStringNZ certFile, Text::CStringNZ keyFile, Text::CString caFile)
 {
 	Parser::FileParser::X509Parser parser;
 	NN<Crypto::Cert::X509File> certASN1;
@@ -230,7 +230,7 @@ Bool Net::SSLEngine::ServerSetCerts(Text::CStringNN certFile, Text::CStringNN ke
 	return ret;
 }
 
-Bool Net::SSLEngine::ServerSetCerts(Text::CStringNN certFile, Text::CStringNN keyFile)
+Bool Net::SSLEngine::ServerSetCerts(Text::CStringNZ certFile, Text::CStringNZ keyFile)
 {
 	return ServerSetCerts(certFile, keyFile, nullptr);
 }

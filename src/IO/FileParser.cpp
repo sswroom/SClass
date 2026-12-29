@@ -14,13 +14,13 @@ Optional<IO::ParsedObject> IO::FileParser::ParseFile(NN<IO::StreamData> fd, Opti
 	return ParseFileHdr(fd, pkgFile, targetType, BYTEARR(hdr));
 }
 
-Optional<IO::ParsedObject> IO::FileParser::ParseFilePath(Text::CStringZ filePath)
+Optional<IO::ParsedObject> IO::FileParser::ParseFilePath(Text::CStringNZ filePath)
 {
 	Optional<IO::PackageFile> pkg = nullptr;
 	UIntOS i = filePath.LastIndexOf(IO::Path::PATH_SEPERATOR);
 	if (i != INVALID_INDEX)
 	{
-		NN<Text::String> dir = Text::String::New(filePath.v, i);
+		NN<Text::String> dir = Text::String::New(filePath.Substring(0, i));
 		NEW_CLASSOPT(pkg, IO::DirectoryPackage(dir));
 		dir->Release();
 	}

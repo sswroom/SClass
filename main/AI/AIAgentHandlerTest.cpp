@@ -81,7 +81,7 @@ public:
 	virtual UInt16 GetLocalPort() const { return 0; }
 };
 
-static void SendRequest(NN<Net::TCPClientFactory> clif, NN<Net::SocketFactory> sockf, NN<Net::WebServer::WebListener> listener, NN<AI::AIAgentHandler> handler, Text::CStringNN request, NN<Text::StringBuilderUTF8> output)
+static void SendRequest(NN<Net::TCPClientFactory> clif, NN<Net::SocketFactory> sockf, NN<Net::WebServer::WebListener> listener, NN<AI::AIAgentHandler> handler, Text::CStringNZ request, NN<Text::StringBuilderUTF8> output)
 {
 	NN<HandlerTestClient> client;
 	NEW_CLASSNN(client, HandlerTestClient(sockf, output));
@@ -91,7 +91,7 @@ static void SendRequest(NN<Net::TCPClientFactory> clif, NN<Net::SocketFactory> s
 	}
 }
 
-static Optional<Text::JSONBase> Request(NN<Net::TCPClientFactory> clif, NN<Net::SocketFactory> sockf, NN<Net::WebServer::WebListener> listener, NN<AI::AIAgentHandler> handler, Text::CStringNN request)
+static Optional<Text::JSONBase> Request(NN<Net::TCPClientFactory> clif, NN<Net::SocketFactory> sockf, NN<Net::WebServer::WebListener> listener, NN<AI::AIAgentHandler> handler, Text::CStringNZ request)
 {
 	Text::StringBuilderUTF8 output;
 	SendRequest(clif, sockf, listener, handler, request, output);
@@ -101,14 +101,14 @@ static Optional<Text::JSONBase> Request(NN<Net::TCPClientFactory> clif, NN<Net::
 	return Text::JSONBase::ParseJSON(output.ToCString().Substring(index + 4));
 }
 
-static Bool RequestHasStatus(NN<Net::TCPClientFactory> clif, NN<Net::SocketFactory> sockf, NN<Net::WebServer::WebListener> listener, NN<AI::AIAgentHandler> handler, Text::CStringNN request, Text::CStringNN status)
+static Bool RequestHasStatus(NN<Net::TCPClientFactory> clif, NN<Net::SocketFactory> sockf, NN<Net::WebServer::WebListener> listener, NN<AI::AIAgentHandler> handler, Text::CStringNZ request, Text::CStringNZ status)
 {
 	Text::StringBuilderUTF8 output;
 	SendRequest(clif, sockf, listener, handler, request, output);
 	return output.ToCString().StartsWith(status.v, status.leng);
 }
 
-static void BuildPost(NN<Text::StringBuilderUTF8> request, Text::CStringNN path, Text::CStringNN form)
+static void BuildPost(NN<Text::StringBuilderUTF8> request, Text::CStringNZ path, Text::CStringNZ form)
 {
 	request->ClearStr();
 	request->AppendC(UTF8STRC("POST "));
@@ -119,7 +119,7 @@ static void BuildPost(NN<Text::StringBuilderUTF8> request, Text::CStringNN path,
 	request->Append(form);
 }
 
-static Bool GetListEntry(NN<Text::JSONBase> json, UIntOS index, Text::CStringNN title, Int64 id)
+static Bool GetListEntry(NN<Text::JSONBase> json, UIntOS index, Text::CStringNZ title, Int64 id)
 {
 	NN<Text::JSONObject> item;
 	NN<Text::String> value;

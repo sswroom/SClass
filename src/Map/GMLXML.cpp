@@ -8,7 +8,7 @@
 #include "Math/Geometry/Point.h"
 #include "Math/Geometry/PointZ.h"
 
-Optional<Map::MapDrawLayer> Map::GMLXML::ParseFeatureCollection(NN<Text::XMLReader> reader, Text::CStringNN fileName)
+Optional<Map::MapDrawLayer> Map::GMLXML::ParseFeatureCollection(NN<Text::XMLReader> reader, Text::CStringNZ fileName)
 {
 	if (reader->GetNodeType() != Text::XMLNode::NodeType::Element || !reader->GetNodeTextNN()->EndsWith(UTF8STRC(":FeatureCollection")))
 		return nullptr;
@@ -245,7 +245,7 @@ Optional<Map::MapDrawLayer> Map::GMLXML::ParseFeatureCollection(NN<Text::XMLRead
 	return lyr;
 }
 
-Text::CStringNN Map::GMLXML::GeometryType2GMLType(DB::ColDef::GeometryType geomType)
+Text::CStringZ Map::GMLXML::GeometryType2GMLType(DB::ColDef::GeometryType geomType)
 {
 	switch (geomType)
 	{
@@ -320,7 +320,7 @@ void Map::GMLXML::AppendGeometry(NN<Text::StringBuilderUTF8> sb, NN<Math::Geomet
 	}
 }
 
-Text::CStringNN Map::GMLXML::GetSRSPrefix(SRSType srsType)
+Text::CStringZ Map::GMLXML::GetSRSPrefix(SRSType srsType)
 {
 	switch (srsType)
 	{

@@ -45,15 +45,15 @@ namespace Net
 			NN<Data::FastStringMapNN<Text::String>> ParseQuery();
 			void ParseFormStr(NN<Data::FastStringMapNN<Text::String>> formMap, UnsafeArray<const UInt8> buff, UIntOS buffSize);
 			void ParseFormPart(UnsafeArray<UInt8> data, UIntOS dataSize, UIntOS startOfst);
-			Text::CStringNN ParseHeaderVal(UnsafeArray<UTF8Char> headerData, UIntOS dataLen);
+			Text::CStringZ ParseHeaderVal(UnsafeArray<UTF8Char> headerData, UIntOS dataLen);
 		public:
-			WebServerRequest(Text::CStringNN requestURI, Net::WebUtil::RequestMethod reqMeth, RequestProtocol reqProto, NN<Net::TCPClient> cli, NN<const Net::SocketUtil::AddressInfo> cliAddr, UInt16 cliPort, UInt16 svrPort);
+			WebServerRequest(Text::CStringNZ requestURI, Net::WebUtil::RequestMethod reqMeth, RequestProtocol reqProto, NN<Net::TCPClient> cli, NN<const Net::SocketUtil::AddressInfo> cliAddr, UInt16 cliPort, UInt16 svrPort);
 			virtual ~WebServerRequest();
 
-			void AddHeader(Text::CStringNN name, Text::CStringNN value);
-			virtual Optional<Text::String> GetSHeader(Text::CStringNN name) const;
-			virtual UnsafeArrayOpt<UTF8Char> GetHeader(UnsafeArray<UTF8Char> sbuff, Text::CStringNN name, UIntOS buffLen) const;
-			virtual Bool GetHeaderC(NN<Text::StringBuilderUTF8> sb, Text::CStringNN name) const;
+			void AddHeader(Text::CStringNZ name, Text::CStringNZ value);
+			virtual Optional<Text::String> GetSHeader(Text::CStringNZ name) const;
+			virtual UnsafeArrayOpt<UTF8Char> GetHeader(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ name, UIntOS buffLen) const;
+			virtual Bool GetHeaderC(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ name) const;
 			virtual UIntOS GetHeaderNames(NN<Data::ArrayListStringNN> names) const;
 			UIntOS GetHeaderCnt() const;
 			Optional<Text::String> GetHeaderName(UIntOS index) const;
@@ -61,12 +61,12 @@ namespace Net
 
 			virtual NN<Text::String> GetRequestURI() const;
 			virtual RequestProtocol GetProtocol() const;
-			virtual Optional<Text::String> GetQueryValue(Text::CStringNN name);
-			virtual Bool HasQuery(Text::CStringNN name);
+			virtual Optional<Text::String> GetQueryValue(Text::CStringNZ name);
+			virtual Bool HasQuery(Text::CStringNZ name);
 			virtual Net::WebUtil::RequestMethod GetReqMethod() const;
 			virtual void ParseHTTPForm();
-			virtual Optional<Text::String> GetHTTPFormStr(Text::CStringNN name);
-			virtual UnsafeArrayOpt<const UInt8> GetHTTPFormFile(Text::CStringNN formName, UIntOS index, UnsafeArrayOpt<UTF8Char> fileName, UIntOS fileNameBuffSize, OptOut<UnsafeArray<UTF8Char>> fileNameEnd, OptOut<UIntOS> fileSize);
+			virtual Optional<Text::String> GetHTTPFormStr(Text::CStringNZ name);
+			virtual UnsafeArrayOpt<const UInt8> GetHTTPFormFile(Text::CStringNZ formName, UIntOS index, UnsafeArrayOpt<UTF8Char> fileName, UIntOS fileNameBuffSize, OptOut<UnsafeArray<UTF8Char>> fileNameEnd, OptOut<UIntOS> fileSize);
 			virtual void GetRequestURLBase(NN<Text::StringBuilderUTF8> sb);
 
 			virtual NN<const Net::SocketUtil::AddressInfo> GetClientAddr() const;

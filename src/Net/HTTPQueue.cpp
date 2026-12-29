@@ -15,7 +15,7 @@ Net::HTTPQueue::~HTTPQueue()
 	this->Clear();
 }
 
-NN<Net::HTTPClient> Net::HTTPQueue::MakeRequest(Text::CStringNN url, Net::WebUtil::RequestMethod method, Bool noShutdown)
+NN<Net::HTTPClient> Net::HTTPQueue::MakeRequest(Text::CStringNZ url, Net::WebUtil::RequestMethod method, Bool noShutdown)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

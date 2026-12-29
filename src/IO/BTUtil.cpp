@@ -4817,7 +4817,7 @@ const IO::BTUtil::NumberMap IO::BTUtil::uuids[] = {
 	{0xFFFE, UTF8STRC("Wireless Power Transfer service")}
 };
 
-Text::CStringNN IO::BTUtil::GetManufacturerName(UInt16 manuf)
+Text::CStringZ IO::BTUtil::GetManufacturerName(UInt16 manuf)
 {
 	IntOS i = 0;
 	IntOS j = (sizeof(compId) / sizeof(compId[0])) - 1;
@@ -4835,7 +4835,7 @@ Text::CStringNN IO::BTUtil::GetManufacturerName(UInt16 manuf)
 		}
 		else
 		{
-			return Text::CStringNN(compId[k].name, compId[k].nameLen);
+			return Text::CStringZ(compId[k].name, compId[k].nameLen);
 		}
 	}
 	return CSTR("Unknown");
@@ -4859,7 +4859,7 @@ Text::CString IO::BTUtil::CompanyGetName(UInt16 manuf)
 		}
 		else
 		{
-			return Text::CStringNN(compId[k].name, compId[k].nameLen);
+			return Text::CStringZ(compId[k].name, compId[k].nameLen);
 		}
 	}
 	return nullptr;
@@ -4894,7 +4894,7 @@ UInt64 IO::BTUtil::GetAddrMAC(UnsafeArray<const UInt8> addr)
 	return ReadLUInt64(buff);
 }
 
-Text::CStringNN IO::BTUtil::GetUUIDName(UInt16 uuid)
+Text::CStringZ IO::BTUtil::GetUUIDName(UInt16 uuid)
 {
 	IntOS i = 0;
 	IntOS j = (sizeof(uuids) / sizeof(uuids[0])) - 1;
@@ -4912,7 +4912,7 @@ Text::CStringNN IO::BTUtil::GetUUIDName(UInt16 uuid)
 		}
 		else
 		{
-			return Text::CStringNN(uuids[k].name, uuids[k].nameLen);
+			return Text::CStringZ(uuids[k].name, uuids[k].nameLen);
 		}
 	}
 	return CSTR("Unknown");
@@ -4926,7 +4926,7 @@ void IO::BTUtil::GetServiceName(NN<Text::StringBuilderUTF8> sb, NN<Data::UUID> s
 	sb->AppendC(UTF8STRC(")"));
 }
 
-Text::CStringNN IO::BTUtil::CoreVersionGetName(UInt8 coreVersion)
+Text::CStringZ IO::BTUtil::CoreVersionGetName(UInt8 coreVersion)
 {
 	switch (coreVersion)
 	{
@@ -4963,7 +4963,7 @@ Text::CStringNN IO::BTUtil::CoreVersionGetName(UInt8 coreVersion)
 	}
 }
 
-Text::CStringNN IO::BTUtil::DIACSGetName(UInt32 diacs)
+Text::CStringZ IO::BTUtil::DIACSGetName(UInt32 diacs)
 {
 	switch (diacs)
 	{
@@ -4976,7 +4976,7 @@ Text::CStringNN IO::BTUtil::DIACSGetName(UInt32 diacs)
 	}
 }
 
-Text::CStringNN IO::BTUtil::ADTypesGetName(UInt8 adType)
+Text::CStringZ IO::BTUtil::ADTypesGetName(UInt8 adType)
 {
 	switch (adType)
 	{

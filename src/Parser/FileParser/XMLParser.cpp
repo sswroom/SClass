@@ -143,7 +143,7 @@ Optional<IO::ParsedObject> Parser::FileParser::XMLParser::ParseFileHdr(NN<IO::St
 	return ParseStream(this->encFact, stm, fd->GetFullName()->ToCString(), this->parsers, this->browser, pkgFile, this->deng);
 }
 
-Optional<IO::ParsedObject> Parser::FileParser::XMLParser::ParseStream(Optional<Text::EncodingFactory> encFact, NN<IO::Stream> stm, Text::CStringNN fileName, Optional<Parser::ParserList> parsers, Optional<Net::WebBrowser> browser, Optional<IO::PackageFile> pkgFile, Optional<Media::DrawEngine> deng)
+Optional<IO::ParsedObject> Parser::FileParser::XMLParser::ParseStream(Optional<Text::EncodingFactory> encFact, NN<IO::Stream> stm, Text::CStringNZ fileName, Optional<Parser::ParserList> parsers, Optional<Net::WebBrowser> browser, Optional<IO::PackageFile> pkgFile, Optional<Media::DrawEngine> deng)
 {
 	NN<Text::String> nodeText;
 	Text::XMLReader reader(encFact, stm, Text::XMLReader::PM_XML);

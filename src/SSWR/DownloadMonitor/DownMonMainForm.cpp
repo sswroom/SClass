@@ -245,7 +245,7 @@ void __stdcall SSWR::DownloadMonitor::DownMonMainForm::OnPasteHTMLClicked(AnyTyp
 
 					id = 0;
 					webType = 0;
-					id = ParseURL(Text::CStringNN(url, urlLen), webType);
+					id = ParseURL(Text::CStringZ(url, urlLen), webType);
 
 					if (id != 0)
 					{
@@ -357,7 +357,7 @@ void __stdcall SSWR::DownloadMonitor::DownMonMainForm::OnWebUpdateClicked(AnyTyp
 	NN<Net::WebSite::WebSite48IdolControl::ItemData> item;
 	NN<Net::WebSite::WebSite48IdolControl> ctrl;
 	NN<Text::EncodingFactory> encFact;
-	Text::CStringNN userAgent = Net::UserAgentDB::FindUserAgent(Manage::OSInfo::OT_WINDOWS_NT64, Net::BrowserInfo::BT_FIREFOX);
+	Text::CStringZ userAgent = Net::UserAgentDB::FindUserAgent(Manage::OSInfo::OT_WINDOWS_NT64, Net::BrowserInfo::BT_FIREFOX);
 	NN<Text::String> ua = Text::String::New(userAgent);
 	NEW_CLASSNN(encFact, Text::EncodingFactory());
 	NEW_CLASSNN(ctrl, Net::WebSite::WebSite48IdolControl(me->core->GetTCPClientFactory(), me->core->GetSSLEngine(), encFact, ua.Ptr()));
@@ -442,27 +442,27 @@ void __stdcall SSWR::DownloadMonitor::DownMonMainForm::OnFileEnd(AnyType userObj
 	mutUsage.EndUse();
 }
 
-Int32 SSWR::DownloadMonitor::DownMonMainForm::ParseURL(Text::CStringNN url, OutParam<Int32> webType)
+Int32 SSWR::DownloadMonitor::DownMonMainForm::ParseURL(Text::CStringNZ url, OutParam<Int32> webType)
 {
 	Int32 id;
 	if (url.StartsWith(UTF8STRC("https://48idol.com/video/")))
 	{
-		id = Text::StrToInt32(&url.v[25]);
+		id = url.Substring(25).ToInt32();
 		webType.Set(1);
 	}
 	else if (url.StartsWith(UTF8STRC("https://48idol.net/video/")))
 	{
-		id = Text::StrToInt32(&url.v[25]);
+		id = url.Substring(25).ToInt32();
 		webType.Set(2);
 	}
 	else if (url.StartsWith(UTF8STRC("https://48idol.tv/archive/video/")))
 	{
-		id = Text::StrToInt32(&url.v[32]);
+		id = url.Substring(32).ToInt32();
 		webType.Set(3);
 	}
 	else if (url.StartsWith(UTF8STRC("https://48idol.tv/video/")))
 	{
-		id = Text::StrToInt32(&url.v[24]);
+		id = url.Substring(24).ToInt32();
 		webType.Set(4);
 	}
 	else
@@ -480,7 +480,7 @@ void SSWR::DownloadMonitor::DownMonMainForm::LoadList()
 	Optional<Net::WebSite::WebSite48IdolControl> ctrl = nullptr;
 	Optional<Text::EncodingFactory> encFact = nullptr;
 	NN<Text::EncodingFactory> nnencFact;
-	Text::CStringNN userAgent = Net::UserAgentDB::FindUserAgent(Manage::OSInfo::OT_WINDOWS_NT64, Net::BrowserInfo::BT_FIREFOX);
+	Text::CStringZ userAgent = Net::UserAgentDB::FindUserAgent(Manage::OSInfo::OT_WINDOWS_NT64, Net::BrowserInfo::BT_FIREFOX);
 	NN<Text::String> ua = Text::String::New(userAgent);
 	Text::StringBuilderUTF8 sb2;
 	Bool updated = false;

@@ -20,15 +20,15 @@ namespace IO
 		static const NumberMap compId[];
 		static const NumberMap uuids[];
 	public:
-		static Text::CStringNN GetManufacturerName(UInt16 manuf);
+		static Text::CStringZ GetManufacturerName(UInt16 manuf);
 		static Text::CString CompanyGetName(UInt16 compId);
 		static void GetAddrText(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> addr);
 		static UInt64 GetAddrMAC(UnsafeArray<const UInt8> addr);
-		static Text::CStringNN GetUUIDName(UInt16 uuid);
+		static Text::CStringZ GetUUIDName(UInt16 uuid);
 		static void GetServiceName(NN<Text::StringBuilderUTF8> sb, NN<Data::UUID> serviceUUID);
-		static Text::CStringNN CoreVersionGetName(UInt8 coreVersion);
-		static Text::CStringNN DIACSGetName(UInt32 diacs);
-		static Text::CStringNN ADTypesGetName(UInt8 adType);
+		static Text::CStringZ CoreVersionGetName(UInt8 coreVersion);
+		static Text::CStringZ DIACSGetName(UInt32 diacs);
+		static Text::CStringZ ADTypesGetName(UInt8 adType);
 	};
 }
 #endif

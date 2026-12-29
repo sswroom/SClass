@@ -2,7 +2,7 @@
 #include "Math/Model3D.h"
 #include "Media/RasterImage.h"
 
-Math::Model3D::Texture::Texture(Text::CStringNN name, Optional<Media::RasterImage> image, TextureStatus status, Bool repeatU, Bool repeatV)
+Math::Model3D::Texture::Texture(Text::CStringNZ name, Optional<Media::RasterImage> image, TextureStatus status, Bool repeatU, Bool repeatV)
 {
 	this->name = Text::String::New(name);
 	this->image = image;
@@ -64,7 +64,7 @@ void Math::Model3D::AddTriangle(Vector3D pt1, Vector3D pt2, Vector3D pt3, UInt32
 	this->itemList.Add(tri);
 }
 
-UIntOS Math::Model3D::AddTexture(Text::CStringNN name, Optional<Media::RasterImage> image, TextureStatus status, Bool repeatU, Bool repeatV)
+UIntOS Math::Model3D::AddTexture(Text::CStringNZ name, Optional<Media::RasterImage> image, TextureStatus status, Bool repeatU, Bool repeatV)
 {
 	NN<Texture> texture;
 	NEW_CLASSNN(texture, Texture(name, image, status, repeatU, repeatV));

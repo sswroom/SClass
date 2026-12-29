@@ -21,9 +21,9 @@ namespace Net
 			Bool DoRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 			void AddResponseHeaders(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp);
 			virtual void AddCustomHeaders(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp);
-			Bool ResponseJSONStr(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, IntOS cacheAge, Text::CStringNN json);
+			Bool ResponseJSONStr(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, IntOS cacheAge, Text::CStringNZ json);
 			Bool ResponseStatus(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, IntOS cacheAge, Net::WebStatus::StatusCode sc);
-			Bool ResponseAllowOptions(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, UIntOS maxAge, Text::CStringNN options);
+			Bool ResponseAllowOptions(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, UIntOS maxAge, Text::CStringNZ options);
 		public:
 			WebStandardHandler();
 			virtual ~WebStandardHandler();
@@ -32,7 +32,7 @@ namespace Net
 
 			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 
-			void HandlePath(Text::CStringNN relativePath, NN<Net::WebServer::WebStandardHandler> hdlr, Bool needRelease);
+			void HandlePath(Text::CStringNZ relativePath, NN<Net::WebServer::WebStandardHandler> hdlr, Bool needRelease);
 			void SetAllowOrigin(Text::CString origin);
 			void SetContentSecurityPolicy(Text::CString csp);
 			void SetUpgradeInsecureURL(Text::CString upgradeInsecureURL);

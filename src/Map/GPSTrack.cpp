@@ -25,7 +25,7 @@ Map::GPSTrack::GPSTrack(NN<Text::String> sourceName, Bool hasAltitude, UInt32 co
 	this->currUnsorted = false;
 }
 
-Map::GPSTrack::GPSTrack(Text::CStringNN sourceName, Bool hasAltitude, UInt32 codePage, Text::CString layerName) : Map::MapDrawLayer(sourceName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
+Map::GPSTrack::GPSTrack(Text::CStringNZ sourceName, Bool hasAltitude, UInt32 codePage, Text::CString layerName) : Map::MapDrawLayer(sourceName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	this->codePage = codePage;
 	this->currTrackName = nullptr;
@@ -1128,7 +1128,7 @@ Map::GPSDataReader::~GPSDataReader()
 {
 }
 
-Text::CStringNN Map::GPSDataReader::GetClassName() const
+Text::CStringZ Map::GPSDataReader::GetClassName() const
 {
 	return CSTR("GPSDataReader");
 }
@@ -1434,7 +1434,7 @@ Bool Map::GPSDataReader::GetUUID(UIntOS colIndex, NN<Data::UUID> uuid)
 
 UnsafeArrayOpt<UTF8Char> Map::GPSDataReader::GetName(UIntOS colIndex, UnsafeArray<UTF8Char> buff)
 {
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	if (GetName(colIndex, this->gps->GetHasAltitude()).SetTo(cstr))
 		return cstr.ConcatTo(buff);
 	return nullptr;

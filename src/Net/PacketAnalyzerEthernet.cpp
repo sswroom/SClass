@@ -152,7 +152,7 @@ Bool Net::PacketAnalyzerEthernet::PacketIPDataGetName(UInt8 protocol, UnsafeArra
 		if (packetSize >= 4)
 		{
 			UInt16 destPort = 0;
-			Text::CStringNN cstr;
+			Text::CStringZ cstr;
 			destPort = ReadMUInt16(&packet[2]);
 			sb->AppendUTF8Char(' ');
 			if (UDPPortGetName(destPort).SetTo(cstr))

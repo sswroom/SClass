@@ -32,7 +32,7 @@ namespace Math
 			Bool repeatU;
 			Bool repeatV;
 
-			Texture(Text::CStringNN name, Optional<Media::RasterImage> image, TextureStatus status, Bool repeatU, Bool repeatV);
+			Texture(Text::CStringNZ name, Optional<Media::RasterImage> image, TextureStatus status, Bool repeatU, Bool repeatV);
 			~Texture();
 		};
 
@@ -76,7 +76,7 @@ namespace Math
 		void AddTriangle(Vector3D pt1, Vector3D pt2, Vector3D pt3, UInt32 elementId);
 		void AddTriangle(Vector3D pt1, Vector3D pt2, Vector3D pt3, UInt32 elementId, const TriangleTexture &texture);
 		// Ownership of image is transferred to the model.
-		UIntOS AddTexture(Text::CStringNN name, Optional<Media::RasterImage> image, TextureStatus status, Bool repeatU, Bool repeatV);
+		UIntOS AddTexture(Text::CStringNZ name, Optional<Media::RasterImage> image, TextureStatus status, Bool repeatU, Bool repeatV);
 		UIntOS GetTextureCount() const;
 		Optional<Texture> GetTexture(UIntOS index) const;
 		UIntOS GetCount() const;

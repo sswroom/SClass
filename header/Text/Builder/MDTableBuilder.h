@@ -12,13 +12,13 @@ namespace Text
 		private:
 			NN<Text::StringBuilderUTF8> sb;
 
-			static void AppendCell(NN<Text::StringBuilderUTF8> sb, Text::CStringNN value);
+			static void AppendCell(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ value);
 		public:
 			MDTableBuilder(NN<Text::StringBuilderUTF8> sb);
 
 			// Append one header, then rows with the same number of columns.
-			void AppendHeader(Data::DataArray<Text::CStringNN> columns);
-			void AppendRow(Data::DataArray<Text::CStringNN> columns);
+			void AppendHeader(Data::DataArray<Text::CStringNZ> columns);
+			void AppendRow(Data::DataArray<Text::CStringNZ> columns);
 		};
 	}
 }

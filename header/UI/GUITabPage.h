@@ -20,7 +20,7 @@ namespace UI
 		virtual Bool IsChildVisible();
 		virtual Bool IsFormFocused();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam);
 		virtual Optional<GUIClientControl> GetParent();
 

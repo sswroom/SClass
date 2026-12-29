@@ -244,7 +244,7 @@ Text::TextBinEnc::FormEncoding::~FormEncoding()
 UIntOS Text::TextBinEnc::FormEncoding::EncodeBin(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> dataBuff, UIntOS buffSize) const
 {
 	UIntOS initLen = sb->GetCharCnt();
-	FormEncode(sb, Text::CStringNN(dataBuff, buffSize));
+	FormEncode(sb, Text::CStringNZ(dataBuff, buffSize));
 	return sb->GetCharCnt() - initLen;
 }
 

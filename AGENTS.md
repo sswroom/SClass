@@ -29,6 +29,8 @@ This is a C++ framework support multi-platform and minimum dependencies.
 - Do not use lambda syntax.
 - Do not std::vector unless calling required third-party functions. Use ArrayList* instead.
 - Do not use `throw`; follow the framework's existing non-exception error-handling patterns.
+- Do not use `new` or `delete` directly. Use framework allocation and object creation macros such as `MemAllocArr`/`MemFreeArr` and `NEW_CLASSNN`.
+- Do not use pass-by-reference parameters for output or mutation. Use `OutParam<>` for output values and `InOutParam<>` for values that are both read and written.
 - Keep foundational framework classes independent of direct external or platform-specific C runtime headers (such as `<stdlib.h>`). Prefer existing cross-platform framework wrappers, such as those provided by `Math_C.h`.
 
 ## Commands

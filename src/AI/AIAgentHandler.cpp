@@ -5,7 +5,7 @@
 #include "Sync/MutexUsage.h"
 #include "Text/JSONBuilder.h"
 
-Text::CStringNN AI::AIAgentHandler::RequestStatusGetName(RequestStatus status)
+Text::CStringZ AI::AIAgentHandler::RequestStatusGetName(RequestStatus status)
 {
 	switch (status)
 	{
@@ -132,7 +132,7 @@ void __stdcall AI::AIAgentHandler::FreeAIRequest(NN<AIRequest> req)
 	req.Delete();
 }
 
-Bool __stdcall AI::AIAgentHandler::ReqFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall AI::AIAgentHandler::ReqFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<AIAgentHandler> me = NN<AIAgentHandler>::ConvertFrom(svcHdlr);
 	NN<Text::String> q;
@@ -190,7 +190,7 @@ Bool __stdcall AI::AIAgentHandler::ReqFunc(NN<Net::WebServer::WebRequest> req, N
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall AI::AIAgentHandler::SessListFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall AI::AIAgentHandler::SessListFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<AIAgentHandler> me = NN<AIAgentHandler>::ConvertFrom(svcHdlr);
 	Text::JSONBuilder json(Text::JSONBuilder::OT_ARRAY);
@@ -209,7 +209,7 @@ Bool __stdcall AI::AIAgentHandler::SessListFunc(NN<Net::WebServer::WebRequest> r
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<AIAgentHandler> me = NN<AIAgentHandler>::ConvertFrom(svcHdlr);
 	req->ParseHTTPForm();
@@ -261,7 +261,7 @@ Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, 
 		NN<Net::OpenAIMessage> message;
 		if (aiReq->session->GetMessage(i).SetTo(message))
 		{
-			Text::CStringNN role;
+			Text::CStringZ role;
 			switch (message->GetRole())
 			{
 			case Net::OpenAIMessageRole::System:
@@ -312,7 +312,7 @@ Bool __stdcall AI::AIAgentHandler::SessFunc(NN<Net::WebServer::WebRequest> req, 
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-AI::AIAgentHandler::AIAgentHandler(NN<AI::AIAgent> agent, NN<IO::LogTool> log, NN<Text::String> systemPrompt, Text::CStringNN webPath, UIntOS concurrCount, UIntOS maxSessCount) : WebServiceHandler(webPath), thread(ProcessThread, this, CSTR("AIAgent"))
+AI::AIAgentHandler::AIAgentHandler(NN<AI::AIAgent> agent, NN<IO::LogTool> log, NN<Text::String> systemPrompt, Text::CStringNZ webPath, UIntOS concurrCount, UIntOS maxSessCount) : WebServiceHandler(webPath), thread(ProcessThread, this, CSTR("AIAgent"))
 {
 	this->agent = agent;
 	this->log = log;

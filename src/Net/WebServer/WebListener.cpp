@@ -142,7 +142,7 @@ Net::WebServer::WebListener::WebListener(NN<Net::TCPClientFactory> clif, Optiona
 	this->timeoutHdlr = 0;
 	this->timeoutObj = 0;
 	this->proxyCliMgr = nullptr;
-	Text::CStringNN nnsvrName;
+	Text::CStringZ nnsvrName;
 	if (svrName.SetTo(nnsvrName) && nnsvrName.leng > 0)
 	{
 		this->svrName = Text::String::New(nnsvrName);
@@ -195,7 +195,7 @@ UInt16 Net::WebServer::WebListener::GetListenPort()
 	return this->svr->GetListenPort();
 }
 
-void Net::WebServer::WebListener::SetClientLog(Text::CStringNN logFile)
+void Net::WebServer::WebListener::SetClientLog(Text::CStringNZ logFile)
 {
 	Data::ArrayIterator<NN<Net::TCPClientMgr>> it = this->cliMgrs.Iterator(); 
 	while (it.HasNext())
@@ -221,7 +221,7 @@ void Net::WebServer::WebListener::LogAccess(NN<Net::WebServer::WebRequest> req, 
 {
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	Interlocked_IncrementU32(&this->status.reqCnt);
 	Sync::MutexUsage accLogMutUsage(this->accLogMut);
 	NN<IO::LogTool> accLog;
@@ -238,7 +238,7 @@ void Net::WebServer::WebListener::LogAccess(NN<Net::WebServer::WebRequest> req, 
 		else
 			sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 		sb.AppendC(UTF8STRC(" "));
-		Text::CStringNN reqMeth = req->GetReqMethodStr();
+		Text::CStringZ reqMeth = req->GetReqMethodStr();
 		sb.AppendC(reqMeth.v, reqMeth.leng);
 		sb.AppendC(UTF8STRC(" "));
 		sb.Append(req->GetRequestURI());
@@ -276,7 +276,7 @@ void Net::WebServer::WebListener::LogAccess(NN<Net::WebServer::WebRequest> req, 
 	}
 }
 
-void Net::WebServer::WebListener::LogMessageC(Optional<Net::WebServer::WebRequest> req, Text::CStringNN msg)
+void Net::WebServer::WebListener::LogMessageC(Optional<Net::WebServer::WebRequest> req, Text::CStringNZ msg)
 {
 	UTF8Char sbuff[32];
 	NN<IO::LogTool> accLog;

@@ -277,11 +277,11 @@ Bool Net::WebServer::HTTPServerUtil::SendContent(NN<Net::WebServer::WebRequest> 
 	return SendContent(req, resp, mime, cont.leng, cont.v);
 }
 
-Bool Net::WebServer::HTTPServerUtil::ResponseFile(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN fileName, IntOS cacheAge)
+Bool Net::WebServer::HTTPServerUtil::ResponseFile(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ fileName, IntOS cacheAge)
 {
 	Text::StringBuilderUTF8 sb2;
 	Data::DateTime t;
-	Text::CStringNN mime;
+	Text::CStringZ mime;
 	UInt64 sizeLeft;
 	UInt8 sbuff[32];
 	UnsafeArray<UTF8Char> sptr;

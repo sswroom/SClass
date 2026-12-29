@@ -208,7 +208,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::TXTFileAnalyse::GetFrame
 				else
 				{
 					txtSize = size;
-					frame->AddField(0, size, CSTR("Text Line"), Text::CStringNN(buff, txtSize));
+					frame->AddField(0, size, CSTR("Text Line"), Text::CStringNZ(buff, txtSize));
 				}
 			}
 		}
@@ -249,7 +249,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::TXTFileAnalyse::GetFrame
 				else
 				{
 					txtSize = size;
-					frame->AddField(0, size, CSTR("Text Line"), Text::CStringNN(buff2.Arr(), txtSize));
+					frame->AddField(0, size, CSTR("Text Line"), Text::CStringNZ(buff2.Arr(), txtSize));
 				}
 			}
 		}

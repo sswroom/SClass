@@ -484,7 +484,7 @@ Data::ChartPlotter::ChartParam::ChartParam(NN<Text::String> name, NN<ChartData> 
 	this->labels = nullptr;
 }
 
-Data::ChartPlotter::ChartParam::ChartParam(Text::CStringNN name, NN<ChartData> yData, NN<Axis> yAxis, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor, ChartType chartType)
+Data::ChartPlotter::ChartParam::ChartParam(Text::CStringNZ name, NN<ChartData> yData, NN<Axis> yAxis, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor, ChartType chartType)
 {
 	this->name = Text::String::New(name);
 	this->yData = yData;
@@ -680,7 +680,7 @@ void Data::ChartPlotter::SetFontHeightPt(Double ptSize)
 		fntSizePt = ptSize;
 }
 
-void Data::ChartPlotter::SetFontName(Text::CStringNN name)
+void Data::ChartPlotter::SetFontName(Text::CStringNZ name)
 {
 	this->fntName->Release();
 	this->fntName = Text::String::New(name);
@@ -776,7 +776,7 @@ Bool Data::ChartPlotter::AddLineChart(NN<Text::String> name, NN<ChartData> yData
 	return true;
 }
 
-Bool Data::ChartPlotter::AddLineChart(Text::CStringNN name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor)
+Bool Data::ChartPlotter::AddLineChart(Text::CStringNZ name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor)
 {
 	NN<Axis> xAxis;
 	NN<Axis> yAxis;
@@ -808,7 +808,7 @@ Bool Data::ChartPlotter::AddFilledLineChart(NN<Text::String> name, NN<ChartData>
 	return true;
 }
 
-Bool Data::ChartPlotter::AddFilledLineChart(Text::CStringNN name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor)
+Bool Data::ChartPlotter::AddFilledLineChart(Text::CStringNZ name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor)
 {
 	NN<Axis> xAxis;
 	NN<Axis> yAxis;
@@ -824,12 +824,12 @@ Bool Data::ChartPlotter::AddFilledLineChart(Text::CStringNN name, NN<ChartData> 
 	return true;
 }
 
-Bool Data::ChartPlotter::AddScatter(Text::CStringNN name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor)
+Bool Data::ChartPlotter::AddScatter(Text::CStringNZ name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor)
 {
 	return AddScatter(name, yData, xData, nullptr, lineColor);
 }
 
-Bool Data::ChartPlotter::AddScatter(Text::CStringNN name, NN<ChartData> yData, NN<ChartData> xData, UnsafeArrayOpt<Optional<Text::String>> labels, UInt32 lineColor)
+Bool Data::ChartPlotter::AddScatter(Text::CStringNZ name, NN<ChartData> yData, NN<ChartData> xData, UnsafeArrayOpt<Optional<Text::String>> labels, UInt32 lineColor)
 {
 	NN<Axis> xAxis;
 	NN<Axis> yAxis;
@@ -857,7 +857,7 @@ Bool Data::ChartPlotter::AddScatter(Text::CStringNN name, NN<ChartData> yData, N
 	return true;
 }
 
-Bool Data::ChartPlotter::AddHistogramCount(Text::CStringNN name, NN<ChartData> data, UIntOS barCount, UInt32 lineColor, UInt32 fillColor)
+Bool Data::ChartPlotter::AddHistogramCount(Text::CStringNZ name, NN<ChartData> data, UIntOS barCount, UInt32 lineColor, UInt32 fillColor)
 {
 	NN<ChartData> xData;
 	NN<ChartData> yData;
@@ -1074,7 +1074,7 @@ Optional<Text::String> Data::ChartPlotter::GetTitle() const
 	return this->title;
 }
 
-void Data::ChartPlotter::SetDateFormat(Text::CStringNN format)
+void Data::ChartPlotter::SetDateFormat(Text::CStringNZ format)
 {
 	this->dateFormat->Release();
 	this->dateFormat = Text::String::New(format);
@@ -1085,7 +1085,7 @@ NN<Text::String> Data::ChartPlotter::GetDateFormat() const
 	return this->dateFormat;
 }
 
-void Data::ChartPlotter::SetTimeFormat(Text::CStringNN format)
+void Data::ChartPlotter::SetTimeFormat(Text::CStringNZ format)
 {
 	this->timeFormat->Release();
 	this->timeFormat = Text::String::New(format);
@@ -1096,7 +1096,7 @@ NN<Text::String> Data::ChartPlotter::GetTimeFormat() const
 	return this->timeFormat;
 }
 
-void Data::ChartPlotter::SetDblFormat(Text::CStringNN format)
+void Data::ChartPlotter::SetDblFormat(Text::CStringNZ format)
 {
 	this->dblFormat->Release();
 	this->dblFormat = Text::String::New(format);
@@ -2026,7 +2026,7 @@ UnsafeArrayOpt<UTF8Char> Data::ChartPlotter::GetLegend(UnsafeArray<UTF8Char> sbu
 	return Text::StrConcatC(sbuff, cdata->name->v, cdata->name->leng);
 }
 
-Bool Data::ChartPlotter::SavePng(NN<Media::DrawEngine> deng, Math::Size2D<UIntOS> size, Text::CStringNN fileName)
+Bool Data::ChartPlotter::SavePng(NN<Media::DrawEngine> deng, Math::Size2D<UIntOS> size, Text::CStringNZ fileName)
 {
 	NN<Media::DrawImage> img;
 	if (!deng->CreateImage32(size, Media::AlphaType::AT_IGNORE_ALPHA).SetTo(img))

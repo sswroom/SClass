@@ -9,7 +9,7 @@
 
 //#define VERBOSE
 
-Net::OpenAIClient::OpenAIClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN apiURL, Text::CStringNN apiKey)
+Net::OpenAIClient::OpenAIClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ apiURL, Text::CStringNZ apiKey)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -77,7 +77,7 @@ Bool Net::OpenAIClient::IsError() const
 	return this->modelList.GetCount() == 0;
 }
 
-Bool Net::OpenAIClient::SetModel(Text::CStringNN model)
+Bool Net::OpenAIClient::SetModel(Text::CStringNZ model)
 {
 	UIntOS i = 0;
 	UIntOS j = this->modelList.GetCount();
@@ -103,7 +103,7 @@ Optional<Text::String> Net::OpenAIClient::GetModelName(UIntOS index) const
 	return this->modelList.GetItem(index);
 }
 
-Text::CStringNN Net::OpenAIClient::GetCurrModel() const
+Text::CStringZ Net::OpenAIClient::GetCurrModel() const
 {
 	return Text::String::OrEmpty(this->modelList.GetItem(this->modelIndex))->ToCString();
 }
@@ -221,7 +221,7 @@ NN<Net::OpenAIResult> Net::OpenAIClient::SendResponses(NN<OpenAIResponse> resp)
 	}
 }
 
-NN<Net::OpenAIResult> Net::OpenAIClient::GetResponseResult(Text::CStringNN responseId)
+NN<Net::OpenAIResult> Net::OpenAIClient::GetResponseResult(Text::CStringNZ responseId)
 {
 	NN<Net::OpenAIResult> ret;
 	Text::StringBuilderUTF8 sb;
@@ -341,7 +341,7 @@ Net::OpenAIMessageRole Net::OpenAIMessage::GetRole() const
 	return this->role;
 }
 
-Text::CStringNN Net::OpenAIMessage::GetContent() const
+Text::CStringZ Net::OpenAIMessage::GetContent() const
 {
 	return this->content->ToCString();
 }
@@ -425,7 +425,7 @@ void Net::OpenAIMessage::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 	sb->AppendUTF8Char('}');
 }
 
-Net::OpenAIToolParameters::Parameter::Parameter(Text::CStringNN name, Text::CStringNN description, OpenAIToolParameterType type, Bool required)
+Net::OpenAIToolParameters::Parameter::Parameter(Text::CStringNZ name, Text::CStringNZ description, OpenAIToolParameterType type, Bool required)
 {
 	this->name = Text::String::New(name);
 	this->description = Text::String::New(description);
@@ -462,7 +462,7 @@ void Net::OpenAIToolParameters::EndUse()
 	}
 }
 
-void Net::OpenAIToolParameters::AddParameter(Text::CStringNN name, Text::CStringNN description, OpenAIToolParameterType type, Bool required)
+void Net::OpenAIToolParameters::AddParameter(Text::CStringNZ name, Text::CStringNZ description, OpenAIToolParameterType type, Bool required)
 {
 	NN<Parameter> param;
 	NEW_CLASSNN(param, Parameter(name, description, type, required));
@@ -525,7 +525,7 @@ void Net::OpenAIToolParameters::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 	sb->Append(CSTR("]}"));
 }
 
-Net::OpenAITool::OpenAITool(Text::CStringNN name, Text::CStringNN description, NN<OpenAIToolParameters> parameters)
+Net::OpenAITool::OpenAITool(Text::CStringNZ name, Text::CStringNZ description, NN<OpenAIToolParameters> parameters)
 {
 	this->useCnt = 1;
 	this->name = Text::String::New(name);
@@ -584,7 +584,7 @@ void Net::OpenAITool::ToJSON(NN<Text::StringBuilderUTF8> sb, Bool chatCompletion
 	sb->AppendUTF8Char('}');
 }
 
-Net::OpenAIChatCompletion::OpenAIChatCompletion(Text::CStringNN model)
+Net::OpenAIChatCompletion::OpenAIChatCompletion(Text::CStringNZ model)
 {
 	this->model = model;
 	this->firstMessage = nullptr;
@@ -603,7 +603,7 @@ Net::OpenAIChatCompletion::~OpenAIChatCompletion()
 	}
 }
 
-Text::CStringNN Net::OpenAIChatCompletion::GetModel() const
+Text::CStringNZ Net::OpenAIChatCompletion::GetModel() const
 {
 	return this->model;
 }
@@ -620,14 +620,14 @@ void Net::OpenAIChatCompletion::AddMessage(OpenAIMessageRole role, Text::CString
 	this->AddMessage(msg);
 }
 
-void Net::OpenAIChatCompletion::AddAssistantToolCallMessage(Text::CStringNN rawMessage)
+void Net::OpenAIChatCompletion::AddAssistantToolCallMessage(Text::CStringNZ rawMessage)
 {
 	NN<OpenAIMessage> msg;
 	NEW_CLASSNN(msg, OpenAIMessage(rawMessage));
 	this->AddMessage(msg);
 }
 
-void Net::OpenAIChatCompletion::AddToolResultMessage(Text::CStringNN toolCallId, Text::CStringNN content)
+void Net::OpenAIChatCompletion::AddToolResultMessage(Text::CStringNZ toolCallId, Text::CStringNZ content)
 {
 	NN<OpenAIMessage> msg;
 	NEW_CLASSNN(msg, OpenAIMessage(toolCallId, content));
@@ -690,7 +690,7 @@ void Net::OpenAIChatCompletion::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 	sb->AppendUTF8Char('}');
 }
 
-Net::OpenAIResponse::OpenAIResponse(Text::CStringNN model, Text::CStringNN userInput, Text::CString systemInput)
+Net::OpenAIResponse::OpenAIResponse(Text::CStringNZ model, Text::CStringNZ userInput, Text::CString systemInput)
 {
 	this->model = model;
 	this->userInput = userInput;
@@ -717,12 +717,12 @@ Net::OpenAIResponse::~OpenAIResponse()
 	}
 }
 
-Text::CStringNN Net::OpenAIResponse::GetModel() const
+Text::CStringNZ Net::OpenAIResponse::GetModel() const
 {
 	return this->model;
 }
 
-Text::CStringNN Net::OpenAIResponse::GetUserInput() const
+Text::CStringNZ Net::OpenAIResponse::GetUserInput() const
 {
 	return this->userInput;
 }
@@ -732,7 +732,7 @@ Text::CString Net::OpenAIResponse::GetSystemInput() const
 	return this->systemInput;
 }
 
-void Net::OpenAIResponse::SetPreviousResponseId(Text::CStringNN responseId)
+void Net::OpenAIResponse::SetPreviousResponseId(Text::CStringZ responseId)
 {
 	this->previousResponseId = responseId;
 }
@@ -773,7 +773,7 @@ void Net::OpenAIResponse::AddTool(NN<OpenAITool> tool)
 	this->tools.Add(tool);
 }
 
-Bool Net::OpenAIResponse::AddFile(Text::CStringNN filePath)
+Bool Net::OpenAIResponse::AddFile(Text::CStringNZ filePath)
 {
 	IO::FileStream fs(filePath, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())
@@ -797,7 +797,7 @@ Bool Net::OpenAIResponse::AddFile(Text::CStringNN filePath)
 
 void Net::OpenAIResponse::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 {
-	Text::CStringNN systemInput;
+	Text::CStringZ systemInput;
 	sb->Append(CSTR("{\"model\":"));
 	Text::JSText::ToJSTextDQuote(sb, this->model);
 	if (this->maxTokens > 0)
@@ -907,7 +907,7 @@ void Net::OpenAIResponse::ToJSON(NN<Text::StringBuilderUTF8> sb) const
 	sb->AppendUTF8Char('}');
 }
 
-Optional<Text::String> Net::OpenAIResult::GetJSONStr(Text::CStringNN name) const
+Optional<Text::String> Net::OpenAIResult::GetJSONStr(Text::CStringNZ name) const
 {
 	NN<Text::JSONBase> jsonObj;
 	if (this->responseJSON.SetTo(jsonObj))
@@ -917,7 +917,7 @@ Optional<Text::String> Net::OpenAIResult::GetJSONStr(Text::CStringNN name) const
 	return nullptr;
 }
 
-Bool Net::OpenAIResult::GetJSONInt64(Text::CStringNN name, OutParam<Int64> value) const
+Bool Net::OpenAIResult::GetJSONInt64(Text::CStringNZ name, OutParam<Int64> value) const
 {
 	NN<Text::JSONBase> jsonObj;
 	if (this->responseJSON.SetTo(jsonObj))
@@ -927,7 +927,7 @@ Bool Net::OpenAIResult::GetJSONInt64(Text::CStringNN name, OutParam<Int64> value
 	return false;
 }
 
-Bool Net::OpenAIResult::GetJSONBool(Text::CStringNN name) const
+Bool Net::OpenAIResult::GetJSONBool(Text::CStringNZ name) const
 {
 	NN<Text::JSONBase> jsonObj;
 	if (this->responseJSON.SetTo(jsonObj))
@@ -937,7 +937,7 @@ Bool Net::OpenAIResult::GetJSONBool(Text::CStringNN name) const
 	return false;
 }
 
-Double Net::OpenAIResult::GetJSONDoubleOrNAN(Text::CStringNN name) const
+Double Net::OpenAIResult::GetJSONDoubleOrNAN(Text::CStringNZ name) const
 {
 	NN<Text::JSONBase> jsonObj;
 	if (this->responseJSON.SetTo(jsonObj))
@@ -1238,7 +1238,7 @@ Text::CString Net::OpenAIStreamResult::GetOutputReasoning() const
 	return this->OpenAIResult::GetOutputReasoning();
 }
 
-Text::CStringNN Net::OpenAIStreamResult::GetOutputMessage() const
+Text::CStringZ Net::OpenAIStreamResult::GetOutputMessage() const
 {
 	if (this->deltaType == 2)
 	{

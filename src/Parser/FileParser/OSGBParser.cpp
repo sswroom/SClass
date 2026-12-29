@@ -48,35 +48,37 @@ namespace
 			return true;
 		}
 
-		Bool Byte(UInt8 &value)
+		Bool Byte(OutParam<UInt8> value)
 		{
 			if (pos == data.GetSize()) return false;
-			value = data[pos++];
+			value.Set(data[pos++]);
 			return true;
 		}
 
-		Bool Flag(Bool &value)
+		Bool Flag(OutParam<Bool> value)
 		{
 			UInt8 v;
 			if (!Byte(v) || v > 1) return false;
-			value = v != 0;
+			value.Set(v != 0);
 			return true;
 		}
 
-		Bool U32(UInt32 &value)
+		Bool U32(OutParam<UInt32> value)
 		{
 			if (data.GetSize() - pos < 4) return false;
-			value = ReadLUInt32(&data[pos]);
+			value.Set(ReadLUInt32(&data[pos]));
 			pos += 4;
 			return true;
 		}
 
-		Bool String(Text::CStringNN &value)
+		Bool String(OutParam<Text::CStringZ> value)
 		{
 			UInt32 size;
 			if (!U32(size) || size > 4096 || size > data.GetSize() - pos) return false;
-			value = Text::CStringNN(data.Arr() + pos, size);
-			return Skip(size);
+			Text::CStringZ result(data.Arr() + pos, size);
+			if (!Skip(size)) return false;
+			value.Set(result);
+			return true;
 		}
 
 		Bool Absent()
@@ -85,9 +87,9 @@ namespace
 			return Flag(present) && !present;
 		}
 
-		Bool Object(Text::CStringNN name)
+		Bool Object(Text::CStringNZ name)
 		{
-			Text::CStringNN actual = CSTR("");
+			Text::CStringZ actual = CSTR("");
 			UInt32 id, variance;
 			if (!String(actual) || !actual.Equals(name) || !U32(id)) return false;
 			for (UIntOS i = 0; i < objectIds.GetCount(); i++)
@@ -109,7 +111,7 @@ namespace
 			return true;
 		}
 
-		Bool Texture(UIntOS &texture)
+		Bool Texture(OutParam<UIntOS> texture)
 		{
 			UInt32 value, wrapU = 0, wrapV = 0;
 			Bool present;
@@ -135,7 +137,7 @@ namespace
 			}
 			if (!Flag(present) || !U32(value) || !U32(value) || !Skip(4) || !Flag(present) || !present) return false;
 			UInt32 id, hint, storage, size;
-			Text::CStringNN name = CSTR("");
+			Text::CStringZ name = CSTR("");
 			if (!U32(id) || !String(name) || !U32(hint) || !U32(storage) || storage != 1 ||
 				!U32(size) || size == 0 || size > data.GetSize() - pos) return false;
 			IO::StmData::MemoryDataRef imageData(data.SubArray(pos, size));
@@ -158,24 +160,25 @@ namespace
 				}
 				status = image.NotNull() ? Math::Model3D::TextureStatus::Loaded : Math::Model3D::TextureStatus::DecodeFailed;
 			}
-			texture = model->AddTexture(name, image, status, wrapU == 0x2901, wrapV == 0x2901);
-			Text::CStringNN imageName = CSTR("");
+			texture.Set(model->AddTexture(name, image, status, wrapU == 0x2901, wrapV == 0x2901));
+			Text::CStringZ imageName = CSTR("");
 			if (!Skip(size) || !String(imageName) || !U32(value) || !Absent() || !U32(value) || !U32(value)) return false;
 			return true;
 		}
 
-		Bool StateSet(UIntOS &texture)
+		Bool StateSet(OutParam<UIntOS> texture)
 		{
 			Bool present;
 			UInt32 count, value, id;
 			UIntOS start = pos;
-			Text::CStringNN name = CSTR("");
+			UIntOS result = INVALID_INDEX;
+			Text::CStringZ name = CSTR("");
 			if (!String(name) || !name.Equals(CSTR("osg::StateSet")) || !U32(id)) return false;
 			for (UIntOS i = 0; i < stateSetIds.GetCount(); i++)
 			{
 				if (stateSetIds.GetItem(i) == id)
 				{
-					texture = stateSetTextures.GetItem(i);
+					texture.Set(stateSetTextures.GetItem(i));
 					return true;
 				}
 			}
@@ -209,44 +212,54 @@ namespace
 				{
 					UInt32 attrs;
 					if (!U32(attrs) || attrs > 1) return false;
-					if (attrs && (!Texture(texture) || !U32(value))) return false;
+						if (attrs && (!Texture(result) || !U32(value))) return false;
 				}
 			}
-			Text::CStringNN binName = CSTR("");
+			Text::CStringZ binName = CSTR("");
 			if (!Absent() || !U32(value) || !U32(value) || !U32(value) || !String(binName) ||
 				!Flag(present) || !Absent() || !Absent()) return false;
 			stateSetIds.Add(id);
-			stateSetTextures.Add(texture);
+			stateSetTextures.Add(result);
+			texture.Set(result);
 			return true;
 		}
 
-		Bool ReadArray(OSGBArray &array)
+		Bool ReadArray(OutParam<OSGBArray> array)
 		{
 			UInt32 id, type, count;
 			if (!U32(id)) return false;
 			for (UIntOS i = 0; i < arrayCount; i++)
 			{
-				array = arrays[i];
-				if (array.id == id) return true;
+				if (arrays[i].id == id)
+				{
+					array.Set(arrays[i]);
+					return true;
+				}
 			}
 			static const UInt8 sizes[32] = {1, 1, 2, 2, 4, 4, 4, 8, 2, 3, 4, 4, 4, 6, 8, 8, 12, 16, 16, 24, 32, 2, 3, 4, 6, 8, 8, 12, 16, 8, 12, 16};
 			if (!U32(type) || type >= 32 || !U32(count) || count > 10000000 ||
 				(UInt64)count * sizes[type] > data.GetSize() - pos || arrayCount >= 4096) return false;
-			array.id = id;
-			array.type = type;
-			array.count = count;
-			array.offset = pos;
-			arrays[arrayCount++] = array;
-			return Skip((UIntOS)count * sizes[type]);
+			OSGBArray result;
+			result.id = id;
+			result.type = type;
+			result.count = count;
+			result.offset = pos;
+			arrays[arrayCount++] = result;
+			if (!Skip((UIntOS)count * sizes[type])) return false;
+			array.Set(result);
+			return true;
 		}
 
-		Bool ArrayData(OSGBArray &array, Bool &hasArray)
+		Bool ArrayData(OutParam<OSGBArray> array, OutParam<Bool> hasArray)
 		{
 			UInt32 binding, normalize;
-			if (!Flag(hasArray)) return false;
-			if (hasArray && !ReadArray(array)) return false;
+			Bool present;
+			if (!Flag(present)) return false;
+			if (present && !ReadArray(array)) return false;
 			if (!Absent() || !U32(binding) || !U32(normalize)) return false;
-			return !hasArray || (binding == 4 && normalize == 0);
+			if (present && (binding != 4 || normalize != 0)) return false;
+			hasArray.Set(present);
+			return true;
 		}
 
 		Bool Geometry(UInt32 element)
@@ -375,7 +388,7 @@ namespace
 		{
 			UInt32 value, count;
 			Bool present;
-			Text::CStringNN text = CSTR("");
+			Text::CStringZ text = CSTR("");
 			if (!U32(value) || value > 2 || !Flag(present) || (present && !Skip(32)) ||
 				!U32(value) || value > 1 || !Flag(present)) return false;
 			if (present)
@@ -405,7 +418,7 @@ namespace
 		{
 			if (depth >= 64) return false;
 			UIntOS start = pos;
-			Text::CStringNN name = CSTR("");
+			Text::CStringZ name = CSTR("");
 			if (!String(name)) return false;
 			pos = start;
 			Bool geode = name.Equals(CSTR("osg::Geode"));

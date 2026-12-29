@@ -211,7 +211,7 @@ UnsafeArray<UTF8Char> Text::URLString::GetURLPathSvr(UnsafeArray<UTF8Char> sbuff
 	}
 }
 
-Text::CStringNN Text::URLString::GetURLPathQuery(Text::CStringNN url)
+Text::CStringNZ Text::URLString::GetURLPathQuery(Text::CStringNZ url)
 {
 	UIntOS i = url.IndexOf(UTF8STRC("://"));
 	if (i == INVALID_INDEX)
@@ -223,7 +223,7 @@ Text::CStringNN Text::URLString::GetURLPathQuery(Text::CStringNN url)
 	return url.Substring(i);
 }
 
-UnsafeArrayOpt<UTF8Char> Text::URLString::AppendURLPath(UnsafeArray<UTF8Char> sbuff, UnsafeArray<UTF8Char> sbuffEnd, Text::CStringNN path)
+UnsafeArrayOpt<UTF8Char> Text::URLString::AppendURLPath(UnsafeArray<UTF8Char> sbuff, UnsafeArray<UTF8Char> sbuffEnd, Text::CStringNZ path)
 {
 	UIntOS i = path.IndexOf(UTF8STRC("://"));
 	if (i != INVALID_INDEX)

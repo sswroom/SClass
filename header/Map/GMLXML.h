@@ -24,10 +24,10 @@ namespace Map
 			UInt32 srid;
 		};
 	public:
-		static Optional<Map::MapDrawLayer> ParseFeatureCollection(NN<Text::XMLReader> reader, Text::CStringNN fileName);
-		static Text::CStringNN GeometryType2GMLType(DB::ColDef::GeometryType geomType);
+		static Optional<Map::MapDrawLayer> ParseFeatureCollection(NN<Text::XMLReader> reader, Text::CStringNZ fileName);
+		static Text::CStringZ GeometryType2GMLType(DB::ColDef::GeometryType geomType);
 		static void AppendGeometry(NN<Text::StringBuilderUTF8> sb, NN<Math::Geometry::Vector2D> vec, SRSType srsType);
-		static Text::CStringNN GetSRSPrefix(SRSType srsType);
+		static Text::CStringZ GetSRSPrefix(SRSType srsType);
 	private:
 		static Optional<Math::Geometry::Vector2D> ParseGeometry(NN<Text::XMLReader> reader, NN<ParseEnv> env);
 	};

@@ -259,7 +259,7 @@ UI::EventState UI::GUIMapTreeView::EventKeyDown(UI::GUIControl::GUIKey key, Bool
 	return UI::EventState::StopEvent;
 }
 
-Text::CStringNN UI::GUIMapTreeView::GetObjectClass() const
+Text::CStringZ UI::GUIMapTreeView::GetObjectClass() const
 {
 	return CSTR("MapTreeView");
 }

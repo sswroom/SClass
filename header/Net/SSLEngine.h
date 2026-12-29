@@ -97,8 +97,8 @@ namespace Net
 		virtual Bool ServerSetRequireClientCert(ClientCertType cliCert) = 0;
 		virtual Bool ServerSetClientCA(Text::CStringZ clientCA) = 0;
 		virtual Bool ServerAddALPNSupport(Text::CStringZ proto) = 0;
-		Bool ServerSetCerts(Text::CStringZ certFile, Text::CStringZ keyFile, Text::CString caFile);
-		Bool ServerSetCerts(Text::CStringZ certFile, Text::CStringZ keyFile);
+		Bool ServerSetCerts(Text::CStringNZ certFile, Text::CStringNZ keyFile, Text::CString caFile);
+		Bool ServerSetCerts(Text::CStringNZ certFile, Text::CStringNZ keyFile);
 		void ServerInit(NN<Socket> s, ClientReadyHandler readyHdlr, AnyType userObj);
 
 		virtual Bool ClientSetCertASN1(NN<Crypto::Cert::X509Cert> certASN1, NN<Crypto::Cert::X509File> keyASN1) = 0;

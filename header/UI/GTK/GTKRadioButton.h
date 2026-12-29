@@ -15,7 +15,7 @@ namespace UI
 			static void SignalToggled(void *btn, gpointer data);
 			void ChangeSelected(Bool selVal);
 		public:
-			GTKRadioButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringNN initText, Bool selected);
+			GTKRadioButton(NN<GUICore> ui, NN<UI::GUIClientControl> parent, Text::CStringZ initText, Bool selected);
 			virtual ~GTKRadioButton();
 
 			virtual IntOS OnNotify(UInt32 code, IntOS lParam);

@@ -17,7 +17,7 @@ static void Put64(UInt8 *b, UIntOS &p, UInt64 v)
 	p += 8;
 }
 
-static void PutString(UInt8 *b, UIntOS &p, Text::CStringNN s)
+static void PutString(UInt8 *b, UIntOS &p, Text::CStringNZ s)
 {
 	Put64(b, p, s.leng);
 	MemCopyNO(&b[p], s.v.Ptr(), s.leng);
@@ -134,7 +134,7 @@ static Bool TestMetadataTypes()
 	IO::StmData::MemoryDataRef data(Data::ByteArrayR(b, p));
 	NN<AI::GGUFModel> model;
 	if (!AI::GGUFModel::Parse(data).SetTo(model)) return false;
-	Text::CStringNN metadata = model->GetMetadata();
+	Text::CStringZ metadata = model->GetMetadata();
 	Bool ok = metadata.IndexOf(CSTR("value (uint8): 255")) != INVALID_INDEX &&
 		metadata.IndexOf(CSTR("value (int8): -1")) != INVALID_INDEX &&
 		metadata.IndexOf(CSTR("value (uint16): 65535")) != INVALID_INDEX &&

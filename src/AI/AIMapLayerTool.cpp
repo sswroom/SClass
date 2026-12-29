@@ -25,7 +25,7 @@ void AI::AIMapLayerTool::AddLayer(NN<Map::MapDrawLayer> layer)
 	this->layers.Add(layer);
 }
 
-Text::CStringNN AI::AIMapLayerTool::GetName() const
+Text::CStringZ AI::AIMapLayerTool::GetName() const
 {
 	return CSTR("map_layer");
 }

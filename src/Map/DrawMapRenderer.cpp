@@ -87,7 +87,7 @@ Bool Map::DrawMapRenderer::LabelOverlapped(UnsafeArray<Math::RectAreaDbl> points
 	return false;
 }
 
-Bool Map::DrawMapRenderer::AddLabel(UnsafeArray<MapLabels> labels, UIntOS maxLabel, InOutParam<UIntOS> labelCnt, Text::CStringNN label, UIntOS nPoints, UnsafeArray<Math::Coord2DDbl> points, Int32 priority, Map::DrawLayerType recType, UIntOS fontStyle, Int32 flags, NN<Map::MapView> view, IntOS xOfst, IntOS yOfst, Map::MapEnv::FontType fontType)
+Bool Map::DrawMapRenderer::AddLabel(UnsafeArray<MapLabels> labels, UIntOS maxLabel, InOutParam<UIntOS> labelCnt, Text::CStringNZ label, UIntOS nPoints, UnsafeArray<Math::Coord2DDbl> points, Int32 priority, Map::DrawLayerType recType, UIntOS fontStyle, Int32 flags, NN<Map::MapView> view, IntOS xOfst, IntOS yOfst, Map::MapEnv::FontType fontType)
 {
 	Double size;
 	Double visibleSize;
@@ -2391,7 +2391,7 @@ void Map::DrawMapRenderer::DrawImageObjectQuad(NN<DrawEnv> denv, NN<Media::Stati
 	denv->img->DrawImageQuad(img, scnCoords, srcAlpha);
 }
 
-void Map::DrawMapRenderer::GetCharsSize(NN<DrawEnv> denv, OutParam<Math::Coord2DDbl> size, Text::CStringNN label, Map::MapEnv::FontType fontType, UIntOS fontStyle, Double scaleW, Double scaleH)
+void Map::DrawMapRenderer::GetCharsSize(NN<DrawEnv> denv, OutParam<Math::Coord2DDbl> size, Text::CStringNZ label, Map::MapEnv::FontType fontType, UIntOS fontStyle, Double scaleW, Double scaleH)
 {
 	Math::Size2DDbl szTmp;
 	UIntOS buffSize;
@@ -2470,7 +2470,7 @@ void Map::DrawMapRenderer::GetCharsSize(NN<DrawEnv> denv, OutParam<Math::Coord2D
 	size.Set(Math::Coord2DDbl(maxX - minX, maxY - minY));
 }
 
-void Map::DrawMapRenderer::DrawChars(NN<DrawEnv> denv, Text::CStringNN str1, Math::Coord2DDbl scnPos, Double scaleW, Double scaleH, Map::MapEnv::FontType fontType, UIntOS fontStyle, Bool isAlign)
+void Map::DrawMapRenderer::DrawChars(NN<DrawEnv> denv, Text::CStringNZ str1, Math::Coord2DDbl scnPos, Double scaleW, Double scaleH, Map::MapEnv::FontType fontType, UIntOS fontStyle, Bool isAlign)
 {
 	Math::Size2DDbl size;
 	UInt16 absH;
@@ -2677,7 +2677,7 @@ void Map::DrawMapRenderer::DrawChars(NN<DrawEnv> denv, Text::CStringNN str1, Mat
 	}
 }
 
-void Map::DrawMapRenderer::DrawCharsL(NN<Map::DrawMapRenderer::DrawEnv> denv, Text::CStringNN str1, UnsafeArray<Math::Coord2DDbl> mapPts, UnsafeArray<Math::Coord2DDbl> scnPts, UIntOS nPoints, UIntOS thisPt, Double scaleN, Double scaleD, Map::MapEnv::FontType fontType, UIntOS fontStyle, OutParam<Math::RectAreaDbl> realBounds)
+void Map::DrawMapRenderer::DrawCharsL(NN<Map::DrawMapRenderer::DrawEnv> denv, Text::CStringNZ str1, UnsafeArray<Math::Coord2DDbl> mapPts, UnsafeArray<Math::Coord2DDbl> scnPts, UIntOS nPoints, UIntOS thisPt, Double scaleN, Double scaleD, Map::MapEnv::FontType fontType, UIntOS fontStyle, OutParam<Math::RectAreaDbl> realBounds)
 {
 	UTF8Char sbuff[256];
 	str1.ConcatTo(sbuff);
@@ -3207,7 +3207,7 @@ void Map::DrawMapRenderer::DrawCharsL(NN<Map::DrawMapRenderer::DrawEnv> denv, Te
 	realBounds.Set(Math::RectAreaDbl(min, max));
 }
 
-void Map::DrawMapRenderer::DrawCharsLA(NN<DrawEnv> denv, Text::CStringNN str1, UnsafeArray<Math::Coord2DDbl> mapPts, UnsafeArray<Math::Coord2DDbl> scnPts, UIntOS nPoints, UIntOS thisPt, Double scaleN, Double scaleD, Map::MapEnv::FontType fontType, UIntOS fontStyle, OutParam<Math::RectAreaDbl> realBounds)
+void Map::DrawMapRenderer::DrawCharsLA(NN<DrawEnv> denv, Text::CStringNZ str1, UnsafeArray<Math::Coord2DDbl> mapPts, UnsafeArray<Math::Coord2DDbl> scnPts, UIntOS nPoints, UIntOS thisPt, Double scaleN, Double scaleD, Map::MapEnv::FontType fontType, UIntOS fontStyle, OutParam<Math::RectAreaDbl> realBounds)
 {
 	UTF8Char sbuff[256];
 	UIntOS lblSize = str1.leng;

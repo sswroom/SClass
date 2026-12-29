@@ -73,7 +73,7 @@ static Bool TestOutput()
 	return true;
 }
 
-static Bool TestDBOutput(Text::CStringNN path)
+static Bool TestDBOutput(Text::CStringZ path)
 {
 	DB::SQLiteFile db(CSTR(":memory:"));
 	CHECK(!db.IsError());
@@ -95,7 +95,7 @@ static Bool TestDBOutput(Text::CStringNN path)
 	ok = ok && session.GetDataText().SetTo(text) && text->Equals(expected.ToCString());
 	CHECK(session.GetAttachment(0).SetTo(attachment));
 	ok = ok && session.GetAttachmentCount() == 1;
-	Text::CStringNN relativePath = attachment->ToCString();
+	Text::CStringZ relativePath = attachment->ToCString();
 	UIntOS slash = relativePath.LastIndexOf('/');
 	CHECK(slash != INVALID_INDEX);
 	Text::StringBuilderUTF8 filePath;
@@ -112,7 +112,7 @@ static Bool TestDBOutput(Text::CStringNN path)
 	return ok && exists && deleted && removedDir;
 }
 
-static Bool TestMarkdownOutput(Text::CStringNN path)
+static Bool TestMarkdownOutput(Text::CStringNZ path)
 {
 	Text::StringBuilderUTF8 filePath;
 	filePath.Append(path);
@@ -142,7 +142,7 @@ static Bool TestMarkdownOutput(Text::CStringNN path)
 	return true;
 }
 
-static Bool HasResult(NN<AI::AISession> session, Text::CStringNN expected)
+static Bool HasResult(NN<AI::AISession> session, Text::CStringNZ expected)
 {
 	NN<Text::String> data;
 	if (!session->GetDataText().SetTo(data))
@@ -150,7 +150,7 @@ static Bool HasResult(NN<AI::AISession> session, Text::CStringNN expected)
 	return data->Equals(expected);
 }
 
-static Bool WriteLargeFile(Text::CStringNN path, UIntOS size)
+static Bool WriteLargeFile(Text::CStringNZ path, UIntOS size)
 {
 	IO::FileStream file(path, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (file.IsError())
@@ -166,7 +166,7 @@ static Bool WriteLargeFile(Text::CStringNN path, UIntOS size)
 	return !file.IsError();
 }
 
-static Bool TestAttachment(Text::CStringNN path)
+static Bool TestAttachment(Text::CStringZ path)
 {
 	AI::AISession session(CSTR("test"), CSTR(""));
 	AI::AIAttachmentTool tool;
@@ -281,10 +281,10 @@ static Bool TestAttachment(Text::CStringNN path)
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	AI::AISession unique(CSTR("test"), CSTR(""));
-	Text::CStringNN id = unique.GetSessionId();
+	Text::CStringZ id = unique.GetSessionId();
 	UTF8Char tempPath[512];
 	UnsafeArray<UTF8Char> tempEnd = IO::Path::GetTempFile(tempPath, id.v, id.leng);
-	Text::CStringNN dir = CSTRZP(tempPath, tempEnd);
+	Text::CStringZ dir = CSTRZP(tempPath, tempEnd);
 	if (!IO::Path::CreateDirectory(dir))
 		return 1;
 	Text::StringBuilderUTF8 imagePath;

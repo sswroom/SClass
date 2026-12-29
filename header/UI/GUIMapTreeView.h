@@ -40,7 +40,7 @@ namespace UI
 		virtual void EventDragItem(NN<TreeItem> dragItem, NN<TreeItem> dropItem, DropPosition position);
 		virtual void EventItemCheckedChg(NN<TreeItem> item, Bool checked);
 		virtual UI::EventState EventKeyDown(UI::GUIControl::GUIKey key, Bool ctrlDown);
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 
 		void SetDragHandler(TreeDragHandler dragHdlr, AnyType dragObj);
 		void SetEnv(NN<Map::MapEnv> env);

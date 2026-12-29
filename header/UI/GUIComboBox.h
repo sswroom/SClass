@@ -24,16 +24,16 @@ namespace UI
 		void EventSelectionChange();
 		void EventTextChanged();
 
-		virtual void SetText(Text::CStringNN text) = 0;
+		virtual void SetText(Text::CStringZ text) = 0;
 		virtual UnsafeArrayOpt<UTF8Char> GetText(UnsafeArray<UTF8Char> buff) = 0;
 		virtual Bool GetText(NN<Text::StringBuilderUTF8> sb) = 0;
 
 		virtual void BeginUpdate() = 0;
 		virtual void EndUpdate() = 0;
 		virtual UIntOS AddItem(NN<Text::String> itemText, AnyType itemObj) = 0;
-		virtual UIntOS AddItem(Text::CStringNN itemText, AnyType itemObj) = 0;
+		virtual UIntOS AddItem(Text::CStringZ itemText, AnyType itemObj) = 0;
 		virtual UIntOS InsertItem(UIntOS index, NN<Text::String> itemText, AnyType itemObj) = 0;
-		virtual UIntOS InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj) = 0;
+		virtual UIntOS InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj) = 0;
 		virtual AnyType RemoveItem(UIntOS index) = 0;
 		virtual void ClearItems() = 0;
 		virtual UIntOS GetCount() = 0;
@@ -44,7 +44,7 @@ namespace UI
 
 		UnsafeArrayOpt<UTF8Char> GetSelectedItemText(UnsafeArray<UTF8Char> buff);
 		UnsafeArrayOpt<UTF8Char> GetItemText(UnsafeArray<UTF8Char> buff, UIntOS index);
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 
 		virtual Math::Size2DDbl GetSize() = 0;
 		virtual void SetArea(Double left, Double top, Double right, Double bottom, Bool updateScn) = 0;

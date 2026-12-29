@@ -265,7 +265,7 @@ UIntOS Text::TextBinEnc::ASCII85Enc::DecodeBin(Text::CStringNZ str, UnsafeArray<
 	return (UIntOS)(destBuff - dataBuff);
 }
 
-Text::CStringNN Text::TextBinEnc::ASCII85Enc::GetName() const
+Text::CStringZ Text::TextBinEnc::ASCII85Enc::GetName() const
 {
 	return CSTR("ASCII85");
 }

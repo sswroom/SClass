@@ -229,7 +229,7 @@ UInt32 __stdcall Map::WebImageLayer::LoadThread(AnyType userObj)
 	return 0;
 }
 
-Map::WebImageLayer::WebImageLayer(NN<Net::WebBrowser> browser, NN<Parser::ParserList> parsers, Text::CStringNN sourceName, NN<Math::CSys::CoordinateSystem> csys, Text::CString layerName) : Map::MapDrawLayer(sourceName, 0, layerName, csys)
+Map::WebImageLayer::WebImageLayer(NN<Net::WebBrowser> browser, NN<Parser::ParserList> parsers, Text::CStringNZ sourceName, NN<Math::CSys::CoordinateSystem> csys, Text::CString layerName) : Map::MapDrawLayer(sourceName, 0, layerName, csys)
 {
 	this->browser = browser;
 	this->parsers = parsers;
@@ -649,7 +649,7 @@ void Map::WebImageLayer::RemoveUpdatedHandler(UpdatedHandler hdlr, AnyType obj)
 	}
 }
 
-void Map::WebImageLayer::AddImage(Text::CString name, Text::CStringNN url, Int32 zIndex, Double x1, Double y1, Double x2, Double y2, Double sizeX, Double sizeY, Bool isScreen, Int64 timeStartTS, Int64 timeEndTS, Double alpha, Bool hasAltitude, Double altitude)
+void Map::WebImageLayer::AddImage(Text::CString name, Text::CStringNZ url, Int32 zIndex, Double x1, Double y1, Double x2, Double y2, Double sizeX, Double sizeY, Bool isScreen, Int64 timeStartTS, Int64 timeEndTS, Double alpha, Bool hasAltitude, Double altitude)
 {
 	NN<ImageStat> stat;
 	NEW_CLASSNN(stat, ImageStat());

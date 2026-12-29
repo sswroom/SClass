@@ -56,7 +56,7 @@ UnsafeArrayOpt<UTF8Char> Net::WebBrowser::GetLocalFileName(UnsafeArray<UTF8Char>
 	}
 }
 
-Net::WebBrowser::WebBrowser(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN cacheDir) : queue(clif, ssl)
+Net::WebBrowser::WebBrowser(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ cacheDir) : queue(clif, ssl)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -82,7 +82,7 @@ Optional<IO::StreamData> Net::WebBrowser::GetData(Text::CStringZ url, Bool force
 		NEW_CLASSNN(fd, IO::StmData::FileData(url, false));
 		if (contentType.SetTo(nncontentType))
 		{
-			Text::CStringNN mime = Net::MIME::GetMIMEFromFileName(url.v, url.leng);
+			Text::CStringZ mime = Net::MIME::GetMIMEFromFileName(url.v, url.leng);
 			Text::StrConcatC(nncontentType, mime.v, mime.leng);
 		}
 		return fd;
@@ -97,7 +97,7 @@ Optional<IO::StreamData> Net::WebBrowser::GetData(Text::CStringZ url, Bool force
 		NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(sbuff, sptr), false));
 		if (contentType.SetTo(nncontentType))
 		{
-			Text::CStringNN mime = Net::MIME::GetMIMEFromFileName(url.v, url.leng);
+			Text::CStringZ mime = Net::MIME::GetMIMEFromFileName(url.v, url.leng);
 			Text::StrConcatC(nncontentType, mime.v, mime.leng);
 		}
 		return fd;

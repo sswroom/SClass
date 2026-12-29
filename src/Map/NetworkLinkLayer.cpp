@@ -188,7 +188,7 @@ void Map::NetworkLinkLayer::LoadLink(NN<LinkInfo> link)
 	}
 }
 
-Map::NetworkLinkLayer::NetworkLinkLayer(Text::CStringNN fileName, NN<Parser::ParserList> parsers, NN<Net::WebBrowser> browser, Text::CString layerName) : Map::MapDrawLayer(fileName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
+Map::NetworkLinkLayer::NetworkLinkLayer(Text::CStringNZ fileName, NN<Parser::ParserList> parsers, NN<Net::WebBrowser> browser, Text::CString layerName) : Map::MapDrawLayer(fileName, 0, layerName, Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	this->parsers = parsers;
 	this->browser = browser;
@@ -817,7 +817,7 @@ void Map::NetworkLinkLayer::RemoveUpdatedHandler(UpdatedHandler hdlr, AnyType ob
 	}
 }
 
-UIntOS Map::NetworkLinkLayer::AddLink(Text::CString name, Text::CStringNN url, Text::CString viewFormat, RefreshMode mode, Int32 seconds)
+UIntOS Map::NetworkLinkLayer::AddLink(Text::CString name, Text::CStringNZ url, Text::CString viewFormat, RefreshMode mode, Int32 seconds)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(this->GetSourceNameObj());

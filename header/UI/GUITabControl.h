@@ -18,18 +18,18 @@ namespace UI
 		GUITabControl(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUITabControl();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		void *GetTabPageFont();
 		void HandleSelChanged(UIEvent hdlr, AnyType userObj);
 		void EventSelChange();
 
 		virtual NN<GUITabPage> AddTabPage(NN<Text::String> itemText) = 0;
-		virtual NN<GUITabPage> AddTabPage(Text::CStringNN itemText) = 0;
+		virtual NN<GUITabPage> AddTabPage(Text::CStringZ itemText) = 0;
 		virtual void SetSelectedIndex(UIntOS index) = 0;
 		virtual void SetSelectedPage(NN<GUITabPage> page) = 0;
 		virtual UIntOS GetSelectedIndex() = 0;
 		virtual Optional<GUITabPage> GetSelectedPage() = 0;
-		virtual void SetTabPageName(UIntOS index, Text::CStringNN name) = 0;
+		virtual void SetTabPageName(UIntOS index, Text::CStringZ name) = 0;
 		virtual UnsafeArrayOpt<UTF8Char> GetTabPageName(UIntOS index, UnsafeArray<UTF8Char> buff) = 0;
 		virtual Math::RectArea<IntOS> GetTabPageRect() = 0;
 

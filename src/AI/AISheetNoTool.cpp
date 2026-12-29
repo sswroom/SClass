@@ -4,7 +4,7 @@
 #include "Map/MapLayerCollection.h"
 #include "Text/JSONBuilder.h"
 
-Bool AI::AISheetNoTool::ParseSheetNo(Text::CStringNN name, UInt32 maxNumber, OutParam<UInt32> key)
+Bool AI::AISheetNoTool::ParseSheetNo(Text::CStringNZ name, UInt32 maxNumber, OutParam<UInt32> key)
 {
 	UIntOS i = 0;
 	UInt32 nn = 0;
@@ -136,7 +136,7 @@ AI::AISheetNoTool::~AISheetNoTool()
 	}
 }
 
-Text::CStringNN AI::AISheetNoTool::GetName() const
+Text::CStringZ AI::AISheetNoTool::GetName() const
 {
 	return CSTR("sheet_no");
 }

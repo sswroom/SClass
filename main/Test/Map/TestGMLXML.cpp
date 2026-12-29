@@ -8,7 +8,7 @@
 class GMLXMLTest
 {
 private:
-	static Bool Check(Text::CStringNN xml, Map::DrawLayerType type, Bool checkRings)
+	static Bool Check(Text::CStringNZ xml, Map::DrawLayerType type, Bool checkRings)
 	{
 		IO::MemoryStream stream;
 		stream.Write(Data::ByteArrayR(xml.v, xml.leng));
@@ -57,7 +57,7 @@ private:
 
 	static Bool CheckEmptyBeforeGeometry()
 	{
-		Text::CStringNN xml = CSTR(
+		Text::CStringZ xml = CSTR(
 			"<gml:FeatureCollection><gml:featureMember><fme:item>"
 			"<fme:first/><fme:last/>"
 			"<gml:pointProperty><gml:Point srsDimension=\"2\"><gml:pos>1 2</gml:pos></gml:Point></gml:pointProperty>"

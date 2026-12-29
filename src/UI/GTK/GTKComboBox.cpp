@@ -54,7 +54,7 @@ UI::GTK::GTKComboBox::~GTKComboBox()
 {
 }
 
-void UI::GTK::GTKComboBox::SetText(Text::CStringNN text)
+void UI::GTK::GTKComboBox::SetText(Text::CStringZ text)
 {
 	if (this->allowEdit)
 	{
@@ -133,7 +133,7 @@ UIntOS UI::GTK::GTKComboBox::AddItem(NN<Text::String> itemText, AnyType itemObj)
 	return cnt;
 }
 
-UIntOS UI::GTK::GTKComboBox::AddItem(Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::GTK::GTKComboBox::AddItem(Text::CStringZ itemText, AnyType itemObj)
 {
 	UIntOS cnt = this->itemTexts.GetCount();
 	this->itemTexts.Add(Text::String::New(itemText));
@@ -166,7 +166,7 @@ UIntOS UI::GTK::GTKComboBox::InsertItem(UIntOS index, NN<Text::String> itemText,
 	return index;
 }
 
-UIntOS UI::GTK::GTKComboBox::InsertItem(UIntOS index, Text::CStringNN itemText, AnyType itemObj)
+UIntOS UI::GTK::GTKComboBox::InsertItem(UIntOS index, Text::CStringZ itemText, AnyType itemObj)
 {
 	UIntOS cnt = this->itemTexts.GetCount();
 	if (index >= cnt)

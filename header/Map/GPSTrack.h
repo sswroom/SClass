@@ -85,7 +85,7 @@ namespace Map
 
 	public:
 		GPSTrack(NN<Text::String> sourceName, Bool hasAltitude, UInt32 codePage, Optional<Text::String> layerName);
-		GPSTrack(Text::CStringNN sourceName, Bool hasAltitude, UInt32 codePage, Text::CString layerName);
+		GPSTrack(Text::CStringNZ sourceName, Bool hasAltitude, UInt32 codePage, Text::CString layerName);
 		virtual ~GPSTrack();
 
 		virtual DrawLayerType GetLayerType() const;
@@ -165,7 +165,7 @@ namespace Map
 		GPSDataReader(NN<Map::GPSTrack> gps);
 		virtual ~GPSDataReader();
 
-		virtual Text::CStringNN GetClassName() const;
+		virtual Text::CStringZ GetClassName() const;
 		virtual Bool ReadNext();
 		virtual UIntOS ColCount();
 		virtual IntOS GetRowChanged();

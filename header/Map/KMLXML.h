@@ -29,11 +29,11 @@ namespace Map
 			Optional<Media::SharedImage> img;
 		};
 	public:
-		static Optional<Map::MapDrawLayer> ParseKMLRoot(NN<Text::XMLReader> reader, Text::CStringNN fileName, Optional<Parser::ParserList> parsers, Optional<Net::WebBrowser> browser, Optional<IO::PackageFile> pkgFile);
+		static Optional<Map::MapDrawLayer> ParseKMLRoot(NN<Text::XMLReader> reader, Text::CStringNZ fileName, Optional<Parser::ParserList> parsers, Optional<Net::WebBrowser> browser, Optional<IO::PackageFile> pkgFile);
 	private:
-		static Optional<Map::MapDrawLayer> ParseKMLContainer(NN<Text::XMLReader> reader, NN<Data::ICaseStringMapNN<KMLStyle>> styles, Text::CStringNN sourceName, Optional<Parser::ParserList> parsers, Optional<Net::WebBrowser> browser, Optional<IO::PackageFile> basePF, Bool rootKml);
+		static Optional<Map::MapDrawLayer> ParseKMLContainer(NN<Text::XMLReader> reader, NN<Data::ICaseStringMapNN<KMLStyle>> styles, Text::CStringNZ sourceName, Optional<Parser::ParserList> parsers, Optional<Net::WebBrowser> browser, Optional<IO::PackageFile> basePF, Bool rootKml);
 		static void ParseKMLPlacemarkTrack(NN<Text::XMLReader> reader, NN<Map::GPSTrack> lyr, NN<Data::StringMapNN<KMLStyle>> styles);
-		static Optional<Map::MapDrawLayer> ParseKMLPlacemarkLyr(NN<Text::XMLReader> reader, NN<Data::StringMapNN<KMLStyle>> styles, Text::CStringNN sourceName, Optional<Parser::ParserList> parsers, Optional<Net::WebBrowser> browser, Optional<IO::PackageFile> basePF);
+		static Optional<Map::MapDrawLayer> ParseKMLPlacemarkLyr(NN<Text::XMLReader> reader, NN<Data::StringMapNN<KMLStyle>> styles, Text::CStringNZ sourceName, Optional<Parser::ParserList> parsers, Optional<Net::WebBrowser> browser, Optional<IO::PackageFile> basePF);
 		static Optional<Math::Geometry::Vector2D> ParseKMLVector(NN<Text::XMLReader> reader, NN<Data::ArrayListStringNN> colNames, NN<Data::ArrayListStringNN> colValues, NN<Data::ArrayListT<Map::VectorLayer::ColInfo>> colInfos);
 		static void ParseCoordinates(NN<Text::XMLReader> reader, NN<Data::ArrayListA<Math::Coord2DDbl>> coordList, NN<Data::ArrayListNative<Double>> altList);
 	};

@@ -29,7 +29,7 @@ void __stdcall IO::SystemInfoLog::FreeDriverInfo(NN<DriverInfo> driverInfo)
 	MemFreeNN(driverInfo);
 }
 
-IO::SystemInfoLog::SystemInfoLog(Text::CStringNN sourceName) : IO::ParsedObject(sourceName)
+IO::SystemInfoLog::SystemInfoLog(Text::CStringNZ sourceName) : IO::ParsedObject(sourceName)
 {
 	this->osName = nullptr;
 	this->osVer = nullptr;

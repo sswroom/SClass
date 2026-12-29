@@ -60,7 +60,7 @@ namespace
 		GLTFAccessor(NN<Data::ByteBuffer> buffer) : buffer(buffer), offset(0), stride(0), count(0), component(0), normalized(false) {}
 	};
 
-	static Bool GLTFUInt(NN<Text::JSONObject> obj, Text::CStringNN key, UIntOS defaultVal, OutParam<UIntOS> result)
+	static Bool GLTFUInt(NN<Text::JSONObject> obj, Text::CStringNZ key, UIntOS defaultVal, OutParam<UIntOS> result)
 	{
 		NN<Text::JSONBase> value;
 		Int64 n;
@@ -80,7 +80,7 @@ namespace
 		UIntOS comma = uri->IndexOf(',');
 		if (!uri->StartsWith(UTF8STRC("data:")) || comma == INVALID_INDEX || comma < 7 ||
 			!Text::StrEqualsC(&uri->v[comma - 7], 7, UTF8STRC(";base64"))) return nullptr;
-		Text::CStringNN encoded(&uri->v[comma + 1], uri->leng - comma - 1);
+		Text::CStringNZ encoded(&uri->v[comma + 1], uri->leng - comma - 1);
 		if (encoded.leng % 4 != 0 || encoded.leng > 715827884) return nullptr;
 		UIntOS padding = 0;
 		if (encoded.leng && encoded.v[encoded.leng - 1] == '=') padding++;
@@ -102,7 +102,7 @@ namespace
 		return result;
 	}
 
-	static Bool GLTFNumberArray(NN<Text::JSONObject> obj, Text::CStringNN key, UnsafeArray<Double> values, UIntOS count)
+	static Bool GLTFNumberArray(NN<Text::JSONObject> obj, Text::CStringNZ key, UnsafeArray<Double> values, UIntOS count)
 	{
 		NN<Text::JSONBase> value;
 		if (!obj->GetObjectValue(key).SetTo(value)) return true;
@@ -130,7 +130,7 @@ namespace
 		Data::ArrayListNative<UIntOS> activeNodes;
 		Data::ArrayListNative<UIntOS> visitedNodes;
 
-		Optional<Text::JSONObject> GetObject(Text::CStringNN arrayName, UIntOS index)
+		Optional<Text::JSONObject> GetObject(Text::CStringNZ arrayName, UIntOS index)
 		{
 			NN<Text::JSONArray> array;
 			if (!this->root->GetObjectArray(arrayName).SetTo(array) || index >= array->GetArrayLength()) return nullptr;
@@ -165,7 +165,7 @@ namespace
 					(decoded.Arr()[i] == '.' && (i == 0 || decoded.Arr()[i - 1] == '/' || decoded.Arr()[i - 1] == '\\') &&
 					(i + 1 == len || decoded.Arr()[i + 1] == '/' || decoded.Arr()[i + 1] == '\\' ||
 					(decoded.Arr()[i + 1] == '.' && (i + 2 == len || decoded.Arr()[i + 2] == '/' || decoded.Arr()[i + 2] == '\\'))))) return nullptr;
-			return pkg->GetItemStmDataPathNew(Text::CStringNN(decoded.Arr(), len));
+			return pkg->GetItemStmDataPathNew(Text::CStringNZ(decoded.Arr(), len));
 		}
 
 		Bool LoadBuffers()
@@ -214,7 +214,7 @@ namespace
 			return true;
 		}
 
-		Bool GetAccessor(UIntOS index, Text::CStringNN type, UIntOS components, GLTFAccessor &out)
+		Bool GetAccessor(UIntOS index, Text::CStringNZ type, UIntOS components, GLTFAccessor &out)
 		{
 			NN<Text::JSONObject> acc;
 			NN<Text::JSONObject> view;
@@ -273,7 +273,7 @@ namespace
 			return true;
 		}
 
-		Bool GetDecodedAccessor(UIntOS index, Text::CStringNN type, UIntOS components, NN<Data::ByteBuffer> buffer, GLTFAccessor &out)
+		Bool GetDecodedAccessor(UIntOS index, Text::CStringNZ type, UIntOS components, NN<Data::ByteBuffer> buffer, GLTFAccessor &out)
 		{
 			NN<Text::JSONObject> acc;
 			NN<Text::String> accType;
@@ -419,7 +419,7 @@ namespace
 					status = image.NotNull() ? Math::Model3D::TextureStatus::Loaded : Math::Model3D::TextureStatus::DecodeFailed;
 				}
 			}
-			Text::CStringNN name = hasURI && !uri->StartsWith(UTF8STRC("data:")) ? uri->ToCString() : CSTR("embedded image");
+			Text::CStringZ name = hasURI && !uri->StartsWith(UTF8STRC("data:")) ? uri->ToCString() : CSTR("embedded image");
 			result = this->model->AddTexture(name, image, status, repeatU, repeatV);
 			this->textureIndices.SetItem(textureIndex, result);
 			return result;
@@ -723,7 +723,7 @@ Optional<IO::ParsedObject> Parser::FileParser::GLTFParser::ParseFileHdr(NN<IO::S
 		{
 			UIntOS dirLength = sep;
 			if (sep == 0 || (sep == 2 && fullName->v[1] == ':')) dirLength++;
-			NEW_CLASSOPT(dirPkg, IO::DirectoryPackage(Text::CStringNN(fullName->v, dirLength)));
+			NEW_CLASSOPT(dirPkg, IO::DirectoryPackage(Text::CStringNZ(fullName->v, dirLength)));
 			pkgFile = dirPkg;
 		}
 	}

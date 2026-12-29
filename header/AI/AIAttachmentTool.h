@@ -11,7 +11,7 @@ namespace AI
 	public:
 		AIAttachmentTool();
 		virtual ~AIAttachmentTool();
-		virtual Text::CStringNN GetName() const;
+		virtual Text::CStringZ GetName() const;
 		virtual void GetDescription(NN<Text::StringBuilderUTF8> sb) const;
 		virtual void GetParameters(NN<Net::OpenAIToolParameters> parameters) const;
 		virtual void SetMaxToolSize(UIntOS maxToolSize);

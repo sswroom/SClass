@@ -161,7 +161,7 @@ IO::ZIPBuilder::~ZIPBuilder()
 	}
 }
 
-Bool IO::ZIPBuilder::AddFile(Text::CStringNN fileName, UnsafeArray<const UInt8> fileContent, UIntOS fileSize, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
+Bool IO::ZIPBuilder::AddFile(Text::CStringNZ fileName, UnsafeArray<const UInt8> fileContent, UIntOS fileSize, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
 {
 	UInt8 hdrBuff[512];
 	UIntOS hdrLen;
@@ -293,7 +293,7 @@ Bool IO::ZIPBuilder::AddFile(Text::CStringNN fileName, UnsafeArray<const UInt8> 
 	return succ;
 }
 
-Bool IO::ZIPBuilder::AddFile(Text::CStringNN fileName, NN<IO::SeekableStream> stm, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
+Bool IO::ZIPBuilder::AddFile(Text::CStringNZ fileName, NN<IO::SeekableStream> stm, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
 {
 	UInt8 hdrBuff[512];
 	UIntOS hdrLen;
@@ -446,7 +446,7 @@ Bool IO::ZIPBuilder::AddFile(Text::CStringNN fileName, NN<IO::SeekableStream> st
 	return succ;
 }
 
-Bool IO::ZIPBuilder::AddDir(Text::CStringNN dirName, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, UInt32 unixAttr)
+Bool IO::ZIPBuilder::AddDir(Text::CStringNZ dirName, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, UInt32 unixAttr)
 {
 	if (!dirName.EndsWith('/'))
 		return false;
@@ -513,7 +513,7 @@ Bool IO::ZIPBuilder::AddDir(Text::CStringNN dirName, Data::Timestamp lastModTime
 	return writeSize == hdrLen;
 }
 
-Bool IO::ZIPBuilder::AddDeflate(Text::CStringNN fileName, Data::ByteArrayR buff, UInt64 decSize, UInt32 crcVal, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, UInt32 unixAttr)
+Bool IO::ZIPBuilder::AddDeflate(Text::CStringNZ fileName, Data::ByteArrayR buff, UInt64 decSize, UInt32 crcVal, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, UInt32 unixAttr)
 {
 	UInt8 hdrBuff[512];
 	UIntOS hdrLen;

@@ -34,14 +34,14 @@ public:
 	TestOBJParserList() : Parser::ParserList() {}
 };
 
-static Optional<Math::Model3D> Parse(NN<Parser::FileParser::OBJParser> parser, Text::CStringNN text, Optional<IO::PackageFile> package)
+static Optional<Math::Model3D> Parse(NN<Parser::FileParser::OBJParser> parser, Text::CStringNZ text, Optional<IO::PackageFile> package)
 {
 	IO::StmData::MemoryDataRef fd(text.v, text.leng);
 	fd.SetFullName(CSTR("test.OBJ"));
 	return Optional<Math::Model3D>::ConvertFrom(parser->ParseFileHdr(fd, package, IO::ParserType::Model3D, Data::ByteArrayR(text.v, text.leng)));
 }
 
-static Bool Rejected(Text::CStringNN tail)
+static Bool Rejected(Text::CStringNZ tail)
 {
 	Parser::FileParser::OBJParser parser;
 	Text::StringBuilderUTF8 text;

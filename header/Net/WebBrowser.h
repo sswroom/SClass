@@ -21,7 +21,7 @@ namespace Net
 
 		UnsafeArrayOpt<UTF8Char> GetLocalFileName(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen);
 	public:
-		WebBrowser(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN cacheDir);
+		WebBrowser(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ cacheDir);
 		~WebBrowser();
 
 		Optional<IO::StreamData> GetData(Text::CStringZ url, Bool forceReload, UnsafeArrayOpt<UTF8Char> contentType);

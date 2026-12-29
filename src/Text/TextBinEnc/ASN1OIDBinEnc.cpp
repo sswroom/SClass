@@ -28,7 +28,7 @@ UIntOS Text::TextBinEnc::ASN1OIDBinEnc::DecodeBin(Text::CStringNZ str, UnsafeArr
 	return Net::ASN1Util::OIDText2PDU(str, dataBuff);
 }
 
-Text::CStringNN Text::TextBinEnc::ASN1OIDBinEnc::GetName() const
+Text::CStringZ Text::TextBinEnc::ASN1OIDBinEnc::GetName() const
 {
 	return CSTR("SNMP OID");
 }

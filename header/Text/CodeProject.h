@@ -62,7 +62,7 @@ namespace Text
 	private:
 		Data::ArrayListNN<CodeProjectCfg> cfgList;
 	public:
-		CodeProject(Text::CStringNN name);
+		CodeProject(Text::CStringNZ name);
 		virtual ~CodeProject();
 
 		void AddConfig(NN<Text::CodeProjectCfg> cfg);

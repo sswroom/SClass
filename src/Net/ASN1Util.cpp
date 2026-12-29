@@ -279,7 +279,7 @@ Bool Net::ASN1Util::PDUToString(UnsafeArray<const UInt8> pdu, UnsafeArray<const 
 		}
 
 		Text::CString name;
-		Text::CStringNN nnname;
+		Text::CStringZ nnname;
 		NN<ASN1Names> nnnames;
 		if (!names.SetTo(nnnames))
 			name = nullptr;
@@ -1091,7 +1091,7 @@ void Net::ASN1Util::PDUAnalyse(NN<IO::FileAnalyse::FrameDetail> frame, Data::Byt
 		}
 		if (pduOfst + len > pduEndOfst)
 			return;
-		Text::CStringNN itemName;
+		Text::CStringZ itemName;
 		NN<ASN1Names> nnnames;
 		if (names.SetTo(nnnames))
 			itemName = nnnames->ReadName((Net::ASN1Util::ItemType)itemType, len, &buff[pduOfst]);
@@ -1524,7 +1524,7 @@ void Net::ASN1Util::UTCTimeToString(Data::ByteArrayR data, NN<Text::StringBuilde
 	}
 }
 
-Text::CStringNN Net::ASN1Util::ItemTypeGetName(UInt8 itemType)
+Text::CStringZ Net::ASN1Util::ItemTypeGetName(UInt8 itemType)
 {
 	switch (itemType)
 	{

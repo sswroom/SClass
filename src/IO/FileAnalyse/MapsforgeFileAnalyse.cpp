@@ -309,7 +309,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 	switch (pack->packType)
 	{
 	case PackType::FileHeader:
-		frame->AddField(0, 20, CSTR("Magic byte"), Text::CStringNN(packBuff, 20));
+		frame->AddField(0, 20, CSTR("Magic byte"), Text::CStringNZ(packBuff, 20));
 		frame->AddUInt(20, 4, CSTR("Header size"), ReadMUInt32(&packBuff[20]));
 		frame->AddUInt(24, 4, CSTR("File version"), ReadMUInt32(&packBuff[24]));
 		frame->AddUInt64(28, CSTR("File size"), ReadMUInt64(&packBuff[28]));
@@ -322,7 +322,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 		frame->AddUInt(60, 2, CSTR("Tile size"), ReadMUInt16(&packBuff[60]));
 		ofst = 62;
 		nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-		frame->AddField(ofst, nextOfst + v - ofst, CSTR("Projection"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+		frame->AddField(ofst, nextOfst + v - ofst, CSTR("Projection"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 		ofst = nextOfst + (UIntOS)v;
 		flags = packBuff[ofst];
 		frame->AddBit(ofst, CSTR("existence of debug information"), flags, 7);
@@ -348,19 +348,19 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 		if (flags & 0x10)
 		{
 			nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Language(s) preference"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Language(s) preference"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 			ofst = nextOfst + (UIntOS)v;
 		}
 		if (flags & 0x8)
 		{
 			nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Comment"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Comment"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 			ofst = nextOfst + (UIntOS)v;
 		}
 		if (flags & 0x4)
 		{
 			nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Created by"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Created by"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 			ofst = nextOfst + (UIntOS)v;
 		}
 		cnt = ReadMUInt16(&packBuff[ofst]);
@@ -372,7 +372,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 			nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
 			sptr = Text::StrUIntOS(sbuff, i);
 			frame->AddField(ofst, nextOfst + v - ofst, CSTR("POI tag ID"), CSTRZP(sbuff, sptr));
-			frame->AddField(ofst, nextOfst + v - ofst, CSTR("POI tag"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+			frame->AddField(ofst, nextOfst + v - ofst, CSTR("POI tag"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 			ofst = nextOfst + (UIntOS)v;
 			i++;
 		}
@@ -386,7 +386,7 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 			nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
 			sptr = Text::StrUIntOS(sbuff, i);
 			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Way tag ID"), CSTRZP(sbuff, sptr));
-			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Way tag"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+			frame->AddField(ofst, nextOfst + v - ofst, CSTR("Way tag"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 			ofst = nextOfst + (UIntOS)v;
 			i++;
 		}
@@ -513,13 +513,13 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 					if (flags & 0x80)
 					{
 						nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-						frame->AddField(ofst, nextOfst + v - ofst, CSTR("Name"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+						frame->AddField(ofst, nextOfst + v - ofst, CSTR("Name"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 						ofst = nextOfst + (UIntOS)v;
 					}
 					if (flags & 0x40)
 					{
 						nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-						frame->AddField(ofst, nextOfst + v - ofst, CSTR("House number"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+						frame->AddField(ofst, nextOfst + v - ofst, CSTR("House number"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 						ofst = nextOfst + (UIntOS)v;
 					}
 					if (flags & 0x20)
@@ -574,19 +574,19 @@ Optional<IO::FileAnalyse::FrameDetail> IO::FileAnalyse::MapsforgeFileAnalyse::Ge
 					if (wayFlags & 0x80)
 					{
 						nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-						frame->AddField(ofst, nextOfst + v - ofst, CSTR("Name"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+						frame->AddField(ofst, nextOfst + v - ofst, CSTR("Name"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 						ofst = nextOfst + (UIntOS)v;
 					}
 					if (wayFlags & 0x40)
 					{
 						nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-						frame->AddField(ofst, nextOfst + v - ofst, CSTR("House number"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+						frame->AddField(ofst, nextOfst + v - ofst, CSTR("House number"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 						ofst = nextOfst + (UIntOS)v;
 					}
 					if (wayFlags & 0x20)
 					{
 						nextOfst = Map::MapsforgeUtil::ReadVBEU(packBuff, ofst, v);
-						frame->AddField(ofst, nextOfst + v - ofst, CSTR("Reference"), Text::CStringNN(&packBuff[nextOfst], (UIntOS)v));
+						frame->AddField(ofst, nextOfst + v - ofst, CSTR("Reference"), Text::CStringNZ(&packBuff[nextOfst], (UIntOS)v));
 						ofst = nextOfst + (UIntOS)v;
 					}
 					if (wayFlags & 0x10)

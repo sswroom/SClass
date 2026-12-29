@@ -11,7 +11,7 @@ namespace Text
 		NN<Text::String> fileName;
 	public:
 		VSFile(NN<Text::String> fileName);
-		VSFile(Text::CStringNN fileName);
+		VSFile(Text::CStringNZ fileName);
 		virtual ~VSFile();
 
 		virtual NN<Text::String> GetFileName() const;
@@ -30,10 +30,10 @@ namespace Text
 		Data::ArrayListNN<CodeObject> childList;
 	public:
 		VSContainer(NN<Text::String> contName);
-		VSContainer(Text::CStringNN contName);
+		VSContainer(Text::CStringNZ contName);
 		virtual ~VSContainer();
 
-		virtual void SetContainerName(Text::CStringNN contName);
+		virtual void SetContainerName(Text::CStringNZ contName);
 		virtual NN<Text::String> GetContainerName() const;
 
 		virtual UIntOS GetChildCount() const;
@@ -62,12 +62,12 @@ namespace Text
 		NN<Text::String> projName;
 		Data::ArrayListNN<CodeObject> childList;
 	public:
-		VSProject(Text::CStringNN name, VisualStudioVersion ver);
+		VSProject(Text::CStringNZ name, VisualStudioVersion ver);
 		virtual ~VSProject();
 
 		virtual ProjectType GetProjectType() const;
 		virtual void SetProjectName(NN<Text::String> projName);
-		virtual void SetProjectName(Text::CStringNN projName);
+		virtual void SetProjectName(Text::CStringNZ projName);
 		virtual NN<Text::String> GetContainerName() const;
 
 		virtual UIntOS GetChildCount() const;

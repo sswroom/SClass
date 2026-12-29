@@ -24,7 +24,7 @@ Bool AI::AIReadMDTool::IsMarkdownFileName(UnsafeArray<const UTF8Char> fileName, 
 		Text::StrIndexOfCharC(fileName, fileNameLen, ':') == INVALID_INDEX;
 }
 
-AI::AIReadMDTool::AIReadMDTool(Text::CStringNN directory) : directory(Text::String::New(directory))
+AI::AIReadMDTool::AIReadMDTool(Text::CStringNZ directory) : directory(Text::String::New(directory))
 {
 	this->maxToolSize = 8192;
 }
@@ -34,7 +34,7 @@ AI::AIReadMDTool::~AIReadMDTool()
 	this->directory->Release();
 }
 
-Text::CStringNN AI::AIReadMDTool::GetName() const
+Text::CStringZ AI::AIReadMDTool::GetName() const
 {
 	return CSTR("read_markdown");
 }

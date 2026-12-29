@@ -122,8 +122,8 @@ Int32 Test0()
 
 Int32 Test1()
 {
-	Text::CStringNN srcFile = CSTR("/home/sswroom/Progs/Temp/20230302 ArcGIS CSys/pcs.html");
-	Text::CStringNN destFile = CSTR("/home/sswroom/Progs/Temp/20230302 ArcGIS CSys//pcs.txt");
+	Text::CStringZ srcFile = CSTR("/home/sswroom/Progs/Temp/20230302 ArcGIS CSys/pcs.html");
+	Text::CStringZ destFile = CSTR("/home/sswroom/Progs/Temp/20230302 ArcGIS CSys//pcs.txt");
 	Text::EncodingFactory encFact;
 
 	IO::ConsoleWriter console;

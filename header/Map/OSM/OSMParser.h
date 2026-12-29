@@ -12,8 +12,8 @@ namespace Map
 		class OSMParser
 		{
 		public:
-			static NN<Map::MapDrawLayer> ParseLayerNode(NN<Text::XMLReader> reader, Text::CStringNN fileName);
-			static NN<Map::OSM::OSMData> ParseOSMNode(NN<Text::XMLReader> reader, Text::CStringNN fileName);
+			static NN<Map::MapDrawLayer> ParseLayerNode(NN<Text::XMLReader> reader, Text::CStringNZ fileName);
+			static NN<Map::OSM::OSMData> ParseOSMNode(NN<Text::XMLReader> reader, Text::CStringNZ fileName);
 		};
 	}
 }

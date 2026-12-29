@@ -47,7 +47,7 @@ namespace IO
 		static void __stdcall FreeDeviceInfo(NN<DeviceInfo> deviceInfo);
 		static void __stdcall FreeDriverInfo(NN<DriverInfo> driverInfo);
 	public:
-		SystemInfoLog(Text::CStringNN sourceName);
+		SystemInfoLog(Text::CStringNZ sourceName);
 		virtual ~SystemInfoLog();
 
 		virtual IO::ParserType GetParserType() const;

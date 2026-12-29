@@ -146,7 +146,7 @@ namespace Map
 		void RemoveGroupUpdatedHandler(Optional<GroupItem> group, Map::MapDrawLayer::UpdatedHandler hdlr, AnyType obj);
 		void WaitForGroupLoad(Optional<GroupItem> group, Data::Duration maxWaitTime);
 	public:
-		MapEnv(Text::CStringNN fileName, UInt32 bgColor, NN<Math::CSys::CoordinateSystem> csys);
+		MapEnv(Text::CStringNZ fileName, UInt32 bgColor, NN<Math::CSys::CoordinateSystem> csys);
 		virtual ~MapEnv();
 
 		virtual IO::ParserType GetParserType() const;
@@ -171,7 +171,7 @@ namespace Map
 		UIntOS GetLineStyleLayerCnt(UIntOS index) const;
 
 		//-1 = error
-		UIntOS AddFontStyle(Text::CStringNN styleName, Text::CStringNN fontName, Double fontSizePt, Bool bold, UInt32 fontColor, UIntOS buffSize, UInt32 buffColor); //-1 = fail
+		UIntOS AddFontStyle(Text::CStringNZ styleName, Text::CStringNZ fontName, Double fontSizePt, Bool bold, UInt32 fontColor, UIntOS buffSize, UInt32 buffColor); //-1 = fail
 		Bool SetFontStyleName(UIntOS index, Text::CString name);
 		UnsafeArrayOpt<UTF8Char> GetFontStyleName(UIntOS index, UnsafeArray<UTF8Char> buff) const;
 		Bool RemoveFontStyle(UIntOS index);
@@ -182,7 +182,7 @@ namespace Map
 		UIntOS AddLayer(Optional<GroupItem> group, NN<Map::MapDrawLayer> layer, Bool needRelease);
 		Bool ReplaceLayer(Optional<GroupItem> group, UIntOS index, NN<Map::MapDrawLayer> layer, Bool needRelease);
 		NN<GroupItem> AddGroup(Optional<GroupItem> group, NN<Text::String> subgroupName);
-		NN<GroupItem> AddGroup(Optional<GroupItem> group, Text::CStringNN subgroupName);
+		NN<GroupItem> AddGroup(Optional<GroupItem> group, Text::CStringNZ subgroupName);
 		void RemoveItem(Optional<GroupItem> group, UIntOS index);
 		void MoveItem(Optional<GroupItem> group, UIntOS fromIndex, UIntOS toIndex);
 		void MoveItem(Optional<GroupItem> fromGroup, UIntOS fromIndex, Optional<GroupItem> toGroup, UIntOS toIndex);
@@ -191,7 +191,7 @@ namespace Map
 		NN<Text::String> GetGroupName(NN<GroupItem> group) const;
 		Bool IsGroupCollapsed(NN<GroupItem> group) const;
 		void SetGroupCollapsed(NN<GroupItem> group, Bool collapsed);
-		void SetGroupName(NN<GroupItem> group, Text::CStringNN name);
+		void SetGroupName(NN<GroupItem> group, Text::CStringNZ name);
 		Bool GetLayerProp(NN<LayerItem> setting, Optional<GroupItem> group, UIntOS index) const;
 		Bool SetLayerProp(NN<LayerItem> setting, Optional<GroupItem> group, UIntOS index);
 		UIntOS GetNString() const;
@@ -201,8 +201,8 @@ namespace Map
 
 		UIntOS GetImageCnt() const;
 		Optional<Media::StaticImage> GetImage(UIntOS index, OptOut<UInt32> imgDurMS) const;
-		IntOS AddImage(Text::CStringNN fileName, NN<Parser::ParserList> parserList); // -1 = fail
-		UIntOS AddImage(Text::CStringNN fileName, NN<Media::ImageList> imgList);
+		IntOS AddImage(Text::CStringNZ fileName, NN<Parser::ParserList> parserList); // -1 = fail
+		UIntOS AddImage(Text::CStringNZ fileName, NN<Media::ImageList> imgList);
 		UIntOS AddImageSquare(UInt32 color, UIntOS size);
 		
 		UIntOS GetImageFileCnt() const;

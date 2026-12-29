@@ -33,30 +33,30 @@ namespace Net
 			typedef void (CALLBACKFUNC SSEDisconnectHandler)(NN<Net::WebServer::WebResponse> resp, AnyType userObj);
 		public:
 			WebResponse(NN<Text::String> sourceName);
-			WebResponse(Text::CStringNN sourceName);
+			WebResponse(Text::CStringNZ sourceName);
 			virtual ~WebResponse();
 
 			virtual void EnableWriteBuffer() = 0;
 			virtual Bool SetStatusCode(Net::WebStatus::StatusCode code) = 0;
 			virtual Int32 GetStatusCode() = 0;
-			virtual Bool AddHeader(Text::CStringNN name, Text::CStringNN value) = 0;
+			virtual Bool AddHeader(Text::CStringNZ name, Text::CStringNZ value) = 0;
 			virtual Bool AddDefHeaders(NN<Net::WebServer::WebRequest> req) = 0;
 			virtual UInt64 GetRespLength() = 0;
 			virtual void ShutdownSend() = 0;
 			virtual Bool ResponseSSE(Data::Duration timeout, SSEDisconnectHandler hdlr, AnyType userObj) = 0;
 			virtual Bool SSESend(UnsafeArrayOpt<const UTF8Char> eventName, UnsafeArray<const UTF8Char> data) = 0;
 			virtual Bool SwitchProtocol(Optional<ProtocolHandler> protoHdlr) = 0;
-			virtual Text::CStringNN GetRespHeaders() = 0;
+			virtual Text::CStringZ GetRespHeaders() = 0;
 			virtual void CloseSSLSession() = 0;
 
 			Bool ResponseError(NN<Net::WebServer::WebRequest> req, Net::WebStatus::StatusCode code);
-			Bool RedirectURL(NN<Net::WebServer::WebRequest> req, Text::CStringNN url, IntOS cacheAge);
-			Bool VirtualRedirectURL(NN<Net::WebServer::WebRequest> req, Text::CStringNN url, IntOS cacheAge);
+			Bool RedirectURL(NN<Net::WebServer::WebRequest> req, Text::CStringNZ url, IntOS cacheAge);
+			Bool VirtualRedirectURL(NN<Net::WebServer::WebRequest> req, Text::CStringNZ url, IntOS cacheAge);
 			Bool ResponseNotModified(NN<Net::WebServer::WebRequest> req, IntOS cacheAge);
-			Bool ResponseText(Text::CStringNN txt);
-			Bool ResponseText(Text::CStringNN txt, Text::CStringNN contentType);
+			Bool ResponseText(Text::CStringNZ txt);
+			Bool ResponseText(Text::CStringNZ txt, Text::CStringNZ contentType);
 
-			Bool AddHeaderS(Text::CStringNN name, NN<Text::String> value)
+			Bool AddHeaderS(Text::CStringNZ name, NN<Text::String> value)
 			{
 				return AddHeader(name, value->ToCString());
 			}
@@ -81,14 +81,14 @@ namespace Net
 				return true;
 			}
 
-			Bool AddTimeHeader(Text::CStringNN name, NN<Data::DateTime> dt)
+			Bool AddTimeHeader(Text::CStringNZ name, NN<Data::DateTime> dt)
 			{
 				UTF8Char sbuff[256];
 				UnsafeArray<UTF8Char> sptr = Net::WebUtil::Date2Str(sbuff, dt);
 				return this->AddHeader(name, CSTRZP(sbuff, sptr));
 			}
 
-			Bool AddTimeHeader(Text::CStringNN name, const Data::Timestamp &ts)
+			Bool AddTimeHeader(Text::CStringNZ name, const Data::Timestamp &ts)
 			{
 				UTF8Char sbuff[256];
 				UnsafeArray<UTF8Char> sptr = Net::WebUtil::Date2Str(sbuff, ts);
@@ -131,7 +131,7 @@ namespace Net
 				return this->AddHeader(CSTR("Content-Length"), CSTRZP(sbuff, sptr));
 			}
 
-			Bool AddContentType(Text::CStringNN contentType)
+			Bool AddContentType(Text::CStringNZ contentType)
 			{
 				return this->AddHeader(CSTR("Content-Type"), contentType);
 			}
@@ -164,12 +164,12 @@ namespace Net
 				return this->AddTimeHeader(CSTR("Last-Modified"), ts);
 			}
 
-			Bool AddServer(Text::CStringNN server)
+			Bool AddServer(Text::CStringNZ server)
 			{
 				return this->AddHeader(CSTR("Server"), server);
 			}
 
-			Bool AddAccessControlAllowOrigin(Text::CStringNN origin)
+			Bool AddAccessControlAllowOrigin(Text::CStringNZ origin)
 			{
 				return this->AddHeader(CSTR("Access-Control-Allow-Origin"), origin);
 			}

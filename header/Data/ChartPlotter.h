@@ -262,7 +262,7 @@ namespace Data
 			UnsafeArrayOpt<Optional<Text::String>> labels;
 
 			ChartParam(NN<Text::String> name, NN<ChartData> yData, NN<Axis> yAxis, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor, ChartType chartType);
-			ChartParam(Text::CStringNN name, NN<ChartData> yData, NN<Axis> yAxis, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor, ChartType chartType);
+			ChartParam(Text::CStringNZ name, NN<ChartData> yData, NN<Axis> yAxis, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor, ChartType chartType);
 			~ChartParam();
 		};
 	private:
@@ -314,7 +314,7 @@ namespace Data
 		~ChartPlotter();
 
 		void SetFontHeightPt(Double ptSize);
-		void SetFontName(Text::CStringNN name);
+		void SetFontName(Text::CStringNZ name);
 		void SetYRefVal(Int32 refVal, UInt32 col);
 		void SetYRefVal(Double refVal, UInt32 col);
 		void SetYRefVal(NN<Data::DateTime> refVal, UInt32 col);
@@ -327,23 +327,23 @@ namespace Data
 		void SetGridType(GridType gridType);
 		UInt32 GetRndColor();
 		Bool AddLineChart(NN<Text::String> name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor);
-		Bool AddLineChart(Text::CStringNN name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor);
+		Bool AddLineChart(Text::CStringNZ name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor);
 		Bool AddFilledLineChart(NN<Text::String> name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor);
-		Bool AddFilledLineChart(Text::CStringNN name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor);
-		Bool AddScatter(Text::CStringNN name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor);
-		Bool AddScatter(Text::CStringNN name, NN<ChartData> yData, NN<ChartData> xData, UnsafeArrayOpt<Optional<Text::String>> labels, UInt32 lineColor);
-		Bool AddHistogramCount(Text::CStringNN name, NN<ChartData> data, UIntOS barCount, UInt32 lineColor, UInt32 fillColor);
+		Bool AddFilledLineChart(Text::CStringNZ name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor, UInt32 fillColor);
+		Bool AddScatter(Text::CStringNZ name, NN<ChartData> yData, NN<ChartData> xData, UInt32 lineColor);
+		Bool AddScatter(Text::CStringNZ name, NN<ChartData> yData, NN<ChartData> xData, UnsafeArrayOpt<Optional<Text::String>> labels, UInt32 lineColor);
+		Bool AddHistogramCount(Text::CStringNZ name, NN<ChartData> data, UIntOS barCount, UInt32 lineColor, UInt32 fillColor);
 
 		void SetXRangeDate(NN<Data::DateTime> xVal);
 		void SetYRangeInt(Int32 yVal);
 		void SetYRangeDbl(Double yVal);
 		void SetTitle(Text::CString title);
 		Optional<Text::String> GetTitle() const;
-		void SetDateFormat(Text::CStringNN format);
+		void SetDateFormat(Text::CStringNZ format);
 		NN<Text::String> GetDateFormat() const;
-		void SetTimeFormat(Text::CStringNN format);
+		void SetTimeFormat(Text::CStringNZ format);
 		NN<Text::String> GetTimeFormat() const;
-		void SetDblFormat(Text::CStringNN format);
+		void SetDblFormat(Text::CStringNZ format);
 		NN<Text::String> GetDblFormat() const;
 
 		void SetXAxisName(Text::CString xAxisName);
@@ -363,7 +363,7 @@ namespace Data
 		void Plot(NN<Media::DrawImage> img, Double x, Double y, Double width, Double height);
 		UIntOS GetLegendCount() const;
 		UnsafeArrayOpt<UTF8Char> GetLegend(UnsafeArray<UTF8Char> sbuff, OutParam<UInt32> color, UIntOS index) const;
-		Bool SavePng(NN<Media::DrawEngine> deng, Math::Size2D<UIntOS> size, Text::CStringNN fileName);
+		Bool SavePng(NN<Media::DrawEngine> deng, Math::Size2D<UIntOS> size, Text::CStringNZ fileName);
 
 		static UIntOS CalScaleMarkDbl(NN<Data::ArrayListDbl> locations, NN<Data::ArrayListStringNN> labels, Double min, Double max, Double leng, Double minLeng, UnsafeArray<const Char> dblFormat, Double minDblVal, Optional<Text::String> unit);
 		static UIntOS CalScaleMarkInt(NN<Data::ArrayListDbl> locations, NN<Data::ArrayListStringNN> labels, Int32 min, Int32 max, Double leng, Double minLeng, Optional<Text::String> unit);

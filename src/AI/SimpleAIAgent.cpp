@@ -62,7 +62,7 @@ AI::AISession::~AISession()
 	this->modelName->Release();
 }
 
-Text::CStringNN AI::AISession::GetSessionId() const
+Text::CStringZ AI::AISession::GetSessionId() const
 {
 	return this->sessionId->ToCString();
 }
@@ -174,7 +174,7 @@ Bool AI::AISession::RemoveAttachment(UIntOS index)
 	return true;
 }
 
-void AI::AISession::SetMapLayer(Text::CStringNN name, Text::CStringNN type, Text::CStringNN url, Text::CString cql)
+void AI::AISession::SetMapLayer(Text::CStringNZ name, Text::CStringNZ type, Text::CStringNZ url, Text::CString cql)
 {
 	Sync::MutexUsage usage(this->mapLayersMut);
 	UIntOS i = 0;
@@ -200,7 +200,7 @@ void AI::AISession::SetMapLayer(Text::CStringNN name, Text::CStringNN type, Text
 	this->mapLayers.Add(layer);
 }
 
-Bool AI::AISession::RemoveMapLayer(Text::CStringNN name)
+Bool AI::AISession::RemoveMapLayer(Text::CStringNZ name)
 {
 	Sync::MutexUsage usage(this->mapLayersMut);
 	UIntOS i = 0;
@@ -508,7 +508,7 @@ Optional<Text::String> AI::SimpleAIAgent::SendQuestion(NN<AISession> session, Te
 			}
 			if (toolOutput.GetLength() > this->maxToolSize)
 			{
-				Text::CStringNN toolOutputStr = toolOutput.ToCString();
+				Text::CStringZ toolOutputStr = toolOutput.ToCString();
 				UIntOS prefixLen = SimpleAIAgent::GetUTF8PrefixLength(toolOutputStr.v, this->maxToolSize);
 				Text::StringBuilderUTF8 cappedOutput;
 				cappedOutput.AppendC(toolOutputStr.v, prefixLen);

@@ -8,7 +8,7 @@ Text::VSFile::VSFile(NN<Text::String> fileName)
 	this->fileName = fileName->Clone();
 }
 
-Text::VSFile::VSFile(Text::CStringNN fileName)
+Text::VSFile::VSFile(Text::CStringNZ fileName)
 {
 	this->fileName = Text::String::New(fileName);
 }
@@ -28,7 +28,7 @@ Text::VSContainer::VSContainer(NN<Text::String> contName)
 	this->contName = contName->Clone();
 }
 
-Text::VSContainer::VSContainer(Text::CStringNN contName)
+Text::VSContainer::VSContainer(Text::CStringNZ contName)
 {
 	this->contName = Text::String::New(contName);
 }
@@ -39,7 +39,7 @@ Text::VSContainer::~VSContainer()
 	this->childList.DeleteAll();
 }
 
-void Text::VSContainer::SetContainerName(Text::CStringNN contName)
+void Text::VSContainer::SetContainerName(Text::CStringNZ contName)
 {
 	if (contName.leng > 0)
 	{
@@ -73,7 +73,7 @@ void Text::VSContainer::AddChild(NN<Text::CodeObject> obj)
 	this->childList.Add(obj);
 }
 
-Text::VSProject::VSProject(Text::CStringNN name, VisualStudioVersion ver) : Text::CodeProject(name)
+Text::VSProject::VSProject(Text::CStringNZ name, VisualStudioVersion ver) : Text::CodeProject(name)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -110,7 +110,7 @@ void Text::VSProject::SetProjectName(NN<Text::String> projName)
 	}
 }
 
-void Text::VSProject::SetProjectName(Text::CStringNN projName)
+void Text::VSProject::SetProjectName(Text::CStringNZ projName)
 {
 	if (projName.leng > 0)
 	{

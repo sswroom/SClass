@@ -30,7 +30,7 @@ static UIntOS FBXLoadTexture(NN<Math::Model3D> model, const ufbx_texture &textur
 {
 	ufbx_string path = texture.relative_filename.length ? texture.relative_filename : texture.filename;
 	ufbx_string label = path.length ? path : texture.name;
-	Text::CStringNN name((const UTF8Char*)label.data, label.length);
+	Text::CStringNZ name((const UTF8Char*)label.data, label.length);
 	Math::Model3D::TextureStatus status;
 	Optional<Media::RasterImage> image = nullptr;
 	NN<Parser::ParserList> nnparsers;
@@ -56,7 +56,7 @@ static UIntOS FBXLoadTexture(NN<Math::Model3D> model, const ufbx_texture &textur
 		Optional<IO::StreamData> optData = nullptr;
 		if (path.length && pkgFile.SetTo(pkg))
 		{
-			Text::CStringNN relative((const UTF8Char*)path.data, path.length);
+			Text::CStringNZ relative((const UTF8Char*)path.data, path.length);
 			optData = pkg->GetItemStmDataPathNew(relative);
 			if (optData.IsNull())
 			{
@@ -147,7 +147,7 @@ Optional<IO::ParsedObject> Parser::FileParser::FBXParser::ParseFileHdr(NN<IO::St
 			UIntOS dirLength = sep;
 			if (sep == 0 || (sep == 2 && fullName->v[1] == ':'))
 				dirLength++;
-			NEW_CLASSOPT(dirPkg, IO::DirectoryPackage(Text::CStringNN(fullName->v, dirLength)));
+			NEW_CLASSOPT(dirPkg, IO::DirectoryPackage(Text::CStringNZ(fullName->v, dirLength)));
 			pkgFile = dirPkg;
 		}
 	}

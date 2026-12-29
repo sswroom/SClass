@@ -72,14 +72,14 @@ namespace Net
 			virtual void EnableWriteBuffer();
 			virtual Bool SetStatusCode(Net::WebStatus::StatusCode code);
 			virtual Int32 GetStatusCode();
-			virtual Bool AddHeader(Text::CStringNN name, Text::CStringNN value);
+			virtual Bool AddHeader(Text::CStringNZ name, Text::CStringNZ value);
 			virtual Bool AddDefHeaders(NN<Net::WebServer::WebRequest> req);
 			virtual UInt64 GetRespLength();
 			virtual void ShutdownSend();
 			virtual Bool ResponseSSE(Data::Duration timeout, SSEDisconnectHandler hdlr, AnyType userObj);
 			virtual Bool SSESend(UnsafeArrayOpt<const UTF8Char> eventName, UnsafeArray<const UTF8Char> data);
 			virtual Bool SwitchProtocol(Optional<ProtocolHandler> protoHdlr);
-			virtual Text::CStringNN GetRespHeaders();
+			virtual Text::CStringZ GetRespHeaders();
 			virtual void CloseSSLSession();
 
 			virtual Bool IsDown() const;

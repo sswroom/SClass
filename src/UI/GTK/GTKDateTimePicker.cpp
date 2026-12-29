@@ -57,7 +57,7 @@ void UI::GTK::GTKDateTimePicker::GetSelectedTime(NN<Data::DateTime> dt)
 	UnsafeArray<const UTF8Char> s;
 	if (s.Set((const UTF8Char*)gtk_entry_buffer_get_text(buff)))
 	{
-		dt->SetValue(Text::CStringNN::FromPtr(s));
+		dt->SetValue(Text::CStringZ::FromPtr(s));
 	}
 }
 
@@ -67,7 +67,7 @@ Data::Timestamp UI::GTK::GTKDateTimePicker::GetSelectedTime()
 	UnsafeArray<const UTF8Char> s;
 	if (s.Set((const UTF8Char*)gtk_entry_buffer_get_text(buff)))
 	{
-		return Data::Timestamp::FromStr(Text::CStringNN::FromPtr(s), Data::DateTimeUtil::GetLocalTzQhr());
+		return Data::Timestamp::FromStr(Text::CStringZ::FromPtr(s), Data::DateTimeUtil::GetLocalTzQhr());
 	}
 	return Data::Timestamp(nullptr);
 }

@@ -74,12 +74,12 @@ namespace Net
 			virtual ~HTTPDirectoryHandler();
 
 		protected:
-			virtual Bool FileValid(Text::CStringNN subReq);
+			virtual Bool FileValid(Text::CStringNZ subReq);
 		public:
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 
-			Bool DoFileRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
-			Bool DoPackageRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			Bool DoFileRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ subReq);
+			Bool DoPackageRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ subReq);
 			Optional<IO::PackageFile> GetPackageFile(Text::CStringNZ path, OutParam<Bool> needRelease);
 
 			void SetRootDir(NN<Text::String> rootDir);

@@ -61,7 +61,7 @@ namespace Map
 		void CheckLinks(Bool manualRequest);
 		void LoadLink(NN<LinkInfo> link);
 	public:
-		NetworkLinkLayer(Text::CStringNN fileName, NN<Parser::ParserList> parsers, NN<Net::WebBrowser> browser, Text::CString layerName);
+		NetworkLinkLayer(Text::CStringNZ fileName, NN<Parser::ParserList> parsers, NN<Net::WebBrowser> browser, Text::CString layerName);
 		virtual ~NetworkLinkLayer();
 
 		virtual void SetCurrScale(Double scale);
@@ -101,7 +101,7 @@ namespace Map
 		virtual void AddUpdatedHandler(UpdatedHandler hdlr, AnyType obj);
 		virtual void RemoveUpdatedHandler(UpdatedHandler hdlr, AnyType obj);
 
-		UIntOS AddLink(Text::CString name, Text::CStringNN url, Text::CString viewFormat, RefreshMode mode, Int32 seconds);
+		UIntOS AddLink(Text::CString name, Text::CStringNZ url, Text::CString viewFormat, RefreshMode mode, Int32 seconds);
 		void SetBounds(Math::RectAreaDbl bounds);
 		void Reload();
 	};

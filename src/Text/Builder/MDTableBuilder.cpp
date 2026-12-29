@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Text/Builder/MDTableBuilder.h"
 
-void Text::Builder::MDTableBuilder::AppendCell(NN<Text::StringBuilderUTF8> sb, Text::CStringNN value)
+void Text::Builder::MDTableBuilder::AppendCell(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ value)
 {
 	UIntOS i = 0;
 	while (i < value.leng)
@@ -50,7 +50,7 @@ Text::Builder::MDTableBuilder::MDTableBuilder(NN<Text::StringBuilderUTF8> sb)
 	this->sb = sb;
 }
 
-void Text::Builder::MDTableBuilder::AppendHeader(Data::DataArray<Text::CStringNN> columns)
+void Text::Builder::MDTableBuilder::AppendHeader(Data::DataArray<Text::CStringNZ> columns)
 {
 	this->AppendRow(columns);
 	this->sb->AppendUTF8Char('|');
@@ -63,7 +63,7 @@ void Text::Builder::MDTableBuilder::AppendHeader(Data::DataArray<Text::CStringNN
 	this->sb->Append(CSTR("\r\n"));
 }
 
-void Text::Builder::MDTableBuilder::AppendRow(Data::DataArray<Text::CStringNN> columns)
+void Text::Builder::MDTableBuilder::AppendRow(Data::DataArray<Text::CStringNZ> columns)
 {
 	this->sb->AppendUTF8Char('|');
 	UIntOS i = 0;

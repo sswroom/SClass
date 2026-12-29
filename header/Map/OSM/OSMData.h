@@ -206,7 +206,7 @@ namespace Map
 			LayerType CalcElementLayerType(NN<ElementInfo> elem) const;
 			void Init();
 		public:
-			OSMData(Text::CStringNN sourceName);
+			OSMData(Text::CStringNZ sourceName);
 			OSMData(NN<Text::String> sourceName);
 			virtual ~OSMData();
 
@@ -227,7 +227,7 @@ namespace Map
 			Math::RectAreaDbl GetDataBounds() const;
 			void SetGroupDist(Double groupDist);
 			void SetOSMBase(Data::Timestamp baseTime);
-			void SetNote(Text::CStringNN note);
+			void SetNote(Text::CStringNZ note);
 			void SetShowUnknown(Bool showUnknown);
 			Bool IsShowUnknown() const;
 			void BuildIndex();

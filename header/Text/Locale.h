@@ -29,7 +29,7 @@ namespace Text
 		Locale();
 		~Locale();
 
-		Optional<LocaleEntry> GetLocaleEntryByName(Text::CStringNN name);
+		Optional<LocaleEntry> GetLocaleEntryByName(Text::CStringNZ name);
 	};
 }
 #endif

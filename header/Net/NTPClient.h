@@ -21,8 +21,8 @@ namespace Net
 		NTPClient(NN<Net::SocketFactory> sockf, UInt16 port, NN<IO::LogTool> log);
 		~NTPClient();
 
-		Bool GetServerTime(Text::CStringNN host, UInt16 port, NN<Data::DateTime> svrTime); //def = 123
-		Bool GetServerTime(Text::CStringNN host, UInt16 port, OutParam<Data::Timestamp> svrTime); //def = 123
+		Bool GetServerTime(Text::CStringNZ host, UInt16 port, NN<Data::DateTime> svrTime); //def = 123
+		Bool GetServerTime(Text::CStringNZ host, UInt16 port, OutParam<Data::Timestamp> svrTime); //def = 123
 		Bool GetServerTime(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, NN<Data::DateTime> svrTime); //def = 123
 		Bool GetServerTime(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, OutParam<Data::Timestamp> svrTime); //def = 123
 

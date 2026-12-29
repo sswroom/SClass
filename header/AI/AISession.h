@@ -47,7 +47,7 @@ namespace AI
 	public:
 		AISession(Text::CStringNZ modelName, Text::CStringNZ systemPrompt);
 		~AISession();
-		Text::CStringNN GetSessionId() const;
+		Text::CStringZ GetSessionId() const;
 		NN<Text::String> GetText() const;
 		// Usage is cumulative across all model calls in this session, including tool rounds.
 		Bool GetInputTokens(OutParam<Int64> inputTokens) const;
@@ -59,8 +59,8 @@ namespace AI
 		Optional<Text::String> GetAttachment(UIntOS index) const;
 		void AddAttachment(NN<Text::String> attachment);
 		Bool RemoveAttachment(UIntOS index);
-		void SetMapLayer(Text::CStringNN name, Text::CStringNN type, Text::CStringNN url, Text::CString cql);
-		Bool RemoveMapLayer(Text::CStringNN name);
+		void SetMapLayer(Text::CStringNZ name, Text::CStringNZ type, Text::CStringNZ url, Text::CString cql);
+		Bool RemoveMapLayer(Text::CStringNZ name);
 		void ClearMapLayers();
 		Bool AppendMapLayers(NN<Text::JSONBuilder> json) const;
 		// The returned string is owned by the session and changes with each tool invocation.

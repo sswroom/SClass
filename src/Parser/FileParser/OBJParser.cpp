@@ -17,12 +17,12 @@ namespace
 		return c == ' ' || c == '\t' || c == '\r' || c == '\n';
 	}
 
-	static Text::CStringNN Token(UnsafeArray<UTF8Char> &text)
+	static Text::CStringZ Token(UnsafeArray<UTF8Char> &text)
 	{
 		while (Space(*text)) text++;
 		UnsafeArray<UTF8Char> start = text;
 		while (*text && !Space(*text)) text++;
-		Text::CStringNN result = CSTRZP(start, text);
+		Text::CStringZ result = CSTRZP(start, text);
 		if (*text) *text++ = 0;
 		return result;
 	}
@@ -52,7 +52,7 @@ namespace
 		} while (true);
 	}
 
-	static Bool Number(Text::CStringNN text, OutParam<Double> value)
+	static Bool Number(Text::CStringNZ text, OutParam<Double> value)
 	{
 		UIntOS i = 0;
 		if (i < text.leng && (text.v[i] == '+' || text.v[i] == '-')) i++;
@@ -110,7 +110,7 @@ namespace
 		return true;
 	}
 
-	static Bool RelativePath(Text::CStringNZ base, Text::CStringNN name, NN<Text::StringBuilderUTF8> path)
+	static Bool RelativePath(Text::CStringNZ base, Text::CStringNZ name, NN<Text::StringBuilderUTF8> path)
 	{
 		path->ClearStr();
 		if (name.leng == 0 || name.leng > 4096 || name.v[0] == '/' || name.v[0] == '\\') return false;
@@ -158,7 +158,7 @@ namespace
 		UInt32 element;
 		Optional<Material> material;
 
-		Optional<IO::StreamData> Open(Text::CStringNN path)
+		Optional<IO::StreamData> Open(Text::CStringNZ path)
 		{
 			NN<IO::PackageFile> pkg;
 			if (!this->package.SetTo(pkg)) return nullptr;
@@ -199,7 +199,7 @@ namespace
 			return mat->texture;
 		}
 
-		Bool ReadMaterials(NN<IO::StreamData> data, Text::CStringNN path)
+		Bool ReadMaterials(NN<IO::StreamData> data, Text::CStringNZ path)
 		{
 			if (data->GetDataSize() > 16777216) return false;
 			UIntOS sep = path.LastIndexOf('/');
@@ -212,32 +212,32 @@ namespace
 			while ((result = ReadRecord(reader, line)) == 1)
 			{
 				UnsafeArray<UTF8Char> cursor = line.v;
-				Text::CStringNN command = Token(cursor);
+				Text::CStringZ command = Token(cursor);
 				while (Space(*cursor)) cursor++;
 				if (command.Equals(CSTR("newmtl")))
 				{
 					if (*cursor == 0) return false;
 					NN<Material> mat;
-					if (this->materials.GetC(Text::CStringNN::FromPtr(cursor)).SetTo(mat)) return false;
+					if (this->materials.GetC(Text::CStringZ::FromPtr(cursor)).SetTo(mat)) return false;
 					NEW_CLASSNN(mat, Material());
-					this->materials.PutC(Text::CStringNN::FromPtr(cursor), mat);
+					this->materials.PutC(Text::CStringZ::FromPtr(cursor), mat);
 					current = mat;
 				}
 				else if (command.Equals(CSTR("map_Kd")))
 				{
 					NN<Material> mat;
 					if (!current.SetTo(mat) || *cursor == 0 || mat->path.NotNull()) return false;
-					Text::CStringNN spec = Text::CStringNN::FromPtr(cursor);
+					Text::CStringZ spec = Text::CStringZ::FromPtr(cursor);
 					if (spec.leng > 6 && spec.StartsWith(CSTR("-clamp")) && Space(spec.v[6]))
 					{
 						Token(cursor);
-						Text::CStringNN mode = Token(cursor);
+						Text::CStringZ mode = Token(cursor);
 						if (mode.Equals(CSTR("on"))) mat->repeat = false;
 						else if (!mode.Equals(CSTR("off"))) return false;
 						while (Space(*cursor)) cursor++;
 					}
 					Text::StringBuilderUTF8 resolved;
-					Text::CStringNN name = Text::CStringNN::FromPtr(cursor);
+					Text::CStringZ name = Text::CStringZ::FromPtr(cursor);
 					if (name.leng == 0) return false;
 					if (name.v[0] == '-' || !RelativePath(base, name, resolved))
 					{
@@ -254,7 +254,7 @@ namespace
 		{
 			Data::ArrayListNative<UIntOS> indices;
 			Bool hasUV = false, hasNormal = false;
-			Text::CStringNN token;
+			Text::CStringZ token;
 			while ((token = Token(cursor)).leng)
 			{
 				if (indices.GetCount() >= 2048) return false;
@@ -264,7 +264,7 @@ namespace
 				Bool thisUV = false, thisNormal = false;
 				if (slash != INVALID_INDEX)
 				{
-					Text::CStringNN rest = token.Substring(slash + 1);
+					Text::CStringZ rest = token.Substring(slash + 1);
 					UIntOS second = rest.IndexOf('/');
 					Text::CStringNZ uvText = second == INVALID_INDEX ? rest : rest.Substring(0, second);
 					if (uvText.leng)
@@ -287,7 +287,7 @@ namespace
 			UIntOS count = indices.GetCount() / 2;
 			if (count < 3) return false;
 			typedef Parser::FileParser::Model3DPolygon::Vertex Vertex;
-			UnsafeArray<Vertex> vertices = UnsafeArray<Vertex>::FromPtr(new Vertex[count]);
+			UnsafeArray<Vertex> vertices = MemAllocAArr(Vertex, count);
 			for (UIntOS i = 0; i < count; i++)
 			{
 				UIntOS p = indices.GetItem(i * 2) * 3;
@@ -298,7 +298,7 @@ namespace
 			NN<Material> mat;
 			UIntOS texture = this->material.SetTo(mat) ? this->Texture(mat) : INVALID_INDEX;
 			Bool ok = Parser::FileParser::Model3DPolygon::Add(this->model, vertices, count, this->element, texture, hasUV);
-			delete[] vertices.Ptr();
+			MemFreeAArr(vertices);
 			return ok;
 		}
 
@@ -316,13 +316,13 @@ namespace
 			while ((result = ReadRecord(reader, line)) == 1)
 			{
 				UnsafeArray<UTF8Char> cursor = line.v;
-				Text::CStringNN command = Token(cursor);
+				Text::CStringZ command = Token(cursor);
 				if (command.leng == 0) continue;
 				if (command.Equals(CSTR("v")) || command.Equals(CSTR("vt")) || command.Equals(CSTR("vn")))
 				{
 					Double n[4] = {0, 0, 0, 1};
 					UIntOS count = 0;
-					Text::CStringNN token;
+					Text::CStringZ token;
 					while ((token = Token(cursor)).leng)
 					{
 						if (count == 4 || !Number(token, n[count])) return false;
@@ -354,7 +354,7 @@ namespace
 				}
 				else if (command.Equals(CSTR("mtllib")))
 				{
-					Text::CStringNN name = Token(cursor);
+					Text::CStringZ name = Token(cursor);
 					if (name.leng == 0) return false;
 					do
 					{
@@ -374,7 +374,7 @@ namespace
 				{
 					while (Space(*cursor)) cursor++;
 					if (*cursor == 0) return false;
-					this->material = this->materials.GetC(Text::CStringNN::FromPtr(cursor));
+					this->material = this->materials.GetC(Text::CStringZ::FromPtr(cursor));
 					if (this->material.IsNull()) printf("OBJParser: undefined material: %s\n", cursor.Ptr());
 				}
 				else if (command.Equals(CSTR("o")) || command.Equals(CSTR("g")))
@@ -436,7 +436,7 @@ Optional<IO::ParsedObject> Parser::FileParser::OBJParser::ParseFileHdr(NN<IO::St
 		{
 			UIntOS dirLength = sep;
 			if (sep == 0 || (sep == 2 && fullName->v[1] == ':')) dirLength++;
-			NEW_CLASSOPT(dirPkg, IO::DirectoryPackage(Text::CStringNN(fullName->v, dirLength)));
+			NEW_CLASSOPT(dirPkg, IO::DirectoryPackage(Text::CStringNZ(fullName->v, dirLength)));
 			pkgFile = dirPkg;
 		}
 	}

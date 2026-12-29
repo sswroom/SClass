@@ -36,7 +36,7 @@ namespace Net
 		};
 
 	public:
-		static RequestMethod Str2RequestMethod(Text::CStringNN s);
+		static RequestMethod Str2RequestMethod(Text::CStringNZ s);
 		static Text::CStringZ RequestMethodGetName(RequestMethod reqMeth);
 		static UnsafeArray<UTF8Char> Date2Str(UnsafeArray<UTF8Char> sbuff, NN<Data::DateTime> dt);
 		static UnsafeArray<UTF8Char> Date2Str(UnsafeArray<UTF8Char> sbuff, const Data::Timestamp &ts);

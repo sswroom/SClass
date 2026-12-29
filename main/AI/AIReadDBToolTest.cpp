@@ -25,7 +25,7 @@ private:
 public:
 	DateReader(NN<DB::DBReader> reader) : reader(reader) {}
 	NN<DB::DBReader> GetReader() { return this->reader; }
-	virtual Text::CStringNN GetClassName() const { return CSTR("DateReader"); }
+	virtual Text::CStringZ GetClassName() const { return CSTR("DateReader"); }
 	virtual Bool ReadNext() { return this->reader->ReadNext(); }
 	virtual UIntOS ColCount() { return this->reader->ColCount(); }
 	virtual IntOS GetRowChanged() { return this->reader->GetRowChanged(); }
@@ -52,7 +52,7 @@ class DateDB : public DB::SQLiteFile
 {
 public:
 	DateDB() : DB::SQLiteFile(CSTR(":memory:")) {}
-	virtual Optional<DB::DBReader> ExecuteReader(Text::CStringNN sql)
+	virtual Optional<DB::DBReader> ExecuteReader(Text::CStringNZ sql)
 	{
 		NN<DB::DBReader> reader;
 		if (!DB::SQLiteFile::ExecuteReader(sql).SetTo(reader))
@@ -147,7 +147,7 @@ class GeometryDB : public DB::SQLiteFile
 {
 public:
 	GeometryDB() : DB::SQLiteFile(CSTR(":memory:")) {}
-	virtual Optional<DB::DBReader> ExecuteReader(Text::CStringNN sql)
+	virtual Optional<DB::DBReader> ExecuteReader(Text::CStringNZ sql)
 	{
 		NN<DB::DBReader> reader;
 		if (!DB::SQLiteFile::ExecuteReader(sql).SetTo(reader))
@@ -164,7 +164,7 @@ public:
 	}
 };
 
-static Bool CheckGeoJSON(NN<AI::AIReadDBTool> tool, Text::CStringNN path, Text::CStringNN sql, Text::CStringNN expected, Bool projected = false)
+static Bool CheckGeoJSON(NN<AI::AIReadDBTool> tool, Text::CStringNZ path, Text::CStringNZ sql, Text::CStringNZ expected, Bool projected = false)
 {
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	AI::AISession session(CSTR("test"), CSTR(""));
@@ -233,7 +233,7 @@ static Bool CheckGeoJSON(NN<AI::AIReadDBTool> tool, Text::CStringNN path, Text::
 	return same;
 }
 
-static Bool CheckGeoError(NN<AI::AIReadDBTool> tool, Text::CStringNN sql, Text::CStringNN fileName, Text::CStringNN message)
+static Bool CheckGeoError(NN<AI::AIReadDBTool> tool, Text::CStringNZ sql, Text::CStringNZ fileName, Text::CStringNZ message)
 {
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	AI::AISession session(CSTR("test"), CSTR(""));
@@ -251,7 +251,7 @@ static Bool CheckGeoError(NN<AI::AIReadDBTool> tool, Text::CStringNN sql, Text::
 	return s->Equals(message);
 }
 
-static Bool CheckChart(NN<Media::DrawEngine> engine, NN<AI::AIReadDBTool> tool, Text::CStringNN path, Text::CStringNN type, Text::CStringNN sql, Bool customStyles, UIntOS seriesCount, Bool checkScatterPosition = false)
+static Bool CheckChart(NN<Media::DrawEngine> engine, NN<AI::AIReadDBTool> tool, Text::CStringNZ path, Text::CStringNZ type, Text::CStringNZ sql, Bool customStyles, UIntOS seriesCount, Bool checkScatterPosition = false)
 {
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	AI::AISession session(CSTR("test"), CSTR(""));
@@ -381,7 +381,7 @@ static Bool CheckChart(NN<Media::DrawEngine> engine, NN<AI::AIReadDBTool> tool, 
 	return valid;
 }
 
-static Bool CheckError(NN<AI::AIReadDBTool> tool, Text::CStringNN sql, Text::CStringNN fileName, Text::CStringNN chartType, Text::CStringNN message)
+static Bool CheckError(NN<AI::AIReadDBTool> tool, Text::CStringNZ sql, Text::CStringNZ fileName, Text::CStringNZ chartType, Text::CStringNZ message)
 {
 	Data::VariObject input(Data::VariObject::NameType::Field);
 	AI::AISession session(CSTR("test"), CSTR(""));
@@ -408,7 +408,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NN<Media::DrawEngine> drawEngine = Media::DrawEngineFactory::CreateDrawEngine();
 	UnsafeArray<UnsafeArray<UTF8Char>> argv = progCtrl->GetCommandLines(progCtrl, argc);
 	CHECK(argc == 2);
-	Text::CStringNN path = Text::CStringNN::FromPtr(argv[1]);
+	Text::CStringZ path = Text::CStringZ::FromPtr(argv[1]);
 	CHECK(IO::Path::IsDirectoryExist(path));
 	CHECK(Net::MIME::GetMIMEFromExt(CSTR("geojson")).Equals(UTF8STRC("application/geo+json")));
 	CHECK(Net::MIME::GetMIMEFromExt(CSTR("GEOJSON")).Equals(UTF8STRC("application/geo+json")));

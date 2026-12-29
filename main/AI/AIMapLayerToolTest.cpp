@@ -13,7 +13,7 @@
 
 #define CHECK(expr) if (!(expr)) { printf("AIMapLayerToolTest: failed at line %d\n", __LINE__); return false; }
 
-static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringNN dir)
+static Bool TestTool(NN<Media::DrawEngine> engine, Text::CStringZ dir)
 {
 	Map::VectorLayer layer(Map::DRAW_LAYER_POINT, CSTR("test-layer"), Math::CSys::CoordinateSystemManager::CreateWGS84Csys(), nullptr);
 	NN<Math::Geometry::Point> point;

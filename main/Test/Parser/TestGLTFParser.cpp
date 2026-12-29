@@ -294,8 +294,8 @@ static Int32 TestCompressed()
 		WriteLUInt32(&tile[48 + jsonLength], (UInt32)paddedBinLength);
 		WriteLUInt32(&tile[52 + jsonLength], 0x004e4942);
 		UIntOS binOffset = 56 + jsonLength;
-		if (b64.DecodeBin(Text::CStringNN(draco, sizeof(draco) - 1), tile.Arr() + binOffset) != 131 ||
-			b64.DecodeBin(i == 0 ? Text::CStringNN(uastc, sizeof(uastc) - 1) : Text::CStringNN(etc1s, sizeof(etc1s) - 1),
+		if (b64.DecodeBin(Text::CStringNZ(draco, sizeof(draco) - 1), tile.Arr() + binOffset) != 131 ||
+			b64.DecodeBin(i == 0 ? Text::CStringNZ(uastc, sizeof(uastc) - 1) : Text::CStringNZ(etc1s, sizeof(etc1s) - 1),
 				tile.Arr() + binOffset + 131) != imageLength) return 30;
 		Parser::FileParser::B3DMParser parser;
 		for (UIntOS j = 0; j < 2; j++)

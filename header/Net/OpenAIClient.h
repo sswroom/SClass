@@ -30,17 +30,17 @@ namespace Net
 		Data::ArrayListStringNN modelList;
 		UIntOS modelIndex;
 	public:
-		OpenAIClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN apiURL, Text::CStringNN apiKey);
+		OpenAIClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ apiURL, Text::CStringNZ apiKey);
 		~OpenAIClient();
 
 		Bool IsError() const;
-		Bool SetModel(Text::CStringNN model);
+		Bool SetModel(Text::CStringNZ model);
 		UIntOS GetModelCount() const;
 		Optional<Text::String> GetModelName(UIntOS index) const;
-		Text::CStringNN GetCurrModel() const;
+		Text::CStringZ GetCurrModel() const;
 		NN<OpenAIResult> SendChatCompletion(NN<OpenAIChatCompletion> chat);
 		NN<OpenAIResult> SendResponses(NN<OpenAIResponse> resp);
-		NN<OpenAIResult> GetResponseResult(Text::CStringNN responseId);
+		NN<OpenAIResult> GetResponseResult(Text::CStringNZ responseId);
 	};
 
 	enum class OpenAIMessageRole
@@ -73,7 +73,7 @@ namespace Net
 
 		NN<OpenAIMessage> Clone() const;
 		OpenAIMessageRole GetRole() const;
-		Text::CStringNN GetContent() const;
+		Text::CStringZ GetContent() const;
 		Optional<Text::String> GetRawMessage() const;
 		Optional<Text::String> GetToolCallId() const;
 		Optional<OpenAIMessage> GetNext() const;
@@ -100,7 +100,7 @@ namespace Net
 			OpenAIToolParameterType type;
 			Bool required;
 
-			Parameter(Text::CStringNN name, Text::CStringNN description, OpenAIToolParameterType type, Bool required);
+			Parameter(Text::CStringNZ name, Text::CStringNZ description, OpenAIToolParameterType type, Bool required);
 			~Parameter();
 		};
 
@@ -113,7 +113,7 @@ namespace Net
 
 		void BeginUse();
 		void EndUse();
-		void AddParameter(Text::CStringNN name, Text::CStringNN description, OpenAIToolParameterType type, Bool required);
+		void AddParameter(Text::CStringNZ name, Text::CStringNZ description, OpenAIToolParameterType type, Bool required);
 		void ToJSON(NN<Text::StringBuilderUTF8> sb) const;
 	};
 
@@ -127,7 +127,7 @@ namespace Net
 		Bool strict;
 
 	public:
-		OpenAITool(Text::CStringNN name, Text::CStringNN description, NN<OpenAIToolParameters> parameters);
+		OpenAITool(Text::CStringNZ name, Text::CStringNZ description, NN<OpenAIToolParameters> parameters);
 		~OpenAITool();
 
 		void BeginUse();
@@ -139,21 +139,21 @@ namespace Net
 	class OpenAIChatCompletion
 	{
 	private:
-		Text::CStringNN model;
+		Text::CStringNZ model;
 		Optional<OpenAIMessage> firstMessage;
 		Optional<OpenAIMessage> lastMessage;
 		Data::ArrayListNN<OpenAITool> tools;
 
 	public:
-		OpenAIChatCompletion(Text::CStringNN model);
+		OpenAIChatCompletion(Text::CStringNZ model);
 		~OpenAIChatCompletion();
 
-		Text::CStringNN GetModel() const;
+		Text::CStringNZ GetModel() const;
 		Optional<OpenAIMessage> GetFirstMessage() const;
 		void AddMessage(NN<OpenAIMessage> msg);
 		void AddMessage(OpenAIMessageRole role, Text::CStringNZ content);
-		void AddAssistantToolCallMessage(Text::CStringNN rawMessage);
-		void AddToolResultMessage(Text::CStringNN toolCallId, Text::CStringNN content);
+		void AddAssistantToolCallMessage(Text::CStringNZ rawMessage);
+		void AddToolResultMessage(Text::CStringNZ toolCallId, Text::CStringNZ content);
 		void AddTool(NN<OpenAITool> tool);
 		void ToJSON(NN<Text::StringBuilderUTF8> sb) const;
 	};
@@ -161,9 +161,9 @@ namespace Net
 	class OpenAIResponse
 	{
 	private:
-		Text::CStringNN model;
+		Text::CStringNZ model;
 		Text::CString previousResponseId;
-		Text::CStringNN userInput;
+		Text::CStringNZ userInput;
 		Text::CString systemInput;
 		Data::ArrayListStringNN fileList;
 		Data::ArrayListStringNN fileNameList;
@@ -176,13 +176,13 @@ namespace Net
 		Data::ArrayListNN<OpenAITool> tools;
 
 	public:
-		OpenAIResponse(Text::CStringNN model, Text::CStringNN userInput, Text::CString systemInput);
+		OpenAIResponse(Text::CStringNZ model, Text::CStringNZ userInput, Text::CString systemInput);
 		~OpenAIResponse();
 
-		Text::CStringNN GetModel() const;
-		Text::CStringNN GetUserInput() const;
+		Text::CStringNZ GetModel() const;
+		Text::CStringNZ GetUserInput() const;
 		Text::CString GetSystemInput() const;
-		void SetPreviousResponseId(Text::CStringNN responseId);
+		void SetPreviousResponseId(Text::CStringZ responseId);
 		void SetReasoningEffort(OpenAIReasoningEffort effort);
 		void SetMaxTokens(UIntOS maxTokens);
 		void SetTemperature(Double temperature);
@@ -190,7 +190,7 @@ namespace Net
 		void SetBackground(Bool background);
 		void SetStream(Bool stream);
 		void AddTool(NN<OpenAITool> tool);
-		Bool AddFile(Text::CStringNN filePath);
+		Bool AddFile(Text::CStringNZ filePath);
 		void ToJSON(NN<Text::StringBuilderUTF8> sb) const;
 	};
 
@@ -201,10 +201,10 @@ namespace Net
 		NN<Text::String> responseText;
 		Optional<Text::JSONBase> responseJSON;
 
-		Optional<Text::String> GetJSONStr(Text::CStringNN name) const;
-		Bool GetJSONInt64(Text::CStringNN name, OutParam<Int64> value) const;
-		Bool GetJSONBool(Text::CStringNN name) const;
-		Double GetJSONDoubleOrNAN(Text::CStringNN name) const;
+		Optional<Text::String> GetJSONStr(Text::CStringNZ name) const;
+		Bool GetJSONInt64(Text::CStringNZ name, OutParam<Int64> value) const;
+		Bool GetJSONBool(Text::CStringNZ name) const;
+		Double GetJSONDoubleOrNAN(Text::CStringNZ name) const;
 	public:
 		OpenAIResult(UInt32 statusCode, Text::CStringNZ responseText);
 		virtual ~OpenAIResult();
@@ -260,7 +260,7 @@ namespace Net
 		virtual Bool IsStream() const;
 		virtual void LockAccess(NN<Sync::MutexUsage> mutUsage);
 		virtual Text::CString GetOutputReasoning() const;
-		virtual Text::CStringNN GetOutputMessage() const;
+		virtual Text::CStringZ GetOutputMessage() const;
 		Optional<Text::String> NextEvent();
 	};
 }

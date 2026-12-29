@@ -14,12 +14,12 @@ namespace Net
 		static void AddHCIPacketType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt8 packetType);
 		static void AddParamLen(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt8 len);
 		static void AddCmdOpcode(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt16 cmd);
-		static void AddBDAddr(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNN name, UnsafeArray<const UInt8> mac, Bool randomAddr);
+		static void AddBDAddr(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNZ name, UnsafeArray<const UInt8> mac, Bool randomAddr);
 		static void AddScanType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt8 scanType);
 		static void AddScanFilterPolicy(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt8 scanType);
 		static void AddScanInterval(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt16 scanInt);
 		static void AddScanWindow(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt16 scanWind);
-		static void AddAddrType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNN name, UInt8 addrType);
+		static void AddAddrType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNZ name, UInt8 addrType);
 		static void AddHCIEvent(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt8 evt);
 		static void AddLESubEvent(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt8 subEvt);
 		static void AddAdvEvtType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt8 evtType);
@@ -31,7 +31,7 @@ namespace Net
 		static void AddClassOfDevice(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt32 cls);
 		static void AddClockOffset(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt16 ofst);
 		static void AddExAdvEvtType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt16 evtType);
-		static void AddPHYType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNN name, UInt8 phyType);
+		static void AddPHYType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNZ name, UInt8 phyType);
 		static void AddAdvSID(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt8 sid);
 		static void AddTxPower(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Int8 txPower);
 		static void AddPeriodicAdv(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, UInt16 interval);

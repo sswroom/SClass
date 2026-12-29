@@ -40,16 +40,16 @@ namespace AI
 		Sync::Thread thread;
 		UIntOS maxSessCount;
 
-		static Text::CStringNN RequestStatusGetName(RequestStatus status);
+		static Text::CStringZ RequestStatusGetName(RequestStatus status);
 		static void __stdcall ProcessThread(NN<Sync::Thread> t);
 		static void __stdcall FreeAIRequest(NN<AIRequest> req);
 
-		static Bool __stdcall ReqFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr);
-		static Bool __stdcall SessFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr);
-		static Bool __stdcall SessListFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr);
+		static Bool __stdcall ReqFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr);
+		static Bool __stdcall SessFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr);
+		static Bool __stdcall SessListFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr);
 
 	public:
-		AIAgentHandler(NN<AI::AIAgent> agent, NN<IO::LogTool> log, NN<Text::String> systemPrompt, Text::CStringNN webPath, UIntOS concurrCount, UIntOS maxSessCount);
+		AIAgentHandler(NN<AI::AIAgent> agent, NN<IO::LogTool> log, NN<Text::String> systemPrompt, Text::CStringNZ webPath, UIntOS concurrCount, UIntOS maxSessCount);
 		virtual ~AIAgentHandler();
 	};
 }

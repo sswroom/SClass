@@ -126,7 +126,7 @@ Bool Net::WebServer::WebRequest::GetIfModifiedSince(NN<Data::DateTime> dt) const
 	return false;
 }
 
-Bool Net::WebServer::WebRequest::GetCookie(Text::CStringNN name, NN<Text::StringBuilderUTF8> sb) const
+Bool Net::WebServer::WebRequest::GetCookie(Text::CStringNZ name, NN<Text::StringBuilderUTF8> sb) const
 {
 	NN<Text::String> cookie;
 	if (!this->GetSHeader(CSTR("Cookie")).SetTo(cookie))
@@ -158,7 +158,7 @@ Bool Net::WebServer::WebRequest::GetCookie(Text::CStringNN name, NN<Text::String
 	return found;
 }
 
-Optional<Text::String> Net::WebServer::WebRequest::GetCookieAsNew(Text::CStringNN name) const
+Optional<Text::String> Net::WebServer::WebRequest::GetCookieAsNew(Text::CStringNZ name) const
 {
 	NN<Text::String> cookie;
 	if (!this->GetSHeader(CSTR("Cookie")).SetTo(cookie))
@@ -231,7 +231,7 @@ UnsafeArrayOpt<UTF8Char> Net::WebServer::WebRequest::GetQueryString(UnsafeArray<
 	
 }
 
-UnsafeArrayOpt<UTF8Char> Net::WebServer::WebRequest::GetQueryValueStr(Text::CStringNN name, UnsafeArray<UTF8Char> buff, UIntOS buffSize)
+UnsafeArrayOpt<UTF8Char> Net::WebServer::WebRequest::GetQueryValueStr(Text::CStringNZ name, UnsafeArray<UTF8Char> buff, UIntOS buffSize)
 {
 	NN<Text::String> s;
 	if (!this->GetQueryValue(name).SetTo(s))
@@ -239,7 +239,7 @@ UnsafeArrayOpt<UTF8Char> Net::WebServer::WebRequest::GetQueryValueStr(Text::CStr
 	return Text::StrConcatCS(buff, s->v, s->leng, buffSize);
 }
 
-Bool Net::WebServer::WebRequest::GetQueryValueI16(Text::CStringNN name, OutParam<Int16> val)
+Bool Net::WebServer::WebRequest::GetQueryValueI16(Text::CStringNZ name, OutParam<Int16> val)
 {
 	NN<Text::String> s;
 	if (!this->GetQueryValue(name).SetTo(s))
@@ -247,7 +247,7 @@ Bool Net::WebServer::WebRequest::GetQueryValueI16(Text::CStringNN name, OutParam
 	return s->ToInt16(val);
 }
 
-Bool Net::WebServer::WebRequest::GetQueryValueU16(Text::CStringNN name, OutParam<UInt16> val)
+Bool Net::WebServer::WebRequest::GetQueryValueU16(Text::CStringNZ name, OutParam<UInt16> val)
 {
 	NN<Text::String> s;
 	if (!this->GetQueryValue(name).SetTo(s))
@@ -255,7 +255,7 @@ Bool Net::WebServer::WebRequest::GetQueryValueU16(Text::CStringNN name, OutParam
 	return s->ToUInt16(val);
 }
 
-Bool Net::WebServer::WebRequest::GetQueryValueI32(Text::CStringNN name, OutParam<Int32> val)
+Bool Net::WebServer::WebRequest::GetQueryValueI32(Text::CStringNZ name, OutParam<Int32> val)
 {
 	NN<Text::String> s;
 	if (!this->GetQueryValue(name).SetTo(s))
@@ -263,7 +263,7 @@ Bool Net::WebServer::WebRequest::GetQueryValueI32(Text::CStringNN name, OutParam
 	return s->ToInt32(val);
 }
 
-Bool Net::WebServer::WebRequest::GetQueryValueU32(Text::CStringNN name, OutParam<UInt32> val)
+Bool Net::WebServer::WebRequest::GetQueryValueU32(Text::CStringNZ name, OutParam<UInt32> val)
 {
 	NN<Text::String> s;
 	if (!this->GetQueryValue(name).SetTo(s))
@@ -271,7 +271,7 @@ Bool Net::WebServer::WebRequest::GetQueryValueU32(Text::CStringNN name, OutParam
 	return s->ToUInt32(val);
 }
 
-Bool Net::WebServer::WebRequest::GetQueryValueI64(Text::CStringNN name, OutParam<Int64> val)
+Bool Net::WebServer::WebRequest::GetQueryValueI64(Text::CStringNZ name, OutParam<Int64> val)
 {
 	NN<Text::String> s;
 	if (!this->GetQueryValue(name).SetTo(s))
@@ -279,7 +279,7 @@ Bool Net::WebServer::WebRequest::GetQueryValueI64(Text::CStringNN name, OutParam
 	return s->ToInt64(val);
 }
 
-Bool Net::WebServer::WebRequest::GetQueryValueU64(Text::CStringNN name, OutParam<UInt64> val)
+Bool Net::WebServer::WebRequest::GetQueryValueU64(Text::CStringNZ name, OutParam<UInt64> val)
 {
 	NN<Text::String> s;
 	if (!this->GetQueryValue(name).SetTo(s))
@@ -287,7 +287,7 @@ Bool Net::WebServer::WebRequest::GetQueryValueU64(Text::CStringNN name, OutParam
 	return s->ToUInt64(val);
 }
 
-Bool Net::WebServer::WebRequest::GetQueryValueF64(Text::CStringNN name, OutParam<Double> val)
+Bool Net::WebServer::WebRequest::GetQueryValueF64(Text::CStringNZ name, OutParam<Double> val)
 {
 	NN<Text::String> s;
 	if (!this->GetQueryValue(name).SetTo(s))
@@ -295,7 +295,7 @@ Bool Net::WebServer::WebRequest::GetQueryValueF64(Text::CStringNN name, OutParam
 	return s->ToDouble(val);
 }
 
-Bool Net::WebServer::WebRequest::GetHTTPFormInt16(Text::CStringNN name, OutParam<Int16> valOut)
+Bool Net::WebServer::WebRequest::GetHTTPFormInt16(Text::CStringNZ name, OutParam<Int16> valOut)
 {
 	NN<Text::String> s;
 	if (!this->GetHTTPFormStr(name).SetTo(s))
@@ -305,7 +305,7 @@ Bool Net::WebServer::WebRequest::GetHTTPFormInt16(Text::CStringNN name, OutParam
 	return s->ToInt16(valOut);
 }
 
-Bool Net::WebServer::WebRequest::GetHTTPFormUInt16(Text::CStringNN name, OutParam<UInt16> valOut)
+Bool Net::WebServer::WebRequest::GetHTTPFormUInt16(Text::CStringNZ name, OutParam<UInt16> valOut)
 {
 	NN<Text::String> s;
 	if (!this->GetHTTPFormStr(name).SetTo(s))
@@ -315,7 +315,7 @@ Bool Net::WebServer::WebRequest::GetHTTPFormUInt16(Text::CStringNN name, OutPara
 	return s->ToUInt16(valOut);
 }
 
-Bool Net::WebServer::WebRequest::GetHTTPFormInt32(Text::CStringNN name, OutParam<Int32> valOut)
+Bool Net::WebServer::WebRequest::GetHTTPFormInt32(Text::CStringNZ name, OutParam<Int32> valOut)
 {
 	NN<Text::String> s;
 	if (!this->GetHTTPFormStr(name).SetTo(s))
@@ -325,7 +325,7 @@ Bool Net::WebServer::WebRequest::GetHTTPFormInt32(Text::CStringNN name, OutParam
 	return s->ToInt32(valOut);
 }
 
-Bool Net::WebServer::WebRequest::GetHTTPFormUInt32(Text::CStringNN name, OutParam<UInt32> valOut)
+Bool Net::WebServer::WebRequest::GetHTTPFormUInt32(Text::CStringNZ name, OutParam<UInt32> valOut)
 {
 	NN<Text::String> s;
 	if (!this->GetHTTPFormStr(name).SetTo(s))
@@ -335,7 +335,7 @@ Bool Net::WebServer::WebRequest::GetHTTPFormUInt32(Text::CStringNN name, OutPara
 	return s->ToUInt32(valOut);
 }
 
-Bool Net::WebServer::WebRequest::GetHTTPFormInt64(Text::CStringNN name, OutParam<Int64> valOut)
+Bool Net::WebServer::WebRequest::GetHTTPFormInt64(Text::CStringNZ name, OutParam<Int64> valOut)
 {
 	NN<Text::String> s;
 	if (!this->GetHTTPFormStr(name).SetTo(s))
@@ -345,7 +345,7 @@ Bool Net::WebServer::WebRequest::GetHTTPFormInt64(Text::CStringNN name, OutParam
 	return s->ToInt64(valOut);
 }
 
-Bool Net::WebServer::WebRequest::GetHTTPFormUInt64(Text::CStringNN name, OutParam<UInt64> valOut)
+Bool Net::WebServer::WebRequest::GetHTTPFormUInt64(Text::CStringNZ name, OutParam<UInt64> valOut)
 {
 	NN<Text::String> s;
 	if (!this->GetHTTPFormStr(name).SetTo(s))
@@ -355,7 +355,7 @@ Bool Net::WebServer::WebRequest::GetHTTPFormUInt64(Text::CStringNN name, OutPara
 	return s->ToUInt64(valOut);
 }
 
-Bool Net::WebServer::WebRequest::GetHTTPFormDouble(Text::CStringNN name, OutParam<Double> valOut)
+Bool Net::WebServer::WebRequest::GetHTTPFormDouble(Text::CStringNZ name, OutParam<Double> valOut)
 {
 	NN<Text::String> s;
 	if (!this->GetHTTPFormStr(name).SetTo(s))
@@ -365,7 +365,7 @@ Bool Net::WebServer::WebRequest::GetHTTPFormDouble(Text::CStringNN name, OutPara
 	return s->ToDouble(valOut);
 }
 
-Double Net::WebServer::WebRequest::GetHTTPFormDoubleOrNAN(Text::CStringNN name)
+Double Net::WebServer::WebRequest::GetHTTPFormDoubleOrNAN(Text::CStringNZ name)
 {
 	NN<Text::String> s;
 	if (!this->GetHTTPFormStr(name).SetTo(s))
@@ -494,7 +494,7 @@ void Net::WebServer::WebRequest::GetRequestAddr(NN<Net::SocketUtil::AddressInfo>
 	addr.SetVal(this->GetClientAddr().Ptr()[0]);
 }
 
-Text::CStringNN Net::WebServer::WebRequest::RequestProtocolGetName(RequestProtocol reqProto)
+Text::CStringZ Net::WebServer::WebRequest::RequestProtocolGetName(RequestProtocol reqProto)
 {
 	switch (reqProto)
 	{

@@ -369,8 +369,8 @@ void Crypto::Cert::X509File::AppendTBSCertList(UnsafeArray<const UInt8> pdu, Uns
 	Data::DateTime dt;
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN name;
-	Text::CStringNN nnvarName;
+	Text::CStringZ name;
+	Text::CStringZ nnvarName;
 	Char cbuff[256];
 	Char cbuff2[20];
 	UnsafeArray<Char> cptr = Text::StrConcat(cbuff, path);
@@ -825,7 +825,7 @@ Bool Crypto::Cert::X509File::IsContentInfo(UnsafeArray<const UInt8> pdu, UnsafeA
 void Crypto::Cert::X509File::AppendContentInfo(UnsafeArray<const UInt8> pdu, UnsafeArray<const UInt8> pduEnd, UnsafeArray<const Char> path, NN<Text::StringBuilderUTF8> sb, Text::CString varName, ContentDataType dataType)
 {
 	UTF8Char sbuff[128];
-	Text::CStringNN nnvarName;
+	Text::CStringZ nnvarName;
 	UnsafeArray<UTF8Char> sptr;
 	UIntOS buffSize;
 	Net::ASN1Util::ItemType itemType;
@@ -956,7 +956,7 @@ void Crypto::Cert::X509File::AppendPFX(UnsafeArray<const UInt8> pdu, UnsafeArray
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN nnvarName;
+	Text::CStringZ nnvarName;
 	UIntOS buffSize;
 	Net::ASN1Util::ItemType itemType;
 	UnsafeArray<const UInt8> buff;
@@ -3173,7 +3173,7 @@ Crypto::Hash::HashType Crypto::Cert::X509File::GetAlgHash(AlgType algType)
 	}
 }
 
-Text::CStringNN Crypto::Cert::X509File::FileTypeGetName(FileType fileType)
+Text::CStringZ Crypto::Cert::X509File::FileTypeGetName(FileType fileType)
 {
 	switch (fileType)
 	{
@@ -3202,7 +3202,7 @@ Text::CStringNN Crypto::Cert::X509File::FileTypeGetName(FileType fileType)
 	}
 }
 
-Text::CStringNN Crypto::Cert::X509File::KeyTypeGetName(KeyType keyType)
+Text::CStringZ Crypto::Cert::X509File::KeyTypeGetName(KeyType keyType)
 {
 	switch (keyType)
 	{
@@ -3224,7 +3224,7 @@ Text::CStringNN Crypto::Cert::X509File::KeyTypeGetName(KeyType keyType)
 	}
 }
 
-Text::CStringNN Crypto::Cert::X509File::KeyTypeGetOID(KeyType keyType)
+Text::CStringZ Crypto::Cert::X509File::KeyTypeGetOID(KeyType keyType)
 {
 	switch (keyType)
 	{
@@ -3245,7 +3245,7 @@ Text::CStringNN Crypto::Cert::X509File::KeyTypeGetOID(KeyType keyType)
 	}
 }
 
-Text::CStringNN Crypto::Cert::X509File::ECNameGetName(ECName ecName)
+Text::CStringZ Crypto::Cert::X509File::ECNameGetName(ECName ecName)
 {
 	switch (ecName)
 	{
@@ -3261,7 +3261,7 @@ Text::CStringNN Crypto::Cert::X509File::ECNameGetName(ECName ecName)
 	}
 }
 
-Text::CStringNN Crypto::Cert::X509File::ECNameGetOID(ECName ecName)
+Text::CStringZ Crypto::Cert::X509File::ECNameGetOID(ECName ecName)
 {
 	switch (ecName)
 	{
@@ -3277,7 +3277,7 @@ Text::CStringNN Crypto::Cert::X509File::ECNameGetOID(ECName ecName)
 	}
 }
 
-Text::CStringNN Crypto::Cert::X509File::ValidStatusGetName(ValidStatus validStatus)
+Text::CStringZ Crypto::Cert::X509File::ValidStatusGetName(ValidStatus validStatus)
 {
 	switch (validStatus)
 	{
@@ -3302,7 +3302,7 @@ Text::CStringNN Crypto::Cert::X509File::ValidStatusGetName(ValidStatus validStat
 	}
 }
 
-Text::CStringNN Crypto::Cert::X509File::ValidStatusGetDesc(ValidStatus validStatus)
+Text::CStringZ Crypto::Cert::X509File::ValidStatusGetDesc(ValidStatus validStatus)
 {
 	switch (validStatus)
 	{

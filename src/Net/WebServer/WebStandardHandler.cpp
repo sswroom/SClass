@@ -83,9 +83,9 @@ void Net::WebServer::WebStandardHandler::AddCustomHeaders(NN<Net::WebServer::Web
 {
 }
 
-Bool Net::WebServer::WebStandardHandler::ResponseJSONStr(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, IntOS cacheAge, Text::CStringNN json)
+Bool Net::WebServer::WebStandardHandler::ResponseJSONStr(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, IntOS cacheAge, Text::CStringNZ json)
 {
-	Text::CStringNN mime = CSTR("application/json");
+	Text::CStringZ mime = CSTR("application/json");
 	this->AddResponseHeaders(req, resp);
 	resp->AddCacheControl(cacheAge);
 	resp->AddContentType(mime);
@@ -99,7 +99,7 @@ Bool Net::WebServer::WebStandardHandler::ResponseStatus(NN<Net::WebServer::WebRe
 	return resp->ResponseError(req, sc);
 }
 
-Bool Net::WebServer::WebStandardHandler::ResponseAllowOptions(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, UIntOS maxAge, Text::CStringNN options)
+Bool Net::WebServer::WebStandardHandler::ResponseAllowOptions(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, UIntOS maxAge, Text::CStringNZ options)
 {
 	Text::StringBuilderUTF8 sb;
 	if (req->GetHeaderC(sb, CSTR("Access-Control-Request-Method")) && !this->allowOrigin.IsNull())
@@ -203,12 +203,12 @@ void Net::WebServer::WebStandardHandler::DoWebRequest(NN<Net::WebServer::WebRequ
 	}
 }
 
-Bool Net::WebServer::WebStandardHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::WebStandardHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	return DoRequest(req, resp, subReq);
 }
 
-void Net::WebServer::WebStandardHandler::HandlePath(Text::CStringNN relativePath, NN<Net::WebServer::WebStandardHandler> hdlr, Bool needRelease)
+void Net::WebServer::WebStandardHandler::HandlePath(Text::CStringNZ relativePath, NN<Net::WebServer::WebStandardHandler> hdlr, Bool needRelease)
 {
 	NN<Net::WebServer::WebStandardHandler> subHdlr;
 	if (relativePath.v[0] != '/')

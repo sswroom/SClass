@@ -44,7 +44,7 @@ Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::ReadVInt(Data::ByteArray buffP
 	return buffPtr;
 }
 
-UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNN name, UnsafeArray<const UInt8> buffPtr)
+UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNZ name, UnsafeArray<const UInt8> buffPtr)
 {
 	UInt64 iVal;
 	UnsafeArray<const UInt8> nextPtr = ReadVInt(buffPtr, iVal);
@@ -52,7 +52,7 @@ UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAn
 	return nextPtr;
 }
 
-UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNN name, UnsafeArray<const UInt8> buffPtr, OptOut<UInt64> val)
+UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNZ name, UnsafeArray<const UInt8> buffPtr, OptOut<UInt64> val)
 {
 	UInt64 iVal;
 	UnsafeArray<const UInt8> nextPtr = ReadVInt(buffPtr, iVal);
@@ -61,7 +61,7 @@ UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAn
 	return nextPtr;
 }
 
-Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNN name, Data::ByteArray buffPtr)
+Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNZ name, Data::ByteArray buffPtr)
 {
 	UInt64 iVal;
 	Data::ByteArray nextPtr = ReadVInt(buffPtr, iVal);
@@ -69,7 +69,7 @@ Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::Fr
 	return nextPtr;
 }
 
-Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNN name, Data::ByteArray buffPtr, OptOut<UInt64> val)
+Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNZ name, Data::ByteArray buffPtr, OptOut<UInt64> val)
 {
 	UInt64 iVal;
 	Data::ByteArray nextPtr = ReadVInt(buffPtr, iVal);
@@ -78,7 +78,7 @@ Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::AddVInt(NN<IO::FileAnalyse::Fr
 	return nextPtr;
 }
 
-UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVHex(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNN name, UnsafeArray<const UInt8> buffPtr, OptOut<UInt64> val)
+UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVHex(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNZ name, UnsafeArray<const UInt8> buffPtr, OptOut<UInt64> val)
 {
 	UInt64 iVal;
 	UnsafeArray<const UInt8> nextPtr = ReadVInt(buffPtr, iVal);
@@ -87,7 +87,7 @@ UnsafeArray<const UInt8> IO::FileAnalyse::RAR5FileAnalyse::AddVHex(NN<IO::FileAn
 	return nextPtr;
 }
 
-Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::AddVHex(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNN name, Data::ByteArray buffPtr, OptOut<UInt64> val)
+Data::ByteArray IO::FileAnalyse::RAR5FileAnalyse::AddVHex(NN<IO::FileAnalyse::FrameDetail> frame, UIntOS ofst, Text::CStringNZ name, Data::ByteArray buffPtr, OptOut<UInt64> val)
 {
 	UInt64 iVal;
 	Data::ByteArray nextPtr = ReadVInt(buffPtr, iVal);

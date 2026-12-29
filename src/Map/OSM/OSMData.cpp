@@ -444,7 +444,7 @@ void Map::OSM::OSMData::Init()
 	this->SetStyleDefault();
 }
 
-Map::OSM::OSMData::OSMData(Text::CStringNN sourceName) : Map::MapDrawLayer(sourceName, 0, CSTR("OSM"), Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
+Map::OSM::OSMData::OSMData(Text::CStringNZ sourceName) : Map::MapDrawLayer(sourceName, 0, CSTR("OSM"), Math::CSys::CoordinateSystemManager::CreateWGS84Csys())
 {
 	this->Init();
 }
@@ -701,7 +701,7 @@ void Map::OSM::OSMData::SetOSMBase(Data::Timestamp baseTime)
 	this->osmBaseTime = baseTime;
 }
 
-void Map::OSM::OSMData::SetNote(Text::CStringNN note)
+void Map::OSM::OSMData::SetNote(Text::CStringNZ note)
 {
 	OPTSTR_DEL(this->note);
 	this->note = Text::String::New(note);

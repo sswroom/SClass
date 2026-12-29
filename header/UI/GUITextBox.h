@@ -16,7 +16,7 @@ namespace UI
 		GUITextBox(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUITextBox();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		virtual void EventTextChange();
 		virtual UI::EventState EventKeyDown(UInt32 osKey);
 		virtual void HandleTextChanged(UI::UIEvent hdlr, AnyType userObj);
@@ -26,8 +26,8 @@ namespace UI
 		virtual void SetReadOnly(Bool isReadOnly) = 0;
 		virtual void SetPasswordChar(UTF32Char c) = 0;
 
-		virtual void SetText(Text::CStringNN text) = 0;
-		virtual void SetUnixText(Text::CStringNN text);
+		virtual void SetText(Text::CStringZ text) = 0;
+		virtual void SetUnixText(Text::CStringZ text);
 		virtual UnsafeArrayOpt<UTF8Char> GetText(UnsafeArray<UTF8Char> buff) = 0;
 		virtual Bool GetText(NN<Text::StringBuilderUTF8> sb) = 0;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam) = 0;

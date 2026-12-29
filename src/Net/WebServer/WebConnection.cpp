@@ -322,7 +322,7 @@ void Net::WebServer::WebConnection::ReceivedData(const Data::ByteArrayR &buff)
 						this->dataBuff[i] = 0;
 						if (this->currReq.SetTo(currReq))
 						{
-							currReq->AddHeader(Text::CStringNN(&this->dataBuff[lineStart], nameLen), Text::CStringNN(&this->dataBuff[lineStart + (UIntOS)strIndex], i - lineStart - strIndex));
+							currReq->AddHeader(Text::CStringNZ(&this->dataBuff[lineStart], nameLen), Text::CStringNZ(&this->dataBuff[lineStart + (UIntOS)strIndex], i - lineStart - strIndex));
 						}
 					}
 				}
@@ -428,7 +428,7 @@ void Net::WebServer::WebConnection::SendHeaders(Net::WebServer::WebRequest::Requ
 	}
 	sptr = Text::StrInt32(sptr, this->respStatus);
 	*sptr++ = ' ';
-	Text::CStringNN codeName;
+	Text::CStringZ codeName;
 	if (Net::WebStatus::GetCodeName(this->respStatus).SetTo(codeName))
 	{
 		sptr = Text::StrConcatNE(sptr, codeName.v, codeName.leng);
@@ -481,7 +481,7 @@ void Net::WebServer::WebConnection::ProcessResponse()
 			}
 		
 			sbuff[i] = 0;
-			proxyCli = this->clif->Create(Text::CStringNN(sbuff, i), (UInt16)Text::StrToInt32(&sbuff[i + 1]), 30000);
+			proxyCli = this->clif->Create(Text::CStringNZ(sbuff, i), (UInt16)Text::StrToInt32(&sbuff[i + 1]), 30000);
 			if (proxyCli->IsConnectError())
 			{
 				proxyCli.Delete();
@@ -603,7 +603,7 @@ void Net::WebServer::WebConnection::ProcessResponse()
 								}
 								else
 								{
-									this->AddHeader(Text::CStringNN(sbuffHdr, k), CSTRZP(&sbuffHdr[k + 2], hdrPtr));
+									this->AddHeader(Text::CStringNZ(sbuffHdr, k), CSTRZP(&sbuffHdr[k + 2], hdrPtr));
 								}
 							}
 						}
@@ -775,7 +775,7 @@ Int32 Net::WebServer::WebConnection::GetStatusCode()
 	return this->respStatus;
 }
 
-Bool Net::WebServer::WebConnection::AddHeader(Text::CStringNN name, Text::CStringNN value)
+Bool Net::WebServer::WebConnection::AddHeader(Text::CStringNZ name, Text::CStringNZ value)
 {
 	if (this->respHeaderSent)
 		return false;
@@ -916,7 +916,7 @@ Bool Net::WebServer::WebConnection::SwitchProtocol(Optional<ProtocolHandler> pro
 	return true;
 }
 
-Text::CStringNN Net::WebServer::WebConnection::GetRespHeaders()
+Text::CStringZ Net::WebServer::WebConnection::GetRespHeaders()
 {
 	return this->respHeaders.ToCString();
 }

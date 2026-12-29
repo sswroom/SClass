@@ -12,7 +12,7 @@ namespace DB
 		private:
 			NN<Text::String> commandText;
 		public:
-			SQLMetaCommand(Text::CStringNN commandText);
+			SQLMetaCommand(Text::CStringNZ commandText);
 			virtual ~SQLMetaCommand();
 
 			virtual CommandType GetCommandType() const;

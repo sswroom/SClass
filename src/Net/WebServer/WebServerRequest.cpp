@@ -259,8 +259,8 @@ void Net::WebServer::WebServerRequest::ParseFormPart(UnsafeArray<UInt8> data, UI
 		i++;
 	}
 
-	Text::CStringNN formNameNN;
-	Text::CStringNN fileNameNN;
+	Text::CStringZ formNameNN;
+	Text::CStringZ fileNameNN;
 	if (contType == 1)
 	{
 		NN<Text::String> s;
@@ -293,7 +293,7 @@ void Net::WebServer::WebServerRequest::ParseFormPart(UnsafeArray<UInt8> data, UI
 	SDEL_TEXT(fileName.v);
 }
 
-Text::CStringNN Net::WebServer::WebServerRequest::ParseHeaderVal(UnsafeArray<UTF8Char> headerData, UIntOS dataLen)
+Text::CStringZ Net::WebServer::WebServerRequest::ParseHeaderVal(UnsafeArray<UTF8Char> headerData, UIntOS dataLen)
 {
 	UnsafeArray<UTF8Char> outStr;
 	if (headerData[0] == '"' && headerData[dataLen-1] == '"')
@@ -312,7 +312,7 @@ Text::CStringNN Net::WebServer::WebServerRequest::ParseHeaderVal(UnsafeArray<UTF
 	return {outStr, dataLen};
 }
 
-Net::WebServer::WebServerRequest::WebServerRequest(Text::CStringNN requestURI, Net::WebUtil::RequestMethod reqMeth, RequestProtocol reqProto, NN<Net::TCPClient> cli, NN<const Net::SocketUtil::AddressInfo> cliAddr, UInt16 cliPort, UInt16 svrPort)
+Net::WebServer::WebServerRequest::WebServerRequest(Text::CStringNZ requestURI, Net::WebUtil::RequestMethod reqMeth, RequestProtocol reqProto, NN<Net::TCPClient> cli, NN<const Net::SocketUtil::AddressInfo> cliAddr, UInt16 cliPort, UInt16 svrPort)
 {
 	this->requestURI = Text::String::New(requestURI);
 	this->reqMeth = reqMeth;
@@ -373,18 +373,18 @@ Net::WebServer::WebServerRequest::~WebServerRequest()
 	this->remoteCert.Delete();
 }
 
-void Net::WebServer::WebServerRequest::AddHeader(Text::CStringNN name, Text::CStringNN value)
+void Net::WebServer::WebServerRequest::AddHeader(Text::CStringNZ name, Text::CStringNZ value)
 {
 	Optional<Text::String> s = this->headers.PutC(name, Text::String::New(value));
 	OPTSTR_DEL(s);
 }
 
-Optional<Text::String> Net::WebServer::WebServerRequest::GetSHeader(Text::CStringNN name) const
+Optional<Text::String> Net::WebServer::WebServerRequest::GetSHeader(Text::CStringNZ name) const
 {
 	return this->headers.GetC(name);
 }
 
-UnsafeArrayOpt<UTF8Char> Net::WebServer::WebServerRequest::GetHeader(UnsafeArray<UTF8Char> sbuff, Text::CStringNN name, UIntOS buffLen) const
+UnsafeArrayOpt<UTF8Char> Net::WebServer::WebServerRequest::GetHeader(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ name, UIntOS buffLen) const
 {
 	NN<Text::String> s;
 	if (this->GetSHeader(name).SetTo(s))
@@ -397,7 +397,7 @@ UnsafeArrayOpt<UTF8Char> Net::WebServer::WebServerRequest::GetHeader(UnsafeArray
 	}
 }
 
-Bool Net::WebServer::WebServerRequest::GetHeaderC(NN<Text::StringBuilderUTF8> sb, Text::CStringNN name) const
+Bool Net::WebServer::WebServerRequest::GetHeaderC(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ name) const
 {
 	NN<Text::String> hdr;
 	if (!this->GetSHeader(name).SetTo(hdr))
@@ -446,7 +446,7 @@ Net::WebServer::WebRequest::RequestProtocol Net::WebServer::WebServerRequest::Ge
 	return this->reqProto;
 }
 
-Optional<Text::String> Net::WebServer::WebServerRequest::GetQueryValue(Text::CStringNN name)
+Optional<Text::String> Net::WebServer::WebServerRequest::GetQueryValue(Text::CStringNZ name)
 {
 	NN<Data::FastStringMapNN<Text::String>> queryMap;
 	if (!this->queryMap.SetTo(queryMap))
@@ -456,7 +456,7 @@ Optional<Text::String> Net::WebServer::WebServerRequest::GetQueryValue(Text::CSt
 	return queryMap->GetC(name);
 }
 
-Bool Net::WebServer::WebServerRequest::HasQuery(Text::CStringNN name)
+Bool Net::WebServer::WebServerRequest::HasQuery(Text::CStringNZ name)
 {
 	NN<Data::FastStringMapNN<Text::String>> queryMap;
 	if (!this->queryMap.SetTo(queryMap))
@@ -548,7 +548,7 @@ void Net::WebServer::WebServerRequest::ParseHTTPForm()
 	}
 }
 
-Optional<Text::String> Net::WebServer::WebServerRequest::GetHTTPFormStr(Text::CStringNN name)
+Optional<Text::String> Net::WebServer::WebServerRequest::GetHTTPFormStr(Text::CStringNZ name)
 {
 	NN<Data::FastStringMapNN<Text::String>> formMap;
 	if (!this->formMap.SetTo(formMap))
@@ -556,7 +556,7 @@ Optional<Text::String> Net::WebServer::WebServerRequest::GetHTTPFormStr(Text::CS
 	return formMap->GetC(name);
 }
 
-UnsafeArrayOpt<const UInt8> Net::WebServer::WebServerRequest::GetHTTPFormFile(Text::CStringNN formName, UIntOS index, UnsafeArrayOpt<UTF8Char> fileName, UIntOS fileNameBuffSize, OptOut<UnsafeArray<UTF8Char>> fileNameEnd, OptOut<UIntOS> fileSize)
+UnsafeArrayOpt<const UInt8> Net::WebServer::WebServerRequest::GetHTTPFormFile(Text::CStringNZ formName, UIntOS index, UnsafeArrayOpt<UTF8Char> fileName, UIntOS fileNameBuffSize, OptOut<UnsafeArray<UTF8Char>> fileNameEnd, OptOut<UIntOS> fileSize)
 {
 	UnsafeArray<UInt8> reqData;
 	NN<Data::ArrayListNN<FormFileInfo>> formFileList;

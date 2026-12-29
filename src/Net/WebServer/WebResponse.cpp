@@ -12,7 +12,7 @@ Net::WebServer::WebResponse::WebResponse(NN<Text::String> sourceName) : IO::Stre
 {
 }
 
-Net::WebServer::WebResponse::WebResponse(Text::CStringNN sourceName) : IO::Stream(sourceName)
+Net::WebServer::WebResponse::WebResponse(Text::CStringNZ sourceName) : IO::Stream(sourceName)
 {
 }
 
@@ -32,7 +32,7 @@ Bool Net::WebServer::WebResponse::ResponseError(NN<Net::WebServer::WebRequest> r
 	sb.AppendNE(UTF8STRC("<title>"));
 	sb.AppendI32(code);
 	sb.AppendNE(UTF8STRC(" "));
-	Text::CStringNN codeName = Net::WebStatus::GetCodeName(code).Or(CSTR("Unknown"));
+	Text::CStringZ codeName = Net::WebStatus::GetCodeName(code).Or(CSTR("Unknown"));
 	sb.AppendNE(codeName.v, codeName.leng);
 	sb.AppendNE(UTF8STRC("</title>\r\n"));
 	sb.AppendNE(UTF8STRC("</head><body>\r\n"));
@@ -45,7 +45,7 @@ Bool Net::WebServer::WebResponse::ResponseError(NN<Net::WebServer::WebRequest> r
 	return true;
 }
 
-Bool Net::WebServer::WebResponse::RedirectURL(NN<Net::WebServer::WebRequest> req, Text::CStringNN url, IntOS cacheAge)
+Bool Net::WebServer::WebResponse::RedirectURL(NN<Net::WebServer::WebRequest> req, Text::CStringNZ url, IntOS cacheAge)
 {
 	this->AddDefHeaders(req);
 	this->SetStatusCode(Net::WebStatus::SC_MOVED_TEMPORARILY);
@@ -55,7 +55,7 @@ Bool Net::WebServer::WebResponse::RedirectURL(NN<Net::WebServer::WebRequest> req
 	return true;
 }
 
-Bool Net::WebServer::WebResponse::VirtualRedirectURL(NN<Net::WebServer::WebRequest> req, Text::CStringNN url, IntOS cacheAge)
+Bool Net::WebServer::WebResponse::VirtualRedirectURL(NN<Net::WebServer::WebRequest> req, Text::CStringNZ url, IntOS cacheAge)
 {
 	this->AddDefHeaders(req);
 	this->AddCacheControl(cacheAge);
@@ -85,12 +85,12 @@ Bool Net::WebServer::WebResponse::ResponseNotModified(NN<Net::WebServer::WebRequ
 	return true;
 }
 
-Bool Net::WebServer::WebResponse::ResponseText(Text::CStringNN txt)
+Bool Net::WebServer::WebResponse::ResponseText(Text::CStringNZ txt)
 {
 	return ResponseText(txt, CSTR("text/plain"));
 }
 
-Bool Net::WebServer::WebResponse::ResponseText(Text::CStringNN txt, Text::CStringNN contentType)
+Bool Net::WebServer::WebResponse::ResponseText(Text::CStringNZ txt, Text::CStringNZ contentType)
 {
 	this->AddContentLength(txt.leng);
 	this->AddContentType(contentType);

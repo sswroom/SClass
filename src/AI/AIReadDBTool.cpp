@@ -54,7 +54,7 @@ Bool AI::AIReadDBTool::IsNumeric(DB::DBUtil::ColType type)
 	}
 }
 
-Bool AI::AIReadDBTool::SafeFilePart(Text::CStringNN name)
+Bool AI::AIReadDBTool::SafeFilePart(Text::CStringNZ name)
 {
 	if (name.leng == 0)
 		return false;
@@ -68,7 +68,7 @@ Bool AI::AIReadDBTool::SafeFilePart(Text::CStringNN name)
 	return true;
 }
 
-Bool AI::AIReadDBTool::SaveChart(NN<Media::DrawEngine> engine, NN<Data::ChartPlotter> chart, Text::CStringNN fileName)
+Bool AI::AIReadDBTool::SaveChart(NN<Media::DrawEngine> engine, NN<Data::ChartPlotter> chart, Text::CStringNZ fileName)
 {
 	NN<Media::DrawImage> image;
 	UIntOS count = chart->GetChartCount();
@@ -106,7 +106,7 @@ Bool AI::AIReadDBTool::SaveChart(NN<Media::DrawEngine> engine, NN<Data::ChartPlo
 	return saved;
 }
 
-void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBReader> r, Text::CStringNN sessionId, Text::CStringNN path, NN<Data::VariObject> input, NN<AISession> session)
+void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBReader> r, Text::CStringNZ sessionId, Text::CStringNZ path, NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> item;
 	NN<Text::String> fileName;
@@ -390,12 +390,12 @@ void AI::AIReadDBTool::MakeChart(NN<Media::DrawEngine> drawEngine, NN<DB::DBRead
 	}
 	UnsafeArray<const UTF8Char> errorText;
 	if (error.v.SetTo(errorText))
-		session->SetDataText(Text::CStringNN(errorText, error.leng));
+		session->SetDataText(Text::CStringNZ(errorText, error.leng));
 	names.FreeAll();
 	values.DeleteAll();
 }
 
-void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId, Text::CStringNN path, NN<Data::VariObject> input, NN<AISession> session)
+void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNZ sessionId, Text::CStringNZ path, NN<Data::VariObject> input, NN<AISession> session)
 {
 	NN<Data::VariItem> item;
 	NN<Text::String> fileName;
@@ -525,7 +525,7 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 		{
 			if (i != geomCol)
 			{
-				Text::CStringNN name = names.GetItemNoCheck(i)->ToCString();
+				Text::CStringZ name = names.GetItemNoCheck(i)->ToCString();
 				if (r->IsNull(i))
 					json.ObjectAddNull(name);
 				else if (r->GetColType(i, nullptr) == DB::DBUtil::CT_Bool)
@@ -559,7 +559,7 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 	{
 		UnsafeArray<const UTF8Char> errorText;
 		if (error.v.SetTo(errorText))
-			session->SetDataText(Text::CStringNN(errorText, error.leng));
+			session->SetDataText(Text::CStringNZ(errorText, error.leng));
 		return;
 	}
 	if (NN<DB::DBConn>::ConvertFrom(this->db)->GetLastDataError() != DB::DBConn::DataError::NoError)
@@ -570,7 +570,7 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 		return;
 	}
 	json.ArrayEnd();
-	Text::CStringNN content = json.Build();
+	Text::CStringNZ content = json.Build();
 	Text::StringBuilderUTF8 filePath;
 	filePath.Append(path);
 	if (!filePath.EndsWith(IO::Path::PATH_SEPERATOR))
@@ -607,7 +607,7 @@ void AI::AIReadDBTool::MakeGeoJSON(NN<DB::DBReader> r, Text::CStringNN sessionId
 	attachment->Release();
 }
 
-AI::AIReadDBTool::AIReadDBTool(NN<DB::ReadingDB> db, Text::CStringNN schemaName, Bool allowXlsx, Optional<Media::DrawEngine> drawEngine)
+AI::AIReadDBTool::AIReadDBTool(NN<DB::ReadingDB> db, Text::CStringNZ schemaName, Bool allowXlsx, Optional<Media::DrawEngine> drawEngine)
 {
 	this->db = db;
 	this->schemaName = Text::String::New(schemaName);
@@ -617,7 +617,7 @@ AI::AIReadDBTool::AIReadDBTool(NN<DB::ReadingDB> db, Text::CStringNN schemaName,
 	this->maxToolSize = 8192;
 }
 
-AI::AIReadDBTool::AIReadDBTool(NN<DB::ReadingDB> db, Text::CStringNN schemaName, Text::CString filePath, Bool allowXlsx, Optional<Media::DrawEngine> drawEngine) : AIReadDBTool(db, schemaName, allowXlsx, drawEngine)
+AI::AIReadDBTool::AIReadDBTool(NN<DB::ReadingDB> db, Text::CStringNZ schemaName, Text::CString filePath, Bool allowXlsx, Optional<Media::DrawEngine> drawEngine) : AIReadDBTool(db, schemaName, allowXlsx, drawEngine)
 {
 	this->SetAttachmentPath(filePath);
 }
@@ -628,7 +628,7 @@ AI::AIReadDBTool::~AIReadDBTool()
 	OPTSTR_DEL(this->filePath)
 }
 
-Text::CStringNN AI::AIReadDBTool::GetName() const
+Text::CStringZ AI::AIReadDBTool::GetName() const
 {
 	return CSTR("read_database");
 }
@@ -715,7 +715,7 @@ void AI::AIReadDBTool::GetParameters(NN<Net::OpenAIToolParameters> parameters) c
 	parameters->AddParameter(CSTR("maxCount"), CSTR("Maximum rows to return (1-100); defaults to 20"), Net::OpenAIToolParameterType::Integer, false);
 }
 
-Text::CStringNN AI::AIReadDBTool::GetSchemaName() const
+Text::CStringZ AI::AIReadDBTool::GetSchemaName() const
 {
 	return this->schemaName->ToCString();
 }
@@ -725,12 +725,12 @@ UIntOS AI::AIReadDBTool::QueryTableNames(NN<Data::ArrayListStringNN> names) cons
 	return this->db->QueryTableNames(this->schemaName->ToCString(), names);
 }
 
-Optional<DB::TableDef> AI::AIReadDBTool::GetTableDef(Text::CStringNN tableName) const
+Optional<DB::TableDef> AI::AIReadDBTool::GetTableDef(Text::CStringNZ tableName) const
 {
 	return this->db->GetTableDef(this->schemaName->ToCString(), tableName);
 }
 
-Optional<DB::DBReader> AI::AIReadDBTool::QueryTableData(Text::CStringNN tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition) const
+Optional<DB::DBReader> AI::AIReadDBTool::QueryTableData(Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> columnNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition) const
 {
 #ifdef VERBOSE
 	printf("AIReadDBTool: QueryTableData tableName = %s, dataOfst = %llu, maxCnt = %llu\n", tableName.v.Ptr(), dataOfst, maxCnt);
@@ -745,7 +745,7 @@ void AI::AIReadDBTool::CloseReader(NN<DB::DBReader> reader) const
 
 Bool AI::AIReadDBTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 {
-	Text::CStringNN sessionId = session->GetSessionId();
+	Text::CStringZ sessionId = session->GetSessionId();
 	NN<Data::VariItem> actionItem;
 	NN<Text::String> action;
 	if (!input->GetItem(CSTR("action")).SetTo(actionItem) || !actionItem->GetAsNewString().SetTo(action))

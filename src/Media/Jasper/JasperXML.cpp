@@ -3,7 +3,7 @@
 
 #include <stdio.h>
 
-Optional<Media::Jasper::JasperReport> Media::Jasper::JasperXML::ParseJasperReport(NN<Text::XMLReader> reader, Text::CStringNN fileName)
+Optional<Media::Jasper::JasperReport> Media::Jasper::JasperXML::ParseJasperReport(NN<Text::XMLReader> reader, Text::CStringNZ fileName)
 {
 	if (reader->GetNodeType() != Text::XMLNode::NodeType::Element || !reader->GetNodeTextNN()->Equals(UTF8STRC("jasperReport")))
 	{

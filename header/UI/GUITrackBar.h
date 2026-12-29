@@ -18,7 +18,7 @@ namespace UI
 		GUITrackBar(NN<GUICore> ui, NN<UI::GUIClientControl> parent);
 		virtual ~GUITrackBar();
 
-		virtual Text::CStringNN GetObjectClass() const;
+		virtual Text::CStringZ GetObjectClass() const;
 		void EventScrolled(UIntOS scrollPos);
 		void HandleScrolled(ScrollEvent hdlr, AnyType userObj);
 

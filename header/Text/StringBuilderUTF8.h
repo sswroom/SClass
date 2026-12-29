@@ -755,6 +755,7 @@ namespace Text
 			if (fromLen >= toLen)
 			{
 				this->leng = (UIntOS)(Text::StrReplaceC(this->v, &this->v[this->leng], fromStr, fromLen, toStr, toLen) - this->v);
+				changeCnt = 0;
 			}
 			else
 			{

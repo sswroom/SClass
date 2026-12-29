@@ -65,7 +65,7 @@ static const UTF8Char dae[] =
 	"</technique_common></bind_material></instance_geometry></node>"
 	"</node></visual_scene></library_visual_scenes><scene><instance_visual_scene url=\"#scene\"/></scene></COLLADA>";
 
-static Bool Rejected(NN<Parser::FileParser::DAEParser> parser, NN<IO::PackageFile> pkg, Text::CStringNN find, Text::CStringNN replace)
+static Bool Rejected(NN<Parser::FileParser::DAEParser> parser, NN<IO::PackageFile> pkg, Text::CStringNZ find, Text::CStringNZ replace)
 {
 	Text::StringBuilderUTF8 text;
 	text.AppendC(dae, sizeof(dae) - 1);

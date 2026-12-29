@@ -18,13 +18,13 @@ namespace
 {
 	typedef Text::XMLNode Node;
 
-	static Bool IsNode(NN<Node> node, Text::CStringNN name)
+	static Bool IsNode(NN<Node> node, Text::CStringNZ name)
 	{
 		NN<Text::String> n;
 		return node->GetNodeType() == Node::NodeType::Element && node->name.SetTo(n) && n->Equals(name);
 	}
 
-	static Optional<Node> Child(NN<Node> node, Text::CStringNN name)
+	static Optional<Node> Child(NN<Node> node, Text::CStringNZ name)
 	{
 		for (UIntOS i = 0; i < node->GetChildCnt(); i++)
 		{
@@ -34,14 +34,14 @@ namespace
 		return nullptr;
 	}
 
-	static Optional<Text::String> Attr(NN<Node> node, Text::CStringNN name)
+	static Optional<Text::String> Attr(NN<Node> node, Text::CStringNZ name)
 	{
 		NN<Text::XMLAttrib> attr;
 		if (!node->GetFirstAttrib(name).SetTo(attr)) return nullptr;
 		return attr->value;
 	}
 
-	static Optional<Node> ChildByAttr(NN<Node> parent, Text::CStringNN name, Text::CStringNN attrName, Text::CStringNN value)
+	static Optional<Node> ChildByAttr(NN<Node> parent, Text::CStringNZ name, Text::CStringNZ attrName, Text::CStringNZ value)
 	{
 		for (UIntOS i = 0; i < parent->GetChildCnt(); i++)
 		{
@@ -52,7 +52,7 @@ namespace
 		return nullptr;
 	}
 
-	static Optional<Node> ByRef(NN<Node> parent, Text::CStringNN name, NN<Text::String> ref)
+	static Optional<Node> ByRef(NN<Node> parent, Text::CStringNZ name, NN<Text::String> ref)
 	{
 		if (ref->leng < 2 || ref->v[0] != '#') return nullptr;
 		return ChildByAttr(parent, name, CSTR("id"), ref->ToCString().Substring(1));
@@ -75,7 +75,7 @@ namespace
 		return true;
 	}
 
-	static Bool UIntAttr(NN<Node> node, Text::CStringNN name, UIntOS defValue, OutParam<UIntOS> value)
+	static Bool UIntAttr(NN<Node> node, Text::CStringNZ name, UIntOS defValue, OutParam<UIntOS> value)
 	{
 		NN<Text::String> s;
 		if (!Attr(node, name).SetTo(s))
@@ -340,7 +340,7 @@ namespace
 		Data::ArrayListNN<Node> activeNodes;
 		UInt32 nextElement;
 
-		Optional<Node> LibraryItem(Text::CStringNN library, Text::CStringNN item, NN<Text::String> ref)
+		Optional<Node> LibraryItem(Text::CStringNZ library, Text::CStringNZ item, NN<Text::String> ref)
 		{
 			NN<Node> found;
 			for (UIntOS i = 0; i < this->root->GetChildCnt(); i++)
@@ -379,7 +379,7 @@ namespace
 					(decoded.Arr()[i] == '.' && (i == 0 || decoded.Arr()[i - 1] == '/' || decoded.Arr()[i - 1] == '\\') &&
 					(i + 1 == len || decoded.Arr()[i + 1] == '/' || decoded.Arr()[i + 1] == '\\' ||
 					(decoded.Arr()[i + 1] == '.' && (i + 2 == len || decoded.Arr()[i + 2] == '/' || decoded.Arr()[i + 2] == '\\'))))) return nullptr;
-			return pkg->GetItemStmDataPathNew(Text::CStringNN(decoded.Arr(), len));
+			return pkg->GetItemStmDataPathNew(Text::CStringNZ(decoded.Arr(), len));
 		}
 
 		UIntOS LoadTexture(NN<Node> texture, NN<Text::String> uri, Bool repeatU, Bool repeatV)
@@ -890,7 +890,7 @@ Optional<IO::ParsedObject> Parser::FileParser::DAEParser::ParseFileHdr(NN<IO::St
 		{
 			UIntOS dirLength = sep;
 			if (sep == 0 || (sep == 2 && fullName->v[1] == ':')) dirLength++;
-			NEW_CLASSOPT(dirPkg, IO::DirectoryPackage(Text::CStringNN(fullName->v, dirLength)));
+			NEW_CLASSOPT(dirPkg, IO::DirectoryPackage(Text::CStringNZ(fullName->v, dirLength)));
 			pkgFile = dirPkg;
 		}
 	}

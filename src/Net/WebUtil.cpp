@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/WebUtil.h"
 
-Net::WebUtil::RequestMethod Net::WebUtil::Str2RequestMethod(Text::CStringNN s)
+Net::WebUtil::RequestMethod Net::WebUtil::Str2RequestMethod(Text::CStringNZ s)
 {
 	switch (s.leng)
 	{

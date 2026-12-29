@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "DB/SQL/SQLMetaCommand.h"
 
-DB::SQL::SQLMetaCommand::SQLMetaCommand(Text::CStringNN commandText)
+DB::SQL::SQLMetaCommand::SQLMetaCommand(Text::CStringNZ commandText)
 {
 	this->commandText = Text::String::New(commandText);
 }

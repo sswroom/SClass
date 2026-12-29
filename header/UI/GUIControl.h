@@ -254,7 +254,7 @@ namespace UI
 		virtual void *GetFont();
 		virtual void Show();
 		virtual void Close();
-		virtual void SetText(Text::CStringNN text);
+		virtual void SetText(Text::CStringZ text);
 		virtual UnsafeArrayOpt<UTF8Char> GetText(UnsafeArray<UTF8Char> buff);
 		virtual Bool GetText(NN<Text::StringBuilderUTF8> sb);
 		virtual void SetSize(Double width, Double height);
@@ -282,7 +282,7 @@ namespace UI
 		virtual IntOS GetScrollVPos();
 		void ScrollTo(IntOS x, IntOS y);
 
-		virtual Text::CStringNN GetObjectClass() const = 0;
+		virtual Text::CStringZ GetObjectClass() const = 0;
 		virtual IntOS OnNotify(UInt32 code, IntOS lParam) = 0;
 		virtual void OnSizeChanged(Bool updateScn);
 		virtual void OnPosChanged(Bool updateScn);
@@ -318,7 +318,7 @@ namespace UI
 		Optional<Media::DrawFont> CreateDrawFont(NN<Media::DrawImage> img);
 		static UInt32 GUIKey2OSKey(GUIKey guiKey);
 		static GUIKey OSKey2GUIKey(UInt32 osKey);
-		static Text::CStringNN GUIKeyGetName(GUIKey guiKey);
+		static Text::CStringZ GUIKeyGetName(GUIKey guiKey);
 
 		DragErrorType HandleDropEvents(NN<GUIDropHandler> hdlr);
 

@@ -30,13 +30,13 @@ public:
 	void Byte(UInt8 v) { bytes[size++] = v; }
 	void U32(UInt32 v) { WriteLUInt32(&bytes[size], v); size += 4; }
 	void Float(Single v) { WriteLFloat(&bytes[size], v); size += 4; }
-	void String(Text::CStringNN s)
+	void String(Text::CStringNZ s)
 	{
 		U32((UInt32)s.leng);
 		MemCopyNO(&bytes[size], s.v.Ptr(), s.leng);
 		size += s.leng;
 	}
-	void Object(Text::CStringNN s, UInt32 id)
+	void Object(Text::CStringNZ s, UInt32 id)
 	{
 		String(s); U32(id); String(CSTR("")); U32(2); Byte(0);
 	}

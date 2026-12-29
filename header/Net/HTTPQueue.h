@@ -27,7 +27,7 @@ namespace Net
 		HTTPQueue(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 		~HTTPQueue();
 
-		NN<Net::HTTPClient> MakeRequest(Text::CStringNN url, Net::WebUtil::RequestMethod method, Bool noShutdown);
+		NN<Net::HTTPClient> MakeRequest(Text::CStringNZ url, Net::WebUtil::RequestMethod method, Bool noShutdown);
 		void EndRequest(NN<Net::HTTPClient> cli);
 		void Clear();
 	};

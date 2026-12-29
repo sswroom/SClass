@@ -1230,7 +1230,7 @@ Bool Net::OSSocketFactory::GetUDPInfo(NN<UDPInfo> info)
 	return true;
 }
 
-UIntOS OSSocketFactory_LoadPortInfo(NN<Data::ArrayListNN<Net::SocketFactory::PortInfo>> portInfoList, Text::CStringNN path, Net::SocketFactory::ProtocolType protoType)
+UIntOS OSSocketFactory_LoadPortInfo(NN<Data::ArrayListNN<Net::SocketFactory::PortInfo>> portInfoList, Text::CStringNZ path, Net::SocketFactory::ProtocolType protoType)
 {
 	UIntOS ret = 0;
 	NN<Net::SocketFactory::PortInfo> port;
@@ -1328,7 +1328,7 @@ UIntOS OSSocketFactory_LoadPortInfo(NN<Data::ArrayListNN<Net::SocketFactory::Por
 	return ret;
 }
 
-UIntOS OSSocketFactory_LoadPortInfov4(NN<Data::ArrayListNN<Net::SocketFactory::PortInfo3>> portInfoList, Text::CStringNN path, Net::SocketFactory::ProtocolType protoType)
+UIntOS OSSocketFactory_LoadPortInfov4(NN<Data::ArrayListNN<Net::SocketFactory::PortInfo3>> portInfoList, Text::CStringNZ path, Net::SocketFactory::ProtocolType protoType)
 {
 	UIntOS ret = 0;
 	NN<Net::SocketFactory::PortInfo3> port;
@@ -1427,7 +1427,7 @@ UIntOS OSSocketFactory_LoadPortInfov4(NN<Data::ArrayListNN<Net::SocketFactory::P
 	return ret;
 }
 
-UIntOS OSSocketFactory_LoadPortInfov6(NN<Data::ArrayListNN<Net::SocketFactory::PortInfo3>> portInfoList, Text::CStringNN path, Net::SocketFactory::ProtocolType protoType)
+UIntOS OSSocketFactory_LoadPortInfov6(NN<Data::ArrayListNN<Net::SocketFactory::PortInfo3>> portInfoList, Text::CStringNZ path, Net::SocketFactory::ProtocolType protoType)
 {
 	UIntOS ret = 0;
 	NN<Net::SocketFactory::PortInfo3> port;

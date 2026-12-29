@@ -43,7 +43,7 @@ void Net::PacketAnalyzerBluetooth::AddCmdOpcode(NN<IO::FileAnalyse::FrameDetailH
 	frame->AddHex16Name(frameOfst, CSTR("Command Opcode"), cmd, CmdGetName(cmd));
 }
 
-void Net::PacketAnalyzerBluetooth::AddBDAddr(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNN name, UnsafeArray<const UInt8> mac, Bool randomAddr)
+void Net::PacketAnalyzerBluetooth::AddBDAddr(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNZ name, UnsafeArray<const UInt8> mac, Bool randomAddr)
 {
 	UInt8 macBuff[6];
 	macBuff[0] = mac[5];
@@ -99,7 +99,7 @@ void Net::PacketAnalyzerBluetooth::AddScanWindow(NN<IO::FileAnalyse::FrameDetail
 	frame->AddField(frameOfst, 2, CSTR("Scan Window"), sb.ToCString());
 }
 
-void Net::PacketAnalyzerBluetooth::AddAddrType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNN name, UInt8 addrType)
+void Net::PacketAnalyzerBluetooth::AddAddrType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNZ name, UInt8 addrType)
 {
 	Text::CString vName = nullptr;
 	switch (addrType)
@@ -304,7 +304,7 @@ void Net::PacketAnalyzerBluetooth::AddAdvData(NN<IO::FileAnalyse::FrameDetailHan
 			sb.ClearStr();
 			sb.AppendC(UTF8STRC("0x"));
 			sb.AppendHex16(compId);
-			Text::CStringNN cstr;
+			Text::CStringZ cstr;
 			if (IO::BTUtil::CompanyGetName(compId).SetTo(cstr))
 			{
 				sb.AppendC(UTF8STRC(" ("));
@@ -792,7 +792,7 @@ void Net::PacketAnalyzerBluetooth::AddExAdvEvtType(NN<IO::FileAnalyse::FrameDeta
 	frame->AddField(frameOfst, 2, CSTR("Event Type"), sb.ToCString());
 }
 
-void Net::PacketAnalyzerBluetooth::AddPHYType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNN name, UInt8 phyType)
+void Net::PacketAnalyzerBluetooth::AddPHYType(NN<IO::FileAnalyse::FrameDetailHandler> frame, UInt32 frameOfst, Text::CStringNZ name, UInt8 phyType)
 {
 	Text::CString vName = nullptr;
 	switch (phyType)
@@ -847,7 +847,7 @@ void Net::PacketAnalyzerBluetooth::AddUnknown(NN<IO::FileAnalyse::FrameDetailHan
 Bool Net::PacketAnalyzerBluetooth::PacketGetName(UnsafeArray<const UInt8> packet, UIntOS packetSize, NN<Text::StringBuilderUTF8> sb)
 {
 	UInt8 mac[6];
-	Text::CStringNN name;
+	Text::CStringZ name;
 	switch (packet[4])
 	{
 	case 1:

@@ -146,7 +146,7 @@ void Map::MapEnv::WaitForGroupLoad(Optional<GroupItem> group, Data::Duration max
 	}
 }
 
-Map::MapEnv::MapEnv(Text::CStringNN fileName, UInt32 bgColor, NN<Math::CSys::CoordinateSystem> csys) : IO::ParsedObject(fileName)
+Map::MapEnv::MapEnv(Text::CStringNZ fileName, UInt32 bgColor, NN<Math::CSys::CoordinateSystem> csys) : IO::ParsedObject(fileName)
 {
 	this->bgColor = bgColor;
 	this->nStr = 1000;
@@ -453,7 +453,7 @@ UIntOS Map::MapEnv::GetLineStyleLayerCnt(UIntOS index) const
 	return 0;
 }
 
-UIntOS Map::MapEnv::AddFontStyle(Text::CStringNN styleName, Text::CStringNN fontName, Double fontSizePt, Bool bold, UInt32 fontColor, UIntOS buffSize, UInt32 buffColor)
+UIntOS Map::MapEnv::AddFontStyle(Text::CStringNZ styleName, Text::CStringNZ fontName, Double fontSizePt, Bool bold, UInt32 fontColor, UIntOS buffSize, UInt32 buffColor)
 {
 	NN<Map::MapEnv::FontStyle> style;
 	if (fontName.leng == 0)
@@ -722,7 +722,7 @@ NN<Map::MapEnv::GroupItem> Map::MapEnv::AddGroup(Optional<Map::MapEnv::GroupItem
 	return newG;
 }
 
-NN<Map::MapEnv::GroupItem> Map::MapEnv::AddGroup(Optional<Map::MapEnv::GroupItem> group, Text::CStringNN subgroupName)
+NN<Map::MapEnv::GroupItem> Map::MapEnv::AddGroup(Optional<Map::MapEnv::GroupItem> group, Text::CStringNZ subgroupName)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	NN<Map::MapEnv::GroupItem> newG;
@@ -903,7 +903,7 @@ void Map::MapEnv::SetGroupCollapsed(NN<Map::MapEnv::GroupItem> group, Bool colla
 	group->groupCollapsed = collapsed;
 }
 
-void Map::MapEnv::SetGroupName(NN<Map::MapEnv::GroupItem> group, Text::CStringNN name)
+void Map::MapEnv::SetGroupName(NN<Map::MapEnv::GroupItem> group, Text::CStringNZ name)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	group->groupName->Release();
@@ -1178,7 +1178,7 @@ Optional<Media::StaticImage> Map::MapEnv::GetImage(UIntOS index, OptOut<UInt32> 
 	return nullptr;
 }
 
-IntOS Map::MapEnv::AddImage(Text::CStringNN fileName, NN<Parser::ParserList> parserList)
+IntOS Map::MapEnv::AddImage(Text::CStringNZ fileName, NN<Parser::ParserList> parserList)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	NN<Media::StaticImage> simg;
@@ -1196,7 +1196,7 @@ IntOS Map::MapEnv::AddImage(Text::CStringNN fileName, NN<Parser::ParserList> par
 			UIntOS i;
 			imgInfo = MemAllocNN(ImageInfo);
 			NN<Media::ImageList> imgList = NN<Media::ImageList>::ConvertFrom(pobj);
-			imgInfo->fileName = Text::String::New(fileName.v, fileName.leng);
+			imgInfo->fileName = Text::String::New(fileName);
 			imgInfo->index = this->GetImageCnt();
 			imgInfo->cnt = imgList->GetCount();
 			imgInfo->imgs = imgList;
@@ -1228,7 +1228,7 @@ IntOS Map::MapEnv::AddImage(Text::CStringNN fileName, NN<Parser::ParserList> par
 	return -1;
 }
 
-UIntOS Map::MapEnv::AddImage(Text::CStringNN fileName, NN<Media::ImageList> imgList)
+UIntOS Map::MapEnv::AddImage(Text::CStringNZ fileName, NN<Media::ImageList> imgList)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	NN<Media::StaticImage> simg;
@@ -1240,7 +1240,7 @@ UIntOS Map::MapEnv::AddImage(Text::CStringNN fileName, NN<Media::ImageList> imgL
 	}
 	UIntOS i;
 	imgInfo = MemAllocNN(ImageInfo);
-	imgInfo->fileName = Text::String::New(fileName.v, fileName.leng);
+	imgInfo->fileName = Text::String::New(fileName);
 	imgInfo->index = this->GetImageCnt();
 	imgInfo->cnt = imgList->GetCount();
 	imgInfo->imgs = imgList;

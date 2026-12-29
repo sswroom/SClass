@@ -11,7 +11,7 @@
 
 #define CHECK(expr) if (!(expr)) { printf("AISheetNoToolTest: failed at line %d\n", __LINE__); return false; }
 
-static Bool AddSheet(NN<Map::VectorLayer> layer, Text::CStringNN name, Double x)
+static Bool AddSheet(NN<Map::VectorLayer> layer, Text::CStringNZ name, Double x)
 {
 	Math::Coord2DDbl points[] = {{x, 0}, {x + 1, 0}, {x + 1, 1}, {x, 1}, {x, 0}};
 	NN<Math::Geometry::Polygon> polygon;
