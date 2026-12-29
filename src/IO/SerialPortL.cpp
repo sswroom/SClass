@@ -291,7 +291,7 @@ UnsafeArrayOpt<UTF8Char> IO::SerialPort::GetPortName(UnsafeArray<UTF8Char> buff,
 	}
 }
 
-Bool SerialPort_WriteLInt32(Text::CStringNN path, Int32 num)
+Bool SerialPort_WriteLInt32(Text::CStringNZ path, Int32 num)
 {
 	UTF8Char sbuff[32];
 	Bool ret = false;
@@ -327,7 +327,7 @@ Bool IO::SerialPort::ResetPort(UIntOS portNum)
 			return false;
 		}
 		sbuff2[si] = 0;
-		sptr = IO::Path::AppendPath(sbuff, sptr, Text::CStringNN(sbuff2, (UIntOS)si));
+		sptr = IO::Path::AppendPath(sbuff, sptr, Text::CStringNZ(sbuff2, (UIntOS)si));
 		i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '/');
 		if (i == INVALID_INDEX)
 			return false;

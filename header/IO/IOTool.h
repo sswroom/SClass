@@ -6,7 +6,7 @@ namespace IO
 	class IOTool
 	{
 	public:
-		static Bool EchoFile(Text::CStringNN fileName, Text::CStringNN msg);
+		static Bool EchoFile(Text::CStringNZ fileName, Text::CStringNZ msg);
 	};
 }
 #endif

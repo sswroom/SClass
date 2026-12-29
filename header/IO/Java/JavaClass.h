@@ -155,7 +155,7 @@ namespace IO
 			void Init(Data::ByteArrayR buff);
 		public:
 			JavaClass(NN<Text::String> sourceName, Data::ByteArrayR buff);
-			JavaClass(Text::CStringNN sourceName, Data::ByteArrayR buff);
+			JavaClass(Text::CStringNZ sourceName, Data::ByteArrayR buff);
 			virtual ~JavaClass();
 
 			virtual IO::ParserType GetParserType() const;
@@ -186,9 +186,9 @@ namespace IO
 			EndType DecompileCondBranch(UnsafeArray<const UInt8> codePtr, UnsafeArray<const UInt8> codeEnd, CondType ct, NN<DecompileEnv> env, UIntOS lev, NN<Text::StringBuilderUTF8> sb) const;
 			UnsafeArrayOpt<UTF8Char> DecompileMethod(UInt16 methodIndex, UnsafeArray<UTF8Char> nameBuff, OutParam<UInt16> classIndex, UnsafeArray<UTF8Char> retType, NN<DecompileEnv> env, NN<Text::StringBuilderUTF8> sb) const;
 		public:
-			static Optional<JavaClass> ParseFile(Text::CStringNN fileName);
+			static Optional<JavaClass> ParseFile(Text::CStringNZ fileName);
 			static Optional<JavaClass> ParseBuff(NN<Text::String> sourceName, Data::ByteArrayR buff);
-			static Optional<JavaClass> ParseBuff(Text::CStringNN sourceName, Data::ByteArrayR buff);
+			static Optional<JavaClass> ParseBuff(Text::CStringNZ sourceName, Data::ByteArrayR buff);
 			static Text::CStringZ EndTypeGetName(EndType et);
 		};
 	}

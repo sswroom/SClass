@@ -7,7 +7,7 @@ Media::AACFrameSource::AACFrameSource(NN<IO::StreamData> fd, NN<const Media::Aud
 {
 }
 
-Media::AACFrameSource::AACFrameSource(NN<IO::StreamData> fd, NN<const Media::AudioFormat> format, Text::CStringNN name) : Media::AudioFrameSource(fd, format, name)
+Media::AACFrameSource::AACFrameSource(NN<IO::StreamData> fd, NN<const Media::AudioFormat> format, Text::CStringNZ name) : Media::AudioFrameSource(fd, format, name)
 {
 }
 

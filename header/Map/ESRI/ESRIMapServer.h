@@ -37,7 +37,7 @@ namespace Map
 			Data::ArrayListDbl tileLevels;
 
 		public:
-			ESRIMapServer(Text::CStringNN url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Bool noResource);
+			ESRIMapServer(Text::CStringNZ url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Bool noResource);
 			virtual ~ESRIMapServer();
 
 			Bool IsError() const;
@@ -55,7 +55,7 @@ namespace Map
 			UnsafeArray<UTF8Char> TileGetURL(UnsafeArray<UTF8Char> sbuff, UIntOS level, Int32 tileX, Int32 tileY) const;
 			Bool TileGetURL(NN<Text::StringBuilderUTF8> sb, UIntOS level, Int32 tileX, Int32 tileY) const;
 			Bool TileLoadToStream(NN<IO::Stream> stm, UIntOS level, Int32 tileX, Int32 tileY) const;
-			Bool TileLoadToFile(Text::CStringNN fileName, UIntOS level, Int32 tileX, Int32 tileY) const;
+			Bool TileLoadToFile(Text::CStringNZ fileName, UIntOS level, Int32 tileX, Int32 tileY) const;
 
 			virtual NN<Text::String> GetName() const;
 			virtual NN<Math::CSys::CoordinateSystem> GetCoordinateSystem() const;

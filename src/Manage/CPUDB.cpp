@@ -833,7 +833,7 @@ Optional<Manage::CPUDB::CPUSpecX86> Manage::CPUDB::GetCPUSpecX86(Manage::CPUVend
 	}
 }
 
-Optional<const Manage::CPUDB::CPUSpec> Manage::CPUDB::GetCPUSpec(Text::CStringNN model)
+Optional<const Manage::CPUDB::CPUSpec> Manage::CPUDB::GetCPUSpec(Text::CStringNZ model)
 {
 	IntOS i = 0;
 	IntOS j = (sizeof(cpuList) / sizeof(cpuList[0])) - 1;
@@ -862,7 +862,7 @@ Optional<const Manage::CPUDB::CPUSpec> Manage::CPUDB::GetCPUSpec(Text::CStringNN
 	return nullptr;
 }
 
-Text::CString Manage::CPUDB::X86CPUNameToModel(Text::CStringNN x86CPUName)
+Text::CString Manage::CPUDB::X86CPUNameToModel(Text::CStringNZ x86CPUName)
 {
 	IntOS i = 0;
 	IntOS j = (sizeof(cpuX86Map) / sizeof(cpuX86Map[0])) - 1;

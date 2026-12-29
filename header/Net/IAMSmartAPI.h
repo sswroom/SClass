@@ -58,20 +58,20 @@ namespace Net
 		NN<Text::String> clientSecret;
 		Data::RandomBytesGenerator rand;
 
-		void InitHTTPClient(NN<Net::HTTPClient> cli, Text::CStringNN content);
-		Optional<Text::JSONBase> PostEncReq(Text::CStringNN url, NN<CEKInfo> cek, Text::CStringNN jsonMsg);
-		Optional<Text::String> ParseAddress(NN<Text::JSONBase> json, Text::CStringNN path);
+		void InitHTTPClient(NN<Net::HTTPClient> cli, Text::CStringNZ content);
+		Optional<Text::JSONBase> PostEncReq(Text::CStringZ url, NN<CEKInfo> cek, Text::CStringNZ jsonMsg);
+		Optional<Text::String> ParseAddress(NN<Text::JSONBase> json, Text::CStringNZ path);
 	public:
-		IAMSmartAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN domain, Text::CStringNN clientID, Text::CStringNN clientSecret);
+		IAMSmartAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ domain, Text::CStringNZ clientID, Text::CStringNZ clientSecret);
 		~IAMSmartAPI();
 
 		static void FreeCEK(NN<CEKInfo> cek);
 		Bool GetKey(NN<Crypto::Cert::X509PrivKey> privKey, NN<CEKInfo> cek);
 		Bool RevokeKey();
 		static void FreeToken(NN<TokenInfo> token);
-		Bool GetToken(Text::CStringNN code, Bool directLogin, NN<CEKInfo> cek, NN<TokenInfo> token);
+		Bool GetToken(Text::CStringNZ code, Bool directLogin, NN<CEKInfo> cek, NN<TokenInfo> token);
 		static void FreeProfiles(NN<ProfileInfo> profiles);
-		Bool GetProfiles(NN<TokenInfo> token, Text::CStringNN eMEFields, Text::CStringNN profileFields, NN<CEKInfo> cek, NN<ProfileInfo> profiles);
+		Bool GetProfiles(NN<TokenInfo> token, Text::CStringNZ eMEFields, Text::CStringNZ profileFields, NN<CEKInfo> cek, NN<ProfileInfo> profiles);
 	};
 }
 #endif

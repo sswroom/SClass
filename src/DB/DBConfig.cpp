@@ -9,8 +9,8 @@
 
 Optional<DB::DBTool> DB::DBConfig::LoadFromConfig(NN<Net::TCPClientFactory> clif, NN<IO::ConfigFile> cfg, Text::CString cfgCategory, NN<IO::LogTool> log, Bool continueOnConnError)
 {
-	Text::CStringNN logPrefix = CSTR("DB: ");
-	Text::CStringNN category = cfgCategory.OrEmpty();
+	Text::CStringZ logPrefix = CSTR("DB: ");
+	Text::CStringZ category = cfgCategory.OrEmpty();
 	NN<Text::String> sshHost;
 	UInt16 sshPort;
 	NN<Text::String> sshUser;

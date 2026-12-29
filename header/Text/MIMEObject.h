@@ -10,19 +10,19 @@ namespace Text
 	class MIMEObject : public IO::ParsedObject
 	{
 	protected:
-		MIMEObject(Text::CStringNN sourceName);
+		MIMEObject(Text::CStringNZ sourceName);
 	public:
 		virtual ~MIMEObject();
 
-		virtual Text::CStringNN GetClassName() const = 0;
-		virtual Text::CStringNN GetContentType() const = 0;
+		virtual Text::CStringZ GetClassName() const = 0;
+		virtual Text::CStringZ GetContentType() const = 0;
 		virtual UIntOS WriteStream(NN<IO::Stream> stm) const = 0;
 		virtual NN<MIMEObject> Clone() const = 0;
 
 		virtual IO::ParserType GetParserType() const;
 
-		static Optional<Text::MIMEObject> ParseFromData(NN<IO::StreamData> data, Text::CStringNN contentType);
-		static Optional<Text::MIMEObject> ParseFromFile(Text::CStringNN fileName);
+		static Optional<Text::MIMEObject> ParseFromData(NN<IO::StreamData> data, Text::CStringNZ contentType);
+		static Optional<Text::MIMEObject> ParseFromFile(Text::CStringNZ fileName);
 	};
 }
 #endif

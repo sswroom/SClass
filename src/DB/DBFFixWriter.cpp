@@ -374,7 +374,7 @@ Bool DB::DBFFixWriter::SetColumnBool(UIntOS index, Bool val)
 	return true;
 }
 
-Bool DB::DBFFixWriter::SetColumnStr(UIntOS index, Text::CStringNN val)
+Bool DB::DBFFixWriter::SetColumnStr(UIntOS index, Text::CStringZ val)
 {
 	UInt8 buff[512];
 	if (index >= this->colCnt)

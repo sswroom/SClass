@@ -445,7 +445,7 @@ namespace Map
 			Optional<Net::SSLEngine> ssl;
 
 		public:
-			ESRIFeatureServer(Text::CStringNN url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
+			ESRIFeatureServer(Text::CStringNZ url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 			virtual ~ESRIFeatureServer();
 
 			Optional<LayerInfo> GetLayerInfo();

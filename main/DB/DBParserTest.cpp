@@ -19,7 +19,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		return 1;
 	}
 
-	Text::CStringNN path = Text::CStringNN::FromPtr(argv[1]);
+	Text::CStringZ path = Text::CStringZ::FromPtr(argv[1]);
 	Text::EncodingFactory encFact;
 	Parser::FullParserList parsers;
 	parsers.SetEncFactory(&encFact);

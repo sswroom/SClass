@@ -5,7 +5,7 @@
 Text::Builder::HTMLHeaderBuilder::HTMLHeaderBuilder(NN<Text::StringBuilderUTF8> sb, Text::CString title)
 {
 	this->sb = sb;
-	Text::CStringNN nntitle;
+	Text::CStringZ nntitle;
 	if (title.SetTo(nntitle) && nntitle.leng > 0)
 	{
 		this->sb->AppendC(UTF8STRC("<title>"));

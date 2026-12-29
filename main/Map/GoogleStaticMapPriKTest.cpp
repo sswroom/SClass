@@ -6,8 +6,8 @@
 #include "Net/OSSocketFactory.h"
 #include "Net/SSLEngineFactory.h"
 
-Text::CStringNN gooCliId = CSTR("");
-Text::CStringNN gooPrivKey = CSTR("");
+Text::CStringZ gooCliId = CSTR("");
+Text::CStringZ gooPrivKey = CSTR("");
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {

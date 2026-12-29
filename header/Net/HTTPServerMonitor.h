@@ -22,7 +22,7 @@ namespace Net
 		Bool CheckOnline();
 	public:
 		HTTPServerMonitor(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::String> url);
-		HTTPServerMonitor(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url);
+		HTTPServerMonitor(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url);
 		~HTTPServerMonitor();
 
 		Bool IsOnline();

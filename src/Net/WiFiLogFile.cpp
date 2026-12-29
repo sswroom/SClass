@@ -48,7 +48,7 @@ Net::WiFiLogFile::~WiFiLogFile()
 	this->Clear();
 }
 
-void Net::WiFiLogFile::LoadFile(Text::CStringNN fileName)
+void Net::WiFiLogFile::LoadFile(Text::CStringNZ fileName)
 {
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (!fs.IsError())
@@ -276,7 +276,7 @@ void Net::WiFiLogFile::LoadFile(Text::CStringNN fileName)
 	}
 }
 
-Bool Net::WiFiLogFile::StoreFile(Text::CStringNN fileName)
+Bool Net::WiFiLogFile::StoreFile(Text::CStringNZ fileName)
 {
 	Text::StringBuilderUTF8 sb;
 	UIntOS i;

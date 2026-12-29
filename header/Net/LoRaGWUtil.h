@@ -26,8 +26,8 @@ namespace Net
 		static void GenStatJSON(NN<Text::StringBuilderUTF8> sb, const Data::Timestamp &ts, UInt32 rxnb, UInt32 rxok, UInt32 rwfw, Double ackr, UInt32 dwnb, UInt32 txnb, Double lat, Double lon, Int32 altitude);
 		static void PHYPayloadDetail(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UInt8> buff, UIntOS buffSize, NN<Data::UInt32FastMapNN<LoRaDevInfo>> devMap);
 		static UInt32 MACPayloadDetail(NN<Text::StringBuilderUTF8> sb, NN<Data::UInt32FastMapNN<LoRaDevInfo>> devMap, Bool downLink, UnsafeArray<const UInt8> buff, UIntOS buffSize, OutParam<UInt32> fCnt);
-		static Bool LoadCSV(Text::CStringNN fileName, NN<Data::UInt32FastMapNN<LoRaDevInfo>> devMap);
-		static Text::CStringNN MessageTypeGetName(UInt8 msgType);
+		static Bool LoadCSV(Text::CStringNZ fileName, NN<Data::UInt32FastMapNN<LoRaDevInfo>> devMap);
+		static Text::CStringZ MessageTypeGetName(UInt8 msgType);
 	};
 }
 #endif

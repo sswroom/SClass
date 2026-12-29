@@ -5,7 +5,7 @@
 
 Data::FieldComparator::FieldComparator(Text::CString compareConds)
 {
-	Text::CStringNN nncompareConds;
+	Text::CStringZ nncompareConds;
 	if (!compareConds.SetTo(nncompareConds) || nncompareConds.leng == 0)
 	{
 		return;

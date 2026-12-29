@@ -16,7 +16,7 @@ namespace Net
 		Optional<Crypto::Cert::X509Cert> encryptionCert;
 		Optional<Crypto::Cert::X509Cert> signingCert;
 	public:
-		SAMLIdpConfig(Text::CStringNN serviceDispName, Text::CStringNN entityId, Text::CStringNN signOnLocation, Text::CStringNN logoutLocation, Optional<Crypto::Cert::X509Cert> encryptionCert, Optional<Crypto::Cert::X509Cert> signingCert);
+		SAMLIdpConfig(Text::CStringNZ serviceDispName, Text::CStringNZ entityId, Text::CStringNZ signOnLocation, Text::CStringNZ logoutLocation, Optional<Crypto::Cert::X509Cert> encryptionCert, Optional<Crypto::Cert::X509Cert> signingCert);
 		~SAMLIdpConfig();
 
 		NN<Text::String> GetServiceDispName() const { return this->serviceDispName; }
@@ -26,7 +26,7 @@ namespace Net
 		Optional<Crypto::Cert::X509Cert> GetEncryptionCert() const { return this->encryptionCert; }
 		Optional<Crypto::Cert::X509Cert> GetSigningCert() const { return this->signingCert; }
 
-		static Optional<SAMLIdpConfig> ParseMetadata(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::EncodingFactory> encFact, Text::CStringNN path);
+		static Optional<SAMLIdpConfig> ParseMetadata(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::EncodingFactory> encFact, Text::CStringNZ path);
 	};
 }
 #endif

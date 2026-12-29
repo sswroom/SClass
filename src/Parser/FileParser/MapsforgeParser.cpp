@@ -77,7 +77,7 @@ Optional<IO::ParsedObject> Parser::FileParser::MapsforgeParser::ParseFileHdr(NN<
 	if (flags & 0x8)
 	{
 		nextOfst = Map::MapsforgeUtil::ReadVBEU(hdrBuff, ofst, v);
-		osmData->SetNote(Text::CStringNN(hdrBuff + nextOfst, (UIntOS)v));
+		osmData->SetNote(Text::CStringNZ(hdrBuff + nextOfst, (UIntOS)v));
 		ofst = nextOfst + (UIntOS)v;
 	}
 	if (flags & 0x4)

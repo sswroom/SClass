@@ -3,7 +3,7 @@
 #include "IO/StreamReader.h"
 #include "IO/TextFileLoader.h"
 
-Bool IO::TextFileLoader::LoadDoubleList(Text::CStringNN fileName, NN<Data::ArrayListDbl> dblList)
+Bool IO::TextFileLoader::LoadDoubleList(Text::CStringNZ fileName, NN<Data::ArrayListDbl> dblList)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

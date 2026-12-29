@@ -57,7 +57,7 @@ namespace Net
 		Data::ArrayListNN<RSSItem> items;
 
 	public:
-		RSS(Text::CStringNN url, Optional<Text::String> userAgent, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Data::Duration timeout, NN<IO::LogTool> log);
+		RSS(Text::CStringZ url, Optional<Text::String> userAgent, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Data::Duration timeout, NN<IO::LogTool> log);
 		virtual ~RSS();
 
 		Bool IsError();
@@ -79,7 +79,7 @@ namespace Net
 		Optional<Text::String> GetDocs() const;
 		Int32 GetTTL() const;
 
-		static void GetYoutubeURL(Text::CStringNN channelId, NN<Text::StringBuilderUTF8> outURL);
+		static void GetYoutubeURL(Text::CStringNZ channelId, NN<Text::StringBuilderUTF8> outURL);
 	};
 }
 #endif

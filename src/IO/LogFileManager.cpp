@@ -115,7 +115,10 @@ void IO::LogFileManager::WriteLogText(NN<IO::Stream> fs, NN<Text::StyledTextWrit
 			if (i != INVALID_INDEX)
 			{
 				writer->SetTextColor(Text::StandardColor::Blue);
-				writer->Write(Text::CStringNN(sb.v, i));
+				UTF8Char c = sb.v[i];
+				sb.v[i] = 0;
+				writer->Write(CSTRZP(sb.v, sb.v + i));
+				sb.v[i] = c;
 				writer->ResetTextColor();
 				writer->WriteChar(' ');
 				writer->Write(sb.ToCString().Substring(i + 1));

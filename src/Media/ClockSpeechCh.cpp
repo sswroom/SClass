@@ -5,7 +5,7 @@
 #include "IO/StmData/FileData.h"
 #include "Text/MyString.h"
 
-void Media::ClockSpeechCh::AppendWAV(NN<Media::AudioConcatSource> source, NN<Parser::FileParser::WAVParser> parser, Text::CStringNN fileName)
+void Media::ClockSpeechCh::AppendWAV(NN<Media::AudioConcatSource> source, NN<Parser::FileParser::WAVParser> parser, Text::CStringNZ fileName)
 {
 	NN<IO::ParsedObject> pobj;
 	{

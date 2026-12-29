@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Map/ESRI/ESRIFeatureServer.h"
 
-Map::ESRI::ESRIFeatureServer::ESRIFeatureServer(Text::CStringNN url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl)
+Map::ESRI::ESRIFeatureServer::ESRIFeatureServer(Text::CStringNZ url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

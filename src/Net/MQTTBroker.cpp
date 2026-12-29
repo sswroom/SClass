@@ -783,7 +783,7 @@ void Net::MQTTBroker::DataSkipped(NN<IO::Stream> stm, AnyType stmObj, UnsafeArra
 {
 }
 
-void Net::MQTTBroker::UpdateTopic(Text::CStringNN topic, UnsafeArray<const UInt8> message, UIntOS msgSize, Bool suppressUnchg)
+void Net::MQTTBroker::UpdateTopic(Text::CStringZ topic, UnsafeArray<const UInt8> message, UIntOS msgSize, Bool suppressUnchg)
 {
 	NN<TopicInfo> topicInfo;
 	Bool unchanged = false;

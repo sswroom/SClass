@@ -938,7 +938,7 @@ Bool __stdcall Net::EthernetWebHandler::IPLogReq(NN<EthernetWebHandler> me, NN<N
 	return true;
 }
 
-Bool Net::EthernetWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::EthernetWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	if (this->DoRequest(req, resp, subReq))
 	{

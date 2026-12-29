@@ -21,7 +21,7 @@ void __stdcall OnForwardRequest(AnyType userObj, NN<Net::WebServer::WebRequest> 
 	sb.ClearStr();
 	sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
 	sb.AppendC(UTF8STRC(" Req "));
-	Text::CStringNN reqMeth = req->GetReqMethodStr();
+	Text::CStringZ reqMeth = req->GetReqMethodStr();
 	sb.AppendC(reqMeth.v, reqMeth.leng);
 	sb.AppendUTF8Char(' ');
 	sb.Append(req->GetRequestURI());

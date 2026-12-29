@@ -26,7 +26,7 @@ namespace SSWR
 			static UIntOS GetPerPage(Bool isMobile);
 			Optional<Net::WebServer::WebSession> ParseRequestEnv(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<RequestEnv> env, Bool keepSess);
 
-			static void ResponseMstm(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<IO::MemoryStream> mstm, Text::CStringNN contType, Bool noCache);
+			static void ResponseMstm(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<IO::MemoryStream> mstm, Text::CStringNZ contType, Bool noCache);
 
 			void WriteHeaderPart1(NN<IO::Writer> writer, Text::CStringNZ title, Bool isMobile);
 			void WriteHeaderPart2(NN<IO::Writer> writer, Optional<WebUserInfo> user, Text::CStringOptNZ onLoadFunc);
@@ -39,7 +39,7 @@ namespace SSWR
 			void WritePickObjs(NN<Sync::RWMutexUsage> mutUsage, NN<IO::Writer> writer, NN<RequestEnv> env, Text::CStringNZ url, Bool allowMerge);
 			void WriteDataFiles(NN<IO::Writer> writer, NN<Data::FastMapNN<Data::Timestamp, DataFileInfo>> fileMap, Int64 startTimeTicks, Int64 endTimeTicks);
 
-			static Text::CStringNN LangGetValue(Optional<IO::ConfigFile> lang, Text::CStringNN name);
+			static Text::CStringZ LangGetValue(Optional<IO::ConfigFile> lang, Text::CStringZ name);
 		public:
 			OrganWebController(NN<Net::WebServer::MemoryWebSessionManager> sessMgr, NN<OrganWebEnv> env, UInt32 scnSize);
 			virtual ~OrganWebController();

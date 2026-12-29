@@ -21,7 +21,7 @@ Media::NWASource::NWASource(NN<IO::StreamData> fd, UInt32 sampleCount, UInt32 bl
 	fd->GetRealData(0x2c, this->nBlocks * 4, Data::ByteArray(UnsafeArray<UInt8>::ConvertFrom(this->blockOfsts), this->nBlocks * 4));
 }
 
-Media::NWASource::NWASource(NN<IO::StreamData> fd, UInt32 sampleCount, UInt32 blockSize, UInt32 compLevel, UInt32 nBlocks, NN<const Media::AudioFormat> format, Text::CStringNN name) : Media::LPCMSource(fd, 0, fd->GetDataSize(), format, name)
+Media::NWASource::NWASource(NN<IO::StreamData> fd, UInt32 sampleCount, UInt32 blockSize, UInt32 compLevel, UInt32 nBlocks, NN<const Media::AudioFormat> format, Text::CStringNZ name) : Media::LPCMSource(fd, 0, fd->GetDataSize(), format, name)
 {
 	this->sampleCount = sampleCount;
 	this->blockSize = blockSize;

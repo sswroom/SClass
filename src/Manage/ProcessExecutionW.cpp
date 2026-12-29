@@ -15,7 +15,7 @@ struct Manage::ProcessExecution::ClassData
 	HANDLE in[2];
 };
 
-UIntOS Manage::ProcessExecution::NewProcess(Text::CStringNN cmd)
+UIntOS Manage::ProcessExecution::NewProcess(Text::CStringZ cmd)
 {
 	NN<ClassData> clsData = MemAllocNN(ClassData);
 	clsData->in[0] = INVALID_HANDLE_VALUE;
@@ -80,7 +80,7 @@ UIntOS Manage::ProcessExecution::NewProcess(Text::CStringNN cmd)
 	}
 }
 
-Manage::ProcessExecution::ProcessExecution(Text::CStringNN cmdLine) : Process(NewProcess(cmdLine), false), IO::Stream(cmdLine)
+Manage::ProcessExecution::ProcessExecution(Text::CStringZ cmdLine) : Process(NewProcess(cmdLine), false), IO::Stream(cmdLine)
 {
 }
 

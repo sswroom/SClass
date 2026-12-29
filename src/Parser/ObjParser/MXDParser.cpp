@@ -13,7 +13,7 @@
 #include "Text/MyString.h"
 #include "Text/MyStringW.h"
 
-static Bool MXDParser_IsGDBPath(Text::CStringNN path)
+static Bool MXDParser_IsGDBPath(Text::CStringNZ path)
 {
 	UIntOS len = path.leng;
 	if (len < 4)
@@ -24,7 +24,7 @@ static Bool MXDParser_IsGDBPath(Text::CStringNN path)
 		(path.v[len - 1] == 'b' || path.v[len - 1] == 'B');
 }
 
-static Bool MXDParser_ResolveGDBPath(Text::CStringNN mxdName, Text::CStringNN sourcePath, UnsafeArray<UTF8Char> resolvedPath, OutParam<UIntOS> resolvedLen)
+static Bool MXDParser_ResolveGDBPath(Text::CStringNZ mxdName, Text::CStringZ sourcePath, UnsafeArray<UTF8Char> resolvedPath, OutParam<UIntOS> resolvedLen)
 {
 	UTF8Char mxdPath[4096];
 	UnsafeArray<UTF8Char> mxdEnd = Text::StrConcatC(mxdPath, mxdName.v, mxdName.leng);
@@ -58,13 +58,13 @@ static Bool MXDParser_ResolveGDBPath(Text::CStringNN mxdName, Text::CStringNN so
 
 	MemCopyNO(resolvedPath.Ptr(), mxdPath, folderLen);
 	resolvedPath[folderLen] = 0;
-	UnsafeArray<UTF8Char> endPtr = IO::Path::AppendPath(resolvedPath, resolvedPath + folderLen, Text::CStringNN(sourcePath.v + baseOfst, sourcePath.leng - baseOfst));
+	UnsafeArray<UTF8Char> endPtr = IO::Path::AppendPath(resolvedPath, resolvedPath + folderLen, Text::CStringNZ(sourcePath.v + baseOfst, sourcePath.leng - baseOfst));
 	*endPtr = 0;
 	resolvedLen.Set((UIntOS)(endPtr - resolvedPath));
-	return IO::Path::IsDirectoryExist(Text::CStringNN(resolvedPath, (UIntOS)(endPtr - resolvedPath)));
+	return IO::Path::IsDirectoryExist(Text::CStringZ(resolvedPath, (UIntOS)(endPtr - resolvedPath)));
 }
 
-static Optional<Math::CSys::CoordinateSystem> MXDParser_ParseCoordinateSystem(Text::CStringNN mxdName, Data::ByteBuffer &mapsBuff)
+static Optional<Math::CSys::CoordinateSystem> MXDParser_ParseCoordinateSystem(Text::CStringNZ mxdName, Data::ByteBuffer &mapsBuff)
 {
 	UIntOS mapsSize = mapsBuff.GetSize();
 	UnsafeArray<const UTF8Char> mapsData = UnsafeArray<const UTF8Char>::ConvertFrom(mapsBuff.Arr());
@@ -115,7 +115,7 @@ static Optional<Math::CSys::CoordinateSystem> MXDParser_ParseCoordinateSystem(Te
 	return nullptr;
 }
 
-static void MXDParser_AddGDBLayers(NN<Map::MapEnv> env, NN<Parser::ParserList> parsers, Text::CStringNN mxdName, Data::ByteBuffer &mapsBuff)
+static void MXDParser_AddGDBLayers(NN<Map::MapEnv> env, NN<Parser::ParserList> parsers, Text::CStringNZ mxdName, Data::ByteBuffer &mapsBuff)
 {
 	Data::ArrayListNN<Text::String> processedPaths;
 	UIntOS mapsSize = mapsBuff.GetSize();
@@ -154,11 +154,11 @@ static void MXDParser_AddGDBLayers(NN<Map::MapEnv> env, NN<Parser::ParserList> p
 					}
 					k++;
 				}
-				if (hasSeparator && MXDParser_IsGDBPath(Text::CStringNN(sourcePathBuff, sourcePathLen)))
+				if (hasSeparator && MXDParser_IsGDBPath(Text::CStringNZ(sourcePathBuff, sourcePathLen)))
 				{
 					UTF8Char resolvedPath[4096];
 					UIntOS resolvedLen;
-					if (MXDParser_ResolveGDBPath(mxdName, Text::CStringNN(sourcePathBuff, sourcePathLen), resolvedPath, resolvedLen))
+					if (MXDParser_ResolveGDBPath(mxdName, Text::CStringZ(sourcePathBuff, sourcePathLen), resolvedPath, resolvedLen))
 					{
 						Bool isDuplicate = false;
 						UIntOS pathCnt = processedPaths.GetCount();
@@ -175,7 +175,7 @@ static void MXDParser_AddGDBLayers(NN<Map::MapEnv> env, NN<Parser::ParserList> p
 						{
 							processedPaths.Add(Text::String::New(resolvedPath, resolvedLen));
 							NN<IO::DirectoryPackage> gdbPkg;
-							NEW_CLASSNN(gdbPkg, IO::DirectoryPackage(Text::CStringNN(resolvedPath, resolvedLen)));
+							NEW_CLASSNN(gdbPkg, IO::DirectoryPackage(Text::CStringNZ(resolvedPath, resolvedLen)));
 							NN<IO::ParsedObject> parsed;
 							Optional<IO::ParsedObject> parsedObj = parsers->ParseObjectType(gdbPkg, IO::ParserType::MapLayer);
 							gdbPkg.Delete();
@@ -196,11 +196,11 @@ static void MXDParser_AddGDBLayers(NN<Map::MapEnv> env, NN<Parser::ParserList> p
 											k++;
 										}
 										UIntOS groupNameLen = resolvedLen - baseOfst;
-										if (groupNameLen >= 4 && MXDParser_IsGDBPath(Text::CStringNN(&resolvedPath[baseOfst], groupNameLen)))
+										if (groupNameLen >= 4 && MXDParser_IsGDBPath(Text::CStringNZ(&resolvedPath[baseOfst], groupNameLen)))
 											groupNameLen -= 4;
 										if (layerColl->GetCount() > 0)
 										{
-											NN<Map::MapEnv::GroupItem> group = env->AddGroup(nullptr, Text::CStringNN(&resolvedPath[baseOfst], groupNameLen));
+											NN<Map::MapEnv::GroupItem> group = env->AddGroup(nullptr, Text::CStringNZ(&resolvedPath[baseOfst], groupNameLen));
 											while (layerColl->GetCount() > 0)
 											{
 												NN<Map::MapDrawLayer> subLayer;

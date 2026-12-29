@@ -15,7 +15,7 @@ namespace IO
 		private:
 			Sync::Event respEvt;
 			Sync::Mutex dnsMut;
-			Text::CString dnsReq;
+			Text::CStringOptNZ dnsReq;
 			Net::SocketUtil::AddressInfo *dnsResp;
 			Bool dnsResult;
 
@@ -82,13 +82,13 @@ namespace IO
 			//AT+CIPSHUT
 			Bool NetSetLocalPortTCP(UIntOS index, UInt16 port); //AT+CLPORT
 			Bool NetSetLocalPortUDP(UIntOS index, UInt16 port); //AT+CLPORT
-			Bool NetSetAPN(Text::CStringNN apn); //AT+CSTT
+			Bool NetSetAPN(Text::CStringNZ apn); //AT+CSTT
 			Bool NetDataStart(); //AT+CIICR
 			UnsafeArrayOpt<UTF8Char> NetGetIFAddr(UnsafeArray<UTF8Char> addr); //AT+CIFSR
 			//AT+CIFSREX
 			//AT+CIPSTATUS
 			Bool NetGetDNSList(NN<Data::ArrayListNative<UInt32>> dnsList); //AT+CDNSCFG
-			Bool NetDNSResolveIP(Text::CStringNN domain, NN<Net::SocketUtil::AddressInfo> addr); //AT+CDNSGIP //////////////////////////////
+			Bool NetDNSResolveIP(Text::CStringNZ domain, NN<Net::SocketUtil::AddressInfo> addr); //AT+CDNSGIP //////////////////////////////
 			//AT+CIPHEAD
 			//AT+CIPATS
 			//AT+CIPSPRT

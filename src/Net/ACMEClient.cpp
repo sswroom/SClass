@@ -2,7 +2,7 @@
 #include "IO/Path.h"
 #include "Net/ACMEClient.h"
 
-Net::ACMEClient::ACMEClient(NN<Net::TCPClientFactory> clif, Text::CStringNN serverHost, UInt16 port, Text::CStringNN keyFile)
+Net::ACMEClient::ACMEClient(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverHost, UInt16 port, Text::CStringZ keyFile)
 {
 	NEW_CLASSNN(this->acme, Net::ACMEConn(clif, serverHost, port));
 	this->keyReady = false;

@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "SSWR/SMonitor/SAnalogSensor.h"
 
-Text::CStringNN SSWR::SMonitor::SAnalogSensor::GetReadingTypeName(ReadingType readingType)
+Text::CStringZ SSWR::SMonitor::SAnalogSensor::GetReadingTypeName(ReadingType readingType)
 {
 	switch (readingType)
 	{
@@ -93,7 +93,7 @@ Text::CStringNN SSWR::SMonitor::SAnalogSensor::GetReadingTypeName(ReadingType re
 	}
 }
 
-Text::CStringNN SSWR::SMonitor::SAnalogSensor::GetSensorTypeName(SensorType sensorType)
+Text::CStringZ SSWR::SMonitor::SAnalogSensor::GetSensorTypeName(SensorType sensorType)
 {
 	switch (sensorType)
 	{

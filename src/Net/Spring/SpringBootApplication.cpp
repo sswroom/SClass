@@ -6,7 +6,7 @@
 #include "Manage/Process.h"
 #include "Net/Spring/SpringBootApplication.h"
 
-Net::Spring::SpringBootApplication::SpringBootApplication(Text::CStringNN appName) : consoleLog(console)
+Net::Spring::SpringBootApplication::SpringBootApplication(Text::CStringNZ appName) : consoleLog(console)
 {
 	this->log.AddLogHandler(this->consoleLog, IO::LogHandler::LogLevel::Raw);
 	this->cfg = IO::Java::JavaProperties::ParseAppProp();

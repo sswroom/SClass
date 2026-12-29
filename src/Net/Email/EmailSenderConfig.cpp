@@ -5,7 +5,7 @@
 
 Optional<Net::Email::EmailSender> Net::Email::EmailSenderConfig::LoadFromConfig(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::ConfigFile> cfg, Text::CString cfgCategory, NN<IO::LogTool> log)
 {
-	Text::CStringNN category = cfgCategory.OrEmpty();
+	Text::CStringZ category = cfgCategory.OrEmpty();
 	NN<Text::String> s;
 	if (!cfg->GetCateValue(category, CSTR("EmailSenderType")).SetTo(s))
 	{

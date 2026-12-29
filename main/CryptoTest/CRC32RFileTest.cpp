@@ -27,7 +27,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	if (argc < 2)
 	{
 		console->Write(CSTR("Usage: "));
-		console->Write(Text::CStringNN::FromPtr(argv[0]));
+		console->Write(Text::CStringZ::FromPtr(argv[0]));
 		console->WriteLine(CSTR(" [File]"));
 	}
 	else

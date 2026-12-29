@@ -612,7 +612,7 @@ void SSWR::SDNSProxy::SDNSProxyWebHandler::AppendFooter(NN<Text::StringBuilderUT
 	sbOut->AppendC(UTF8STRC("</body></html>"));
 }
 
-Bool SSWR::SDNSProxy::SDNSProxyWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool SSWR::SDNSProxy::SDNSProxyWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	if (this->DoRequest(req, resp, subReq))
 	{

@@ -41,7 +41,7 @@ namespace Net
 
 		static UInt32 __stdcall RSSThread(AnyType userObj);
 	public:
-		RSSReader(Text::CStringNN url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, UInt32 refreshSecond, NN<RSSHandler> hdlr, Data::Duration timeout, NN<IO::LogTool> log);
+		RSSReader(Text::CStringZ url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, UInt32 refreshSecond, NN<RSSHandler> hdlr, Data::Duration timeout, NN<IO::LogTool> log);
 		~RSSReader();
 
 		Bool IsError();

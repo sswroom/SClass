@@ -388,7 +388,7 @@ void Manage::ExceptionLogger::WriteStackTrace(NN<IO::Writer> writer, NN<Manage::
 #endif
 }
 
-Bool Manage::ExceptionLogger::LogToFile(NN<Text::String> fileName, UInt32 exCode, Text::CStringNN exName, UIntOS exAddr, NN<Manage::ThreadContext> context)
+Bool Manage::ExceptionLogger::LogToFile(NN<Text::String> fileName, UInt32 exCode, Text::CStringNZ exName, UIntOS exAddr, NN<Manage::ThreadContext> context)
 {
 #ifndef _WIN32_WCE
 	Manage::Process proc;

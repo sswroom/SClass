@@ -3,7 +3,7 @@
 
 Optional<Net::HKOAPI::LocalWeatherForecast> Net::HKOAPI::GetLocalWeatherForecast(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:
@@ -22,7 +22,7 @@ Optional<Net::HKOAPI::LocalWeatherForecast> Net::HKOAPI::GetLocalWeatherForecast
 
 Optional<Net::HKOAPI::NineDayWeatherForecast> Net::HKOAPI::Get9DayWeatherForecast(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:
@@ -41,7 +41,7 @@ Optional<Net::HKOAPI::NineDayWeatherForecast> Net::HKOAPI::Get9DayWeatherForecas
 
 Optional<Net::HKOAPI::CurrentWeatherReport> Net::HKOAPI::GetCurrentWeatherReport(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:
@@ -60,7 +60,7 @@ Optional<Net::HKOAPI::CurrentWeatherReport> Net::HKOAPI::GetCurrentWeatherReport
 
 Optional<Net::HKOAPI::WeatherWarningSummary> Net::HKOAPI::GetWeatherWarningSummary(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:
@@ -79,7 +79,7 @@ Optional<Net::HKOAPI::WeatherWarningSummary> Net::HKOAPI::GetWeatherWarningSumma
 
 Optional<Net::HKOAPI::WeatherWarningInfo> Net::HKOAPI::GetWeatherWarningInfo(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:
@@ -98,7 +98,7 @@ Optional<Net::HKOAPI::WeatherWarningInfo> Net::HKOAPI::GetWeatherWarningInfo(NN<
 
 Optional<Net::HKOAPI::SpecialWeatherTips> Net::HKOAPI::GetSpecialWeatherTips(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:
@@ -117,7 +117,7 @@ Optional<Net::HKOAPI::SpecialWeatherTips> Net::HKOAPI::GetSpecialWeatherTips(NN<
 
 Optional<Net::HKOAPI::QuickEarthquakeMessages> Net::HKOAPI::GetQuickEarthquakeMessages(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:
@@ -136,7 +136,7 @@ Optional<Net::HKOAPI::QuickEarthquakeMessages> Net::HKOAPI::GetQuickEarthquakeMe
 
 Optional<Net::HKOAPI::LocallyFeltEarthTremorReport> Net::HKOAPI::GetLocallyFeltEarthTremorReport(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:
@@ -163,7 +163,7 @@ Optional<Net::HKOAPI::LunarDate> Net::HKOAPI::GetLunarDate(NN<Net::TCPClientFact
 
 Optional<Net::HKOAPI::HourlyRainfall> Net::HKOAPI::GetHourlyRainfall(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Language lang)
 {
-	Text::CStringNN url;
+	Text::CStringZ url;
 	switch (lang)
 	{
 	case Language::En:

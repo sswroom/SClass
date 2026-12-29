@@ -145,7 +145,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	UnsafeArray<UnsafeArray<UTF8Char>> argv = progCtrl->GetCommandLines(progCtrl, argc);
 	if (argc > 1)
 	{
-		IO::StmData::FileData fd(Text::CStringNN::FromPtr(argv[1]), false);
+		IO::StmData::FileData fd(Text::CStringNZ::FromPtr(argv[1]), false);
 		Bool sample = argc > 2 && argv[2][0] == 's';
 		Bool rgb = argc > 2 && argv[2][0] == 'r';
 		return TestTiles(fd, sample, rgb) ? 0 : 1;

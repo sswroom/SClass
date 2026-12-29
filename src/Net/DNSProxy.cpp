@@ -21,7 +21,7 @@ void __stdcall Net::DNSProxy::ClientPacket(NN<const Net::SocketUtil::AddressInfo
 	}
 }
 
-void __stdcall Net::DNSProxy::OnDNSRequest(AnyType userObj, Text::CStringNN reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId)
+void __stdcall Net::DNSProxy::OnDNSRequest(AnyType userObj, Text::CStringZ reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId)
 {
 	NN<Net::DNSProxy> me = userObj.GetNN<Net::DNSProxy>();
 	NN<RequestResult> req;
@@ -814,7 +814,7 @@ UIntOS Net::DNSProxy::SearchIPv4(NN<Data::ArrayListNN<Text::String>> reqList, UI
 	return retCnt;
 }
 
-Bool Net::DNSProxy::GetRequestInfov4(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
+Bool Net::DNSProxy::GetRequestInfov4(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
 {
 	NN<RequestResult> result;
 	Sync::MutexUsage mutUsage(this->reqv4Mut);
@@ -833,7 +833,7 @@ Bool Net::DNSProxy::GetRequestInfov4(Text::CStringNN req, NN<Data::ArrayListNN<N
 	}
 }
 
-Bool Net::DNSProxy::GetRequestInfov6(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
+Bool Net::DNSProxy::GetRequestInfov6(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
 {
 	NN<RequestResult> result;
 	Sync::MutexUsage mutUsage(this->reqv6Mut);
@@ -852,7 +852,7 @@ Bool Net::DNSProxy::GetRequestInfov6(Text::CStringNN req, NN<Data::ArrayListNN<N
 	}
 }
 
-Bool Net::DNSProxy::GetRequestInfoOth(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
+Bool Net::DNSProxy::GetRequestInfoOth(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
 {
 	NN<RequestResult> result;
 	Sync::MutexUsage mutUsage(this->reqothMut);
@@ -927,7 +927,7 @@ Bool Net::DNSProxy::AddBlackList(NN<Text::String> blackList)
 	return this->AddBlackList(blackList->ToCString());
 }
 
-Bool Net::DNSProxy::AddBlackList(Text::CStringNN blackList)
+Bool Net::DNSProxy::AddBlackList(Text::CStringNZ blackList)
 {
 	Sync::MutexUsage blackListMutUsage(this->blackListMut);
 	this->blackList.Add(Text::String::New(blackList));
@@ -968,7 +968,7 @@ void Net::DNSProxy::HandleDNSRequest(DNSProxyRequest hdlr, AnyType userObj)
 	this->hdlrList.Add({hdlr, userObj});
 }
 
-void Net::DNSProxy::SetCustomAnswer(Text::CStringNN name, NN<const Net::SocketUtil::AddressInfo> addr)
+void Net::DNSProxy::SetCustomAnswer(Text::CStringNZ name, NN<const Net::SocketUtil::AddressInfo> addr)
 {
 	Data::Timestamp currTime = Data::Timestamp::UtcNow();
 	if (addr->addrType == Net::AddrType::IPv4)

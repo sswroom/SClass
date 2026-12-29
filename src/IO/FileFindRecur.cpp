@@ -2,7 +2,7 @@
 #include "MyMemory.h"
 #include "IO/FileFindRecur.h"
 
-IO::FileFindRecur::FileFindRecur(Text::CStringNN path)
+IO::FileFindRecur::FileFindRecur(Text::CStringNZ path)
 {
 	this->srcBuff = MemAllocArr(UTF8Char, path.leng + 1);
 	path.ConcatTo(this->srcBuff);

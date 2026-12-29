@@ -35,14 +35,14 @@ namespace Data
 		void FillArr(InOutParam<UnsafeArray<T>> arr, NN<BTreeObjNode<T>> node);
 		void FillNameArr(InOutParam<UnsafeArray<NN<Text::String>>> arr, NN<BTreeObjNode<T>> node);
 		virtual UInt32 CalHash(NN<Text::String> key) const;
-		UInt32 CalHash(Text::CStringNN key) const;
+		UInt32 CalHash(Text::CStringNZ key) const;
 	public:
 		BTreeMapObj();
 		virtual ~BTreeMapObj();
 
 		virtual T Put(NN<Text::String> key, T val);
 		virtual T Get(NN<Text::String> key) const;
-		T Get(Text::CStringNN key) const;
+		T Get(Text::CStringNZ key) const;
 		virtual T Remove(NN<Text::String> key);
 		virtual Bool IsEmpty() const;
 		virtual UnsafeArray<T> ToArray(OutParam<UIntOS> objCnt);
@@ -329,7 +329,7 @@ namespace Data
 		return this->crc.CalcDirect(key->v, key->leng);
 	}
 
-	template <class T> UInt32 BTreeMapObj<T>::CalHash(Text::CStringNN key) const
+	template <class T> UInt32 BTreeMapObj<T>::CalHash(Text::CStringNZ key) const
 	{
 		return this->crc.CalcDirect(key.v, key.leng);
 	}
@@ -428,7 +428,7 @@ namespace Data
 		return 0;
 	}
 
-	template <class T> T BTreeMapObj<T>::Get(Text::CStringNN key) const
+	template <class T> T BTreeMapObj<T>::Get(Text::CStringNZ key) const
 	{
 		UInt32 hash = CalHash(key);
 		Optional<BTreeObjNode<T>> optnode = this->rootNode;

@@ -126,7 +126,7 @@ void IO::BTDevLog::ClearList()
 	this->pubDevs.FreeAll(FreeDev);
 }
 
-Bool IO::BTDevLog::LoadFile(Text::CStringNN fileName)
+Bool IO::BTDevLog::LoadFile(Text::CStringNZ fileName)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::PString sarr[9];
@@ -211,7 +211,7 @@ Bool IO::BTDevLog::LoadFile(Text::CStringNN fileName)
 	return true;
 }
 
-Bool IO::BTDevLog::StoreFile(Text::CStringNN fileName)
+Bool IO::BTDevLog::StoreFile(Text::CStringNZ fileName)
 {
 	Text::StringBuilderUTF8 sb;
 	IO::FileStream fs(fileName, IO::FileMode::Create, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);

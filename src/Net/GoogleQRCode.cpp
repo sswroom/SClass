@@ -5,7 +5,7 @@
 #include "Text/String.h"
 #include "Text/TextBinEnc/FormEncoding.h"
 
-Net::GoogleQRCode::GoogleQRCode(UIntOS width, UIntOS height, Text::CStringNN dataStr)
+Net::GoogleQRCode::GoogleQRCode(UIntOS width, UIntOS height, Text::CStringNZ dataStr)
 {
 	this->width = width;
 	this->height = height;

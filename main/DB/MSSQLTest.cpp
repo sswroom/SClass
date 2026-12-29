@@ -584,7 +584,7 @@ NN<Data::NamedClass<FlightHoldingsPeriod>> FlightHoldingsPeriod::CreateClass() c
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN serverHost;
+	Text::CStringNZ serverHost;
 	Text::CString database;
 	Text::CString uid;
 	Text::CString pwd;

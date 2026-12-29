@@ -34,8 +34,8 @@ namespace IO
 		NN<DevEntry> AddEntry64(UInt64 mac64Int, Optional<Text::String> name, Int8 txPower, Int8 measurePower, IO::BTScanLog::RadioType radioType, IO::BTScanLog::AddressType addrType, UInt16 company, IO::BTScanLog::AdvType advType);
 		void AppendList(NN<Data::FastMapNN<UInt64, IO::BTScanLog::ScanRecord5>> devMap);
 		void ClearList();
-		Bool LoadFile(Text::CStringNN fileName);
-		Bool StoreFile(Text::CStringNN fileName);
+		Bool LoadFile(Text::CStringNZ fileName);
+		Bool StoreFile(Text::CStringNZ fileName);
 
 		NN<const Data::ReadingListNN<IO::BTDevLog::DevEntry>> GetPublicList() const;
 		NN<const Data::ReadingListNN<IO::BTDevLog::DevEntry>> GetRandomList() const;

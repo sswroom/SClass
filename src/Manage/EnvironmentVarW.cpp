@@ -65,12 +65,12 @@ Manage::EnvironmentVar::~EnvironmentVar()
 #endif
 }
 
-UnsafeArrayOpt<const UTF8Char> Manage::EnvironmentVar::GetValue(Text::CStringNN name)
+UnsafeArrayOpt<const UTF8Char> Manage::EnvironmentVar::GetValue(Text::CStringZ name)
 {
 	return this->names.Get(name);
 }
 
-void Manage::EnvironmentVar::SetValue(Text::CStringNN name, Text::CStringNN val)
+void Manage::EnvironmentVar::SetValue(Text::CStringZ name, Text::CStringZ val)
 {
 	UnsafeArray<const WChar> wname = Text::StrToWCharNew(name.v);
 	UnsafeArray<const WChar> wval = Text::StrToWCharNew(val.v);
@@ -79,7 +79,7 @@ void Manage::EnvironmentVar::SetValue(Text::CStringNN name, Text::CStringNN val)
 	Text::StrDelNew(wval);
 }
 
-UnsafeArrayOpt<UTF8Char> Manage::EnvironmentVar::GetEnvValue(UnsafeArray<UTF8Char> buff, Text::CStringNN name)
+UnsafeArrayOpt<UTF8Char> Manage::EnvironmentVar::GetEnvValue(UnsafeArray<UTF8Char> buff, Text::CStringZ name)
 {
 #ifndef _WIN32_WCE
 	WChar wbuff[512];

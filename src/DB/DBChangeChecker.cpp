@@ -46,7 +46,7 @@ Bool DB::DBChangeChecker::IsColIndexValid(NN<Data::ArrayListNative<UIntOS>> colI
 	return true;
 }
 
-void DB::DBChangeChecker::SetLastError(Text::CStringNN msg)
+void DB::DBChangeChecker::SetLastError(Text::CStringNZ msg)
 {
 	OPTSTR_DEL(this->lastError);
 	this->lastError = Text::String::New(msg);
@@ -205,7 +205,7 @@ Optional<Math::Geometry::Vector2D> DB::DBChangeChecker::String2Vector(NN<Text::S
 	return nullptr;
 }
 
-DB::DBChangeChecker::DBChangeChecker(NN<DB::ReadingDB> srcDB, Text::CString srcSchema, Text::CStringNN srcTable)
+DB::DBChangeChecker::DBChangeChecker(NN<DB::ReadingDB> srcDB, Text::CString srcSchema, Text::CStringNZ srcTable)
 {
 	this->lastError = nullptr;
 	this->srcConn = srcDB;
@@ -235,7 +235,7 @@ DB::DBChangeChecker::~DBChangeChecker()
 	OPTSTR_DEL(this->lastError);
 }
 
-void DB::DBChangeChecker::SetDataTable(NN<DB::ReadingDB> dataDB, Text::CString dataSchema, Text::CStringNN dataTable, Int8 dataTz, Bool dataFileNoHeader)
+void DB::DBChangeChecker::SetDataTable(NN<DB::ReadingDB> dataDB, Text::CString dataSchema, Text::CStringNZ dataTable, Int8 dataTz, Bool dataFileNoHeader)
 {
 	this->dataConn = dataDB;
 	this->dataSchema = dataSchema;
@@ -244,7 +244,7 @@ void DB::DBChangeChecker::SetDataTable(NN<DB::ReadingDB> dataDB, Text::CString d
 	this->dataFileNoHeader = dataFileNoHeader;
 }
 
-void DB::DBChangeChecker::SetNullStr(Text::CStringNN nullStr)
+void DB::DBChangeChecker::SetNullStr(Text::CStringZ nullStr)
 {
 	this->nullStr = nullStr;
 }
@@ -298,7 +298,7 @@ Bool DB::DBChangeChecker::InitColMapping(NN<Data::ArrayListNative<UIntOS>> colIn
 	NN<IO::LogTool> nnlog;
 	NN<DB::ReadingDB> dataConn;
 	Text::CString dataSchema;
-	Text::CStringNN dataTable;
+	Text::CStringNZ dataTable;
 	if (!this->dataConn.SetTo(dataConn))
 	{
 		return false;
@@ -393,8 +393,8 @@ Bool DB::DBChangeChecker::CheckChange()
 {
 	NN<DB::ReadingDB> dataConn;
 	Text::CString dataSchema;
-	Text::CStringNN dataTable;
-	Text::CStringNN nullStr;
+	Text::CStringNZ dataTable;
+	Text::CStringZ nullStr;
 	Bool srConv = this->srConv;
 	Bool simpleShape = this->simpleShape;
 	Bool fixError = this->fixError;
@@ -993,8 +993,8 @@ Bool DB::DBChangeChecker::GenerateSQL(DB::SQLType sqlType, Bool axisAware, SQLHa
 	OPTSTR_DEL(this->lastError);
 	NN<DB::ReadingDB> dataConn;
 	Text::CString dataSchema;
-	Text::CStringNN dataTable;
-	Text::CStringNN nullStr;
+	Text::CStringNZ dataTable;
+	Text::CStringZ nullStr;
 	Bool srConv = this->srConv;
 	Bool simpleShape = this->simpleShape;
 	Bool fixError = this->fixError;

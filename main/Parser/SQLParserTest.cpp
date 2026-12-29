@@ -17,7 +17,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		return 1;
 	}
 
-	IO::StmData::FileData fd(Text::CStringNN::FromPtr(argv[1]), false);
+	IO::StmData::FileData fd(Text::CStringNZ::FromPtr(argv[1]), false);
 	if (fd.IsError())
 	{
 		console.WriteLine(CSTR("Failed to open SQL file"));

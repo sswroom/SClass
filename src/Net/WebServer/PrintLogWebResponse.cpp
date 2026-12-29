@@ -38,7 +38,7 @@ Int32 Net::WebServer::PrintLogWebResponse::GetStatusCode()
 	return this->resp->GetStatusCode();
 }
 
-Bool Net::WebServer::PrintLogWebResponse::AddHeader(Text::CStringNN name, Text::CStringNN value)
+Bool Net::WebServer::PrintLogWebResponse::AddHeader(Text::CStringNZ name, Text::CStringNZ value)
 {
 	if (this->resp->AddHeader(name, value))
 	{
@@ -83,7 +83,7 @@ Bool Net::WebServer::PrintLogWebResponse::SwitchProtocol(Optional<ProtocolHandle
 	return this->resp->SwitchProtocol(protoHdlr);
 }
 
-Text::CStringNN Net::WebServer::PrintLogWebResponse::GetRespHeaders()
+Text::CStringZ Net::WebServer::PrintLogWebResponse::GetRespHeaders()
 {
 	return this->resp->GetRespHeaders();
 }

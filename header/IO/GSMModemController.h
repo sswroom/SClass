@@ -280,8 +280,8 @@ namespace IO
 		Bool GPRSNetworkReg(); //AT+CEREG
 		Bool GPRSServiceIsAttached(OutParam<Bool> attached); //AT+CGATT
 		Bool GPRSServiceSetAttached(Bool attached); //AT+CGATT
-		Bool GPRSSetAPN(Text::CStringNN apn); //AT+CGDCONT
-		Bool GPRSSetPDPContext(UInt32 cid, Text::CStringNN type, Text::CStringNN apn); //AT+CGDCONT
+		Bool GPRSSetAPN(Text::CStringNZ apn); //AT+CGDCONT
+		Bool GPRSSetPDPContext(UInt32 cid, Text::CStringNZ type, Text::CStringNZ apn); //AT+CGDCONT
 		Bool GPRSGetPDPContext(NN<Data::ArrayListNN<PDPContext>> ctxList); //AT+CGDCONT
 		void GPRSFreePDPContext(NN<Data::ArrayListNN<PDPContext>> ctxList);
 		Bool GPRSSetPDPActive(Bool active); //AT+CGACT
@@ -315,12 +315,12 @@ namespace IO
 		static Int32 RSSIGetdBm(RSSI rssi);
 		static UnsafeArray<UTF8Char> RSSIGetName(UnsafeArray<UTF8Char> buff, RSSI rssi);
 		static UnsafeArray<UTF8Char> BERGetName(UnsafeArray<UTF8Char> buff, BER ber);
-		static Text::CStringNN OperStatusGetName(OperStatus operStatus);
-		static Text::CStringNN SIMStatusGetName(SIMStatus simStatus);
-		static Text::CStringNN NetworkResultGetName(NetworkResult n);
-		static Text::CStringNN RegisterStatusGetName(RegisterStatus stat);
-		static Text::CStringNN AccessTechGetName(AccessTech act);
-		static Text::CStringNN SysModeGetName(SysMode sysMode);
+		static Text::CStringZ OperStatusGetName(OperStatus operStatus);
+		static Text::CStringZ SIMStatusGetName(SIMStatus simStatus);
+		static Text::CStringZ NetworkResultGetName(NetworkResult n);
+		static Text::CStringZ RegisterStatusGetName(RegisterStatus stat);
+		static Text::CStringZ AccessTechGetName(AccessTech act);
+		static Text::CStringZ SysModeGetName(SysMode sysMode);
 	};
 }
 #endif

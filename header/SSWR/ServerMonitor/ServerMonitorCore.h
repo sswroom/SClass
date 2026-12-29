@@ -39,7 +39,7 @@ namespace SSWR
 			static void __stdcall FreeUserInfo(NN<UserInfo> userInfo);
 			static void __stdcall FreeServerInfo(NN<ServerInfo> serverInfo);
 			static void __stdcall FreeAlertInfo(NN<AlertInfo> alertInfo);
-			void SendAlerts(Text::CStringNN serverName);
+			void SendAlerts(Text::CStringNZ serverName);
 		public:
 			ServerMonitorCore();
 			~ServerMonitorCore();
@@ -47,16 +47,16 @@ namespace SSWR
 			Bool IsError() const;
 			Bool Run();
 
-			UserRole Login(Text::CStringNN username, Text::CStringNN password);
+			UserRole Login(Text::CStringNZ username, Text::CStringNZ password);
 			void GetServerList(NN<Data::ArrayListNN<ServerInfo>> serverList, NN<Sync::MutexUsage> mutUsage);
 			void GetAlertList(NN<Data::ArrayListNN<AlertInfo>> alertList, NN<Sync::MutexUsage> mutUsage);
-			Optional<ServerInfo> AddServerURL(Text::CStringNN name, Text::CStringNN url, Text::CString containsText, Int32 timeoutMS);
+			Optional<ServerInfo> AddServerURL(Text::CStringNZ name, Text::CStringNZ url, Text::CString containsText, Int32 timeoutMS);
 			Bool DeleteServer(Int32 serverId);
-			Optional<AlertInfo> AddAlertSMTP(Text::CStringNN host, UInt16 port, Net::Email::SMTPConn::ConnType connType, Text::CStringNN smtpUser, Text::CStringNN smtpPassword, Text::CStringNN fromEmail, Text::CStringNN toEmails);
+			Optional<AlertInfo> AddAlertSMTP(Text::CStringZ host, UInt16 port, Net::Email::SMTPConn::ConnType connType, Text::CStringZ smtpUser, Text::CStringZ smtpPassword, Text::CStringNZ fromEmail, Text::CStringNZ toEmails);
 			Bool DeleteAlert(Int32 alertId);
 			Bool TestAlert(Int32 alertId);
 
-			void LogMessage(Text::CStringNN msg);
+			void LogMessage(Text::CStringNZ msg);
 		};
 	}
 }

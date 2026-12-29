@@ -60,7 +60,7 @@ Bool IO::LogZipper::ZipDir(NN<IO::ZIPMTBuilder> zip, UnsafeArray<UTF8Char> fileP
 	}
 }
 
-Bool IO::LogZipper::ZipLogs(Text::CStringNN logDir)
+Bool IO::LogZipper::ZipLogs(Text::CStringNZ logDir)
 {
 	UTF8Char sbuff[512];
 	UTF8Char sbuff2[64];

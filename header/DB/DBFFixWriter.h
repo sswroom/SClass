@@ -41,7 +41,7 @@ namespace DB
 		Bool SetColumnI64(UIntOS index, Int64 val);
 		Bool SetColumnU32(UIntOS index, UInt32 val);
 		Bool SetColumnBool(UIntOS index, Bool val);
-		Bool SetColumnStr(UIntOS index, Text::CStringNN val);
+		Bool SetColumnStr(UIntOS index, Text::CStringZ val);
 		void WriteRecord();
 	};
 }

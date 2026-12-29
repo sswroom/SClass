@@ -14,7 +14,7 @@
 
 Int32 Test1()
 {
-	Text::CStringNN fileName = CSTR("E:\\myworks\\0_req\\20120925 Macau Layer\\GeoDatabase\\Basemap.mdb");
+	Text::CStringZ fileName = CSTR("E:\\myworks\\0_req\\20120925 Macau Layer\\GeoDatabase\\Basemap.mdb");
 	UnsafeArray<const UTF8Char> destPath = U8STR("E:\\myworks\\0_req\\20120925 Macau Layer\\GeoDatabase\\");
 	NN<IO::LogTool> log;
 	NN<IO::ConsoleWriter> console;
@@ -66,7 +66,7 @@ Int32 Test1()
 
 Int32 Test2()
 {
-	Text::CStringNN fileName = CSTR("/home/sswroom/ProgsHome/RECORD/AudioCD.mdb");
+	Text::CStringZ fileName = CSTR("/home/sswroom/ProgsHome/RECORD/AudioCD.mdb");
 	IO::StmData::FileData fd(fileName, false);
 	DB::MDBFile mdb(fd);
 	Data::ArrayListStringNN tableNames;

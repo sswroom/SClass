@@ -8,7 +8,7 @@ namespace IO
 	class TextFileLoader
 	{
 	public:
-		static Bool LoadDoubleList(Text::CStringNN fileName, NN<Data::ArrayListDbl> dblList);
+		static Bool LoadDoubleList(Text::CStringNZ fileName, NN<Data::ArrayListDbl> dblList);
 	};
 }
 

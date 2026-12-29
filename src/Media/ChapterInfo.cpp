@@ -20,7 +20,7 @@ Media::ChapterInfo::~ChapterInfo()
 	}
 }
 
-void Media::ChapterInfo::AddChapter(UInt32 chapterTime, Text::CStringNN chapterName, Text::CString chapterArtist)
+void Media::ChapterInfo::AddChapter(UInt32 chapterTime, Text::CStringNZ chapterName, Text::CString chapterArtist)
 {
 	UIntOS i = this->chapterTimes.SortedInsert(chapterTime);
 	this->chapterNames.Insert(i, Text::String::New(chapterName));

@@ -130,7 +130,7 @@ Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::WaitForResult(OptOut<Un
 		return ResultStatus::TimedOut;
 }
 
-Net::Email::POP3Conn::POP3Conn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, ConnType connType, Optional<IO::Writer> logWriter, Data::Duration timeout)
+Net::Email::POP3Conn::POP3Conn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, ConnType connType, Optional<IO::Writer> logWriter, Data::Duration timeout)
 {
 	this->threadStarted = false;
 	this->threadRunning = false;
@@ -156,14 +156,15 @@ Net::Email::POP3Conn::POP3Conn(NN<Net::TCPClientFactory> clif, Optional<Net::SSL
 	}
 	else if (connType == CT_STARTTLS && ssl.SetTo(nnssl))
 	{
-		UInt8 buff[1024];
+		UInt8 buff[1025];
 		UIntOS buffSize;
 		this->cli = clif->Create(addr, port, timeout);
 		this->cli->SetTimeout(timeout);
-		buffSize = this->cli->Read(BYTEARR(buff));
+		buffSize = this->cli->Read(Data::ByteArray(buff, sizeof(buff) - 1));
+		buff[buffSize] = 0;
 		if (this->logWriter.SetTo(nnlogWriter))
 		{
-			nnlogWriter->Write(Text::CStringNN(buff, buffSize));
+			nnlogWriter->Write(Text::CStringZ(buff, buffSize));
 		}
 		if (buffSize > 2 && Text::StrStartsWithC(buff, buffSize, UTF8STRC("+OK ")) && buff[buffSize - 2] == '\r' && buff[buffSize - 1] == '\n')
 		{
@@ -172,10 +173,11 @@ Net::Email::POP3Conn::POP3Conn(NN<Net::TCPClientFactory> clif, Optional<Net::SSL
 				nnlogWriter->WriteLine(CSTR("STARTTLS"));
 			}
 			this->cli->Write(CSTR("STARTTLS\r\n").ToByteArray());
-			buffSize = this->cli->Read(BYTEARR(buff));
+			buffSize = this->cli->Read(Data::ByteArray(buff, sizeof(buff) - 1));
+			buff[buffSize] = 0;
 			if (this->logWriter.SetTo(nnlogWriter))
 			{
-				nnlogWriter->Write(Text::CStringNN(buff, buffSize));
+				nnlogWriter->Write(Text::CStringZ(buff, buffSize));
 			}
 			if (buffSize > 0 && Text::StrStartsWithC(buff, buffSize, UTF8STRC("+OK ")) && buff[buffSize - 2] == '\r' && buff[buffSize - 1] == '\n')
 			{
@@ -266,7 +268,7 @@ Bool Net::Email::POP3Conn::IsError()
 	return this->welcomeMsg != ResultStatus::Success || this->cli->IsConnectError();
 }
 
-Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendUser(Text::CStringNN username)
+Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendUser(Text::CStringNZ username)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -281,7 +283,7 @@ Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendUser(Text::CStringN
 	return WaitForResult(0);
 }
 
-Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendPass(Text::CStringNN password)
+Net::Email::POP3Conn::ResultStatus Net::Email::POP3Conn::SendPass(Text::CStringNZ password)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

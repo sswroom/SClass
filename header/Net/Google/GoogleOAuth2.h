@@ -34,7 +34,7 @@ namespace Net
 			GoogleOAuth2(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl) { this->clif = clif; this->ssl = ssl; }
 			~GoogleOAuth2() { }
 
-			Optional<AccessTokenResponse> GetServiceToken(NN<GoogleServiceAccount> serviceAccount, Text::CStringNN scope);
+			Optional<AccessTokenResponse> GetServiceToken(NN<GoogleServiceAccount> serviceAccount, Text::CStringNZ scope);
 		};
 	}
 }

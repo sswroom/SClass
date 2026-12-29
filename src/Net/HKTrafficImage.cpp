@@ -118,7 +118,7 @@ Net::HKTrafficImage::HKTrafficImage(NN<Text::EncodingFactory> encFact, UnsafeArr
 	this->Init(encFact, buff, buffSize);
 }
 
-Net::HKTrafficImage::HKTrafficImage(NN<Text::EncodingFactory> encFact, Text::CStringNN fileName)
+Net::HKTrafficImage::HKTrafficImage(NN<Text::EncodingFactory> encFact, Text::CStringNZ fileName)
 {
 	UInt64 fileSize;
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);

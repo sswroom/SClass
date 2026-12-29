@@ -4,7 +4,7 @@
 #include "IO/FileStream.h"
 #include "IO/StreamReader.h"
 
-void TestFile(Text::CStringNN fileName)
+void TestFile(Text::CStringNZ fileName)
 {
 	UTF8Char lineBuff[1024];
 

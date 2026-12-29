@@ -33,7 +33,7 @@ void IO::StringLogger::ReadLogs(NN<IO::Reader> reader)
 void IO::StringLogger::LogStr(UnsafeArray<const UTF8Char> s, UIntOS len)
 {
 	Sync::MutexUsage mutUsage(this->mut);
-	IntOS i = this->strList.SortedIndexOfC(Text::CStringNN(s, len));
+	IntOS i = this->strList.SortedIndexOfC(Text::CStringNZ(s, len));
 	if (i < 0)
 	{
 		this->strList.Insert((UIntOS)~i, Text::String::New(s, len));

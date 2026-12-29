@@ -6,7 +6,7 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN filePath = CSTR("0_req/20100803/polyline");
+	Text::CStringZ filePath = CSTR("0_req/20100803/polyline");
 	NN<Map::CIPLayer2> lyr;
 	NN<Data::ArrayListInt64> outArr;
 	Optional<Map::NameArray> nameArr;

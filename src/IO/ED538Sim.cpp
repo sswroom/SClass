@@ -20,7 +20,7 @@ IO::ED538Sim::~ED538Sim()
 {
 }
 
-Text::CStringNN IO::ED538Sim::GetName()
+Text::CStringZ IO::ED538Sim::GetName()
 {
 	return CSTR("ED538");
 }

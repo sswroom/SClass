@@ -85,7 +85,7 @@ void __stdcall SSWR::ServerMonitor::ServerMonitorCore::FreeAlertInfo(NN<AlertInf
 	alertInfo.Delete();
 }
 
-void SSWR::ServerMonitor::ServerMonitorCore::SendAlerts(Text::CStringNN serverName)
+void SSWR::ServerMonitor::ServerMonitorCore::SendAlerts(Text::CStringNZ serverName)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	NN<ServerMonitorAlerter> alerter;
@@ -339,7 +339,7 @@ Bool SSWR::ServerMonitor::ServerMonitorCore::Run()
 	return false;
 }
 
-SSWR::ServerMonitor::UserRole SSWR::ServerMonitor::ServerMonitorCore::Login(Text::CStringNN username, Text::CStringNN password)
+SSWR::ServerMonitor::UserRole SSWR::ServerMonitor::ServerMonitorCore::Login(Text::CStringNZ username, Text::CStringNZ password)
 {
 	NN<UserInfo> userInfo;
 	if (this->userMap.GetC(username).SetTo(userInfo))
@@ -365,7 +365,7 @@ void SSWR::ServerMonitor::ServerMonitorCore::GetAlertList(NN<Data::ArrayListNN<A
 	alertList->AddAll(this->alertMap);
 }
 
-Optional<SSWR::ServerMonitor::ServerInfo> SSWR::ServerMonitor::ServerMonitorCore::AddServerURL(Text::CStringNN name, Text::CStringNN url, Text::CString containsText, Int32 timeoutMS)
+Optional<SSWR::ServerMonitor::ServerInfo> SSWR::ServerMonitor::ServerMonitorCore::AddServerURL(Text::CStringNZ name, Text::CStringNZ url, Text::CString containsText, Int32 timeoutMS)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -460,7 +460,7 @@ Bool SSWR::ServerMonitor::ServerMonitorCore::DeleteServer(Int32 serverId)
 	return false;
 }
 
-Optional<SSWR::ServerMonitor::AlertInfo> SSWR::ServerMonitor::ServerMonitorCore::AddAlertSMTP(Text::CStringNN host, UInt16 port, Net::Email::SMTPConn::ConnType connType, Text::CStringNN smtpUser, Text::CStringNN smtpPassword, Text::CStringNN fromEmail, Text::CStringNN toEmails)
+Optional<SSWR::ServerMonitor::AlertInfo> SSWR::ServerMonitor::ServerMonitorCore::AddAlertSMTP(Text::CStringZ host, UInt16 port, Net::Email::SMTPConn::ConnType connType, Text::CStringZ smtpUser, Text::CStringZ smtpPassword, Text::CStringNZ fromEmail, Text::CStringNZ toEmails)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -552,7 +552,7 @@ Bool SSWR::ServerMonitor::ServerMonitorCore::TestAlert(Int32 alertId)
 	return false;
 }
 
-void SSWR::ServerMonitor::ServerMonitorCore::LogMessage(Text::CStringNN msg)
+void SSWR::ServerMonitor::ServerMonitorCore::LogMessage(Text::CStringNZ msg)
 {
 	this->log.LogMessage(msg, IO::LogHandler::LogLevel::Action);
 }

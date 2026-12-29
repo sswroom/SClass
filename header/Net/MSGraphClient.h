@@ -220,17 +220,17 @@ namespace Net
 	class MSGraphClient
 	{
 	private:
-		typedef Bool (*IsKnownTypeFunc)(Text::CStringNN type);
+		typedef Bool (*IsKnownTypeFunc)(Text::CStringNZ type);
 		NN<Net::TCPClientFactory> clif;
 		Optional<Net::SSLEngine> ssl;
 		Optional<IO::LogTool> log;
 		Bool debugLog;
 		UIntOS attSplitSize;
 
-		Optional<MSGraphAccessToken> AccessTokenParse(Net::WebStatus::StatusCode status, Text::CStringNN content);
+		Optional<MSGraphAccessToken> AccessTokenParse(Net::WebStatus::StatusCode status, Text::CStringZ content);
 
-		template<class T> Bool GetList(NN<MSGraphAccessToken> token, Text::CStringNN url, Text::CStringNN funcName, NN<Data::ArrayListNN<T>> dataList);
-		static void BuildRcpt(NN<Text::JSONBuilder> builder, NN<const Data::ArrayListNN<Net::Email::EmailMessage::EmailAddress>> recpList, Net::Email::EmailMessage::RecipientType type, Text::CStringNN name);
+		template<class T> Bool GetList(NN<MSGraphAccessToken> token, Text::CStringNZ url, Text::CStringZ funcName, NN<Data::ArrayListNN<T>> dataList);
+		static void BuildRcpt(NN<Text::JSONBuilder> builder, NN<const Data::ArrayListNN<Net::Email::EmailMessage::EmailAddress>> recpList, Net::Email::EmailMessage::RecipientType type, Text::CStringNZ name);
 	public:
 		MSGraphClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 		~MSGraphClient();
@@ -238,16 +238,16 @@ namespace Net
 		void SetLog(NN<IO::LogTool> log, Bool debugLog);
 		void SetAttSplitSize(UIntOS attSplitSize);
 
-		Optional<MSGraphAccessToken> AccessTokenGet(Text::CStringNN tenantId, Text::CStringNN clientId, Text::CStringNN clientSecret, Text::CString scope);
+		Optional<MSGraphAccessToken> AccessTokenGet(Text::CStringZ tenantId, Text::CStringZ clientId, Text::CStringZ clientSecret, Text::CString scope);
 		Optional<MSGraphEntity> EntityGet(NN<MSGraphAccessToken> token, Text::CString userName);
 		Bool MailMessagesGet(NN<MSGraphAccessToken> token, Text::CString userName, UIntOS top, UIntOS skip, NN<Data::ArrayListNN<MSGraphEventMessageRequest>> msgList, OutParam<Bool> hasNext);
 		Bool MailFoldersGet(NN<MSGraphAccessToken> token, Text::CString userName, Bool includeHidden, NN<Data::ArrayListNN<MSGraphMailFolder>> folderList);
 		Optional<MSGraphEventMessageRequest> MailMessageCreate(NN<MSGraphAccessToken> token, Text::CString userName, NN<Net::Email::EmailMessage> message);
 		Bool MailMessageSend(NN<MSGraphAccessToken> token, Text::CString userName, NN<MSGraphEventMessageRequest> message);
-		Bool MailMessageDelete(NN<MSGraphAccessToken> token, Text::CString userName, Text::CStringNN msgId);
+		Bool MailMessageDelete(NN<MSGraphAccessToken> token, Text::CString userName, Text::CStringNZ msgId);
 		Bool SendEmail(NN<MSGraphAccessToken> token, Text::CString userName, NN<Net::Email::EmailMessage> message);
 
-		static Bool HasUnknownTypes(NN<Text::JSONObject> obj, IsKnownTypeFunc isKnownType, Text::CStringNN typeName);
+		static Bool HasUnknownTypes(NN<Text::JSONObject> obj, IsKnownTypeFunc isKnownType, Text::CStringZ typeName);
 	};
 }
 #endif

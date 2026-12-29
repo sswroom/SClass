@@ -33,7 +33,7 @@ Net::Google::GoogleServiceAccount::~GoogleServiceAccount()
 	this->universeDomain->Release();
 }
 
-Optional<Crypto::Token::JWToken> Net::Google::GoogleServiceAccount::ToJWT(Optional<Net::SSLEngine> ssl, Text::CStringNN scope) const
+Optional<Crypto::Token::JWToken> Net::Google::GoogleServiceAccount::ToJWT(Optional<Net::SSLEngine> ssl, Text::CStringNZ scope) const
 {
 	Int64 currTime = Data::DateTimeUtil::GetCurrTimeMillis() / 1000;
 	Text::JSONBuilder claim(Text::JSONBuilder::OT_OBJECT);

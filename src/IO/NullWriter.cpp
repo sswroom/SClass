@@ -10,12 +10,12 @@ IO::NullWriter::~NullWriter()
 {
 }
 
-Bool IO::NullWriter::Write(Text::CStringNN str)
+Bool IO::NullWriter::Write(Text::CStringZ str)
 {
 	return true;
 }
 
-Bool IO::NullWriter::WriteLine(Text::CStringNN str)
+Bool IO::NullWriter::WriteLine(Text::CStringZ str)
 {
 	return true;
 }

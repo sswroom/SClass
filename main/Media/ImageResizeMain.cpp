@@ -15,8 +15,8 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	IO::ConsoleWriter console;
 	UInt32 pxSize;
-	Text::CStringNN srcFile;
-	Text::CStringNN destFile;
+	Text::CStringNZ srcFile;
+	Text::CStringNZ destFile;
 	Int32 ret = 1;
 	//UIntOS cmdCnt;
 	//UnsafeArray<UnsafeArray<UTF8Char>> argv = progCtrl->GetCommandLines(progCtrl, cmdCnt);

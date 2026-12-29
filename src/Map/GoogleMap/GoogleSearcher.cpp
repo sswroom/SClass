@@ -53,8 +53,8 @@ Map::GoogleMap::GoogleSearcher::GoogleSearcher(NN<Net::TCPClientFactory> clif, O
 	this->errWriter = errWriter;
 	this->lastIsError = 0;
 	this->srchCnt = 0;
-	Text::CStringNN nngooCliId;
-	Text::CStringNN nngooPrivKey;
+	Text::CStringZ nngooCliId;
+	Text::CStringZ nngooPrivKey;
 	if (gooCliId.SetTo(nngooCliId) && gooPrivKey.SetTo(nngooPrivKey) && nngooCliId.leng > 0)
 	{
 		Text::TextBinEnc::Base64Enc b64(Text::TextBinEnc::Base64Enc::Charset::URL, true);

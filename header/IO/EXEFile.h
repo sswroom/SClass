@@ -127,20 +127,20 @@ namespace IO
 
 		virtual IO::ParserType GetParserType() const;
 
-		void AddProp(Text::CStringNN name, Text::CStringNN value);
+		void AddProp(Text::CStringNZ name, Text::CStringNZ value);
 		UIntOS GetPropCount() const;
 		Optional<Text::String> GetPropName(UIntOS index) const;
 		Optional<Text::String> GetPropValue(UIntOS index) const;
 		
 
-		UIntOS AddImportModule(Text::CStringNN moduleName);
-		void AddImportFunc(UIntOS modIndex, Text::CStringNN funcName);
+		UIntOS AddImportModule(Text::CStringNZ moduleName);
+		void AddImportFunc(UIntOS modIndex, Text::CStringNZ funcName);
 		UIntOS GetImportCount() const;
 		Optional<Text::String> GetImportName(UIntOS modIndex) const;
 		UIntOS GetImportFuncCount(UIntOS modIndex) const;
 		Optional<Text::String> GetImportFunc(UIntOS modIndex, UIntOS funcIndex) const;
 
-		void AddExportFunc(Text::CStringNN funcName);
+		void AddExportFunc(Text::CStringNZ funcName);
 		UIntOS GetExportCount() const;
 		Optional<Text::String> GetExportName(UIntOS index) const;
 
@@ -151,13 +151,13 @@ namespace IO
 		void GetDOSInitRegs(NN<Manage::DasmX86_16::Registers> regs) const;
 		UInt16 GetDOSCodeSegm() const;
 
-		void AddResource(Text::CStringNN name, UnsafeArray<const UInt8> data, UIntOS dataSize, UInt32 codePage, ResourceType rt);
+		void AddResource(Text::CStringNZ name, UnsafeArray<const UInt8> data, UIntOS dataSize, UInt32 codePage, ResourceType rt);
 		UIntOS GetResourceCount() const;
 		Optional<const ResourceInfo> GetResource(UIntOS index) const;
 	public:
-		static Bool GetFileTime(Text::CStringNN fileName, NN<Data::DateTime> fileTimeOut);
-		static Data::Timestamp GetFileTime(Text::CStringNN fileName);
-		static Text::CStringNN GetResourceTypeName(ResourceType rt);
+		static Bool GetFileTime(Text::CStringNZ fileName, NN<Data::DateTime> fileTimeOut);
+		static Data::Timestamp GetFileTime(Text::CStringNZ fileName);
+		static Text::CStringZ GetResourceTypeName(ResourceType rt);
 		static void GetResourceDesc(NN<const ResourceInfo> res, NN<Text::StringBuilderUTF8> sb);
 	};
 }

@@ -239,7 +239,7 @@ Media::Printer::Printer(NN<Text::String> printerName)
 	this->printerName = printerName->Clone();
 }
 
-Media::Printer::Printer(Text::CStringNN printerName)
+Media::Printer::Printer(Text::CStringNZ printerName)
 {
 	this->printerName = Text::String::New(printerName);
 }

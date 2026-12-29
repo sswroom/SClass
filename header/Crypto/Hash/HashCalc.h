@@ -19,7 +19,7 @@ namespace Crypto
 			~HashCalc();
 
 			void Calc(UnsafeArray<const UInt8> buff, UIntOS size, UnsafeArray<UInt8> hashVal);
-			void CalcStr(Text::CStringNN s, UnsafeArray<UInt8> hashVal);
+			void CalcStr(Text::CStringNZ s, UnsafeArray<UInt8> hashVal);
 		};
 	}
 }

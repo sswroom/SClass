@@ -30,7 +30,7 @@ NN<IO::Java::JavaType> IO::Java::JavaAnnotation::GetAnnoType() const
 	return this->type;
 }
 
-Optional<IO::Java::JavaElementValue> IO::Java::JavaAnnotation::GetValue(Text::CStringNN name) const
+Optional<IO::Java::JavaElementValue> IO::Java::JavaAnnotation::GetValue(Text::CStringNZ name) const
 {
 	NN<Data::ArrayListStringNN> names;
 	NN<Data::ArrayListNN<JavaElementValue>> values;

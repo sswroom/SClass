@@ -31,7 +31,7 @@ void __stdcall CaptureTest(Data::Duration frameTime, UInt32 frameNum, UnsafeArra
 		Exporter::TIFFExporter exporter;
 		NN<Media::StaticImage> simg;
 		Media::ColorProfile color(Media::ColorProfile::CPT_SRGB);
-		Text::CStringNN fileName = CSTR("Capture.tif");
+		Text::CStringZ fileName = CSTR("Capture.tif");
 		NEW_CLASSNN(simg, Media::StaticImage(info.dispSize, 0, 32, Media::PF_B8G8R8A8, 0, color, Media::ColorProfile::YUVT_BT601, info.atype, info.ycOfst));
 		Media::ImageList imgList(fileName);
 		imgList.AddImage(simg, 0);

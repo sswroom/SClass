@@ -10,11 +10,11 @@ NN<IO::ConsoleWriter> console;
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-//	Text::CStringNN sslCert = CSTR("C:\\Progs\\VCClass\\keystore\\localhost.crt");
-//	Text::CStringNN sslKey = CSTR("C:\\Progs\\VCClass\\keystore\\localhost.key");
-	Text::CStringNN sslCert = CSTR("/home/sswroom/Progs/VCClass/keystore/localhost.crt");
-	Text::CStringNN sslKey = CSTR("/home/sswroom/Progs/VCClass/keystore/localhost.key");
-	Text::CStringNN fwdUrl = CSTR("https://192.168.0.196:8448/");
+//	Text::CStringZ sslCert = CSTR("C:\\Progs\\VCClass\\keystore\\localhost.crt");
+//	Text::CStringZ sslKey = CSTR("C:\\Progs\\VCClass\\keystore\\localhost.key");
+	Text::CStringZ sslCert = CSTR("/home/sswroom/Progs/VCClass/keystore/localhost.crt");
+	Text::CStringZ sslKey = CSTR("/home/sswroom/Progs/VCClass/keystore/localhost.key");
+	Text::CStringZ fwdUrl = CSTR("https://192.168.0.196:8448/");
 	UInt16 port = 12345;
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

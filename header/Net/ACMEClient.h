@@ -12,7 +12,7 @@ namespace Net
 		Bool accReady;
 
 	public:
-		ACMEClient(NN<Net::TCPClientFactory> clif, Text::CStringNN serverHost, UInt16 port, Text::CStringNN keyFile);
+		ACMEClient(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverHost, UInt16 port, Text::CStringZ keyFile);
 		~ACMEClient();
 
 		Bool IsError();

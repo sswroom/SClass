@@ -280,7 +280,7 @@ Bool Net::SAMLUtil::DecryptAssertion(NN<Net::SSLEngine> ssl, NN<Crypto::Cert::X5
 
 Bool Net::SAMLUtil::DecryptResponse(NN<Net::SSLEngine> ssl, NN<Crypto::Cert::X509Key> key, NN<Text::XMLReader> reader, NN<Text::StringBuilderUTF8> sbResult, OptOut<SAMLStatusCode> statusCode)
 {
-	Text::CStringNN nodeName;
+	Text::CStringZ nodeName;
 	Bool success = false;
 	Bool found = false;
 	while (reader->NextElementName2().SetTo(nodeName))
@@ -330,7 +330,7 @@ Bool Net::SAMLUtil::DecryptResponse(NN<Net::SSLEngine> ssl, NN<Crypto::Cert::X50
 	return false;
 }
 
-Bool Net::SAMLUtil::DecryptResponse(NN<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, NN<Crypto::Cert::X509Key> key, Text::CStringNN responseXML, NN<Text::StringBuilderUTF8> sbResult, OptOut<SAMLStatusCode> statusCode)
+Bool Net::SAMLUtil::DecryptResponse(NN<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, NN<Crypto::Cert::X509Key> key, Text::CStringNZ responseXML, NN<Text::StringBuilderUTF8> sbResult, OptOut<SAMLStatusCode> statusCode)
 {
 	IO::MemoryReadingStream mstm(responseXML.v, responseXML.leng);
 	Text::XMLReader reader(encFact, mstm, Text::XMLReader::PM_XML);
@@ -351,7 +351,7 @@ Bool Net::SAMLUtil::DecryptResponse(NN<Net::SSLEngine> ssl, Optional<Text::Encod
 	return false;
 }
 
-Bool Net::SAMLUtil::DecodeRequest(Text::CStringNN requestB64, NN<Text::StringBuilderUTF8> sbResult)
+Bool Net::SAMLUtil::DecodeRequest(Text::CStringNZ requestB64, NN<Text::StringBuilderUTF8> sbResult)
 {
 	Text::TextBinEnc::Base64Enc b64;
 	UIntOS decSize = b64.CalcBinSize(requestB64);

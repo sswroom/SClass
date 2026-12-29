@@ -66,7 +66,7 @@ Optional<IO::ParsedObject> Parser::FileParser::SPDParser::ParseFileHdr(NN<IO::St
 
 	NN<Map::SPDLayer> layer;
 	sbuff[i] = 0;
-	NEW_CLASSNN(layer, Map::SPDLayer(Text::CStringNN(sbuff, i)));
+	NEW_CLASSNN(layer, Map::SPDLayer(Text::CStringNZ(sbuff, i)));
 	if (layer->IsError())
 	{
 		layer.Delete();

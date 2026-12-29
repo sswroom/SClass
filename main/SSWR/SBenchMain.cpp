@@ -145,7 +145,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	UTF16Char u16buff[32];
 	UTF32Char u32buff[32];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	UIntOS i;
 	UIntOS j;
 	Double t;

@@ -94,21 +94,21 @@ void Text::Builder::HTMLBodyBuilder::EndElement()
 	}	
 }
 
-void Text::Builder::HTMLBodyBuilder::AddTableHeader(Text::CStringNN content)
+void Text::Builder::HTMLBodyBuilder::AddTableHeader(Text::CStringZ content)
 {
 	this->sb->AppendC(UTF8STRC("<th>"));
 	this->Write(content);
 	this->sb->AppendC(UTF8STRC("</th>"));
 }
 
-void Text::Builder::HTMLBodyBuilder::AddTableData(Text::CStringNN content)
+void Text::Builder::HTMLBodyBuilder::AddTableData(Text::CStringZ content)
 {
 	this->sb->AppendC(UTF8STRC("<td>"));
 	this->Write(content);
 	this->sb->AppendC(UTF8STRC("</td>"));
 }
 
-void Text::Builder::HTMLBodyBuilder::AddTableData(Text::CStringNN content, UIntOS colSpan, UIntOS rowSpan, HAlignment halign, VAlignment valign)
+void Text::Builder::HTMLBodyBuilder::AddTableData(Text::CStringZ content, UIntOS colSpan, UIntOS rowSpan, HAlignment halign, VAlignment valign)
 {
 	this->sb->AppendC(UTF8STRC("<td"));
 	if (colSpan > 1)
@@ -219,28 +219,28 @@ void Text::Builder::HTMLBodyBuilder::AddInputButton(Text::CString id, Text::CStr
 	this->sb->AppendC(UTF8STRC("/>"));
 }
 
-void Text::Builder::HTMLBodyBuilder::WriteHeading1(Text::CStringNN content)
+void Text::Builder::HTMLBodyBuilder::WriteHeading1(Text::CStringZ content)
 {
 	this->BeginHeading1();
 	this->Write(content);
 	this->EndElement();
 }
 
-void Text::Builder::HTMLBodyBuilder::WriteHeading2(Text::CStringNN content)
+void Text::Builder::HTMLBodyBuilder::WriteHeading2(Text::CStringZ content)
 {
 	this->BeginHeading2();
 	this->Write(content);
 	this->EndElement();
 }
 
-void Text::Builder::HTMLBodyBuilder::WriteHeading3(Text::CStringNN content)
+void Text::Builder::HTMLBodyBuilder::WriteHeading3(Text::CStringZ content)
 {
 	this->BeginHeading3();
 	this->Write(content);
 	this->EndElement();
 }
 
-void Text::Builder::HTMLBodyBuilder::WriteHeading4(Text::CStringNN content)
+void Text::Builder::HTMLBodyBuilder::WriteHeading4(Text::CStringZ content)
 {
 	this->BeginHeading4();
 	this->Write(content);

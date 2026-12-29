@@ -11,7 +11,7 @@
 #include "Media/PDFUtil.h"
 #include "Text/TextBinEnc/ASCII85Enc.h"
 
-Bool Media::PDFObject::IsSingleFilter(Text::CStringNN filter, Text::CStringNN target)
+Bool Media::PDFObject::IsSingleFilter(Text::CStringNZ filter, Text::CStringNZ target)
 {
 	Text::CStringNZ value = filter.TrimNZ();
 	if (value.leng >= 2 && value.v[0] == '[' && value.v[value.leng - 1] == ']')
@@ -629,7 +629,7 @@ Optional<IO::StreamData> Media::PDFObject::GetData()
 			UnsafeArray<UInt8> srcArr = MemAllocArr(UInt8, len);
 			UnsafeArray<UInt8> decArr = MemAllocArr(UInt8, len * 4);
 			fd->GetRealData(0, len, Data::ByteArray(srcArr, len));
-			UIntOS decLen = ascii85Enc.DecodeBin(Text::CStringNN(srcArr, len), decArr);
+			UIntOS decLen = ascii85Enc.DecodeBin(Text::CStringNZ(srcArr, len), decArr);
 			NEW_CLASSOPT(this->decFd, IO::StmData::MemoryDataCopy(decArr, decLen));
 			MemFreeArr(srcArr);
 			MemFreeArr(decArr);
@@ -666,7 +666,7 @@ Optional<IO::StreamData> Media::PDFObject::GetData()
 	return this->fd;
 }
 
-Bool Media::PDFObject::SaveFile(Text::CStringNN fileName)
+Bool Media::PDFObject::SaveFile(Text::CStringNZ fileName)
 {
 	NN<IO::StreamData> fd;
 	if (this->fd.SetTo(fd))
@@ -686,7 +686,7 @@ Bool Media::PDFObject::SaveStream(NN<IO::Stream> stm)
 	}
 	return false;
 }
-Text::CStringNN Media::PDFObject::ImageTypeGetName(ImageType imgType)
+Text::CStringZ Media::PDFObject::ImageTypeGetName(ImageType imgType)
 {
 	switch (imgType)
 	{

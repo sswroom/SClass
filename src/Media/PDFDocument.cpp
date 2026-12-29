@@ -15,7 +15,7 @@ void Media::PDFDocument::ClearCachedStreams()
 		this->objMap.GetItemNoCheck(i)->ClearDecodedData();
 }
 
-Media::PDFDocument::PDFDocument(NN<Text::String> sourceName, Text::CStringNN version) : IO::ParsedObject(sourceName)
+Media::PDFDocument::PDFDocument(NN<Text::String> sourceName, Text::CStringNZ version) : IO::ParsedObject(sourceName)
 {
 	this->version = Text::String::New(version);
 	this->encryptionRequired = false;
@@ -118,7 +118,7 @@ Bool Media::PDFDocument::DecryptStreamData(UInt32 objId, UnsafeArray<UInt8> data
 	return true;
 }
 
-Optional<IO::ParsedObject> Media::PDFDocument::SetPObjName(Optional<IO::ParsedObject> pobj, UInt32 objId, Text::CStringNN ext)
+Optional<IO::ParsedObject> Media::PDFDocument::SetPObjName(Optional<IO::ParsedObject> pobj, UInt32 objId, Text::CStringNZ ext)
 {
 	NN<IO::ParsedObject> nnpobj;
 	if (pobj.SetTo(nnpobj))

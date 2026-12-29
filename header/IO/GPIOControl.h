@@ -38,7 +38,7 @@ namespace IO
 		Bool HasEvent(UIntOS pinNum);
 		void ClearEvent(UIntOS pinNum);
 
-		static Text::CStringNN PinModeGetName(UIntOS pinNum, UIntOS pinMode);
+		static Text::CStringZ PinModeGetName(UIntOS pinNum, UIntOS pinMode);
 	};
 }
 #endif

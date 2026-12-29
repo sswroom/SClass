@@ -8,7 +8,7 @@ void Net::WebDriverParam::WriteParam(NN<Net::HTTPClient> cli) const
 {
 	Text::JSONBuilder builder(this->GetObjectType());
 	this->BuildJSON(builder);
-	Text::CStringNN json = builder.Build();
+	Text::CStringZ json = builder.Build();
 	cli->AddContentType(CSTR("application/json;charset=UTF-8"));
 	cli->AddContentLength(json.leng);
 	cli->Write(json.ToByteArray());
@@ -121,7 +121,7 @@ void Net::WebDriverBrowserOptions::BuildW3CJSON(NN<Text::JSONBuilder> builder) c
 	}
 }
 
-Net::WebDriverBrowserOptions::WebDriverBrowserOptions(Text::CStringNN browserName)
+Net::WebDriverBrowserOptions::WebDriverBrowserOptions(Text::CStringNZ browserName)
 {
 	this->browserName = Text::String::New(browserName);
 	this->pageLoadStrategy = nullptr;
@@ -166,12 +166,12 @@ Net::WebDriverChromeOptions::~WebDriverChromeOptions()
 	OPTSTR_DEL(this->mobileDeviceName);
 }
 
-void Net::WebDriverChromeOptions::AddArgs(Text::CStringNN arg)
+void Net::WebDriverChromeOptions::AddArgs(Text::CStringNZ arg)
 {
 	this->args.Add(Text::String::New(arg));
 }
 
-void Net::WebDriverChromeOptions::SetMobileDeviceName(Text::CStringNN mobileDeviceName)
+void Net::WebDriverChromeOptions::SetMobileDeviceName(Text::CStringNZ mobileDeviceName)
 {
 	OPTSTR_DEL(this->mobileDeviceName);
 	this->mobileDeviceName = Text::String::New(mobileDeviceName);
@@ -219,12 +219,12 @@ Net::WebDriverMSEdgeOptions::~WebDriverMSEdgeOptions()
 	OPTSTR_DEL(this->mobileDeviceName);
 }
 
-void Net::WebDriverMSEdgeOptions::AddArgs(Text::CStringNN arg)
+void Net::WebDriverMSEdgeOptions::AddArgs(Text::CStringNZ arg)
 {
 	this->args.Add(Text::String::New(arg));
 }
 
-void Net::WebDriverMSEdgeOptions::SetMobileDeviceName(Text::CStringNN mobileDeviceName)
+void Net::WebDriverMSEdgeOptions::SetMobileDeviceName(Text::CStringNZ mobileDeviceName)
 {
 	OPTSTR_DEL(this->mobileDeviceName);
 	this->mobileDeviceName = Text::String::New(mobileDeviceName);
@@ -270,7 +270,7 @@ Net::WebDriverFirefoxOptions::~WebDriverFirefoxOptions()
 	this->args.FreeAll();
 }
 
-void Net::WebDriverFirefoxOptions::AddArgs(Text::CStringNN arg)
+void Net::WebDriverFirefoxOptions::AddArgs(Text::CStringNZ arg)
 {
 	this->args.Add(Text::String::New(arg));
 }
@@ -308,7 +308,7 @@ Net::WebDriverWebKitGTKOptions::~WebDriverWebKitGTKOptions()
 	this->args.FreeAll();
 }
 
-void Net::WebDriverWebKitGTKOptions::AddArgs(Text::CStringNN arg)
+void Net::WebDriverWebKitGTKOptions::AddArgs(Text::CStringNZ arg)
 {
 	this->args.Add(Text::String::New(arg));
 }
@@ -337,7 +337,7 @@ void Net::WebDriverWebKitGTKOptions::BuildJSON(NN<Text::JSONBuilder> builder) co
 	}
 }
 
-Net::WebDriverW3CBrowserOptions::WebDriverW3CBrowserOptions(Text::CStringNN browserName) : WebDriverBrowserOptions(browserName)
+Net::WebDriverW3CBrowserOptions::WebDriverW3CBrowserOptions(Text::CStringNZ browserName) : WebDriverBrowserOptions(browserName)
 {
 }
 
@@ -447,7 +447,7 @@ void Net::WebDriverStartSession::BuildJSON(NN<Text::JSONBuilder> builder) const
 	builder->ObjectEnd();
 }
 
-Optional<Text::JSONBase> Net::WebDriverClient::ParseResponse(Net::WebStatus::StatusCode code, NN<IO::MemoryStream> mstm, Text::CStringNN command, Optional<WebDriverParam> param)
+Optional<Text::JSONBase> Net::WebDriverClient::ParseResponse(Net::WebStatus::StatusCode code, NN<IO::MemoryStream> mstm, Text::CStringNZ command, Optional<WebDriverParam> param)
 {
 	NN<Text::JSONObject> obj;
 	NN<Text::JSONBase> objBase;
@@ -510,7 +510,7 @@ Optional<Text::JSONBase> Net::WebDriverClient::ParseResponse(Net::WebStatus::Sta
 	return nullptr;
 }
 
-void Net::WebDriverClient::ErrorInvalidResponse(Net::WebStatus::StatusCode code, NN<IO::MemoryStream> mstm, Text::CStringNN command, Optional<WebDriverParam> param)
+void Net::WebDriverClient::ErrorInvalidResponse(Net::WebStatus::StatusCode code, NN<IO::MemoryStream> mstm, Text::CStringNZ command, Optional<WebDriverParam> param)
 {
 	this->lastErrorCode = code;
 	OPTSTR_DEL(this->lastError);
@@ -533,7 +533,7 @@ void Net::WebDriverClient::ErrorInvalidResponse(Net::WebStatus::StatusCode code,
 	this->lastErrorMessage = Text::String::New(sb.ToCString());
 }
 
-void Net::WebDriverClient::ErrorInvalidValue(NN<Text::JSONBase> json, Text::CStringNN command, Optional<WebDriverParam> param)
+void Net::WebDriverClient::ErrorInvalidValue(NN<Text::JSONBase> json, Text::CStringNZ command, Optional<WebDriverParam> param)
 {
 	this->lastErrorCode = Net::WebStatus::SC_OK;
 	OPTSTR_DEL(this->lastError);
@@ -567,7 +567,7 @@ Bool Net::WebDriverClient::ResponseExists(Optional<Text::JSONBase> value)
 	return false;
 }
 
-Optional<Text::String> Net::WebDriverClient::ResponseString(Optional<Text::JSONBase> value, Text::CStringNN command, Optional<WebDriverParam> param)
+Optional<Text::String> Net::WebDriverClient::ResponseString(Optional<Text::JSONBase> value, Text::CStringNZ command, Optional<WebDriverParam> param)
 {
 	NN<Text::JSONBase> json;
 	if (value.SetTo(json))
@@ -587,7 +587,7 @@ Optional<Text::String> Net::WebDriverClient::ResponseString(Optional<Text::JSONB
 	return nullptr;
 }
 
-Bool Net::WebDriverClient::ResponseBool(Optional<Text::JSONBase> value, OutParam<Bool> outVal, Text::CStringNN command, Optional<WebDriverParam> param)
+Bool Net::WebDriverClient::ResponseBool(Optional<Text::JSONBase> value, OutParam<Bool> outVal, Text::CStringNZ command, Optional<WebDriverParam> param)
 {
 	NN<Text::JSONBase> json;
 	if (value.SetTo(json))
@@ -599,31 +599,31 @@ Bool Net::WebDriverClient::ResponseBool(Optional<Text::JSONBase> value, OutParam
 	return false;
 }
 
-Optional<Text::JSONBase> Net::WebDriverClient::DoGet(Text::CStringNN command)
+Optional<Text::JSONBase> Net::WebDriverClient::DoGet(Text::CStringNZ command)
 {
 	IO::MemoryStream mstm;
 	return ParseResponse(this->resource->Get(command, mstm), mstm, command, nullptr);
 }
 
-Optional<Text::JSONBase> Net::WebDriverClient::DoPost(Text::CStringNN command, NN<WebDriverParam> param)
+Optional<Text::JSONBase> Net::WebDriverClient::DoPost(Text::CStringNZ command, NN<WebDriverParam> param)
 {
 	IO::MemoryStream mstm;
 	return ParseResponse(this->resource->Post(command, param, mstm), mstm, command, param);
 }
 
-Optional<Text::JSONBase> Net::WebDriverClient::DoPut(Text::CStringNN command, NN<WebDriverParam> param)
+Optional<Text::JSONBase> Net::WebDriverClient::DoPut(Text::CStringNZ command, NN<WebDriverParam> param)
 {
 	IO::MemoryStream mstm;
 	return ParseResponse(this->resource->Put(command, param, mstm), mstm, command, param);
 }
 
-Optional<Text::JSONBase> Net::WebDriverClient::DoDelete(Text::CStringNN command, Optional<WebDriverParam> param)
+Optional<Text::JSONBase> Net::WebDriverClient::DoDelete(Text::CStringNZ command, Optional<WebDriverParam> param)
 {
 	IO::MemoryStream mstm;
 	return ParseResponse(this->resource->Delete(command, param, mstm), mstm, command, param);
 }
 
-Net::WebDriverClient::WebDriverClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url)
+Net::WebDriverClient::WebDriverClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url)
 {
 	NEW_CLASSNN(this->resource, Net::RESTResource(clif, ssl, url));
 	this->lastErrorCode = Net::WebStatus::SC_UNKNOWN;
@@ -682,13 +682,13 @@ Bool Net::WebDriverSession::SetTimeouts(NN<WebDriverTimeouts> timeouts)
 	return ResponseExists(this->DoPost(CSTR("timeouts"), timeouts));
 }
 
-Bool Net::WebDriverSession::ExecuteCdpCommand(Text::CStringNN cmd, NN<Text::JSONObject> params)
+Bool Net::WebDriverSession::ExecuteCdpCommand(Text::CStringNZ cmd, NN<Text::JSONObject> params)
 {
 	WebDriverExecuteCdpParam cdpParam(cmd, params);
 	return ResponseExists(this->DoPost(CSTR("goog/cdp/execute"), cdpParam));
 }
 
-Bool Net::WebDriverSession::NavigateTo(Text::CStringNN url)
+Bool Net::WebDriverSession::NavigateTo(Text::CStringNZ url)
 {
 	WebDriverJSONParam param(Text::JSONObject::New()->SetObjectString(CSTR("url"), url));
 	return ResponseExists(this->DoPost(CSTR("url"), param));
@@ -845,7 +845,7 @@ Bool Net::WebDriverSession::FindElements(NN<WebDriverBy> by, NN<Data::ArrayListS
 	return ret;
 }
 
-Optional<Text::String> Net::WebDriverSession::FindElementFromElement(Text::CStringNN elementId, NN<WebDriverBy> by)
+Optional<Text::String> Net::WebDriverSession::FindElementFromElement(Text::CStringNZ elementId, NN<WebDriverBy> by)
 {
 	Optional<Text::String> ret = nullptr;
 	NN<Text::JSONBase> obj;
@@ -875,7 +875,7 @@ Optional<Text::String> Net::WebDriverSession::FindElementFromElement(Text::CStri
 	return ret;
 }
 
-Bool Net::WebDriverSession::FindElementsFromElement(Text::CStringNN elementId, NN<WebDriverBy> by, NN<Data::ArrayListStringNN> ids)
+Bool Net::WebDriverSession::FindElementsFromElement(Text::CStringNZ elementId, NN<WebDriverBy> by, NN<Data::ArrayListStringNN> ids)
 {
 	Bool ret = false;
 	NN<Text::JSONBase> obj;
@@ -911,7 +911,7 @@ Bool Net::WebDriverSession::FindElementsFromElement(Text::CStringNN elementId, N
 	return ret;
 }
 
-Bool Net::WebDriverSession::IsElementDisplayed(Text::CStringNN elementId, OutParam<Bool> displayed)
+Bool Net::WebDriverSession::IsElementDisplayed(Text::CStringNZ elementId, OutParam<Bool> displayed)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("element/"));
@@ -920,13 +920,13 @@ Bool Net::WebDriverSession::IsElementDisplayed(Text::CStringNN elementId, OutPar
 	return ResponseBool(DoGet(sb.ToCString()), displayed, sb.ToCString(), nullptr);
 }
 
-Bool Net::WebDriverSession::IsElementDisplayed(Text::CStringNN elementId)
+Bool Net::WebDriverSession::IsElementDisplayed(Text::CStringNZ elementId)
 {
 	Bool ret;
 	return this->IsElementDisplayed(elementId, ret) && ret;
 }
 
-Bool Net::WebDriverSession::IsElementSelected(Text::CStringNN elementId, OutParam<Bool> selected)
+Bool Net::WebDriverSession::IsElementSelected(Text::CStringNZ elementId, OutParam<Bool> selected)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("element/"));
@@ -935,13 +935,13 @@ Bool Net::WebDriverSession::IsElementSelected(Text::CStringNN elementId, OutPara
 	return ResponseBool(DoGet(sb.ToCString()), selected, sb.ToCString(), nullptr);
 }
 
-Bool Net::WebDriverSession::IsElementSelected(Text::CStringNN elementId)
+Bool Net::WebDriverSession::IsElementSelected(Text::CStringNZ elementId)
 {
 	Bool ret;
 	return this->IsElementSelected(elementId, ret) && ret;
 }
 
-Bool Net::WebDriverSession::IsElementEnabled(Text::CStringNN elementId, OutParam<Bool> enabled)
+Bool Net::WebDriverSession::IsElementEnabled(Text::CStringNZ elementId, OutParam<Bool> enabled)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("element/"));
@@ -950,13 +950,13 @@ Bool Net::WebDriverSession::IsElementEnabled(Text::CStringNN elementId, OutParam
 	return ResponseBool(DoGet(sb.ToCString()), enabled, sb.ToCString(), nullptr);
 }
 
-Bool Net::WebDriverSession::IsElementEnabled(Text::CStringNN elementId)
+Bool Net::WebDriverSession::IsElementEnabled(Text::CStringNZ elementId)
 {
 	Bool ret;
 	return this->IsElementEnabled(elementId, ret) && ret;
 }
 
-Bool Net::WebDriverSession::ElementClick(Text::CStringNN elementId)
+Bool Net::WebDriverSession::ElementClick(Text::CStringNZ elementId)
 {
 	WebDriverJSONParam param(Text::JSONObject::New());
 	Text::StringBuilderUTF8 sb;
@@ -966,7 +966,7 @@ Bool Net::WebDriverSession::ElementClick(Text::CStringNN elementId)
 	return ResponseExists(this->DoPost(sb.ToCString(), param));
 }
 
-Bool Net::WebDriverSession::ElementClear(Text::CStringNN elementId)
+Bool Net::WebDriverSession::ElementClear(Text::CStringNZ elementId)
 {
 	WebDriverJSONParam param(Text::JSONObject::New());
 	Text::StringBuilderUTF8 sb;
@@ -977,7 +977,7 @@ Bool Net::WebDriverSession::ElementClear(Text::CStringNN elementId)
 
 }
 
-Bool Net::WebDriverSession::ElementSendKeys(Text::CStringNN elementId, Text::CStringNN keys)
+Bool Net::WebDriverSession::ElementSendKeys(Text::CStringNZ elementId, Text::CStringNZ keys)
 {
 	WebDriverJSONParam param(Text::JSONObject::New()
 		->SetObjectString(CSTR("text"), keys)
@@ -989,7 +989,7 @@ Bool Net::WebDriverSession::ElementSendKeys(Text::CStringNN elementId, Text::CSt
 	return ResponseExists(this->DoPost(sb.ToCString(), param));
 }
 
-Bool Net::WebDriverSession::ExecuteScript(Text::CStringNN script)
+Bool Net::WebDriverSession::ExecuteScript(Text::CStringNZ script)
 {
 	Net::WebDriverJSONParam param(Text::JSONObject::New()->SetObjectString(CSTR("script"), script)->SetObjectValueAndRelease(CSTR("args"), Text::JSONArray::New()));
 	return ResponseExists(this->DoPost(CSTR("execute/sync"), param));
@@ -1014,7 +1014,7 @@ Optional<IO::MemoryStream> Net::WebDriverSession::TakeScreenshot()
 	return mstm;
 }
 
-Net::WebDriver::WebDriver(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Data::Duration cmdTimeout) : WebDriverClient(clif, ssl, url)
+Net::WebDriver::WebDriver(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, Data::Duration cmdTimeout) : WebDriverClient(clif, ssl, url)
 {
 	this->SetTimeout(cmdTimeout);
 	this->ready = false;
@@ -1096,7 +1096,7 @@ Optional<Text::JSONObject> Net::WebDriver::ParseJSON(NN<IO::MemoryStream> mstm)
 }
 
 
-Optional<Net::WebDriverBy> Net::WebDriver::ParseBy(Text::CStringNN by)
+Optional<Net::WebDriverBy> Net::WebDriver::ParseBy(Text::CStringNZ by)
 {
 	Optional<Net::WebDriverBy> ret;
 	if (by.StartsWith(CSTR("xpath=")))

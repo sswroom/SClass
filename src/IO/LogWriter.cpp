@@ -28,7 +28,7 @@ IO::LogWriter::~LogWriter()
 {
 }
 
-Bool IO::LogWriter::Write(Text::CStringNN str)
+Bool IO::LogWriter::Write(Text::CStringZ str)
 {
 	{
 		Sync::MutexUsage mutUsage(this->mut);
@@ -38,7 +38,7 @@ Bool IO::LogWriter::Write(Text::CStringNN str)
 	return true;
 }
 
-Bool IO::LogWriter::WriteLine(Text::CStringNN str)
+Bool IO::LogWriter::WriteLine(Text::CStringZ str)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	this->sb.Append(str);

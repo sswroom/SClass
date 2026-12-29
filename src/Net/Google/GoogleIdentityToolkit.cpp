@@ -5,7 +5,7 @@
 
 // https://firebase.google.com/docs/reference/rest/auth
 
-Optional<Net::Google::TokenResponse> Net::Google::GoogleIdentityToolkit::SignInWithCustomToken(Text::CStringNN token)
+Optional<Net::Google::TokenResponse> Net::Google::GoogleIdentityToolkit::SignInWithCustomToken(Text::CStringNZ token)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("https://identitytoolkit.googleapis.com/v1/accounts:signInWithCustomToken?key="));
@@ -15,7 +15,7 @@ Optional<Net::Google::TokenResponse> Net::Google::GoogleIdentityToolkit::SignInW
 	json.ObjectAddStr(CSTR("token"), token);
 	json.ObjectAddBool(CSTR("returnSecureToken"), true);
 	cli->AddContentType(CSTR("application/json"));
-	Text::CStringNN req = json.Build();
+	Text::CStringZ req = json.Build();
 	cli->AddContentLength(req.leng);
 	cli->WriteCont(req.v, req.leng);
 	sb.ClearStr();
@@ -42,7 +42,7 @@ Optional<Net::Google::TokenResponse> Net::Google::GoogleIdentityToolkit::SignInW
 	return ret;
 }
 
-Optional<Net::Google::RefreshTokenResponse> Net::Google::GoogleIdentityToolkit::RefreshToken(Text::CStringNN refreshToken)
+Optional<Net::Google::RefreshTokenResponse> Net::Google::GoogleIdentityToolkit::RefreshToken(Text::CStringNZ refreshToken)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("https://securetoken.googleapis.com/v1/token?key="));
@@ -85,7 +85,7 @@ Optional<Net::Google::RefreshTokenResponse> Net::Google::GoogleIdentityToolkit::
 	return ret;
 }
 
-Optional<Net::Google::SignUpResponse> Net::Google::GoogleIdentityToolkit::SignUp(Text::CStringNN email, Text::CStringNN password)
+Optional<Net::Google::SignUpResponse> Net::Google::GoogleIdentityToolkit::SignUp(Text::CStringNZ email, Text::CStringNZ password)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="));
@@ -96,7 +96,7 @@ Optional<Net::Google::SignUpResponse> Net::Google::GoogleIdentityToolkit::SignUp
 	json.ObjectAddStr(CSTR("password"), password);
 	json.ObjectAddBool(CSTR("returnSecureToken"), true);
 	cli->AddContentType(CSTR("application/json"));
-	Text::CStringNN req = json.Build();
+	Text::CStringZ req = json.Build();
 	cli->AddContentLength(req.leng);
 	cli->WriteCont(req.v, req.leng);
 	sb.ClearStr();
@@ -127,7 +127,7 @@ Optional<Net::Google::SignUpResponse> Net::Google::GoogleIdentityToolkit::SignUp
 	return ret;
 }
 			
-Optional<Net::Google::VerifyPasswordResponse> Net::Google::GoogleIdentityToolkit::SignInWithPassword(Text::CStringNN email, Text::CStringNN password)
+Optional<Net::Google::VerifyPasswordResponse> Net::Google::GoogleIdentityToolkit::SignInWithPassword(Text::CStringNZ email, Text::CStringNZ password)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="));
@@ -138,7 +138,7 @@ Optional<Net::Google::VerifyPasswordResponse> Net::Google::GoogleIdentityToolkit
 	json.ObjectAddStr(CSTR("password"), password);
 	json.ObjectAddBool(CSTR("returnSecureToken"), true);
 	cli->AddContentType(CSTR("application/json"));
-	Text::CStringNN req = json.Build();
+	Text::CStringZ req = json.Build();
 	cli->AddContentLength(req.leng);
 	cli->WriteCont(req.v, req.leng);
 	sb.ClearStr();
@@ -181,7 +181,7 @@ Optional<Net::Google::SignUpResponse> Net::Google::GoogleIdentityToolkit::SignIn
 	Text::JSONBuilder json(Text::JSONBuilder::OT_OBJECT);
 	json.ObjectAddBool(CSTR("returnSecureToken"), true);
 	cli->AddContentType(CSTR("application/json"));
-	Text::CStringNN req = json.Build();
+	Text::CStringZ req = json.Build();
 	cli->AddContentLength(req.leng);
 	cli->WriteCont(req.v, req.leng);
 	sb.ClearStr();

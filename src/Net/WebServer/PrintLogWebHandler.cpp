@@ -21,7 +21,7 @@ void Net::WebServer::PrintLogWebHandler::DoWebRequest(NN<WebRequest> req, NN<Web
 	sptr = Text::StrConcatC(Net::SocketUtil::GetAddrName(sbuff, req->GetClientAddr(), req->GetClientPort()).Or(sbuff), UTF8STRC(": "));
 	Text::StringBuilderUTF8 sb;
 	sb.AppendC(sbuff, (UIntOS)(sptr - sbuff));
-	Text::CStringNN reqMeth = req->GetReqMethodStr();
+	Text::CStringZ reqMeth = req->GetReqMethodStr();
 	sb.AppendC(reqMeth.v, reqMeth.leng);
 	sb.AppendUTF8Char(' ');
 	sb.Append(req->GetRequestURI());

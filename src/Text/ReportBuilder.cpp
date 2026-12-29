@@ -11,8 +11,8 @@
 
 #include <stdio.h>
 
-Text::CStringNN Text::ReportBuilder::ColumnMergeLeft = CSTR("|-L");
-Text::CStringNN Text::ReportBuilder::ColumnMergeUp = CSTR("|-U");
+Text::CStringZ Text::ReportBuilder::ColumnMergeLeft = CSTR("|-L");
+Text::CStringZ Text::ReportBuilder::ColumnMergeUp = CSTR("|-U");
 
 Text::SpreadSheet::AxisType Text::ReportBuilder::FromChartDataType(Data::ChartPlotter::DataType dataType)
 {
@@ -30,7 +30,7 @@ Text::SpreadSheet::AxisType Text::ReportBuilder::FromChartDataType(Data::ChartPl
 	}
 }
 
-Text::ReportBuilder::ReportBuilder(Text::CStringNN name, UIntOS colCount, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> columns)
+Text::ReportBuilder::ReportBuilder(Text::CStringNZ name, UIntOS colCount, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> columns)
 {
 	UnsafeArray<TableCell> cols;
 	UIntOS i;
@@ -146,7 +146,7 @@ void Text::ReportBuilder::SetFontName(NN<Text::String> fontName)
 	this->fontName = fontName->Clone();
 }
 
-void Text::ReportBuilder::SetFontName(Text::CStringNN fontName)
+void Text::ReportBuilder::SetFontName(Text::CStringNZ fontName)
 {
 	if (fontName.leng > 0)
 	{
@@ -166,12 +166,12 @@ void Text::ReportBuilder::AddChart(Optional<Data::ChartPlotter> chart)
 	this->chart = chart;
 }
 
-void Text::ReportBuilder::AddPreHeader(Text::CStringNN name, Text::CStringNN val)
+void Text::ReportBuilder::AddPreHeader(Text::CStringNZ name, Text::CStringNZ val)
 {
 	AddPreHeader(name, 1, val, 1, false, false);
 }
 
-void Text::ReportBuilder::AddPreHeader(Text::CStringNN name, UIntOS nameCellCnt, Text::CStringNN val, UIntOS valCellCnt, Bool valUnderline, Bool right)
+void Text::ReportBuilder::AddPreHeader(Text::CStringNZ name, UIntOS nameCellCnt, Text::CStringNZ val, UIntOS valCellCnt, Bool valUnderline, Bool right)
 {
 	NN<HeaderInfo> header = MemAllocNN(HeaderInfo);
 	header->name = Text::String::New(name);
@@ -183,12 +183,12 @@ void Text::ReportBuilder::AddPreHeader(Text::CStringNN name, UIntOS nameCellCnt,
 	this->preheaders.Add(header);
 }
 
-void Text::ReportBuilder::AddHeader(Text::CStringNN name, Text::CStringNN val)
+void Text::ReportBuilder::AddHeader(Text::CStringNZ name, Text::CStringNZ val)
 {
 	AddHeader(name, 1, val, 1, false, false);
 }
 
-void Text::ReportBuilder::AddHeader(Text::CStringNN name, UIntOS nameCellCnt, Text::CStringNN val, UIntOS valCellCnt, Bool valUnderline, Bool right)
+void Text::ReportBuilder::AddHeader(Text::CStringNZ name, UIntOS nameCellCnt, Text::CStringNZ val, UIntOS valCellCnt, Bool valUnderline, Bool right)
 {
 	NN<HeaderInfo> header = MemAllocNN(HeaderInfo);
 	header->name = Text::String::New(name);
@@ -288,7 +288,7 @@ void Text::ReportBuilder::AddIcon(UIntOS index, Text::CString fileName, Text::CS
 	}
 	icon = MemAllocNN(Text::ReportBuilder::ColIcon);
 	icon->col = index;
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	NN<Text::String> s;
 	if (fileName.SetTo(nns))
 	{

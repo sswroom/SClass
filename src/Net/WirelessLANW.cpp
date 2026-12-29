@@ -16,7 +16,7 @@ Net::WirelessLAN::Network::Network(NN<Text::String> ssid, Double rssi)
 	this->rssi = rssi;
 }
 
-Net::WirelessLAN::Network::Network(Text::CStringNN ssid, Double rssi)
+Net::WirelessLAN::Network::Network(Text::CStringNZ ssid, Double rssi)
 {
 	this->ssid = Text::String::New(ssid);
 	this->rssi = rssi;
@@ -37,7 +37,7 @@ NN<Text::String> Net::WirelessLAN::Network::GetSSID() const
 	return this->ssid;
 }
 
-Net::WirelessLAN::BSSInfo::BSSInfo(Text::CStringNN ssid, AnyType bssEntry)
+Net::WirelessLAN::BSSInfo::BSSInfo(Text::CStringNZ ssid, AnyType bssEntry)
 {
 	IntOS i;
 	NN<WLAN_BSS_ENTRY> bss = bssEntry.GetNN<WLAN_BSS_ENTRY>();

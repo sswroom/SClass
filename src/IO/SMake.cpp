@@ -32,7 +32,7 @@ $(<var>) means replace var as value
 !<source> means force compile
 @<source> means skip dependency check
 */
-void IO::SMake::AppendCfgItem(NN<Text::StringBuilderUTF8> sb, Text::CStringNN val)
+void IO::SMake::AppendCfgItem(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ val)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -98,7 +98,7 @@ void IO::SMake::AppendCfgItem(NN<Text::StringBuilderUTF8> sb, Text::CStringNN va
 	sb->AppendC(&val.v[i], (UIntOS)(valEnd - &val.v[i]));
 }
 
-void IO::SMake::AppendCfgPath(NN<Text::StringBuilderUTF8> sb, Text::CStringNN path)
+void IO::SMake::AppendCfgPath(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ path)
 {
 	if (path.StartsWith(UTF8STRC("~/")))
 	{
@@ -122,7 +122,7 @@ void IO::SMake::AppendCfgPath(NN<Text::StringBuilderUTF8> sb, Text::CStringNN pa
 
 void IO::SMake::AppendCfg(NN<Text::StringBuilderUTF8> sb, Text::CString compileCfgC)
 {
-	Text::CStringNN compileCfg = compileCfgC.OrEmpty();
+	Text::CStringZ compileCfg = compileCfgC.OrEmpty();
 	Text::StringBuilderUTF8 sbMsg;
 	UIntOS i = compileCfg.IndexOf('`');
 	if (i != INVALID_INDEX)
@@ -143,7 +143,7 @@ void IO::SMake::AppendCfg(NN<Text::StringBuilderUTF8> sb, Text::CString compileC
 				break;
 			}
 			sb2.ClearStr();
-			AppendCfgItem(sb2, Text::CStringNN(compileCfg.v, (UIntOS)i));
+			AppendCfgItem(sb2, Text::CStringNZ(compileCfg.v, (UIntOS)i));
 			NN<IO::Writer> messageWriter;
 			if (this->messageWriter.SetTo(messageWriter))
 			{
@@ -185,7 +185,7 @@ void IO::SMake::AppendCfg(NN<Text::StringBuilderUTF8> sb, Text::CString compileC
 	}
 }
 
-Bool IO::SMake::ExecuteCmd(Text::CStringNN cmd)
+Bool IO::SMake::ExecuteCmd(Text::CStringZ cmd)
 {
 	NN<IO::Writer> cmdWriter;
 	if (this->cmdWriter.SetTo(cmdWriter))
@@ -209,7 +209,7 @@ Bool IO::SMake::ExecuteCmd(Text::CStringNN cmd)
 	return true;
 }
 
-Bool IO::SMake::LoadConfigFile(Text::CStringNN cfgFile)
+Bool IO::SMake::LoadConfigFile(Text::CStringNZ cfgFile)
 {
 	Bool ret = false;
 	NN<IO::Writer> messageWriter;
@@ -276,7 +276,7 @@ Bool IO::SMake::LoadConfigFile(Text::CStringNN cfgFile)
 				if (i != INVALID_INDEX && i > 1)
 				{
 					Text::StringBuilderUTF8 sbCmd;
-					AppendCfgItem(sbCmd, Text::CStringNN(&str1.v[2], (UIntOS)i - 2));
+					AppendCfgItem(sbCmd, Text::CStringNZ(&str1.v[2], (UIntOS)i - 2));
 					Text::StringBuilderUTF8 result;
 					Int32 ret;
 					if ((ret = Manage::Process::ExecuteProcess(sbCmd.ToCString(), result)) != 0)
@@ -295,7 +295,7 @@ Bool IO::SMake::LoadConfigFile(Text::CStringNN cfgFile)
 				if (i != INVALID_INDEX && i > 1)
 				{
 					Text::StringBuilderUTF8 sbCmd;
-					AppendCfgItem(sbCmd, Text::CStringNN(&str1.v[3], (UIntOS)i - 3));
+					AppendCfgItem(sbCmd, Text::CStringNZ(&str1.v[3], (UIntOS)i - 3));
 					Text::StringBuilderUTF8 result;
 					Int32 ret;
 					if ((ret = Manage::Process::ExecuteProcess(sbCmd.ToCString(), result)) == 0)
@@ -310,7 +310,7 @@ Bool IO::SMake::LoadConfigFile(Text::CStringNN cfgFile)
 			}
 			if (prog.SetTo(nnprog) && valid)
 			{
-				Text::CStringNN ccfg = str1.ToCString();
+				Text::CStringZ ccfg = str1.ToCString();
 				NN<IO::SMake::ConfigItem> cfg;
 				NN<Text::String> compileCfg;
 				if (this->cfgMap.GetC(str1.ToCString()).SetTo(cfg))
@@ -638,7 +638,7 @@ Text::PString IO::SMake::ParseCond(Text::PString str1, OutParam<Bool> valid)
 		{
 			Text::StringBuilderUTF8 sbCmd;
 			Text::StringBuilderUTF8 result;
-			AppendCfgItem(sbCmd, Text::CStringNN(&str1.v[2], i - 2));
+			AppendCfgItem(sbCmd, Text::CStringNZ(&str1.v[2], i - 2));
 			Int32 ret;
 			if ((ret = Manage::Process::ExecuteProcess(sbCmd.ToCString(), result)) != 0)
 			{
@@ -657,7 +657,7 @@ Text::PString IO::SMake::ParseCond(Text::PString str1, OutParam<Bool> valid)
 		{
 			Text::StringBuilderUTF8 sbCmd;
 			Text::StringBuilderUTF8 result;
-			AppendCfgItem(sbCmd, Text::CStringNN(&str1.v[2], i - 2));
+			AppendCfgItem(sbCmd, Text::CStringNZ(&str1.v[2], i - 2));
 			Int32 ret;
 			if ((ret = Manage::Process::ExecuteProcess(sbCmd.ToCString(), result)) == 0)
 			{
@@ -677,7 +677,7 @@ Bool IO::SMake::ParseSource(NN<Data::FastStringMapNative<Int32>> objList,
 	NN<Data::FastStringMapNative<Int32>> procList,
 	Optional<Data::ArrayListStringNN> headerList,
 	OutParam<Int64> latestTime,
-	Text::CStringNN sourceFile,
+	Text::CStringNZ sourceFile,
 	Text::CString sourceRefPath,
 	NN<Data::ArrayListUInt64> objParsedProgs,
 	NN<Text::StringBuilderUTF8> tmpSb)
@@ -695,7 +695,7 @@ Bool IO::SMake::ParseSource(NN<Data::FastStringMapNative<Int32>> objList,
 		skipCheck = true;
 	}
 	NN<IO::Writer> messageWriter;
-	Text::CStringNN fileName;
+	Text::CStringNZ fileName;
 	if (IO::Path::PATH_SEPERATOR == '\\')
 	{
 		tmpSb->ClearStr();
@@ -781,7 +781,7 @@ Bool IO::SMake::ParseSource(NN<Data::FastStringMapNative<Int32>> objList,
 					{
 						if (!this->progMap.GetC(str1.ToCString()).SetTo(prog))
 						{
-							Text::CStringNN nnsrc;
+							Text::CStringZ nnsrc;
 							Text::PString currPath = str1;
 							UIntOS j;
 							Text::StringBuilderUTF8 sb2;
@@ -900,7 +900,7 @@ Bool IO::SMake::ParseHeader(NN<Data::FastStringMapNative<Int32>> objList,
 	Optional<Data::ArrayListStringNN> headerList,
 	OutParam<Int64> latestTime,
 	NN<Text::String> headerFile,
-	Text::CStringNN sourceFile,
+	Text::CStringNZ sourceFile,
 	NN<Data::ArrayListUInt64> objParsedProgs,
 	NN<Text::StringBuilderUTF8> tmpSb)
 {
@@ -999,7 +999,7 @@ Bool IO::SMake::ParseHeader(NN<Data::FastStringMapNative<Int32>> objList,
 	return false;
 }
 
-Bool IO::SMake::ParseObject(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, NN<Text::String> objectFile, Text::CStringNN sourceFile, NN<Text::StringBuilderUTF8> tmpSb)
+Bool IO::SMake::ParseObject(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, NN<Text::String> objectFile, Text::CStringNZ sourceFile, NN<Text::StringBuilderUTF8> tmpSb)
 {
 	if (!objectFile->EndsWith(UTF8STRC(".o")))
 	{
@@ -1204,7 +1204,7 @@ void IO::SMake::CompileTask(AnyType userObj)
 	MemFreeNN(req);
 }
 
-void IO::SMake::CompileObject(Text::CStringNN cmd)
+void IO::SMake::CompileObject(Text::CStringNZ cmd)
 {
 	NN<CompileReq> req = MemAllocNN(CompileReq);
 	req->cmd = Text::String::New(cmd);
@@ -1233,7 +1233,7 @@ Bool IO::SMake::CompileProgInternal(NN<const ProgramItem> prog, Bool asmListing,
 	if (this->messageWriter.SetTo(messageWriter))
 	{
 		Text::StringBuilderUTF8 sb;
-		Text::CStringNN nnname;
+		Text::CStringZ nnname;
 		sb.AppendC(UTF8STRC("Compiling Program "));
 		sb.Append(prog->name);
 		if (parentName.SetTo(nnname))
@@ -1777,14 +1777,14 @@ Bool IO::SMake::TestProg(NN<const ProgramItem> prog, NN<Text::StringBuilderUTF8>
 	return true;
 }
 
-void IO::SMake::SetErrorMsg(Text::CStringNN msg)
+void IO::SMake::SetErrorMsg(Text::CStringNZ msg)
 {
 	Sync::MutexUsage mutUsage(this->errorMsgMut);
 	OPTSTR_DEL(this->errorMsg);
 	this->errorMsg = Text::String::New(msg);
 }
 
-IO::SMake::SMake(Text::CStringNN cfgFile, UIntOS threadCnt, Optional<IO::Writer> messageWriter) : IO::ParsedObject(cfgFile)
+IO::SMake::SMake(Text::CStringNZ cfgFile, UIntOS threadCnt, Optional<IO::Writer> messageWriter) : IO::ParsedObject(cfgFile)
 {
 	NEW_CLASSNN(this->tasks, Sync::ParallelTask(threadCnt, false));
 	this->errorMsg = nullptr;
@@ -1919,7 +1919,7 @@ void IO::SMake::SetCommandWriter(Optional<IO::Writer> cmdWriter)
 void IO::SMake::SetDebugObj(Text::CString debugObj)
 {
 	OPTSTR_DEL(this->debugObj);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (debugObj.SetTo(nns))
 	{
 		this->debugObj = Text::String::New(nns);
@@ -1982,12 +1982,12 @@ NN<const Data::ArrayListNN<IO::SMake::ConfigItem>> IO::SMake::GetConfigList() co
 	return this->cfgMap.GetValues();
 }
 
-Bool IO::SMake::HasProg(Text::CStringNN progName) const
+Bool IO::SMake::HasProg(Text::CStringNZ progName) const
 {
 	return this->progMap.GetC(progName).NotNull();
 }
 
-Bool IO::SMake::CompileProg(Text::CStringNN progName, Bool asmListing)
+Bool IO::SMake::CompileProg(Text::CStringNZ progName, Bool asmListing)
 {
 	NN<IO::SMake::ProgramItem> prog;
 	if (!this->progMap.GetC(progName).SetTo(prog))
@@ -2082,7 +2082,7 @@ UIntOS IO::SMake::GetProgList(NN<Data::ArrayListNN<Text::String>> progList)
 	return ret;
 }
 
-Bool IO::SMake::IsProgGroup(Text::CStringNN progName) const
+Bool IO::SMake::IsProgGroup(Text::CStringNZ progName) const
 {
 	NN<IO::SMake::ProgramItem> prog;
 	if (!this->progMap.GetC(progName).SetTo(prog))
@@ -2101,7 +2101,7 @@ Bool IO::SMake::IsProgGroup(Text::CStringNN progName) const
 	return true;
 }
 
-Optional<const IO::SMake::ProgramItem> IO::SMake::GetProgItem(Text::CStringNN progName) const
+Optional<const IO::SMake::ProgramItem> IO::SMake::GetProgItem(Text::CStringNZ progName) const
 {
 	return this->progMap.GetC(progName);
 }

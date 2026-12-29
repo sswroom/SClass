@@ -133,7 +133,7 @@ static Bool PDFImageCompileType4Function(NN<IO::StreamData> streamData, PDFSepar
 			return false;
 
 		PDFSeparationInstruction instruction;
-		Text::CStringNN token(str + start, tokenLength);
+		Text::CStringNZ token(str + start, tokenLength);
 		if (token.Equals(CSTR("dup")))
 			instruction.op = PDFSeparationInstruction::Op::Dup;
 		else if (token.Equals(CSTR("exch")))
@@ -457,7 +457,7 @@ static Bool PDFImageParseFunction(NN<Media::PDFParameter> functionParams, Option
 	return true;
 }
 
-static Bool PDFImageParseSeparation(NN<Media::PDFDocument> pdf, Text::CStringNN colorSpace, PDFSeparationInfo &info)
+static Bool PDFImageParseSeparation(NN<Media::PDFDocument> pdf, Text::CStringNZ colorSpace, PDFSeparationInfo &info)
 {
 	UnsafeArray<const UTF8Char> str = colorSpace.v;
 	UIntOS length = colorSpace.leng;
@@ -467,7 +467,7 @@ static Bool PDFImageParseSeparation(NN<Media::PDFDocument> pdf, Text::CStringNN 
 	Media::PDFUtil::SkipIndexedWhitespace(str, length, pos);
 	if (pos >= length || str[pos++] != '[' ||
 		!Media::PDFUtil::ReadIndexedToken(str, length, pos, start, end) ||
-		!Text::CStringNN(str + start, end - start).Equals(CSTR("/Separation")) ||
+		!Text::CStringNZ(str + start, end - start).Equals(CSTR("/Separation")) ||
 		!Media::PDFUtil::ReadIndexedToken(str, length, pos, start, end) || str[start] != '/')
 		return false;
 
@@ -502,7 +502,7 @@ static Bool PDFImageParseSeparation(NN<Media::PDFDocument> pdf, Text::CStringNN 
 		}
 		alternateEnd = pos;
 	}
-	if (!Media::PDFUtil::ResolveIndexedBase(pdf, Text::CStringNN(str + alternateStart, alternateEnd - alternateStart), info.components, info.color, true) ||
+	if (!Media::PDFUtil::ResolveIndexedBase(pdf, Text::CStringNZ(str + alternateStart, alternateEnd - alternateStart), info.components, info.color, true) ||
 		info.components == 0 || info.components > 4)
 		return false;
 
@@ -536,7 +536,7 @@ static Bool PDFImageParseSeparation(NN<Media::PDFDocument> pdf, Text::CStringNN 
 		}
 		if (depth != 0)
 			return false;
-		if (!Media::PDFParameter::Parse(Text::CStringNN(str + functionStart, pos - functionStart)).SetTo(functionParams))
+		if (!Media::PDFParameter::Parse(Text::CStringNZ(str + functionStart, pos - functionStart)).SetTo(functionParams))
 			return false;
 		ownedFunctionParams = functionParams;
 		pos += 2;
@@ -739,7 +739,7 @@ Optional<Media::ImageList> Media::PDFImage::Parse(NN<Media::PDFDocument> pdf, UI
 					if (nnDecodeParams->GetEntryValue(CSTR("JBIG2Globals")).SetTo(globalRef))
 					{
 						if (!globalRef->EndsWith(CSTR(" 0 R")) ||
-							!Text::CStringNN(globalRef->v, globalRef->leng - 4).ToUInt32(globalObjId) ||
+							!Text::CStringNZ(globalRef->v, globalRef->leng - 4).ToUInt32(globalObjId) ||
 							!pdf->GetObjectById(globalObjId).SetTo(globalObj) ||
 							!globalObj->GetData().SetTo(globalStream))
 						{
@@ -803,7 +803,7 @@ Optional<Media::ImageList> Media::PDFImage::Parse(NN<Media::PDFDocument> pdf, UI
 			Bool reverseDecode = false;
 			if (obj->GetParameter().SetTo(imageParams) && imageParams->GetEntryValue(CSTR("Decode")).SetTo(decodeArray))
 			{
-				reverseDecode = Media::PDFUtil::IsReverseDecodeArray(Text::CStringNN(decodeArray->v, decodeArray->leng));
+				reverseDecode = Media::PDFUtil::IsReverseDecodeArray(Text::CStringNZ(decodeArray->v, decodeArray->leng));
 			}
 			if (reverseDecode)
 			{
@@ -854,7 +854,7 @@ Optional<Media::ImageList> Media::PDFImage::Parse(NN<Media::PDFDocument> pdf, UI
 					UIntOS kindStart;
 					UIntOS kindEnd;
 					Bool hasKind = PDFUtil::ReadIndexedToken(csStr, csLen, csPos, kindStart, kindEnd);
-					if (hasKind && Text::CStringNN(csStr + kindStart, kindEnd - kindStart).Equals(CSTR("/Separation")))
+					if (hasKind && Text::CStringNZ(csStr + kindStart, kindEnd - kindStart).Equals(CSTR("/Separation")))
 					{
 						PDFSeparationInfo separation;
 						NN<Media::PDFParameter> imageParams;
@@ -993,7 +993,7 @@ Optional<Media::ImageList> Media::PDFImage::Parse(NN<Media::PDFDocument> pdf, UI
 						imgList->AddImage(simg, 0);
 						return imgList;
 					}
-					if (hasKind && Text::CStringNN(csStr + kindStart, kindEnd - kindStart).Equals(CSTR("/ICCBased")))
+					if (hasKind && Text::CStringNZ(csStr + kindStart, kindEnd - kindStart).Equals(CSTR("/ICCBased")))
 					{
 						Media::ColorProfile color(Media::ColorProfile::CPT_PUNKNOWN);
 						UIntOS components = 0;
@@ -1046,8 +1046,8 @@ Optional<Media::ImageList> Media::PDFImage::Parse(NN<Media::PDFDocument> pdf, UI
 						return imgList;
 					}
 					if (hasKind && bpc != 16 &&
-						(Text::CStringNN(csStr + kindStart, kindEnd - kindStart).Equals(CSTR("/Indexed")) ||
-							Text::CStringNN(csStr + kindStart, kindEnd - kindStart).Equals(CSTR("/I"))))
+						(Text::CStringNZ(csStr + kindStart, kindEnd - kindStart).Equals(CSTR("/Indexed")) ||
+							Text::CStringNZ(csStr + kindStart, kindEnd - kindStart).Equals(CSTR("/I"))))
 					{
 						UIntOS baseStart;
 						UIntOS baseEnd;
@@ -1085,7 +1085,7 @@ Optional<Media::ImageList> Media::PDFImage::Parse(NN<Media::PDFDocument> pdf, UI
 							}
 						}
 						if (valid)
-							valid = PDFUtil::ResolveIndexedBase(pdf, Text::CStringNN(csStr + baseStart, csPos - baseStart), baseComponents, color);
+							valid = PDFUtil::ResolveIndexedBase(pdf, Text::CStringNZ(csStr + baseStart, csPos - baseStart), baseComponents, color);
 						if (!valid)
 							printf("PDFImage: Creating Indexed image failed, unsupported or invalid base color space\r\n");
 						if (valid && (!PDFUtil::ReadIndexedToken(csStr, csLen, csPos, highStart, highEnd) ||
@@ -1246,7 +1246,7 @@ Optional<Media::ImageList> Media::PDFImage::Parse(NN<Media::PDFDocument> pdf, UI
 							if (valid && (!PDFUtil::ReadIndexedToken(csStr, csLen, csPos, genStart, genEnd) ||
 								!PDFUtil::ParseIndexedUInt(csStr, genStart, genEnd, generation) ||
 								!PDFUtil::ReadIndexedToken(csStr, csLen, csPos, rStart, rEnd) ||
-								!Text::CStringNN(csStr + rStart, rEnd - rStart).Equals(CSTR("R"))))
+								!Text::CStringNZ(csStr + rStart, rEnd - rStart).Equals(CSTR("R"))))
 								valid = false;
 							NN<Media::PDFObject> lookupObj;
 							if (valid && (!pdf->GetObjectById((UInt32)lookupId).SetTo(lookupObj) || !lookupObj->GetData().SetTo(lookupStream) ||

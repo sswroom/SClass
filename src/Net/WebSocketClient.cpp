@@ -285,7 +285,7 @@ UnsafeArrayOpt<const UInt8> Net::WebSocketClient::NextPacket(NN<Sync::MutexUsage
 	}
 }
 
-Net::WebSocketClient::WebSocketClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, Text::CStringNN path, Text::CString origin, Protocol protocol, Data::Duration timeout) : Stream(CSTR("WebSocket"))
+Net::WebSocketClient::WebSocketClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, Text::CStringZ path, Text::CString origin, Protocol protocol, Data::Duration timeout) : Stream(CSTR("WebSocket"))
 {
 	this->recvCapacity = 4096;
 	this->recvBuff = MemAllocArr(UInt8, this->recvCapacity);
@@ -342,7 +342,7 @@ Net::WebSocketClient::WebSocketClient(NN<Net::TCPClientFactory> clif, Optional<N
 		Text::TextBinEnc::Base64Enc b64(Text::TextBinEnc::Base64Enc::Charset::Normal, false);
 		b64.EncodeBin(sb, this->nonce, 16);
 		sb.AppendC(UTF8STRC("\r\n"));
-		Text::CStringNN nnorigin;
+		Text::CStringZ nnorigin;
 		if (origin.SetTo(nnorigin) && nnorigin.leng > 0)
 		{
 			sb.AppendC(UTF8STRC("Origin: "));

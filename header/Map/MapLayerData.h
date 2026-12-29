@@ -18,7 +18,7 @@ namespace Map
 		NN<IO::FileBuffer> ciuFileObj;
 		NN<IO::FileBuffer> blkFileObj;
 	public:
-		MapLayerData(Text::CStringNN filePath);
+		MapLayerData(Text::CStringNZ filePath);
 		virtual ~MapLayerData();
 
 		virtual Bool IsError() const;

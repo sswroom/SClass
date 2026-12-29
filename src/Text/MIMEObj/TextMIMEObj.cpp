@@ -47,12 +47,12 @@ Text::MIMEObj::TextMIMEObj::~TextMIMEObj()
 	this->contType->Release();
 }
 
-Text::CStringNN Text::MIMEObj::TextMIMEObj::GetClassName() const
+Text::CStringZ Text::MIMEObj::TextMIMEObj::GetClassName() const
 {
 	return CSTR("TextMIMEObj");
 }
 
-Text::CStringNN Text::MIMEObj::TextMIMEObj::GetContentType() const
+Text::CStringZ Text::MIMEObj::TextMIMEObj::GetContentType() const
 {
 	return this->contType->ToCString();
 }

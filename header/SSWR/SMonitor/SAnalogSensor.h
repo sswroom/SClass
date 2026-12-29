@@ -84,8 +84,8 @@ namespace SSWR
 			virtual Bool GetReadings(UnsafeArray<Double> values) = 0;
 			virtual SensorType GetSensorType() = 0;
 
-			static Text::CStringNN GetReadingTypeName(ReadingType readingType);
-			static Text::CStringNN GetSensorTypeName(SensorType sensorType);
+			static Text::CStringZ GetReadingTypeName(ReadingType readingType);
+			static Text::CStringZ GetSensorTypeName(SensorType sensorType);
 		};
 	}
 }

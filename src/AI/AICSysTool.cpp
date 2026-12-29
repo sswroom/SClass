@@ -19,7 +19,7 @@ AI::AICSysTool::~AICSysTool()
 {
 }
 
-Text::CStringNN AI::AICSysTool::GetName() const
+Text::CStringZ AI::AICSysTool::GetName() const
 {
 	return CSTR("coordinate_system");
 }
@@ -127,7 +127,7 @@ Bool AI::AICSysTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 			unit = NN<Math::CSys::ProjectedCoordinateSystem>::ConvertFrom(csys)->GetUnit();
 		else
 			unit = NN<Math::CSys::GeographicCoordinateSystem>::ConvertFrom(csys)->GetUnit();
-		Text::CStringNN unitName = CSTR("degree");
+		Text::CStringZ unitName = CSTR("degree");
 		switch (unit)
 		{
 		case Math::CSys::CoordinateSystem::UT_METRE:

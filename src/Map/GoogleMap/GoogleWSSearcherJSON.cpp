@@ -72,7 +72,7 @@ void Map::GoogleMap::GoogleWSSearcherJSON::SetGoogleClientId(Text::CString gooCl
 		this->gooPrivKey = nullptr;
 	}
 	this->gooPrivKeyLeng = 0;
-	Text::CStringNN nngooCliId;
+	Text::CStringZ nngooCliId;
 	if (gooCliId.SetTo(nngooCliId) && nngooCliId.leng > 0)
 	{
 		Text::TextBinEnc::Base64Enc b64(Text::TextBinEnc::Base64Enc::Charset::URL, false);

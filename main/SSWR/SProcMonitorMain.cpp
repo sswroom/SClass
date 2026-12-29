@@ -32,7 +32,7 @@ private:
 	void NotifyServer(NN<ProgInfo> prog, UInt8 type)
 	{
 		UInt8 buff[256];
-		Text::CStringNN host = CSTR("sswroom.no-ip.org");
+		Text::CStringZ host = CSTR("sswroom.no-ip.org");
 		Net::SocketUtil::AddressInfo addr;
 		UnsafeArray<UTF8Char> sptr;
 
@@ -111,7 +111,7 @@ private:
 		if (progPath.SetTo(nns))
 		{
 			sptr = IO::Path::GetProcessFileName(sbuff).Or(sbuff);
-			sptr = IO::Path::AppendPath(sbuff, sptr, Text::CStringNN(nns, progPathLen));
+			sptr = IO::Path::AppendPath(sbuff, sptr, Text::CStringNZ(nns, progPathLen));
 			prog->progPath = Text::String::NewP(sbuff, sptr);
 		}
 		else

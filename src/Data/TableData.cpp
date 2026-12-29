@@ -2,7 +2,7 @@
 #include "Data/TableData.h"
 #include "DB/ColDef.h"
 
-Data::TableData::TableData(NN<DB::ReadingDB> db, Bool needRelease, Text::CString schemaName, Text::CStringNN tableName)
+Data::TableData::TableData(NN<DB::ReadingDB> db, Bool needRelease, Text::CString schemaName, Text::CStringNZ tableName)
 {
 	this->db = db;
 	this->needRelease = needRelease;
@@ -35,7 +35,7 @@ Optional<DB::DBReader> Data::TableData::GetTableData(NN<Data::QueryConditions> c
 	return this->db->QueryTableData(OPTSTR_CSTR(this->schemaName), this->tableName->ToCString(), nullptr, 0, 0, nullptr, cond);
 }
 
-Bool Data::TableData::GetColumnDataStr(Text::CStringNN columnName, NN<Data::ArrayListStringNN> str)
+Bool Data::TableData::GetColumnDataStr(Text::CStringNZ columnName, NN<Data::ArrayListStringNN> str)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -70,7 +70,7 @@ Bool Data::TableData::GetColumnDataStr(Text::CStringNN columnName, NN<Data::Arra
 	return true;
 }
 
-Optional<Data::DataSet> Data::TableData::GetDataSet(Text::CStringNN columnName)
+Optional<Data::DataSet> Data::TableData::GetDataSet(Text::CStringNZ columnName)
 {
 	NN<DB::DBReader> r;
 	if (!this->GetTableData().SetTo(r))
@@ -244,7 +244,7 @@ UIntOS Data::TableData::GetRowCount(NN<Data::QueryConditions> cond)
 	return cnt;
 }
 
-Bool Data::TableData::GetFirstData(Text::CStringNN columnName, Optional<Data::QueryConditions> cond, NN<VariItem> outItem)
+Bool Data::TableData::GetFirstData(Text::CStringNZ columnName, Optional<Data::QueryConditions> cond, NN<VariItem> outItem)
 {
 	NN<Data::QueryConditions> nncond;
 	NN<DB::DBReader> r;

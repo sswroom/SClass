@@ -5,7 +5,7 @@
 #include "Text/XMLReader.h"
 #include "Text/TextBinEnc/Base64Enc.h"
 
-Net::SAMLIdpConfig::SAMLIdpConfig(Text::CStringNN serviceDispName, Text::CStringNN entityId, Text::CStringNN signOnLocation, Text::CStringNN logoutLocation, Optional<Crypto::Cert::X509Cert> encryptionCert, Optional<Crypto::Cert::X509Cert> signingCert)
+Net::SAMLIdpConfig::SAMLIdpConfig(Text::CStringNZ serviceDispName, Text::CStringNZ entityId, Text::CStringNZ signOnLocation, Text::CStringNZ logoutLocation, Optional<Crypto::Cert::X509Cert> encryptionCert, Optional<Crypto::Cert::X509Cert> signingCert)
 {
 	this->serviceDispName = Text::String::New(serviceDispName);
 	this->entityId = Text::String::New(entityId);
@@ -25,7 +25,7 @@ Net::SAMLIdpConfig::~SAMLIdpConfig()
 	this->signingCert.Delete();
 }
 
-Optional<Net::SAMLIdpConfig> Net::SAMLIdpConfig::ParseMetadata(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::EncodingFactory> encFact, Text::CStringNN path)
+Optional<Net::SAMLIdpConfig> Net::SAMLIdpConfig::ParseMetadata(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Text::EncodingFactory> encFact, Text::CStringNZ path)
 {
 	IO::LogTool log;
 	NN<IO::Stream> stm;

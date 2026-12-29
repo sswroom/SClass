@@ -21,11 +21,11 @@ namespace Map
 
 	private:
 		void InitMapView(NN<Map::MapView> view, Int32 x, Int32 y, UInt32 scale);
-		UnsafeArray<UTF8Char> GenFileName(UnsafeArray<UTF8Char> sbuff, Int32 x, Int32 y, UInt32 scale, Text::CStringNN ext);
+		UnsafeArray<UTF8Char> GenFileName(UnsafeArray<UTF8Char> sbuff, Int32 x, Int32 y, UInt32 scale, Text::CStringNZ ext);
 		void AppendDBFile(NN<IO::Writer> writer, Int32 x, Int32 y, UInt32 scale, Int32 xOfst, Int32 yOfst);
 		Bool GenerateDBFile(Int32 x, Int32 y, UInt32 scale, NN<Map::MapScheduler> mapSch);
 	public:
-		TileMapGenerator(NN<Map::MapConfig2TGen> mcfg, NN<Media::DrawEngine> geng, Text::CStringNN tileDir, UIntOS osSize);
+		TileMapGenerator(NN<Map::MapConfig2TGen> mcfg, NN<Media::DrawEngine> geng, Text::CStringNZ tileDir, UIntOS osSize);
 		~TileMapGenerator();
 
 		static Math::Coord2D<Int32> GetTileID(Double lat, Double lon, UInt32 scale, UInt32 imgSize);

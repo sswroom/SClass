@@ -16,12 +16,12 @@
 #include <stdio.h>
 #endif
 
-void Net::IAMSmartAPI::InitHTTPClient(NN<Net::HTTPClient> cli, Text::CStringNN content)
+void Net::IAMSmartAPI::InitHTTPClient(NN<Net::HTTPClient> cli, Text::CStringNZ content)
 {
 	UInt8 buff[64];
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN signatureMethod = CSTR("HmacSHA256");
+	Text::CStringZ signatureMethod = CSTR("HmacSHA256");
 	Int64 timestamp = Data::DateTimeUtil::GetCurrTimeMillis();
 	Crypto::Hash::SHA256 sha256;
 	Crypto::Hash::HMAC hmac(sha256, this->clientSecret->v, this->clientSecret->leng);
@@ -54,7 +54,7 @@ void Net::IAMSmartAPI::InitHTTPClient(NN<Net::HTTPClient> cli, Text::CStringNN c
 	}
 }
 
-Optional<Text::JSONBase> Net::IAMSmartAPI::PostEncReq(Text::CStringNN url, NN<CEKInfo> cek, Text::CStringNN jsonMsg)
+Optional<Text::JSONBase> Net::IAMSmartAPI::PostEncReq(Text::CStringZ url, NN<CEKInfo> cek, Text::CStringNZ jsonMsg)
 {
 	Data::RandomBytesGenerator byteGen;
 	UnsafeArray<UInt8> msgBuff = MemAllocArr(UInt8, jsonMsg.leng + 32);
@@ -168,7 +168,7 @@ Optional<Text::JSONBase> Net::IAMSmartAPI::PostEncReq(Text::CStringNN url, NN<CE
 	return decJSON;
 }
 
-Optional<Text::String> Net::IAMSmartAPI::ParseAddress(NN<Text::JSONBase> json, Text::CStringNN path)
+Optional<Text::String> Net::IAMSmartAPI::ParseAddress(NN<Text::JSONBase> json, Text::CStringNZ path)
 {
 	NN<Text::JSONBase> addr;
 	if (!json->GetValue(path).SetTo(addr))
@@ -309,7 +309,7 @@ Optional<Text::String> Net::IAMSmartAPI::ParseAddress(NN<Text::JSONBase> json, T
 	return nullptr;
 }
 
-Net::IAMSmartAPI::IAMSmartAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN domain, Text::CStringNN clientID, Text::CStringNN clientSecret)
+Net::IAMSmartAPI::IAMSmartAPI(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ domain, Text::CStringNZ clientID, Text::CStringNZ clientSecret)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -519,7 +519,7 @@ void Net::IAMSmartAPI::FreeToken(NN<TokenInfo> token)
 	token->openID->Release();
 }
 
-Bool Net::IAMSmartAPI::GetToken(Text::CStringNN code, Bool directLogin, NN<CEKInfo> cek, NN<TokenInfo> token)
+Bool Net::IAMSmartAPI::GetToken(Text::CStringNZ code, Bool directLogin, NN<CEKInfo> cek, NN<TokenInfo> token)
 {
 	Text::JSONBuilder jsonMsg(Text::JSONBuilder::OT_OBJECT);
 	jsonMsg.ObjectAddStr(CSTR("code"), code);
@@ -568,7 +568,7 @@ void Net::IAMSmartAPI::FreeProfiles(NN<ProfileInfo> profiles)
 	OPTSTR_DEL(profiles->postalAddress);
 }
 
-Bool Net::IAMSmartAPI::GetProfiles(NN<TokenInfo> token, Text::CStringNN eMEFields, Text::CStringNN profileFields, NN<CEKInfo> cek, NN<ProfileInfo> profiles)
+Bool Net::IAMSmartAPI::GetProfiles(NN<TokenInfo> token, Text::CStringNZ eMEFields, Text::CStringNZ profileFields, NN<CEKInfo> cek, NN<ProfileInfo> profiles)
 {
 	Text::JSONBuilder jsonMsg(Text::JSONBuilder::OT_OBJECT);
 	jsonMsg.ObjectAddStr(CSTR("accessToken"), token->accessToken);

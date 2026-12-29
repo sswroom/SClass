@@ -9,7 +9,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	Exporter::ExcelXMLExporter exporterXML;
 	Exporter::XLSXExporter exporterXLSX;
-	Text::CStringNN fileName;
+	Text::CStringZ fileName;
 	Text::SpreadSheet::Workbook workbook;
 	NN<Text::SpreadSheet::Worksheet> sheet = workbook.AddWorksheet(CSTR("Sheet"));
 	Text::SpreadSheet::CellStyle style(0);

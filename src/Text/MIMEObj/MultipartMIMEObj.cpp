@@ -99,7 +99,7 @@ void Text::MIMEObj::MultipartMIMEObj::ParsePart(UInt8 *buff, UIntOS buffSize)
 			{
 				Text::TextBinEnc::Base64Enc b64;
 				UnsafeArray<UInt8> tmpBuff = MemAllocArr(UInt8, buffSize - lineStart);
-				j = b64.DecodeBin(Text::CStringNN(&buff[lineStart], buffSize - lineStart), tmpBuff);
+				j = b64.DecodeBin(Text::CStringNZ(&buff[lineStart], buffSize - lineStart), tmpBuff);
 
 				IO::StmData::MemoryDataRef mdata(tmpBuff, j);
 				obj = Text::MIMEObject::ParseFromData(mdata, contType->ToCString());
@@ -109,7 +109,7 @@ void Text::MIMEObj::MultipartMIMEObj::ParsePart(UInt8 *buff, UIntOS buffSize)
 			{
 				Text::TextBinEnc::QuotedPrintableEnc qpenc;
 				UnsafeArray<UInt8> tmpBuff = MemAllocArr(UInt8, buffSize - lineStart);
-				j = qpenc.DecodeBin(Text::CStringNN(&buff[lineStart], buffSize - lineStart), tmpBuff);
+				j = qpenc.DecodeBin(Text::CStringNZ(&buff[lineStart], buffSize - lineStart), tmpBuff);
 
 				IO::StmData::MemoryDataRef mdata(tmpBuff, j);
 				obj = Text::MIMEObject::ParseFromData(mdata, contType->ToCString());
@@ -164,14 +164,14 @@ Text::MIMEObj::MultipartMIMEObj::MultipartMIMEObj(NN<Text::String> contentType, 
 	this->boundary = boundary->Clone();
 }
 
-Text::MIMEObj::MultipartMIMEObj::MultipartMIMEObj(Text::CStringNN contentType, Text::CString defMsg, Text::CStringNN boundary) : Text::MIMEObject(CSTR("multipart/mixed"))
+Text::MIMEObj::MultipartMIMEObj::MultipartMIMEObj(Text::CStringNZ contentType, Text::CString defMsg, Text::CStringNZ boundary) : Text::MIMEObject(CSTR("multipart/mixed"))
 {
 	this->contentType = Text::String::New(contentType);
 	this->defMsg = Text::String::NewOrNull(defMsg);
 	this->boundary = Text::String::New(boundary);
 }
 
-Text::MIMEObj::MultipartMIMEObj::MultipartMIMEObj(Text::CStringNN contentType, Text::CString defMsg) : Text::MIMEObject(CSTR("multipart/mixed"))
+Text::MIMEObj::MultipartMIMEObj::MultipartMIMEObj(Text::CStringNZ contentType, Text::CString defMsg) : Text::MIMEObject(CSTR("multipart/mixed"))
 {
 	Text::StringBuilderUTF8 sbc;
 	Data::DateTime dt;
@@ -197,12 +197,12 @@ Text::MIMEObj::MultipartMIMEObj::~MultipartMIMEObj()
 	this->parts.DeleteAll();
 }
 
-Text::CStringNN Text::MIMEObj::MultipartMIMEObj::GetClassName() const
+Text::CStringZ Text::MIMEObj::MultipartMIMEObj::GetClassName() const
 {
 	return CSTR("MultipartMIMEObj");
 }
 
-Text::CStringNN Text::MIMEObj::MultipartMIMEObj::GetContentType() const
+Text::CStringZ Text::MIMEObj::MultipartMIMEObj::GetContentType() const
 {
 	return this->contentType->ToCString();
 }
@@ -284,7 +284,7 @@ void Text::MIMEObj::MultipartMIMEObj::SetPartTransferData(UIntOS partIndex, cons
 	part->SetTransferData(data, dataSize);
 }
 
-Bool Text::MIMEObj::MultipartMIMEObj::AddPartHeader(UIntOS partIndex, Text::CStringNN name, Text::CStringNN value)
+Bool Text::MIMEObj::MultipartMIMEObj::AddPartHeader(UIntOS partIndex, Text::CStringNZ name, Text::CStringNZ value)
 {
 	NN<MIMEMessage> part;
 	if (!this->parts.GetItem(partIndex).SetTo(part))
@@ -311,7 +311,7 @@ UIntOS Text::MIMEObj::MultipartMIMEObj::GetPartCount() const
 	return this->parts.GetCount();
 }
 
-Optional<Text::MIMEObj::MultipartMIMEObj> Text::MIMEObj::MultipartMIMEObj::ParseFile(Text::CStringNN contentType, NN<IO::StreamData> data)
+Optional<Text::MIMEObj::MultipartMIMEObj> Text::MIMEObj::MultipartMIMEObj::ParseFile(Text::CStringNZ contentType, NN<IO::StreamData> data)
 {
 	UIntOS j;
 	if (contentType.StartsWith(UTF8STRC("multipart/mixed;")))
@@ -335,7 +335,7 @@ Optional<Text::MIMEObj::MultipartMIMEObj> Text::MIMEObj::MultipartMIMEObj::Parse
 		return nullptr;
 	}
 
-	Text::CStringNN currPart = contentType;
+	Text::CStringNZ currPart = contentType;
 	while (true)
 	{
 		UIntOS i;

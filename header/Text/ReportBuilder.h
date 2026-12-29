@@ -19,8 +19,8 @@ namespace Text
 			CT_INT32
 		} ColType;
 
-		static Text::CStringNN ColumnMergeLeft;
-		static Text::CStringNN ColumnMergeUp;
+		static Text::CStringZ ColumnMergeLeft;
+		static Text::CStringZ ColumnMergeUp;
 	private:
 		typedef enum
 		{
@@ -84,19 +84,19 @@ namespace Text
 
 		static Text::SpreadSheet::AxisType FromChartDataType(Data::ChartPlotter::DataType dataType);
 	public:
-		ReportBuilder(Text::CStringNN name, UIntOS colCount, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> columns);
+		ReportBuilder(Text::CStringNZ name, UIntOS colCount, UnsafeArray<UnsafeArrayOpt<const UTF8Char>> columns);
 		~ReportBuilder();
 
 		void SetNameHAlign(Text::HAlignment hAlign);
 		void SetTableBorders(Bool borders);
 		void SetFontName(NN<Text::String> fontName);
-		void SetFontName(Text::CStringNN fontName);
+		void SetFontName(Text::CStringNZ fontName);
 		void SetPaperHori(Bool paperHori);
 		void AddChart(Optional<Data::ChartPlotter> chart);
-		void AddPreHeader(Text::CStringNN name, Text::CStringNN val);
-		void AddPreHeader(Text::CStringNN name, UIntOS nameCellCnt, Text::CStringNN val, UIntOS valCellCnt, Bool valUnderline, Bool right);
-		void AddHeader(Text::CStringNN name, Text::CStringNN val);
-		void AddHeader(Text::CStringNN name, UIntOS nameCellCnt, Text::CStringNN val, UIntOS valCellCnt, Bool valUnderline, Bool right);
+		void AddPreHeader(Text::CStringNZ name, Text::CStringNZ val);
+		void AddPreHeader(Text::CStringNZ name, UIntOS nameCellCnt, Text::CStringNZ val, UIntOS valCellCnt, Bool valUnderline, Bool right);
+		void AddHeader(Text::CStringNZ name, Text::CStringNZ val);
+		void AddHeader(Text::CStringNZ name, UIntOS nameCellCnt, Text::CStringNZ val, UIntOS valCellCnt, Bool valUnderline, Bool right);
 		void AddTableHeader(UnsafeArray<UnsafeArrayOpt<const UTF8Char>> content);
 		void AddTableContent(UnsafeArray<UnsafeArrayOpt<const UTF8Char>> content);
 		void AddTableSummary(UnsafeArray<UnsafeArrayOpt<const UTF8Char>> content);

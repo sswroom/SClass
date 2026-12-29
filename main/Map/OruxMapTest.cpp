@@ -9,8 +9,8 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN fileName = CSTR("/media/sswroom/Extreme SSD/Map/HKTIle.spk");
-	Text::CStringNN destFile = CSTR("/media/sswroom/Extreme SSD/Map/Temp/Temp.otrk2.xml");
+	Text::CStringZ fileName = CSTR("/media/sswroom/Extreme SSD/Map/HKTIle.spk");
+	Text::CStringZ destFile = CSTR("/media/sswroom/Extreme SSD/Map/Temp/Temp.otrk2.xml");
 	NN<Parser::ParserList> parsers;
 	Optional<IO::PackageFile> pkg;
 	NN<IO::PackageFile> pkgFile;

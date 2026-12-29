@@ -39,12 +39,12 @@ Text::MIMEObj::MIMEMessage::~MIMEMessage()
 	}
 }
 
-Text::CStringNN Text::MIMEObj::MIMEMessage::GetClassName() const
+Text::CStringZ Text::MIMEObj::MIMEMessage::GetClassName() const
 {
 	return CSTR("MIMEMessage");
 }
 
-Text::CStringNN Text::MIMEObj::MIMEMessage::GetContentType() const
+Text::CStringZ Text::MIMEObj::MIMEMessage::GetContentType() const
 {
 	NN<Text::String> contType;
 	if (!this->GetHeader(UTF8STRC("Content-Type")).SetTo(contType))
@@ -133,7 +133,7 @@ void Text::MIMEObj::MIMEMessage::SetTransferData(const UInt8 *data, UIntOS dataS
 	MemCopyNO(this->transferData, data, dataSize);
 }
 
-void Text::MIMEObj::MIMEMessage::AddHeader(Text::CStringNN name, Text::CStringNN value)
+void Text::MIMEObj::MIMEMessage::AddHeader(Text::CStringNZ name, Text::CStringNZ value)
 {
 	this->headerName.Add(Text::String::New(name));
 	this->headerValue.Add(Text::String::New(value));

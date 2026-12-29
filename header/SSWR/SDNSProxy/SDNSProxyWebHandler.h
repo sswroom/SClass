@@ -39,7 +39,7 @@ namespace SSWR
 			static void AppendMenu(NN<Text::StringBuilderUTF8> sbOut);
 			static void AppendFooter(NN<Text::StringBuilderUTF8> sbOut);
 
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 
 		public:
 			SDNSProxyWebHandler(NN<Net::DNSProxy> proxy, NN<IO::LogTool> log, SDNSProxyCore *core);

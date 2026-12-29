@@ -87,7 +87,7 @@ IO::Device::SIM7000SocketFactory::~SIM7000SocketFactory()
 void IO::Device::SIM7000SocketFactory::SetAPN(Text::CString apn)
 {
 	OPTSTR_DEL(this->apn);
-	Text::CStringNN nnapn;
+	Text::CStringZ nnapn;
 	if (apn.SetTo(nnapn))
 	{
 		this->apn = Text::String::New(nnapn).Ptr();
@@ -524,7 +524,7 @@ Bool IO::Device::SIM7000SocketFactory::SocketGetReadBuff(NN<Socket> socket, OutP
 
 Bool IO::Device::SIM7000SocketFactory::DNSResolveIPDef(UnsafeArray<const Char> host, NN<Net::SocketUtil::AddressInfo> addr)
 {
-	return this->modem->NetDNSResolveIP(Text::CStringNN::FromPtr(UnsafeArray<const UTF8Char>::ConvertFrom(host)), addr);
+	return this->modem->NetDNSResolveIP(Text::CStringNZ::FromPtr(UnsafeArray<const UTF8Char>::ConvertFrom(host)), addr);
 }
 
 Bool IO::Device::SIM7000SocketFactory::GetDefDNS(NN<Net::SocketUtil::AddressInfo> addr)

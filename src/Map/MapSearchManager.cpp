@@ -16,7 +16,7 @@ Map::MapSearchManager::~MapSearchManager()
 	this->layerArr.DeleteAll();
 }
 
-NN<Map::MapSearchLayer> Map::MapSearchManager::LoadLayer(Text::CStringNN fileName)
+NN<Map::MapSearchLayer> Map::MapSearchManager::LoadLayer(Text::CStringNZ fileName)
 {
 	IntOS i = this->nameArr.SortedIndexOfC(fileName);
 	if (i >= 0)

@@ -31,7 +31,7 @@ Bool IO::SeleniumIDERunner::ErrorClient(NN<Net::WebDriverClient> cli, UIntOS cur
 
 NN<Net::WebDriverBrowserOptions> IO::SeleniumIDERunner::CreateChromeOptions(Text::CString mobileDevice, NN<RunOptions> options)
 {
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	NN<Net::WebDriverChromeOptions> browser;
 	NN<Net::WebDriverTimeouts> timeouts;
 	NEW_CLASSNN(browser, Net::WebDriverChromeOptions());
@@ -49,7 +49,7 @@ NN<Net::WebDriverBrowserOptions> IO::SeleniumIDERunner::CreateChromeOptions(Text
 
 NN<Net::WebDriverBrowserOptions> IO::SeleniumIDERunner::CreateMSEdgeOptions(Text::CString mobileDevice, NN<RunOptions> options)
 {
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	NN<Net::WebDriverMSEdgeOptions> browser;
 	NN<Net::WebDriverTimeouts> timeouts;
 	NEW_CLASSNN(browser, Net::WebDriverMSEdgeOptions());
@@ -88,7 +88,7 @@ NN<Net::WebDriverBrowserOptions> IO::SeleniumIDERunner::CreateWebKitGTKOptions(T
 	return browser;
 }
 
-NN<Net::WebDriverBrowserOptions> IO::SeleniumIDERunner::CreateOtherOptions(Text::CStringNN browserName, NN<RunOptions> options)
+NN<Net::WebDriverBrowserOptions> IO::SeleniumIDERunner::CreateOtherOptions(Text::CStringNZ browserName, NN<RunOptions> options)
 {
 	NN<Net::WebDriverW3CBrowserOptions> browser;
 	NN<Net::WebDriverTimeouts> timeouts;
@@ -151,7 +151,7 @@ IO::SeleniumIDERunner::~SeleniumIDERunner()
 	this->webdriverURL->Release();
 }
 
-Optional<Net::WebDriverSession> IO::SeleniumIDERunner::BeginTest(BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNN url, NN<RunOptions> options)
+Optional<Net::WebDriverSession> IO::SeleniumIDERunner::BeginTest(BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNZ url, NN<RunOptions> options)
 {
 	NN<Net::WebDriverBrowserOptions> browser = CreateBrowserOptions(browserType, mobileDevice, options);
 	NN<Text::String> s;
@@ -184,7 +184,7 @@ Optional<Net::WebDriverSession> IO::SeleniumIDERunner::BeginTest(BrowserType bro
 	return nullptr;
 }
 
-Bool IO::SeleniumIDERunner::RunTest(NN<Net::WebDriverSession> sess, NN<SeleniumTest> test, Text::CStringNN url, StepStatusHandler statusHdlr, AnyType userObj)
+Bool IO::SeleniumIDERunner::RunTest(NN<Net::WebDriverSession> sess, NN<SeleniumTest> test, Text::CStringNZ url, StepStatusHandler statusHdlr, AnyType userObj)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
@@ -253,7 +253,7 @@ Bool IO::SeleniumIDERunner::RunTest(NN<Net::WebDriverSession> sess, NN<SeleniumT
 		}
 		else if (s->Equals(CSTR("open")))
 		{
-			Text::CStringNN tmpURL = Text::String::OrEmpty(command->GetTarget())->ToCString();
+			Text::CStringZ tmpURL = Text::String::OrEmpty(command->GetTarget())->ToCString();
 			if (tmpURL.StartsWith(CSTR("http://")) || tmpURL.StartsWith(CSTR("https://")))
 			{
 				succ = sess->NavigateTo(tmpURL);
@@ -559,7 +559,7 @@ Bool IO::SeleniumIDERunner::RunTest(NN<Net::WebDriverSession> sess, NN<SeleniumT
 				{
 					if (succ && command->GetValue().SetTo(s) && s->leng > 0)
 					{
-						Text::CStringNN cs = s->ToCString();
+						Text::CStringZ cs = s->ToCString();
 						Text::StringBuilderUTF8 sb;
 						UIntOS index;
 						while (true)
@@ -774,7 +774,7 @@ Bool IO::SeleniumIDERunner::RunTest(NN<Net::WebDriverSession> sess, NN<SeleniumT
 	return succ;
 }
 
-Bool IO::SeleniumIDERunner::Run(NN<SeleniumTest> test, BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNN url, NN<RunOptions> options, StepStatusHandler statusHdlr, AnyType userObj)
+Bool IO::SeleniumIDERunner::Run(NN<SeleniumTest> test, BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNZ url, NN<RunOptions> options, StepStatusHandler statusHdlr, AnyType userObj)
 {
 	Bool succ = false;
 	NN<Net::WebDriverSession> sess;
@@ -786,7 +786,7 @@ Bool IO::SeleniumIDERunner::Run(NN<SeleniumTest> test, BrowserType browserType, 
 	return succ;
 }
 
-Optional<Net::WebDriverBy> IO::SeleniumIDERunner::ParseBy(Text::CStringNN by, UIntOS currIndex)
+Optional<Net::WebDriverBy> IO::SeleniumIDERunner::ParseBy(Text::CStringNZ by, UIntOS currIndex)
 {
 	NN<Net::WebDriverBy> ret;
 	if (Net::WebDriver::ParseBy(by).SetTo(ret))
@@ -805,7 +805,7 @@ Optional<Net::WebDriverBy> IO::SeleniumIDERunner::ParseBy(Text::CStringNN by, UI
 	}
 }
 
-Optional<Net::WebDriverBy> IO::SeleniumIDERunner::ParseOptionLocator(Text::CStringNN locator, UIntOS currIndex)
+Optional<Net::WebDriverBy> IO::SeleniumIDERunner::ParseOptionLocator(Text::CStringNZ locator, UIntOS currIndex)
 {
 	Optional<Net::WebDriverBy> ret = nullptr;
 	if (locator.StartsWith(CSTR("id=")))

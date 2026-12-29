@@ -152,9 +152,9 @@ Optional<IO::SeekableStream> Map::OSM::OSMCacheHandler::GetTileData(Int32 lev, I
 	return optfs;
 }
 
-Map::OSM::OSMCacheHandler::OSMCacheHandler(Text::CString url, Text::CStringNN cacheDir, Int32 maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl)
+Map::OSM::OSMCacheHandler::OSMCacheHandler(Text::CString url, Text::CStringNZ cacheDir, Int32 maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl)
 {
-	Text::CStringNN nnurl;
+	Text::CStringZ nnurl;
 	if (url.SetTo(nnurl) && nnurl.leng > 0)
 	{
 		this->urls.Add(Text::String::New(nnurl));
@@ -174,7 +174,7 @@ Map::OSM::OSMCacheHandler::~OSMCacheHandler()
 	this->cacheDir->Release();
 }
 
-void Map::OSM::OSMCacheHandler::AddAlternateURL(Text::CStringNN url)
+void Map::OSM::OSMCacheHandler::AddAlternateURL(Text::CStringNZ url)
 {
 	this->urls.Add(Text::String::New(url));
 }
@@ -189,7 +189,7 @@ void Map::OSM::OSMCacheHandler::SetIOMut(Optional<Sync::Mutex> ioMut)
 	this->ioMut = ioMut;
 }
 
-Bool Map::OSM::OSMCacheHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Map::OSM::OSMCacheHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sarr[5];

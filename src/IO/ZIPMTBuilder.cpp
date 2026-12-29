@@ -115,7 +115,7 @@ IO::ZIPMTBuilder::~ZIPMTBuilder()
 	MemFreeArr(this->threads);
 }
 
-Bool IO::ZIPMTBuilder::AddFile(Text::CStringNN fileName, NN<IO::SeekableStream> stm, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
+Bool IO::ZIPMTBuilder::AddFile(Text::CStringNZ fileName, NN<IO::SeekableStream> stm, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
 {
 	NN<FileTask> task = MemAllocNN(FileTask);
 	UnsafeArray<UInt8> fileBuff;
@@ -149,7 +149,7 @@ Bool IO::ZIPMTBuilder::AddFile(Text::CStringNN fileName, NN<IO::SeekableStream> 
 	return true;
 }
 
-Bool IO::ZIPMTBuilder::AddFile(Text::CStringNN fileName, NN<IO::StreamData> fd, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
+Bool IO::ZIPMTBuilder::AddFile(Text::CStringNZ fileName, NN<IO::StreamData> fd, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
 {
 	UIntOS readSize;
 	UnsafeArray<UInt8> fileBuff;
@@ -176,7 +176,7 @@ Bool IO::ZIPMTBuilder::AddFile(Text::CStringNN fileName, NN<IO::StreamData> fd, 
 	return true;
 }
 
-Bool IO::ZIPMTBuilder::AddFileOTF(Text::CStringNN fileName, NN<IO::SeekableStream> stm, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
+Bool IO::ZIPMTBuilder::AddFileOTF(Text::CStringNZ fileName, NN<IO::SeekableStream> stm, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, Data::Compress::Deflater::CompLevel compLevel, UInt32 unixAttr)
 {
 	NN<FileTask> task = MemAllocNN(FileTask);
 	task->fileSize = (UIntOS)stm->GetLength();
@@ -193,12 +193,12 @@ Bool IO::ZIPMTBuilder::AddFileOTF(Text::CStringNN fileName, NN<IO::SeekableStrea
 	return true;
 }
 
-Bool IO::ZIPMTBuilder::AddDir(Text::CStringNN dirName, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, UInt32 unixAttr)
+Bool IO::ZIPMTBuilder::AddDir(Text::CStringNZ dirName, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, UInt32 unixAttr)
 {
 	return this->zip.AddDir(dirName, lastModTime, lastAccessTime, createTime, unixAttr);
 }
 
-Bool IO::ZIPMTBuilder::AddDeflate(Text::CStringNN fileName, Data::ByteArrayR buff, UInt64 decSize, UInt32 crcVal, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, UInt32 unixAttr)
+Bool IO::ZIPMTBuilder::AddDeflate(Text::CStringNZ fileName, Data::ByteArrayR buff, UInt64 decSize, UInt32 crcVal, Data::Timestamp lastModTime, Data::Timestamp lastAccessTime, Data::Timestamp createTime, UInt32 unixAttr)
 {
 	return this->zip.AddDeflate(fileName, buff, decSize, crcVal, lastModTime, lastAccessTime, createTime, unixAttr);	
 }

@@ -13,7 +13,7 @@ UnsafeArrayOpt<UTF8Char> Media::AudioDevice::GetDeviceName(UnsafeArray<UTF8Char>
 	return nullptr;
 }
 
-Optional<Media::AudioRenderer> Media::AudioDevice::CreateRenderer(Text::CStringNN devName)
+Optional<Media::AudioRenderer> Media::AudioDevice::CreateRenderer(Text::CStringZ devName)
 {
 	Optional<Media::AudioRenderer> renderer = nullptr;
 	return renderer;
@@ -29,7 +29,7 @@ Media::AudioDevice::~AudioDevice()
 	this->ClearDevices();
 }
 
-Bool Media::AudioDevice::AddDevice(Text::CStringNN devName)
+Bool Media::AudioDevice::AddDevice(Text::CStringZ devName)
 {
 	Bool ret = false;
 	return ret;

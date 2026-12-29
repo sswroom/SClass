@@ -79,7 +79,7 @@ UIntOS Net::ARPInfo::GetARPInfoList(NN<Data::ArrayListNN<Net::ARPInfo>> arpInfoL
 		ifrend = ifrcurr + ((UInt32)ifc.ifc_len / sizeof(ifreq));
 		while (ifrcurr != ifrend)
 		{
-			indexMap.Put(Text::CStringNN::FromPtr((const UTF8Char*)ifrcurr->ifr_name), ind);
+			indexMap.Put(Text::CStringNZ::FromPtr((const UTF8Char*)ifrcurr->ifr_name), ind);
 			ind++;
 			ifrcurr++;
 		}

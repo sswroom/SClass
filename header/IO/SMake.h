@@ -58,28 +58,28 @@ namespace IO
 		Data::ArrayListStringNN linkCmds;
 		Data::ArrayListNN<const ProgramItem> testProgs;
 
-		void AppendCfgItem(NN<Text::StringBuilderUTF8> sb, Text::CStringNN val);
-		void AppendCfgPath(NN<Text::StringBuilderUTF8> sb, Text::CStringNN path);
+		void AppendCfgItem(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ val);
+		void AppendCfgPath(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ path);
 		void AppendCfg(NN<Text::StringBuilderUTF8> sb, Text::CString compileCfg);
 
-		Bool ExecuteCmd(Text::CStringNN cmd);
-		Bool LoadConfigFile(Text::CStringNN cfgFile);
+		Bool ExecuteCmd(Text::CStringZ cmd);
+		Bool LoadConfigFile(Text::CStringNZ cfgFile);
 
 		Text::PString ParseCond(Text::PString str1, OutParam<Bool> valid);
-		Bool ParseSource(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, Text::CStringNN sourceFile, Text::CString sourceRefPath, NN<Data::ArrayListUInt64> objParsedProgs, NN<Text::StringBuilderUTF8> tmpSb);
-		Bool ParseHeader(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, NN<Text::String> headerFile, Text::CStringNN sourceFile, NN<Data::ArrayListUInt64> objParsedProgs, NN<Text::StringBuilderUTF8> tmpSb);
-		Bool ParseObject(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, NN<Text::String> objectFile, Text::CStringNN sourceFile, NN<Text::StringBuilderUTF8> tmpSb);
+		Bool ParseSource(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, Text::CStringNZ sourceFile, Text::CString sourceRefPath, NN<Data::ArrayListUInt64> objParsedProgs, NN<Text::StringBuilderUTF8> tmpSb);
+		Bool ParseHeader(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, NN<Text::String> headerFile, Text::CStringNZ sourceFile, NN<Data::ArrayListUInt64> objParsedProgs, NN<Text::StringBuilderUTF8> tmpSb);
+		Bool ParseObject(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, NN<Text::String> objectFile, Text::CStringNZ sourceFile, NN<Text::StringBuilderUTF8> tmpSb);
 		Bool ParseProgInternal(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, OutParam<Bool> progGroup, NN<const ProgramItem> prog, NN<Text::StringBuilderUTF8> tmpSb);
 
 		static void __stdcall CompileTask(AnyType userObj);
-		void CompileObject(Text::CStringNN cmd);
+		void CompileObject(Text::CStringNZ cmd);
 		void CompileObject(NN<Text::String> cmd);
 		Bool CompileProgInternal(NN<const ProgramItem> prog, Bool asmListing, Bool enableTest, Text::CString parentName);
 		Bool TestProg(NN<const ProgramItem> prog, NN<Text::StringBuilderUTF8> sb);
 
-		void SetErrorMsg(Text::CStringNN msg);
+		void SetErrorMsg(Text::CStringNZ msg);
 	public:
-		SMake(Text::CStringNN cfgFile, UIntOS threadCnt, Optional<IO::Writer> messageWriter);
+		SMake(Text::CStringNZ cfgFile, UIntOS threadCnt, Optional<IO::Writer> messageWriter);
 		virtual ~SMake();
 
 		virtual IO::ParserType GetParserType() const;
@@ -98,15 +98,15 @@ namespace IO
 		void AsyncPostCompile();
 
 		NN<const Data::ArrayListNN<ConfigItem>> GetConfigList() const;
-		Bool HasProg(Text::CStringNN progName) const;
-		Bool CompileProg(Text::CStringNN progName, Bool asmListing);
+		Bool HasProg(Text::CStringNZ progName) const;
+		Bool CompileProg(Text::CStringNZ progName, Bool asmListing);
 		Bool ParseProg(NN<Data::FastStringMapNative<Int32>> objList, NN<Data::FastStringMapNative<Int32>> libList, NN<Data::FastStringMapNative<Int32>> procList, Optional<Data::ArrayListStringNN> headerList, OutParam<Int64> latestTime, OutParam<Bool> progGroup, NN<Text::String> progName);
 
 		void CleanFiles();
 
 		UIntOS GetProgList(NN<Data::ArrayListNN<Text::String>> progList); //No release
-		Bool IsProgGroup(Text::CStringNN progName) const;
-		Optional<const ProgramItem> GetProgItem(Text::CStringNN progName) const;
+		Bool IsProgGroup(Text::CStringNZ progName) const;
+		Optional<const ProgramItem> GetProgItem(Text::CStringNZ progName) const;
 	};
 }
 

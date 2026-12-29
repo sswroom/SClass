@@ -15,9 +15,9 @@ namespace Net
 			Optional<Net::SSLEngine> ssl;
 			NN<Text::String> projectId;
 		public:
-			GoogleFCMv1(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN projectId) { this->clif = clif; this->ssl = ssl; this->projectId = Text::String::New(projectId); }
+			GoogleFCMv1(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ projectId) { this->clif = clif; this->ssl = ssl; this->projectId = Text::String::New(projectId); }
 			~GoogleFCMv1() { this->projectId->Release(); }
-			Bool SendMessage(Text::CStringNN accessToken, Text::CStringNN devToken, Text::CStringNN message, Optional<Text::StringBuilderUTF8> sbResult);
+			Bool SendMessage(Text::CStringNZ accessToken, Text::CStringNZ devToken, Text::CStringNZ message, Optional<Text::StringBuilderUTF8> sbResult);
 		};
 	}
 }

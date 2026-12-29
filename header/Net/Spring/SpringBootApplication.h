@@ -18,7 +18,7 @@ namespace Net
 			IO::LogTool log;
 			NN<Text::String> activeProfile;
 		public:
-			SpringBootApplication(Text::CStringNN appName);
+			SpringBootApplication(Text::CStringNZ appName);
 			virtual ~SpringBootApplication();
 		};
 	}

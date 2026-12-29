@@ -23,12 +23,12 @@ namespace DB
 
 		NN<DB::ReadingDB> srcConn;
 		Text::CString srcSchema;
-		Text::CStringNN srcTable;
+		Text::CStringNZ srcTable;
 		Optional<Data::QueryConditions> srcCond;
 
 		Optional<DB::ReadingDB> dataConn;
 		Text::CString dataSchema;
-		Text::CString dataTable;
+		Text::CStringOptNZ dataTable;
 		Optional<Data::QueryConditions> dataCond;
 		Int8 dataTz;
 		Bool dataFileNoHeader;
@@ -43,18 +43,18 @@ namespace DB
 		Bool fixError;
 
 		Bool IsColIndexValid(NN<Data::ArrayListNative<UIntOS>> colInd, NN<DB::TableDef> destTable);
-		void SetLastError(Text::CStringNN msg);
+		void SetLastError(Text::CStringNZ msg);
 		DB::SQLType GetDBSQLType() const;
 		Optional<Text::String> GetNewText(UIntOS colIndex) const;
 		NN<Text::String> GetNewTextNN(UIntOS colIndex) const;
 		static void __stdcall AppendCol(NN<DB::SQLBuilder> sql, NN<DB::ColDef> col, Optional<Text::String> s, Int8 tzQhr, UInt32 srid);
 		static Optional<Math::Geometry::Vector2D> String2Vector(NN<Text::String> str, UInt32 srid);
 	public:
-		DBChangeChecker(NN<DB::ReadingDB> srcDB, Text::CString srcSchema, Text::CStringNN srcTable);
+		DBChangeChecker(NN<DB::ReadingDB> srcDB, Text::CString srcSchema, Text::CStringNZ srcTable);
 		~DBChangeChecker();
 
-		void SetDataTable(NN<DB::ReadingDB> dataDB, Text::CString dataSchema, Text::CStringNN dataTable, Int8 dataTz, Bool dataFileNoHeader);
-		void SetNullStr(Text::CStringNN nullStr);
+		void SetDataTable(NN<DB::ReadingDB> dataDB, Text::CString dataSchema, Text::CStringNZ dataTable, Int8 dataTz, Bool dataFileNoHeader);
+		void SetNullStr(Text::CStringZ nullStr);
 		void SetKeyCols(UIntOS keyCol1, UIntOS keyCol2);
 		void SetSrcCond(Optional<Data::QueryConditions> srcCond);
 		void SetDataCond(Optional<Data::QueryConditions> dataCond);

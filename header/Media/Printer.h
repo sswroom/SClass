@@ -22,7 +22,7 @@ namespace Media
 		Printer(const WChar *printerName, UInt8 *devMode, UIntOS devModeSize);
 	public:
 		Printer(NN<Text::String> printerName);
-		Printer(Text::CStringNN printerName);
+		Printer(Text::CStringNZ printerName);
 		~Printer();
 		
 		Bool IsError();

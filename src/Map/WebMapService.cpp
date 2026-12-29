@@ -323,7 +323,7 @@ void Map::WebMapService::LoadXMLLayers(NN<Text::XMLReader> reader)
 	}
 }
 
-Map::WebMapService::WebMapService(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNN wmsURL, Version version, NN<Math::CSys::CoordinateSystem> envCsys)
+Map::WebMapService::WebMapService(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNZ wmsURL, Version version, NN<Math::CSys::CoordinateSystem> envCsys)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -788,7 +788,7 @@ void Map::WebMapService::SetLayerCRS(UIntOS index)
 	}
 }
 
-void Map::WebMapService::SetInfoType(Text::CStringNN name)
+void Map::WebMapService::SetInfoType(Text::CStringNZ name)
 {
 	UIntOS i = 0;
 	UIntOS j = this->infoTypeNames.GetCount();
@@ -804,7 +804,7 @@ void Map::WebMapService::SetInfoType(Text::CStringNN name)
 
 }
 
-void Map::WebMapService::SetLayer(Text::CStringNN name)
+void Map::WebMapService::SetLayer(Text::CStringNZ name)
 {
 	NN<LayerInfo> layer;
 	UIntOS i = 0;
@@ -825,7 +825,7 @@ void Map::WebMapService::SetLayer(Text::CStringNN name)
 #endif
 }
 
-void Map::WebMapService::SetMapImageType(Text::CStringNN name)
+void Map::WebMapService::SetMapImageType(Text::CStringNZ name)
 {
 	UIntOS i = 0;
 	UIntOS j = this->mapImageTypeNames.GetCount();
@@ -840,7 +840,7 @@ void Map::WebMapService::SetMapImageType(Text::CStringNN name)
 	}
 }
 
-void Map::WebMapService::SetLayerCRS(Text::CStringNN name)
+void Map::WebMapService::SetLayerCRS(Text::CStringNZ name)
 {
 	NN<LayerInfo> layer;
 	if (this->layers.GetItem(this->layer).SetTo(layer))

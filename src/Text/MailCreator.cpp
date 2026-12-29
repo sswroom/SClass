@@ -183,7 +183,7 @@ Optional<Text::MIMEObject> Text::MailCreator::ParseContentHTML(UnsafeArray<const
 		NEW_CLASSNN(mpart, Text::MIMEObj::MultipartMIMEObj(CSTR("multipart/related"), nullptr));
 		NEW_CLASSNN(obj, Text::MIMEObj::HTMLMIMEObj(sbc.ToString(), sbc.GetLength(), 65001));
 		i = mpart->AddPart(obj);
-		Text::CStringNN contType = obj->GetContentType();
+		Text::CStringZ contType = obj->GetContentType();
 		mpart->AddPartHeader(i, CSTR("Content-Type"), contType);
 		mpart->AddPartHeader(i, CSTR("Content-Transfer-Encoding"), CSTR("8bit"));
 
@@ -570,7 +570,7 @@ NN<Text::MIMEObj::MailMessage> Text::MailCreator::CreateMail()
 		NN<Text::MIMEObject> content;
 		if (this->content.SetTo(content))
 		{
-			Text::CStringNN contType = content->GetContentType();
+			Text::CStringZ contType = content->GetContentType();
 			msg->AddHeader(CSTR("Content-Type"), contType);
 			msg->SetContent(content->Clone());
 		}

@@ -4,7 +4,7 @@
 #include "Text/MyString.h"
 #include "Text/MyStringW.h"
 
-void Media::DrawImageTool::SplitString(NN<Media::DrawImage> dimg, Text::CStringNN txt, NN<Data::ArrayListStringNN> outStr, NN<Media::DrawFont> f, Double width)
+void Media::DrawImageTool::SplitString(NN<Media::DrawImage> dimg, Text::CStringNZ txt, NN<Data::ArrayListStringNN> outStr, NN<Media::DrawFont> f, Double width)
 {
 	UIntOS i;
 	UIntOS k;

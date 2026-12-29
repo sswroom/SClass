@@ -16,7 +16,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		console.WriteLine(CSTR("Usage: LogZipper <LogDir>"));
 		return 1;
 	}
-	Text::CStringNN logDir = Text::CStringNN::FromPtr(cmdLines[1]);
+	Text::CStringZ logDir = Text::CStringZ::FromPtr(cmdLines[1]);
 	if (IO::Path::GetPathType(logDir) != IO::Path::PathType::Directory)
 	{
 		console.WriteLine(CSTR("Invalid Log Dir"));

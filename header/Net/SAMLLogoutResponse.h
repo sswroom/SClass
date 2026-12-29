@@ -29,19 +29,20 @@ namespace Net
 		Optional<Text::String> rawResponse;
 
 	public:
-		SAMLLogoutResponse(ProcessError error, Text::CStringNN errorMessage);
+		SAMLLogoutResponse(ProcessError error, Text::CStringNZ errorMessage);
 		~SAMLLogoutResponse();
 
 		ProcessError GetError() const { return this->error; }
 		void SetError(ProcessError error) { this->error = error; }
 		NN<Text::String> GetErrorMessage() const { return this->errorMessage; }
-		void SetErrorMessage(Text::CStringNN errorMessage) { this->errorMessage->Release(); this->errorMessage = Text::String::New(errorMessage); }
+		void SetErrorMessage(Text::CStringNZ errorMessage) { this->errorMessage->Release(); this->errorMessage = Text::String::New(errorMessage); }
 		SAMLStatusCode GetStatus() const { return this->status; }
 		void SetStatus(SAMLStatusCode status) { this->status = status; }
 		Optional<Text::String> GetRawResponse() const { return this->rawResponse; }
 		void SetRawResponse(Text::CString rawResponse) { OPTSTR_DEL(this->rawResponse); this->rawResponse = Text::String::NewOrNull(rawResponse); }
+		void SetRawResponse(Text::CStringNZ rawResponse) { OPTSTR_DEL(this->rawResponse); this->rawResponse = Text::String::New(rawResponse); }
 
-		static Text::CStringNN ProcessErrorGetName(ProcessError val);
+		static Text::CStringZ ProcessErrorGetName(ProcessError val);
 	};
 }
 #endif

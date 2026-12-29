@@ -39,12 +39,12 @@ namespace Text
 			Data::ArrayListNN<DocSection> items;
 		public:
 			TextDocument();
-			TextDocument(Text::CStringNN name);
+			TextDocument(Text::CStringNZ name);
 			virtual ~TextDocument();
 
 			virtual IO::ParserType GetParserType() const;
 
-			void SetDocumentName(Text::CStringNN docName);
+			void SetDocumentName(Text::CStringNZ docName);
 			UnsafeArray<UTF8Char> GetDocumentName(UnsafeArray<UTF8Char> docName) const;
 			void SetTextColor(UInt32 textColor);
 			Bool GetTextColor(UInt32 *textColor) const;

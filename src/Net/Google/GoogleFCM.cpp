@@ -4,7 +4,7 @@
 #include "Text/JSON.h"
 #include "Text/JSONBuilder.h"
 
-Bool Net::Google::GoogleFCM::SendMessage(Text::CStringNN devToken, Text::CStringNN message, Optional<Text::StringBuilderUTF8> sbResult)
+Bool Net::Google::GoogleFCM::SendMessage(Text::CStringNZ devToken, Text::CStringNZ message, Optional<Text::StringBuilderUTF8> sbResult)
 {
 	NN<Text::StringBuilderUTF8> sbRes;
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTR("https://fcm.googleapis.com/fcm/send"), Net::WebUtil::RequestMethod::HTTP_POST, true);
@@ -29,7 +29,7 @@ Bool Net::Google::GoogleFCM::SendMessage(Text::CStringNN devToken, Text::CString
 	json.ObjectBeginObject(CSTR("data"));
 	json.ObjectAddStr(CSTR("message"), message);
 	json.ObjectEnd();
-	Text::CStringNN j = json.Build();
+	Text::CStringZ j = json.Build();
 	cli->AddContentLength(j.leng);
 	cli->Write(j.ToByteArray());
 	Net::WebStatus::StatusCode status = cli->GetRespStatus();
@@ -74,7 +74,7 @@ Bool Net::Google::GoogleFCM::SendMessage(Text::CStringNN devToken, Text::CString
 	return succ;
 }
 
-Bool Net::Google::GoogleFCM::SendMessages(NN<Data::ArrayListNN<Text::String>> devTokens, Text::CStringNN message, Optional<Text::StringBuilderUTF8> sbResult)
+Bool Net::Google::GoogleFCM::SendMessages(NN<Data::ArrayListNN<Text::String>> devTokens, Text::CStringNZ message, Optional<Text::StringBuilderUTF8> sbResult)
 {
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, CSTR("https://fcm.googleapis.com/fcm/send"), Net::WebUtil::RequestMethod::HTTP_POST, true);
 	NN<Text::StringBuilderUTF8> sbRes;
@@ -111,7 +111,7 @@ Bool Net::Google::GoogleFCM::SendMessages(NN<Data::ArrayListNN<Text::String>> de
 	json.ObjectBeginObject(CSTR("data"));
 	json.ObjectAddStr(CSTR("message"), message);
 	json.ObjectEnd();
-	Text::CStringNN js = json.Build();
+	Text::CStringZ js = json.Build();
 	cli->AddContentLength(js.leng);
 	cli->Write(js.ToByteArray());
 	Net::WebStatus::StatusCode status = cli->GetRespStatus();

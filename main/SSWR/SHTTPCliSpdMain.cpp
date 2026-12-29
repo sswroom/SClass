@@ -32,7 +32,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		Double respTimeTotal = -1;
 		UInt64 totalReadSize;
 
-		Text::CStringNN url = {argv[1], Text::StrCharCnt(argv[1])};
+		Text::CStringZ url = {argv[1], Text::StrCharCnt(argv[1])};
 		if (url.StartsWith(UTF8STRC("http://")))
 		{
 			Text::StringBuilderUTF8 sb;

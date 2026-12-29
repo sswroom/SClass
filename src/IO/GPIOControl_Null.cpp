@@ -76,7 +76,7 @@ void IO::GPIOControl::ClearEvent(UIntOS pinNum)
 {
 }
 
-Text::CStringNN IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinState)
+Text::CStringZ IO::GPIOControl::PinModeGetName(UIntOS pinNum, UIntOS pinState)
 {
 	return CSTR("Unknown");
 }

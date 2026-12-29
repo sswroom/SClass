@@ -32,8 +32,8 @@ namespace Net
 		UnsupportedBinding
 	};
 
-	Text::CStringNN SAMLStatusCodeGetName(SAMLStatusCode statusCode);
-	Text::CStringNN SAMLStatusCodeGetString(SAMLStatusCode statusCode);
-	SAMLStatusCode SAMLStatusCodeFromString(Text::CStringNN statusCode);
+	Text::CStringZ SAMLStatusCodeGetName(SAMLStatusCode statusCode);
+	Text::CStringZ SAMLStatusCodeGetString(SAMLStatusCode statusCode);
+	SAMLStatusCode SAMLStatusCodeFromString(Text::CStringNZ statusCode);
 }
 #endif

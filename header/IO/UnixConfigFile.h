@@ -8,9 +8,9 @@ namespace IO
 	class UnixConfigFile
 	{
 	public:
-		static Optional<IO::ConfigFile> Parse(Text::CStringNN fileName);
+		static Optional<IO::ConfigFile> Parse(Text::CStringNZ fileName);
 	private:
-		static Optional<IO::ConfigFile> ParseReader(Text::CStringNN fileName, NN<Text::UTF8Reader> reader);
+		static Optional<IO::ConfigFile> ParseReader(Text::CStringNZ fileName, NN<Text::UTF8Reader> reader);
 	};
 }
 #endif

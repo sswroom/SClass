@@ -28,7 +28,7 @@ private:
 		console->WriteLine(CSTR("Disconnected"));
 	}
 
-	static Bool __stdcall SSEHandler(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> me)
+	static Bool __stdcall SSEHandler(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> me)
 	{
 		NN<MyHandler> myHdlr = NN<MyHandler>::ConvertFrom(me);
 		resp->AddDefHeaders(req);

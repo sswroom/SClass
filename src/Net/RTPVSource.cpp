@@ -18,7 +18,7 @@ UnsafeArrayOpt<UTF8Char> Net::RTPVSource::GetSourceName(UnsafeArray<UTF8Char> bu
 	return this->hdlr->GetSourceName(buff);
 }
 
-Text::CStringNN Net::RTPVSource::GetFilterName()
+Text::CStringZ Net::RTPVSource::GetFilterName()
 {
 	return CSTR("RTPVSource");
 }

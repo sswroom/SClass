@@ -7,7 +7,7 @@
 #include "Net/OSSocketFactory.h"
 #include "Net/SSLEngineFactory.h"
 
-Text::CStringNN gooKey = CSTR("");
+Text::CStringZ gooKey = CSTR("");
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {

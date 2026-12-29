@@ -15,7 +15,7 @@
 #include "Text/JSText.h"
 #include "Text/XML.h"
 
-Bool __stdcall Map::MapServerHandler::GetLayersFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> myObj)
+Bool __stdcall Map::MapServerHandler::GetLayersFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> myObj)
 {
 	NN<Map::MapServerHandler> me = NN<Map::MapServerHandler>::ConvertFrom(myObj);
 	Text::StringBuilderUTF8 sb;
@@ -42,7 +42,7 @@ Bool __stdcall Map::MapServerHandler::GetLayersFunc(NN<Net::WebServer::WebReques
 	return true;
 }
 
-Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> myObj)
+Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> myObj)
 {
 	NN<Map::MapServerHandler> me = NN<Map::MapServerHandler>::ConvertFrom(myObj);
 	NN<Text::String> name;
@@ -150,7 +150,7 @@ Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebReq
 			}
 			layer->ReleaseNameArr(nameArr);
 		}
-		Text::CStringNN j = json.Build();
+		Text::CStringNZ j = json.Build();
 		resp->EnableWriteBuffer();
 		resp->AddDefHeaders(req);
 		resp->AddContentType(CSTR("application/json"));
@@ -238,7 +238,7 @@ Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebReq
 			layer->ReleaseNameArr(nameArr);
 		}
 		json.ArrayEnd();
-		Text::CStringNN j = json.Build();
+		Text::CStringNZ j = json.Build();
 		resp->EnableWriteBuffer();
 		resp->AddDefHeaders(req);
 		resp->AddContentType(CSTR("application/json"));
@@ -247,7 +247,7 @@ Bool __stdcall Map::MapServerHandler::GetLayerDataFunc(NN<Net::WebServer::WebReq
 	}
 }
 
-Bool __stdcall Map::MapServerHandler::CesiumDataFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> myObj)
+Bool __stdcall Map::MapServerHandler::CesiumDataFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> myObj)
 {
 	NN<Map::MapServerHandler> me = NN<Map::MapServerHandler>::ConvertFrom(myObj);
 	NN<Text::String> file;
@@ -355,7 +355,7 @@ Bool __stdcall Map::MapServerHandler::CesiumDataFunc(NN<Net::WebServer::WebReque
 	return true;
 }
 
-Bool __stdcall Map::MapServerHandler::CesiumB3DMFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> myObj)
+Bool __stdcall Map::MapServerHandler::CesiumB3DMFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> myObj)
 {
 	NN<Map::MapServerHandler> me = NN<Map::MapServerHandler>::ConvertFrom(myObj);
 	NN<Text::String> file;
@@ -573,7 +573,7 @@ Map::MapServerHandler::~MapServerHandler()
 	this->wgs84.Delete();
 }
 
-Bool Map::MapServerHandler::AddAsset(Text::CStringNN filePath)
+Bool Map::MapServerHandler::AddAsset(Text::CStringZ filePath)
 {
 	IO::Path::PathType pt = IO::Path::GetPathType(filePath);
 	Optional<IO::ParsedObject> pobj;

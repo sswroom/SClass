@@ -40,7 +40,7 @@ namespace Net
 		UnsafeArrayOpt<const UInt8> NextPacket(OutParam<UInt8> opcode, OutParam<UIntOS> packetSize);
 		UnsafeArrayOpt<const UInt8> NextPacket(NN<Sync::MutexUsage> mutUsage, OutParam<UIntOS> packetSize);
 	public:
-		WebSocketClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, Text::CStringNN path, Text::CString origin, Protocol protocol, Data::Duration timeout);
+		WebSocketClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, Text::CStringZ path, Text::CString origin, Protocol protocol, Data::Duration timeout);
 		virtual ~WebSocketClient();
 
 		virtual UnsafeArrayOpt<UTF8Char> GetRemoteName(UnsafeArray<UTF8Char> buff) const;

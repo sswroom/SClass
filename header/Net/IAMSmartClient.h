@@ -13,12 +13,12 @@ namespace Net
 
 		Bool PrepareCEK();
 	public:
-		IAMSmartClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN domain, Text::CStringNN clientID, Text::CStringNN clientSecret, Text::CStringNN keyFile);
+		IAMSmartClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ domain, Text::CStringNZ clientID, Text::CStringNZ clientSecret, Text::CStringNZ keyFile);
 		~IAMSmartClient();
 
 		Bool IsError() const;
-		Bool GetToken(Text::CStringNN code, Bool directLogin, NN<IAMSmartAPI::TokenInfo> token);
-		Bool GetProfiles(NN<IAMSmartAPI::TokenInfo> token, Text::CStringNN eMEFields, Text::CStringNN profileFields, NN<IAMSmartAPI::ProfileInfo> profiles);
+		Bool GetToken(Text::CStringNZ code, Bool directLogin, NN<IAMSmartAPI::TokenInfo> token);
+		Bool GetProfiles(NN<IAMSmartAPI::TokenInfo> token, Text::CStringNZ eMEFields, Text::CStringNZ profileFields, NN<IAMSmartAPI::ProfileInfo> profiles);
 	};
 }
 #endif

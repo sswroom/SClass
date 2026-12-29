@@ -5,7 +5,7 @@
 #include "Text/StringBuilderUTF8.h"
 #include "Text/UTF8Reader.h"
 
-Optional<IO::ConfigFile> IO::WSConfigFile::Parse(Text::CStringNN fileName)
+Optional<IO::ConfigFile> IO::WSConfigFile::Parse(Text::CStringNZ fileName)
 {
 	NN<IO::ConfigFile> cfg;
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);

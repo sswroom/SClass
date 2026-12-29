@@ -10,7 +10,7 @@ namespace Media
 	{
 	public:
 		AACFrameSource(NN<IO::StreamData> fd, NN<const Media::AudioFormat> format, NN<Text::String> name);
-		AACFrameSource(NN<IO::StreamData> fd, NN<const Media::AudioFormat> format, Text::CStringNN name);
+		AACFrameSource(NN<IO::StreamData> fd, NN<const Media::AudioFormat> format, Text::CStringNZ name);
 		virtual ~AACFrameSource();
 
 		virtual UIntOS ReadBlock(Data::ByteArray blk); //ret actual block size

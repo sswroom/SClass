@@ -11,14 +11,14 @@ UnsafeArray<const UTF8Char> Func1()
 	return U8STR("Func1");
 }
 
-Text::CStringNN Func2()
+Text::CStringZ Func2()
 {
 	return CSTR("Func2");
 }
 
-Text::CStringNN Func2b()
+Text::CStringZ Func2b()
 {
-	return Text::CStringNN(UTF8STRC("Func3"));
+	return Text::CStringZ(UTF8STRC("Func3"));
 }
 
 UnsafeArray<UTF8Char> Func3(UnsafeArray<UTF8Char> sbuff);

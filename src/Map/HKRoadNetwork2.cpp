@@ -11,7 +11,7 @@
 #include "Parser/FileParser/ZIPParser.h"
 #include "Parser/ObjParser/FileGDB2Parser.h"
 
-Map::HKRoadNetwork2::HKRoadNetwork2(Text::CStringNN fgdbPath, Optional<Math::ArcGISPRJParser> prjParser)
+Map::HKRoadNetwork2::HKRoadNetwork2(Text::CStringZ fgdbPath, Optional<Math::ArcGISPRJParser> prjParser)
 {
 	Parser::ObjParser::FileGDB2Parser parser;
 	parser.SetArcGISPRJParser(prjParser);
@@ -368,12 +368,12 @@ Optional<Map::ShortestPath3D> Map::HKRoadNetwork2::CreateShortestPath()
 }
 
 
-Text::CStringNN Map::HKRoadNetwork2::GetDownloadURL()
+Text::CStringZ Map::HKRoadNetwork2::GetDownloadURL()
 {
 	return CSTR("https://static.data.gov.hk/td/road-network-v2/RdNet_IRNP.gdb.zip");
 }
 
-Text::CStringNN Map::HKRoadNetwork2::GetDefFileName()
+Text::CStringZ Map::HKRoadNetwork2::GetDefFileName()
 {
 	return CSTR("RdNet_IRNP.gdb");
 }

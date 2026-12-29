@@ -49,7 +49,7 @@ namespace Net
 		Data::FastStringMapNN<UserInfo> userMap;
 		Data::FastStringMapNN<DeviceInfo2> devMap;
 
-		NN<UserInfo> GetUser(Text::CStringNN userName);
+		NN<UserInfo> GetUser(Text::CStringNZ userName);
 		void LoadData();
 		void SaveData();
 		Optional<Text::String> GetAccessToken();
@@ -57,14 +57,14 @@ namespace Net
 		PushManager(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<Net::Google::GoogleServiceAccount> serviceAccount, NN<IO::LogTool> log);
 		~PushManager();
 
-		Bool Subscribe(Text::CStringNN token, Text::CStringNN userName, DeviceType devType, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CString devModel);
-		Bool Unsubscribe(Text::CStringNN token);
+		Bool Subscribe(Text::CStringNZ token, Text::CStringNZ userName, DeviceType devType, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CString devModel);
+		Bool Unsubscribe(Text::CStringNZ token);
 		Bool Send(NN<Data::ArrayListStringNN> userNames, NN<Text::String> message);
 		UIntOS GetUsers(NN<Data::ArrayListStringNN> users, NN<Sync::MutexUsage> mutUsage);
 		NN<const Data::ReadingListNN<DeviceInfo2>> GetDevices(NN<Sync::MutexUsage> mutUsage);
-		void LogMessage(Text::CStringNN msg, IO::LogHandler::LogLevel logLev);
+		void LogMessage(Text::CStringNZ msg, IO::LogHandler::LogLevel logLev);
 
-		static Text::CStringNN DeviceTypeGetName(DeviceType devType);
+		static Text::CStringZ DeviceTypeGetName(DeviceType devType);
 	};
 }
 #endif

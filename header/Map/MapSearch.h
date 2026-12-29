@@ -27,7 +27,7 @@ namespace Map
 		UnsafeArray<NN<Data::ArrayListNN<Map::MapSearchLayerInfo>>> layersArr;
 
 	public:
-		MapSearch(Text::CStringNN fileName, NN<Map::MapSearchManager> manager);
+		MapSearch(Text::CStringNZ fileName, NN<Map::MapSearchManager> manager);
 		~MapSearch();
 
 		UnsafeArrayOpt<UTF8Char> SearchName(UnsafeArray<UTF8Char> buff, Math::Coord2DDbl pos);

@@ -5,7 +5,7 @@
 #include "Text/JSONBuilder.h"
 #include "Text/StringTool.h"
 
-Bool __stdcall Net::LoRaMonitorHandler::GetGatewayFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Net::LoRaMonitorHandler::GetGatewayFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<Net::LoRaMonitorHandler> me = NN<LoRaMonitorHandler>::ConvertFrom(svcHdlr);
 	Text::JSONBuilder json(Text::JSONBuilder::ObjectType::OT_ARRAY);
@@ -25,7 +25,7 @@ Bool __stdcall Net::LoRaMonitorHandler::GetGatewayFunc(NN<Net::WebServer::WebReq
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall Net::LoRaMonitorHandler::GetGatewayPacketFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Net::LoRaMonitorHandler::GetGatewayPacketFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<Net::LoRaMonitorHandler> me = NN<LoRaMonitorHandler>::ConvertFrom(svcHdlr);
 	UInt64 gweui;
@@ -55,7 +55,7 @@ Bool __stdcall Net::LoRaMonitorHandler::GetGatewayPacketFunc(NN<Net::WebServer::
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-Bool __stdcall Net::LoRaMonitorHandler::UpdateGatewayFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Net::LoRaMonitorHandler::UpdateGatewayFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<Net::LoRaMonitorHandler> me = NN<LoRaMonitorHandler>::ConvertFrom(svcHdlr);
 	UInt64 gweui;
@@ -107,7 +107,7 @@ void Net::LoRaMonitorHandler::AppendPacket(NN<LoRaMonitorCore::DataPacket> pkt, 
 	json->ObjectAddInt32(CSTR("msgType"), pkt->msgType);
 	if (Text::StringTool::IsTextUTF8(Data::ByteArrayR(pkt->msg, pkt->msgSize)))
 	{
-		json->ObjectAddStr(CSTR("payload"), Text::CStringNN(pkt->msg, pkt->msgSize));
+		json->ObjectAddStr(CSTR("payload"), Text::CStringNZ(pkt->msg, pkt->msgSize));
 	}
 	else
 	{
@@ -117,7 +117,7 @@ void Net::LoRaMonitorHandler::AppendPacket(NN<LoRaMonitorCore::DataPacket> pkt, 
 	}
 }
 
-Net::LoRaMonitorHandler::LoRaMonitorHandler(NN<LoRaMonitorCore> core, Text::CStringNN webRoot) : Net::WebServer::WebServiceHandler(webRoot)
+Net::LoRaMonitorHandler::LoRaMonitorHandler(NN<LoRaMonitorCore> core, Text::CStringNZ webRoot) : Net::WebServer::WebServiceHandler(webRoot)
 {
 	this->core = core;
 	this->AddService(CSTR("/api/gateway"), Net::WebUtil::RequestMethod::HTTP_GET, GetGatewayFunc);

@@ -27,10 +27,10 @@ namespace Media
 		AnyType hdlrObj;
 	public:
 		OCREngine(Language lang);
-		OCREngine(Text::CStringNN lang);
+		OCREngine(Text::CStringNZ lang);
 		~OCREngine();
 
-		void ChangeLanguage(Text::CStringNN lang);
+		void ChangeLanguage(Text::CStringNZ lang);
 		void SetCharWhiteList(UnsafeArrayOpt<const Char> whiteList);
 
 		Bool SetParsingImage(NN<Media::StaticImage> img);

@@ -19,7 +19,7 @@ namespace Media
 
 		void ClearCachedStreams();
 	public:
-		PDFDocument(NN<Text::String> sourceName, Text::CStringNN version);
+		PDFDocument(NN<Text::String> sourceName, Text::CStringNZ version);
 		virtual ~PDFDocument();
 
 		virtual IO::ParserType GetParserType() const;
@@ -33,7 +33,7 @@ namespace Media
 		Bool IsEncryptionRequired() const;
 		Bool SetEncryptionKey(UnsafeArray<const UInt8> key, UIntOS keyLen);
 		Bool DecryptStreamData(UInt32 objId, UnsafeArray<UInt8> data, UIntOS dataSize) const;
-		Optional<IO::ParsedObject> SetPObjName(Optional<IO::ParsedObject> pobj, UInt32 objId, Text::CStringNN ext);
+		Optional<IO::ParsedObject> SetPObjName(Optional<IO::ParsedObject> pobj, UInt32 objId, Text::CStringNZ ext);
 	};
 }
 #endif

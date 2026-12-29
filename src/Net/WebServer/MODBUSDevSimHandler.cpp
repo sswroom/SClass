@@ -4,7 +4,7 @@
 #include "Net/WebServer/HTTPServerUtil.h"
 #include "Text/XML.h"
 
-Bool Net::WebServer::MODBUSDevSimHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::MODBUSDevSimHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	if (subReq.Equals(UTF8STRC("/device")))
 	{
@@ -75,7 +75,7 @@ Bool Net::WebServer::MODBUSDevSimHandler::ProcessRequest(NN<Net::WebServer::WebR
 			}
 			sb.AppendC(UTF8STRC("</table></body></html>"));
 
-			Text::CStringNN mime = CSTR("text/html");
+			Text::CStringZ mime = CSTR("text/html");
 			this->AddResponseHeaders(req, resp);
 			resp->AddContentType(mime);
 			Net::WebServer::HTTPServerUtil::SendContent(req, resp, mime, sb.GetLength(), sb.ToString());

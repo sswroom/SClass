@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/SAMLLogoutRequest.h"
 
-Net::SAMLLogoutRequest::SAMLLogoutRequest(ProcessError error, Text::CStringNN errorMessage)
+Net::SAMLLogoutRequest::SAMLLogoutRequest(ProcessError error, Text::CStringNZ errorMessage)
 {
 	this->error = error;
 	this->errorMessage = Text::String::New(errorMessage);
@@ -20,7 +20,7 @@ Net::SAMLLogoutRequest::~SAMLLogoutRequest()
 	this->sessionIndex.FreeAll();
 }
 
-Text::CStringNN Net::SAMLLogoutRequest::ProcessErrorGetName(ProcessError val)
+Text::CStringZ Net::SAMLLogoutRequest::ProcessErrorGetName(ProcessError val)
 {
 	switch (val)
 	{

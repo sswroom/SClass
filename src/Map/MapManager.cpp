@@ -20,7 +20,7 @@ Map::MapManager::~MapManager()
 	}
 }
 
-Optional<Map::MapDrawLayer> Map::MapManager::LoadLayer(Text::CStringNN fileName, NN<Parser::ParserList> parsers, NN<Map::MapEnv> env)
+Optional<Map::MapDrawLayer> Map::MapManager::LoadLayer(Text::CStringNZ fileName, NN<Parser::ParserList> parsers, NN<Map::MapEnv> env)
 {
 	NN<Map::MapManager::MapLayerInfo> info;
 	if (this->layerArr.GetC(fileName).SetTo(info))

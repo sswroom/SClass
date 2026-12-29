@@ -43,7 +43,7 @@ UInt8 Parser::FileParser::PDFParser::HexValue(UTF8Char c)
 	return 255;
 }
 
-Bool Parser::FileParser::PDFParser::ParseHex(Text::CStringNN value, UnsafeArray<UInt8> output, UIntOS outputSize)
+Bool Parser::FileParser::PDFParser::ParseHex(Text::CStringNZ value, UnsafeArray<UInt8> output, UIntOS outputSize)
 {
 	UIntOS pos = 0;
 	while (pos < value.leng && value.v[pos] != '<')
@@ -80,13 +80,13 @@ Bool Parser::FileParser::PDFParser::ParseHex(Text::CStringNN value, UnsafeArray<
 	return true;
 }
 
-Bool Parser::FileParser::PDFParser::ParsePDFString(Text::CStringNN value, UnsafeArray<UInt8> output, UIntOS outputSize)
+Bool Parser::FileParser::PDFParser::ParsePDFString(Text::CStringNZ value, UnsafeArray<UInt8> output, UIntOS outputSize)
 {
 	UIntOS pos = 0;
 	while (pos < value.leng && (value.v[pos] == ' ' || value.v[pos] == '\t' || value.v[pos] == '\r' || value.v[pos] == '\n'))
 		pos++;
 	if (pos < value.leng && value.v[pos] == '<')
-		return ParseHex(Text::CStringNN(&value.v[pos], value.leng - pos), output, outputSize);
+		return ParseHex(Text::CStringNZ(&value.v[pos], value.leng - pos), output, outputSize);
 	if (pos >= value.leng || value.v[pos] != '(')
 		return false;
 	pos++;
@@ -147,7 +147,7 @@ Bool Parser::FileParser::PDFParser::ParsePDFString(Text::CStringNN value, Unsafe
 	return depth == 0 && outPos == outputSize;
 }
 
-Bool Parser::FileParser::PDFParser::DeriveStandardRC4Key(NN<Media::PDFParameter> encryption, Text::CStringNN fileID, UnsafeArray<UInt8> fileKey, UIntOS &keyLen)
+Bool Parser::FileParser::PDFParser::DeriveStandardRC4Key(NN<Media::PDFParameter> encryption, Text::CStringNZ fileID, UnsafeArray<UInt8> fileKey, UIntOS &keyLen)
 {
 	static const UInt8 passwordPadding[] =
 	{
@@ -680,7 +680,7 @@ Bool Parser::FileParser::PDFParser::ParseObject(NN<PDFParseEnv> env, NN<Text::St
 			{
 				if (sb->EndsWith(UTF8STRC(">>stream")))
 				{
-					if (!Media::PDFParameter::Parse(Text::CStringNN(&sb->v[2], sb->leng - 10)).SetTo(param))
+					if (!Media::PDFParameter::Parse(Text::CStringNZ(&sb->v[2], sb->leng - 10)).SetTo(param))
 					{
 #if defined(VERBOSE)
 						printf("PDFParser: Error in parsing object stream parameter: %s\r\n", sb->v.Ptr());
@@ -696,7 +696,7 @@ Bool Parser::FileParser::PDFParser::ParseObject(NN<PDFParseEnv> env, NN<Text::St
 				}
 				else if (sb->EndsWith(UTF8STRC(">>endobj")))
 				{
-					if (!Media::PDFParameter::Parse(Text::CStringNN(&sb->v[2], sb->leng - 8)).SetTo(param))
+					if (!Media::PDFParameter::Parse(Text::CStringNZ(&sb->v[2], sb->leng - 8)).SetTo(param))
 					{
 	#if defined(VERBOSE)
 						printf("PDFParser: Error in parsing object parameter: %s\r\n", sb->v.Ptr());
@@ -722,7 +722,7 @@ Bool Parser::FileParser::PDFParser::ParseObject(NN<PDFParseEnv> env, NN<Text::St
 					}
  					else if (sb->EndsWith(UTF8STRC(">>")))
 					{
-						if (!Media::PDFParameter::Parse(Text::CStringNN(&sb->v[2], sb->leng - 4)).SetTo(param))
+						if (!Media::PDFParameter::Parse(Text::CStringNZ(&sb->v[2], sb->leng - 4)).SetTo(param))
 						{
 #if defined(VERBOSE)
 							printf("PDFParser: Error in parsing object parameter: %s\r\n", sb->v.Ptr());
@@ -1054,7 +1054,7 @@ Optional<Parser::FileParser::PDFParser::PDFXRef> Parser::FileParser::PDFParser::
 		if (trailer->GetEntryValue(CSTR("DecodeParms")).SetTo(decodeParmsValue))
 		{
 			if (decodeParmsValue->leng < 4 || !decodeParmsValue->StartsWith(UTF8STRC("<<")) || !decodeParmsValue->EndsWith(UTF8STRC(">>")) ||
-				!Media::PDFParameter::Parse(Text::CStringNN(&decodeParmsValue->v[2], decodeParmsValue->leng - 4)).SetTo(nnDecodeParameters))
+				!Media::PDFParameter::Parse(Text::CStringNZ(&decodeParmsValue->v[2], decodeParmsValue->leng - 4)).SetTo(nnDecodeParameters))
 			{
 				PARSE_ERROR
 			}
@@ -1722,7 +1722,7 @@ Bool Parser::FileParser::PDFParser::ExpandObjectStreams(NN<Media::PDFDocument> d
 			if (end - begin >= 4 && data[begin] == '<' && data[begin + 1] == '<' &&
 				data[end - 2] == '>' && data[end - 1] == '>')
 			{
-				if (!Media::PDFParameter::Parse(Text::CStringNN(data.Arr() + begin + 2, end - begin - 4)).SetTo(params))
+				if (!Media::PDFParameter::Parse(Text::CStringNZ(data.Arr() + begin + 2, end - begin - 4)).SetTo(params))
 				{
 					printf("PDFParser: Invalid object %u in object stream %u\r\n", (UInt32)id, streamId);
 					memory.Delete();

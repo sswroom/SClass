@@ -39,14 +39,14 @@ namespace IO
 		ServiceManager();
 		~ServiceManager();
 
-		Bool ServiceCreate(Text::CStringNN svcName, Text::CString svcDesc, Text::CStringNN cmdLine, IO::ServiceInfo::ServiceState stype);
-		Bool ServiceDelete(Text::CStringNN svcName);
-		Bool ServiceSetDesc(Text::CStringNN svcName, Text::CStringNN svcDesc);
-		Bool ServiceStart(Text::CStringNN svcName);
-		Bool ServiceStop(Text::CStringNN svcName);
-		Bool ServiceEnable(Text::CStringNN svcName);
-		Bool ServiceDisable(Text::CStringNN svcName);
-		Bool ServiceGetDetail(Text::CStringNN svcName, NN<ServiceDetail> svcDetail);
+		Bool ServiceCreate(Text::CStringZ svcName, Text::CString svcDesc, Text::CStringZ cmdLine, IO::ServiceInfo::ServiceState stype);
+		Bool ServiceDelete(Text::CStringZ svcName);
+		Bool ServiceSetDesc(Text::CStringZ svcName, Text::CStringZ svcDesc);
+		Bool ServiceStart(Text::CStringZ svcName);
+		Bool ServiceStop(Text::CStringZ svcName);
+		Bool ServiceEnable(Text::CStringZ svcName);
+		Bool ServiceDisable(Text::CStringZ svcName);
+		Bool ServiceGetDetail(Text::CStringZ svcName, NN<ServiceDetail> svcDetail);
 
 		UIntOS QueryServiceList(NN<Data::ArrayListNN<ServiceItem>> svcList);
 		void FreeServiceList(NN<Data::ArrayListNN<ServiceItem>> svcList);

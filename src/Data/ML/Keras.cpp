@@ -74,22 +74,22 @@ NN<IO::LogTool> Keras_log;
 
 void Keras_logger(std::string s)
 {
-	Keras_log->LogMessage(Text::CStringNN((const UTF8Char*)s.c_str(), s.length()), IO::LogHandler::LogLevel::Action);
+	Keras_log->LogMessage(Text::CStringNZ((const UTF8Char*)s.c_str(), s.length()), IO::LogHandler::LogLevel::Action);
 }
 
-Optional<Data::ML::MLModel> Data::ML::Keras::LoadModel(Text::CStringNN fileName, NN<IO::LogTool> log)
+Optional<Data::ML::MLModel> Data::ML::Keras::LoadModel(Text::CStringNZ fileName, NN<IO::LogTool> log)
 {
 	try
 	{
 		Keras_log = log;
-		fdeep::model model = fdeep::load_model(std::string((const Char*)fileName.v.Ptr()), true, Keras_logger);
+		fdeep::model model = fdeep::load_model(std::string((const Char*)fileName.v.Ptr(), (std::size_t)fileName.leng), true, Keras_logger);
 		NN<Data::ML::MLModel> ret;
 		NEW_CLASSNN(ret, KerasModel(model));
 		return ret;
 	}
 	catch(const std::exception& e)
 	{
-		log->LogMessage(Text::CStringNN::FromPtr((const UTF8Char*)e.what()), IO::LogHandler::LogLevel::Error);
+		log->LogMessage(Text::CStringZ::FromPtr((const UTF8Char*)e.what()), IO::LogHandler::LogLevel::Error);
 		log->LogStackTrace(IO::LogHandler::LogLevel::ErrorDetail);
 	}
 	return nullptr;

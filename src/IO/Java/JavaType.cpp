@@ -3,7 +3,7 @@
 #include "IO/Java/JavaType.h"
 #include "IO/Java/JavaUtil.h"
 
-IO::Java::JavaType::JavaType(Text::CStringNN typeStr)
+IO::Java::JavaType::JavaType(Text::CStringNZ typeStr)
 {
 	this->typeStr = Text::String::New(typeStr);
 }

@@ -57,8 +57,8 @@ namespace SSWR
 			Optional<ServerMonitorAlerter> alerter;
 		};
 
-		Text::CStringNN ServerTypeGetName(ServerType serverType);
-		Text::CStringNN AlertTypeGetName(AlertType alertType);
+		Text::CStringZ ServerTypeGetName(ServerType serverType);
+		Text::CStringZ AlertTypeGetName(AlertType alertType);
 	}
 }
 #endif

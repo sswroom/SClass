@@ -12,7 +12,7 @@ namespace IO
 		private:
 			NN<Text::String> typeStr;
 		public:
-			JavaType(Text::CStringNN typeStr);
+			JavaType(Text::CStringNZ typeStr);
 			~JavaType();
 
 			NN<Text::String> GetTypeStr() const;

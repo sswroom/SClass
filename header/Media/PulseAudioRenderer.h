@@ -44,7 +44,7 @@ namespace Media
 		
 		void OnEvent();
 
-		PulseAudioRenderer(UnsafeArrayOpt<const UTF8Char> devName, Text::CStringNN appName);
+		PulseAudioRenderer(UnsafeArrayOpt<const UTF8Char> devName, Text::CStringZ appName);
 		virtual ~PulseAudioRenderer();
 
 		virtual Bool IsError();

@@ -11,7 +11,7 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN fileName = CSTR("");
+	Text::CStringNZ fileName = CSTR("");
 	IO::ConsoleWriter console;
 	Text::StringBuilderUTF8 sb;
 	IO::StmData::FileData fd(fileName, false);

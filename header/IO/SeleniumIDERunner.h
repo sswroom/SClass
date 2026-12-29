@@ -49,22 +49,22 @@ namespace IO
 		static NN<Net::WebDriverBrowserOptions> CreateMSEdgeOptions(Text::CString mobileDevice, NN<RunOptions> options);
 		static NN<Net::WebDriverBrowserOptions> CreateFirefoxOptions(Text::CString mobileDevice, NN<RunOptions> options);
 		static NN<Net::WebDriverBrowserOptions> CreateWebKitGTKOptions(Text::CString mobileDevice, NN<RunOptions> options);
-		static NN<Net::WebDriverBrowserOptions> CreateOtherOptions(Text::CStringNN browserName, NN<RunOptions> options);
+		static NN<Net::WebDriverBrowserOptions> CreateOtherOptions(Text::CStringNZ browserName, NN<RunOptions> options);
 		static NN<Net::WebDriverBrowserOptions> CreateBrowserOptions(BrowserType browserType, Text::CString mobileDevice, NN<RunOptions> options);
 	public:
 		SeleniumIDERunner(NN<Net::TCPClientFactory> clif, UInt16 port);
 		~SeleniumIDERunner();
 
-		Optional<Net::WebDriverSession> BeginTest(BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNN url, NN<RunOptions> options);
-		Bool RunTest(NN<Net::WebDriverSession> sess, NN<SeleniumTest> test, Text::CStringNN url, StepStatusHandler statusHdlr, AnyType userObj);
-		Bool Run(NN<SeleniumTest> test, BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNN url, NN<RunOptions> options, StepStatusHandler statusHdlr, AnyType userObj);
-		void SetURL(Text::CStringNN url) { this->webdriverURL->Release(); this->webdriverURL = Text::String::New(url); }
+		Optional<Net::WebDriverSession> BeginTest(BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNZ url, NN<RunOptions> options);
+		Bool RunTest(NN<Net::WebDriverSession> sess, NN<SeleniumTest> test, Text::CStringNZ url, StepStatusHandler statusHdlr, AnyType userObj);
+		Bool Run(NN<SeleniumTest> test, BrowserType browserType, Text::CString mobileDevice, Optional<GPSPosition> location, Text::CStringNZ url, NN<RunOptions> options, StepStatusHandler statusHdlr, AnyType userObj);
+		void SetURL(Text::CStringNZ url) { this->webdriverURL->Release(); this->webdriverURL = Text::String::New(url); }
 		void SetNoPause(Bool noPause) { this->noPause = noPause; }
-		void SetUserDataDir(Text::CStringNN userDataDir) { OPTSTR_DEL(this->userDataDir); this->userDataDir = Text::String::New(userDataDir); }
+		void SetUserDataDir(Text::CStringNZ userDataDir) { OPTSTR_DEL(this->userDataDir); this->userDataDir = Text::String::New(userDataDir); }
 		Optional<Text::String> GetLastErrorMsg() const { return this->lastErrorMsg; }
 		UIntOS GetLastErrorIndex() const { return this->lastErrorIndex; }
-		Optional<Net::WebDriverBy> ParseBy(Text::CStringNN by, UIntOS currIndex);
-		Optional<Net::WebDriverBy> ParseOptionLocator(Text::CStringNN locator, UIntOS currIndex);
+		Optional<Net::WebDriverBy> ParseBy(Text::CStringNZ by, UIntOS currIndex);
+		Optional<Net::WebDriverBy> ParseOptionLocator(Text::CStringNZ locator, UIntOS currIndex);
 		static void FillMobileItemSelector(NN<UI::ItemSelector> selector);
 		static Text::CStringZ BrowserTypeGetName(BrowserType browserType);
 		static Int64 GetDefaultScriptTimeout() { return 30000; }

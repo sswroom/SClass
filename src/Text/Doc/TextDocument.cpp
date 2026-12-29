@@ -9,7 +9,7 @@ Text::Doc::TextDocument::TextDocument() : IO::ParsedObject(CSTR("Untitled"))
 	this->pflags = (Text::Doc::TextDocument::PropertiesFlags)0;
 }
 
-Text::Doc::TextDocument::TextDocument(Text::CStringNN name) : IO::ParsedObject(name)
+Text::Doc::TextDocument::TextDocument(Text::CStringNZ name) : IO::ParsedObject(name)
 {
 	this->docName = Text::String::New(name);
 	this->pflags = (Text::Doc::TextDocument::PropertiesFlags)0;
@@ -26,7 +26,7 @@ IO::ParserType Text::Doc::TextDocument::GetParserType() const
 	return IO::ParserType::TextDocument;
 }
 
-void Text::Doc::TextDocument::SetDocumentName(Text::CStringNN docName)
+void Text::Doc::TextDocument::SetDocumentName(Text::CStringNZ docName)
 {
 	this->docName->Release();
 	this->docName = Text::String::New(docName);

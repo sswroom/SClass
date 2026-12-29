@@ -2,7 +2,7 @@
 #include "SSWR/ServerMonitor/ServerMonitorClient.h"
 #include "SSWR/ServerMonitor/URLMonitorClient.h"
 
-Optional<SSWR::ServerMonitor::ServerMonitorClient> SSWR::ServerMonitor::ServerMonitorClient::CreateClient(ServerType serverType, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN target, Int32 timeoutMS)
+Optional<SSWR::ServerMonitor::ServerMonitorClient> SSWR::ServerMonitor::ServerMonitorClient::CreateClient(ServerType serverType, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ target, Int32 timeoutMS)
 {
 	switch (serverType)
 	{

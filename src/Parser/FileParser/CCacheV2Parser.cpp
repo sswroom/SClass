@@ -50,7 +50,7 @@ Optional<IO::ParsedObject> Parser::FileParser::CCacheV2Parser::ParseFileHdr(NN<I
 	NEW_CLASSNN(pkg, IO::VirtualPackageFileFast(fd->GetFullFileName()));
 	UIntOS rOfst = 0;
 	UIntOS cOfst = 0;
-	Text::CStringNN fileName;
+	Text::CStringZ fileName;
 	if (fd->GetShortName().SetTo(fileName))
 	{
 		if (fileName.leng == 17 && fileName.v[0] == 'R' && fileName.v[5] == 'C' && fileName.v[10] == '.')
@@ -67,7 +67,7 @@ Optional<IO::ParsedObject> Parser::FileParser::CCacheV2Parser::ParseFileHdr(NN<I
 	return pkg;
 }
 
-Bool Parser::FileParser::CCacheV2Parser::AppendFile(Text::CStringNN filePath, NN<IO::VirtualPackageFile> pkgFile)
+Bool Parser::FileParser::CCacheV2Parser::AppendFile(Text::CStringNZ filePath, NN<IO::VirtualPackageFile> pkgFile)
 {
 	IO::StmData::FileData fd(filePath, false);
 	if (!fd.IsError())
@@ -77,7 +77,7 @@ Bool Parser::FileParser::CCacheV2Parser::AppendFile(Text::CStringNN filePath, NN
 		{
 			UIntOS rOfst = 0;
 			UIntOS cOfst = 0;
-			Text::CStringNN fileName;
+			Text::CStringZ fileName;
 			if (fd.GetShortName().SetTo(fileName))
 			{
 				if (fileName.leng == 17 && fileName.v[0] == 'R' && fileName.v[5] == 'C' && fileName.v[10] == '.')

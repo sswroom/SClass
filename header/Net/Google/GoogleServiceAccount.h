@@ -36,7 +36,7 @@ namespace Net
 			NN<Text::String> GetAuthProviderX509CertUrl() const { return this->authProviderX509CertUrl; }
 			NN<Text::String> GetClientX509CertUrl() const { return this->clientX509CertUrl; }
 			NN<Text::String> GetUniverseDomain() const { return this->universeDomain; }
-			Optional<Crypto::Token::JWToken> ToJWT(Optional<Net::SSLEngine> ssl, Text::CStringNN scope) const;
+			Optional<Crypto::Token::JWToken> ToJWT(Optional<Net::SSLEngine> ssl, Text::CStringNZ scope) const;
 
 			static Optional<GoogleServiceAccount> FromFile(Text::CStringNZ filePath);
 			static Optional<GoogleServiceAccount> FromData(Text::CStringNZ fileData);

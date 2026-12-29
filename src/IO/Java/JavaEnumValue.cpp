@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "IO/Java/JavaEnumValue.h"
 
-IO::Java::JavaEnumValue::JavaEnumValue(NN<JavaType> type, Text::CStringNN constName)
+IO::Java::JavaEnumValue::JavaEnumValue(NN<JavaType> type, Text::CStringNZ constName)
 {
 	this->type = type;
 	this->constName = Text::String::New(constName);

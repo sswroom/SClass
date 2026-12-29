@@ -34,7 +34,7 @@ namespace Net
 			UInt8 content[1];
 		} PacketInfo;
 
-		typedef void (CALLBACKFUNC PublishMessageHdlr)(AnyType userObj, Text::CStringNN topic, const Data::ByteArrayR &buff);
+		typedef void (CALLBACKFUNC PublishMessageHdlr)(AnyType userObj, Text::CStringZ topic, const Data::ByteArrayR &buff);
 		typedef void (CALLBACKFUNC DisconnectHdlr)(AnyType userObj);
 	private:
 		IO::ProtoHdlr::ProtoMQTTHandler protoHdlr;
@@ -57,7 +57,7 @@ namespace Net
 		virtual void DataSkipped(NN<IO::Stream> stm, AnyType stmObj, UnsafeArray<const UInt8> buff, UIntOS buffSize);
 		static UInt32 __stdcall RecvThread(AnyType userObj);
 
-		void OnPublishMessage(Text::CStringNN topic, UnsafeArray<const UInt8> message, UIntOS msgSize);
+		void OnPublishMessage(Text::CStringZ topic, UnsafeArray<const UInt8> message, UIntOS msgSize);
 		Optional<PacketInfo> GetNextPacket(UInt8 packetType, Data::Duration timeout);
 		Bool SendPacket(UnsafeArray<const UInt8> packet, UIntOS packetSize);
 
@@ -87,7 +87,7 @@ namespace Net
 		UInt64 GetTotalUpload();
 		UInt64 GetTotalDownload();
 
-		static Bool PublishMessage(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, Text::CString username, Text::CString password, Text::CStringNN topic, Text::CStringNN message, Data::Duration timeout);
+		static Bool PublishMessage(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, Text::CString username, Text::CString password, Text::CStringNZ topic, Text::CStringNZ message, Data::Duration timeout);
 	};
 }
 #endif

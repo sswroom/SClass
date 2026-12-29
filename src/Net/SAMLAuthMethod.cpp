@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/SAMLAuthMethod.h"
 
-Text::CStringNN Net::SAMLAuthMethodGetName(SAMLAuthMethod authMethod)
+Text::CStringZ Net::SAMLAuthMethodGetName(SAMLAuthMethod authMethod)
 {
 	switch (authMethod)
 	{
@@ -35,7 +35,7 @@ Text::CStringNN Net::SAMLAuthMethodGetName(SAMLAuthMethod authMethod)
 	}
 }
 
-Text::CStringNN Net::SAMLAuthMethodGetString(SAMLAuthMethod authMethod)
+Text::CStringZ Net::SAMLAuthMethodGetString(SAMLAuthMethod authMethod)
 {
 	switch (authMethod)
 	{
@@ -69,7 +69,7 @@ Text::CStringNN Net::SAMLAuthMethodGetString(SAMLAuthMethod authMethod)
 	}
 }
 
-Net::SAMLAuthMethod Net::SAMLAuthMethodFromString(Text::CStringNN authMethod)
+Net::SAMLAuthMethod Net::SAMLAuthMethodFromString(Text::CStringNZ authMethod)
 {
 	if (authMethod.Equals(CSTR("urn:oasis:names:tc:SAML:2.0:ac:classes:Password")))
 		return SAMLAuthMethod::Password;

@@ -3,7 +3,7 @@
 #include "IO/FileStream.h"
 #include "IO/UnixConfigFile.h"
 
-Optional<IO::ConfigFile> IO::UnixConfigFile::Parse(Text::CStringNN fileName)
+Optional<IO::ConfigFile> IO::UnixConfigFile::Parse(Text::CStringNZ fileName)
 {
 	Optional<IO::ConfigFile> cfg;
 	IO::FileStream fstm(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
@@ -19,7 +19,7 @@ Optional<IO::ConfigFile> IO::UnixConfigFile::Parse(Text::CStringNN fileName)
 	return cfg;
 }
 
-Optional<IO::ConfigFile> IO::UnixConfigFile::ParseReader(Text::CStringNN fileName, NN<Text::UTF8Reader> reader)
+Optional<IO::ConfigFile> IO::UnixConfigFile::ParseReader(Text::CStringNZ fileName, NN<Text::UTF8Reader> reader)
 {
 	UTF8Char buff[1024];
 	UnsafeArray<UTF8Char> name;

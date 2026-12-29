@@ -409,7 +409,7 @@ void Manage::MonConn::StartUDPPort(UInt16 portNum)
 	AddCommand(buff, 6, 3);
 }
 
-void Manage::MonConn::AddLogMessage(Int32 name, Int32 name2, UInt16 logLevel, Text::CStringNN msg)
+void Manage::MonConn::AddLogMessage(Int32 name, Int32 name2, UInt16 logLevel, Text::CStringNZ msg)
 {
 	UIntOS procId = Manage::Process::GetCurrProcId();
 	UnsafeArray<UInt8> buff = MemAllocArr(UInt8, 14 + msg.leng + 1);

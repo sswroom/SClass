@@ -37,7 +37,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		console.Write(CSTR("Usage: "));
 		if (argc >= 1)
 		{
-			console.Write(Text::CStringNN::FromPtr(argv[0]));
+			console.Write(Text::CStringZ::FromPtr(argv[0]));
 		}
 		else
 		{

@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "SSWR/ServerMonitor/ServerMonitorData.h"
 
-Text::CStringNN SSWR::ServerMonitor::ServerTypeGetName(ServerType serverType)
+Text::CStringZ SSWR::ServerMonitor::ServerTypeGetName(ServerType serverType)
 {
 	switch (serverType)
 	{
@@ -14,7 +14,7 @@ Text::CStringNN SSWR::ServerMonitor::ServerTypeGetName(ServerType serverType)
 	}
 }
 
-Text::CStringNN SSWR::ServerMonitor::AlertTypeGetName(AlertType alertType)
+Text::CStringZ SSWR::ServerMonitor::AlertTypeGetName(AlertType alertType)
 {
 	switch (alertType)
 	{

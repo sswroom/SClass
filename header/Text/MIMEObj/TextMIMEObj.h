@@ -21,8 +21,8 @@ namespace Text
 			TextMIMEObj(const WChar *txt, UInt32 codePage);
 			virtual ~TextMIMEObj();
 
-			virtual Text::CStringNN GetClassName() const;
-			virtual Text::CStringNN GetContentType() const;
+			virtual Text::CStringZ GetClassName() const;
+			virtual Text::CStringZ GetContentType() const;
 			virtual UIntOS WriteStream(NN<IO::Stream> stm) const;
 			virtual NN<MIMEObject> Clone() const;
 

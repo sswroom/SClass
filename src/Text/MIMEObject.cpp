@@ -10,7 +10,7 @@
 #include "Text/MIMEObj/MultipartMIMEObj.h"
 #include "Text/MIMEObj/UnknownMIMEObj.h"
 
-Text::MIMEObject::MIMEObject(Text::CStringNN sourceName) : IO::ParsedObject(sourceName)
+Text::MIMEObject::MIMEObject(Text::CStringNZ sourceName) : IO::ParsedObject(sourceName)
 {
 }
 
@@ -23,7 +23,7 @@ IO::ParserType Text::MIMEObject::GetParserType() const
 	return IO::ParserType::MIMEObject;
 }
 
-Optional<Text::MIMEObject> Text::MIMEObject::ParseFromData(NN<IO::StreamData> data, Text::CStringNN contentType)
+Optional<Text::MIMEObject> Text::MIMEObject::ParseFromData(NN<IO::StreamData> data, Text::CStringNZ contentType)
 {
 	NN<Text::MIMEObject> obj;
 	UIntOS buffSize;
@@ -83,9 +83,9 @@ Optional<Text::MIMEObject> Text::MIMEObject::ParseFromData(NN<IO::StreamData> da
 	return obj;
 }
 
-Optional<Text::MIMEObject> Text::MIMEObject::ParseFromFile(Text::CStringNN fileName)
+Optional<Text::MIMEObject> Text::MIMEObject::ParseFromFile(Text::CStringNZ fileName)
 {
-	Text::CStringNN contentType;
+	Text::CStringZ contentType;
 	Optional<Text::MIMEObject> obj;
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;

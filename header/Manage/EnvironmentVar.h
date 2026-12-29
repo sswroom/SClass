@@ -13,10 +13,10 @@ namespace Manage
 		EnvironmentVar();
 		~EnvironmentVar();
 
-		UnsafeArrayOpt<const UTF8Char> GetValue(Text::CStringNN name);
-		void SetValue(Text::CStringNN name, Text::CStringNN val);
+		UnsafeArrayOpt<const UTF8Char> GetValue(Text::CStringZ name);
+		void SetValue(Text::CStringZ name, Text::CStringZ val);
 
-		static UnsafeArrayOpt<UTF8Char> GetEnvValue(UnsafeArray<UTF8Char> buff, Text::CStringNN name);
+		static UnsafeArrayOpt<UTF8Char> GetEnvValue(UnsafeArray<UTF8Char> buff, Text::CStringZ name);
 	};
 }
 #endif

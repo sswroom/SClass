@@ -23,7 +23,7 @@ IO::StmData::ConcatStreamData::ConcatStreamData(NN<Text::String> fileName)
 	this->dataLength = (UIntOS)-1;
 }
 
-IO::StmData::ConcatStreamData::ConcatStreamData(Text::CStringNN fileName)
+IO::StmData::ConcatStreamData::ConcatStreamData(Text::CStringNZ fileName)
 {
 	NEW_CLASSNN(this->cdb, CONCATDATABASE());
 	this->cdb->fileName = Text::String::New(fileName);

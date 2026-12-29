@@ -187,7 +187,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		UInt16 port;
 		NN<Net::TCPClient> c;
 
-		if (!sockf->DNSResolveIP(Text::CStringNN::FromPtr(argv[1]), addr))
+		if (!sockf->DNSResolveIP(Text::CStringZ::FromPtr(argv[1]), addr))
 		{
 			console->WriteLine(CSTR("Host is not valid"));
 			valid = false;

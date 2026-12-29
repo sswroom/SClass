@@ -5,7 +5,7 @@
 #include "Text/JSText.h"
 #include "Text/StringTool.h"
 
-Net::JSONResponse::Field::Field(Text::CStringNN name, Text::JSONType fieldType, Bool optional, Bool allowNull)
+Net::JSONResponse::Field::Field(Text::CStringZ name, Text::JSONType fieldType, Bool optional, Bool allowNull)
 {
 	this->name = name;
 	this->fieldType = fieldType;
@@ -17,7 +17,7 @@ Net::JSONResponse::Field::~Field()
 {
 }
 
-Text::CStringNN Net::JSONResponse::Field::GetName() const
+Text::CStringZ Net::JSONResponse::Field::GetName() const
 {
 	return this->name;
 }
@@ -37,7 +37,7 @@ Bool Net::JSONResponse::Field::IsAllowNull() const
 	return this->allowNull;
 }
 
-Net::JSONResponse::ObjectField::ObjectField(Text::CStringNN name, Text::JSONType fieldType, Bool optional, Bool allowNull, Optional<JSONResponse> obj) : Field(name, fieldType, optional, allowNull)
+Net::JSONResponse::ObjectField::ObjectField(Text::CStringZ name, Text::JSONType fieldType, Bool optional, Bool allowNull, Optional<JSONResponse> obj) : Field(name, fieldType, optional, allowNull)
 {
 	this->obj = obj;
 }
@@ -339,7 +339,7 @@ void Net::JSONResponse::AppendFuncName(NN<Text::StringBuilderUTF8> sb, Bool bool
 				sb->Append(fieldName->ToCString().Substring(i + 1));
 				break;
 			}
-			sb->Append(Text::CStringNN(&fieldName->v[i + 1], j - i - 1));
+			sb->Append(Text::CStringNZ(&fieldName->v[i + 1], j - i - 1));
 			i = j + 1;
 			while (i < fieldName->leng && fieldName->v[i] == '_')
 			{
@@ -354,7 +354,7 @@ void Net::JSONResponse::AppendFuncName(NN<Text::StringBuilderUTF8> sb, Bool bool
 	}
 }
 
-void Net::JSONResponse::AddField(Text::CStringNN name, Text::JSONType fieldType, Bool optional, Bool allowNull)
+void Net::JSONResponse::AddField(Text::CStringZ name, Text::JSONType fieldType, Bool optional, Bool allowNull)
 {
 	NN<Field> field;
 	NEW_CLASSNN(field, Field(name, fieldType, optional, allowNull));
@@ -365,7 +365,7 @@ void Net::JSONResponse::AddField(Text::CStringNN name, Text::JSONType fieldType,
 
 }
 
-void Net::JSONResponse::AddFieldArrDbl(Text::CStringNN name, Bool optional, Bool allowNull)
+void Net::JSONResponse::AddFieldArrDbl(Text::CStringZ name, Bool optional, Bool allowNull)
 {
 	Bool hasError = false;
 	NN<ArrayNativeField<Double>> field;
@@ -407,7 +407,7 @@ void Net::JSONResponse::AddFieldArrDbl(Text::CStringNN name, Bool optional, Bool
 	}
 }
 
-void Net::JSONResponse::AddFieldArrStr(Text::CStringNN name, Bool optional, Bool allowNull)
+void Net::JSONResponse::AddFieldArrStr(Text::CStringZ name, Bool optional, Bool allowNull)
 {
 	Bool hasError = false;
 	NN<ArrayStrField> field;
@@ -454,7 +454,7 @@ void Net::JSONResponse::AddFieldArrStr(Text::CStringNN name, Bool optional, Bool
 	}
 }
 
-Net::JSONResponse::JSONResponse(NN<Text::JSONBase> json, Text::CStringNN clsName)
+Net::JSONResponse::JSONResponse(NN<Text::JSONBase> json, Text::CStringZ clsName)
 {
 	this->clsName = clsName;
 	this->json = json;
@@ -483,7 +483,7 @@ Bool Net::JSONResponse::IsValid() const
 	return this->valid;
 }
 
-void Net::JSONResponse::ToString(NN<Text::StringBuilderUTF8> sb, Text::CStringNN linePrefix) const
+void Net::JSONResponse::ToString(NN<Text::StringBuilderUTF8> sb, Text::CStringZ linePrefix) const
 {
 	Text::StringBuilderUTF8 sbTmp;
 	NN<Text::String> s;

@@ -24,19 +24,19 @@ namespace Net
 		Optional<Net::HTTPClient> cli;
 		Data::Duration timeout;
 
-		void BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNN command) const;
-		Net::WebStatus::StatusCode DoRequest(Text::CStringNN command, Net::WebUtil::RequestMethod method, Optional<RESTParam> param, NN<IO::Stream> respStm);
+		void BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ command) const;
+		Net::WebStatus::StatusCode DoRequest(Text::CStringNZ command, Net::WebUtil::RequestMethod method, Optional<RESTParam> param, NN<IO::Stream> respStm);
 	public:
-		RESTResource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url);
+		RESTResource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url);
 		~RESTResource();
 
 		void SetTimeout(Data::Duration timeout);
 
-		NN<RESTResource> CreateSubResource(Text::CStringNN subPath);
-		Net::WebStatus::StatusCode Get(Text::CStringNN command, NN<IO::Stream> respStm);
-		Net::WebStatus::StatusCode Post(Text::CStringNN command, NN<RESTParam> param, NN<IO::Stream> respStm);
-		Net::WebStatus::StatusCode Put(Text::CStringNN command, NN<RESTParam> param, NN<IO::Stream> respStm);
-		Net::WebStatus::StatusCode Delete(Text::CStringNN command, Optional<RESTParam> param, NN<IO::Stream> respStm);
+		NN<RESTResource> CreateSubResource(Text::CStringNZ subPath);
+		Net::WebStatus::StatusCode Get(Text::CStringNZ command, NN<IO::Stream> respStm);
+		Net::WebStatus::StatusCode Post(Text::CStringNZ command, NN<RESTParam> param, NN<IO::Stream> respStm);
+		Net::WebStatus::StatusCode Put(Text::CStringNZ command, NN<RESTParam> param, NN<IO::Stream> respStm);
+		Net::WebStatus::StatusCode Delete(Text::CStringNZ command, Optional<RESTParam> param, NN<IO::Stream> respStm);
 	};
 }
 #endif

@@ -8,7 +8,7 @@ namespace Net
 	class HTTPJSONReader
 	{
 	public:
-		static Optional<Text::JSONBase> Read(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url);
+		static Optional<Text::JSONBase> Read(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ url);
 	};
 }
 #endif

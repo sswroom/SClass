@@ -284,7 +284,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 					cpuModel = Manage::CPUDB::ParseCPUInfo(mstm);
 				}
 
-				Text::CStringNN nncpuModel;
+				Text::CStringZ nncpuModel;
 				if (cpuModel.SetTo(nncpuModel))
 				{
 					msg.v = fileName;
@@ -337,7 +337,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 	sbOut.AppendC(UTF8STRC("<form name=\"upload\" method=\"POST\" action=\"cpuinfo\" enctype=\"multipart/form-data\">"));
 	sbOut.AppendC(UTF8STRC("Upload /proc/cpuinfo: <input type=\"file\" name=\"uploadfile\"/><br/><input type=\"submit\"/>"));
 	sbOut.AppendC(UTF8STRC("</form>"));
-	Text::CStringNN nnmsg;
+	Text::CStringZ nnmsg;
 	if (msg.SetTo(nnmsg))
 	{
 		sbOut.Append(nnmsg);
@@ -440,7 +440,7 @@ Bool __stdcall SSWR::Benchmark::BenchmarkWebHandler::CPUInfoReq(NN<SSWR::Benchma
 	return true;
 }
 
-Bool SSWR::Benchmark::BenchmarkWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool SSWR::Benchmark::BenchmarkWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	if (this->DoRequest(req, resp, subReq))
 	{

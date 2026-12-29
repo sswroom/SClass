@@ -1869,7 +1869,7 @@ Bool __stdcall SSWR::SMonitor::SMonitorWebHandler::UserPasswordReq(NN<SSWR::SMon
 	writer->WriteLine(CSTR("<tr><td>Retype</td><td><input type=\"password\" name=\"retype\" id=\"retype\"/></td></tr>"));
 	writer->WriteLine(CSTR("<tr><td></td><td><input type=\"submit\"/></td></tr>"));
 	writer->WriteLine(CSTR("</table>"));
-	Text::CStringNN nnmsg;
+	Text::CStringZ nnmsg;
 	if (msg.SetTo(nnmsg))
 	{
 		WriteHTMLText(writer, nnmsg);
@@ -2260,7 +2260,7 @@ void __stdcall SSWR::SMonitor::SMonitorWebHandler::WriteJSText(NN<IO::Writer> wr
 	jsTxt->Release();
 }
 
-Bool SSWR::SMonitor::SMonitorWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool SSWR::SMonitor::SMonitorWebHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	if (this->DoRequest(req, resp, subReq))
 	{

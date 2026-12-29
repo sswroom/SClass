@@ -13,10 +13,10 @@ namespace SSWR
 			NN<IO::LogTool> log;
 			NN<AIDemoCore> core;
 
-			static Bool __stdcall BotFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr);
+			static Bool __stdcall BotFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr);
 
 		public:
-			AIDemoHandler(Text::CStringNN rootDir, NN<IO::LogTool> log, NN<AIDemoCore> core);
+			AIDemoHandler(Text::CStringNZ rootDir, NN<IO::LogTool> log, NN<AIDemoCore> core);
 			virtual ~AIDemoHandler();
 		};
 	}

@@ -21,8 +21,8 @@ namespace Net
 		Text::CString metadataPath;
 		Text::CString logoutPath;
 		Text::CString ssoPath;
-		Text::CStringNN signCertPath;
-		Text::CStringNN signKeyPath;
+		Text::CStringZ signCertPath;
+		Text::CStringZ signKeyPath;
 	};
 
 	enum class SAMLInitError
@@ -70,8 +70,8 @@ namespace Net
 		UIntOS nAuthMethods;
 
 	protected:
-		void SendRedirect(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN url, Text::CStringNN reqContent, Crypto::Hash::HashType hashType, Bool response);
-		Bool BuildRedirectURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNN url, Text::CStringNN reqContent, Crypto::Hash::HashType hashType, Bool response);
+		void SendRedirect(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ url, Text::CStringNZ reqContent, Crypto::Hash::HashType hashType, Bool response);
+		Bool BuildRedirectURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ url, Text::CStringNZ reqContent, Crypto::Hash::HashType hashType, Bool response);
 		static SAMLSignError VerifyHTTPRedirect(NN<Net::SSLEngine> ssl, NN<SAMLIdpConfig> idp, NN<Net::WebServer::WebRequest> req);
 		void ParseSAMLLogoutResponse(NN<SAMLLogoutResponse> saml, NN<IO::Stream> stm);
 		void ParseSAMLLogoutRequest(NN<SAMLLogoutRequest> saml, NN<IO::Stream> stm);
@@ -98,7 +98,7 @@ namespace Net
 
 		Bool GetLoginMessageURL(NN<Text::StringBuilderUTF8> sb);
 		Bool GetLogoutMessageURL(NN<Text::StringBuilderUTF8> sb, Text::CString nameID, Text::CString sessionId);
-		Bool GetLogoutResponse(NN<Text::StringBuilderUTF8> sb, Text::CStringNN id, SAMLStatusCode status);
+		Bool GetLogoutResponse(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ id, SAMLStatusCode status);
 		Bool GetMetadataXML(NN<Text::StringBuilderUTF8> sb);
 		Bool DoLoginGet(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp);
 		Bool DoLogoutGet(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CString nameID, Text::CString sessionId);
@@ -107,6 +107,6 @@ namespace Net
 		NN<Net::SAMLLogoutResponse> DoLogoutResp(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp);
 		NN<Net::SAMLLogoutRequest> DoLogoutReq(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp);
 	};
-	Text::CStringNN SAMLInitErrorGetName(SAMLInitError err);
+	Text::CStringZ SAMLInitErrorGetName(SAMLInitError err);
 }
 #endif

@@ -16,7 +16,7 @@ namespace Net
 		virtual ~RTPVSource();
 
 		virtual UnsafeArrayOpt<UTF8Char> GetSourceName(UnsafeArray<UTF8Char> buff);
-		virtual Text::CStringNN GetFilterName();
+		virtual Text::CStringZ GetFilterName();
 
 		virtual Bool GetVideoInfo(NN<Media::FrameInfo> info, OutParam<UInt32> frameRateNorm, OutParam<UInt32> frameRateDenorm, OutParam<UIntOS> maxFrameSize);
 		virtual Bool Init(FrameCallback cb, FrameChangeCallback fcCb, AnyType userData);

@@ -35,8 +35,8 @@ namespace Net
 		WiFiLogFile();
 		~WiFiLogFile();
 
-		void LoadFile(Text::CStringNN fileName);
-		Bool StoreFile(Text::CStringNN fileName);
+		void LoadFile(Text::CStringNZ fileName);
+		Bool StoreFile(Text::CStringNZ fileName);
 		void Clear();
 		Optional<LogFileEntry> Get(UInt64 iMAC);
 		IntOS GetIndex(UInt64 iMAC);

@@ -52,7 +52,7 @@ class DateDB : public DB::SQLiteFile
 {
 public:
 	DateDB() : DB::SQLiteFile(CSTR(":memory:")) {}
-	virtual Optional<DB::DBReader> ExecuteReader(Text::CStringNZ sql)
+	virtual Optional<DB::DBReader> ExecuteReader(Text::CStringZ sql)
 	{
 		NN<DB::DBReader> reader;
 		if (!DB::SQLiteFile::ExecuteReader(sql).SetTo(reader))
@@ -147,7 +147,7 @@ class GeometryDB : public DB::SQLiteFile
 {
 public:
 	GeometryDB() : DB::SQLiteFile(CSTR(":memory:")) {}
-	virtual Optional<DB::DBReader> ExecuteReader(Text::CStringNZ sql)
+	virtual Optional<DB::DBReader> ExecuteReader(Text::CStringZ sql)
 	{
 		NN<DB::DBReader> reader;
 		if (!DB::SQLiteFile::ExecuteReader(sql).SetTo(reader))

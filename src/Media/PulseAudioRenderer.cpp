@@ -326,7 +326,7 @@ void Media::PulseAudioRenderer::OnEvent()
 	this->thread.Notify();
 }
 
-Media::PulseAudioRenderer::PulseAudioRenderer(UnsafeArrayOpt<const UTF8Char> devName, Text::CStringNN appName) : thread(PlayThread, this, CSTR("PulseAudio"))
+Media::PulseAudioRenderer::PulseAudioRenderer(UnsafeArrayOpt<const UTF8Char> devName, Text::CStringZ appName) : thread(PlayThread, this, CSTR("PulseAudio"))
 {
 	this->devName = Text::String::NewOrNullSlow(devName);
 	this->audsrc = nullptr;

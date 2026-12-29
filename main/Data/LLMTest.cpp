@@ -16,8 +16,8 @@ Int32 TestPage2_7()
 	Net::OSSocketFactory sockf(false);
 	Net::TCPClientFactory clif(sockf);
 	Optional<Net::SSLEngine> ssl = Net::SSLEngineFactory::Create(clif, false);
-	Text::CStringNN url = CSTR("https://raw.githubusercontent.com/rasbt/LLMs-from-scratch/main/ch02/01_main-chapter-code/the-verdict.txt");
-	Text::CStringNN filePath = CSTR("the-verdict.txt");
+	Text::CStringZ url = CSTR("https://raw.githubusercontent.com/rasbt/LLMs-from-scratch/main/ch02/01_main-chapter-code/the-verdict.txt");
+	Text::CStringZ filePath = CSTR("the-verdict.txt");
 	NN<IO::Stream> f;
 	Optional<Text::String> rawText = nullptr;
 	NN<Text::String> s;
@@ -43,7 +43,7 @@ Int32 TestPage2_7()
 Int32 TestPage2_9_1()
 {
 	IO::ConsoleWriter console;
-	Text::CStringNN text = CSTR("Hello, world. This, is a test.");
+	Text::CStringZ text = CSTR("Hello, world. This, is a test.");
 	Data::ArrayListStringNN result;
 	Text::RegEx("(\\s)").Split(text, result);
 	Text::TextWriteUtil::WriteArray(console, result);
@@ -54,7 +54,7 @@ Int32 TestPage2_9_1()
 Int32 TestPage2_9_2()
 {
 	IO::ConsoleWriter console;
-	Text::CStringNN text = CSTR("Hello, world. This, is a test.");
+	Text::CStringZ text = CSTR("Hello, world. This, is a test.");
 	Data::ArrayListStringNN result;
 	Text::RegEx("([,.]|\\s)").Split(text, result);
 	Text::TextWriteUtil::WriteArray(console, result);
@@ -68,7 +68,7 @@ Int32 TestPage2_9_2()
 Int32 TestPage2_10()
 {
 	IO::ConsoleWriter console;
-	Text::CStringNN text = CSTR("Hello, world. This-- a test?");
+	Text::CStringZ text = CSTR("Hello, world. This-- a test?");
 	Data::ArrayListStringNN result;
 	Text::RegEx("([,.:;?_!\"()\\']|--|\\s)").Split(text, result);
 	Text::StringTool::RemoveEmptyOrWS(result);
@@ -80,7 +80,7 @@ Int32 TestPage2_10()
 Int32 TestPage2_11()
 {
 	IO::ConsoleWriter console;
-	Text::CStringNN filePath = CSTR("the-verdict.txt");
+	Text::CStringZ filePath = CSTR("the-verdict.txt");
 	Optional<Text::String> rawText = nullptr;
 	NN<Text::String> s;
 	NN<Text::String> s2;
@@ -112,7 +112,7 @@ Int32 TestPage2_11()
 Int32 TestPage2_12()
 {
 	IO::ConsoleWriter console;
-	Text::CStringNN filePath = CSTR("the-verdict.txt");
+	Text::CStringZ filePath = CSTR("the-verdict.txt");
 	Optional<Text::String> rawText = nullptr;
 	NN<Text::String> s;
 	{
@@ -171,7 +171,7 @@ public:
 		this->intToStr.FreeAll();
 	}
 
-	void Encode(Text::CStringNN text, NN<Data::ArrayListNative<UIntOS>> ids) const
+	void Encode(Text::CStringNZ text, NN<Data::ArrayListNative<UIntOS>> ids) const
 	{
 		Data::ArrayListStringNN result;
 		this->regEx.Split(text, result);
@@ -188,7 +188,7 @@ public:
 
 	void Decode(NN<Data::ArrayListNative<UIntOS>> ids, NN<Text::StringBuilderUTF8> text) const
 	{
-		Text::CStringNN pun = CSTR(",.?\"()\\'");
+		Text::CStringZ pun = CSTR(",.?\"()\\'");
 		NN<Text::String> s;
 		UIntOS i = 0;
 		UIntOS j = ids->GetCount();
@@ -217,7 +217,7 @@ public:
 Int32 TestPage2_16()
 {
 	IO::ConsoleWriter console;
-	Text::CStringNN filePath = CSTR("the-verdict.txt");
+	Text::CStringZ filePath = CSTR("the-verdict.txt");
 	Optional<Text::String> rawText = nullptr;
 	NN<Text::String> s;
 	{
@@ -237,7 +237,7 @@ Int32 TestPage2_16()
 		result.RemoveDuplicates();
 		SimpleTokenizerV1 tokenizer(result);
 
-		Text::CStringNN text = CSTR("\"It's the last he painted, you know,\" Mrs. Gisburn said with pardonable pride.");
+		Text::CStringZ text = CSTR("\"It's the last he painted, you know,\" Mrs. Gisburn said with pardonable pride.");
 		Data::ArrayListNative<UIntOS> ids;
 		tokenizer.Encode(text, ids);
 		Text::TextWriteUtil::WriteArrayUOS(console, ids);
@@ -275,7 +275,7 @@ public:
 		this->intToStr.FreeAll();
 	}
 
-	void Encode(Text::CStringNN text, NN<Data::ArrayListNative<UIntOS>> ids) const
+	void Encode(Text::CStringNZ text, NN<Data::ArrayListNative<UIntOS>> ids) const
 	{
 		Data::ArrayListStringNN result;
 		this->regEx.Split(text, result);
@@ -299,7 +299,7 @@ public:
 
 	void Decode(NN<Data::ArrayListNative<UIntOS>> ids, NN<Text::StringBuilderUTF8> text) const
 	{
-		Text::CStringNN pun = CSTR(",.?\"()\\'");
+		Text::CStringZ pun = CSTR(",.?\"()\\'");
 		NN<Text::String> s;
 		UIntOS i = 0;
 		UIntOS j = ids->GetCount();
@@ -329,7 +329,7 @@ public:
 Int32 TestPage2_19()
 {
 	IO::ConsoleWriter console;
-	Text::CStringNN filePath = CSTR("the-verdict.txt");
+	Text::CStringZ filePath = CSTR("the-verdict.txt");
 	Optional<Text::String> rawText = nullptr;
 	NN<Text::String> s;
 	{
@@ -351,7 +351,7 @@ Int32 TestPage2_19()
 		result.Add(Text::String::New(CSTR("<|unk|>")));
 		SimpleTokenizerV2 tokenizer(result);
 
-		Text::CStringNN text = CSTR("Hello, do you like tea? <|endoftext|> In the sunlit terraces of the palace.");
+		Text::CStringZ text = CSTR("Hello, do you like tea? <|endoftext|> In the sunlit terraces of the palace.");
 		Data::ArrayListNative<UIntOS> ids;
 		tokenizer.Encode(text, ids);
 		Text::TextWriteUtil::WriteArrayUOS(console, ids);

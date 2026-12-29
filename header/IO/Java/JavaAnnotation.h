@@ -20,7 +20,7 @@ namespace IO
 			virtual ~JavaAnnotation();
 
 			NN<JavaType> GetAnnoType() const;
-			Optional<JavaElementValue> GetValue(Text::CStringNN name) const;
+			Optional<JavaElementValue> GetValue(Text::CStringNZ name) const;
 
 			virtual void ToString(NN<Text::StringBuilderUTF8> sb, Optional<Data::ArrayListStringNN> importList, UnsafeArrayOpt<const UTF8Char> packageName);
 			virtual ElementType GetElementType() const;

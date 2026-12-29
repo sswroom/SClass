@@ -21,8 +21,8 @@ namespace Net
 		SmartcardPKI
 	};
 
-	Text::CStringNN SAMLAuthMethodGetName(SAMLAuthMethod authMethod);
-	Text::CStringNN SAMLAuthMethodGetString(SAMLAuthMethod authMethod);
-	SAMLAuthMethod SAMLAuthMethodFromString(Text::CStringNN authMethod);
+	Text::CStringZ SAMLAuthMethodGetName(SAMLAuthMethod authMethod);
+	Text::CStringZ SAMLAuthMethodGetString(SAMLAuthMethod authMethod);
+	SAMLAuthMethod SAMLAuthMethodFromString(Text::CStringNZ authMethod);
 }
 #endif

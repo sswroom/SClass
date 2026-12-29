@@ -20,7 +20,7 @@ Media::PDFParameter::~PDFParameter()
 	}
 }
 
-NN<Media::PDFParameter::ParamEntry> Media::PDFParameter::AddEntry(Text::CStringNN type, Text::CString value)
+NN<Media::PDFParameter::ParamEntry> Media::PDFParameter::AddEntry(Text::CStringNZ type, Text::CString value)
 {
 	NN<ParamEntry> entry = MemAllocNN(ParamEntry);
 	entry->type = Text::String::New(type);
@@ -29,7 +29,7 @@ NN<Media::PDFParameter::ParamEntry> Media::PDFParameter::AddEntry(Text::CStringN
 	return entry;
 }
 
-Optional<Text::String> Media::PDFParameter::GetEntryValue(Text::CStringNN type) const
+Optional<Text::String> Media::PDFParameter::GetEntryValue(Text::CStringNZ type) const
 {
 	NN<ParamEntry> entry;
 	if (this->GetEntry(type).SetTo(entry))
@@ -53,12 +53,12 @@ Optional<Text::String> Media::PDFParameter::GetEntryValue(UIntOS index) const
 	return nullptr;
 }
 
-Bool Media::PDFParameter::ContainsEntry(Text::CStringNN type) const
+Bool Media::PDFParameter::ContainsEntry(Text::CStringNZ type) const
 {
 	return this->GetEntry(type).NotNull();
 }
 
-Optional<Media::PDFParameter::ParamEntry> Media::PDFParameter::GetEntry(Text::CStringNN type) const
+Optional<Media::PDFParameter::ParamEntry> Media::PDFParameter::GetEntry(Text::CStringNZ type) const
 {
 	NN<ParamEntry> entry;
 	UIntOS i = 0;
@@ -73,7 +73,7 @@ Optional<Media::PDFParameter::ParamEntry> Media::PDFParameter::GetEntry(Text::CS
 	return nullptr;
 }
 
-UIntOS Media::PDFParameter::GetEntryIndex(Text::CStringNN type) const
+UIntOS Media::PDFParameter::GetEntryIndex(Text::CStringNZ type) const
 {
 	NN<ParamEntry> entry;
 	UIntOS i = 0;
@@ -126,15 +126,15 @@ Bool Media::PDFParameter::ParseDecodeParams(NN<Text::String> value, Optional<PDF
 		while (len > 0 && (ptr[len - 1] == ' ' || ptr[len - 1] == '\t' || ptr[len - 1] == '\r' || ptr[len - 1] == '\n' || ptr[len - 1] == '\f'))
 			len--;
 	}
-	if (Text::CStringNN(ptr, len).Equals(CSTR("null")))
+	if (Text::CStringNZ(ptr, len).Equals(CSTR("null")))
 		return true;
 	if (len < 4 || ptr[0] != '<' || ptr[1] != '<' || ptr[len - 2] != '>' || ptr[len - 1] != '>')
 		return false;
-	params = PDFParameter::Parse(Text::CStringNN(ptr + 2, len - 4));
+	params = PDFParameter::Parse(Text::CStringNZ(ptr + 2, len - 4));
 	return params.NotNull();
 }
 
-Optional<Media::PDFParameter> Media::PDFParameter::Parse(Text::CStringNN parameter)
+Optional<Media::PDFParameter> Media::PDFParameter::Parse(Text::CStringNZ parameter)
 {
 	parameter = parameter.LTrim();
 	UIntOS i = 1;
@@ -183,12 +183,12 @@ Optional<Media::PDFParameter> Media::PDFParameter::Parse(Text::CStringNN paramet
 				}
 				else
 				{
-					lastEntry = param->AddEntry(Text::CStringNN(&parameter.v[startType], k - startType), nullptr);
+					lastEntry = param->AddEntry(Text::CStringNZ(&parameter.v[startType], k - startType), nullptr);
 				}
 			}
 			else
 			{
-				param->AddEntry(Text::CStringNN(&parameter.v[startType], endType - startType), Text::CString(&parameter.v[startValue], k - startValue));
+				param->AddEntry(Text::CStringNZ(&parameter.v[startType], endType - startType), Text::CString(&parameter.v[startValue], k - startValue));
 				lastEntry = nullptr;
 			}
 			startType = i + 1;

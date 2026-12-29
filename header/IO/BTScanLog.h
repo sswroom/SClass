@@ -108,9 +108,9 @@ namespace IO
 		NN<const Data::ReadingListNN<IO::BTScanLog::DevEntry>> GetPublicList() const;
 		NN<const Data::ReadingListNN<IO::BTScanLog::DevEntry>> GetRandomList() const;
 
-		static Text::CStringNN RadioTypeGetName(RadioType radioType);
-		static Text::CStringNN AddressTypeGetName(AddressType addrType);
-		static Text::CStringNN AdvTypeGetName(AdvType advType);
+		static Text::CStringZ RadioTypeGetName(RadioType radioType);
+		static Text::CStringZ AddressTypeGetName(AddressType addrType);
+		static Text::CStringZ AdvTypeGetName(AdvType advType);
 		static Bool ParseBTRAWPacket(NN<ScanRecord5> rec, Int64 timeTicks, Data::ByteArrayR buff);
 		static void ParseAdvisement(NN<ScanRecord5> rec, UnsafeArray<const UInt8> buff, UIntOS ofst, UIntOS endOfst);
 	};

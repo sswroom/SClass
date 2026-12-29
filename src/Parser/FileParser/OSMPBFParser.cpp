@@ -45,7 +45,7 @@ Optional<IO::ParsedObject> Parser::FileParser::OSMPBFParser::ParseFileHdr(NN<IO:
 	Data::ByteBuffer dataBuff(128);
 	UInt8 headerBuff[4];
 	Text::CString blobType = nullptr;
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	UIntOS blockOfst;
 	UInt64 v;
 	Int64 iv;

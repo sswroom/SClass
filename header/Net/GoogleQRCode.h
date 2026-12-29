@@ -12,7 +12,7 @@ namespace Net
 		UIntOS width;
 		UIntOS height;		
 	public:
-		GoogleQRCode(UIntOS width, UIntOS height, Text::CStringNN dataStr);
+		GoogleQRCode(UIntOS width, UIntOS height, Text::CStringNZ dataStr);
 		~GoogleQRCode();
 
 		void GetImageURL(NN<Text::StringBuilderUTF8> sb);

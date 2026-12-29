@@ -53,7 +53,7 @@ public:
 	}
 };
 
-static void Feed(Net::WebServer::WebConnection &conn, Text::CStringNN data)
+static void Feed(Net::WebServer::WebConnection &conn, Text::CStringZ data)
 {
 	conn.ReceivedData(data.ToByteArray());
 }

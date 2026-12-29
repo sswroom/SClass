@@ -70,7 +70,7 @@ Bool Net::SNMPClient::IsError()
 	return this->svr->IsError();
 }
 
-Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1GetRequest(NN<const Net::SocketUtil::AddressInfo> agentAddr, NN<Text::String> community, Text::CStringNN oidText, NN<Data::ArrayListNN<Net::SNMPUtil::BindingItem>> itemList)
+Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1GetRequest(NN<const Net::SocketUtil::AddressInfo> agentAddr, NN<Text::String> community, Text::CStringNZ oidText, NN<Data::ArrayListNN<Net::SNMPUtil::BindingItem>> itemList)
 {
 	UInt8 pduBuff[64];
 	UIntOS oidLen;
@@ -113,7 +113,7 @@ Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1GetRequestPDU(NN<const Net::Socket
 	return ret;
 }
 
-Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1GetNextRequest(NN<const Net::SocketUtil::AddressInfo> agentAddr, NN<Text::String> community, Text::CStringNN oidText, NN<Data::ArrayListNN<Net::SNMPUtil::BindingItem>> itemList)
+Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1GetNextRequest(NN<const Net::SocketUtil::AddressInfo> agentAddr, NN<Text::String> community, Text::CStringNZ oidText, NN<Data::ArrayListNN<Net::SNMPUtil::BindingItem>> itemList)
 {
 	UInt8 pduBuff[64];
 	UIntOS oidLen;
@@ -156,7 +156,7 @@ Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1GetNextRequestPDU(NN<const Net::So
 	return ret;
 }
 
-Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1Walk(NN<const Net::SocketUtil::AddressInfo> agentAddr, NN<Text::String> community, Text::CStringNN oidText, NN<Data::ArrayListNN<Net::SNMPUtil::BindingItem>> itemList)
+Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1Walk(NN<const Net::SocketUtil::AddressInfo> agentAddr, NN<Text::String> community, Text::CStringNZ oidText, NN<Data::ArrayListNN<Net::SNMPUtil::BindingItem>> itemList)
 {
 	Net::SNMPUtil::ErrorStatus ret;
 	Data::ArrayListNN<Net::SNMPUtil::BindingItem> thisList;
@@ -199,7 +199,7 @@ Net::SNMPUtil::ErrorStatus Net::SNMPClient::V1Walk(NN<const Net::SocketUtil::Add
 	return Net::SNMPUtil::ES_NOERROR;
 }
 
-UIntOS Net::SNMPClient::V1ScanGetRequest(NN<const Net::SocketUtil::AddressInfo> broadcastAddr, NN<Text::String> community, Text::CStringNN oidText, NN<Data::ArrayListNN<Net::SocketUtil::AddressInfo>> addrList, Data::Duration timeout, Bool scanIP)
+UIntOS Net::SNMPClient::V1ScanGetRequest(NN<const Net::SocketUtil::AddressInfo> broadcastAddr, NN<Text::String> community, Text::CStringNZ oidText, NN<Data::ArrayListNN<Net::SocketUtil::AddressInfo>> addrList, Data::Duration timeout, Bool scanIP)
 {
 	UInt8 pduBuff[64];
 	UIntOS oidLen;

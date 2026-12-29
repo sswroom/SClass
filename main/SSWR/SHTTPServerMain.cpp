@@ -20,7 +20,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NN<Net::WebServer::WebListener> svr;
 	Text::StringBuilderUTF8 sb;
 	UInt16 port;
-	Text::CStringNN path;
+	Text::CStringNZ path;
 	Bool expandPackage = false;
 
 #if defined(DEBUGCON)

@@ -34,7 +34,7 @@ Optional<IO::ConfigFile> IO::Java::JavaProperties::ParseAppProp()
 	return nullptr;
 }
 
-Optional<IO::ConfigFile> IO::Java::JavaProperties::Parse(Text::CStringNN fileName)
+Optional<IO::ConfigFile> IO::Java::JavaProperties::Parse(Text::CStringNZ fileName)
 {
 	Optional<IO::ConfigFile> cfg;
 	IO::FileStream fstm(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Sequential);
@@ -50,7 +50,7 @@ Optional<IO::ConfigFile> IO::Java::JavaProperties::Parse(Text::CStringNN fileNam
 	return cfg;
 }
 
-Optional<IO::ConfigFile> IO::Java::JavaProperties::ParseReader(Text::CStringNN fileName, NN<Text::UTF8Reader> reader)
+Optional<IO::ConfigFile> IO::Java::JavaProperties::ParseReader(Text::CStringNZ fileName, NN<Text::UTF8Reader> reader)
 {
 	UTF8Char buff[1024];
 	UnsafeArray<UTF8Char> name;

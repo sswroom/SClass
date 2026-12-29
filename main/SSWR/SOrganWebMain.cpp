@@ -27,7 +27,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		Optional<Net::SSLEngine> ssl = nullptr;
 		IO::LogTool log;
 		NN<Text::String> s;
-		Text::CStringNN osmCacheDir;
+		Text::CStringZ osmCacheDir;
 		UTF8Char sbuff[512];
 		UnsafeArray<UTF8Char> sptr;
 		IO::WriterLogHandler printLog(console, false);

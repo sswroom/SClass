@@ -49,7 +49,7 @@ namespace SSWR
 			static void __stdcall WriteJSText(NN<IO::Writer> writer, Text::CStringNZ txt);
 			static void __stdcall WriteJSText(NN<IO::Writer> writer, Optional<Text::String> txt);
 			static void __stdcall WriteJSText(NN<IO::Writer> writer, NN<Text::String> txt);
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 
 		public:
 			SMonitorWebHandler(NN<SSWR::SMonitor::SMonitorCore> core);

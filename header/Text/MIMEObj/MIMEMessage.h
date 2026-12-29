@@ -23,8 +23,8 @@ namespace Text
 			MIMEMessage(Optional<Text::MIMEObject> content);
 			virtual ~MIMEMessage();
 
-			virtual Text::CStringNN GetClassName() const;
-			virtual Text::CStringNN GetContentType() const;
+			virtual Text::CStringZ GetClassName() const;
+			virtual Text::CStringZ GetContentType() const;
 			virtual UIntOS WriteStream(NN<IO::Stream> stm) const;
 			virtual NN<MIMEObject> Clone() const;
 
@@ -32,7 +32,7 @@ namespace Text
 			Optional<Text::MIMEObject> GetContent() const;
 			void SetTransferData(const UInt8 *data, UIntOS dataSize);
 
-			void AddHeader(Text::CStringNN name, Text::CStringNN value);
+			void AddHeader(Text::CStringNZ name, Text::CStringNZ value);
 			void AddHeader(NN<Text::String> name, NN<Text::String> value);
 			Optional<Text::String> GetHeader(UnsafeArray<const UTF8Char> name, UIntOS nameLen) const;
 			UIntOS GetHeaderCount() const;

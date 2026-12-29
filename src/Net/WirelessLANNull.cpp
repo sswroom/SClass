@@ -8,7 +8,7 @@
 #include "Text/StringBuilderUTF8.h"
 #include "Text/UTF8Reader.h"
 
-Net::WirelessLAN::Network::Network(Text::CStringNN ssid, Double rssi)
+Net::WirelessLAN::Network::Network(Text::CStringNZ ssid, Double rssi)
 {
 	this->ssid = Text::String::New(ssid);
 	this->rssi = rssi;
@@ -35,7 +35,7 @@ NN<Text::String> Net::WirelessLAN::Network::GetSSID() const
 	return this->ssid;
 }
 
-Net::WirelessLAN::BSSInfo::BSSInfo(Text::CStringNN ssid, AnyType bssEntry)
+Net::WirelessLAN::BSSInfo::BSSInfo(Text::CStringNZ ssid, AnyType bssEntry)
 {
 	this->ssid = Text::String::New(ssid);
 	this->phyId = 0;

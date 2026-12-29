@@ -8,7 +8,7 @@
 
 #define CHECK(expr) if (!(expr)) { printf("AISheetNoArchiveTest: failed at line %d\n", __LINE__); return false; }
 
-static Bool TestArchive(Text::CStringNN path)
+static Bool TestArchive(Text::CStringNZ path)
 {
 	Parser::FullParserList parsers;
 	IO::StmData::FileData data(path, false);
@@ -84,5 +84,5 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		printf("Usage: AISheetNoArchiveTest <index.zip>\n");
 		return 1;
 	}
-	return TestArchive(Text::CStringNN::FromPtr(argv[1])) ? 0 : 1;
+	return TestArchive(Text::CStringZ::FromPtr(argv[1])) ? 0 : 1;
 }

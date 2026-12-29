@@ -381,7 +381,7 @@ Bool IO::Device::MTKGPSNMEA::SetLogDistance(UInt32 meter)
 
 Bool IO::Device::MTKGPSNMEA::SetLogMode(LogMode lm)
 {
-	Text::CStringNN cmd;
+	Text::CStringZ cmd;
 	UInt8 buff[64];
 	if (lm == LM_OVERWRITE)
 	{

@@ -12,7 +12,7 @@ namespace Net
 		class WebController
 		{
 		public:
-			typedef Bool (CALLBACKFUNC ServiceFunc)(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebController> me);
+			typedef Bool (CALLBACKFUNC ServiceFunc)(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebController> me);
 		private:
 			typedef struct
 			{
@@ -24,11 +24,11 @@ namespace Net
 			NN<Text::String> svcPath;
 
 		public:
-			WebController(Text::CStringNN svcPath);
+			WebController(Text::CStringNZ svcPath);
 			virtual ~WebController();
 
-			Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
-			void AddService(Text::CStringNN svcPath, Net::WebUtil::RequestMethod reqMeth, ServiceFunc func);
+			Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
+			void AddService(Text::CStringNZ svcPath, Net::WebUtil::RequestMethod reqMeth, ServiceFunc func);
 		};
 	}
 }

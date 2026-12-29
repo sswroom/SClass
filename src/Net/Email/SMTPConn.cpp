@@ -106,7 +106,7 @@ UInt32 Net::Email::SMTPConn::WaitForResult(OptOut<UnsafeArrayOpt<UTF8Char>> msgR
 		return 0;
 }
 
-Net::Email::SMTPConn::SMTPConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, ConnType connType, Optional<IO::Writer> logWriter, Data::Duration timeout)
+Net::Email::SMTPConn::SMTPConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, ConnType connType, Optional<IO::Writer> logWriter, Data::Duration timeout)
 {
 	this->threadStarted = false;
 	this->threadRunning = false;
@@ -135,14 +135,16 @@ Net::Email::SMTPConn::SMTPConn(NN<Net::TCPClientFactory> clif, Optional<Net::SSL
 		UIntOS buffSize;
 		this->cli = clif->Create(host, port, timeout);
 		this->cli->SetTimeout(2000);
-		buffSize = this->cli->Read(BYTEARR(buff));
-		if (this->logWriter.SetTo(lwriter)) lwriter->Write(Text::CStringNN(buff, buffSize));
+		buffSize = this->cli->Read(Data::ByteArray(buff, sizeof(buff) - 1));
+		buff[buffSize] = 0;
+		if (this->logWriter.SetTo(lwriter)) lwriter->Write(Text::CStringZ(buff, buffSize));
 		if (buffSize > 2 && Text::StrStartsWithC(buff, buffSize, UTF8STRC("220 ")) && buff[buffSize - 2] == '\r' && buff[buffSize - 1] == '\n')
 		{
 			if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTR("STARTTLS"));
 			this->cli->Write(Data::ByteArrayR((const UInt8*)"STARTTLS\r\n", 10));
-			buffSize = this->cli->Read(BYTEARR(buff));
-			if (this->logWriter.SetTo(lwriter)) lwriter->Write(Text::CStringNN(buff, buffSize));
+			buffSize = this->cli->Read(Data::ByteArray(buff, sizeof(buff) - 1));
+			buff[buffSize] = 0;
+			if (this->logWriter.SetTo(lwriter)) lwriter->Write(Text::CStringZ(buff, buffSize));
 			if (buffSize > 0 && Text::StrStartsWithC(buff, buffSize, UTF8STRC("220 ")) && buff[buffSize - 2] == '\r' && buff[buffSize - 1] == '\n')
 			{
 				if (this->logWriter.SetTo(lwriter)) lwriter->WriteLine(CSTR("SSL Handshake begin"));

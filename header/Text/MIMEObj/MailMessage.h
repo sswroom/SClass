@@ -34,7 +34,7 @@ namespace Text
 			MailMessage();
 			virtual ~MailMessage();
 
-			virtual Text::CStringNN GetClassName() const;
+			virtual Text::CStringZ GetClassName() const;
 			virtual NN<MIMEObject> Clone() const;
 
 			Bool GetDate(Data::DateTime *dt) const;

@@ -121,7 +121,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	UInt64 memSize;
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	UIntOS i;
 	UIntOS j;
 	UIntOS k;
@@ -1079,7 +1079,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 //-------------------------------------------------------------------------------
 	{
 		IO::SensorManager sensorMgr;
-		Text::CStringNN cstr;
+		Text::CStringZ cstr;
 		NN<IO::Sensor> sensor;
 		console->WriteLine();
 		writer->WriteLine();

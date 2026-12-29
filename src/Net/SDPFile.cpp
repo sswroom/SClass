@@ -466,7 +466,7 @@ Bool Net::SDPFile::BuildBuff()
 			k++;
 		}
 
-		Text::CStringNN ctrlURL;
+		Text::CStringZ ctrlURL;
 		if (media->GetSDPControlURL(OPTSTR_CSTR(this->reqUserAgent)).SetTo(ctrlURL) && ctrlURL.leng > 0)
 		{
 			sb.ClearStr();

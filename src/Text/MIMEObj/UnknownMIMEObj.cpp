@@ -4,7 +4,7 @@
 #include "Text/MIMEObj/MIMEMessage.h"
 #include "Text/MIMEObj/UnknownMIMEObj.h"
 
-Text::MIMEObj::UnknownMIMEObj::UnknownMIMEObj(UnsafeArray<UInt8> dataBuff, UIntOS buffSize, Text::CStringNN contentType) : Text::MIMEObject(contentType)
+Text::MIMEObj::UnknownMIMEObj::UnknownMIMEObj(UnsafeArray<UInt8> dataBuff, UIntOS buffSize, Text::CStringNZ contentType) : Text::MIMEObject(contentType)
 {
 	this->buffSize = buffSize;
 	this->dataBuff = MemAllocArr(UInt8, buffSize);
@@ -45,12 +45,12 @@ Text::MIMEObj::UnknownMIMEObj::~UnknownMIMEObj()
 	this->contType->Release();
 }
 
-Text::CStringNN Text::MIMEObj::UnknownMIMEObj::GetClassName() const
+Text::CStringZ Text::MIMEObj::UnknownMIMEObj::GetClassName() const
 {
 	return CSTR("UnknownMIMEObj");
 }
 
-Text::CStringNN Text::MIMEObj::UnknownMIMEObj::GetContentType() const
+Text::CStringZ Text::MIMEObj::UnknownMIMEObj::GetContentType() const
 {
 	return this->contType->ToCString();
 }

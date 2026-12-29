@@ -10,11 +10,11 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	IO::ConsoleWriter console;
 	Text::StringBuilderUTF8 sb;
 /*	Text::CString encPwd = CSTR("test");
-	Text::CStringNN userName = CSTR("testing");
-	Text::CStringNN password = CSTR("testing");*/
-	Text::CStringNN encPwd = CSTR("eRFLDev");
-	Text::CStringNN userName = CSTR("Ukq08EI1PQF47DbDfkhYfjF5fCtehqFQwC/rYU+/T57yvkLhuVf49BwHjLK2AzYr");
-	Text::CStringNN password = CSTR("VN1iRYekV9DqHzJ/yIcXWslczjhI98SYkXpw58FmBsMWour1vYSWf++Sx7AD26Br");
+	Text::CStringZ userName = CSTR("testing");
+	Text::CStringZ password = CSTR("testing");*/
+	Text::CStringZ encPwd = CSTR("eRFLDev");
+	Text::CStringZ userName = CSTR("Ukq08EI1PQF47DbDfkhYfjF5fCtehqFQwC/rYU+/T57yvkLhuVf49BwHjLK2AzYr");
+	Text::CStringZ password = CSTR("VN1iRYekV9DqHzJ/yIcXWslczjhI98SYkXpw58FmBsMWour1vYSWf++Sx7AD26Br");
 	UInt8 decBuff[256];
 	UIntOS decSize;
 	Crypto::Encrypt::JasyptEncryptor enc(Crypto::Encrypt::JasyptEncryptor::KA_PBEWITHHMACSHA512, Crypto::Encrypt::JasyptEncryptor::CA_AES256, encPwd.ToByteArray());

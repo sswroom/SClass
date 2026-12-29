@@ -764,7 +764,7 @@ Int32 TestPage48()
 				i++;
 			}
 			DB::TextDB newDB(CSTR("Temp"));
-			Text::CStringNN cols[4] = {CSTR("顧客ID"), CSTR("住宿者姓名"), CSTR("住宿天數（爆發前）"), CSTR("住宿天數（爆發後）")};
+			Text::CStringNZ cols[4] = {CSTR("顧客ID"), CSTR("住宿者姓名"), CSTR("住宿天數（爆發前）"), CSTR("住宿天數（爆發後）")};
 			newDB.AddTable(CSTR("Temp"), cols, 4);
 			Text::CString vals[4];
 			i = 0;
@@ -1091,7 +1091,7 @@ void FreeDataSet(NN<Data::ArrayListArr<UnsafeArray<Double>>> historyData)
 	historyData->Clear();
 }
 
-void PredictAll(NN<Data::ML::MLModel> model, NN<Data::ArrayListArr<UnsafeArray<Double>>> xTest, NN<Data::ArrayListArr<Double>> yTest, UIntOS historySteps, Text::CStringNN imgFileName)
+void PredictAll(NN<Data::ML::MLModel> model, NN<Data::ArrayListArr<UnsafeArray<Double>>> xTest, NN<Data::ArrayListArr<Double>> yTest, UIntOS historySteps, Text::CStringNZ imgFileName)
 {
 	UnsafeArray<UnsafeArray<Double>> dataArr = MemAllocArr(UnsafeArray<Double>, historySteps);
 	UnsafeArray<UnsafeArray<Double>> xTmp = xTest->GetItemNoCheck(0);

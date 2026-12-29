@@ -34,7 +34,7 @@ namespace IO
 			static void __stdcall ReadThread(NN<Sync::Thread> thread);
 			Bool SendCmd(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen);
 
-			Optional<IO::BTScanLog::ScanRecord5> DeviceGetByStr(Text::CStringNN s);
+			Optional<IO::BTScanLog::ScanRecord5> DeviceGetByStr(Text::CStringNZ s);
 			static void DeviceFree(NN<IO::BTScanLog::ScanRecord5> dev);
 		public:
 			BluetoothCtlProgCtrl();

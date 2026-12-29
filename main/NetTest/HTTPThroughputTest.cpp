@@ -17,7 +17,7 @@
 #define METHOD Net::WebUtil::RequestMethod::HTTP_GET
 #define POSTSIZE 1048576
 
-Text::CStringNN paramUrl;
+Text::CStringZ paramUrl;
 UIntOS threadCnt;
 UIntOS paramConnCnt;
 Bool kaConn;
@@ -50,7 +50,7 @@ UInt32 __stdcall ProcessThread(AnyType userObj)
 	NN<ThreadStatus> status = userObj.GetNN<ThreadStatus>();
 	NN<Net::HTTPClient> cli;
 //	UInt8 buff[2048];
-	Text::CStringNN url;
+	Text::CStringZ url;
 	Double timeDNS;
 	Double timeConn;
 	Double timeReq;

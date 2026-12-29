@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/SAMLSSOResponse.h"
 
-Net::SAMLSSOResponse::SAMLSSOResponse(ResponseError error, Text::CStringNN errorMessage)
+Net::SAMLSSOResponse::SAMLSSOResponse(ResponseError error, Text::CStringNZ errorMessage)
 {
 	this->error = error;
 	this->errorMessage = Text::String::New(errorMessage);
@@ -38,7 +38,7 @@ Net::SAMLSSOResponse::~SAMLSSOResponse()
 	this->group.FreeAll();
 }
 
-Text::CStringNN Net::SAMLSSOResponse::ResponseErrorGetName(Net::SAMLSSOResponse::ResponseError val)
+Text::CStringZ Net::SAMLSSOResponse::ResponseErrorGetName(Net::SAMLSSOResponse::ResponseError val)
 {
 	switch (val)
 	{

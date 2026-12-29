@@ -46,15 +46,15 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	IO::ConsoleWriter console;
 	UIntOS cmdCnt;
 	UnsafeArray<UnsafeArray<UTF8Char>> cmdLines = progCtrl->GetCommandLines(progCtrl, cmdCnt);
-	Text::CStringNN cmd;
-	Text::CStringNN param;
+	Text::CStringZ cmd;
+	Text::CStringZ param;
 	UInt16 port = 4444;
 	Text::CString url = nullptr;
 	Text::CString mobile = nullptr;
 	IO::SeleniumIDERunner::BrowserType browser = IO::SeleniumIDERunner::BrowserType::Chrome;
-	Text::CStringNN logPath = CSTR("log");
+	Text::CStringZ logPath = CSTR("log");
 	Text::CString sideFile = nullptr;
-	Text::CStringNN s;
+	Text::CStringZ s;
 	UIntOS retryCnt = 3;
 	IO::SeleniumIDERunner::RunOptions options;
 	Bool noPause = false;
@@ -64,7 +64,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	i = 1;
 	while (i < cmdCnt)
 	{
-		cmd = Text::CStringNN::FromPtr(cmdLines[i]);
+		cmd = Text::CStringZ::FromPtr(cmdLines[i]);
 		if (cmd.StartsWith(CSTR("--")))
 		{
 			if (i + 1 >= cmdCnt)
@@ -75,7 +75,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				break;
 			}
 			i++;
-			param = Text::CStringNN::FromPtr(cmdLines[i]);
+			param = Text::CStringZ::FromPtr(cmdLines[i]);
 			if (cmd.Equals(CSTR("--port")))
 			{
 				if (!param.ToUInt16(port))
@@ -282,7 +282,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				}
 				else
 				{
-					Text::CStringNN url = Text::String::OrEmpty(side.GetURL())->ToCString();
+					Text::CStringZ url = Text::String::OrEmpty(side.GetURL())->ToCString();
 					NN<Net::WebDriverSession> sess;
 					NN<IO::MemoryStream> screenMstm;
 					Text::StringBuilderUTF8 sb;

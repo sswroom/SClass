@@ -86,7 +86,7 @@ Int32 Net::FTPConn::WaitForResult()
 		return 0;
 }
 
-Net::FTPConn::FTPConn(Text::CStringNN host, UInt16 port, NN<Net::TCPClientFactory> clif, UInt32 codePage, Data::Duration timeout)
+Net::FTPConn::FTPConn(Text::CStringZ host, UInt16 port, NN<Net::TCPClientFactory> clif, UInt32 codePage, Data::Duration timeout)
 {
 	this->cli = clif->Create(host, port, timeout);
 	this->codePage = codePage;

@@ -13,7 +13,7 @@ Net::WebServer::WebControllerHandler::~WebControllerHandler()
 	}
 }
 
-Bool Net::WebServer::WebControllerHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::WebControllerHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	UIntOS i = 0;
 	UIntOS j = this->ctrlList.GetCount();
@@ -38,7 +38,7 @@ Net::WebServer::WebControllerHandler::WebControllerHandler() : HTTPDirectoryHand
 {
 }
 
-Net::WebServer::WebControllerHandler::WebControllerHandler(Text::CStringNN rootDir) : HTTPDirectoryHandler(rootDir, false, 0, false)
+Net::WebServer::WebControllerHandler::WebControllerHandler(Text::CStringNZ rootDir) : HTTPDirectoryHandler(rootDir, false, 0, false)
 {
 }
 

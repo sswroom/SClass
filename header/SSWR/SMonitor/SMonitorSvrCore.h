@@ -87,7 +87,7 @@ namespace SSWR
 			virtual void DataParsed(NN<IO::Stream> stm, AnyType stmObj, Int32 cmdType, Int32 seqId, UnsafeArray<const UInt8> cmd, UIntOS cmdSize);
 			virtual void DataSkipped(NN<IO::Stream> stm, AnyType stmObj, UnsafeArray<const UInt8> buff, UIntOS buffSize);
 
-			void NewNotify(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Data::Timestamp ts, UInt8 type, UInt32 procId, Text::CStringNN progName);
+			void NewNotify(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Data::Timestamp ts, UInt8 type, UInt32 procId, Text::CStringNZ progName);
 
 			void TCPSendLoginReply(NN<IO::Stream> stm, Int64 cliTime, Int64 svrTime, UInt8 status);
 			void TCPSendKAReply(NN<IO::Stream> stm, Int64 cliTime, Int64 svrTime);
@@ -116,7 +116,7 @@ namespace SSWR
 
 			Optional<DeviceInfo> DevGet(Int64 cliId);
 			Optional<DeviceInfo> DevGetOrAdd(Int64 cliId);
-			Optional<DeviceInfo> DevAdd(Int64 cliId, Text::CStringNN cpuName, Text::CStringNN platformName);
+			Optional<DeviceInfo> DevAdd(Int64 cliId, Text::CStringNZ cpuName, Text::CStringNZ platformName);
 			Bool DeviceRecvReading(NN<DeviceInfo> dev, Int64 cliTime, UIntOS nDigitals, UIntOS nReading, UIntOS nOutput, UInt32 digitalVals, ReadingInfo *readings, Int32 profileId, UInt32 cliIP, UInt16 port);
 			Bool DeviceKARecv(NN<DeviceInfo> dev, Int64 kaTime);
 			Bool DeviceSetName(Int64 cliId, NN<Text::String> devName);

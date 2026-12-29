@@ -14,11 +14,11 @@ namespace SSWR
 			virtual ~ServerMonitorAlerter() {};
 
 			virtual Bool HasError() const = 0;
-			virtual Bool Send(Text::CStringNN serverName) = 0;
+			virtual Bool Send(Text::CStringNZ serverName) = 0;
 			virtual Bool BuildSetting(NN<Text::StringBuilderUTF8> setting) = 0;
 			virtual Bool BuildTarget(NN<Text::StringBuilderUTF8> target) = 0;
 
-			static Optional<ServerMonitorAlerter> CreateAlerter(AlertType alertType, Text::CStringNN setting, Text::CStringNN target, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log);
+			static Optional<ServerMonitorAlerter> CreateAlerter(AlertType alertType, Text::CStringNZ setting, Text::CStringNZ target, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log);
 		};
 	}
 }

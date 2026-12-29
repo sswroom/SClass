@@ -217,7 +217,7 @@ namespace Net
 		void MDNSAdd(NN<Net::DNSClient::RequestAnswer> ans);
 	public:
 		EthernetAnalyzer(Optional<IO::Writer> errWriter, AnalyzeType ctype, NN<Text::String> name);
-		EthernetAnalyzer(Optional<IO::Writer> errWriter, AnalyzeType ctype, Text::CStringNN name);
+		EthernetAnalyzer(Optional<IO::Writer> errWriter, AnalyzeType ctype, Text::CStringNZ name);
 		virtual ~EthernetAnalyzer();
 
 		virtual IO::ParserType GetParserType() const;
@@ -234,13 +234,13 @@ namespace Net
 		UIntOS DNSCliGetCount();
 		UIntOS DNSReqv4GetList(NN<Data::ArrayListNN<Text::String>> reqList); //no need release
 		UIntOS DNSReqv4GetCount();
-		Bool DNSReqv4GetInfo(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
+		Bool DNSReqv4GetInfo(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
 		UIntOS DNSReqv6GetList(NN<Data::ArrayListNN<Text::String>> reqList); //no need release
 		UIntOS DNSReqv6GetCount();
-		Bool DNSReqv6GetInfo(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
+		Bool DNSReqv6GetInfo(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
 		UIntOS DNSReqOthGetList(NN<Data::ArrayListNN<Text::String>> reqList); //no need release
 		UIntOS DNSReqOthGetCount();
-		Bool DNSReqOthGetInfo(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
+		Bool DNSReqOthGetInfo(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
 		UIntOS DNSTargetGetList(NN<Data::ArrayListNN<DNSTargetInfo>> targetList); //no need release
 		UIntOS DNSTargetGetCount();
 		Optional<Text::String> DNSTargetGetName(UInt32 ip) const;

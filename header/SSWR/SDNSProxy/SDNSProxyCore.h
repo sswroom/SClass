@@ -53,7 +53,7 @@ namespace SSWR
 			UIntOS lastCnt;
 			UIntOS currCnt;
 
-			static void __stdcall OnDNSRequest(AnyType userObj, Text::CStringNN reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId, Double timeUsed);
+			static void __stdcall OnDNSRequest(AnyType userObj, Text::CStringZ reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId, Double timeUsed);
 
 		public:
 			SDNSProxyCore(NN<IO::ConfigFile> cfg, NN<IO::Writer> console);

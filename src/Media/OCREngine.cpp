@@ -28,7 +28,7 @@ Media::OCREngine::OCREngine(Language lang)
 	this->clsData->api.Init(0, (const Char*)this->lang->v.Ptr());
 }
 
-Media::OCREngine::OCREngine(Text::CStringNN lang)
+Media::OCREngine::OCREngine(Text::CStringNZ lang)
 {
 	this->hdlr = 0;
 	this->hdlrObj = 0;
@@ -50,11 +50,11 @@ Media::OCREngine::~OCREngine()
 	this->lang->Release();
 }
 
-void Media::OCREngine::ChangeLanguage(Text::CStringNN lang)
+void Media::OCREngine::ChangeLanguage(Text::CStringNZ lang)
 {
 	this->lang->Release();
 	this->lang = Text::String::New(lang);
-	this->clsData->api.Init(0, (const Char*)lang.v.Ptr());
+	this->clsData->api.Init(0, (const Char*)this->lang->v.Ptr());
 	if (this->clsData->currImg)
 	{
 		this->clsData->api.SetImage(this->clsData->currImg);

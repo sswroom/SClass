@@ -20,7 +20,7 @@ void Map::TileMapGenerator::InitMapView(NN<Map::MapView> view, Int32 x, Int32 y,
 	view->SetCenterXY(Math::Coord2DDbl((x + 0.5) * this->imgSize * scale / 2000 / 283464, (y + 0.5) * this->imgSize * scale / 2000 / 283464));
 }
 
-UnsafeArray<UTF8Char> Map::TileMapGenerator::GenFileName(UnsafeArray<UTF8Char> sbuff, Int32 x, Int32 y, UInt32 scale, Text::CStringNN ext)
+UnsafeArray<UTF8Char> Map::TileMapGenerator::GenFileName(UnsafeArray<UTF8Char> sbuff, Int32 x, Int32 y, UInt32 scale, Text::CStringNZ ext)
 {
 	UnsafeArray<UTF8Char> sptr;
 	sptr = this->tileDir->ConcatTo(sbuff);
@@ -128,7 +128,7 @@ Bool Map::TileMapGenerator::GenerateDBFile(Int32 x, Int32 y, UInt32 scale, NN<Ma
 	}
 }
 
-Map::TileMapGenerator::TileMapGenerator(NN<Map::MapConfig2TGen> mcfg, NN<Media::DrawEngine> geng, Text::CStringNN tileDir, UIntOS osSize)
+Map::TileMapGenerator::TileMapGenerator(NN<Map::MapConfig2TGen> mcfg, NN<Media::DrawEngine> geng, Text::CStringNZ tileDir, UIntOS osSize)
 {
 	this->imgSize = 512;
 	this->geng = geng;

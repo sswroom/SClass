@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/SAMLLogoutResponse.h"
 
-Net::SAMLLogoutResponse::SAMLLogoutResponse(ProcessError error, Text::CStringNN errorMessage)
+Net::SAMLLogoutResponse::SAMLLogoutResponse(ProcessError error, Text::CStringNZ errorMessage)
 {
 	this->error = error;
 	this->errorMessage = Text::String::New(errorMessage);
@@ -15,7 +15,7 @@ Net::SAMLLogoutResponse::~SAMLLogoutResponse()
 	OPTSTR_DEL(this->rawResponse);
 }
 
-Text::CStringNN Net::SAMLLogoutResponse::ProcessErrorGetName(ProcessError val)
+Text::CStringZ Net::SAMLLogoutResponse::ProcessErrorGetName(ProcessError val)
 {
 	switch (val)
 	{

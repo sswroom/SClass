@@ -5,7 +5,7 @@
 #include "Text/XML.h"
 #include "Text/XMLReader.h"
 
-Bool __stdcall Net::WebServer::SAMLService::GetLoginFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Net::WebServer::SAMLService::GetLoginFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<SAMLService> me = NN<SAMLService>::ConvertFrom(svcHdlr);
 	if (!me->hdlr->DoLoginGet(req, resp))
@@ -15,7 +15,7 @@ Bool __stdcall Net::WebServer::SAMLService::GetLoginFunc(NN<Net::WebServer::WebR
 	return true;
 }
 
-Bool __stdcall Net::WebServer::SAMLService::GetLogoutFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Net::WebServer::SAMLService::GetLogoutFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<SAMLService> me = NN<SAMLService>::ConvertFrom(svcHdlr);
 	Text::CString nameID = nullptr;
@@ -36,7 +36,7 @@ Bool __stdcall Net::WebServer::SAMLService::GetLogoutFunc(NN<Net::WebServer::Web
 	return true;
 }
 
-Bool __stdcall Net::WebServer::SAMLService::PostSSOFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Net::WebServer::SAMLService::PostSSOFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<SAMLService> me = NN<SAMLService>::ConvertFrom(svcHdlr);
 	NN<Net::SAMLSSOResponse> res = me->hdlr->DoSSOPost(req, resp);
@@ -111,7 +111,7 @@ Bool __stdcall Net::WebServer::SAMLService::PostSSOFunc(NN<Net::WebServer::WebRe
 	return true;
 }
 
-Bool __stdcall Net::WebServer::SAMLService::GetMetadataFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall Net::WebServer::SAMLService::GetMetadataFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<SAMLService> me = NN<SAMLService>::ConvertFrom(svcHdlr);
 	if (!me->hdlr->DoMetadataGet(req, resp))

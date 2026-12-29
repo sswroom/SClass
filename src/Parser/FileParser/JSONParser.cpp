@@ -58,7 +58,7 @@ IO::ParserType Parser::FileParser::JSONParser::GetParserType()
 
 Optional<IO::ParsedObject> Parser::FileParser::JSONParser::ParseFileHdr(NN<IO::StreamData> fd, Optional<IO::PackageFile> pkgFile, IO::ParserType targetType, Data::ByteArrayR hdr)
 {
-	Text::CStringNN fileName = fd->GetShortName().OrEmpty();
+	Text::CStringZ fileName = fd->GetShortName().OrEmpty();
 	UIntOS fileType = 0;
 	if (fileName.EndsWithICase(UTF8STRC(".geojson")) || fileName.EndsWithICase(UTF8STRC(".json")))
 	{
@@ -108,7 +108,7 @@ Optional<IO::ParsedObject> Parser::FileParser::JSONParser::ParseFileHdr(NN<IO::S
 	return pobj;
 }
 
-Optional<IO::ParsedObject> Parser::FileParser::JSONParser::ParseGeoJSON(NN<Text::JSONBase> fileJSON, NN<Text::String> sourceName, Text::CStringNN layerName, IO::ParserType targetType, Optional<IO::PackageFile> pkgFile, Optional<Parser::ParserList> parsers)
+Optional<IO::ParsedObject> Parser::FileParser::JSONParser::ParseGeoJSON(NN<Text::JSONBase> fileJSON, NN<Text::String> sourceName, Text::CStringNZ layerName, IO::ParserType targetType, Optional<IO::PackageFile> pkgFile, Optional<Parser::ParserList> parsers)
 {
 	UInt32 srid = 0;
 	Optional<IO::ParsedObject> pobj = nullptr;

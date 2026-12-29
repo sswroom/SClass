@@ -148,7 +148,7 @@ UInt32 __stdcall Net::MQTTConn::RecvThread(AnyType userObj)
 	return 0;
 }
 
-void Net::MQTTConn::OnPublishMessage(Text::CStringNN topic, UnsafeArray<const UInt8> message, UIntOS msgSize)
+void Net::MQTTConn::OnPublishMessage(Text::CStringZ topic, UnsafeArray<const UInt8> message, UIntOS msgSize)
 {
 	UIntOS i = this->hdlrList.GetCount();
 	while (i-- > 0)
@@ -536,7 +536,7 @@ UInt64 Net::MQTTConn::GetTotalDownload()
 	return this->totalDownload;
 }
 
-Bool Net::MQTTConn::PublishMessage(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, Text::CString username, Text::CString password, Text::CStringNN topic, Text::CStringNN message, Data::Duration timeout)
+Bool Net::MQTTConn::PublishMessage(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, Text::CString username, Text::CString password, Text::CStringNZ topic, Text::CStringNZ message, Data::Duration timeout)
 {
 	NN<Net::MQTTConn> cli;
 	UTF8Char sbuff[64];

@@ -414,7 +414,7 @@ UInt32 Net::LoRaGWUtil::MACPayloadDetail(NN<Text::StringBuilderUTF8> sb, NN<Data
 	return devAddr;
 }
 
-Bool Net::LoRaGWUtil::LoadCSV(Text::CStringNN fileName, NN<Data::UInt32FastMapNN<LoRaDevInfo>> devMap)
+Bool Net::LoRaGWUtil::LoadCSV(Text::CStringNZ fileName, NN<Data::UInt32FastMapNN<LoRaDevInfo>> devMap)
 {
 	UIntOS devEUICol = INVALID_INDEX;
 	UIntOS nwkSKeyCol = INVALID_INDEX;
@@ -432,7 +432,7 @@ Bool Net::LoRaGWUtil::LoadCSV(Text::CStringNN fileName, NN<Data::UInt32FastMapNN
 	{
 		if (r->GetName(j, sbuff).SetTo(sptr))
 		{
-			Text::CStringNN colName = CSTRZP(sbuff, sptr);
+			Text::CStringZ colName = CSTRZP(sbuff, sptr);
 			if (colName.EqualsICase(UTF8STRC("DevEUI")))
 			{
 				devEUICol = j;
@@ -480,7 +480,7 @@ Bool Net::LoRaGWUtil::LoadCSV(Text::CStringNN fileName, NN<Data::UInt32FastMapNN
 	return true;
 }
 
-Text::CStringNN Net::LoRaGWUtil::MessageTypeGetName(UInt8 msgType)
+Text::CStringZ Net::LoRaGWUtil::MessageTypeGetName(UInt8 msgType)
 {
 	switch (msgType)
 	{

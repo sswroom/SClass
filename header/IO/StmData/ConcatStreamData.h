@@ -32,7 +32,7 @@ namespace IO
 			ConcatStreamData(NN<CONCATDATABASE> cdb, UInt64 dataOffset, UInt64 dataLength);
 		public:
 			ConcatStreamData(NN<Text::String> fileName);
-			ConcatStreamData(Text::CStringNN fileName);
+			ConcatStreamData(Text::CStringNZ fileName);
 			virtual ~ConcatStreamData();
 
 			virtual UIntOS GetRealData(UInt64 offset, UIntOS length, Data::ByteArray buffer);

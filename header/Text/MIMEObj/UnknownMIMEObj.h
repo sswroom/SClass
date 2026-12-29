@@ -14,11 +14,11 @@ namespace Text
 			NN<Text::String> contType;
 
 		public:
-			UnknownMIMEObj(UnsafeArray<UInt8> dataBuff, UIntOS buffSize, Text::CStringNN contentType);
+			UnknownMIMEObj(UnsafeArray<UInt8> dataBuff, UIntOS buffSize, Text::CStringNZ contentType);
 			virtual ~UnknownMIMEObj();
 
-			virtual Text::CStringNN GetClassName() const;
-			virtual Text::CStringNN GetContentType() const;
+			virtual Text::CStringZ GetClassName() const;
+			virtual Text::CStringZ GetContentType() const;
 			virtual UIntOS WriteStream(NN<IO::Stream> stm) const;
 			virtual NN<MIMEObject> Clone() const;
 

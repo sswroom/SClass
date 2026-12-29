@@ -5,7 +5,7 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN fileName = CSTR("/home/sswroom/Progs/Temp/FileTest/grid_960x640.heic");
+	Text::CStringZ fileName = CSTR("/home/sswroom/Progs/Temp/FileTest/grid_960x640.heic");
 //	Text::CString outName = CSTR("/home/sswroom/Progs/Temp/FileTest/1.enc.webp");
 	Parser::FileParser::HEIFParser parser;
 	NN<IO::ParsedObject> pobj;

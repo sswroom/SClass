@@ -13,7 +13,7 @@ Optional<Text::String> Net::WebServer::HTTPForwardHandler::GetNextURL(NN<Net::We
 	return this->forwardAddrs.GetItem(i);
 }
 
-Net::WebServer::HTTPForwardHandler::HTTPForwardHandler(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN forwardURL, ForwardType fwdType)
+Net::WebServer::HTTPForwardHandler::HTTPForwardHandler(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ forwardURL, ForwardType fwdType)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -34,7 +34,7 @@ Net::WebServer::HTTPForwardHandler::~HTTPForwardHandler()
 	OPTSTR_DEL(this->forceHost);
 }
 
-Bool Net::WebServer::HTTPForwardHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::HTTPForwardHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	NN<IO::LogTool> log;
 	UInt8 buff[2048];
@@ -324,7 +324,7 @@ Bool Net::WebServer::HTTPForwardHandler::ProcessRequest(NN<Net::WebServer::WebRe
 	return true;
 }
 
-void Net::WebServer::HTTPForwardHandler::AddForwardURL(Text::CStringNN url)
+void Net::WebServer::HTTPForwardHandler::AddForwardURL(Text::CStringNZ url)
 {
 	Sync::MutexUsage mutUsage(this->mut);
 	this->forwardAddrs.Add(Text::String::New(url));
@@ -335,7 +335,7 @@ void Net::WebServer::HTTPForwardHandler::AddInjectHeader(NN<Text::String> header
 	this->injHeaders.Add(header->Clone());
 }
 
-void Net::WebServer::HTTPForwardHandler::AddInjectHeader(Text::CStringNN header)
+void Net::WebServer::HTTPForwardHandler::AddInjectHeader(Text::CStringNZ header)
 {
 	this->injHeaders.Add(Text::String::New(header));
 }
@@ -346,7 +346,7 @@ void Net::WebServer::HTTPForwardHandler::SetLog(Optional<IO::LogTool> log, Bool 
 	this->log = log;
 }
 
-void Net::WebServer::HTTPForwardHandler::SetForceHost(Text::CStringNN forceHost)
+void Net::WebServer::HTTPForwardHandler::SetForceHost(Text::CStringNZ forceHost)
 {
 	OPTSTR_DEL(this->forceHost);
 	if (forceHost.leng > 0)

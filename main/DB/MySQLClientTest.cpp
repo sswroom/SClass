@@ -436,10 +436,10 @@ void TestBinaryRead(NN<DB::DBTool> db)
 
 void TempTest(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::Writer> console)
 {
-	Text::CStringNN mysqlServer;
-	Text::CStringNN mysqlDB;
-	Text::CStringNN mysqlUID;
-	Text::CStringNN mysqlPWD;
+	Text::CStringZ mysqlServer;
+	Text::CStringZ mysqlDB;
+	Text::CStringZ mysqlUID;
+	Text::CStringZ mysqlPWD;
 	NN<DB::DBTool> db;
 	IO::LogTool log;
 	mysqlServer = CSTR("192.168.0.15");
@@ -468,10 +468,10 @@ void TempTest(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<I
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN mysqlServer;
-	Text::CStringNN mysqlDB;
-	Text::CStringNN mysqlUID;
-	Text::CStringNN mysqlPWD;
+	Text::CStringZ mysqlServer;
+	Text::CStringZ mysqlDB;
+	Text::CStringZ mysqlUID;
+	Text::CStringZ mysqlPWD;
 	mysqlServer = CSTR("192.168.0.15");
 	mysqlDB = CSTR("organism");
 	mysqlUID = CSTR("organ");

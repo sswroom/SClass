@@ -121,7 +121,7 @@ void __stdcall IO::ProgCtrl::BluetoothCtlProgCtrl::ReadThread(NN<Sync::Thread> t
 					{
 						//[NEW] Device 51:87:A3:4B:EA:4E Sabbat E16
 						sarr[0].v[30] = 0;
-						if (me->DeviceGetByStr(Text::CStringNN(&sarr[0].v[13], 30 - 13)).SetTo(dev))
+						if (me->DeviceGetByStr(Text::CStringNZ(&sarr[0].v[13], 30 - 13)).SetTo(dev))
 						{
 							OPTSTR_DEL(dev->name);
 							dev->name = Text::String::New(&sarr[0].v[31], sarr[0].leng - 31);
@@ -154,7 +154,7 @@ void __stdcall IO::ProgCtrl::BluetoothCtlProgCtrl::ReadThread(NN<Sync::Thread> t
 					else if (Text::StrStartsWithC(sarr[0].v, sarr[0].leng, UTF8STRC("[CHG] Device ")))
 					{
 						sarr[0].v[30] = 0;
-						if (me->DeviceGetByStr(Text::CStringNN(&sarr[0].v[13], 30 - 13)).SetTo(dev))
+						if (me->DeviceGetByStr(Text::CStringNZ(&sarr[0].v[13], 30 - 13)).SetTo(dev))
 						{
 							dev->inRange = true;
 							dev->lastSeenTime = Data::DateTimeUtil::GetCurrTimeMillis();
@@ -306,7 +306,7 @@ void __stdcall IO::ProgCtrl::BluetoothCtlProgCtrl::ReadThread(NN<Sync::Thread> t
 					{
 						//[DEL] Device ED:8E:0E:77:6D:15 RAPOO BT4.0 MS
 						sarr[0].v[30] = 0;
-						if (me->DeviceGetByStr(Text::CStringNN(&sarr[0].v[13], 30 - 13)).SetTo(dev))
+						if (me->DeviceGetByStr(Text::CStringNZ(&sarr[0].v[13], 30 - 13)).SetTo(dev))
 						{
 							dev->inRange = false;
 							if (me->recHdlr) me->recHdlr(dev, UT_OTHER, me->recHdlrObj);
@@ -401,7 +401,7 @@ Bool IO::ProgCtrl::BluetoothCtlProgCtrl::SendCmd(UnsafeArray<const UTF8Char> cmd
 	return false;
 }
 
-Optional<IO::BTScanLog::ScanRecord5> IO::ProgCtrl::BluetoothCtlProgCtrl::DeviceGetByStr(Text::CStringNN s)
+Optional<IO::BTScanLog::ScanRecord5> IO::ProgCtrl::BluetoothCtlProgCtrl::DeviceGetByStr(Text::CStringNZ s)
 {
 	UTF8Char sbuff[18];
 	UnsafeArray<UTF8Char> sarr[7];

@@ -24,7 +24,7 @@ namespace Map
 		Data::ArrayListNN<SearchLayer> layers[REVGEO_MAXID];
 
 	public:
-		RevGeoCfg(Text::CStringNN fileName, Map::MapSearchManager *mapSrchMgr);
+		RevGeoCfg(Text::CStringNZ fileName, Map::MapSearchManager *mapSrchMgr);
 		~RevGeoCfg();
 
 		UnsafeArrayOpt<UTF8Char> GetStreetName(UnsafeArray<UTF8Char> buff, UIntOS buffSize, Math::Coord2DDbl pos);

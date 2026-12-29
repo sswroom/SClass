@@ -68,7 +68,7 @@ private:
 				}
 				sb.AppendC(UTF8STRC("Bytes/s"));
 				Sync::MutexUsage mutUsage(me->mut);
-				Text::CStringNN nns;
+				Text::CStringZ nns;
 				if (me->fileName.SetTo(nns) && nns.leng > 0)
 				{
 					sb.AppendC(UTF8STRC(" ("));
@@ -113,7 +113,7 @@ public:
 		this->fileName = nullptr;
 	}
 
-	virtual void ProgressStart(Text::CStringNN name, UInt64 count)
+	virtual void ProgressStart(Text::CStringZ name, UInt64 count)
 	{
 		UIntOS i;
 		Sync::MutexUsage mutUsage(this->mut);
@@ -139,7 +139,7 @@ public:
 	}
 };
 
-Bool VerifyMD5(Text::CStringNN fileName, Bool flagCont, Bool flagVerbose, Optional<IO::ProgressHandler> progress)
+Bool VerifyMD5(Text::CStringNZ fileName, Bool flagCont, Bool flagVerbose, Optional<IO::ProgressHandler> progress)
 {
 	if (fileName.EndsWithICase(UTF8STRC(".MD5")))
 	{
@@ -230,7 +230,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			}
 			else if (md5File.v.IsNull())
 			{
-				md5File = Text::CStringNN::FromPtr(cmdLines[j]);
+				md5File = Text::CStringZ::FromPtr(cmdLines[j]);
 				showHelp = false;
 			}
 			else
@@ -238,7 +238,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 				foundFiles = true;
 				sptr = Text::StrConcat(sbuff, cmdLines[j]);
 				i = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
-				Text::CStringNN cstr = CSTRZP(sbuff, sptr).Substring(i + 1);
+				Text::CStringNZ cstr = CSTRZP(sbuff, sptr).Substring(i + 1);
 				if (cstr.IndexOf('*') != INVALID_INDEX || cstr.IndexOf('?') != INVALID_INDEX)
 				{
 					if (IO::Path::FindFile(CSTRZP(sbuff, sptr)).SetTo(sess))

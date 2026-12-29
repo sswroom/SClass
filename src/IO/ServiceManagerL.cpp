@@ -20,7 +20,7 @@ IO::ServiceManager::~ServiceManager()
 
 }
 
-Bool IO::ServiceManager::ServiceCreate(Text::CStringNN svcName, Text::CString svcDesc, Text::CStringNN cmdLine, IO::ServiceInfo::ServiceState stype)
+Bool IO::ServiceManager::ServiceCreate(Text::CStringZ svcName, Text::CString svcDesc, Text::CStringZ cmdLine, IO::ServiceInfo::ServiceState stype)
 {
 	if (svcName.leng == 0 || svcName.IndexOf('.') != INVALID_INDEX || cmdLine.leng == 0)
 	{
@@ -44,7 +44,7 @@ Bool IO::ServiceManager::ServiceCreate(Text::CStringNN svcName, Text::CString sv
 		sb.ClearStr();
 		sb.AppendC(UTF8STRC("[Unit]\n"));
 		sb.AppendC(UTF8STRC("Description="));
-		Text::CStringNN nnsvcDesc;
+		Text::CStringZ nnsvcDesc;
 		if (!svcDesc.SetTo(nnsvcDesc) || nnsvcDesc.leng == 0)
 		{
 			sb.Append(svcName);
@@ -69,7 +69,7 @@ Bool IO::ServiceManager::ServiceCreate(Text::CStringNN svcName, Text::CString sv
 	return true;
 }
 
-Bool IO::ServiceManager::ServiceDelete(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceDelete(Text::CStringZ svcName)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbCmd;
@@ -82,7 +82,7 @@ Bool IO::ServiceManager::ServiceDelete(Text::CStringNN svcName)
 		return false;
 	}
 	Text::CString svcFile = nullptr;
-	Text::CStringNN nnsvcFile;
+	Text::CStringZ nnsvcFile;
 	Text::PString lines[2];
 	UIntOS lineCnt;
 	UIntOS valIndex;
@@ -145,12 +145,12 @@ Bool IO::ServiceManager::ServiceDelete(Text::CStringNN svcName)
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceSetDesc(Text::CStringNN svcName, Text::CStringNN svcDesc)
+Bool IO::ServiceManager::ServiceSetDesc(Text::CStringZ svcName, Text::CStringZ svcDesc)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceStart(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceStart(Text::CStringZ svcName)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbCmd;
@@ -168,7 +168,7 @@ Bool IO::ServiceManager::ServiceStart(Text::CStringNN svcName)
 
 }
 
-Bool IO::ServiceManager::ServiceStop(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceStop(Text::CStringZ svcName)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbCmd;
@@ -185,7 +185,7 @@ Bool IO::ServiceManager::ServiceStop(Text::CStringNN svcName)
 	return true;
 }
 
-Bool IO::ServiceManager::ServiceEnable(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceEnable(Text::CStringZ svcName)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbCmd;
@@ -202,7 +202,7 @@ Bool IO::ServiceManager::ServiceEnable(Text::CStringNN svcName)
 	return true;
 }
 
-Bool IO::ServiceManager::ServiceDisable(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceDisable(Text::CStringZ svcName)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbCmd;
@@ -219,7 +219,7 @@ Bool IO::ServiceManager::ServiceDisable(Text::CStringNN svcName)
 	return true;
 }
 
-Bool IO::ServiceManager::ServiceGetDetail(Text::CStringNN svcName, NN<ServiceDetail> svcDetail)
+Bool IO::ServiceManager::ServiceGetDetail(Text::CStringZ svcName, NN<ServiceDetail> svcDetail)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::StringBuilderUTF8 sbCmd;

@@ -16,15 +16,15 @@ namespace Net
 		class Field
 		{
 		private:
-			Text::CStringNN name;
+			Text::CStringZ name;
 			Text::JSONType fieldType;
 			Bool optional;
 			Bool allowNull;
 		public:
-			Field(Text::CStringNN name, Text::JSONType fieldType, Bool optional, Bool allowNull);
+			Field(Text::CStringZ name, Text::JSONType fieldType, Bool optional, Bool allowNull);
 			virtual ~Field();
 
-			Text::CStringNN GetName() const;
+			Text::CStringZ GetName() const;
 			Text::JSONType GetFieldType() const;
 			Bool IsOptional() const;
 			Bool IsAllowNull() const;
@@ -35,7 +35,7 @@ namespace Net
 		private:
 			Optional<JSONResponse> obj;
 		public:
-			ObjectField(Text::CStringNN name, Text::JSONType fieldType, Bool optional, Bool allowNull, Optional<JSONResponse> obj);
+			ObjectField(Text::CStringZ name, Text::JSONType fieldType, Bool optional, Bool allowNull, Optional<JSONResponse> obj);
 			virtual ~ObjectField();
 
 			Optional<JSONResponse> GetValue() const;
@@ -46,7 +46,7 @@ namespace Net
 		private:
 			Text::JSONType arrType;
 		public:
-			ArrayField(Text::CStringNN name, Bool optional, Bool allowNull, Text::JSONType arrType) : Field(name, Text::JSONType::Array, optional, allowNull) {this->arrType = arrType;};
+			ArrayField(Text::CStringZ name, Bool optional, Bool allowNull, Text::JSONType arrType) : Field(name, Text::JSONType::Array, optional, allowNull) {this->arrType = arrType;};
 			virtual ~ArrayField() {};
 
 			Text::JSONType GetArrType() const { return this->arrType; }
@@ -57,7 +57,7 @@ namespace Net
 		private:
 			Data::ArrayListNative<T> vals;
 		public:
-			ArrayNativeField(Text::CStringNN name, Bool optional, Bool allowNull, Text::JSONType arrType) : ArrayField(name, optional, allowNull, arrType) {};
+			ArrayNativeField(Text::CStringZ name, Bool optional, Bool allowNull, Text::JSONType arrType) : ArrayField(name, optional, allowNull, arrType) {};
 			virtual ~ArrayNativeField() {};
 
 			void AddValue(T val) { this->vals.Add(val);}
@@ -69,7 +69,7 @@ namespace Net
 		private:
 			Data::ArrayListNN<T> vals;
 		public:
-			ArrayNNField(Text::CStringNN name, Bool optional, Bool allowNull) : ArrayField(name, optional, allowNull, Text::JSONType::Object) {};
+			ArrayNNField(Text::CStringZ name, Bool optional, Bool allowNull) : ArrayField(name, optional, allowNull, Text::JSONType::Object) {};
 			virtual ~ArrayNNField() { this->vals.DeleteAll(); };
 
 			void AddValue(NN<T> val) { this->vals.Add(val);}
@@ -81,7 +81,7 @@ namespace Net
 		private:
 			Data::ArrayListStringNN vals;
 		public:
-			ArrayStrField(Text::CStringNN name, Bool optional, Bool allowNull) : ArrayField(name, optional, allowNull, Text::JSONType::String) {};
+			ArrayStrField(Text::CStringZ name, Bool optional, Bool allowNull) : ArrayField(name, optional, allowNull, Text::JSONType::String) {};
 			virtual ~ArrayStrField() { this->vals.FreeAll(); };
 
 			void AddValue(NN<Text::String> val) { this->vals.Add(val);}
@@ -93,19 +93,19 @@ namespace Net
 		Bool allowAll;
 		NN<Text::JSONBase> json;
 		Data::FastStringMapNN<Field> fieldMap;
-		Text::CStringNN clsName;
+		Text::CStringZ clsName;
 
 		void FindMissingFields();
 		void AppendFuncName(NN<Text::StringBuilderUTF8> sb, Bool boolFunc, NN<Text::String> fieldName);
-		void AddField(Text::CStringNN name, Text::JSONType fieldType, Bool optional, Bool allowNull);
-		void AddFieldArrDbl(Text::CStringNN name, Bool optional, Bool allowNull);
-		void AddFieldArrStr(Text::CStringNN name, Bool optional, Bool allowNull);
+		void AddField(Text::CStringZ name, Text::JSONType fieldType, Bool optional, Bool allowNull);
+		void AddFieldArrDbl(Text::CStringZ name, Bool optional, Bool allowNull);
+		void AddFieldArrStr(Text::CStringZ name, Bool optional, Bool allowNull);
 	public:
-		JSONResponse(NN<Text::JSONBase> json, Text::CStringNN clsName);
+		JSONResponse(NN<Text::JSONBase> json, Text::CStringZ clsName);
 		virtual ~JSONResponse();
 
 		Bool IsValid() const;
-		void ToString(NN<Text::StringBuilderUTF8> sb, Text::CStringNN linePrefix) const;
+		void ToString(NN<Text::StringBuilderUTF8> sb, Text::CStringZ linePrefix) const;
 		void ToString(NN<Text::StringBuilderUTF8> sb) const;
 		void ToJSONWF(NN<Text::StringBuilderUTF8> sb) const;
 	};
@@ -115,10 +115,10 @@ namespace Net
 	protected:
 		Bool valid;
 		NN<Text::JSONBase> json;
-		Text::CStringNN clsName;
+		Text::CStringZ clsName;
 
 	public:
-		JSONResponseArr(NN<Text::JSONBase> json, Text::CStringNN clsName)
+		JSONResponseArr(NN<Text::JSONBase> json, Text::CStringZ clsName)
 		{
 			this->clsName = clsName;
 			this->json = json;
@@ -185,7 +185,7 @@ namespace Net
 			return true;			
 		}
 
-		void ToString(NN<Text::StringBuilderUTF8> sb, Text::CStringNN linePrefix) const
+		void ToString(NN<Text::StringBuilderUTF8> sb, Text::CStringZ linePrefix) const
 		{
 			if (this->json->GetType() == Text::JSONType::Array)
 			{

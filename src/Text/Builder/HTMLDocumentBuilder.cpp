@@ -4,7 +4,7 @@
 
 Text::Builder::HTMLDocumentBuilder::HTMLDocumentBuilder(DocType docType, Text::CString title)
 {
-	Text::CStringNN s = DocTypeGetText(docType);
+	Text::CStringZ s = DocTypeGetText(docType);
 	if (s.leng > 0)
 	{
 		sb.Append(s);

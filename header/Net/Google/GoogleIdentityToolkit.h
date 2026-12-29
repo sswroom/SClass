@@ -75,13 +75,13 @@ namespace Net
 			Optional<Net::SSLEngine> ssl;
 
 		public:
-			GoogleIdentityToolkit(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN apiKey) { this->clif = clif; this->ssl = ssl; this->apiKey = Text::String::New(apiKey); }
+			GoogleIdentityToolkit(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ apiKey) { this->clif = clif; this->ssl = ssl; this->apiKey = Text::String::New(apiKey); }
 			~GoogleIdentityToolkit() { 	this->apiKey->Release(); }
 
-			Optional<TokenResponse> SignInWithCustomToken(Text::CStringNN token);
-			Optional<RefreshTokenResponse> RefreshToken(Text::CStringNN refreshToken);
-			Optional<SignUpResponse> SignUp(Text::CStringNN email, Text::CStringNN password);
-			Optional<VerifyPasswordResponse> SignInWithPassword(Text::CStringNN email, Text::CStringNN password);
+			Optional<TokenResponse> SignInWithCustomToken(Text::CStringNZ token);
+			Optional<RefreshTokenResponse> RefreshToken(Text::CStringNZ refreshToken);
+			Optional<SignUpResponse> SignUp(Text::CStringNZ email, Text::CStringNZ password);
+			Optional<VerifyPasswordResponse> SignInWithPassword(Text::CStringNZ email, Text::CStringNZ password);
 			Optional<SignUpResponse> SignInAnonymous();
 		};
 	}

@@ -44,17 +44,18 @@ namespace Net
 		Data::ArrayListStringNN group;
 
 	public:
-		SAMLSSOResponse(ResponseError error, Text::CStringNN errorMessage);
+		SAMLSSOResponse(ResponseError error, Text::CStringNZ errorMessage);
 		~SAMLSSOResponse();
 
 		ResponseError GetError() const { return this->error; }
 		void SetError(ResponseError error) { this->error = error; }
 		NN<Text::String> GetErrorMessage() const { return this->errorMessage; }
-		void SetErrorMessage(Text::CStringNN errorMessage) { this->errorMessage->Release(); this->errorMessage = Text::String::New(errorMessage); }
+		void SetErrorMessage(Text::CStringNZ errorMessage) { this->errorMessage->Release(); this->errorMessage = Text::String::New(errorMessage); }
 		SAMLStatusCode GetStatusCode() const { return this->statusCode; }
 		void SetStatusCode(SAMLStatusCode statusCode) { this->statusCode = statusCode; }
 		Optional<Text::String> GetRawResponse() const { return this->rawResponse; }
 		void SetRawResponse(Text::CString rawResponse) { OPTSTR_DEL(this->rawResponse); this->rawResponse = Text::String::NewOrNull(rawResponse); }
+		void SetRawResponse(Text::CStringNZ rawResponse) { OPTSTR_DEL(this->rawResponse); this->rawResponse = Text::String::New(rawResponse); }
 		Optional<Text::String> GetDecResponse() const { return this->decResponse; }
 		void SetDecResponse(Text::CString decResponse) { OPTSTR_DEL(this->decResponse); this->decResponse = Text::String::NewOrNull(decResponse); }
 		Optional<Text::String> GetId() const { return this->id; }
@@ -80,9 +81,9 @@ namespace Net
 		Optional<Text::String> GetEmailAddress() const { return this->emailAddress; }
 		void SetEmailAddress(Text::CString emailAddress) { OPTSTR_DEL(this->emailAddress); this->emailAddress = Text::String::NewOrNull(emailAddress); }
 		NN<const Data::ArrayListStringNN> GetGroup() const { return this->group; }
-		void AddGroup(Text::CStringNN group) { this->group.Add(Text::String::New(group)); }
+		void AddGroup(Text::CStringNZ group) { this->group.Add(Text::String::New(group)); }
 
-		static Text::CStringNN ResponseErrorGetName(Net::SAMLSSOResponse::ResponseError val);
+		static Text::CStringZ ResponseErrorGetName(Net::SAMLSSOResponse::ResponseError val);
 	};
 }
 #endif

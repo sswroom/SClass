@@ -20,8 +20,8 @@ namespace IO
 		LogWriter(NN<IO::LogTool> log, IO::LogHandler::LogLevel logLev);
 		virtual ~LogWriter();
 
-		virtual Bool Write(Text::CStringNN str);
-		virtual Bool WriteLine(Text::CStringNN str);
+		virtual Bool Write(Text::CStringZ str);
+		virtual Bool WriteLine(Text::CStringZ str);
 		virtual Bool WriteLine();
 	};
 }

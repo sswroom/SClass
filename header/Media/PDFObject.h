@@ -28,7 +28,7 @@ namespace Media
 		Optional<IO::StreamData> decFd;
 		Optional<PDFParameter> parameter;
 
-		static Bool IsSingleFilter(Text::CStringNN filter, Text::CStringNN target);
+		static Bool IsSingleFilter(Text::CStringNZ filter, Text::CStringNZ target);
 		static Bool ApplyPredictor(NN<IO::MemoryStream> decoded, NN<IO::MemoryStream> output, UIntOS predictor, UIntOS colors, UIntOS columns, UIntOS bits);
 		Bool ReadPredictorParams(NN<PDFParameter> parameter, UIntOS &earlyChange, UIntOS &predictor, UIntOS &colors, UIntOS &columns, UIntOS &bits);
 	public:
@@ -55,10 +55,10 @@ namespace Media
 		Bool ToString(NN<Text::StringBuilderUTF8> sb) const;
 		Optional<IO::StreamData> GetRAWData() const;
 		Optional<IO::StreamData> GetData();
-		Bool SaveFile(Text::CStringNN fileName);
+		Bool SaveFile(Text::CStringNZ fileName);
 		Bool SaveStream(NN<IO::Stream> stm);
 
-		static Text::CStringNN ImageTypeGetName(ImageType imgType);
+		static Text::CStringZ ImageTypeGetName(ImageType imgType);
 	};
 }
 #endif

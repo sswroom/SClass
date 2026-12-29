@@ -164,7 +164,7 @@ Optional<IO::ParsedObject> Parser::FileParser::TXTParser::ParseFileHdr(NN<IO::St
 			else if (Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("5,")))
 			{
 				NN<Text::String> fontName;
-				Text::CStringNN pfontName = CSTR("");
+				Text::CStringZ pfontName = CSTR("");
 				Double fontSize;
 				Bool bold;
 				UInt32 fontColor;

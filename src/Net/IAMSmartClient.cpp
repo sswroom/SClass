@@ -22,7 +22,7 @@ Bool Net::IAMSmartClient::PrepareCEK()
 	return currTime < cek.expiresAt;
 }
 
-Net::IAMSmartClient::IAMSmartClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN domain, Text::CStringNN clientID, Text::CStringNN clientSecret, Text::CStringNN keyFile) : api(clif, ssl, domain, clientID, clientSecret)
+Net::IAMSmartClient::IAMSmartClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ domain, Text::CStringNZ clientID, Text::CStringNZ clientSecret, Text::CStringNZ keyFile) : api(clif, ssl, domain, clientID, clientSecret)
 {
 	cek.issueAt = 0;
 	cek.expiresAt = 0;
@@ -57,7 +57,7 @@ Bool Net::IAMSmartClient::IsError() const
 	return this->key.IsNull();
 }
 
-Bool Net::IAMSmartClient::GetToken(Text::CStringNN code, Bool directLogin, NN<IAMSmartAPI::TokenInfo> token)
+Bool Net::IAMSmartClient::GetToken(Text::CStringNZ code, Bool directLogin, NN<IAMSmartAPI::TokenInfo> token)
 {
 	if (!this->PrepareCEK())
 		return false;
@@ -65,7 +65,7 @@ Bool Net::IAMSmartClient::GetToken(Text::CStringNN code, Bool directLogin, NN<IA
 	return this->api.GetToken(code, directLogin, this->cek, token);
 }
 
-Bool Net::IAMSmartClient::GetProfiles(NN<IAMSmartAPI::TokenInfo> token, Text::CStringNN eMEFields, Text::CStringNN profileFields, NN<IAMSmartAPI::ProfileInfo> profiles)
+Bool Net::IAMSmartClient::GetProfiles(NN<IAMSmartAPI::TokenInfo> token, Text::CStringNZ eMEFields, Text::CStringNZ profileFields, NN<IAMSmartAPI::ProfileInfo> profiles)
 {
 	if (!this->PrepareCEK())
 		return false;

@@ -256,7 +256,7 @@ UnsafeArrayOpt<UTF8Char> Media::FileVideoSource::GetSourceName(UnsafeArray<UTF8C
 	return this->data->GetFullName()->ConcatTo(buff);
 }
 
-Text::CStringNN Media::FileVideoSource::GetFilterName()
+Text::CStringZ Media::FileVideoSource::GetFilterName()
 {
 	return CSTR("FileVideoSource");
 }

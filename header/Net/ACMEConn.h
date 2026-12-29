@@ -70,14 +70,14 @@ namespace Net
 
 		static Optional<Text::String> JWK(NN<Crypto::Cert::X509Key> key, OutParam<Crypto::Token::JWSignature::Algorithm> alg);
 		static Optional<Text::String> ProtectedJWK(NN<Text::String> nonce, NN<Text::String> url, NN<Crypto::Cert::X509Key> key, OutParam<Crypto::Token::JWSignature::Algorithm> alg, Optional<Text::String> accountId);
-		static NN<Text::String> EncodeJWS(Optional<Net::SSLEngine> ssl, Text::CStringNN protStr, Text::CStringNN data, NN<Crypto::Cert::X509Key> key, Crypto::Token::JWSignature::Algorithm alg);
+		static NN<Text::String> EncodeJWS(Optional<Net::SSLEngine> ssl, Text::CStringNZ protStr, Text::CStringNZ data, NN<Crypto::Cert::X509Key> key, Crypto::Token::JWSignature::Algorithm alg);
 		static Bool KeyHash(NN<Crypto::Cert::X509Key> key, NN<Text::StringBuilderUTF8> sb);
-		Optional<Net::HTTPClient> ACMEPost(NN<Text::String> url, Text::CStringNN data);
+		Optional<Net::HTTPClient> ACMEPost(NN<Text::String> url, Text::CStringNZ data);
 		Optional<Order> OrderParse(UnsafeArray<const UInt8> buff, UIntOS buffSize);
 		Optional<Challenge> ChallengeJSON(NN<Text::JSONBase> json);
 		Optional<Challenge> ChallengeParse(UnsafeArray<const UInt8> buff, UIntOS buffSize);
 	public:
-		ACMEConn(NN<Net::TCPClientFactory> clif, Text::CStringNN serverHost, UInt16 port);
+		ACMEConn(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverHost, UInt16 port);
 		~ACMEConn();
 
 		Bool IsError();
@@ -101,8 +101,8 @@ namespace Net
 
 		Bool NewKey();
 		Bool SetKey(NN<Crypto::Cert::X509Key> key);
-		Bool LoadKey(Text::CStringNN fileName);
-		Bool SaveKey(Text::CStringNN fileName);
+		Bool LoadKey(Text::CStringNZ fileName);
+		Bool SaveKey(Text::CStringNZ fileName);
 
 		static ACMEStatus ACMEStatusFromString(Optional<Text::String> status);
 		static Text::CString AuthorizeTypeGetName(AuthorizeType authType);

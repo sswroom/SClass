@@ -14,10 +14,10 @@ namespace Net
 			Data::ArrayListNN<WebController> ctrlList;
 
 		protected:
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 		public:
 			WebControllerHandler();
-			WebControllerHandler(Text::CStringNN rootDir);
+			WebControllerHandler(Text::CStringNZ rootDir);
 			virtual ~WebControllerHandler();
 
 			void AddController(NN<WebController> ctrl);

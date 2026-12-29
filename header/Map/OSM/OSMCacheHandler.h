@@ -53,14 +53,14 @@ namespace Map
 
 			Optional<IO::SeekableStream> GetTileData(Int32 lev, Int32 xTile, Int32 yTile, NN<Sync::MutexUsage> mutUsage);
 		public:
-			OSMCacheHandler(Text::CString url, Text::CStringNN cacheDir, Int32 maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
+			OSMCacheHandler(Text::CString url, Text::CStringNZ cacheDir, Int32 maxLevel, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl);
 			virtual ~OSMCacheHandler();
 
-			void AddAlternateURL(Text::CStringNN url);
+			void AddAlternateURL(Text::CStringNZ url);
 			void GetStatus(NN<CacheStatus> status);
 			void SetIOMut(Optional<Sync::Mutex> ioMut);
 
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 		};
 	}
 }

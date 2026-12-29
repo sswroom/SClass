@@ -15,16 +15,16 @@ Bool threadRunning;
 
 UInt32 __stdcall RecvThread(AnyType userObj)
 {
-	UInt8 buff[512];
+	UInt8 buff[513];
 	UIntOS buffSize;
 	threadRunning = true;
 	while (!threadToStop)
 	{
-		buffSize = port->Read(BYTEARR(buff));
+		buffSize = port->Read(Data::ByteArray(buff, sizeof(buff) - 1));
 		if (buffSize > 0)
 		{
 			buff[buffSize] = 0;
-			console->Write(Text::CStringNN(buff, buffSize));
+			console->Write(Text::CStringZ(buff, buffSize));
 		}
 	}
 	threadRunning = false;
@@ -45,7 +45,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		console->Write(CSTR("Usage: "));
 		if (argc >= 1)
 		{
-			console->Write(Text::CStringNN::FromPtr(argv[0]));
+			console->Write(Text::CStringZ::FromPtr(argv[0]));
 		}
 		else
 		{

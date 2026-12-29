@@ -29,7 +29,7 @@ Net::WebServer::WebSessionManager::SessionState __stdcall SSWR::OrganWeb::OrganW
 }
 
 #define AddCtrl(class) NEW_CLASSNN(ctrl, class); this->AddController(ctrl);
-SSWR::OrganWeb::OrganWebHandler::OrganWebHandler(NN<OrganWebEnv> env, UInt32 scnSize, Text::CStringNN rootDir) : WebControllerHandler(rootDir)
+SSWR::OrganWeb::OrganWebHandler::OrganWebHandler(NN<OrganWebEnv> env, UInt32 scnSize, Text::CStringNZ rootDir) : WebControllerHandler(rootDir)
 {
 	this->env = env;
 	this->scnSize = scnSize;

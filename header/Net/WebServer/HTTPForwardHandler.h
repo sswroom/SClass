@@ -36,16 +36,16 @@ namespace Net
 
 			virtual Optional<Text::String> GetNextURL(NN<Net::WebServer::WebRequest> req);
 		public:
-			HTTPForwardHandler(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN forwardURL, ForwardType fwdType);
+			HTTPForwardHandler(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ forwardURL, ForwardType fwdType);
 			virtual ~HTTPForwardHandler();
 
-			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq);
+			virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq);
 
-			void AddForwardURL(Text::CStringNN url);
+			void AddForwardURL(Text::CStringNZ url);
 			void AddInjectHeader(NN<Text::String> header);
-			void AddInjectHeader(Text::CStringNN header);
+			void AddInjectHeader(Text::CStringNZ header);
 			void SetLog(Optional<IO::LogTool> log, Bool logContent);
-			void SetForceHost(Text::CStringNN forceHost);
+			void SetForceHost(Text::CStringNZ forceHost);
 
 			void HandleForwardRequest(ReqHandler reqHdlr, AnyType userObj);
 		};

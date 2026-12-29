@@ -3,7 +3,7 @@
 #include "Text/Cpp/CppDemangler.h"
 #include <stdio.h>
 
-void Demangling(Text::CStringNN name)
+void Demangling(Text::CStringZ name)
 {
 	UTF8Char sbuff[512];
 	Text::Cpp::CppDemangler::ToFuncName(sbuff, name.v);

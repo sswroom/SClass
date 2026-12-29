@@ -2,7 +2,7 @@
 #include "Net/HTTPClient.h"
 #include "SSWR/ServerMonitor/URLMonitorClient.h"
 
-SSWR::ServerMonitor::URLMonitorClient::URLMonitorClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN target, Int32 timeoutMS)
+SSWR::ServerMonitor::URLMonitorClient::URLMonitorClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ target, Int32 timeoutMS)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -20,7 +20,7 @@ SSWR::ServerMonitor::URLMonitorClient::URLMonitorClient(NN<Net::TCPClientFactory
 	}
 }
 
-SSWR::ServerMonitor::URLMonitorClient::URLMonitorClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url, Text::CString containsText, Int32 timeoutMS)
+SSWR::ServerMonitor::URLMonitorClient::URLMonitorClient(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url, Text::CString containsText, Int32 timeoutMS)
 {
 	this->clif = clif;
 	this->ssl = ssl;

@@ -431,7 +431,7 @@ Optional<Text::String> Net::RSSItem::GetId()
 	}
 }
 
-Net::RSS::RSS(Text::CStringNN url, Optional<Text::String> userAgent, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Data::Duration timeout, NN<IO::LogTool> log)
+Net::RSS::RSS(Text::CStringZ url, Optional<Text::String> userAgent, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Data::Duration timeout, NN<IO::LogTool> log)
 {
 	this->isError = true;
 	this->title = nullptr;
@@ -1266,7 +1266,7 @@ Int32 Net::RSS::GetTTL() const
 	return this->ttl;
 }
 
-void Net::RSS::GetYoutubeURL(Text::CStringNN channelId, NN<Text::StringBuilderUTF8> outURL)
+void Net::RSS::GetYoutubeURL(Text::CStringNZ channelId, NN<Text::StringBuilderUTF8> outURL)
 {
 	outURL->AppendC(UTF8STRC("https://www.youtube.com/feeds/videos.xml?channel_id="));
 	outURL->Append(channelId);

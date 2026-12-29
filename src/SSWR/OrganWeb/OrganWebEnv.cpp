@@ -97,7 +97,7 @@ void SSWR::OrganWeb::OrganWebEnv::CleanupDeletedFiles()
 	}
 }
 
-Bool SSWR::OrganWeb::OrganWebEnv::DeleteUserfilePath(Text::CStringNN path)
+Bool SSWR::OrganWeb::OrganWebEnv::DeleteUserfilePath(Text::CStringZ path)
 {
 	if (!IO::Path::PathExists(path.v, path.leng) || IO::Path::DeleteFile(path.v))
 		return true;
@@ -982,7 +982,7 @@ void SSWR::OrganWeb::OrganWebEnv::ClearUsers()
 	this->dataFileMap.Clear();
 }
 
-SSWR::OrganWeb::OrganWebEnv::OrganWebEnv(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Optional<DB::DBTool> db, NN<Text::String> imageDir, UInt16 port, UInt16 sslPort, Optional<Text::String> cacheDir, NN<Text::String> dataDir, UInt32 scnSize, Optional<Text::String> reloadPwd, Int32 unorganizedGroupId, NN<Media::DrawEngine> eng, Text::CStringNN osmCachePath) : cleanupThread(CleanupThread, this, CSTR("PhotoCleanup"))
+SSWR::OrganWeb::OrganWebEnv::OrganWebEnv(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Optional<DB::DBTool> db, NN<Text::String> imageDir, UInt16 port, UInt16 sslPort, Optional<Text::String> cacheDir, NN<Text::String> dataDir, UInt32 scnSize, Optional<Text::String> reloadPwd, Int32 unorganizedGroupId, NN<Media::DrawEngine> eng, Text::CStringNZ osmCachePath) : cleanupThread(CleanupThread, this, CSTR("PhotoCleanup"))
 {
 	this->imageDir = imageDir->Clone();
 	this->clif = clif;
@@ -1183,7 +1183,7 @@ NN<Media::DrawEngine> SSWR::OrganWeb::OrganWebEnv::GetDrawEngine() const
 	return this->eng;
 }
 
-void SSWR::OrganWeb::OrganWebEnv::SetUpgradeInsecureURL(Text::CStringNN upgradeInsecureURL)
+void SSWR::OrganWeb::OrganWebEnv::SetUpgradeInsecureURL(Text::CStringZ upgradeInsecureURL)
 {
 	NN<SSWR::OrganWeb::OrganWebHandler> webHdlr;
 	if (this->webHdlr.SetTo(webHdlr))
@@ -1380,7 +1380,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::GroupIsAdmin(NN<GroupInfo> group)
 	}
 }
 
-UnsafeArray<UTF8Char> SSWR::OrganWeb::OrganWebEnv::PasswordEnc(UnsafeArray<UTF8Char> buff, Text::CStringNN pwd)
+UnsafeArray<UTF8Char> SSWR::OrganWeb::OrganWebEnv::PasswordEnc(UnsafeArray<UTF8Char> buff, Text::CStringNZ pwd)
 {
 	UInt8 md5Val[16];
 	Crypto::Hash::MD5 md5;
@@ -1656,7 +1656,7 @@ Optional<SSWR::OrganWeb::SpeciesInfo> SSWR::OrganWeb::OrganWebEnv::SpeciesGetByN
 	return this->spNameMap.GetNN(sname);
 }
 
-Int32 SSWR::OrganWeb::OrganWebEnv::SpeciesAdd(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNN engName, Text::CStringNN chiName, Text::CStringNN sciName, Int32 groupId, Text::CStringNN description, Text::CStringNN dirName, Text::CStringNN idKey, Int32 cateId)
+Int32 SSWR::OrganWeb::OrganWebEnv::SpeciesAdd(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNZ engName, Text::CStringNZ chiName, Text::CStringNZ sciName, Int32 groupId, Text::CStringNZ description, Text::CStringNZ dirName, Text::CStringNZ idKey, Int32 cateId)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -2130,7 +2130,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesMove(NN<Sync::RWMutexUsage> mutUsage, I
 	}
 }
 
-Bool SSWR::OrganWeb::OrganWebEnv::SpeciesModify(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Text::CStringNN engName, Text::CStringNN chiName, Text::CStringNN sciName, Text::CStringNN description, Text::CStringNN dirName)
+Bool SSWR::OrganWeb::OrganWebEnv::SpeciesModify(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Text::CStringNZ engName, Text::CStringNZ chiName, Text::CStringNZ sciName, Text::CStringNZ description, Text::CStringNZ dirName)
 {
 	mutUsage->ReplaceMutex(this->dataMut, true);
 	NN<SpeciesInfo> species;
@@ -2348,7 +2348,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesMerge(NN<Sync::RWMutexUsage> mutUsage, 
 	return this->SpeciesDelete(mutUsage, srcSpeciesId);
 }
 
-Bool SSWR::OrganWeb::OrganWebEnv::SpeciesAddWebfile(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Text::CStringNN imgURL, Text::CStringNN sourceURL, Text::CStringNN location)
+Bool SSWR::OrganWeb::OrganWebEnv::SpeciesAddWebfile(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Text::CStringNZ imgURL, Text::CStringNZ sourceURL, Text::CStringNZ location)
 {
 	if (!imgURL.StartsWith(UTF8STRC("http://")) && !imgURL.StartsWith(UTF8STRC("https://")))
 		return false;
@@ -2489,7 +2489,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::SpeciesUpdateWebTag(NN<Sync::RWMutexUsage> mut
 	{
 		return false;
 	}
-	Text::CStringNN nntag;
+	Text::CStringZ nntag;
 	if (!tag.SetTo(nntag) || nntag.leng == 0)
 	{
 		if (wfile->tag.IsNull())
@@ -2699,7 +2699,7 @@ UnsafeArray<UTF8Char> SSWR::OrganWeb::OrganWebEnv::UserfileGetPath(UnsafeArray<U
 	return sbuff;
 }
 
-Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 userId, Int32 spId, Text::CStringNN fileName, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, Bool mustHaveCamera, Optional<Text::String> location)
+Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 userId, Int32 spId, Text::CStringNZ fileName, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, Bool mustHaveCamera, Optional<Text::String> location)
 {
 	NN<DB::DBTool> db;
 	if (!this->db.SetTo(db))
@@ -2800,8 +2800,8 @@ Int32 SSWR::OrganWeb::OrganWebEnv::UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, 
 							}
 							Text::CString cstr;
 							Text::CString cstr2;
-							Text::CStringNN nncstr;
-							Text::CStringNN nncstr2;
+							Text::CStringZ nncstr;
+							Text::CStringZ nncstr2;
 							cstr = exif->GetPhotoMake();
 							cstr2 = exif->GetPhotoModel();
 							if (cstr.SetTo(nncstr) && cstr2.SetTo(nncstr2))
@@ -3414,7 +3414,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::UserfileUpdateTag(NN<Sync::RWMutexUsage> mutUs
 	{
 		return false;
 	}
-	Text::CStringNN nntag;
+	Text::CStringZ nntag;
 	if (!tag.SetTo(nntag) || nntag.leng == 0)
 	{
 		if (userFile->tag.IsNull())
@@ -3529,7 +3529,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::UserfileUpdatePos(NN<Sync::RWMutexUsage> mutUs
 	return false;
 }
 
-Bool SSWR::OrganWeb::OrganWebEnv::SpeciesBookIsExist(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNN speciesName, NN<Text::StringBuilderUTF8> bookNameOut)
+Bool SSWR::OrganWeb::OrganWebEnv::SpeciesBookIsExist(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNZ speciesName, NN<Text::StringBuilderUTF8> bookNameOut)
 {
 	mutUsage->ReplaceMutex(this->dataMut, false);
 	NN<BookInfo> book;
@@ -3594,7 +3594,7 @@ void SSWR::OrganWeb::OrganWebEnv::WebFilePrevUpdated(NN<Sync::RWMutexUsage> mutU
 	}
 }
 
-Bool SSWR::OrganWeb::OrganWebEnv::GPSFileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 webuserId, Text::CStringNN fileName, Data::Timestamp startTime, Data::Timestamp endTime, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, NN<Map::GPSTrack> gpsTrk, OutParam<Text::CString> errMsg)
+Bool SSWR::OrganWeb::OrganWebEnv::GPSFileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 webuserId, Text::CStringNZ fileName, Data::Timestamp startTime, Data::Timestamp endTime, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, NN<Map::GPSTrack> gpsTrk, OutParam<Text::CString> errMsg)
 {
 	NN<WebUserInfo> webUser;
 	if (DataFileAdd(mutUsage, webuserId, fileName, startTime, endTime, DataFileType::GPSTrack, fileCont, fileSize, errMsg) && this->userMap.Get(webuserId).SetTo(webUser))
@@ -3626,7 +3626,7 @@ Bool SSWR::OrganWeb::OrganWebEnv::GPSFileAdd(NN<Sync::RWMutexUsage> mutUsage, In
 	return false;
 }
 
-Bool SSWR::OrganWeb::OrganWebEnv::DataFileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 webuserId, Text::CStringNN fileName, Data::Timestamp startTime, Data::Timestamp endTime, DataFileType fileType, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, OutParam<Text::CString> errMsg)
+Bool SSWR::OrganWeb::OrganWebEnv::DataFileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 webuserId, Text::CStringNZ fileName, Data::Timestamp startTime, Data::Timestamp endTime, DataFileType fileType, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, OutParam<Text::CString> errMsg)
 {
 	if (startTime.IsNull())
 	{
@@ -3802,7 +3802,7 @@ Optional<SSWR::OrganWeb::GroupInfo> SSWR::OrganWeb::OrganWebEnv::GroupGet(NN<Syn
 	return this->groupMap.Get(id);
 }
 
-Int32 SSWR::OrganWeb::OrganWebEnv::GroupAdd(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNN engName, Text::CStringNN chiName, Int32 parentId, Text::CStringNN descr, Int32 groupTypeId, Int32 cateId, GroupFlags flags)
+Int32 SSWR::OrganWeb::OrganWebEnv::GroupAdd(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNZ engName, Text::CStringNZ chiName, Int32 parentId, Text::CStringNZ descr, Int32 groupTypeId, Int32 cateId, GroupFlags flags)
 {
 	mutUsage->ReplaceMutex(this->dataMut, true);
 	NN<GroupInfo> group;
@@ -3881,7 +3881,7 @@ Int32 SSWR::OrganWeb::OrganWebEnv::GroupAdd(NN<Sync::RWMutexUsage> mutUsage, Tex
 	return 0;
 }
 
-Bool SSWR::OrganWeb::OrganWebEnv::GroupModify(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Text::CStringNN engName, Text::CStringNN chiName, Text::CStringNN descr, Int32 groupTypeId, GroupFlags flags)
+Bool SSWR::OrganWeb::OrganWebEnv::GroupModify(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Text::CStringNZ engName, Text::CStringNZ chiName, Text::CStringNZ descr, Int32 groupTypeId, GroupFlags flags)
 {
 	mutUsage->ReplaceMutex(this->dataMut, true);
 	NN<GroupInfo> group;

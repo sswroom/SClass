@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/RESTResource.h"
 
-void Net::RESTResource::BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNN command) const
+void Net::RESTResource::BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ command) const
 {
 	sb->Append(this->url);
 	if (command.leng > 0)
@@ -14,7 +14,7 @@ void Net::RESTResource::BuildURL(NN<Text::StringBuilderUTF8> sb, Text::CStringNN
 	}
 }
 
-Net::WebStatus::StatusCode Net::RESTResource::DoRequest(Text::CStringNN command, Net::WebUtil::RequestMethod method, Optional<RESTParam> param, NN<IO::Stream> respStm)
+Net::WebStatus::StatusCode Net::RESTResource::DoRequest(Text::CStringNZ command, Net::WebUtil::RequestMethod method, Optional<RESTParam> param, NN<IO::Stream> respStm)
 {
 	NN<RESTParam> nnparam;
 	Text::StringBuilderUTF8 sb;
@@ -47,7 +47,7 @@ Net::WebStatus::StatusCode Net::RESTResource::DoRequest(Text::CStringNN command,
 	return status;
 }
 
-Net::RESTResource::RESTResource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url)
+Net::RESTResource::RESTResource(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -72,7 +72,7 @@ void Net::RESTResource::SetTimeout(Data::Duration timeout)
 	}
 }
 
-NN<Net::RESTResource> Net::RESTResource::CreateSubResource(Text::CStringNN subPath)
+NN<Net::RESTResource> Net::RESTResource::CreateSubResource(Text::CStringNZ subPath)
 {
 	Text::StringBuilderUTF8 sb;
 	sb.Append(this->url);
@@ -83,22 +83,22 @@ NN<Net::RESTResource> Net::RESTResource::CreateSubResource(Text::CStringNN subPa
 	return res;
 }
 
-Net::WebStatus::StatusCode Net::RESTResource::Get(Text::CStringNN command, NN<IO::Stream> respStm)
+Net::WebStatus::StatusCode Net::RESTResource::Get(Text::CStringNZ command, NN<IO::Stream> respStm)
 {
 	return this->DoRequest(command, Net::WebUtil::RequestMethod::HTTP_GET, nullptr, respStm);
 }
 
-Net::WebStatus::StatusCode Net::RESTResource::Post(Text::CStringNN command, NN<RESTParam> param, NN<IO::Stream> respStm)
+Net::WebStatus::StatusCode Net::RESTResource::Post(Text::CStringNZ command, NN<RESTParam> param, NN<IO::Stream> respStm)
 {
 	return this->DoRequest(command, Net::WebUtil::RequestMethod::HTTP_POST, param, respStm);
 }
 
-Net::WebStatus::StatusCode Net::RESTResource::Put(Text::CStringNN command, NN<RESTParam> param, NN<IO::Stream> respStm)
+Net::WebStatus::StatusCode Net::RESTResource::Put(Text::CStringNZ command, NN<RESTParam> param, NN<IO::Stream> respStm)
 {
 	return this->DoRequest(command, Net::WebUtil::RequestMethod::HTTP_PUT, param, respStm);
 }
 
-Net::WebStatus::StatusCode Net::RESTResource::Delete(Text::CStringNN command, Optional<RESTParam> param, NN<IO::Stream> respStm)
+Net::WebStatus::StatusCode Net::RESTResource::Delete(Text::CStringNZ command, Optional<RESTParam> param, NN<IO::Stream> respStm)
 {
 	return this->DoRequest(command, Net::WebUtil::RequestMethod::HTTP_DELETE, param, respStm);
 }

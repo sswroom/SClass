@@ -77,7 +77,7 @@ namespace SSWR
 
 			static void __stdcall CleanupThread(NN<Sync::Thread> thread);
 			void CleanupDeletedFiles();
-			Bool DeleteUserfilePath(Text::CStringNN path);
+			Bool DeleteUserfilePath(Text::CStringZ path);
 			static void FreeUserfile(NN<UserFileInfo> userFile);
 			Bool UpdateUserfileSpecies(NN<UserFileInfo> file, NN<SpeciesInfo> species, Bool deleting);
 			Bool IsDeletedUserfileDuplicate(Int32 userId, Int64 fileTimeTicks, FileType fileType, UInt32 crcVal) const;
@@ -95,7 +95,7 @@ namespace SSWR
 			void FreeUsers();
 			void ClearUsers();
 		public:
-			OrganWebEnv(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Optional<DB::DBTool> db, NN<Text::String> imageDir, UInt16 port, UInt16 sslPort, Optional<Text::String> cacheDir, NN<Text::String> dataDir, UInt32 scnSize, Optional<Text::String> reloadPwd, Int32 unorganizedGroupId, NN<Media::DrawEngine> eng, Text::CStringNN osmCachePath);
+			OrganWebEnv(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Optional<DB::DBTool> db, NN<Text::String> imageDir, UInt16 port, UInt16 sslPort, Optional<Text::String> cacheDir, NN<Text::String> dataDir, UInt32 scnSize, Optional<Text::String> reloadPwd, Int32 unorganizedGroupId, NN<Media::DrawEngine> eng, Text::CStringNZ osmCachePath);
 			~OrganWebEnv();
 
 			Bool IsError();
@@ -110,13 +110,13 @@ namespace SSWR
 			NN<Text::String> GetDataDir() const;
 			NN<Media::ColorManagerSess> GetColorSess() const;
 			NN<Media::DrawEngine> GetDrawEngine() const;
-			void SetUpgradeInsecureURL(Text::CStringNN upgradeInsecureURL);
+			void SetUpgradeInsecureURL(Text::CStringZ upgradeInsecureURL);
 
 			void CalcGroupCount(NN<Sync::RWMutexUsage> mutUsage, NN<GroupInfo> group);
 			void GetGroupSpecies(NN<Sync::RWMutexUsage> mutUsage, NN<GroupInfo> group, NN<Data::DataMapNN<Optional<Text::String>, SpeciesInfo>> spMap, Optional<WebUserInfo> user);
 			void SearchInGroup(NN<Sync::RWMutexUsage> mutUsage, NN<GroupInfo> group, UnsafeArray<const UTF8Char> searchStr, UIntOS searchStrLen, NN<Data::ArrayListDbl> speciesIndice, NN<Data::ArrayListNN<SpeciesInfo>> speciesObjs, NN<Data::ArrayListDbl> groupIndice, NN<Data::ArrayListNN<GroupInfo>> groupObjs, Optional<WebUserInfo> user);
 			Bool GroupIsAdmin(NN<GroupInfo> group);
-			UnsafeArray<UTF8Char> PasswordEnc(UnsafeArray<UTF8Char> buff, Text::CStringNN pwd);
+			UnsafeArray<UTF8Char> PasswordEnc(UnsafeArray<UTF8Char> buff, Text::CStringNZ pwd);
 
 			Optional<BookInfo> BookGet(NN<Sync::RWMutexUsage> mutUsage, Int32 id);
 			Optional<BookInfo> BookGetSelected(NN<Sync::RWMutexUsage> mutUsage);
@@ -134,7 +134,7 @@ namespace SSWR
 
 			Optional<SpeciesInfo> SpeciesGet(NN<Sync::RWMutexUsage> mutUsage, Int32 id);
 			Optional<SpeciesInfo> SpeciesGetByName(NN<Sync::RWMutexUsage> mutUsage, NN<Text::String> sname);
-			Int32 SpeciesAdd(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNN engName, Text::CStringNN chiName, Text::CStringNN sciName, Int32 groupId, Text::CStringNN description, Text::CStringNN dirName, Text::CStringNN idKey, Int32 cateId);
+			Int32 SpeciesAdd(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNZ engName, Text::CStringNZ chiName, Text::CStringNZ sciName, Int32 groupId, Text::CStringNZ description, Text::CStringNZ dirName, Text::CStringNZ idKey, Int32 cateId);
 			Bool SpeciesUpdateDefPhoto(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId);
 			Bool SpeciesSetPhotoId(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Int32 photoId);
 			Bool SpeciesSetPhotoWId(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Int32 photoWId, Bool removePhotoId);
@@ -142,10 +142,10 @@ namespace SSWR
 			Bool SpeciesWSetTagDef(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Int32 webFileId);
 			Bool SpeciesSetFlags(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, SpeciesFlags flags);
 			Bool SpeciesMove(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Int32 groupId, Int32 cateId);
-			Bool SpeciesModify(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Text::CStringNN engName, Text::CStringNN chiName, Text::CStringNN sciName, Text::CStringNN description, Text::CStringNN dirName);
+			Bool SpeciesModify(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Text::CStringNZ engName, Text::CStringNZ chiName, Text::CStringNZ sciName, Text::CStringNZ description, Text::CStringNZ dirName);
 			Bool SpeciesDelete(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId);
 			Bool SpeciesMerge(NN<Sync::RWMutexUsage> mutUsage, Int32 srcSpeciesId, Int32 destSpeciesId, Int32 cateId);
-			Bool SpeciesAddWebfile(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Text::CStringNN imgURL, Text::CStringNN sourceURL, Text::CStringNN location);
+			Bool SpeciesAddWebfile(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Text::CStringNZ imgURL, Text::CStringNZ sourceURL, Text::CStringNZ location);
 			Bool SpeciesUpdateWebTag(NN<Sync::RWMutexUsage> mutUsage, Int32 speciesId, Int32 webfileId, Text::CString tag);
 			Optional<UserFileInfo> UserfileGetCheck(NN<Sync::RWMutexUsage> mutUsage, Int32 userfileId, Int32 speciesId, Int32 cateId, Optional<WebUserInfo> currUser, InOutParam<UnsafeArray<UTF8Char>> filePathOut);
 			Optional<UserFileInfo> UserfileGet(NN<Sync::RWMutexUsage> mutUsage, Int32 id);
@@ -154,24 +154,24 @@ namespace SSWR
 			Bool UserfileDelete(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Int32 userId, Int64 startTime, Int64 endTime);
 			Bool UserfileRestore(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Int32 userId);
 			UnsafeArray<UTF8Char> UserfileGetPath(UnsafeArray<UTF8Char> sbuff, NN<const UserFileInfo> userfile);
-			Int32 UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 userId, Int32 spId, Text::CStringNN fileName, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, Bool mustHaveCamera, Optional<Text::String> location);
+			Int32 UserfileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 userId, Int32 spId, Text::CStringNZ fileName, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, Bool mustHaveCamera, Optional<Text::String> location);
 			Bool UserfileMove(NN<Sync::RWMutexUsage> mutUsage, Int32 userfileId, Int32 speciesId, Int32 cateId);
 			Bool UserfileUpdateDesc(NN<Sync::RWMutexUsage> mutUsage, Int32 userfileId, Text::CString descr);
 			Bool UserfileUpdateTag(NN<Sync::RWMutexUsage> mutUsage, Int32 userfileId, Text::CString tag);
 			Bool UserfileUpdateRotType(NN<Sync::RWMutexUsage> mutUsage, Int32 userfileId, Int32 rotType);
 			Bool UserfileUpdatePos(NN<Sync::RWMutexUsage> mutUsage, Int32 userfileId, Data::Timestamp captureTime, Double lat, Double lon, LocType locType);
-			Bool SpeciesBookIsExist(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNN speciesName, NN<Text::StringBuilderUTF8> bookNameOut);
+			Bool SpeciesBookIsExist(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNZ speciesName, NN<Text::StringBuilderUTF8> bookNameOut);
 			void UserFilePrevUpdated(NN<Sync::RWMutexUsage> mutUsage, NN<UserFileInfo> userFile);
 			void WebFilePrevUpdated(NN<Sync::RWMutexUsage> mutUsage, NN<WebFileInfo> userFile);
-			Bool GPSFileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 webuserId, Text::CStringNN fileName, Data::Timestamp startTime, Data::Timestamp endTime, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, NN<Map::GPSTrack> gpsTrk, OutParam<Text::CString> errMsg);
+			Bool GPSFileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 webuserId, Text::CStringNZ fileName, Data::Timestamp startTime, Data::Timestamp endTime, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, NN<Map::GPSTrack> gpsTrk, OutParam<Text::CString> errMsg);
 
-			Bool DataFileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 webuserId, Text::CStringNN fileName, Data::Timestamp startTime, Data::Timestamp endTime, DataFileType fileType, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, OutParam<Text::CString> errMsg);
+			Bool DataFileAdd(NN<Sync::RWMutexUsage> mutUsage, Int32 webuserId, Text::CStringNZ fileName, Data::Timestamp startTime, Data::Timestamp endTime, DataFileType fileType, UnsafeArray<const UInt8> fileCont, UIntOS fileSize, OutParam<Text::CString> errMsg);
 			Optional<IO::ParsedObject> DataFileParse(NN<DataFileInfo> dataFile);
 			Optional<DataFileInfo> DataFileGet(NN<Sync::RWMutexUsage> mutUsage, Int32 datafileId);
 
 			Optional<GroupInfo> GroupGet(NN<Sync::RWMutexUsage> mutUsage, Int32 id);
-			Int32 GroupAdd(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNN engName, Text::CStringNN chiName, Int32 parentId, Text::CStringNN descr, Int32 groupTypeId, Int32 cateId, GroupFlags flags);
-			Bool GroupModify(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Text::CStringNN engName, Text::CStringNN chiName, Text::CStringNN descr, Int32 groupTypeId, GroupFlags flags);
+			Int32 GroupAdd(NN<Sync::RWMutexUsage> mutUsage, Text::CStringNZ engName, Text::CStringNZ chiName, Int32 parentId, Text::CStringNZ descr, Int32 groupTypeId, Int32 cateId, GroupFlags flags);
+			Bool GroupModify(NN<Sync::RWMutexUsage> mutUsage, Int32 id, Text::CStringNZ engName, Text::CStringNZ chiName, Text::CStringNZ descr, Int32 groupTypeId, GroupFlags flags);
 			Bool GroupDelete(NN<Sync::RWMutexUsage> mutUsage, Int32 id);
 			Bool GroupMove(NN<Sync::RWMutexUsage> mutUsage, Int32 groupId, Int32 destGroupId, Int32 cateId);
 			Bool GroupAddCounts(NN<Sync::RWMutexUsage> mutUsage, Int32 groupId, UIntOS totalCount, UIntOS photoCount, UIntOS myPhotoCount);

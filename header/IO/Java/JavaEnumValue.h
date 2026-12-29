@@ -13,7 +13,7 @@ namespace IO
 			NN<JavaType> type;
 			NN<Text::String> constName;
 		public:
-			JavaEnumValue(NN<JavaType> type, Text::CStringNN constName);
+			JavaEnumValue(NN<JavaType> type, Text::CStringNZ constName);
 			virtual ~JavaEnumValue();
 
 			NN<JavaType> GetType() const;

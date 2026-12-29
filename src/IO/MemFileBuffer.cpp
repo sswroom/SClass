@@ -6,7 +6,7 @@
 #include <windows.h>
 #endif
 
-IO::MemFileBuffer::MemFileBuffer(Text::CStringNN fileName)
+IO::MemFileBuffer::MemFileBuffer(Text::CStringNZ fileName)
 {
 	IO::FileStream file(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	UnsafeArray<UInt8> filePtr;

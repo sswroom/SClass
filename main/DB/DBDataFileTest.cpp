@@ -754,7 +754,7 @@ NN<Data::NamedClass<LamppostData>> LamppostData::CreateClass()
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN key = CSTR("WEBnAPI");
+	Text::CStringZ key = CSTR("WEBnAPI");
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	IO::ConsoleWriter console;

@@ -4,7 +4,7 @@
 #include "Data/BinTool.h"
 #include "Text/PString.h"
 
-void Crypto::Hash::BcryptValidator::CalcHash(UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNN password, UnsafeArray<UInt8> hashBuff)
+void Crypto::Hash::BcryptValidator::CalcHash(UInt32 cost, UnsafeArray<const UInt8> salt, Text::CStringNZ password, UnsafeArray<UInt8> hashBuff)
 {
 	Crypto::Encrypt::Blowfish bf;
 	bf.EksBlowfishSetup(cost, salt, password);
@@ -66,9 +66,9 @@ Bool Crypto::Hash::BcryptValidator::SetHash(UnsafeArray<const UTF8Char> hash, UI
 	}
 	if (sarr[0].v[0] == '2' && sarr[2].leng == 53)
 	{
-		UIntOS saltSize = this->radix64.DecodeBin(Text::CStringNN(sarr[2].v, 22), this->salt);
+		UIntOS saltSize = this->radix64.DecodeBin(Text::CStringNZ(sarr[2].v, 22), this->salt);
 		this->hashCTxt[23] = 0;
-		UIntOS hashSize = this->radix64.DecodeBin(Text::CStringNN(sarr[2].v + 22, 31), this->hashCTxt);
+		UIntOS hashSize = this->radix64.DecodeBin(Text::CStringNZ(sarr[2].v + 22, 31), this->hashCTxt);
 		return saltSize == 16 && (hashSize == 24 || hashSize == 23) && Text::StrToUInt32(sarr[1].v, this->cost);
 	}
 	else
@@ -80,6 +80,6 @@ Bool Crypto::Hash::BcryptValidator::SetHash(UnsafeArray<const UTF8Char> hash, UI
 Bool Crypto::Hash::BcryptValidator::IsMatch(NN<HashValidatorSess> sess, UnsafeArray<const UTF8Char> password, UIntOS pwdLen)
 {
 	UInt8 myCTxt[24];
-	this->CalcHash(this->cost, this->salt, Text::CStringNN(password, pwdLen), myCTxt);
+	this->CalcHash(this->cost, this->salt, Text::CStringNZ(password, pwdLen), myCTxt);
 	return Data::BinTool::Equals(hashCTxt, myCTxt, 23);
 }

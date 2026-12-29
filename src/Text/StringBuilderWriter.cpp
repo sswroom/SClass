@@ -11,13 +11,13 @@ Text::StringBuilderWriter::~StringBuilderWriter()
 {
 }
 
-Bool Text::StringBuilderWriter::Write(Text::CStringNN str)
+Bool Text::StringBuilderWriter::Write(Text::CStringZ str)
 {
 	this->sb->Append(str);
 	return true;
 }
 
-Bool Text::StringBuilderWriter::WriteLine(Text::CStringNN str)
+Bool Text::StringBuilderWriter::WriteLine(Text::CStringZ str)
 {
 	this->sb->Append(str);
 	this->sb->Append(CSTR("\r\n"));

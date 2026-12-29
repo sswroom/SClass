@@ -20,7 +20,7 @@
 // https://www.samltool.com/decrypt.php
 // https://support.f5.com/csp/article/K51854802
 
-void Net::SAMLHandler::SendRedirect(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN url, Text::CStringNN reqContent, Crypto::Hash::HashType hashType, Bool response)
+void Net::SAMLHandler::SendRedirect(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ url, Text::CStringNZ reqContent, Crypto::Hash::HashType hashType, Bool response)
 {
 	Text::StringBuilderUTF8 sb;
 	if (this->BuildRedirectURL(sb, url, reqContent, hashType, response))
@@ -33,7 +33,7 @@ void Net::SAMLHandler::SendRedirect(NN<Net::WebServer::WebRequest> req, NN<Net::
 	}
 }
 
-Bool Net::SAMLHandler::BuildRedirectURL(NN<Text::StringBuilderUTF8> sbOut, Text::CStringNN url, Text::CStringNN reqContent, Crypto::Hash::HashType hashType, Bool response)
+Bool Net::SAMLHandler::BuildRedirectURL(NN<Text::StringBuilderUTF8> sbOut, Text::CStringNZ url, Text::CStringNZ reqContent, Crypto::Hash::HashType hashType, Bool response)
 {
 	UnsafeArray<UInt8> buff = MemAllocArr(UInt8, reqContent.leng + 16);
 	UIntOS buffSize;
@@ -188,7 +188,7 @@ Net::SAMLSignError Net::SAMLHandler::VerifyHTTPRedirect(NN<Net::SSLEngine> ssl, 
 void Net::SAMLHandler::ParseSAMLLogoutResponse(NN<SAMLLogoutResponse> saml, NN<IO::Stream> stm)
 {
 	NN<Text::XMLAttrib> attr;
-	Text::CStringNN cs;
+	Text::CStringZ cs;
 	NN<Text::String> s;
 	UIntOS i;
 	Text::XMLReader reader(this->encFact, stm, Text::XMLReader::PM_XML);
@@ -234,7 +234,7 @@ void Net::SAMLHandler::ParseSAMLLogoutResponse(NN<SAMLLogoutResponse> saml, NN<I
 void Net::SAMLHandler::ParseSAMLLogoutRequest(NN<SAMLLogoutRequest> saml, NN<IO::Stream> stm)
 {
 	NN<Text::XMLAttrib> attr;
-	Text::CStringNN cs;
+	Text::CStringZ cs;
 	NN<Text::String> s;
 	UIntOS i;
 	Text::XMLReader reader(this->encFact, stm, Text::XMLReader::PM_XML);
@@ -327,7 +327,7 @@ void Net::SAMLHandler::ParseSAMLLogoutRequest(NN<SAMLLogoutRequest> saml, NN<IO:
 
 Net::SAMLHandler::SAMLHandler(NN<SAMLConfig> cfg, Optional<Net::SSLEngine> ssl)
 {
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	this->ssl = ssl;
 	this->serverHost = nullptr;
 	this->metadataPath = nullptr;
@@ -597,7 +597,7 @@ Bool Net::SAMLHandler::GetLogoutMessageURL(NN<Text::StringBuilderUTF8> sbOut, Te
 	NN<Text::String> metadataPath;
 	NN<Text::String> serverHost;
 	NN<Net::SAMLIdpConfig> idp;
-	Text::CStringNN s;
+	Text::CStringZ s;
 	Sync::MutexUsage mutUsage(this->idpMut);
 	if (this->idp.SetTo(idp) && this->serverHost.SetTo(serverHost) && this->metadataPath.SetTo(metadataPath))
 	{
@@ -730,7 +730,7 @@ Bool Net::SAMLHandler::GetMetadataXML(NN<Text::StringBuilderUTF8> sb)
 	return false;
 }
 
-Bool Net::SAMLHandler::GetLogoutResponse(NN<Text::StringBuilderUTF8> sb, Text::CStringNN id, SAMLStatusCode status)
+Bool Net::SAMLHandler::GetLogoutResponse(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ id, SAMLStatusCode status)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -942,25 +942,25 @@ NN<Net::SAMLSSOResponse> Net::SAMLHandler::DoSSOPost(NN<Net::WebServer::WebReque
 		if (!this->signKey.SetTo(privKey))
 		{
 			NEW_CLASSNN(saml, SAMLSSOResponse(SAMLSSOResponse::ResponseError::SignKeyMissing, CSTR("Sign Key not exists")));
-			saml->SetRawResponse(Text::CStringNN(buff, buffSize));
+			saml->SetRawResponse(Text::CStringNZ(buff, buffSize));
 			MemFreeArr(buff);
 			return saml;
 		}
 		if (!privKey->CreateKey().SetTo(key))
 		{
 			NEW_CLASSNN(saml, SAMLSSOResponse(SAMLSSOResponse::ResponseError::SignKeyInvalid, CSTR("Sign Key is not Private Key")));
-			saml->SetRawResponse(Text::CStringNN(buff, buffSize));
+			saml->SetRawResponse(Text::CStringNZ(buff, buffSize));
 			MemFreeArr(buff);
 			return saml;
 		}
 		Text::StringBuilderUTF8 sb;
 		Text::StringBuilderUTF8 sbTmp;
 		SAMLStatusCode status;
-		if (Net::SAMLUtil::DecryptResponse(ssl, this->encFact, key, Text::CStringNN(buff, buffSize), sb, status))
+		if (Net::SAMLUtil::DecryptResponse(ssl, this->encFact, key, Text::CStringNZ(buff, buffSize), sb, status))
 		{
 			key.Delete();
 			NEW_CLASSNN(saml, SAMLSSOResponse(SAMLSSOResponse::ResponseError::Success, CSTR("Decrypted")));
-			saml->SetRawResponse(Text::CStringNN(buff, buffSize));
+			saml->SetRawResponse(Text::CStringNZ(buff, buffSize));
 			saml->SetDecResponse(sb.ToCString());
 			saml->SetStatusCode(status);
 			MemFreeArr(buff);
@@ -1197,7 +1197,7 @@ NN<Net::SAMLSSOResponse> Net::SAMLHandler::DoSSOPost(NN<Net::WebServer::WebReque
 		{
 			key.Delete();
 			NEW_CLASSNN(saml, SAMLSSOResponse(SAMLSSOResponse::ResponseError::DecryptFailed, CSTR("Failed in decrypting response message")));
-			saml->SetRawResponse(Text::CStringNN(buff, buffSize));
+			saml->SetRawResponse(Text::CStringNZ(buff, buffSize));
 			saml->SetStatusCode(status);
 			MemFreeArr(buff);
 			return saml;
@@ -1277,7 +1277,7 @@ NN<Net::SAMLLogoutResponse> Net::SAMLHandler::DoLogoutResp(NN<Net::WebServer::We
 		inflater.WriteCont(dataBuff, dataSize);
 	}
 	NEW_CLASSNN(saml, SAMLLogoutResponse(SAMLLogoutResponse::ProcessError::Success, CSTR("Decompressed")));
-	saml->SetRawResponse(Text::CStringNN(mstm.GetBuff(), (UIntOS)mstm.GetLength()));
+	saml->SetRawResponse(Text::CStringNZ(mstm.GetBuff(), (UIntOS)mstm.GetLength()));
 
 	mstm.SeekFromBeginning(0);
 	this->ParseSAMLLogoutResponse(saml, mstm);
@@ -1356,14 +1356,14 @@ NN<Net::SAMLLogoutRequest> Net::SAMLHandler::DoLogoutReq(NN<Net::WebServer::WebR
 		inflater.WriteCont(dataBuff, dataSize);
 	}
 	NEW_CLASSNN(saml, SAMLLogoutRequest(SAMLLogoutRequest::ProcessError::Success, CSTR("Decompressed")));
-	saml->SetRawResponse(Text::CStringNN(mstm.GetBuff(), (UIntOS)mstm.GetLength()));
+	saml->SetRawResponse(Text::CStringNZ(mstm.GetBuff(), (UIntOS)mstm.GetLength()));
 	mstm.SeekFromBeginning(0);
 	this->ParseSAMLLogoutRequest(saml, mstm);
 	MemFreeArr(dataBuff);
 	return saml;
 }
 
-Text::CStringNN Net::SAMLInitErrorGetName(SAMLInitError err)
+Text::CStringZ Net::SAMLInitErrorGetName(SAMLInitError err)
 {
 	switch (err)
 	{

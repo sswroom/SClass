@@ -23,14 +23,14 @@ namespace Net
 			NN<Text::String> content;
 			Bool htmlContent;
 
-			Bool ParseTemplate(NN<Text::StringBuilderUTF8> sbOut, Text::CStringNN tpl, NN<Data::FastStringMapNN<Text::String>> items, NN<IO::LogTool> log);
+			Bool ParseTemplate(NN<Text::StringBuilderUTF8> sbOut, Text::CStringNZ tpl, NN<Data::FastStringMapNN<Text::String>> items, NN<IO::LogTool> log);
 		public:
-			EmailTemplate(Text::CStringNN subject, Text::CStringNN content, Bool htmlContent);
+			EmailTemplate(Text::CStringNZ subject, Text::CStringNZ content, Bool htmlContent);
 			~EmailTemplate();
 
 			Bool FillEmailMessage(NN<Net::Email::EmailMessage> msg, NN<Data::FastStringMapNN<Text::String>> items, NN<IO::LogTool> log);
 
-			static Optional<EmailTemplate> LoadFromFile(Text::CStringNN fileName, Bool htmlContent);
+			static Optional<EmailTemplate> LoadFromFile(Text::CStringNZ fileName, Bool htmlContent);
 		};
 	}
 }

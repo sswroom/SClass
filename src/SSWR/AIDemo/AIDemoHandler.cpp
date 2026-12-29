@@ -7,7 +7,7 @@
 #include "SSWR/AIDemo/AIDemoHandler.h"
 #include "Sync/MutexUsage.h"
 
-Bool __stdcall SSWR::AIDemo::AIDemoHandler::BotFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq, NN<WebServiceHandler> svcHdlr)
+Bool __stdcall SSWR::AIDemo::AIDemoHandler::BotFunc(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq, NN<WebServiceHandler> svcHdlr)
 {
 	NN<AIDemoHandler> me = NN<AIDemoHandler>::ConvertFrom(svcHdlr);
 	NN<Text::String> question;
@@ -38,7 +38,7 @@ Bool __stdcall SSWR::AIDemo::AIDemoHandler::BotFunc(NN<Net::WebServer::WebReques
 	sb.AppendUTF8Char('\"');
 	Net::OpenAIResponse aiResp(cli->GetCurrModel(), sb.ToCString(), nullptr);
 	NN<Net::OpenAIResult> result = cli->SendResponses(aiResp);
-	Text::CStringNN outputText = result->GetOutputMessage();
+	Text::CStringNZ outputText = result->GetOutputMessage();
 	Text::JSONBuilder json(Text::JSONBuilder::OT_OBJECT);
 	json.ObjectAddInt32(CSTR("status"), (Int32)result->GetStatusCode());
 	json.ObjectAddStr(CSTR("answer"), outputText);
@@ -274,7 +274,7 @@ Bool __stdcall SSWR::AIDemo::AIDemoHandler::BotFunc(NN<Net::WebServer::WebReques
 	return me->ResponseJSONStr(req, resp, 0, json.Build());
 }
 
-SSWR::AIDemo::AIDemoHandler::AIDemoHandler(Text::CStringNN rootDir, NN<IO::LogTool> log, NN<SSWR::AIDemo::AIDemoCore> core) : WebServiceHandler(rootDir)
+SSWR::AIDemo::AIDemoHandler::AIDemoHandler(Text::CStringNZ rootDir, NN<IO::LogTool> log, NN<SSWR::AIDemo::AIDemoCore> core) : WebServiceHandler(rootDir)
 {
 	this->log = log;
 	this->core = core;

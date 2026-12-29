@@ -91,7 +91,7 @@ Optional<Text::String> Net::ACMEConn::ProtectedJWK(NN<Text::String> nonce, NN<Te
 	return Text::String::New(sb.ToCString());
 }
 
-NN<Text::String> Net::ACMEConn::EncodeJWS(Optional<Net::SSLEngine> ssl, Text::CStringNN protStr, Text::CStringNN data, NN<Crypto::Cert::X509Key> key, Crypto::Token::JWSignature::Algorithm alg)
+NN<Text::String> Net::ACMEConn::EncodeJWS(Optional<Net::SSLEngine> ssl, Text::CStringNZ protStr, Text::CStringNZ data, NN<Crypto::Cert::X509Key> key, Crypto::Token::JWSignature::Algorithm alg)
 {
 	Text::StringBuilderUTF8 sb;
 	Text::TextBinEnc::Base64Enc b64(Text::TextBinEnc::Base64Enc::Charset::URL, true);
@@ -135,7 +135,7 @@ Bool Net::ACMEConn::KeyHash(NN<Crypto::Cert::X509Key> key, NN<Text::StringBuilde
 	return true;
 }
 
-Optional<Net::HTTPClient> Net::ACMEConn::ACMEPost(NN<Text::String> url, Text::CStringNN data)
+Optional<Net::HTTPClient> Net::ACMEConn::ACMEPost(NN<Text::String> url, Text::CStringNZ data)
 {
 	NN<Crypto::Cert::X509Key> key;
 	NN<Text::String> nonce;
@@ -249,7 +249,7 @@ Optional<Net::ACMEConn::Challenge> Net::ACMEConn::ChallengeParse(UnsafeArray<con
 	return chall;
 }
 
-Net::ACMEConn::ACMEConn(NN<Net::TCPClientFactory> clif, Text::CStringNN serverHost, UInt16 port)
+Net::ACMEConn::ACMEConn(NN<Net::TCPClientFactory> clif, Text::CStringNZ serverHost, UInt16 port)
 {
 	UInt8 buff[2048];
 	UIntOS recvSize;
@@ -583,7 +583,7 @@ Optional<Net::ACMEConn::Challenge> Net::ACMEConn::OrderAuthorize(NN<Text::String
 		cli->ReadToEnd(mstm, 2048);
 		cli.Delete();
 
-		Text::CStringNN sAuthType;
+		Text::CStringZ sAuthType;
 		if (!AuthorizeTypeGetName(authType).SetTo(sAuthType) || Text::StrEqualsICaseC(sAuthType.v, sAuthType.leng, UTF8STRC("UNKNOWN")))
 		{
 			return nullptr;
@@ -732,7 +732,7 @@ Bool Net::ACMEConn::SetKey(NN<Crypto::Cert::X509Key> key)
 	return false;
 }
 
-Bool Net::ACMEConn::LoadKey(Text::CStringNN fileName)
+Bool Net::ACMEConn::LoadKey(Text::CStringNZ fileName)
 {
 	UInt8 keyPEM[4096];
 	UIntOS keyPEMSize = IO::FileStream::LoadFile(fileName, keyPEM, 4096);
@@ -758,7 +758,7 @@ Bool Net::ACMEConn::LoadKey(Text::CStringNN fileName)
 	return false;
 }
 
-Bool Net::ACMEConn::SaveKey(Text::CStringNN fileName)
+Bool Net::ACMEConn::SaveKey(Text::CStringNZ fileName)
 {
 	NN<Crypto::Cert::X509Key> key;
 	if (!this->key.SetTo(key))

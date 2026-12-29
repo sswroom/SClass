@@ -57,7 +57,7 @@ namespace Map
 		void LoadXMLLayers(NN<Text::XMLReader> reader);
 
 	public:
-		WebMapService(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNN wmsURL, Version version, NN<Math::CSys::CoordinateSystem> envCsys);
+		WebMapService(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact, Text::CStringNZ wmsURL, Version version, NN<Math::CSys::CoordinateSystem> envCsys);
 		virtual ~WebMapService();
 
 		virtual NN<Text::String> GetName() const;
@@ -75,10 +75,10 @@ namespace Map
 		void SetLayer(UIntOS index);
 		void SetMapImageType(UIntOS index);
 		void SetLayerCRS(UIntOS index);
-		void SetInfoType(Text::CStringNN name);
-		void SetLayer(Text::CStringNN name);
-		void SetMapImageType(Text::CStringNN name);
-		void SetLayerCRS(Text::CStringNN name);
+		void SetInfoType(Text::CStringNZ name);
+		void SetLayer(Text::CStringNZ name);
+		void SetMapImageType(Text::CStringNZ name);
+		void SetLayerCRS(Text::CStringNZ name);
 		UIntOS GetLayerNames(NN<Data::ArrayListStringNN> nameList) const;
 		UIntOS GetMapImageTypeNames(NN<Data::ArrayListStringNN> nameList) const;
 		UIntOS GetInfoTypeNames(NN<Data::ArrayListStringNN> nameList) const;

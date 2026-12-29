@@ -59,7 +59,7 @@ namespace IO
 		void HandleCommand(CommandHandler cmdHdlr, AnyType userObj);
 
 		static UIntOS GenNMEACommand(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, UnsafeArray<UInt8> buff);
-		static NN<Map::GPSTrack> NMEA2Track(NN<IO::Stream> stm, Text::CStringNN sourceName);
+		static NN<Map::GPSTrack> NMEA2Track(NN<IO::Stream> stm, Text::CStringZ sourceName);
 	};
 }
 #endif

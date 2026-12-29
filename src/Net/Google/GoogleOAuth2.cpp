@@ -5,7 +5,7 @@
 
 //https://developers.google.com/identity/protocols/oauth2/service-account#httprest
 
-Optional<Net::Google::AccessTokenResponse> Net::Google::GoogleOAuth2::GetServiceToken(NN<GoogleServiceAccount> serviceAccount, Text::CStringNN scope)
+Optional<Net::Google::AccessTokenResponse> Net::Google::GoogleOAuth2::GetServiceToken(NN<GoogleServiceAccount> serviceAccount, Text::CStringNZ scope)
 {
 	NN<Crypto::Token::JWToken> token;
 	if (!serviceAccount->ToJWT(this->ssl, scope).SetTo(token))

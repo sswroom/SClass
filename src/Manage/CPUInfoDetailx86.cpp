@@ -118,7 +118,7 @@ Bool Manage::CPUInfoDetail::GetCPUTemp(UIntOS index, OutParam<Double> temp)
 Bool Manage::CPUInfoDetail::GetCPUTemp(UIntOS index, OutParam<Double> temp)
 {
 //	InfoData *info = (InfoData*)this->clsData;
-	Text::CStringNN path;
+	Text::CStringNZ path;
 	switch (index)
 	{
 	case 0:

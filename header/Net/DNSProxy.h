@@ -48,7 +48,7 @@ namespace Net
 			Sync::Event finEvt;
 		} CliRequestStatus;
 	public:
-		typedef void (CALLBACKFUNC DNSProxyRequest)(AnyType userObj, Text::CStringNN reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 reqPort, UInt32 reqId, Double timeUsed);
+		typedef void (CALLBACKFUNC DNSProxyRequest)(AnyType userObj, Text::CStringZ reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> addr, UInt16 reqPort, UInt32 reqId, Double timeUsed);
 	private:
 		NN<Net::SocketFactory> sockf;
 		NN<Net::UDPServer> cli;
@@ -93,7 +93,7 @@ namespace Net
 //		Data::ArrayListNN<const UTF8Char> *whiteList;
 
 		static void __stdcall ClientPacket(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Data::ByteArrayR data, AnyType userData);
-		static void __stdcall OnDNSRequest(AnyType userObj, Text::CStringNN reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId);
+		static void __stdcall OnDNSRequest(AnyType userObj, Text::CStringZ reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId);
 		void RequestDNS(UnsafeArray<const UTF8Char> reqName, Int32 reqType, Int32 reqClass, NN<RequestResult> req);
 		UInt32 NextId();
 		NN<CliRequestStatus> NewCliReq(UInt32 id);
@@ -114,9 +114,9 @@ namespace Net
 		UIntOS GetReqOthList(NN<Data::ArrayListNN<Text::String>> reqList); //no need release
 		UIntOS GetTargetList(NN<Data::ArrayListNN<TargetInfo>> targetList); //no need release
 		UIntOS SearchIPv4(NN<Data::ArrayListNN<Text::String>> reqList, UInt32 ip, UInt32 mask); //no need release
-		Bool GetRequestInfov4(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
-		Bool GetRequestInfov6(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
-		Bool GetRequestInfoOth(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
+		Bool GetRequestInfov4(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
+		Bool GetRequestInfov6(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
+		Bool GetRequestInfoOth(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl);
 		UInt32 GetServerIP();
 		void SetServerIP(UInt32 serverIP);
 		void GetDNSList(NN<Data::ArrayListNative<UInt32>> dnsList);
@@ -126,9 +126,9 @@ namespace Net
 		void SetDisableV6(Bool disableV6);
 		UIntOS GetBlackList(NN<Data::ArrayListNN<Text::String>> blackList);
 		Bool AddBlackList(NN<Text::String> blackList);
-		Bool AddBlackList(Text::CStringNN blackList);
+		Bool AddBlackList(Text::CStringNZ blackList);
 		void HandleDNSRequest(DNSProxyRequest hdlr, AnyType userObj);
-		void SetCustomAnswer(Text::CStringNN name, NN<const Net::SocketUtil::AddressInfo> addr);
+		void SetCustomAnswer(Text::CStringNZ name, NN<const Net::SocketUtil::AddressInfo> addr);
 		void SetWebProxyAutoDiscovery(NN<const Net::SocketUtil::AddressInfo> addr);
 	};
 }

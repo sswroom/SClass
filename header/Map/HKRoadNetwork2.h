@@ -19,7 +19,7 @@ namespace Map
 	private:
 		Optional<DB::ReadingDB> fgdb;
 	public:
-		HKRoadNetwork2(Text::CStringNN fgdbPath, Optional<Math::ArcGISPRJParser> prjParser);
+		HKRoadNetwork2(Text::CStringZ fgdbPath, Optional<Math::ArcGISPRJParser> prjParser);
 		HKRoadNetwork2(NN<DB::ReadingDB> fgdb);
 		~HKRoadNetwork2();
 
@@ -31,8 +31,8 @@ namespace Map
 		Optional<Map::HKTrafficLayer2> CreateTrafficLayer(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Optional<Text::EncodingFactory> encFact);
 		Optional<Map::ShortestPath3D> CreateShortestPath();
 
-		static Text::CStringNN GetDownloadURL();
-		static Text::CStringNN GetDefFileName();
+		static Text::CStringZ GetDownloadURL();
+		static Text::CStringZ GetDefFileName();
 	};
 }
 #endif

@@ -25,7 +25,7 @@ Media::AudioFrameSource::AudioFrameSource(NN<IO::StreamData> fd, NN<const Media:
 	this->blocks = MemAllocArr(Media::AudioFrameSource::AudioFrame, this->maxBlockCnt);
 }
 
-Media::AudioFrameSource::AudioFrameSource(NN<IO::StreamData> fd, NN<const Media::AudioFormat> format, Text::CStringNN name)
+Media::AudioFrameSource::AudioFrameSource(NN<IO::StreamData> fd, NN<const Media::AudioFormat> format, Text::CStringNZ name)
 {
 	this->format.FromAudioFormat(format);
 	if (this->format.frequency == 0)

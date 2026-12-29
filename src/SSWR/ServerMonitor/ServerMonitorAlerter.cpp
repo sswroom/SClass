@@ -2,7 +2,7 @@
 #include "SSWR/ServerMonitor/ServerMonitorAlerter.h"
 #include "SSWR/ServerMonitor/ServerMonitorSMTPAlerter.h"
 
-Optional<SSWR::ServerMonitor::ServerMonitorAlerter> SSWR::ServerMonitor::ServerMonitorAlerter::CreateAlerter(AlertType alertType, Text::CStringNN setting, Text::CStringNN target, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log)
+Optional<SSWR::ServerMonitor::ServerMonitorAlerter> SSWR::ServerMonitor::ServerMonitorAlerter::CreateAlerter(AlertType alertType, Text::CStringNZ setting, Text::CStringNZ target, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log)
 {
 	switch (alertType)
 	{

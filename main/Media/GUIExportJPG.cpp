@@ -9,7 +9,7 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN fileName = CSTR("export.jpg");
+	Text::CStringZ fileName = CSTR("export.jpg");
 	Exporter::GUIJPGExporter exporter;
 	NN<Media::StaticImage> simg;
 

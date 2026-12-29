@@ -406,7 +406,7 @@ UIntOS IO::GPSNMEA::GenNMEACommand(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLe
 	return size + 5;
 }
 
-NN<Map::GPSTrack> IO::GPSNMEA::NMEA2Track(NN<IO::Stream> stm, Text::CStringNN sourceName)
+NN<Map::GPSTrack> IO::GPSNMEA::NMEA2Track(NN<IO::Stream> stm, Text::CStringZ sourceName)
 {
 	NN<Map::GPSTrack> trk;
 	Map::GPSTrack::GPSRecord3 record;

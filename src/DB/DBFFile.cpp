@@ -694,7 +694,7 @@ Data::Timestamp DB::DBFReader::GetTimestamp(UIntOS colIndex)
 	buff[2] = currPtr[2];
 	buff[3] = currPtr[3];
 	buff[4] = 0;
-	tval.year = Data::DateTimeUtil::ParseYearStr(Text::CStringNN((const UTF8Char*)buff, 4));;
+	tval.year = Data::DateTimeUtil::ParseYearStr(Text::CStringNZ((const UTF8Char*)buff, 4));;
 	buff[0] = currPtr[4];
 	buff[1] = currPtr[5];
 	buff[2] = 0;

@@ -18,42 +18,42 @@ IO::ServiceManager::~ServiceManager()
 
 }
 
-Bool IO::ServiceManager::ServiceCreate(Text::CStringNN svcName, Text::CString svcDesc, Text::CStringNN cmdLine, IO::ServiceInfo::ServiceState stype)
+Bool IO::ServiceManager::ServiceCreate(Text::CStringZ svcName, Text::CString svcDesc, Text::CStringZ cmdLine, IO::ServiceInfo::ServiceState stype)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceDelete(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceDelete(Text::CStringZ svcName)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceSetDesc(Text::CStringNN svcName, Text::CStringNN svcDesc)
+Bool IO::ServiceManager::ServiceSetDesc(Text::CStringZ svcName, Text::CStringZ svcDesc)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceStart(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceStart(Text::CStringZ svcName)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceStop(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceStop(Text::CStringZ svcName)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceEnable(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceEnable(Text::CStringZ svcName)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceDisable(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceDisable(Text::CStringZ svcName)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceGetDetail(Text::CStringNN svcName, NN<ServiceDetail> svcDetail)
+Bool IO::ServiceManager::ServiceGetDetail(Text::CStringZ svcName, NN<ServiceDetail> svcDetail)
 {
 	return false;
 }

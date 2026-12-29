@@ -11,9 +11,9 @@ namespace Manage
 		struct ClassData;
 		NN<ClassData> clsData;
 
-		UIntOS NewProcess(Text::CStringNN cmdLine);
+		UIntOS NewProcess(Text::CStringZ cmdLine);
 	public:
-		ProcessExecution(Text::CStringNN cmdLine);
+		ProcessExecution(Text::CStringZ cmdLine);
 		virtual ~ProcessExecution();
 
 		virtual Bool IsDown() const;

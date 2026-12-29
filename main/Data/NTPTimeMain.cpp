@@ -16,7 +16,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	}
 	Net::OSSocketFactory sockf(false);
 	Net::SocketUtil::AddressInfo addr;
-	if (!sockf.DNSResolveIP(Text::CStringNN::FromPtr(cmds[1]), addr))
+	if (!sockf.DNSResolveIP(Text::CStringNZ::FromPtr(cmds[1]), addr))
 	{
 		console.WriteLine(CSTR("Error in resolving IP"));
 		return 1;

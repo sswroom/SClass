@@ -53,7 +53,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputInt32(NN<IO::ConsoleWri
 	{
 		currSize = (UIntOS)(Text::StrInt32(cbuff, output.Get()) - cbuff);
 		currPos = currSize;
-		console->Write(Text::CStringNN(cbuff, currSize));
+		console->Write(Text::CStringZ(cbuff, currSize));
 	}
 	while (true)
 	{
@@ -87,7 +87,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputInt32(NN<IO::ConsoleWri
 					currPos++;
 					currSize++;
 					console->SetCursorPos(state.currX, state.currY);
-					console->Write(Text::CStringNN(cbuff, currSize));
+					console->Write(Text::CStringZ(cbuff, currSize));
 					console->SetCursorPos(state.currX + (UInt32)currPos, state.currY);
 				}
 			}
@@ -115,7 +115,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputInt32(NN<IO::ConsoleWri
 				currPos++;
 				currSize++;
 				console->SetCursorPos(state.currX, state.currY);
-				console->Write(Text::CStringNN(cbuff, currSize));
+				console->Write(Text::CStringZ(cbuff, currSize));
 				console->SetCursorPos(state.currX + (UInt32)currPos, state.currY);
 			}
 		}
@@ -136,7 +136,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputInt32(NN<IO::ConsoleWri
 				cbuff[currSize] = 0;
 
 				console->SetCursorPos(state.currX, state.currY);
-				console->Write(Text::CStringNN(cbuff, currSize));
+				console->Write(Text::CStringZ(cbuff, currSize));
 				console->Write(CSTR(" "));
 				console->SetCursorPos(state.currX + (UInt32)currPos, state.currY);
 			}
@@ -690,7 +690,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputHexBytes(NN<IO::Console
 				currPos++;
 				currSize++;
 				console->SetCursorPos(state.currX, state.currY);
-				console->Write(Text::CStringNN(cbuff, currSize));
+				console->Write(Text::CStringZ(cbuff, currSize));
 				console->SetCursorPos(state.currX + currPos, state.currY);
 			}
 		}
@@ -711,7 +711,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputHexBytes(NN<IO::Console
 				currPos++;
 				currSize++;
 				console->SetCursorPos(state.currX, state.currY);
-				console->Write(Text::CStringNN(cbuff, currSize));
+				console->Write(Text::CStringZ(cbuff, currSize));
 				console->SetCursorPos(state.currX + currPos, state.currY);
 			}
 		}
@@ -732,7 +732,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputHexBytes(NN<IO::Console
 				currPos++;
 				currSize++;
 				console->SetCursorPos(state.currX, state.currY);
-				console->Write(Text::CStringNN(cbuff, currSize));
+				console->Write(Text::CStringZ(cbuff, currSize));
 				console->SetCursorPos(state.currX + currPos, state.currY);
 			}
 		}
@@ -753,7 +753,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputHexBytes(NN<IO::Console
 				cbuff[currSize] = 0;
 
 				console->SetCursorPos(state.currX, state.currY);
-				console->Write(Text::CStringNN(cbuff, currSize));
+				console->Write(Text::CStringZ(cbuff, currSize));
 				console->Write(CSTR(" "));
 				console->SetCursorPos(state.currX + currPos, state.currY);
 			}
@@ -880,7 +880,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputString(NN<IO::ConsoleWr
 				cbuff[currSize] = 0;
 
 				console->SetCursorPos(state.currX, state.currY);
-				console->Write(Text::CStringNN(cbuff, currSize));
+				console->Write(Text::CStringZ(cbuff, currSize));
 				console->Write(CSTR(" "));
 				console->SetCursorPos(state.currX + currPos, state.currY);
 			}
@@ -922,7 +922,7 @@ IO::ConsoleInput::InputReturnType IO::ConsoleInput::InputString(NN<IO::ConsoleWr
 				currPos++;
 				currSize++;
 				console->SetCursorPos(state.currX, state.currY);
-				console->Write(Text::CStringNN(cbuff, currSize));
+				console->Write(Text::CStringZ(cbuff, currSize));
 				console->SetCursorPos(state.currX + currPos, state.currY);
 			}
 		}

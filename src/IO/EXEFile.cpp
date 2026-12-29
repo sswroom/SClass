@@ -70,7 +70,7 @@ IO::ParserType IO::EXEFile::GetParserType() const
 	return IO::ParserType::EXEFile;
 }
 
-void IO::EXEFile::AddProp(Text::CStringNN name, Text::CStringNN value)
+void IO::EXEFile::AddProp(Text::CStringNZ name, Text::CStringNZ value)
 {
 	if (name.leng != 0 && value.leng != 0)
 	{
@@ -94,7 +94,7 @@ Optional<Text::String> IO::EXEFile::GetPropValue(UIntOS index) const
 	return this->propValues.GetItem(index);
 }
 
-UIntOS IO::EXEFile::AddImportModule(Text::CStringNN moduleName)
+UIntOS IO::EXEFile::AddImportModule(Text::CStringNZ moduleName)
 {
 	NN<ImportInfo> imp;
 	imp = MemAllocNN(ImportInfo);
@@ -103,7 +103,7 @@ UIntOS IO::EXEFile::AddImportModule(Text::CStringNN moduleName)
 	return this->importList.Add(imp);
 }
 
-void IO::EXEFile::AddImportFunc(UIntOS modIndex, Text::CStringNN funcName)
+void IO::EXEFile::AddImportFunc(UIntOS modIndex, Text::CStringNZ funcName)
 {
 	NN<ImportInfo> imp;
 	if (this->importList.GetItem(modIndex).SetTo(imp))
@@ -147,7 +147,7 @@ Optional<Text::String> IO::EXEFile::GetImportFunc(UIntOS modIndex, UIntOS funcIn
 	return nullptr;
 }
 
-void IO::EXEFile::AddExportFunc(Text::CStringNN funcName)
+void IO::EXEFile::AddExportFunc(Text::CStringNZ funcName)
 {
 	NN<ExportInfo> exp = MemAllocNN(ExportInfo);
 	exp->funcName = Text::String::New(funcName);
@@ -223,7 +223,7 @@ UInt16 IO::EXEFile::GetDOSCodeSegm() const
 	return envDOS->b16CodeSegm;
 }
 
-void IO::EXEFile::AddResource(Text::CStringNN name, UnsafeArray<const UInt8> data, UIntOS dataSize, UInt32 codePage, ResourceType rt)
+void IO::EXEFile::AddResource(Text::CStringNZ name, UnsafeArray<const UInt8> data, UIntOS dataSize, UInt32 codePage, ResourceType rt)
 {
 	UnsafeArray<UInt8> newData;
 	NN<ResourceInfo> res = MemAllocNN(ResourceInfo);
@@ -246,7 +246,7 @@ Optional<const IO::EXEFile::ResourceInfo> IO::EXEFile::GetResource(UIntOS index)
 	return this->resList.GetItem(index);
 }
 
-Bool IO::EXEFile::GetFileTime(Text::CStringNN fileName, NN<Data::DateTime> fileTimeOut)
+Bool IO::EXEFile::GetFileTime(Text::CStringNZ fileName, NN<Data::DateTime> fileTimeOut)
 {
 	UInt8 buff[64];
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -280,7 +280,7 @@ Bool IO::EXEFile::GetFileTime(Text::CStringNN fileName, NN<Data::DateTime> fileT
 	return true;
 }
 
-Data::Timestamp IO::EXEFile::GetFileTime(Text::CStringNN fileName)
+Data::Timestamp IO::EXEFile::GetFileTime(Text::CStringNZ fileName)
 {
 	UInt8 buff[64];
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
@@ -313,7 +313,7 @@ Data::Timestamp IO::EXEFile::GetFileTime(Text::CStringNN fileName)
 	return Data::Timestamp(Data::TimeInstant(ReadLUInt32(&buff[8]), 0), Data::DateTimeUtil::GetLocalTzQhr());
 }
 
-Text::CStringNN IO::EXEFile::GetResourceTypeName(ResourceType rt)
+Text::CStringZ IO::EXEFile::GetResourceTypeName(ResourceType rt)
 {
 	switch (rt)
 	{

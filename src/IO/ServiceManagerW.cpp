@@ -50,7 +50,7 @@ IO::ServiceManager::~ServiceManager()
 	}
 }
 
-Bool IO::ServiceManager::ServiceCreate(Text::CStringNN svcName, Text::CString svcDesc, Text::CStringNN cmdLine, IO::ServiceInfo::ServiceState stype)
+Bool IO::ServiceManager::ServiceCreate(Text::CStringZ svcName, Text::CString svcDesc, Text::CStringZ cmdLine, IO::ServiceInfo::ServiceState stype)
 {
 	if (this->clsData.IsNull())
 		return false;
@@ -80,7 +80,7 @@ Bool IO::ServiceManager::ServiceCreate(Text::CStringNN svcName, Text::CString sv
     {
 		return false;
     }
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (svcDesc.SetTo(nns))
 	{
 		Text::StrUTF8_WChar(wname, nns.v, 0);
@@ -92,7 +92,7 @@ Bool IO::ServiceManager::ServiceCreate(Text::CStringNN svcName, Text::CString sv
 	return true;
 }
 
-Bool IO::ServiceManager::ServiceDelete(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceDelete(Text::CStringZ svcName)
 {
 	if (this->clsData.IsNull())
 		return false;
@@ -110,7 +110,7 @@ Bool IO::ServiceManager::ServiceDelete(Text::CStringNN svcName)
 	return succ;
 }
 
-Bool IO::ServiceManager::ServiceSetDesc(Text::CStringNN svcName, Text::CStringNN svcDesc)
+Bool IO::ServiceManager::ServiceSetDesc(Text::CStringZ svcName, Text::CStringZ svcDesc)
 {
 	if (this->clsData.IsNull())
 		return false;
@@ -130,7 +130,7 @@ Bool IO::ServiceManager::ServiceSetDesc(Text::CStringNN svcName, Text::CStringNN
 	return succ;
 }
 
-Bool IO::ServiceManager::ServiceStart(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceStart(Text::CStringZ svcName)
 {
 	if (this->clsData.IsNull())
 		return false;
@@ -147,7 +147,7 @@ Bool IO::ServiceManager::ServiceStart(Text::CStringNN svcName)
 	return succ;
 }
 
-Bool IO::ServiceManager::ServiceStop(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceStop(Text::CStringZ svcName)
 {
 	if (this->clsData.IsNull())
 		return false;
@@ -165,17 +165,17 @@ Bool IO::ServiceManager::ServiceStop(Text::CStringNN svcName)
 	return succ;
 }
 
-Bool IO::ServiceManager::ServiceEnable(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceEnable(Text::CStringZ svcName)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceDisable(Text::CStringNN svcName)
+Bool IO::ServiceManager::ServiceDisable(Text::CStringZ svcName)
 {
 	return false;
 }
 
-Bool IO::ServiceManager::ServiceGetDetail(Text::CStringNN svcName, NN<ServiceDetail> svcDetail)
+Bool IO::ServiceManager::ServiceGetDetail(Text::CStringZ svcName, NN<ServiceDetail> svcDetail)
 {
 	if (this->clsData.IsNull())
 		return false;

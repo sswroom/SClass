@@ -30,9 +30,9 @@ namespace Parser
 			struct PDFParseEnv;
 
 			static UInt8 HexValue(UTF8Char c);
-			static Bool ParseHex(Text::CStringNN value, UnsafeArray<UInt8> output, UIntOS outputSize);
-			static Bool ParsePDFString(Text::CStringNN value, UnsafeArray<UInt8> output, UIntOS outputSize);
-			static Bool DeriveStandardRC4Key(NN<Media::PDFParameter> encryption, Text::CStringNN fileID, UnsafeArray<UInt8> fileKey, UIntOS &keyLen);
+			static Bool ParseHex(Text::CStringNZ value, UnsafeArray<UInt8> output, UIntOS outputSize);
+			static Bool ParsePDFString(Text::CStringNZ value, UnsafeArray<UInt8> output, UIntOS outputSize);
+			static Bool DeriveStandardRC4Key(NN<Media::PDFParameter> encryption, Text::CStringNZ fileID, UnsafeArray<UInt8> fileKey, UIntOS &keyLen);
 			static Bool ReadObjectStreamNumber(Data::ByteArrayR data, UIntOS limit, UIntOS &pos, UIntOS &number);
 
 			void SetupEncryption(NN<Media::PDFDocument> doc, NN<PDFXRef> xref);

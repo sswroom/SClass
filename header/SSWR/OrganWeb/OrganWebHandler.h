@@ -27,7 +27,7 @@ namespace SSWR
 			static Net::WebServer::WebSessionManager::SessionState __stdcall OnSessionCheck(NN<Net::WebServer::WebSession> sess, AnyType userObj);
 
 		public:
-			OrganWebHandler(NN<OrganWebEnv> env, UInt32 scnSize, Text::CStringNN rootDir);
+			OrganWebHandler(NN<OrganWebEnv> env, UInt32 scnSize, Text::CStringNZ rootDir);
 			virtual ~OrganWebHandler();
 		};
 	}

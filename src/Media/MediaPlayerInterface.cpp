@@ -33,7 +33,7 @@ Media::MediaPlayerInterface::~MediaPlayerInterface()
 	this->player.Delete();
 }
 
-Bool Media::MediaPlayerInterface::OpenFile(Text::CStringNN fileName, IO::ParserType targetType)
+Bool Media::MediaPlayerInterface::OpenFile(Text::CStringNZ fileName, IO::ParserType targetType)
 {
 	NN<IO::ParsedObject> pobj;
 	IO::StmData::FileData fd(fileName, false);

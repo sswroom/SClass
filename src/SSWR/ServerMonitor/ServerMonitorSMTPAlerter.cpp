@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "SSWR/ServerMonitor/ServerMonitorSMTPAlerter.h"
 
-SSWR::ServerMonitor::ServerMonitorSMTPAlerter::ServerMonitorSMTPAlerter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl,  NN<IO::LogTool> log, Text::CStringNN setting, Text::CStringNN target)
+SSWR::ServerMonitor::ServerMonitorSMTPAlerter::ServerMonitorSMTPAlerter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl,  NN<IO::LogTool> log, Text::CStringNZ setting, Text::CStringNZ target)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -55,7 +55,7 @@ SSWR::ServerMonitor::ServerMonitorSMTPAlerter::ServerMonitorSMTPAlerter(NN<Net::
 	this->toEmails = Text::String::New(target);
 }
 
-SSWR::ServerMonitor::ServerMonitorSMTPAlerter::ServerMonitorSMTPAlerter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Text::CStringNN smtpHost, UInt16 smtpPort, Net::Email::SMTPConn::ConnType connType, Text::CStringNN smtpUser, Text::CStringNN smtpPassword, Text::CStringNN fromEmail, Text::CStringNN toEmails)
+SSWR::ServerMonitor::ServerMonitorSMTPAlerter::ServerMonitorSMTPAlerter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Text::CStringZ smtpHost, UInt16 smtpPort, Net::Email::SMTPConn::ConnType connType, Text::CStringZ smtpUser, Text::CStringZ smtpPassword, Text::CStringNZ fromEmail, Text::CStringNZ toEmails)
 {
 	this->clif = clif;
 	this->ssl = ssl;
@@ -84,7 +84,7 @@ Bool SSWR::ServerMonitor::ServerMonitorSMTPAlerter::HasError() const
 	return this->cli.IsNull();
 }
 
-Bool SSWR::ServerMonitor::ServerMonitorSMTPAlerter::Send(Text::CStringNN serverName)
+Bool SSWR::ServerMonitor::ServerMonitorSMTPAlerter::Send(Text::CStringNZ serverName)
 {
 	NN<Net::Email::SMTPClient> cli;
 	if (!this->cli.SetTo(cli))

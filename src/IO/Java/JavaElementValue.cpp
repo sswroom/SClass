@@ -47,7 +47,7 @@ Optional<IO::Java::JavaElementValue> IO::Java::JavaElementValue::ParseElementVal
 			{
 				UInt16 strLen = ReadMUInt16(&constPtr[1]);
 				NN<JavaStringValue> val;
-				NEW_CLASSNN(val, JavaStringValue(Text::CStringNN(&constPtr[3], strLen)));
+				NEW_CLASSNN(val, JavaStringValue(Text::CStringNZ(&constPtr[3], strLen)));
 				annoPtr.Set(anno + 3);
 				return val;
 			}
@@ -108,7 +108,7 @@ Optional<IO::Java::JavaElementValue> IO::Java::JavaElementValue::ParseElementVal
 			{
 				NN<JavaType> type;
 				NN<JavaClassValue> val;
-				NEW_CLASSNN(type, JavaType(Text::CStringNN(&constPtr[3], ReadMUInt16(&constPtr[1]))));
+				NEW_CLASSNN(type, JavaType(Text::CStringNZ(&constPtr[3], ReadMUInt16(&constPtr[1]))));
 				NEW_CLASSNN(val, JavaClassValue(type));
 				anno += 3;
 				annoPtr.Set(anno);
@@ -150,8 +150,8 @@ Optional<IO::Java::JavaElementValue> IO::Java::JavaElementValue::ParseElementVal
 			{
 				NN<JavaType> type;
 				NN<JavaEnumValue> val;
-				NEW_CLASSNN(type, JavaType(Text::CStringNN(&typeNamePtr[3], ReadMUInt16(&typeNamePtr[1]))));
-				NEW_CLASSNN(val, JavaEnumValue(type, Text::CStringNN(&constNamePtr[3], ReadMUInt16(&constNamePtr[1]))));
+				NEW_CLASSNN(type, JavaType(Text::CStringNZ(&typeNamePtr[3], ReadMUInt16(&typeNamePtr[1]))));
+				NEW_CLASSNN(val, JavaEnumValue(type, Text::CStringNZ(&constNamePtr[3], ReadMUInt16(&constNamePtr[1]))));
 				anno += 5;
 				annoPtr.Set(anno);
 				return val;

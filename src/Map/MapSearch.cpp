@@ -10,7 +10,7 @@
 #include "Text/MyStringFloat.h"
 #include "Text/MyStringW.h"
 
-Map::MapSearch::MapSearch(Text::CStringNN fileName, NN<Map::MapSearchManager> manager)
+Map::MapSearch::MapSearch(Text::CStringNZ fileName, NN<Map::MapSearchManager> manager)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;

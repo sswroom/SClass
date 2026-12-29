@@ -9,9 +9,9 @@ namespace Net
 		class NodeModuleHandler : public Net::WebServer::HTTPDirectoryHandler
 		{
 		public:
-			NodeModuleHandler(Text::CStringNN rootDir, UInt64 fileCacheSize);
+			NodeModuleHandler(Text::CStringNZ rootDir, UInt64 fileCacheSize);
 			virtual ~NodeModuleHandler();
-			virtual Bool FileValid(Text::CStringNN subReq);
+			virtual Bool FileValid(Text::CStringNZ subReq);
 		};
 	}
 }

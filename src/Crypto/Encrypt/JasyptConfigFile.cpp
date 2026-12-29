@@ -40,7 +40,7 @@ Optional<Text::String> Crypto::Encrypt::JasyptConfigFile::GetCateValue(NN<Text::
 		return nullptr;
 	if (s->StartsWith(UTF8STRC("ENC(")) && s->EndsWith(')') && s->leng < 512)
 	{
-		UIntOS leng = this->enc.DecryptB64(Text::CStringNN(&s->v[4], s->leng - 5), sbuff);
+		UIntOS leng = this->enc.DecryptB64(Text::CStringNZ(&s->v[4], s->leng - 5), sbuff);
 		if (Text::StringTool::IsTextASCII(Data::ByteArrayR(sbuff, leng)))
 		{
 			if (!this->decVals.GetNN(category).SetTo(cate))
@@ -77,7 +77,7 @@ Optional<Text::String> Crypto::Encrypt::JasyptConfigFile::GetCateValue(Text::CSt
 		return nullptr;
 	if (s->StartsWith(UTF8STRC("ENC(")) && s->EndsWith(')'))
 	{
-		UIntOS leng = this->enc.DecryptB64(Text::CStringNN(&s->v[4], s->leng - 5), sbuff);
+		UIntOS leng = this->enc.DecryptB64(Text::CStringNZ(&s->v[4], s->leng - 5), sbuff);
 		if (Text::StringTool::IsTextASCII(Data::ByteArrayR(sbuff, leng)))
 		{
 			if (!this->decVals.GetC(category).SetTo(cate))

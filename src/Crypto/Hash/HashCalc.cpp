@@ -22,7 +22,7 @@ void Crypto::Hash::HashCalc::Calc(UnsafeArray<const UInt8> buff, UIntOS size, Un
 	this->hash->GetValue(hashVal);
 }
 
-void Crypto::Hash::HashCalc::CalcStr(Text::CStringNN s, UnsafeArray<UInt8> hashVal)
+void Crypto::Hash::HashCalc::CalcStr(Text::CStringNZ s, UnsafeArray<UInt8> hashVal)
 {
 	this->Calc(s.v, s.leng, hashVal);
 }

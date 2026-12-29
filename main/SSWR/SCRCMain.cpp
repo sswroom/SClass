@@ -111,7 +111,7 @@ public:
 		this->fileName = nullptr;
 	}
 
-	virtual void ProgressStart(Text::CStringNN name, UInt64 count)
+	virtual void ProgressStart(Text::CStringZ name, UInt64 count)
 	{
 		UIntOS i;
 		NN<Text::String> nnname;

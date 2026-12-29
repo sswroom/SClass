@@ -11,7 +11,7 @@ struct Manage::ProcessExecution::ClassData
 	int in[2];
 };
 
-UIntOS Manage::ProcessExecution::NewProcess(Text::CStringNN cmdLine)
+UIntOS Manage::ProcessExecution::NewProcess(Text::CStringZ cmdLine)
 {
 	NN<ClassData> clsData = MemAllocNN(ClassData);
 	clsData->in[0] = 0;
@@ -88,7 +88,7 @@ UIntOS Manage::ProcessExecution::NewProcess(Text::CStringNN cmdLine)
 	return (UIntOS)pid;
 }
 
-Manage::ProcessExecution::ProcessExecution(Text::CStringNN cmdLine) : Process(NewProcess(cmdLine), false), IO::Stream(cmdLine)
+Manage::ProcessExecution::ProcessExecution(Text::CStringZ cmdLine) : Process(NewProcess(cmdLine), false), IO::Stream(cmdLine)
 {
 }
 

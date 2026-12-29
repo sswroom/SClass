@@ -5,7 +5,7 @@
 
 #include <stdio.h>
 
-void PrintSvcDetail(IO::ServiceManager *svcMgr, Text::CStringNN svcName)
+void PrintSvcDetail(IO::ServiceManager *svcMgr, Text::CStringZ svcName)
 {
 	IO::ServiceManager::ServiceDetail svc;
 	if (svcMgr->ServiceGetDetail(svcName, svc))
@@ -22,7 +22,7 @@ void PrintSvcDetail(IO::ServiceManager *svcMgr, Text::CStringNN svcName)
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN svcName = CSTR("mariadb");
+	Text::CStringZ svcName = CSTR("mariadb");
 	IO::ServiceManager svcMgr;
 	Data::ArrayListNN<IO::ServiceManager::ServiceItem> svcList;
 	svcMgr.QueryServiceList(svcList);

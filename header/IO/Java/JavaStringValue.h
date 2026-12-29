@@ -11,7 +11,7 @@ namespace IO
 		private:
 			NN<Text::String> s;
 		public:
-			JavaStringValue(Text::CStringNN s);
+			JavaStringValue(Text::CStringNZ s);
 			virtual ~JavaStringValue();
 
 			NN<Text::String> GetString() const;

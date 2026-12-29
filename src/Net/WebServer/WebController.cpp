@@ -3,7 +3,7 @@
 #include "Net/WebServer/WebController.h"
 #include "Text/StringBuilderUTF8.h"
 
-Net::WebServer::WebController::WebController(Text::CStringNN svcPath)
+Net::WebServer::WebController::WebController(Text::CStringNZ svcPath)
 {
 	this->svcPath = Text::String::New(svcPath);
 }
@@ -21,7 +21,7 @@ Net::WebServer::WebController::~WebController()
 	this->svcPath->Release();
 }
 
-Bool Net::WebServer::WebController::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::WebController::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	Optional<ServiceInfo> service;
 	NN<ServiceInfo> nnservice;
@@ -53,7 +53,7 @@ Bool Net::WebServer::WebController::ProcessRequest(NN<Net::WebServer::WebRequest
 				{
 					sb.AppendC(UTF8STRC(", "));
 				}
-				Text::CStringNN name = Net::WebUtil::RequestMethodGetName((Net::WebUtil::RequestMethod)nnservice->funcs.GetKey(i));
+				Text::CStringZ name = Net::WebUtil::RequestMethodGetName((Net::WebUtil::RequestMethod)nnservice->funcs.GetKey(i));
 				sb.AppendC(name.v, name.leng);
 				i++;
 			}
@@ -65,7 +65,7 @@ Bool Net::WebServer::WebController::ProcessRequest(NN<Net::WebServer::WebRequest
 	return false;
 }
 
-void Net::WebServer::WebController::AddService(Text::CStringNN svcPath, Net::WebUtil::RequestMethod reqMeth, ServiceFunc func)
+void Net::WebServer::WebController::AddService(Text::CStringNZ svcPath, Net::WebUtil::RequestMethod reqMeth, ServiceFunc func)
 {
 	NN<ServiceInfo> service;
 	Text::StringBuilderUTF8 sb;

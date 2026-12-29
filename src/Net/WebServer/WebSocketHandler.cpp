@@ -14,7 +14,7 @@ Net::WebServer::WebSocketHandler::~WebSocketHandler()
 
 }
 
-Bool Net::WebServer::WebSocketHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+Bool Net::WebServer::WebSocketHandler::ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 {
 	NN<Text::String> upgrade;
 	NN<Text::String> conn;
@@ -39,7 +39,7 @@ Bool Net::WebServer::WebSocketHandler::ProcessRequest(NN<Net::WebServer::WebRequ
 	}
 	Text::StringBuilderUTF8 sb;
 	sb.Append(secWebSocketProtocol);
-	Text::CStringNN protocol = CSTR("");
+	Text::CStringZ protocol = CSTR("");
 	Text::PString parr[2];
 	UIntOS nStrs;
 	parr[1] = sb;

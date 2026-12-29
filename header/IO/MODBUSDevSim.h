@@ -10,7 +10,7 @@ namespace IO
 	public:
 		virtual ~MODBUSDevSim() {}
 
-		virtual Text::CStringNN GetName() = 0;
+		virtual Text::CStringZ GetName() = 0;
 		virtual UIntOS GetValueCount() = 0;
 		virtual Text::CString GetValueName(UIntOS index) = 0;
 		virtual Bool GetValue(UIntOS index, NN<Text::StringBuilderUTF8> sb) = 0;

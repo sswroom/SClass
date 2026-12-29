@@ -35,7 +35,7 @@ void Net::WLANLinuxMTKInterface::Reopen()
 	this->id = (void*)(IntOS)(socket(AF_INET, SOCK_DGRAM, 0) + 1);
 }
 
-Net::WLANLinuxMTKInterface::WLANLinuxMTKInterface(Text::CStringNN name, void *id, Net::WirelessLAN::INTERFACE_STATE state, UInt32 setCmd, UInt32 siteSurveyCmd)
+Net::WLANLinuxMTKInterface::WLANLinuxMTKInterface(Text::CStringNZ name, void *id, Net::WirelessLAN::INTERFACE_STATE state, UInt32 setCmd, UInt32 siteSurveyCmd)
 {
 	this->name = Text::String::New(name);
 	this->id = (void*)(IntOS)(socket(AF_INET, SOCK_DGRAM, 0) + 1);

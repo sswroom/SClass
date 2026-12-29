@@ -46,7 +46,7 @@ Bool __stdcall IO::Device::SIM7000::CheckATCommand(AnyType userObj, UnsafeArray<
 				sarr[2].leng = i;
 			}
 			Sync::MutexUsage mutUsage(me->dnsMut);
-			Text::CStringNN dnsReq;
+			Text::CStringNZ dnsReq;
 			NN<Net::SocketUtil::AddressInfo> dnsResp;
 			if (me->dnsReq.SetTo(dnsReq) && dnsResp.Set(me->dnsResp))
 			{
@@ -369,7 +369,7 @@ Bool IO::Device::SIM7000::NetSetLocalPortUDP(UIntOS index, UInt16 port)
 	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
 }
 
-Bool IO::Device::SIM7000::NetSetAPN(Text::CStringNN apn)
+Bool IO::Device::SIM7000::NetSetAPN(Text::CStringNZ apn)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr = Text::StrConcatC(sbuff, UTF8STRC("AT+CSTT=\""));
@@ -416,7 +416,7 @@ Bool IO::Device::SIM7000::NetGetDNSList(NN<Data::ArrayListNative<UInt32>> dnsLis
 	return false;
 }
 
-Bool IO::Device::SIM7000::NetDNSResolveIP(Text::CStringNN domain, NN<Net::SocketUtil::AddressInfo> addr)
+Bool IO::Device::SIM7000::NetDNSResolveIP(Text::CStringNZ domain, NN<Net::SocketUtil::AddressInfo> addr)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr = Text::StrConcatC(sbuff, UTF8STRC("AT+CDNSGIP=\""));
@@ -424,7 +424,7 @@ Bool IO::Device::SIM7000::NetDNSResolveIP(Text::CStringNN domain, NN<Net::Socket
 	*sptr++ = '"';
 	*sptr = 0;
 	Sync::MutexUsage mutUsage(this->dnsMut);
-	Text::CStringNN dnsReq;
+	Text::CStringNZ dnsReq;
 	while (this->dnsReq.SetTo(dnsReq))
 	{
 		mutUsage.EndUse();

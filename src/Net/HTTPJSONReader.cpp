@@ -7,7 +7,7 @@
 #include <stdio.h>
 #endif
 
-Optional<Text::JSONBase> Net::HTTPJSONReader::Read(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url)
+Optional<Text::JSONBase> Net::HTTPJSONReader::Read(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ url)
 {
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(clif, ssl, url, Net::WebUtil::RequestMethod::HTTP_GET, true);
 	if (cli->IsError())

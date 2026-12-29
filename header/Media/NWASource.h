@@ -18,7 +18,7 @@ namespace Media
 
 	public:
 		NWASource(NN<IO::StreamData> fd, UInt32 sampleCount, UInt32 blockSize, UInt32 compLevel, UInt32 nBlocks, NN<const Media::AudioFormat> format, NN<Text::String> name);
-		NWASource(NN<IO::StreamData> fd, UInt32 sampleCount, UInt32 blockSize, UInt32 compLevel, UInt32 nBlocks, NN<const Media::AudioFormat> format, Text::CStringNN name);
+		NWASource(NN<IO::StreamData> fd, UInt32 sampleCount, UInt32 blockSize, UInt32 compLevel, UInt32 nBlocks, NN<const Media::AudioFormat> format, Text::CStringNZ name);
 		virtual ~NWASource();
 
 		virtual Data::Duration GetStreamTime();

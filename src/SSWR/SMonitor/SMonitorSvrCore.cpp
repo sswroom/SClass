@@ -418,7 +418,7 @@ void __stdcall SSWR::SMonitor::SMonitorSvrCore::OnNotifyUDPPacket(NN<const Net::
 	{
 		if (data.GetSize() >= 25)
 		{
-			Text::CStringNN pwd = notifyPwd->ToCString();
+			Text::CStringZ pwd = notifyPwd->ToCString();
 			UInt32 crcVal;
 			{
 				Sync::MutexUsage mutUsage(me->notifyCRCMut);
@@ -434,7 +434,7 @@ void __stdcall SSWR::SMonitor::SMonitorSvrCore::OnNotifyUDPPacket(NN<const Net::
 				Int64 t = currTime.DiffSec(ts);
 				if (t >= -180 && t <= 180)
 				{
-					me->NewNotify(addr, port, ts, data[16], ReadLUInt32(&data[17]), Text::CStringNN(&data[21], data.GetSize() - 25));
+					me->NewNotify(addr, port, ts, data[16], ReadLUInt32(&data[17]), Text::CStringNZ(&data[21], data.GetSize() - 25));
 				}
 				else
 				{
@@ -617,7 +617,7 @@ void SSWR::SMonitor::SMonitorSvrCore::DataSkipped(NN<IO::Stream> stm, AnyType st
 {
 }
 
-void SSWR::SMonitor::SMonitorSvrCore::NewNotify(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Data::Timestamp ts, UInt8 type, UInt32 procId, Text::CStringNN progName)
+void SSWR::SMonitor::SMonitorSvrCore::NewNotify(NN<const Net::SocketUtil::AddressInfo> addr, UInt16 port, Data::Timestamp ts, UInt8 type, UInt32 procId, Text::CStringNZ progName)
 {
 	NN<Text::String> emailFrom;
 	NN<Net::Email::EmailSender> emailSender;
@@ -1592,7 +1592,7 @@ Optional<SSWR::SMonitor::SMonitorSvrCore::DeviceInfo> SSWR::SMonitor::SMonitorSv
 	return this->DevAdd(cliId, CSTR("UDP Unknown"), CSTR("UDP Unknown"));
 }
 
-Optional<SSWR::SMonitor::SMonitorSvrCore::DeviceInfo> SSWR::SMonitor::SMonitorSvrCore::DevAdd(Int64 cliId, Text::CStringNN cpuName, Text::CStringNN platformName)
+Optional<SSWR::SMonitor::SMonitorSvrCore::DeviceInfo> SSWR::SMonitor::SMonitorSvrCore::DevAdd(Int64 cliId, Text::CStringNZ cpuName, Text::CStringNZ platformName)
 {
 	NN<DeviceInfo> dev;
 	Sync::RWMutexUsage devMutUsage(this->devMut, true);
@@ -2009,7 +2009,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceModify(Int64 cliId, Text::CString de
 	NN<DeviceInfo> dev;
 	if (!DeviceGet(cliId).SetTo(dev))
 		return false;
-	Text::CStringNN nndevName;
+	Text::CStringZ nndevName;
 	if (devName.SetTo(nndevName) && nndevName.leng == 0)
 	{
 		devName.v = nullptr;
@@ -2044,7 +2044,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceModify(Int64 cliId, Text::CString de
 
 Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReadings(NN<DeviceInfo> dev, Text::CString readings)
 {
-	Text::CStringNN nnreadings;
+	Text::CStringZ nnreadings;
 	if (readings.SetTo(nnreadings) && nnreadings.leng == 0)
 	{
 		readings = nullptr;
@@ -2098,7 +2098,7 @@ Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetReadings(NN<DeviceInfo> dev, Text
 
 Bool SSWR::SMonitor::SMonitorSvrCore::DeviceSetDigitals(NN<DeviceInfo> dev, Text::CString digitals)
 {
-	Text::CStringNN nndigitals;
+	Text::CStringZ nndigitals;
 	if (digitals.SetTo(nndigitals) && nndigitals.leng == 0)
 	{
 		digitals = nullptr;

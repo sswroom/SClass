@@ -9,7 +9,7 @@ namespace Net
 	class DNSServer
 	{
 	public:
-		typedef void (CALLBACKFUNC DNSRequest)(AnyType userObj, Text::CStringNN reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId);
+		typedef void (CALLBACKFUNC DNSRequest)(AnyType userObj, Text::CStringZ reqName, Int32 reqType, Int32 reqClass, NN<const Net::SocketUtil::AddressInfo> reqAddr, UInt16 reqPort, UInt32 reqId);
 	private:
 		NN<Net::UDPServer> svr;
 		NN<Net::SocketFactory> sockf;

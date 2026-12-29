@@ -9,7 +9,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	IO::ConsoleWriter console;
 	Parser::FileParser::X509Parser parser;
-	Text::CStringNN fileName = CSTR("/home/sswroom/Progs/Temp/keys/server.crt");
+	Text::CStringZ fileName = CSTR("/home/sswroom/Progs/Temp/keys/server.crt");
 
 	IO::StmData::FileData fd(fileName, false);
 	parser.ParseFile(fd, nullptr, IO::ParserType::ASN1Data);

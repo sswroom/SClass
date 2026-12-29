@@ -474,7 +474,7 @@ UnsafeArrayOpt<UTF8Char> Media::M2VStreamSource::GetSourceName(UnsafeArray<UTF8C
 	return this->pbc->GetMediaName(buff);
 }
 
-Text::CStringNN Media::M2VStreamSource::GetFilterName()
+Text::CStringZ Media::M2VStreamSource::GetFilterName()
 {
 	return CSTR("M2VStreamSource");
 }

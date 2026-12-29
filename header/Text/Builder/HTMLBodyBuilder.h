@@ -28,16 +28,16 @@ namespace Text
 			void BeginTableRow();
 			void BeginTableRowPixelHeight(UIntOS pxHeight);
 			void EndElement();
-			void AddTableHeader(Text::CStringNN content);
-			void AddTableData(Text::CStringNN content);
-			void AddTableData(Text::CStringNN content, UIntOS colSpan, UIntOS rowSpan, HAlignment halign, VAlignment valign);
+			void AddTableHeader(Text::CStringZ content);
+			void AddTableData(Text::CStringZ content);
+			void AddTableData(Text::CStringZ content, UIntOS colSpan, UIntOS rowSpan, HAlignment halign, VAlignment valign);
 			void AddInputText(Text::CString id, Text::CString name, Text::CString value);
 			void AddInputButton(Text::CString id, Text::CString label, Text::CString onClick);
 
-			void WriteHeading1(Text::CStringNN content);
-			void WriteHeading2(Text::CStringNN content);
-			void WriteHeading3(Text::CStringNN content);
-			void WriteHeading4(Text::CStringNN content);
+			void WriteHeading1(Text::CStringZ content);
+			void WriteHeading2(Text::CStringZ content);
+			void WriteHeading3(Text::CStringZ content);
+			void WriteHeading4(Text::CStringZ content);
 		};
 	}
 }

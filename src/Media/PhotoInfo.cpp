@@ -82,7 +82,7 @@ Media::PhotoInfo::PhotoInfo(NN<IO::StreamData> fd)
 
 	if (Media::JPEGFile::ParseJPEGHeaders(fd, exif, xmf, icc, width, height) || Parser::FileParser::AVIFParser::ParseHeaders(fd, exif, xmf, icc, width, height) || Parser::FileParser::HEIFParser::ParseHeaders(fd, exif, xmf, icc, width, height))
 	{	
-		Text::CStringNN ctxt;
+		Text::CStringZ ctxt;
 		Data::DateTime dt;
 		this->succ = true;
 

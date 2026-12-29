@@ -111,7 +111,7 @@ NN<const Data::ReadingListNN<IO::BTScanLog::DevEntry>> IO::BTScanLog::GetRandomL
 	return this->randDevs;
 }
 
-Text::CStringNN IO::BTScanLog::RadioTypeGetName(RadioType radioType)
+Text::CStringZ IO::BTScanLog::RadioTypeGetName(RadioType radioType)
 {
 	switch (radioType)
 	{
@@ -125,7 +125,7 @@ Text::CStringNN IO::BTScanLog::RadioTypeGetName(RadioType radioType)
 	}
 }
 
-Text::CStringNN IO::BTScanLog::AddressTypeGetName(AddressType addrType)
+Text::CStringZ IO::BTScanLog::AddressTypeGetName(AddressType addrType)
 {
 	switch (addrType)
 	{
@@ -139,7 +139,7 @@ Text::CStringNN IO::BTScanLog::AddressTypeGetName(AddressType addrType)
 	}
 }
 
-Text::CStringNN IO::BTScanLog::AdvTypeGetName(AdvType advType)
+Text::CStringZ IO::BTScanLog::AdvTypeGetName(AdvType advType)
 {
 	switch (advType)
 	{

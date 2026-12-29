@@ -3,7 +3,7 @@
 #include "IO/Path.h"
 #include "IO/PowerInfo.h"
 
-Bool Power_ReadIntFile(Text::CStringNN filePath, OutParam<Int32> val)
+Bool Power_ReadIntFile(Text::CStringNZ filePath, OutParam<Int32> val)
 {
 	UInt8 buff[128];
 	UIntOS readSize;
@@ -36,7 +36,7 @@ Bool Power_ReadIntFile(Text::CStringNN filePath, OutParam<Int32> val)
 	return succ;
 }
 
-Bool Power_ReadStrFile(Text::CStringNN filePath, UnsafeArray<UTF8Char> val, UIntOS maxCharCnt)
+Bool Power_ReadStrFile(Text::CStringNZ filePath, UnsafeArray<UTF8Char> val, UIntOS maxCharCnt)
 {
 	UIntOS readSize;
 	Bool succ = false;

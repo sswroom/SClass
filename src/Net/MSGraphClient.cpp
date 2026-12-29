@@ -137,7 +137,7 @@ Bool Net::MSGraphEventMessageRequest::IsKnownType(Text::CStringNN type)
 	return false;
 }*/
 
-Optional<Net::MSGraphAccessToken> Net::MSGraphClient::AccessTokenParse(Net::WebStatus::StatusCode status, Text::CStringNN content)
+Optional<Net::MSGraphAccessToken> Net::MSGraphClient::AccessTokenParse(Net::WebStatus::StatusCode status, Text::CStringZ content)
 {
 	NN<IO::LogTool> log;
 	if (status != Net::WebStatus::SC_OK)
@@ -222,7 +222,7 @@ Optional<Net::MSGraphAccessToken> Net::MSGraphClient::AccessTokenParse(Net::WebS
 	}
 }
 
-template<class T> Bool Net::MSGraphClient::GetList(NN<MSGraphAccessToken> token, Text::CStringNN url, Text::CStringNN funcName, NN<Data::ArrayListNN<T>> dataList)
+template<class T> Bool Net::MSGraphClient::GetList(NN<MSGraphAccessToken> token, Text::CStringNZ url, Text::CStringZ funcName, NN<Data::ArrayListNN<T>> dataList)
 {
 	NN<Net::HTTPClient> cli = Net::HTTPClient::CreateConnect(this->clif, this->ssl, url, Net::WebUtil::RequestMethod::HTTP_GET, false);
 	token->InitClient(cli);
@@ -320,7 +320,7 @@ template<class T> Bool Net::MSGraphClient::GetList(NN<MSGraphAccessToken> token,
 	return false;
 }
 
-void Net::MSGraphClient::BuildRcpt(NN<Text::JSONBuilder> builder, NN<const Data::ArrayListNN<Net::Email::EmailMessage::EmailAddress>> recpList, Net::Email::EmailMessage::RecipientType type, Text::CStringNN name)
+void Net::MSGraphClient::BuildRcpt(NN<Text::JSONBuilder> builder, NN<const Data::ArrayListNN<Net::Email::EmailMessage::EmailAddress>> recpList, Net::Email::EmailMessage::RecipientType type, Text::CStringNZ name)
 {
 	UIntOS i;
 	UIntOS j;
@@ -381,7 +381,7 @@ void Net::MSGraphClient::SetAttSplitSize(UIntOS attSplitSize)
 	this->attSplitSize = attSplitSize;
 }
 
-Optional<Net::MSGraphAccessToken> Net::MSGraphClient::AccessTokenGet(Text::CStringNN tenantId, Text::CStringNN clientId, Text::CStringNN clientSecret, Text::CString scope)
+Optional<Net::MSGraphAccessToken> Net::MSGraphClient::AccessTokenGet(Text::CStringZ tenantId, Text::CStringZ clientId, Text::CStringZ clientSecret, Text::CString scope)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
@@ -407,7 +407,7 @@ Optional<Net::MSGraphAccessToken> Net::MSGraphClient::AccessTokenGet(Text::CStri
 	cli->FormAdd(CSTR("client_id"), clientId);
 	cli->FormAdd(CSTR("client_secret"), clientSecret);
 	cli->FormAdd(CSTR("grant_type"), CSTR("client_credentials"));
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (scope.SetTo(nns))
 		cli->FormAdd(CSTR("scope"), nns);
 	else
@@ -448,7 +448,7 @@ Optional<Net::MSGraphEntity> Net::MSGraphClient::EntityGet(NN<MSGraphAccessToken
 	NN<IO::LogTool> log;
 	Text::StringBuilderUTF8 sb;
 	sb.Append(GRAPHROOT);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (userName.SetTo(nns))
 	{
 		sb.Append(CSTR("/users/"));
@@ -516,7 +516,7 @@ Bool Net::MSGraphClient::MailMessagesGet(NN<MSGraphAccessToken> token, Text::CSt
 	NN<IO::LogTool> log;
 	Text::StringBuilderUTF8 sb;
 	sb.Append(GRAPHROOT);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (userName.SetTo(nns))
 	{
 		sb.Append(CSTR("/users/"));
@@ -670,7 +670,7 @@ Bool Net::MSGraphClient::MailFoldersGet(NN<MSGraphAccessToken> token, Text::CStr
 		return false;
 	Text::StringBuilderUTF8 sb;
 	sb.Append(GRAPHROOT);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (userName.SetTo(nns))
 	{
 		sb.Append(CSTR("/users/"));
@@ -696,7 +696,7 @@ Optional<Net::MSGraphEventMessageRequest> Net::MSGraphClient::MailMessageCreate(
 	NN<IO::LogTool> log;
 	Text::StringBuilderUTF8 sb;
 	sb.Append(GRAPHROOT);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	NN<Text::String> s;
 	if (userName.SetTo(nns))
 	{
@@ -713,7 +713,7 @@ Optional<Net::MSGraphEventMessageRequest> Net::MSGraphClient::MailMessageCreate(
 	builder.ObjectAddStrOptC(CSTR("subject"), message->GetSubject());
 	UIntOS contentLen;
 	UnsafeArray<UInt8> content;
-	Text::CStringNN cstr;
+	Text::CStringNZ cstr;
 	if (message->GetContent(contentLen).SetTo(content))
 	{
 		builder.ObjectBeginObject(CSTR("body"));
@@ -725,7 +725,7 @@ Optional<Net::MSGraphEventMessageRequest> Net::MSGraphClient::MailMessageCreate(
 		{
 			builder.ObjectAddStr(CSTR("contentType"), CSTR("text"));
 		}
-		builder.ObjectAddStr(CSTR("content"), Text::CStringNN(content, (UIntOS)contentLen));
+		builder.ObjectAddStr(CSTR("content"), Text::CStringNZ(content, (UIntOS)contentLen));
 		builder.ObjectEnd();
 	}
 	NN<const Data::ArrayListNN<Net::Email::EmailMessage::EmailAddress>> recpList = message->GetRecpList();
@@ -1067,7 +1067,7 @@ Bool Net::MSGraphClient::MailMessageSend(NN<MSGraphAccessToken> token, Text::CSt
 	NN<IO::LogTool> log;
 	Text::StringBuilderUTF8 sb;
 	sb.Append(GRAPHROOT);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (userName.SetTo(nns))
 	{
 		sb.Append(CSTR("/users/"));
@@ -1116,7 +1116,7 @@ Bool Net::MSGraphClient::MailMessageSend(NN<MSGraphAccessToken> token, Text::CSt
 	return false;
 }
 
-Bool Net::MSGraphClient::MailMessageDelete(NN<MSGraphAccessToken> token, Text::CString userName, Text::CStringNN msgId)
+Bool Net::MSGraphClient::MailMessageDelete(NN<MSGraphAccessToken> token, Text::CString userName, Text::CStringNZ msgId)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -1125,7 +1125,7 @@ Bool Net::MSGraphClient::MailMessageDelete(NN<MSGraphAccessToken> token, Text::C
 	NN<IO::LogTool> log;
 	Text::StringBuilderUTF8 sb;
 	sb.Append(GRAPHROOT);
-	Text::CStringNN nns;
+	Text::CStringZ nns;
 	if (userName.SetTo(nns))
 	{
 		sb.Append(CSTR("/users/"));
@@ -1188,7 +1188,7 @@ Bool Net::MSGraphClient::SendEmail(NN<MSGraphAccessToken> token, Text::CString u
 	return false;
 }
 
-Bool Net::MSGraphClient::HasUnknownTypes(NN<Text::JSONObject> obj, IsKnownTypeFunc isKnownType, Text::CStringNN typeName)
+Bool Net::MSGraphClient::HasUnknownTypes(NN<Text::JSONObject> obj, IsKnownTypeFunc isKnownType, Text::CStringZ typeName)
 {
 	Bool ret = false;
 	Data::ArrayListNN<Text::String> names;

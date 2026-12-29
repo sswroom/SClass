@@ -97,7 +97,7 @@ void __stdcall OnNumberPlate(AnyType userObj, NN<Media::StaticImage> simg, Math:
 	printf("Parsed Number Plate: %s\r\n", result->v.Ptr());
 }
 
-void TestFile2(Text::CStringNN imgPath, Parser::ParserList *parsers, Media::ANPR *apnr)
+void TestFile2(Text::CStringNZ imgPath, Parser::ParserList *parsers, Media::ANPR *apnr)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;

@@ -35,7 +35,7 @@ DB::MDBFileConn::MDBFileConn(Text::CStringNZ fileName, NN<IO::LogTool> log, UInt
 //			sb.Append(loc->lcid);
 		}*/
 	}
-	Text::CStringNN cstr;
+	Text::CStringZ cstr;
 	if (uid.leng != 0 || pwd.leng != 0)
 	{
 		sb.AppendC(UTF8STRC(";Uid="));

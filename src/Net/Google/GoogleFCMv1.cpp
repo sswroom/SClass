@@ -3,7 +3,7 @@
 #include "Net/Google/GoogleFCMv1.h"
 #include "Text/JSONBuilder.h"
 
-Bool Net::Google::GoogleFCMv1::SendMessage(Text::CStringNN accessToken, Text::CStringNN devToken, Text::CStringNN message, Optional<Text::StringBuilderUTF8> sbResult)
+Bool Net::Google::GoogleFCMv1::SendMessage(Text::CStringNZ accessToken, Text::CStringNZ devToken, Text::CStringNZ message, Optional<Text::StringBuilderUTF8> sbResult)
 {
 	NN<Text::StringBuilderUTF8> sbRes;
 	Text::StringBuilderUTF8 sb;
@@ -25,7 +25,7 @@ Bool Net::Google::GoogleFCMv1::SendMessage(Text::CStringNN accessToken, Text::CS
 	json.ObjectBeginObject(CSTR("android"));
 	json.ObjectAddStr(CSTR("collapse_key"), CSTR("optional"));
 	json.ObjectEnd();
-	Text::CStringNN j = json.Build();
+	Text::CStringZ j = json.Build();
 	cli->AddContentType(CSTR("application/json"));
 	cli->AddContentLength(j.leng);
 	cli->WriteCont(j.v, j.leng);

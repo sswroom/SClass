@@ -15,7 +15,7 @@
 #include <stdio.h>
 //#define VERBOSE
 
-Map::ESRI::ESRIMapServer::ESRIMapServer(Text::CStringNN url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Bool noResource)
+Map::ESRI::ESRIMapServer::ESRIMapServer(Text::CStringNZ url, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Bool noResource)
 {
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -356,7 +356,7 @@ Bool Map::ESRI::ESRIMapServer::TileLoadToStream(NN<IO::Stream> stm, UIntOS level
 	return succ;
 }
 
-Bool Map::ESRI::ESRIMapServer::TileLoadToFile(Text::CStringNN fileName, UIntOS level, Int32 tileX, Int32 tileY) const
+Bool Map::ESRI::ESRIMapServer::TileLoadToFile(Text::CStringNZ fileName, UIntOS level, Int32 tileX, Int32 tileY) const
 {
 	UInt8 dataBuff[2048];
 	UIntOS readSize;

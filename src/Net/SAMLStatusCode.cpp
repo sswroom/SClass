@@ -1,7 +1,7 @@
 #include "Stdafx.h"
 #include "Net/SAMLStatusCode.h"
 
-Text::CStringNN Net::SAMLStatusCodeGetName(SAMLStatusCode statusCode)
+Text::CStringZ Net::SAMLStatusCodeGetName(SAMLStatusCode statusCode)
 {
 	switch (statusCode)
 	{
@@ -58,7 +58,7 @@ Text::CStringNN Net::SAMLStatusCodeGetName(SAMLStatusCode statusCode)
 	}
 }
 
-Text::CStringNN Net::SAMLStatusCodeGetString(SAMLStatusCode statusCode)
+Text::CStringZ Net::SAMLStatusCodeGetString(SAMLStatusCode statusCode)
 {
 	switch (statusCode)
 	{
@@ -115,7 +115,7 @@ Text::CStringNN Net::SAMLStatusCodeGetString(SAMLStatusCode statusCode)
 	}
 }
 
-Net::SAMLStatusCode Net::SAMLStatusCodeFromString(Text::CStringNN statusCode)
+Net::SAMLStatusCode Net::SAMLStatusCodeFromString(Text::CStringNZ statusCode)
 {
 	if (statusCode.Equals(CSTR("urn:oasis:names:tc:SAML:2.0:status:Success")))
 	{

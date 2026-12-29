@@ -25,7 +25,7 @@ public:
 
 	}
 
-	virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNN subReq)
+	virtual Bool ProcessRequest(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringZ subReq)
 	{
 		if (this->DoRequest(req, resp, subReq))
 		{

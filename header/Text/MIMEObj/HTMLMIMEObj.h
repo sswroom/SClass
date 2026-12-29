@@ -20,8 +20,8 @@ namespace Text
 			HTMLMIMEObj(UnsafeArray<const UInt8> textBuff, UIntOS buffSize, UInt32 codePage);
 			virtual ~HTMLMIMEObj();
 
-			virtual Text::CStringNN GetClassName() const;
-			virtual Text::CStringNN GetContentType() const;
+			virtual Text::CStringZ GetClassName() const;
+			virtual Text::CStringZ GetContentType() const;
 			virtual UIntOS WriteStream(NN<IO::Stream> stm) const;
 			virtual NN<MIMEObject> Clone() const;
 

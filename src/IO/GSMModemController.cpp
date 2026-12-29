@@ -533,7 +533,7 @@ Bool IO::GSMModemController::GSMGetModemTime(NN<Data::DateTime> date)
 			UInt8 tzSign = sbuff[25];
 			sbuff[25] = 0;
 			sbuff[28] = 0;
-			date->SetValue(Text::CStringNN(&sbuff[6], 25 - 6));
+			date->SetValue(Text::CStringNZ(&sbuff[6], 25 - 6));
 			if (date->GetYear() >= 2080)
 			{
 				date->SetYear((UInt16)(date->GetYear() - 100));
@@ -714,12 +714,12 @@ Bool IO::GSMModemController::GPRSServiceSetAttached(Bool attached)
 	}
 }
 
-Bool IO::GSMModemController::GPRSSetAPN(Text::CStringNN apn)
+Bool IO::GSMModemController::GPRSSetAPN(Text::CStringNZ apn)
 {
 	return GPRSSetPDPContext(1, CSTR("IP"), apn);
 }
 
-Bool IO::GSMModemController::GPRSSetPDPContext(UInt32 cid, Text::CStringNN type, Text::CStringNN apn)
+Bool IO::GSMModemController::GPRSSetPDPContext(UInt32 cid, Text::CStringNZ type, Text::CStringNZ apn)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr = Text::StrConcatC(sbuff, UTF8STRC("AT+CGDCONT="));
@@ -1193,7 +1193,7 @@ Bool IO::GSMModemController::PBSetCharset(UnsafeArray<const UTF8Char> cs, UIntOS
 
 Bool IO::GSMModemController::PBSetStorage(PBStorage storage)
 {
-	Text::CStringNN cmd;
+	Text::CStringZ cmd;
 	switch (storage)
 	{
 	case PBSTORE_SIM:
@@ -1586,7 +1586,7 @@ UnsafeArray<UTF8Char> IO::GSMModemController::BERGetName(UnsafeArray<UTF8Char> b
 	}
 }
 
-Text::CStringNN IO::GSMModemController::OperStatusGetName(OperStatus operStatus)
+Text::CStringZ IO::GSMModemController::OperStatusGetName(OperStatus operStatus)
 {
 	switch (operStatus)
 	{
@@ -1602,7 +1602,7 @@ Text::CStringNN IO::GSMModemController::OperStatusGetName(OperStatus operStatus)
 	}
 }
 
-Text::CStringNN IO::GSMModemController::SIMStatusGetName(SIMStatus simStatus)
+Text::CStringZ IO::GSMModemController::SIMStatusGetName(SIMStatus simStatus)
 {
 	switch (simStatus)
 	{
@@ -1616,7 +1616,7 @@ Text::CStringNN IO::GSMModemController::SIMStatusGetName(SIMStatus simStatus)
 	}
 }
 
-Text::CStringNN IO::GSMModemController::NetworkResultGetName(NetworkResult n)
+Text::CStringZ IO::GSMModemController::NetworkResultGetName(NetworkResult n)
 {
 	switch (n)
 	{
@@ -1631,7 +1631,7 @@ Text::CStringNN IO::GSMModemController::NetworkResultGetName(NetworkResult n)
 	}
 }
 
-Text::CStringNN IO::GSMModemController::RegisterStatusGetName(RegisterStatus stat)
+Text::CStringZ IO::GSMModemController::RegisterStatusGetName(RegisterStatus stat)
 {
 	switch (stat)
 	{
@@ -1652,7 +1652,7 @@ Text::CStringNN IO::GSMModemController::RegisterStatusGetName(RegisterStatus sta
 	}
 }
 
-Text::CStringNN IO::GSMModemController::AccessTechGetName(AccessTech act)
+Text::CStringZ IO::GSMModemController::AccessTechGetName(AccessTech act)
 {
 	switch (act)
 	{
@@ -1677,7 +1677,7 @@ Text::CStringNN IO::GSMModemController::AccessTechGetName(AccessTech act)
 	}
 }
 
-Text::CStringNN IO::GSMModemController::SysModeGetName(SysMode sysMode)
+Text::CStringZ IO::GSMModemController::SysModeGetName(SysMode sysMode)
 {
 	switch (sysMode)
 	{

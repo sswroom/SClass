@@ -24,7 +24,7 @@ IntOS Data::ArrayListStrFastNN::Compare(NN<Text::String> obj1, NN<Text::String> 
 	return obj1->CompareToFast(obj2->ToCString());
 }
 
-IntOS Data::ArrayListStrFastNN::SortedIndexOf(Text::CStringNN val) const
+IntOS Data::ArrayListStrFastNN::SortedIndexOf(Text::CStringNZ val) const
 {
 	IntOS i;
 	IntOS j;

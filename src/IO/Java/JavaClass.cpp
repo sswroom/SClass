@@ -3921,7 +3921,7 @@ void IO::Java::JavaClass::AppendCodeClassName(NN<Text::StringBuilderUTF8> sb, Un
 	}
 	else
 	{
-		if (nnimportList->SortedIndexOfC(Text::CStringNN(className, classNameLen)) >= 0)
+		if (nnimportList->SortedIndexOfC(Text::CStringNZ(className, classNameLen)) >= 0)
 		{
 			sb->AppendC(className + i + 1, classNameLen - i - 1);
 			return;
@@ -4171,8 +4171,8 @@ void IO::Java::JavaClass::AppendCodeClassContent(NN<Text::StringBuilderUTF8> sb,
 							j = sarr[0].IndexOf(CSTR(" = "));
 							if (j != INVALID_INDEX)
 							{
-								UIntOS k = Text::CStringNN(sarr[0].v, j).LastIndexOf('.') + 1;
-								fieldInitMap.PutC(Text::CStringNN(sarr[0].v + k, j - k), Text::String::New(sarr[0].Substring(j).ToCString()));
+								UIntOS k = Text::CStringNZ(sarr[0].v, j).LastIndexOf('.') + 1;
+								fieldInitMap.PutC(Text::CStringNZ(sarr[0].v + k, j - k), Text::String::New(sarr[0].Substring(j).ToCString()));
 							}
 						}
 						if (i != 2)
@@ -5030,7 +5030,7 @@ IO::Java::JavaClass::JavaClass(NN<Text::String> sourceName, Data::ByteArrayR buf
 	this->Init(buff);
 }
 
-IO::Java::JavaClass::JavaClass(Text::CStringNN sourceName, Data::ByteArrayR buff) : IO::ParsedObject(sourceName)
+IO::Java::JavaClass::JavaClass(Text::CStringNZ sourceName, Data::ByteArrayR buff) : IO::ParsedObject(sourceName)
 {
 	this->Init(buff);
 }
@@ -9212,7 +9212,7 @@ UnsafeArrayOpt<UTF8Char> IO::Java::JavaClass::DecompileMethod(UInt16 methodIndex
 	return this->GetConstUTF8(nameBuff, ReadMUInt16(&constPtr[1]));
 }
 
-Optional<IO::Java::JavaClass> IO::Java::JavaClass::ParseFile(Text::CStringNN fileName)
+Optional<IO::Java::JavaClass> IO::Java::JavaClass::ParseFile(Text::CStringNZ fileName)
 {
 	Optional<IO::Java::JavaClass> cls = nullptr;
 	UInt64 fileLen;
@@ -9244,7 +9244,7 @@ Optional<IO::Java::JavaClass> IO::Java::JavaClass::ParseBuff(NN<Text::String> so
 	return cls;
 }
 
-Optional<IO::Java::JavaClass> IO::Java::JavaClass::ParseBuff(Text::CStringNN sourceName, Data::ByteArrayR buff)
+Optional<IO::Java::JavaClass> IO::Java::JavaClass::ParseBuff(Text::CStringNZ sourceName, Data::ByteArrayR buff)
 {
 	if (buff.GetSize() < 26)
 	{

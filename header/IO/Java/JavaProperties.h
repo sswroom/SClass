@@ -10,10 +10,10 @@ namespace IO
 		class JavaProperties
 		{
 		public:
-			static Optional<IO::ConfigFile> Parse(Text::CStringNN fileName);
+			static Optional<IO::ConfigFile> Parse(Text::CStringNZ fileName);
 			static Optional<IO::ConfigFile> ParseAppProp();
 		private:
-			static Optional<IO::ConfigFile> ParseReader(Text::CStringNN fileName, NN<Text::UTF8Reader> reader);
+			static Optional<IO::ConfigFile> ParseReader(Text::CStringNZ fileName, NN<Text::UTF8Reader> reader);
 			static UnsafeArray<UTF8Char> EscapeStr(UnsafeArray<UTF8Char> str, UnsafeArray<UTF8Char> strEnd);
 		};
 	}

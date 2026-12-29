@@ -16,7 +16,7 @@ Text::MIMEObj::MailMessage::~MailMessage()
 {
 }
 
-Text::CStringNN Text::MIMEObj::MailMessage::GetClassName() const
+Text::CStringZ Text::MIMEObj::MailMessage::GetClassName() const
 {
 	return CSTR("MailMessage");
 }
@@ -112,12 +112,12 @@ Optional<Text::MIMEObj::TextMIMEObj> Text::MIMEObj::MailMessage::GetContentText(
 	NN<MIMEObject> content;
 	if (!this->content.SetTo(content))
 		return nullptr;
-	Text::CStringNN clsName = content->GetClassName();
+	Text::CStringZ clsName = content->GetClassName();
 	if (clsName.Equals(UTF8STRC("TextMIMEObj")))
 		return NN<Text::MIMEObj::TextMIMEObj>::ConvertFrom(content);
 	if (clsName.Equals(UTF8STRC("MultipartMIMEObj")))
 	{
-		Text::CStringNN contType = content->GetContentType();
+		Text::CStringZ contType = content->GetContentType();
 		if (contType.StartsWith(UTF8STRC("multipart/mixed")))
 		{
 			NN<Text::MIMEObj::MultipartMIMEObj> mpart = NN<Text::MIMEObj::MultipartMIMEObj>::ConvertFrom(content);
@@ -140,8 +140,8 @@ Optional<Text::MIMEObject> Text::MIMEObj::MailMessage::GetContentMajor() const
 	if (!this->content.SetTo(content))
 		return nullptr;
 	Optional<Text::MIMEObject> obj = content;
-	Text::CStringNN contType = content->GetContentType();
-	Text::CStringNN clsName = content->GetClassName();
+	Text::CStringZ contType = content->GetContentType();
+	Text::CStringZ clsName = content->GetClassName();
 	if (clsName.Equals(UTF8STRC("MultipartMIMEObj")) && contType.StartsWith(UTF8STRC("multipart/mixed")))
 	{
 		obj = NN<Text::MIMEObj::MultipartMIMEObj>::ConvertFrom(content)->GetPartContent(0);
@@ -183,7 +183,7 @@ Optional<Text::MIMEObject> Text::MIMEObj::MailMessage::GetAttachment(IntOS index
 		return nullptr;
 	if (content->GetClassName().Equals(UTF8STRC("MultipartMIMEObj")))
 	{
-		Text::CStringNN contType = content->GetContentType();
+		Text::CStringZ contType = content->GetContentType();
 		if (Text::StrStartsWithC(contType.v, contType.leng, UTF8STRC("multipart/mixed")))
 		{
 			NN<Text::MIMEObj::MultipartMIMEObj> mpart = NN<Text::MIMEObj::MultipartMIMEObj>::ConvertFrom(content);

@@ -17,7 +17,7 @@ namespace Map
 		MapSearchManager();
 		~MapSearchManager();
 
-		NN<Map::MapSearchLayer> LoadLayer(Text::CStringNN fileName);
+		NN<Map::MapSearchLayer> LoadLayer(Text::CStringNZ fileName);
 	};
 }
 #endif

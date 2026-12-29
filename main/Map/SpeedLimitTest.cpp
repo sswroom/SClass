@@ -8,7 +8,7 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN path = CSTR("/home/sswroom/Progs/Temp/kmlTest/RdNet_IRNP.gdb");
+	Text::CStringZ path = CSTR("/home/sswroom/Progs/Temp/kmlTest/RdNet_IRNP.gdb");
 	Math::ArcGISPRJParser prjParser;
 	Map::HKRoadNetwork2 roadNetwork(path, &prjParser);
 	NN<Map::HKSpeedLimit> spdLimit;

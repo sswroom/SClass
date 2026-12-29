@@ -8,7 +8,7 @@ namespace Media
 	class DrawImageTool
 	{
 	public:
-		static void SplitString(NN<Media::DrawImage> dimg, Text::CStringNN txt, NN<Data::ArrayListStringNN> outStr, NN<Media::DrawFont> f, Double width);
+		static void SplitString(NN<Media::DrawImage> dimg, Text::CStringNZ txt, NN<Data::ArrayListStringNN> outStr, NN<Media::DrawFont> f, Double width);
 	};
 }
 #endif

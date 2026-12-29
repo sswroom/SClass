@@ -12,7 +12,7 @@ namespace Media
 		ImageGenerator();
 		virtual ~ImageGenerator();
 
-		virtual Text::CStringNN GetName() const = 0;
+		virtual Text::CStringZ GetName() const = 0;
 		virtual Optional<Media::RasterImage> GenerateImage(NN<const Media::ColorProfile> colorProfile, Math::Size2D<UIntOS> size) = 0;
 	};
 }

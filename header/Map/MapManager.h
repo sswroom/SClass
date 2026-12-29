@@ -25,7 +25,7 @@ namespace Map
 		MapManager();
 		~MapManager();
 
-		Optional<Map::MapDrawLayer> LoadLayer(Text::CStringNN fileName, NN<Parser::ParserList> parsers, NN<Map::MapEnv> env);
+		Optional<Map::MapDrawLayer> LoadLayer(Text::CStringNZ fileName, NN<Parser::ParserList> parsers, NN<Map::MapEnv> env);
 		void ClearMap(NN<Map::MapEnv> env);
 	};
 }

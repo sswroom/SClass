@@ -33,17 +33,17 @@ Manage::EnvironmentVar::~EnvironmentVar()
 
 }
 
-UnsafeArrayOpt<const UTF8Char> Manage::EnvironmentVar::GetValue(Text::CStringNN name)
+UnsafeArrayOpt<const UTF8Char> Manage::EnvironmentVar::GetValue(Text::CStringZ name)
 {
 	return this->names.Get(name);
 }
 
-void Manage::EnvironmentVar::SetValue(Text::CStringNN name, Text::CStringNN val)
+void Manage::EnvironmentVar::SetValue(Text::CStringZ name, Text::CStringZ val)
 {
 	setenv((const Char*)name.v.Ptr(), (const Char*)val.v.Ptr(), 1);
 }
 
-UnsafeArrayOpt<UTF8Char> Manage::EnvironmentVar::GetEnvValue(UnsafeArray<UTF8Char> buff, Text::CStringNN name)
+UnsafeArrayOpt<UTF8Char> Manage::EnvironmentVar::GetEnvValue(UnsafeArray<UTF8Char> buff, Text::CStringZ name)
 {
 	char *v = getenv((const Char*)name.v.Ptr());
 	if (v)

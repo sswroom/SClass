@@ -59,7 +59,7 @@ Optional<Net::WebServer::WebSession> SSWR::OrganWeb::OrganWebController::ParseRe
 	return nullptr;
 }
 
-void SSWR::OrganWeb::OrganWebController::ResponseMstm(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<IO::MemoryStream> mstm, Text::CStringNN contType, Bool noCache)
+void SSWR::OrganWeb::OrganWebController::ResponseMstm(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, NN<IO::MemoryStream> mstm, Text::CStringNZ contType, Bool noCache)
 {
 	resp->AddDefHeaders(req);
 	resp->AddContentType(contType);
@@ -944,7 +944,7 @@ void SSWR::OrganWeb::OrganWebController::WriteDataFiles(NN<IO::Writer> writer, N
 	}
 }
 
-Text::CStringNN SSWR::OrganWeb::OrganWebController::LangGetValue(Optional<IO::ConfigFile> lang, Text::CStringNN name)
+Text::CStringZ SSWR::OrganWeb::OrganWebController::LangGetValue(Optional<IO::ConfigFile> lang, Text::CStringZ name)
 {
 	NN<IO::ConfigFile> nnlang;
 	if (!lang.SetTo(nnlang))

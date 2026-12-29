@@ -2,7 +2,7 @@
 #include "IO/Java/JavaStringValue.h"
 #include "Text/JSText.h"
 
-IO::Java::JavaStringValue::JavaStringValue(Text::CStringNN s)
+IO::Java::JavaStringValue::JavaStringValue(Text::CStringNZ s)
 {
 	this->s = Text::String::New(s);
 }

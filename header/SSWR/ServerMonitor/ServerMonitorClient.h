@@ -17,7 +17,7 @@ namespace SSWR
 			virtual Bool ServerValid() = 0;
 			virtual Bool BuildTarget(NN<Text::StringBuilderUTF8> target) = 0;
 			
-			static Optional<ServerMonitorClient> CreateClient(ServerType serverType, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN target, Int32 timeoutMS);
+			static Optional<ServerMonitorClient> CreateClient(ServerType serverType, NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ target, Int32 timeoutMS);
 		};
 	}
 }

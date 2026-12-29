@@ -22,7 +22,7 @@ namespace IO
 		UTF8Char currBuff[2048];
 		Bool isFirst;
 	public:
-		FileFindRecur(Text::CStringNN path);
+		FileFindRecur(Text::CStringNZ path);
 		~FileFindRecur();
 
 		Text::CString NextFile(IO::Path::PathType *pt);

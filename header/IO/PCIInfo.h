@@ -17,7 +17,7 @@ namespace IO
 
 		UInt16 GetVendorId();
 		UInt16 GetProductId();
-		Text::CStringNN GetDispName();
+		Text::CStringZ GetDispName();
 
 		static UIntOS GetPCIList(NN<Data::ArrayListNN<PCIInfo>> pciList);
 	};

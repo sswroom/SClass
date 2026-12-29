@@ -207,7 +207,7 @@ Int32 CCITTFaxTest()
 	pdfName->Release();
 	Parser::FullParserList parsers;
 	IO::StmData::MemoryDataRef faxStream(Data::ByteArrayR(faxBoundaryData, sizeof(faxBoundaryData)));
-	Text::CStringNN dictionaries[] = {
+	Text::CStringZ dictionaries[] = {
 		CSTR("/Subtype /Image /Filter /CCITTFaxDecode /Width 8 /Height 2 /DecodeParms << /K -1 /Columns 8 /Rows 2 >>"),
 		CSTR("/Subtype /Image /Filter [ /CCITTFaxDecode ] /Width 8 /Height 2 /DecodeParms [ << /K -1 /Columns 8 /Rows 2 >> ]")
 	};
@@ -478,7 +478,7 @@ Int32 PDFFlatePredictorTest()
 	parmsObj->SetParameter(Media::PDFParameter::Parse(CSTR("/Predictor 15 /Colors 3 /Columns 1 /BitsPerComponent 8")));
 	IO::StmData::MemoryDataRef source(Data::ByteArrayR(compressed, sizeof(compressed)));
 	imageObj->SetStream(source, 0, sizeof(compressed));
-	Text::CStringNN dictionaries[] = {
+	Text::CStringZ dictionaries[] = {
 		CSTR("/Subtype /Image /Width 1 /Height 2 /BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter /FlateDecode /DecodeParms 309 0 R"),
 		CSTR("/Subtype /Image /Width 1 /Height 2 /BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter [/FlateDecode] /DecodeParms [<< /Predictor 15 /Colors 3 /Columns 1 >>]"),
 		CSTR("/Subtype /Image /Width 1 /Height 2 /BitsPerComponent 8 /ColorSpace /DeviceRGB /Filter /FlateDecode /DecodeParms [309 0 R]")
@@ -776,7 +776,7 @@ Int32 PDFICCImageTest()
 	const UInt8 packed16[] = {255,255,128,128,0,0,255,255,128,128,0,0, 0,0,128,128,255,255,0,0,128,128,255,255};
 	const UInt8 *samples[] = {packed1, packed2, packed4, packed8, packed16};
 	UIntOS sizes[] = {sizeof(packed1), sizeof(packed2), sizeof(packed4), sizeof(packed8), sizeof(packed16)};
-	Text::CStringNN dictionaries[] = {
+	Text::CStringZ dictionaries[] = {
 		CSTR("/Subtype /Image /Width 2 /Height 2 /BitsPerComponent 1 /ColorSpace [/ICCBased 2 0 R]"),
 		CSTR("/Subtype /Image /Width 2 /Height 2 /BitsPerComponent 2 /ColorSpace 3 0 R"),
 		CSTR("/Subtype /Image /Width 2 /Height 2 /BitsPerComponent 4 /ColorSpace [/ICCBased 2 0 R]"),
@@ -930,7 +930,7 @@ Int32 PDFIndexedImageTest()
 	IO::StmData::MemoryDataRef chainedBase(Data::ByteArrayR(UTF8STRC("2475 0 R")));
 	pdf.AddObject(2476)->SetData(chainedBase, 0, chainedBase.GetDataSize());
 	Parser::FullParserList parsers;
-	Text::CStringNN dictionaries[] = {
+	Text::CStringZ dictionaries[] = {
 		CSTR("/Subtype /Image /Width 2 /Height 2 /BitsPerComponent 2 /ColorSpace [/Indexed/DeviceRGB 3<FF0000 00FF00 0000FF FFFFFF>]"),
 		CSTR("/Subtype /Image /Width 2 /Height 2 /BitsPerComponent 2 /ColorSpace [/I /RGB 3 (\\377\\000\\000\\000\\377\\000\\000\\000\\377\\377\\377\\377)]"),
 		CSTR("/Subtype /Image /Width 2 /Height 2 /BitsPerComponent 2 /ColorSpace [/I /RGB 3 2 0 R]"),
@@ -1296,7 +1296,7 @@ Int32 PDFStreamTest()
 
 Int32 PDFSingleTest()
 {
-	Text::CStringNN fileName = CSTR("/mnt/QDisk1/Data/BookFile/371.pdf");
+	Text::CStringZ fileName = CSTR("/mnt/QDisk1/Data/BookFile/371.pdf");
 	Parser::FullParserList parsers;
 	Parser::FileParser::PDFParser parser;
 	NN<IO::ParsedObject> pobj;
@@ -1402,7 +1402,7 @@ Int32 PDFSingleTest()
 
 Int32 PDFAllTest()
 {
-	Text::CStringNN path = CSTR("/mnt/QDisk1/Data/BookFile/");
+	Text::CStringZ path = CSTR("/mnt/QDisk1/Data/BookFile/");
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	UnsafeArray<UTF8Char> sptr2;

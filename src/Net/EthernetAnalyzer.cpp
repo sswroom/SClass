@@ -91,7 +91,7 @@ Net::EthernetAnalyzer::EthernetAnalyzer(Optional<IO::Writer> errWriter, AnalyzeT
 	this->pingv4ReqHdlr = 0;
 }
 
-Net::EthernetAnalyzer::EthernetAnalyzer(Optional<IO::Writer> errWriter, AnalyzeType aType, Text::CStringNN name) : IO::ParsedObject(name), tcp4synList(128)
+Net::EthernetAnalyzer::EthernetAnalyzer(Optional<IO::Writer> errWriter, AnalyzeType aType, Text::CStringNZ name) : IO::ParsedObject(name), tcp4synList(128)
 {
 	this->atype = aType;
 	this->packetCnt = 0;
@@ -269,7 +269,7 @@ UIntOS Net::EthernetAnalyzer::DNSReqv4GetCount()
 	return this->dnsReqv4Map.GetCount();
 }
 
-Bool Net::EthernetAnalyzer::DNSReqv4GetInfo(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
+Bool Net::EthernetAnalyzer::DNSReqv4GetInfo(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
 {
 	NN<Net::EthernetAnalyzer::DNSRequestResult> result;
 	Sync::MutexUsage mutUsage(this->dnsReqv4Mut);
@@ -299,7 +299,7 @@ UIntOS Net::EthernetAnalyzer::DNSReqv6GetCount()
 	return this->dnsReqv6Map.GetCount();
 }
 
-Bool Net::EthernetAnalyzer::DNSReqv6GetInfo(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
+Bool Net::EthernetAnalyzer::DNSReqv6GetInfo(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
 {
 	NN<Net::EthernetAnalyzer::DNSRequestResult> result;
 	Sync::MutexUsage mutUsage(this->dnsReqv6Mut);
@@ -329,7 +329,7 @@ UIntOS Net::EthernetAnalyzer::DNSReqOthGetCount()
 	return this->dnsReqOthMap.GetCount();
 }
 
-Bool Net::EthernetAnalyzer::DNSReqOthGetInfo(Text::CStringNN req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
+Bool Net::EthernetAnalyzer::DNSReqOthGetInfo(Text::CStringNZ req, NN<Data::ArrayListNN<Net::DNSClient::RequestAnswer>> ansList, NN<Data::DateTime> reqTime, OutParam<UInt32> ttl)
 {
 	NN<Net::EthernetAnalyzer::DNSRequestResult> result;
 	Sync::MutexUsage mutUsage(this->dnsReqOthMut);

@@ -48,13 +48,13 @@ namespace Net
 			static UInt32 __stdcall RecvThread(AnyType userObj);
 			ResultStatus WaitForResult(OptOut<UnsafeArrayOpt<UTF8Char>> msgRetEnd);
 		public:
-			POP3Conn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN host, UInt16 port, ConnType connType, Optional<IO::Writer> logWriter, Data::Duration timeout);
+			POP3Conn(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringZ host, UInt16 port, ConnType connType, Optional<IO::Writer> logWriter, Data::Duration timeout);
 			~POP3Conn();
 
 			Bool IsError();
 
-			ResultStatus SendUser(Text::CStringNN username);
-			ResultStatus SendPass(Text::CStringNN password);
+			ResultStatus SendUser(Text::CStringNZ username);
+			ResultStatus SendPass(Text::CStringNZ password);
 			ResultStatus SendNoop();
 			ResultStatus SendStat(OutParam<UIntOS> msgCount, OutParam<UIntOS> msgSize);
 			ResultStatus SendRetr(UIntOS msgIndex, NN<Text::StringBuilderUTF8> msgBuff);

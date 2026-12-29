@@ -8,7 +8,7 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN domain = CSTR("sswroom.no-ip.org");
+	Text::CStringNZ domain = CSTR("sswroom.no-ip.org");
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	NN<IO::ConsoleWriter> console;

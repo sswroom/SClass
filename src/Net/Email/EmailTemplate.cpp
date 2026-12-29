@@ -5,13 +5,13 @@
 #include "Text/XML.h"
 #include "Text/TextBinEnc/FormEncoding.h"
 
-Bool Net::Email::EmailTemplate::ParseTemplate(NN<Text::StringBuilderUTF8> sbOut, Text::CStringNN tpl, NN<Data::FastStringMapNN<Text::String>> items, NN<IO::LogTool> log)
+Bool Net::Email::EmailTemplate::ParseTemplate(NN<Text::StringBuilderUTF8> sbOut, Text::CStringNZ tpl, NN<Data::FastStringMapNN<Text::String>> items, NN<IO::LogTool> log)
 {
 	UIntOS i;
 	UIntOS j;
 	Text::StringBuilderUTF8 sbParam;
 	Text::StringBuilderUTF8 sb;
-	Text::CStringNN paramName;
+	Text::CStringNZ paramName;
 	NN<Text::String> param;
 	i = 0;
 	while (true)
@@ -96,7 +96,7 @@ Bool Net::Email::EmailTemplate::ParseTemplate(NN<Text::StringBuilderUTF8> sbOut,
 	}
 }
 
-Net::Email::EmailTemplate::EmailTemplate(Text::CStringNN subject, Text::CStringNN content, Bool htmlContent)
+Net::Email::EmailTemplate::EmailTemplate(Text::CStringNZ subject, Text::CStringNZ content, Bool htmlContent)
 {
 	this->subject = Text::String::New(subject);
 	this->content = Text::String::New(content);
@@ -122,7 +122,7 @@ Bool Net::Email::EmailTemplate::FillEmailMessage(NN<Net::Email::EmailMessage> ms
 	return true;
 }
 
-Optional<Net::Email::EmailTemplate> Net::Email::EmailTemplate::LoadFromFile(Text::CStringNN fileName, Bool htmlContent)
+Optional<Net::Email::EmailTemplate> Net::Email::EmailTemplate::LoadFromFile(Text::CStringNZ fileName, Bool htmlContent)
 {
 	IO::FileStream fs(fileName, IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal);
 	if (fs.IsError())

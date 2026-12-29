@@ -41,7 +41,7 @@ Net::HTTPServerMonitor::HTTPServerMonitor(NN<Net::TCPClientFactory> clif, Option
 	}
 }
 
-Net::HTTPServerMonitor::HTTPServerMonitor(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNN url)
+Net::HTTPServerMonitor::HTTPServerMonitor(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, Text::CStringNZ url)
 {
 	this->clif = clif;
 	this->ssl = ssl;

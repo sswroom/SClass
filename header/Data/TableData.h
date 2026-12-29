@@ -17,15 +17,15 @@ namespace Data
 		Optional<QueryConditions> cond;
 
 	public:
-		TableData(NN<DB::ReadingDB> db, Bool needRelease, Text::CString schemaName, Text::CStringNN tableName);
+		TableData(NN<DB::ReadingDB> db, Bool needRelease, Text::CString schemaName, Text::CStringNZ tableName);
 		~TableData();
 
 		Optional<DB::DBReader> GetTableData();
 	private:
 		Optional<DB::DBReader> GetTableData(NN<Data::QueryConditions> cond);
 	public:
-		Bool GetColumnDataStr(Text::CStringNN columnName, NN<Data::ArrayListStringNN> str);
-		Optional<Data::DataSet> GetDataSet(Text::CStringNN columnName);
+		Bool GetColumnDataStr(Text::CStringNZ columnName, NN<Data::ArrayListStringNN> str);
+		Optional<Data::DataSet> GetDataSet(Text::CStringNZ columnName);
 		Optional<Data::DataSet> GetKeyDataSet();
 		void CloseReader(NN<DB::DBReader> r);
 		void SetCondition(Optional<Data::QueryConditions> cond);
@@ -33,7 +33,7 @@ namespace Data
 		NN<TableData> CreateSubTable(NN<Data::QueryConditions> cond) const;
 		UIntOS GetRowCount();
 		UIntOS GetRowCount(NN<Data::QueryConditions> cond);
-		Bool GetFirstData(Text::CStringNN columnName, Optional<Data::QueryConditions> cond, NN<VariItem> outItem);
+		Bool GetFirstData(Text::CStringNZ columnName, Optional<Data::QueryConditions> cond, NN<VariItem> outItem);
 	};
 }
 #endif

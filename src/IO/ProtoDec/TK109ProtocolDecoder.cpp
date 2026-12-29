@@ -13,7 +13,7 @@ IO::ProtoDec::TK109ProtocolDecoder::~TK109ProtocolDecoder()
 {
 }
 
-Text::CStringNN IO::ProtoDec::TK109ProtocolDecoder::GetName() const
+Text::CStringZ IO::ProtoDec::TK109ProtocolDecoder::GetName() const
 {
 	return CSTR("TK109");
 }

@@ -22,12 +22,12 @@ namespace Media
 	public:
 		static UIntOS GetDeviceCount();
 		static UnsafeArrayOpt<UTF8Char> GetDeviceName(UnsafeArray<UTF8Char> buff, UIntOS devIndex);
-		static Optional<Media::AudioRenderer> CreateRenderer(Text::CStringNN devName);
+		static Optional<Media::AudioRenderer> CreateRenderer(Text::CStringZ devName);
 
 		AudioDevice();
 		~AudioDevice();
 
-		Bool AddDevice(Text::CStringNN devName);
+		Bool AddDevice(Text::CStringZ devName);
 		void ClearDevices();
 
 		Optional<Media::AudioRenderer> BindAudio(Optional<Media::AudioSource> audsrc);

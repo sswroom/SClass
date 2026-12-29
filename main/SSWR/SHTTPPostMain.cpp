@@ -56,12 +56,12 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		if (Text::StrStartsWithC(url, urlLen, UTF8STRC("http://")) && optfileBuff.SetTo(fileBuff) && fileSize > 0)
 		{
 			Text::CString mime = nullptr;
-			Text::CStringNN nnmime;
+			Text::CStringZ nnmime;
 			UIntOS fileLen = Text::StrCharCnt(file);
 			i = Text::StrLastIndexOfCharC(file, fileLen, '.');
 			if (i != INVALID_INDEX)
 			{
-				mime = Net::MIME::GetMIMEFromExt(Text::CStringNN(&file[i + 1], fileLen - i - 1));
+				mime = Net::MIME::GetMIMEFromExt(Text::CStringNZ(&file[i + 1], fileLen - i - 1));
 			}
 			Text::StringBuilderUTF8 sb;
 			Int32 httpStatus;

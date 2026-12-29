@@ -19,7 +19,7 @@ namespace Media
 		ChapterInfo();
 		~ChapterInfo();
 
-		void AddChapter(UInt32 chapterTime, Text::CStringNN chapterName, Text::CString chapterArtist);
+		void AddChapter(UInt32 chapterTime, Text::CStringNZ chapterName, Text::CString chapterArtist);
 		UIntOS GetChapterIndex(Data::Duration currTime);
 		UInt32 GetChapterTime(UIntOS index);
 		UIntOS GetChapterCnt();

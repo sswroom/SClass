@@ -43,8 +43,8 @@ Map::GoogleMap::GoogleStaticMap::GoogleStaticMap(NN<Net::TCPClientFactory> clif,
 {
 	this->clif = clif;
 	this->ssl = ssl;
-	Text::CStringNN nngooCliId;
-	Text::CStringNN nngooPrivKey;
+	Text::CStringZ nngooCliId;
+	Text::CStringZ nngooPrivKey;
 	if (gooCliId.SetTo(nngooCliId) && nngooCliId.leng > 0 && gooPrivKey.SetTo(nngooPrivKey) && nngooPrivKey.leng > 0)
 	{
 		Text::TextBinEnc::Base64Enc b64(Text::TextBinEnc::Base64Enc::Charset::URL, false);

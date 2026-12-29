@@ -30,7 +30,7 @@ namespace Net
 		void Init(NN<Text::EncodingFactory> encFact, UnsafeArray<const UInt8> buff, UIntOS buffSize);
 	public:
 		HKTrafficImage(NN<Text::EncodingFactory> encFact, UnsafeArray<const UInt8> buff, UIntOS buffSize);
-		HKTrafficImage(NN<Text::EncodingFactory> encFact, Text::CStringNN fileName);
+		HKTrafficImage(NN<Text::EncodingFactory> encFact, Text::CStringNZ fileName);
 		~HKTrafficImage();
 
 		UIntOS GetGroups(NN<Data::ArrayListNN<GroupInfo>> groups);

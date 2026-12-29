@@ -12,7 +12,7 @@ namespace IO
 		UInt64 fileSize;
 
 	public:
-		MemFileBuffer(Text::CStringNN fileName);
+		MemFileBuffer(Text::CStringNZ fileName);
 		virtual ~MemFileBuffer();
 
 		virtual UnsafeArrayOpt<UInt8> GetPointer();

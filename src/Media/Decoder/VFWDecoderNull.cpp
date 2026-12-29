@@ -61,7 +61,7 @@ Bool Media::Decoder::VFWDecoder::CaptureImage(ImageCallback imgCb, AnyType userD
 	return true;
 }
 
-Text::CStringNN Media::Decoder::VFWDecoder::GetFilterName()
+Text::CStringZ Media::Decoder::VFWDecoder::GetFilterName()
 {
 	return CSTR("VFWDecoder");
 }

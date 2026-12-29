@@ -51,7 +51,7 @@ Bool Media::PDFUtil::IsPDFDecodeEndpoint(UnsafeArray<const UTF8Char> str, UIntOS
 	return start == end && hasDigit && integer == endpoint && (!negative || endpoint == 0);
 }
 
-Bool Media::PDFUtil::IsReverseDecodeArray(Text::CStringNN value)
+Bool Media::PDFUtil::IsReverseDecodeArray(Text::CStringNZ value)
 {
 	UnsafeArray<const UTF8Char> str = value.v;
 	UIntOS pos = 0;
@@ -74,7 +74,7 @@ Bool Media::PDFUtil::IsReverseDecodeArray(Text::CStringNN value)
 		IsPDFDecodeEndpoint(str, secondStart, secondEnd, 0);
 }
 
-Bool Media::PDFUtil::IsDefaultDecodeArray(Text::CStringNN value, UIntOS components)
+Bool Media::PDFUtil::IsDefaultDecodeArray(Text::CStringNZ value, UIntOS components)
 {
 	UnsafeArray<const UTF8Char> str = value.v;
 	UIntOS pos = 0;
@@ -144,7 +144,7 @@ Bool Media::PDFUtil::ReadIndexedReference(UnsafeArray<const UTF8Char> str, UIntO
 	UIntOS generation;
 	if (!ReadIndexedToken(str, length, pos, start, end) || !ParseIndexedUInt(str, start, end, objectId) || objectId > 0xffffffffU ||
 		!ReadIndexedToken(str, length, pos, start, end) || !ParseIndexedUInt(str, start, end, generation) ||
-		!ReadIndexedToken(str, length, pos, start, end) || !Text::CStringNN(str + start, end - start).Equals(CSTR("R")))
+		!ReadIndexedToken(str, length, pos, start, end) || !Text::CStringNZ(str + start, end - start).Equals(CSTR("R")))
 		return false;
 	id = (UInt32)objectId;
 	return true;
@@ -192,7 +192,7 @@ Bool Media::PDFUtil::ValidateIndexedICC(Data::ByteArrayR bytes)
 	return true;
 }
 
-Bool Media::PDFUtil::ResolveIndexedBase(NN<Media::PDFDocument> doc, Text::CStringNN base, UIntOS &components, NN<Media::ColorProfile> color, Bool allowICCDeviceAlternate)
+Bool Media::PDFUtil::ResolveIndexedBase(NN<Media::PDFDocument> doc, Text::CStringNZ base, UIntOS &components, NN<Media::ColorProfile> color, Bool allowICCDeviceAlternate)
 {
 	Optional<Text::String> owned = nullptr;
 	UIntOS depth = 0;
@@ -208,7 +208,7 @@ Bool Media::PDFUtil::ResolveIndexedBase(NN<Media::PDFDocument> doc, Text::CStrin
 		UIntOS end;
 		if (!ReadIndexedToken(str, base.leng, pos, start, end))
 			break;
-		Text::CStringNN token(str + start, end - start);
+		Text::CStringNZ token(str + start, end - start);
 		if (!array && (token.Equals(CSTR("/DeviceGray")) || token.Equals(CSTR("/G")) ||
 			token.Equals(CSTR("/DeviceRGB")) || token.Equals(CSTR("/RGB")) ||
 			token.Equals(CSTR("/DeviceCMYK")) || token.Equals(CSTR("/CMYK"))))

@@ -33,12 +33,12 @@ Text::MIMEObj::HTMLMIMEObj::~HTMLMIMEObj()
 	this->contType->Release();
 }
 
-Text::CStringNN Text::MIMEObj::HTMLMIMEObj::GetClassName() const
+Text::CStringZ Text::MIMEObj::HTMLMIMEObj::GetClassName() const
 {
 	return CSTR("HTMLMIMEObj");
 }
 
-Text::CStringNN Text::MIMEObj::HTMLMIMEObj::GetContentType() const
+Text::CStringZ Text::MIMEObj::HTMLMIMEObj::GetContentType() const
 {
 	return this->contType->ToCString();
 }

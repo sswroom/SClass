@@ -10,9 +10,9 @@
 #include "Text/MyStringW.h"
 
 //#define FILEBUFFER(name) IO::ViewFileBuffer(name)
-#define FILEBUFFER(name, nameLen) IO::MemFileBuffer(Text::CStringNN(name, nameLen))
+#define FILEBUFFER(name, nameLen) IO::MemFileBuffer(Text::CStringNZ(name, nameLen))
 
-Map::MapLayerData::MapLayerData(Text::CStringNN filePath)
+Map::MapLayerData::MapLayerData(Text::CStringNZ filePath)
 {
 	UTF8Char fileName[256];
 	UnsafeArray<UTF8Char> str;

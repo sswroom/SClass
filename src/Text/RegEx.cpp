@@ -3,7 +3,7 @@
 #include "Text/MyStringW.h"
 #include "Text/RegEx.h"
 
-UIntOS Text::RegEx::UnknownExpression::Match(Text::CStringNN s, UIntOS index) const
+UIntOS Text::RegEx::UnknownExpression::Match(Text::CStringNZ s, UIntOS index) const
 {
 	return INVALID_INDEX;
 }
@@ -18,7 +18,7 @@ void Text::RegEx::UnknownExpression::Summary(NN<Text::StringBuilderUTF8> sb, UIn
 	sb->Append(CSTR("Unknown: "));
 }
 
-UIntOS Text::RegEx::WSExpression::Match(Text::CStringNN s, UIntOS index) const
+UIntOS Text::RegEx::WSExpression::Match(Text::CStringNZ s, UIntOS index) const
 {
 	if (s.leng <= index)
 		return INVALID_INDEX;
@@ -48,7 +48,7 @@ void Text::RegEx::WSExpression::Summary(NN<Text::StringBuilderUTF8> sb, UIntOS l
 	sb->Append(CSTR("WS: \\s"));
 }
 
-UIntOS Text::RegEx::SeqExpression::Match(Text::CStringNN s, UIntOS index) const
+UIntOS Text::RegEx::SeqExpression::Match(Text::CStringNZ s, UIntOS index) const
 {
 	return this->MatchInner(s, index, 0);
 }
@@ -78,7 +78,7 @@ void Text::RegEx::SeqExpression::Summary(NN<Text::StringBuilderUTF8> sb, UIntOS 
 	}
 }
 
-UIntOS Text::RegEx::SeqExpression::MatchInner(Text::CStringNN s, UIntOS sIndex, UIntOS expIndex) const
+UIntOS Text::RegEx::SeqExpression::MatchInner(Text::CStringNZ s, UIntOS sIndex, UIntOS expIndex) const
 {
 	NN<Expression> exp;
 	ExpressionType type;
@@ -179,7 +179,7 @@ void Text::RegEx::SubExpression::Summary(NN<Text::StringBuilderUTF8> sb, UIntOS 
 	}
 }
 
-UIntOS Text::RegEx::BracketExpression::Match(Text::CStringNN s, UIntOS index) const
+UIntOS Text::RegEx::BracketExpression::Match(Text::CStringNZ s, UIntOS index) const
 {
 	UTF32Char c;
 	UnsafeArray<const UTF8Char> sptr = Text::StrReadChar(&s.v[index], c);
@@ -229,7 +229,7 @@ void Text::RegEx::BracketExpression::Summary(NN<Text::StringBuilderUTF8> sb, UIn
 	this->ToString(sb);
 }
 
-UIntOS Text::RegEx::OrExpression::Match(Text::CStringNN s, UIntOS index) const
+UIntOS Text::RegEx::OrExpression::Match(Text::CStringNZ s, UIntOS index) const
 {
 	UIntOS ret;
 	UIntOS i = 0;
@@ -288,7 +288,7 @@ void Text::RegEx::OrExpression::AddExpList(NN<Data::ArrayListNN<Expression>> exp
 	}
 }
 
-UIntOS Text::RegEx::CharMatchExpression::Match(Text::CStringNN s, UIntOS index) const
+UIntOS Text::RegEx::CharMatchExpression::Match(Text::CStringNZ s, UIntOS index) const
 {
 	UTF32Char c;
 	UnsafeArray<const UTF8Char> sptr = Text::StrReadChar(&s.v[index], c);
@@ -533,7 +533,7 @@ Text::RegEx::~RegEx()
 	this->exp.Delete();
 }
 
-UIntOS Text::RegEx::Split(Text::CStringNN s, NN<Data::ArrayListStringNN> result) const
+UIntOS Text::RegEx::Split(Text::CStringNZ s, NN<Data::ArrayListStringNN> result) const
 {
 	UIntOS initCnt = result->GetCount();
 	UIntOS lastIndex = 0;

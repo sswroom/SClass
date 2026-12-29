@@ -10,7 +10,7 @@ AI::AINowTool::~AINowTool()
 {
 }
 
-Text::CStringNN AI::AINowTool::GetName() const
+Text::CStringZ AI::AINowTool::GetName() const
 {
 	return CSTR("now");
 }

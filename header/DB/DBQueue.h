@@ -131,9 +131,9 @@ namespace DB
 		UIntOS nextDB;
 
 	public:
-		DBQueue(NN<DBTool> db, NN<IO::LogTool> log, Text::CStringNN name, UIntOS dbSize);
+		DBQueue(NN<DBTool> db, NN<IO::LogTool> log, Text::CStringNZ name, UIntOS dbSize);
 		DBQueue(NN<Data::ArrayListNN<DBTool>> dbs, NN<IO::LogTool> log, NN<Text::String> name, UIntOS dbSize);
-		DBQueue(NN<Data::ArrayListNN<DBTool>> dbs, NN<IO::LogTool> log, Text::CStringNN name, UIntOS dbSize);
+		DBQueue(NN<Data::ArrayListNN<DBTool>> dbs, NN<IO::LogTool> log, Text::CStringNZ name, UIntOS dbSize);
 		~DBQueue();
 
 		void AddDB(NN<DB::DBTool> db);

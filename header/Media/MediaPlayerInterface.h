@@ -25,7 +25,7 @@ namespace Media
 		MediaPlayerInterface(NN<Parser::ParserList> parsers);
 		virtual ~MediaPlayerInterface();
 
-		Bool OpenFile(Text::CStringNN fileName, IO::ParserType targetType);
+		Bool OpenFile(Text::CStringNZ fileName, IO::ParserType targetType);
 		Bool OpenVideo(NN<Media::MediaFile> mf);
 		void CloseFile();
 

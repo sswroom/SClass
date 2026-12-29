@@ -14,7 +14,7 @@ Map::CesiumTile::CesiumTile(NN<IO::PackageFile> pkg, Optional<Text::String> name
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	IO::PackageFile::PackObjectType pot;
-	Text::CStringNN fileName;
+	Text::CStringZ fileName;
 	NN<IO::StreamData> fd;
 	NN<Text::String> s;
 	Text::StringBuilderUTF8 sb;

@@ -12,7 +12,7 @@ namespace IO
 		ED527Sim();
 		virtual ~ED527Sim();
 
-		virtual Text::CStringNN GetName();
+		virtual Text::CStringZ GetName();
 		virtual UIntOS GetValueCount();
 		virtual Text::CString GetValueName(UIntOS index);
 		virtual Bool GetValue(UIntOS index, NN<Text::StringBuilderUTF8> sb);

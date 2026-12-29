@@ -9,8 +9,8 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN path = CSTR("/home/sswroom/Progs/Temp/Lantau Island.kml");
-//	Text::CStringNN path = CSTR("/mnt/raid2_3/GPS/KML/HKPath/Lantau Island.kml");
+	Text::CStringZ path = CSTR("/home/sswroom/Progs/Temp/Lantau Island.kml");
+//	Text::CStringZ path = CSTR("/mnt/raid2_3/GPS/KML/HKPath/Lantau Island.kml");
 	Optional<IO::ParsedObject> pobj;
 	Manage::HiResClock clk;
 	Double t;

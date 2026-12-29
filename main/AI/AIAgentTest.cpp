@@ -14,12 +14,12 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNN propPath = CSTR("/home/sswroom/Temp/application.properties");
-	Text::CStringNN dbSchema = CSTR("pbgapp");
-	Text::CStringNN openAIURL = CSTR("http://127.0.0.1:1234/v1");
-	Text::CStringNN openAIKey = CSTR("AnyKey");
-	Text::CStringNN systemPrompt = CSTR("You are a helpful assistant.");
-	Text::CStringNN question = CSTR("What is burial site SK-03?");
+	Text::CStringZ propPath = CSTR("/home/sswroom/Temp/application.properties");
+	Text::CStringZ dbSchema = CSTR("pbgapp");
+	Text::CStringZ openAIURL = CSTR("http://127.0.0.1:1234/v1");
+	Text::CStringZ openAIKey = CSTR("AnyKey");
+	Text::CStringZ systemPrompt = CSTR("You are a helpful assistant.");
+	Text::CStringZ question = CSTR("What is burial site SK-03?");
 	NN<IO::ConfigFile> cfg;
 	NN<DB::DBTool> db;
 	if (!IO::Java::JavaProperties::Parse(propPath).SetTo(cfg))
@@ -78,7 +78,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 			{
 				log.LogMessage(CSTR("Ask another question (empty line or q to finish):"), IO::LogHandler::LogLevel::Command);
 				inputEnd = IO::Console::GetLine(inputBuff);
-				Text::CStringNN nextQuestion = CSTRZP(inputBuff, inputEnd);
+				Text::CStringZ nextQuestion = CSTRZP(inputBuff, inputEnd);
 				if (nextQuestion.leng == 0 || nextQuestion.Equals(UTF8STRC("q")))
 					break;
 				if (agent.Ask(session, nextQuestion).SetTo(answer))

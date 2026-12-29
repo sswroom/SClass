@@ -8,7 +8,7 @@
 
 #define FILENAME CSTR("PushServer.dat")
 
-NN<Net::PushManager::UserInfo> Net::PushManager::GetUser(Text::CStringNN userName)
+NN<Net::PushManager::UserInfo> Net::PushManager::GetUser(Text::CStringNZ userName)
 {
 	NN<UserInfo> user;
 	if (!this->userMap.GetC(userName).SetTo(user))
@@ -182,12 +182,12 @@ Net::PushManager::~PushManager()
 	this->accessToken.Delete();
 }
 
-Bool Net::PushManager::Subscribe(Text::CStringNN token, Text::CStringNN userName, DeviceType devType, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CString devModel)
+Bool Net::PushManager::Subscribe(Text::CStringNZ token, Text::CStringNZ userName, DeviceType devType, NN<const Net::SocketUtil::AddressInfo> remoteAddr, Text::CString devModel)
 {
 	Sync::MutexUsage mutUsage(this->dataMut);
 	NN<DeviceInfo2> dev;
 	NN<UserInfo> user;
-	Text::CStringNN nndevModel;
+	Text::CStringZ nndevModel;
 	NN<Text::String> sdevModel;
 	if (this->devMap.GetC(token).SetTo(dev))
 	{
@@ -247,7 +247,7 @@ Bool Net::PushManager::Subscribe(Text::CStringNN token, Text::CStringNN userName
 	return true;
 }
 
-Bool Net::PushManager::Unsubscribe(Text::CStringNN token)
+Bool Net::PushManager::Unsubscribe(Text::CStringNZ token)
 {
 	Sync::MutexUsage mutUsage(this->dataMut);
 	NN<DeviceInfo2> dev;
@@ -344,12 +344,12 @@ NN<const Data::ReadingListNN<Net::PushManager::DeviceInfo2>> Net::PushManager::G
 	return this->devMap;
 }
 
-void Net::PushManager::LogMessage(Text::CStringNN msg, IO::LogHandler::LogLevel logLev)
+void Net::PushManager::LogMessage(Text::CStringNZ msg, IO::LogHandler::LogLevel logLev)
 {
 	this->log->LogMessage(msg, logLev);
 }
 
-Text::CStringNN Net::PushManager::DeviceTypeGetName(DeviceType devType)
+Text::CStringZ Net::PushManager::DeviceTypeGetName(DeviceType devType)
 {
 	switch (devType)
 	{

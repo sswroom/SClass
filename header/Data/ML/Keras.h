@@ -11,7 +11,7 @@ namespace Data
 		class Keras
 		{
 		public:
-			static Optional<MLModel> LoadModel(Text::CStringNN fileName, NN<IO::LogTool> log);
+			static Optional<MLModel> LoadModel(Text::CStringNZ fileName, NN<IO::LogTool> log);
 		};
 	}
 }

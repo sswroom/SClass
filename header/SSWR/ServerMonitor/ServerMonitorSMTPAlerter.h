@@ -19,12 +19,12 @@ namespace SSWR
 			NN<Text::String> toEmails;
 
 		public:
-			ServerMonitorSMTPAlerter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Text::CStringNN setting, Text::CStringNN target);
-			ServerMonitorSMTPAlerter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Text::CStringNN smtpHost, UInt16 smtpPort, Net::Email::SMTPConn::ConnType connType, Text::CStringNN smtpUser, Text::CStringNN smtpPassword, Text::CStringNN fromEmail, Text::CStringNN toEmails);
+			ServerMonitorSMTPAlerter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Text::CStringNZ setting, Text::CStringNZ target);
+			ServerMonitorSMTPAlerter(NN<Net::TCPClientFactory> clif, Optional<Net::SSLEngine> ssl, NN<IO::LogTool> log, Text::CStringZ smtpHost, UInt16 smtpPort, Net::Email::SMTPConn::ConnType connType, Text::CStringZ smtpUser, Text::CStringZ smtpPassword, Text::CStringNZ fromEmail, Text::CStringNZ toEmails);
 			virtual ~ServerMonitorSMTPAlerter();
 
 			virtual Bool HasError() const;
-			virtual Bool Send(Text::CStringNN serverName);
+			virtual Bool Send(Text::CStringNZ serverName);
 			virtual Bool BuildSetting(NN<Text::StringBuilderUTF8> setting);
 			virtual Bool BuildTarget(NN<Text::StringBuilderUTF8> target);
 		};

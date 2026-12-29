@@ -296,7 +296,7 @@ public:
 		this->ClearFiles();
 	}
 
-	void AddURL(Text::CStringNN url)
+	void AddURL(Text::CStringNZ url)
 	{
 		UIntOS i = this->threadCount;
 		while (i-- > 0)
@@ -428,7 +428,7 @@ class FilesComparator : public Data::Comparator<NN<CesiumDownloader::FileEntry>>
 	}
 };
 
-void TestURL(NN<IO::Writer> console, NN<CesiumDownloader> downloader, Text::CStringNN url)
+void TestURL(NN<IO::Writer> console, NN<CesiumDownloader> downloader, Text::CStringNZ url)
 {
 	Manage::HiResClock clk;
 	downloader->AddURL(url);

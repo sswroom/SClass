@@ -13,7 +13,7 @@
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
 	NN<Text::Doc::DocValidator> validator;
-	Text::CStringNN fileName;
+	Text::CStringNZ fileName;
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 

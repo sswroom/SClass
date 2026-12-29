@@ -17,7 +17,7 @@ Media::LPCMSource::LPCMSource(NN<Text::String> name)
 	this->readOfst = 0;
 }
 
-Media::LPCMSource::LPCMSource(Text::CStringNN name)
+Media::LPCMSource::LPCMSource(Text::CStringNZ name)
 {
 	this->format.Clear();
 	this->data = nullptr;
@@ -43,7 +43,7 @@ Media::LPCMSource::LPCMSource(NN<IO::StreamData> fd, UInt64 ofst, UInt64 length,
 	this->readOfst = 0;
 }
 
-Media::LPCMSource::LPCMSource(NN<IO::StreamData> fd, UInt64 ofst, UInt64 length, NN<const Media::AudioFormat> format, Text::CStringNN name)
+Media::LPCMSource::LPCMSource(NN<IO::StreamData> fd, UInt64 ofst, UInt64 length, NN<const Media::AudioFormat> format, Text::CStringNZ name)
 {
 	this->format.FromAudioFormat(format);
 	this->data = fd->GetPartialData(ofst, length);
