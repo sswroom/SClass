@@ -32,7 +32,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		return 1;
 	}
 	console.WriteLine(CSTR("SQL parsing succeeded"));
-	NN<DB::ReadingDB> rdb = NN<DB::ReadingDB>::ConvertFrom(pobj);
+/*	NN<DB::ReadingDB> rdb = NN<DB::ReadingDB>::ConvertFrom(pobj);
 	NN<DB::DBReader> r;
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -64,7 +64,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	else
 	{
 		console.WriteLine(CSTR("Table stp_dc_healthy_status not found"));
-	}
+	}*/
 
 	pobj.Delete();
 	return 0;

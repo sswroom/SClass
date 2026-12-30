@@ -27,13 +27,15 @@ namespace DB
 			};
 		private:
 			NN<SQLFile> sqlFile;
-			Data::FastStringMapNN<SchemaInfo> schemaMap;
+			Data::FastStringMapNN<Data::FastStringMapNN<SchemaInfo>> dbMap;
 			Int8 tzQhr;
 			Data::ArrayListNN<SQLObjectPath> paths;
+			NN<Text::String> currDBName;
 
 			static void __stdcall FreeTableInfo(NN<TableInfo> tableInfo);
 			static void __stdcall FreeSchemaInfo(NN<SchemaInfo> schemaInfo);
-			Optional<TableInfo> GetTableInfo(Text::CString schemaName, Text::CStringNZ tableName);
+			static void __stdcall FreeDB(NN<Data::FastStringMapNN<SchemaInfo>> db);
+			Optional<TableInfo> GetTableInfo(Text::CStringNZ databaseName, Text::CString schemaName, Text::CStringNZ tableName);
 		public:
 			SQLFileDB(NN<SQLFile> sqlFile);
 			virtual ~SQLFileDB();

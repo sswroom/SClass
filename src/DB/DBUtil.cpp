@@ -2480,7 +2480,13 @@ DB::DBUtil::ColType DB::DBUtil::ParseColType(DB::SQLType sqlType, UnsafeArray<co
 
 	if (sqlType == DB::SQLType::MySQL || sqlType == DB::SQLType::MySQLU8MB4)
 	{
-		if (Text::StrStartsWithC(typeName, typeNameLen, UTF8STRC("varchar")))
+		if (Text::StrStartsWithICaseC(typeName, typeNameLen, UTF8STRC("enum(")) ||
+			Text::StrStartsWithICaseC(typeName, typeNameLen, UTF8STRC("set(")))
+		{
+			colSize.Set(0);
+			return DB::DBUtil::CT_VarUTF32Char;
+		}
+		else if (Text::StrStartsWithC(typeName, typeNameLen, UTF8STRC("varchar")))
 		{
 			if (typeName[7] == '(')
 			{
@@ -2649,6 +2655,11 @@ DB::DBUtil::ColType DB::DBUtil::ParseColType(DB::SQLType sqlType, UnsafeArray<co
 			colSize.Set(0xffffffff);
 			return DB::DBUtil::CT_VarUTF32Char;
 		}
+		else if (Text::StrEqualsICaseC(typeName, typeNameLen, UTF8STRC("json")))
+		{
+			colSize.Set(0xffffffff);
+			return DB::DBUtil::CT_VarUTF32Char;
+		}
 		else if (Text::StrStartsWithC(typeName, typeNameLen, UTF8STRC("mediumtext")))
 		{
 			colSize.Set(0xffffff);
@@ -2698,6 +2709,11 @@ DB::DBUtil::ColType DB::DBUtil::ParseColType(DB::SQLType sqlType, UnsafeArray<co
 		{
 			colSize.Set(1);
 			return DB::DBUtil::CT_Bool;
+		}
+		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("tinyint")))
+		{
+			colSize.Set(1);
+			return DB::DBUtil::CT_Byte;
 		}
 		else if (Text::StrEqualsC(typeName, typeNameLen, UTF8STRC("bit(1)")))
 		{

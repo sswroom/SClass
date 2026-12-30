@@ -221,5 +221,38 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		NN<DB::SQL::SQLComment>::ConvertFrom(cmd)->GetCommentText()->Equals(UTF8STRC(" tail")) &&
 		file->GetSQL(3).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Select;
 	obj.Delete();
-	return valid ? 0 : 22;
+	if (!valid)
+		return 22;
+
+	IO::StmData::MemoryDataRef mysqlTypes(Data::ByteArrayR(UTF8STRC(
+		"CREATE TABLE IF NOT EXISTS enum_types (privileges SET('Select','Insert'), role ENUM('reader','writer'), "
+		"generated_value int GENERATED ALWAYS AS ((1 + 1)) VIRTUAL, flag tinyint, config json NULL, PRIMARY KEY (flag DESC)) "
+		"STATS_PERSISTENT=0;\n"
+		"USE testdb;\n"
+		"INSERT IGNORE INTO enum_types VALUES (1, 'reader', 2, 1);\n"
+		"LOCK TABLES enum_types WRITE;\n"
+		"UNLOCK TABLES;")));
+	mysqlTypes.SetFullName(CSTR("test.sql"));
+	if (!parser.ParseFile(mysqlTypes, nullptr, IO::ParserType::SQLFile).SetTo(obj))
+		return 23;
+	file = NN<DB::SQL::SQLFile>::ConvertFrom(obj);
+	valid = file->GetCount() == 5 &&
+		file->GetSQL(0).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::CreateTable &&
+		file->GetSQL(1).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Use &&
+		file->GetSQL(2).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Insert &&
+		file->GetSQL(3).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::LockTable &&
+		file->GetSQL(4).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::UnlockTable;
+	obj.Delete();
+	if (!valid)
+		return 24;
+
+	IO::StmData::MemoryDataRef unknownOption(Data::ByteArrayR(UTF8STRC(
+		"CREATE TABLE unknown_option (id int) UNRECOGNIZED_OPTION=1;")));
+	unknownOption.SetFullName(CSTR("test.sql"));
+	if (parser.ParseFile(unknownOption, nullptr, IO::ParserType::SQLFile).SetTo(obj))
+	{
+		obj.Delete();
+		return 25;
+	}
+	return 0;
 }

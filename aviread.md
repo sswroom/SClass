@@ -311,6 +311,24 @@ An object parser returns a different `IO::ParsedObject` when it successfully
 converts the input. It returns `nullptr` if conversion fails or is not needed;
 it must not return the input object unchanged.
 
+### SQL dump files
+
+`Parser::FileParser::SQLParser` recognizes `.sql` files and infers MySQL or
+MariaDB from the corresponding dump header comment. Callers can set a default
+SQL dialect when the file has no recognized header. A `ReadingDB` parse request
+returns a `SQLFileDB` containing the parsed tables and insert statements.
+
+The MySQL parser handles `CREATE TABLE IF NOT EXISTS`, `ENUM` and `SET` value
+lists, `JSON` and plain `TINYINT` columns, nullable columns, generated-column
+expressions, primary-key sort directions, `INSERT IGNORE`, and lock/unlock
+statements. It recognizes the table options `ENGINE`, `AUTO_INCREMENT`,
+`DEFAULT CHARSET`, `COLLATE`, `ROW_FORMAT`, `COMMENT`, and `STATS_PERSISTENT`;
+the latter accepts `DEFAULT`, `0`, or `1`. Unknown table options fail parsing
+rather than being silently skipped. Generated-column expressions and their
+`VIRTUAL` or `STORED` attributes are consumed but are not modeled as computed
+columns. [TestSQLParser](main/Test/Parser/TestSQLParser.cpp) covers these
+MySQL cases, including rejection of an unknown table option.
+
 The parser list also propagates shared services to all registered parsers,
 including the code page, encoding factory, map manager, web browser, draw engine,
 TCP/TLS services, ArcGIS projection parser, logging, and progress handling.

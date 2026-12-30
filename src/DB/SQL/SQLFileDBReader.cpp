@@ -310,6 +310,7 @@ Bool DB::SQL::SQLFileDBReader::ReadNext()
 			}
 			else
 			{
+				printf("Failed to parse lazy SQL, sqlType = %s\n", DB::SQLTypeGetName(this->sqlType).v.Ptr());
 				this->nextLazySQLIndex++;
 			}
 		}

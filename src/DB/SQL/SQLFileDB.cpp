@@ -3,8 +3,7 @@
 #include "DB/SQL/SQLFileDB.h"
 #include "DB/SQL/SQLFileDBReader.h"
 #include "DB/SQL/SQLInsertCommand.h"
-
-
+#include "DB/SQL/SQLUseCommand.h"
 
 void __stdcall DB::SQL::SQLFileDB::FreeTableInfo(NN<TableInfo> tableInfo)
 {
@@ -17,10 +16,21 @@ void __stdcall DB::SQL::SQLFileDB::FreeSchemaInfo(NN<SchemaInfo> schemaInfo)
 	schemaInfo.Delete();
 }
 
-Optional<DB::SQL::SQLFileDB::TableInfo> DB::SQL::SQLFileDB::GetTableInfo(Text::CString schemaName, Text::CStringNZ tableName)
+void __stdcall DB::SQL::SQLFileDB::FreeDB(NN<Data::FastStringMapNN<SchemaInfo>> db)
 {
+	db->FreeAll(FreeSchemaInfo);
+	db.Delete();
+}
+
+Optional<DB::SQL::SQLFileDB::TableInfo> DB::SQL::SQLFileDB::GetTableInfo(Text::CStringNZ databaseName, Text::CString schemaName, Text::CStringNZ tableName)
+{
+	NN<Data::FastStringMapNN<SchemaInfo>> db;
+	if (!this->dbMap.GetC(databaseName).SetTo(db))
+	{
+		return nullptr;
+	}
 	NN<SchemaInfo> schemaInfo;
-	if (!this->schemaMap.GetC(schemaName.OrEmpty()).SetTo(schemaInfo))
+	if (!db->GetC(schemaName.OrEmpty()).SetTo(schemaInfo))
 	{
 		return nullptr;
 	}
@@ -31,9 +41,11 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 {
 	this->sqlFile = sqlFile;
 	this->tzQhr = Data::DateTimeUtil::GetLocalTzQhr();
+	this->currDBName = Text::String::NewEmpty();
 	UIntOS i = 0;
 	UIntOS j = sqlFile->GetCount();
 	NN<SQLCommand> cmd;
+	NN<Data::FastStringMapNN<SchemaInfo>> db;
 	while (i < j)
 	{
 		if (sqlFile->GetSQL(i).SetTo(cmd))
@@ -56,12 +68,17 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 					NEW_CLASSNN(parentPath, SQLObjectPath(tableDef->GetTableName()->ToCString(), parentPath));
 				}
 				this->paths.Add(parentPath);
+				if (!this->dbMap.Get(this->currDBName).SetTo(db))
+				{
+					NEW_CLASSNN(db, Data::FastStringMapNN<SchemaInfo>());
+					this->dbMap.Put(this->currDBName, db);
+				}
 				NN<SchemaInfo> schemaInfo;
-				if (!this->schemaMap.GetNN(schemaName).SetTo(schemaInfo))
+				if (!db->GetNN(schemaName).SetTo(schemaInfo))
 				{
 					NEW_CLASSNN(schemaInfo, SchemaInfo());
 					schemaInfo->name = schemaName;
-					this->schemaMap.PutNN(schemaName, schemaInfo);
+					db->PutNN(schemaName, schemaInfo);
 				}
 				NN<Text::String> tableName = tableDef->GetTableName();
 				NN<TableInfo> tableInfo;
@@ -89,11 +106,16 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 					schemaName = Text::String::NewEmpty();
 				}
 				NN<SchemaInfo> schemaInfo;
-				if (!this->schemaMap.GetNN(schemaName).SetTo(schemaInfo))
+				if (!this->dbMap.Get(this->currDBName).SetTo(db))
+				{
+					NEW_CLASSNN(db, Data::FastStringMapNN<SchemaInfo>());
+					this->dbMap.Put(this->currDBName, db);
+				}
+				if (!db->GetNN(schemaName).SetTo(schemaInfo))
 				{
 					NEW_CLASSNN(schemaInfo, SchemaInfo());
 					schemaInfo->name = schemaName;
-					this->schemaMap.Put(schemaName, schemaInfo);
+					db->Put(schemaName, schemaInfo);
 				}
 				NN<Text::String> tableName = path->GetObjectName();
 				NN<TableInfo> tableInfo;
@@ -107,6 +129,13 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 				}
 				tableInfo->insertCmds.Add(insertCmd);
 			}
+			else if (cmdType == CommandType::Use)
+			{
+				NN<SQLUseCommand> useCmd = NN<SQLUseCommand>::ConvertFrom(cmd);
+				NN<Text::String> dbName = useCmd->GetDBName();
+				this->currDBName->Release();
+				this->currDBName = dbName->Clone();
+			}
 		}
 		i++;
 	}
@@ -115,17 +144,23 @@ DB::SQL::SQLFileDB::SQLFileDB(NN<SQLFile> sqlFile) : DB::ReadingDB(sqlFile->GetS
 DB::SQL::SQLFileDB::~SQLFileDB()
 {
 	this->sqlFile.Delete();
-	this->schemaMap.FreeAll(FreeSchemaInfo);
+	this->dbMap.FreeAll(FreeDB);
 	this->paths.DeleteAll();
+	this->currDBName->Release();
 }
 		
 UIntOS DB::SQL::SQLFileDB::QuerySchemaNames(NN<Data::ArrayListStringNN> names)
 {
+	NN<Data::FastStringMapNN<SchemaInfo>> db;
+	if (!this->dbMap.Get(this->currDBName).SetTo(db))
+	{
+		return 0;
+	}
 	UIntOS i = 0;
-	UIntOS j = this->schemaMap.GetCount();
+	UIntOS j = db->GetCount();
 	while (i < j)
 	{
-		names->Add(Text::String::OrEmpty(this->schemaMap.GetKey(i))->Clone());
+		names->Add(Text::String::OrEmpty(db->GetKey(i))->Clone());
 		i++;
 	}
 	return j;
@@ -134,7 +169,12 @@ UIntOS DB::SQL::SQLFileDB::QuerySchemaNames(NN<Data::ArrayListStringNN> names)
 UIntOS DB::SQL::SQLFileDB::QueryTableNames(Text::CString schemaName, NN<Data::ArrayListStringNN> names)
 {
 	NN<SchemaInfo> schemaInfo;
-	if (!this->schemaMap.GetC(schemaName.OrEmpty()).SetTo(schemaInfo))
+	NN<Data::FastStringMapNN<SchemaInfo>> db;
+	if (!this->dbMap.Get(this->currDBName).SetTo(db))
+	{
+		return 0;
+	}
+	if (!db->GetC(schemaName.OrEmpty()).SetTo(schemaInfo))
 	{
 		return 0;
 	}
@@ -152,7 +192,7 @@ UIntOS DB::SQL::SQLFileDB::QueryTableNames(Text::CString schemaName, NN<Data::Ar
 Optional<DB::DBReader> DB::SQL::SQLFileDB::QueryTableData(Text::CString schemaName, Text::CStringNZ tableName, Optional<Data::ArrayListStringNN> colNames, UIntOS dataOfst, UIntOS maxCnt, Text::CString ordering, Optional<Data::QueryConditions> condition)
 {
 	NN<TableInfo> tableInfo;
-	if (!this->GetTableInfo(schemaName, tableName).SetTo(tableInfo))
+	if (!this->GetTableInfo(this->currDBName->ToCString(), schemaName, tableName).SetTo(tableInfo))
 	{
 		return nullptr;
 	}
@@ -164,7 +204,7 @@ Optional<DB::DBReader> DB::SQL::SQLFileDB::QueryTableData(Text::CString schemaNa
 Optional<DB::TableDef> DB::SQL::SQLFileDB::GetTableDef(Text::CString schemaName, Text::CStringNZ tableName)
 {
 	NN<TableInfo> tableInfo;
-	if (!this->GetTableInfo(schemaName, tableName).SetTo(tableInfo))
+	if (!this->GetTableInfo(this->currDBName->ToCString(), schemaName, tableName).SetTo(tableInfo))
 	{
 		return nullptr;
 	}
@@ -254,21 +294,35 @@ void DB::SQL::SQLFileDB::ForceTzQhr(Int8 tzQhr)
 
 UIntOS DB::SQL::SQLFileDB::GetDatabaseNames(NN<Data::ArrayListStringNN> arr)
 {
-	return 0;
+	UIntOS i = 0;
+	UIntOS j = this->dbMap.GetCount();
+	while (i < j)
+	{
+		arr->Add(Text::String::OrEmpty(this->dbMap.GetKey(i))->Clone());
+		i++;
+	}
+	return j;
 }
 
 void DB::SQL::SQLFileDB::ReleaseDatabaseNames(NN<Data::ArrayListStringNN> arr)
 {
+	arr->FreeAll();
 }
 
 Bool DB::SQL::SQLFileDB::ChangeDatabase(Text::CStringNZ databaseName)
 {
+	if (this->dbMap.GetC(databaseName).NotNull())
+	{
+		this->currDBName->Release();
+		this->currDBName = Text::String::New(databaseName);
+		return true;
+	}
 	return false;
 }
 
 Optional<Text::String> DB::SQL::SQLFileDB::GetCurrDBName()
 {
-	return nullptr;
+	return this->currDBName;
 }
 
 Bool DB::SQL::SQLFileDB::IsFullConn() const

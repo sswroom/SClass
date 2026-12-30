@@ -1,6 +1,7 @@
 #include "Stdafx.h"
 #include "MyMemory.h"
 #include "DB/SQL/SQLCommand.h"
+#include "DB/SQL/SQLCreateDatabaseCommand.h"
 #include "DB/SQL/SQLCreateTableCommand.h"
 #include "DB/SQL/SQLDropTableCommand.h"
 #include "DB/SQL/SQLInsertCommand.h"
@@ -144,6 +145,22 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 		if (sb.EqualsICase(UTF8STRC("TABLE")))
 		{
 			SQLUtil::ParseNextWord(sess, sb, sqlType);
+			if (sb.EqualsICase(UTF8STRC("IF")) && sqlType == DB::SQLType::MySQL)
+			{
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
+				if (!sb.EqualsICase(UTF8STRC("NOT")))
+				{
+					printf("SQLCommand: Expected 'NOT' after CREATE TABLE IF, now is %s\r\n", sb.ToPtr());
+					return nullptr;
+				}
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
+				if (!sb.EqualsICase(UTF8STRC("EXISTS")))
+				{
+					printf("SQLCommand: Expected 'EXISTS' after CREATE TABLE IF NOT, now is %s\r\n", sb.ToPtr());
+					return nullptr;
+				}
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
+			}
 			if (sb.GetLength() == 0)
 			{
 				printf("SQLCommand: Missing table name\r\n");
@@ -212,6 +229,10 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 									}
 								}
 								SQLUtil::ParseNextWord(sess, sb, sqlType);
+								if (sb.EqualsICase(UTF8STRC("ASC")) || sb.EqualsICase(UTF8STRC("DESC")))
+								{
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
+								}
 								if (sb.Equals(UTF8STRC(",")))
 								{
 									SQLUtil::ParseNextWord(sess, sb, sqlType);
@@ -463,7 +484,41 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 									}
 								}
 								SQLUtil::ParseNextWord(sess, sb, sqlType);
-								if (sb.Equals(UTF8STRC("(")))
+								if (sb.Equals(UTF8STRC("(")) && sqlType == DB::SQLType::MySQL &&
+									(sb2.EqualsICase(UTF8STRC("ENUM")) || sb2.EqualsICase(UTF8STRC("SET"))))
+								{
+									sb2.AppendUTF8Char('(');
+									UIntOS bracketCnt = 1;
+									while (bracketCnt > 0)
+									{
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
+										if (sb.GetLength() == 0)
+										{
+											printf("SQLCommand: Unterminated ENUM/SET value list\r\n");
+											col.Delete();
+											break;
+										}
+										if (sb.Equals(UTF8STRC("(")))
+										{
+											bracketCnt++;
+										}
+										else if (sb.Equals(UTF8STRC(")")))
+										{
+											bracketCnt--;
+										}
+										if (bracketCnt > 0)
+										{
+											sb2.Append(sb);
+										}
+									}
+									if (bracketCnt != 0)
+									{
+										break;
+									}
+									sb2.AppendUTF8Char(')');
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
+								}
+								else if (sb.Equals(UTF8STRC("(")))
 								{
 									sb2.AppendUTF8Char('(');
 									SQLUtil::ParseNextWord(sess, sb, sqlType);
@@ -570,6 +625,59 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 									{
 										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
+									else if (sb.EqualsICase(UTF8STRC("GENERATED")) && sqlType == DB::SQLType::MySQL)
+									{
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
+										if (!sb.EqualsICase(UTF8STRC("ALWAYS")))
+										{
+											printf("SQLCommand: Expected 'ALWAYS' after GENERATED, now is %s\r\n", sb.ToPtr());
+											err = true;
+											break;
+										}
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
+										if (!sb.EqualsICase(UTF8STRC("AS")))
+										{
+											printf("SQLCommand: Expected 'AS' after GENERATED ALWAYS, now is %s\r\n", sb.ToPtr());
+											err = true;
+											break;
+										}
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
+										if (!sb.Equals(UTF8STRC("(")))
+										{
+											printf("SQLCommand: Expected '(' after GENERATED ALWAYS AS, now is %s\r\n", sb.ToPtr());
+											err = true;
+											break;
+										}
+										UIntOS bracketCnt = 1;
+										while (bracketCnt > 0)
+										{
+											SQLUtil::ParseNextWord(sess, sb, sqlType);
+											if (sb.GetLength() == 0)
+											{
+												printf("SQLCommand: Unterminated generated column expression\r\n");
+												err = true;
+												break;
+											}
+											if (sb.Equals(UTF8STRC("(")))
+											{
+												bracketCnt++;
+											}
+											else if (sb.Equals(UTF8STRC(")")))
+											{
+												bracketCnt--;
+											}
+										}
+										if (err)
+											break;
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
+										if (!sb.EqualsICase(UTF8STRC("VIRTUAL")) && !sb.EqualsICase(UTF8STRC("STORED")))
+										{
+											printf("SQLCommand: Expected VIRTUAL or STORED after generated column expression, now is %s\r\n", sb.ToPtr());
+											err = true;
+											break;
+										}
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
+									}
 									else if (sb.EqualsICase(UTF8STRC("CHARACTER")))
 									{
 										SQLUtil::ParseNextWord(sess, sb, sqlType);
@@ -610,6 +718,10 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 											err = true;
 											break;
 										}
+									}
+									else if (sb.EqualsICase(UTF8STRC("NULL")))
+									{
+										SQLUtil::ParseNextWord(sess, sb, sqlType);
 									}
 									else if (sb.EqualsICase(UTF8STRC("COMMENT")))
 									{
@@ -704,7 +816,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 							{
 								break;
 							}
-							if (sqlType != SQLType::MySQL)
+							if (sqlType != SQLType::MySQL && sqlType != SQLType::MySQLU8MB4)
 							{
 								printf("SQLCommand: Unexpected word after CREATE TABLE: %s\r\n", sb.ToPtr());
 								cmd.Delete();
@@ -855,6 +967,22 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 								}
 								NN<DB::SQL::SQLCreateTableCommand>::ConvertFrom(nncmd)->GetTableDef()->SetComments(sb.ToString());
 							}
+							else if (sb.EqualsICase(UTF8STRC("STATS_PERSISTENT")))
+							{
+								SQLUtil::ParseNextWord(sess, sb, sqlType);
+								if (sb.Equals(UTF8STRC("=")))
+								{
+									SQLUtil::ParseNextWord(sess, sb, sqlType);
+								}
+								if (!sb.EqualsICase(UTF8STRC("DEFAULT")) &&
+									!sb.Equals(UTF8STRC("0")) &&
+									!sb.Equals(UTF8STRC("1")))
+								{
+									printf("SQLCommand: Invalid value for STATS_PERSISTENT: %s\r\n", sb.ToPtr());
+									cmd.Delete();
+									break;
+								}
+							}
 							else
 							{
 								printf("SQLCommand: Unexpected word after CREATE TABLE (MySQL): %s\r\n", sb.ToPtr());
@@ -870,6 +998,21 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 				}
 			}
 			return cmd;
+		}
+		else if (sb.EqualsICase(UTF8STRC("DATABASE")))
+		{
+			SQLUtil::ParseNextWord(sess, sb, sqlType);
+			if (sb.GetLength() == 0)
+			{
+				printf("SQLCommand: Missing table name\r\n");
+			}
+			else
+			{
+				SQLUtil::ParseColumnWord(sb, sqlType);
+				NN<SQLCreateDatabaseCommand> createDBCmd;
+				NEW_CLASSNN(createDBCmd, SQLCreateDatabaseCommand(sb.ToCString()));
+				return createDBCmd;
+			}
 		}
 		else
 		{
@@ -916,6 +1059,17 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 	else if (sb.EqualsICase(UTF8STRC("INSERT")))
 	{
 		SQLUtil::ParseNextWord(sess, sb, sqlType);
+		if (sqlType == DB::SQLType::MySQL)
+		{
+			if (sb.EqualsICase(UTF8STRC("LOW_PRIORITY")) || sb.EqualsICase(UTF8STRC("DELAYED")) || sb.EqualsICase(UTF8STRC("HIGH_PRIORITY")))
+			{
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
+			}
+			if (sb.EqualsICase(UTF8STRC("IGNORE")))
+			{
+				SQLUtil::ParseNextWord(sess, sb, sqlType);
+			}
+		}
 		if (!sb.EqualsICase(UTF8STRC("INTO")))
 		{
 			printf("SQLCommand: Expected 'INTO' after INSERT, now is %s\r\n", sb.ToPtr());
@@ -1251,7 +1405,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 		{
 			NEW_CLASSOPT(cmd, DB::SQL::SQLShowDatabasesCommand());
 			SQLUtil::ParseNextWord(sess, sb, sqlType);
-			if (sb.leng == 0)
+			if (sb.leng == 0 || sb.Equals(UTF8STRC(";")))
 			{
 			}
 			else
@@ -1307,7 +1461,7 @@ Optional<DB::SQL::SQLCommand> DB::SQL::SQLCommand::ParseInner(NN<ParseSession> s
 			SQLUtil::ParseColumnWord(sb, sqlType);
 			NEW_CLASSOPT(cmd, DB::SQL::SQLUseCommand(sb.ToCString()));
 			SQLUtil::ParseNextWord(sess, sb, sqlType);
-			if (sb.leng == 0)
+			if (sb.leng == 0 || sb.Equals(UTF8STRC(";")))
 			{
 			}
 			else

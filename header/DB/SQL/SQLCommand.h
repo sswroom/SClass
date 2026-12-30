@@ -20,7 +20,8 @@ namespace DB
 			Insert,
 			DropTable,
 			LockTable,
-			UnlockTable
+			UnlockTable,
+			CreateDatabase
 		};
 		class SQLCommand
 		{

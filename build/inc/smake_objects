@@ -330,6 +330,7 @@ TextDB.o: ../../src/DB/TextDB.cpp
 WorkbookDB.o: ../../src/DB/WorkbookDB.cpp
 SQLCommand.o: ../../src/DB/SQL/SQLCommand.cpp
 SQLComment.o: ../../src/DB/SQL/SQLComment.cpp
+SQLCreateDatabaseCommand.o: ../../src/DB/SQL/SQLCreateDatabaseCommand.cpp
 SQLCreateTableCommand.o: ../../src/DB/SQL/SQLCreateTableCommand.cpp
 SQLDropTableCommand.o: ../../src/DB/SQL/SQLDropTableCommand.cpp
 SQLEmbeddedReader.o: ../../src/DB/SQL/SQLEmbeddedReader.cpp

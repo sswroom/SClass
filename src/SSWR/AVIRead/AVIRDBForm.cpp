@@ -660,6 +660,7 @@ SSWR::AVIRead::AVIRDBForm::AVIRDBForm(Optional<UI::GUIClientControl> parent, NN<
 	if (this->dbt.SetTo(dbt) && dbt->GetDatabaseNames(this->dbNames) > 0)
 	{
 		mnu = this->mnuMain->AddSubMenu(CSTR("&Database"));
+		Data::Sort::ArtificialQuickSort::Sort<NN<Text::String>>(this->dbNames, this->dbNames);
 		Data::ArrayIterator<NN<Text::String>> it = this->dbNames.Iterator();
 		UIntOS i = 0;
 		while (it.HasNext())
@@ -672,6 +673,7 @@ SSWR::AVIRead::AVIRDBForm::AVIRDBForm(Optional<UI::GUIClientControl> parent, NN<
 	else if (db->GetDatabaseNames(this->dbNames) > 0)
 	{
 		mnu = this->mnuMain->AddSubMenu(CSTR("&Database"));
+		Data::Sort::ArtificialQuickSort::Sort<NN<Text::String>>(this->dbNames, this->dbNames);
 		Data::ArrayIterator<NN<Text::String>> it = this->dbNames.Iterator();
 		UIntOS i = 0;
 		while (it.HasNext())
@@ -696,6 +698,10 @@ SSWR::AVIRead::AVIRDBForm::~AVIRDBForm()
 		this->dbt = nullptr;
 		this->log.RemoveLogHandler(this->logger);
 		this->logger.Delete();
+	}
+	else if (this->dbNames.GetCount() > 0)
+	{
+		this->db->ReleaseDatabaseNames(this->dbNames);
 	}
 	else if (this->needRelease)
 	{

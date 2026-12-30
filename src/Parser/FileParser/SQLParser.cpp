@@ -42,11 +42,20 @@ void Parser::FileParser::SQLParser::AddSQLLineComment(NN<DB::SQL::SQLFile> sqlFi
 	if (type == DB::SQL::SQLComment::CommentType::DoubleDash)
 	{
 		if (comment->Equals(CSTR(" PostgreSQL database dump")))
+		{
 			sqlType = DB::SQLType::PostgreSQL;
+			sqlFile->SetSQLType(sqlType);
+		}
 		else if (comment->StartsWith(CSTR(" MySQL dump")))
+		{
 			sqlType = DB::SQLType::MySQL;
+			sqlFile->SetSQLType(sqlType);
+		}
 		else if (comment->StartsWith(CSTR(" MariaDB dump")))
+		{
 			sqlType = DB::SQLType::MySQL;
+			sqlFile->SetSQLType(sqlType);
+		}
 	}
 	NN<DB::SQL::SQLCommand> sql;
 	NEW_CLASSNN(sql, DB::SQL::SQLComment(comment->ToCString(), type));

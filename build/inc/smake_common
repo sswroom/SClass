@@ -2396,6 +2396,8 @@ DB/SQL/SQLCommand.h:
 @SQLCommand.o
 DB/SQL/SQLComment.h:
 @SQLComment.o
+DB/SQL/SQLCreateDatabaseCommand.h:
+@SQLCreateDatabaseCommand.o
 DB/SQL/SQLCreateTableCommand.h:
 @SQLCreateTableCommand.o
 DB/SQL/SQLDropTableCommand.h:
