@@ -234,7 +234,69 @@ Optional<DB::SQL::SQLValue> DB::SQL::SQLUtil::ParseNativeValue(Text::CStringNZ v
 	Double dblVal;
 	if (val.leng > 1 && val.v[0] == '\'' && val.v[val.leng - 1] == '\'')
 	{
-		NEW_CLASSNN(item, DB::SQL::SQLValueString(Text::CStringNZ(val.v + 1, val.leng - 2)));
+		if (sqlType == DB::SQLType::MySQL || sqlType == DB::SQLType::MySQLU8MB4)
+		{
+			NN<Text::String> s = Text::String::New(val.leng - 2);
+			UnsafeArray<const UTF8Char> arr = val.v + 1;
+			UIntOS leng = val.leng - 2;
+			UnsafeArray<UTF8Char> destPtr = s->v;
+			UTF8Char c;
+			while (leng-- > 0)
+			{
+				c = *arr++;
+				if (c == '\\' && leng > 0)
+				{
+					c = *arr++;
+					leng--;
+					switch (c)
+					{
+					case '0':
+						c = '\0';
+						break;
+					case 'b':
+						c = '\b';
+						break;
+					case 'n':
+						c = '\n';
+						break;
+					case 'r':
+						c = '\r';
+						break;
+					case 't':
+						c = '\t';
+						break;
+					case 'Z':
+						c = 26;
+						break;
+					case '\\':
+						c = '\\';
+						break;
+					case '\'':
+						c = '\'';
+						break;
+					case '\"':
+						c = '\"';
+						break;
+					default:
+						*destPtr++ = '\\';
+						break;
+					}
+					*destPtr++ = c;
+				}
+				else
+				{
+					*destPtr++ = c;
+				}
+			}
+			*destPtr = 0;
+			s->leng = (UIntOS)(destPtr - s->v);
+			NEW_CLASSNN(item, DB::SQL::SQLValueString(s->ToCString()));
+			s->Release();
+		}
+		else
+		{
+			NEW_CLASSNN(item, DB::SQL::SQLValueString(Text::CStringNZ(val.v + 1, val.leng - 2)));
+		}
 		return item;
 	}
 	else if (val.ToInt32(i32))

@@ -699,13 +699,16 @@ SSWR::AVIRead::AVIRDBForm::~AVIRDBForm()
 		this->log.RemoveLogHandler(this->logger);
 		this->logger.Delete();
 	}
-	else if (this->dbNames.GetCount() > 0)
+	else
 	{
-		this->db->ReleaseDatabaseNames(this->dbNames);
-	}
-	else if (this->needRelease)
-	{
-		this->db.Delete();
+		if (this->dbNames.GetCount() > 0)
+		{
+			this->db->ReleaseDatabaseNames(this->dbNames);
+		}		
+		if (this->needRelease)
+		{
+			this->db.Delete();
+		}
 	}
 	this->currCond.Delete();
 	NN<IO::LogHandler> logHdlr;
