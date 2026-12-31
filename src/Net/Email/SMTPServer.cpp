@@ -110,20 +110,20 @@ void __stdcall Net::Email::SMTPServer::ClientData(NN<Net::TCPClient> cli, AnyTyp
 				cliStatus->buff[i] = 0;
 				if (i + 1 < cliStatus->buffSize && cliStatus->buff[i + 1] == '\n')
 				{
-					me->ParseCmd(cli, cliStatus, &cliStatus->buff[j], i - j, Text::LineBreakType::CRLF);
+					me->ParseCmd(cli, cliStatus, Text::CStringNZ(&cliStatus->buff[j], i - j), Text::LineBreakType::CRLF);
 					j = i + 2;
 					i++;
 				}
 				else
 				{
-					me->ParseCmd(cli, cliStatus, &cliStatus->buff[j], i - j, Text::LineBreakType::CR);
+					me->ParseCmd(cli, cliStatus, Text::CStringNZ(&cliStatus->buff[j], i - j), Text::LineBreakType::CR);
 					j = i + 1;
 				}
 			}
 			else if (cliStatus->buff[i] == '\n')
 			{
 				cliStatus->buff[i] = 0;
-				me->ParseCmd(cli, cliStatus, &cliStatus->buff[j], i - j, Text::LineBreakType::LF);
+				me->ParseCmd(cli, cliStatus, Text::CStringNZ(&cliStatus->buff[j], i - j), Text::LineBreakType::LF);
 				j = i + 1;
 			}
 			i++;
@@ -141,7 +141,7 @@ void __stdcall Net::Email::SMTPServer::ClientData(NN<Net::TCPClient> cli, AnyTyp
 		{
 			if (cliStatus->dataMode)
 			{
-				me->ParseCmd(cli, cliStatus, &cliStatus->buff[0], 4095, Text::LineBreakType::None);
+				me->ParseCmd(cli, cliStatus, Text::CStringNZ(&cliStatus->buff[0], 4095), Text::LineBreakType::None);
 			}
 			cliStatus->buff[0] = cliStatus->buff[4095];
 			cliStatus->buffSize = 1;
@@ -222,7 +222,7 @@ UIntOS Net::Email::SMTPServer::WriteMessage(NN<Net::TCPClient> cli, Int32 status
 	return strLen;
 }*/
 
-void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMTPServer::MailStatus> cliStatus, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Text::LineBreakType lbt)
+void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMTPServer::MailStatus> cliStatus, Text::CStringNZ cmd, Text::LineBreakType lbt)
 {
 	NN<IO::MemoryStream> dataStm;
 	NN<Text::String> nnuserName;
@@ -231,11 +231,11 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 		if (cliStatus->loginMode == 1)
 		{
 			Bool succ = false;
-			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmdLen);
+			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmd.leng);
 			Text::CStringZ userName;
 			Text::CStringZ pwd;
 			Crypto::Encrypt::Base64 b64;
-			cmdLen = b64.Decrypt(cmd, cmdLen, decBuff);
+			UIntOS cmdLen = b64.Decrypt(cmd.v, cmd.leng, decBuff);
 			decBuff[cmdLen] = 0;
 			userName.v = (const UTF8Char*)&decBuff[1];
 			userName.leng = Text::StrCharCnt(userName.v);
@@ -261,9 +261,9 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 		}
 		else if (cliStatus->loginMode == 2)
 		{
-			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmdLen);
+			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmd.leng);
 			Crypto::Encrypt::Base64 b64;
-			cmdLen = b64.Decrypt(cmd, cmdLen, decBuff);
+			UIntOS cmdLen = b64.Decrypt(cmd.v, cmd.leng, decBuff);
 			decBuff[cmdLen] = 0;
 			OPTSTR_DEL(cliStatus->userName);
 			cliStatus->userName = Text::String::New(decBuff, cmdLen);
@@ -274,9 +274,9 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 		else if (cliStatus->loginMode == 3 && cliStatus->userName.SetTo(nnuserName))
 		{
 			Bool succ = false;
-			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmdLen);
+			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmd.leng);
 			Crypto::Encrypt::Base64 b64;
-			cmdLen = b64.Decrypt(cmd, cmdLen, decBuff);
+			UIntOS cmdLen = b64.Decrypt(cmd.v, cmd.leng, decBuff);
 			decBuff[cmdLen] = 0;
 			succ = this->loginHdlr(this->mailObj, nnuserName->ToCString(), {decBuff, cmdLen});
 			MemFreeArr(decBuff);
@@ -298,7 +298,7 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 	}
 	else if (cliStatus->dataMode)
 	{
-		if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC(".")))
+		if (cmd.Equals(UTF8STRC(".")))
 		{
 			UTF8Char sbuff[256];
 			UnsafeArray<UTF8Char> sptr;
@@ -336,11 +336,11 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 					dataStm->Write(CSTR("\n").ToByteArray());
 				}
 			}
-			dataStm->Write(Data::ByteArrayR(cmd, cmdLen));
+			dataStm->Write(cmd.ToByteArray());
 			cliStatus->lastLBT = lbt;
 		}
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("DATA")))
+	else if (cmd.Equals(UTF8STRC("DATA")))
 	{
 		if (cliStatus->cliName.NotNull() && cliStatus->mailFrom.NotNull() && cliStatus->rcptTo.GetCount() > 0)
 		{
@@ -349,12 +349,12 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 			WriteMessage(cli, 354, CSTR("End data with <CR><LF>.<CR><LF>"));
 		}
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("QUIT")))
+	else if (cmd.Equals(UTF8STRC("QUIT")))
 	{
 		WriteMessage(cli, 221, CSTR("Bye"));
 		cli->ShutdownSend();
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("STARTTLS")))
+	else if (cmd.Equals(UTF8STRC("STARTTLS")))
 	{
 		NN<Net::SSLEngine> ssl;
 		NN<Socket> soc;
@@ -367,22 +367,22 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 			}
 		}
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("HELO ")))
+	else if (cmd.StartsWith(UTF8STRC("HELO ")))
 	{
 		NN<Text::String> s;
 		OPTSTR_DEL(cliStatus->cliName);
-		cliStatus->cliName = s = Text::String::New(&cmd[5], cmdLen - 5);
+		cliStatus->cliName = s = Text::String::New(cmd.Substring(5));
 		Text::StringBuilderUTF8 sb;
 		sb.Append(this->domain);
 		sb.AppendC(UTF8STRC(" Hello "));
 		sb.Append(s);
 		WriteMessage(cli, 250, sb.ToCString());
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("EHLO ")))
+	else if (cmd.StartsWith(UTF8STRC("EHLO ")))
 	{
 		NN<Text::String> s;
 		OPTSTR_DEL(cliStatus->cliName);
-		cliStatus->cliName = s = Text::String::New(&cmd[5], cmdLen - 5);
+		cliStatus->cliName = s = Text::String::New(cmd.Substring(5));
 		Text::StringBuilderUTF8 sb;
 		sb.Append(this->domain);
 		sb.AppendC(UTF8STRC(" Hello "));
@@ -400,41 +400,41 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 		sb.AppendC(UTF8STRC("\r\nOK"));
 		WriteMessage(cli, 250, sb.ToCString());
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("MAIL FROM:")))
+	else if (cmd.StartsWith(UTF8STRC("MAIL FROM:")))
 	{
 		OPTSTR_DEL(cliStatus->mailFrom);
-		cliStatus->mailFrom = Text::String::New(cmd, cmdLen);
+		cliStatus->mailFrom = Text::String::New(cmd);
 		WriteMessage(cli, 250, CSTR("Ok"));
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("RCPT TO:")))
+	else if (cmd.StartsWith(UTF8STRC("RCPT TO:")))
 	{
-		cliStatus->rcptTo.Add(Text::String::New(cmd, cmdLen));
+		cliStatus->rcptTo.Add(Text::String::New(cmd));
 		WriteMessage(cli, 250, CSTR("Ok"));
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("AUTH ")))
+	else if (cmd.StartsWith(UTF8STRC("AUTH ")))
 	{
-		if (Text::StrEqualsC(&cmd[5], cmdLen - 5, UTF8STRC("PLAIN")))
+		if (cmd.Substring(5).Equals(UTF8STRC("PLAIN")))
 		{
 			cliStatus->loginMode = 1;
 			WriteMessage(cli, 334, CSTR(""));
 		}
-		else if (Text::StrEqualsC(&cmd[5], cmdLen - 5, UTF8STRC("LOGIN")))
+		else if (cmd.Substring(5).Equals(UTF8STRC("LOGIN")))
 		{
 			cliStatus->loginMode = 2;
 			WriteMessage(cli, 334, CSTR("VXNlcm5hbWU6"));
 		}
-		else if (Text::StrEqualsC(&cmd[5], cmdLen - 5, UTF8STRC("CRAM-MD5")))
+		else if (cmd.Substring(5).Equals(UTF8STRC("CRAM-MD5")))
 		{
 			WriteMessage(cli, 504, CSTR("Unrecognized authentication type."));
 		}
-		else if (Text::StrStartsWithICaseC(&cmd[5], cmdLen - 5, UTF8STRC("PLAIN ")))
+		else if (cmd.Substring(5).StartsWithICase(UTF8STRC("PLAIN ")))
 		{
 			Bool succ = false;
-			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmdLen - 10);
+			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmd.leng - 10);
 			Text::CStringZ userName;
 			Text::CStringZ pwd;
 			Crypto::Encrypt::Base64 b64;
-			cmdLen = b64.Decrypt((UInt8*)&cmd[11], cmdLen - 11, decBuff);
+			UIntOS cmdLen = b64.Decrypt((UInt8*)&cmd.v[11], cmd.leng - 11, decBuff);
 			decBuff[cmdLen] = 0;
 			userName.v = &decBuff[1];
 			userName.leng = Text::StrCharCnt(userName.v);
@@ -457,11 +457,11 @@ void Net::Email::SMTPServer::ParseCmd(NN<Net::TCPClient> cli, NN<Net::Email::SMT
 				WriteMessage(cli, 535, CSTR("authentication failed (#5.7.1)"));
 			}
 		}
-		else if (Text::StrStartsWithICaseC(&cmd[5], cmdLen - 5, UTF8STRC("LOGIN ")))
+		else if (cmd.Substring(5).StartsWithICase(UTF8STRC("LOGIN ")))
 		{
-			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmdLen - 10);
+			UnsafeArray<UInt8> decBuff = MemAllocArr(UInt8, cmd.leng - 10);
 			Crypto::Encrypt::Base64 b64;
-			cmdLen = b64.Decrypt((UInt8*)&cmd[11], cmdLen - 11, decBuff);
+			UIntOS cmdLen = b64.Decrypt((UInt8*)&cmd.v[11], cmd.leng - 11, decBuff);
 			decBuff[cmdLen] = 0;
 			OPTSTR_DEL(cliStatus->userName);
 			cliStatus->userName = Text::String::New((UTF8Char*)&decBuff[1], cmdLen - 1);

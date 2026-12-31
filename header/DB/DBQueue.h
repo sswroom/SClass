@@ -58,7 +58,7 @@ namespace DB
 			AnyType userData;
 			AnyType userData2;
 
-			SQLCmd(UnsafeArray<const UTF8Char> sql, UIntOS sqlLen, Int32 progId, DBReadHdlr hdlr, AnyType userData, AnyType userData2);
+			SQLCmd(Text::CStringNZ sql, Int32 progId, DBReadHdlr hdlr, AnyType userData, AnyType userData2);
 			virtual ~SQLCmd();			
 			virtual CmdType GetCmdType() const;
 			virtual Int32 GetProgId() const;
@@ -139,8 +139,8 @@ namespace DB
 		void AddDB(NN<DB::DBTool> db);
 
 		void ToStop();
-		void AddSQL(UnsafeArray<const UTF8Char> sql, UIntOS sqlLen);
-		void AddSQL(UnsafeArray<const UTF8Char> sql, UIntOS sqlLen, Priority priority, Int32 progId, DBReadHdlr hdlr, AnyType userData, AnyType userData2);
+		void AddSQL(Text::CStringNZ sql);
+		void AddSQL(Text::CStringNZ sql, Priority priority, Int32 progId, DBReadHdlr hdlr, AnyType userData, AnyType userData2);
 		void AddTrans(Priority priority, Int32 progId, DBToolHdlr hdlr, AnyType userData, AnyType userData2);
 		void GetDB(Priority priority, Int32 progId, DBToolHdlr hdlr, AnyType userData, AnyType userData2);
 		void RemoveSQLs(Int32 progId);

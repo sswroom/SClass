@@ -1996,12 +1996,12 @@ Int32 DB::DBMS::UserLoginMySQL(Int32 sessId, Text::CStringNZ userName, UnsafeArr
 	return userId;
 }
 
-Optional<DB::DBReader> DB::DBMS::ExecuteReader(Int32 sessId, UnsafeArray<const UTF8Char> sql, UIntOS sqlLen)
+Optional<DB::DBReader> DB::DBMS::ExecuteReader(Int32 sessId, Text::CStringNZ sql)
 {
 	UnsafeArray<const UTF8Char> sptr1;
 	UnsafeArray<const UTF8Char> sptr2;
 	UnsafeArray<const UTF8Char> sptr3;
-	UnsafeArray<const UTF8Char> sqlEnd = sql + sqlLen;
+	UnsafeArray<const UTF8Char> sqlEnd = sql.v + sql.leng;
 	UIntOS i;
 	UIntOS j;
 	UTF8Char nameBuff[128];
@@ -2011,7 +2011,7 @@ Optional<DB::DBReader> DB::DBMS::ExecuteReader(Int32 sessId, UnsafeArray<const U
 	{
 		return nullptr;
 	}
-	sptr1 = sql;
+	sptr1 = sql.v;
 	while (Text::CharUtil::PtrIsWS(sptr1));
 	if (Text::StrStartsWithICaseC(sptr1, (UIntOS)(sqlEnd - sptr1), UTF8STRC("SELECT")) && Text::CharUtil::IsWS(sptr1 + 6))
 	{

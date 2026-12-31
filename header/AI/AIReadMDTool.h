@@ -11,7 +11,7 @@ namespace AI
 		UIntOS maxToolSize;
 
 		static void AppendDirectoryPath(NN<Text::StringBuilderUTF8> sb, NN<Text::String> directory);
-		static Bool IsMarkdownFileName(UnsafeArray<const UTF8Char> fileName, UIntOS fileNameLen);
+		static Bool IsMarkdownFileName(Text::CStringNZ fileName);
 	public:
 		AIReadMDTool(Text::CStringNZ directory);
 		virtual ~AIReadMDTool();

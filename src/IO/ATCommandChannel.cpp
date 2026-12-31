@@ -153,7 +153,7 @@ NN<IO::Stream> IO::ATCommandChannel::GetStream() const
 	return this->stm;
 }
 
-UIntOS IO::ATCommandChannel::SendATCommand(NN<Data::ArrayListStringNN> retArr, UnsafeArray<const UTF8Char> atCmd, UIntOS atCmdLen, Data::Duration timeout)
+UIntOS IO::ATCommandChannel::SendATCommand(NN<Data::ArrayListStringNN> retArr, Text::CStringNZ atCmd, Data::Duration timeout)
 {
 	Data::DateTime dt;
 	Data::DateTime dt2;
@@ -164,8 +164,8 @@ UIntOS IO::ATCommandChannel::SendATCommand(NN<Data::ArrayListStringNN> retArr, U
 	Sync::MutexUsage mutUsage;
 	if (!this->UseCmd(mutUsage))
 		return 0;
-	this->CmdSend(atCmd, atCmdLen);
-	this->CmdSend(U8STR("\r"), 1);
+	this->CmdSend(atCmd.ToByteArray());
+	this->CmdSend(Data::ByteArrayR(UTF8STRC("\r")));
 	
 	dt.SetCurrTimeUTC();
 	while (true)
@@ -201,7 +201,7 @@ UIntOS IO::ATCommandChannel::SendATCommand(NN<Data::ArrayListStringNN> retArr, U
 	return retSize;
 }
 
-UIntOS IO::ATCommandChannel::SendATCommands(NN<Data::ArrayListStringNN> retArr, UnsafeArray<const UTF8Char> atCmd, UIntOS atCmdLen, UnsafeArray<const UTF8Char> atCmdSub, Data::Duration timeout)
+UIntOS IO::ATCommandChannel::SendATCommands(NN<Data::ArrayListStringNN> retArr, Text::CStringNZ atCmd, Text::CStringNZ atCmdSub, Data::Duration timeout)
 {
 	Data::DateTime dt;
 	Data::DateTime dt2;
@@ -212,11 +212,11 @@ UIntOS IO::ATCommandChannel::SendATCommands(NN<Data::ArrayListStringNN> retArr, 
 	Sync::MutexUsage mutUsage;
 	if (!this->UseCmd(mutUsage))
 		return 0;
-	this->CmdSend(atCmd, atCmdLen);
-	this->CmdSend(U8STR("\r"), 1);
+	this->CmdSend(atCmd.ToByteArray());
+	this->CmdSend(Data::ByteArrayR(UTF8STRC("\r")));
 	Sync::SimpleThread::Sleep(1000);
-	this->CmdSend(atCmdSub, Text::StrCharCnt(atCmdSub));
-	this->CmdSend(U8STR("\x1a"), 1);
+	this->CmdSend(atCmdSub.ToByteArray());
+	this->CmdSend(Data::ByteArrayR(UTF8STRC("\x1a")));
 	
 	dt.SetCurrTimeUTC();
 	while (true)
@@ -251,7 +251,7 @@ UIntOS IO::ATCommandChannel::SendATCommands(NN<Data::ArrayListStringNN> retArr, 
 	return retSize;
 }
 
-UIntOS IO::ATCommandChannel::SendDialCommand(NN<Data::ArrayListStringNN> retArr, UnsafeArray<const UTF8Char> atCmd, UIntOS atCmdLen, Data::Duration timeout)
+UIntOS IO::ATCommandChannel::SendDialCommand(NN<Data::ArrayListStringNN> retArr, Text::CStringNZ atCmd, Data::Duration timeout)
 {
 	Data::DateTime dt;
 	Data::DateTime dt2;
@@ -262,8 +262,8 @@ UIntOS IO::ATCommandChannel::SendDialCommand(NN<Data::ArrayListStringNN> retArr,
 	Sync::MutexUsage mutUsage;
 	if (!this->UseCmd(mutUsage))
 		return 0;
-	this->CmdSend(atCmd, atCmdLen);
-	this->CmdSend(U8STR("\r"), 1);
+	this->CmdSend(atCmd.ToByteArray());
+	this->CmdSend(Data::ByteArrayR(UTF8STRC("\r")));
 	
 	dt.SetCurrTimeUTC();
 	while (true)
@@ -327,9 +327,9 @@ Bool IO::ATCommandChannel::UseCmd(NN<Sync::MutexUsage> mutUsage)
 	return true;
 }
 
-UIntOS IO::ATCommandChannel::CmdSend(UnsafeArray<const UInt8> data, UIntOS dataSize)
+UIntOS IO::ATCommandChannel::CmdSend(Data::ByteArrayR data)
 {
-	return this->stm->Write(Data::ByteArrayR(data, dataSize));
+	return this->stm->Write(data);
 }
 
 Optional<Text::String> IO::ATCommandChannel::CmdGetNextResult(Data::Duration timeout)

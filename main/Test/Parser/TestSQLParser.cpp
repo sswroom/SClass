@@ -178,8 +178,10 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		cmd->GetCommandType() == DB::SQL::CommandType::Select &&
 		NN<DB::SQL::SQLSelectCommand>::ConvertFrom(cmd)->GetColumn(0).SetTo(value) &&
 		value->GetValueType() == DB::SQL::SQLValue::ValueType::String &&
-		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->Equals(UTF8STRC("a\\';b")) &&
+		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->Equals(UTF8STRC("a';b")) &&
 		file->GetSQL(1).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Comment &&
+		NN<DB::SQL::SQLComment>::ConvertFrom(cmd)->GetCommentText()->leng == 4112 &&
+		NN<DB::SQL::SQLComment>::ConvertFrom(cmd)->GetCommentText()->EndsWith(UTF8STRC("; SELECT 99;")) &&
 		file->GetSQL(2).SetTo(cmd) && cmd->GetCommandType() == DB::SQL::CommandType::Select;
 	obj.Delete();
 	if (!valid)
@@ -198,8 +200,8 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 		cmd->GetCommandType() == DB::SQL::CommandType::Select &&
 		NN<DB::SQL::SQLSelectCommand>::ConvertFrom(cmd)->GetColumn(0).SetTo(value) &&
 		value->GetValueType() == DB::SQL::SQLValue::ValueType::String &&
-		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->leng == 4091 &&
-		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->EndsWith(UTF8STRC("\\';y"));
+		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->leng == 4090 &&
+		NN<DB::SQL::SQLValueString>::ConvertFrom(value)->GetValue()->EndsWith(UTF8STRC("';y"));
 	obj.Delete();
 	if (!valid)
 		return 20;

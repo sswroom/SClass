@@ -15,13 +15,13 @@ void AI::AIReadMDTool::AppendDirectoryPath(NN<Text::StringBuilderUTF8> sb, NN<Te
 	}
 }
 
-Bool AI::AIReadMDTool::IsMarkdownFileName(UnsafeArray<const UTF8Char> fileName, UIntOS fileNameLen)
+Bool AI::AIReadMDTool::IsMarkdownFileName(Text::CStringNZ fileName)
 {
-	return fileNameLen > 3 &&
-		Text::StrEndsWithC(fileName, fileNameLen, UTF8STRC(".md")) &&
-		Text::StrIndexOfCharC(fileName, fileNameLen, '/') == INVALID_INDEX &&
-		Text::StrIndexOfCharC(fileName, fileNameLen, '\\') == INVALID_INDEX &&
-		Text::StrIndexOfCharC(fileName, fileNameLen, ':') == INVALID_INDEX;
+	return fileName.leng > 3 &&
+		fileName.EndsWith(CSTR(".md")) &&
+		fileName.IndexOf('/') == INVALID_INDEX &&
+		fileName.IndexOf('\\') == INVALID_INDEX &&
+		fileName.IndexOf(':') == INVALID_INDEX;
 }
 
 AI::AIReadMDTool::AIReadMDTool(Text::CStringNZ directory) : directory(Text::String::New(directory))
@@ -215,7 +215,7 @@ Bool AI::AIReadMDTool::Invoke(NN<Data::VariObject> input, NN<AISession> session)
 		printf("AIReadMDTool: fileName is missing or invalid\n");
 		return false;
 	}
-	if (!IsMarkdownFileName(fileName->v, fileName->leng))
+	if (!IsMarkdownFileName(fileName->ToCString()))
 	{
 		fileName->Release();
 		printf("AIReadMDTool: fileName is missing or invalid\n");

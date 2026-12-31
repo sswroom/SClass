@@ -28,22 +28,22 @@ void Crypto::Hash::BatchHashValidator::DeleteSess(NN<HashValidatorSess> sess)
 	hash.Delete();
 }
 
-Bool Crypto::Hash::BatchHashValidator::SetHash(UnsafeArray<const UTF8Char> hash, UIntOS hashLen)
+Bool Crypto::Hash::BatchHashValidator::SetHash(Text::CStringNZ hash)
 {
-	if (hashLen > 128)
+	if (hash.leng > 128)
 	{
 		return false;
 	}
-	this->hashSize = Text::StrHex2Bytes(hash, this->hashBuff);
+	this->hashSize = hash.Hex2Bytes(this->hashBuff);
 	return this->hashSize == this->hash->GetResultSize();
 }
 
-Bool Crypto::Hash::BatchHashValidator::IsMatch(NN<HashValidatorSess> sess, UnsafeArray<const UTF8Char> password, UIntOS pwdLen)
+Bool Crypto::Hash::BatchHashValidator::IsMatch(NN<HashValidatorSess> sess, Text::CStringNZ password)
 {
 	UInt8 hashBuff[64];
 	NN<Crypto::Hash::HashAlgorithm> hash = NN<Crypto::Hash::HashAlgorithm>::ConvertFrom(sess);
 	hash->Clear();
-	hash->Calc(password, pwdLen);
+	hash->Calc(password.v, password.leng);
 	hash->GetValue(hashBuff);
 	return Data::BinTool::Equals(hashBuff, this->hashBuff, this->hashSize);
 }

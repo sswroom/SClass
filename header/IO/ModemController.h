@@ -30,13 +30,13 @@ namespace IO
 		void ClearCmdResult();
 		Bool IsCmdSucceed();
 
-		UnsafeArrayOpt<UTF8Char> SendStringCommand(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Data::Duration timeout);
-		Bool SendStringCommand(NN<Data::ArrayListStringNN> resList, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Data::Duration timeout);
-		UnsafeArrayOpt<UTF8Char> SendStringCommandDirect(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Data::Duration timeout);
-		Bool SendStringListCommand(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen);
-		Bool SendBoolCommandC(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen);
-		Bool SendBoolCommandC(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Data::Duration timeout);
-		DialResult SendDialCommand(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen);
+		UnsafeArrayOpt<UTF8Char> SendStringCommand(UnsafeArray<UTF8Char> buff, Text::CStringNZ cmd, Data::Duration timeout);
+		Bool SendStringCommand(NN<Data::ArrayListStringNN> resList, Text::CStringNZ cmd, Data::Duration timeout);
+		UnsafeArrayOpt<UTF8Char> SendStringCommandDirect(UnsafeArray<UTF8Char> buff, Text::CStringNZ cmd, Data::Duration timeout);
+		Bool SendStringListCommand(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ cmd);
+		Bool SendBoolCommandC(Text::CStringNZ cmd);
+		Bool SendBoolCommandC(Text::CStringNZ cmd, Data::Duration timeout);
+		DialResult SendDialCommand(Text::CStringNZ cmd);
 
 	public:
 		ModemController(NN<IO::ATCommandChannel> channel, Bool needRelease);

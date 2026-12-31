@@ -23,10 +23,10 @@ Bool IO::ModemController::IsCmdSucceed()
 	return s->Equals(UTF8STRC("OK"));
 }
 
-UnsafeArrayOpt<UTF8Char> IO::ModemController::SendStringCommand(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Data::Duration timeout)
+UnsafeArrayOpt<UTF8Char> IO::ModemController::SendStringCommand(UnsafeArray<UTF8Char> buff, Text::CStringNZ cmd, Data::Duration timeout)
 {
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, cmd, cmdLen, timeout);
+	this->channel->SendATCommand(this->cmdResults, cmd, timeout);
 	UIntOS i = this->cmdResults.GetCount();
 	UIntOS j;
 	NN<Text::String> val;
@@ -69,10 +69,10 @@ UnsafeArrayOpt<UTF8Char> IO::ModemController::SendStringCommand(UnsafeArray<UTF8
 	}
 }
 
-Bool IO::ModemController::SendStringCommand(NN<Data::ArrayListStringNN> resList, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Data::Duration timeout)
+Bool IO::ModemController::SendStringCommand(NN<Data::ArrayListStringNN> resList, Text::CStringNZ cmd, Data::Duration timeout)
 {
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, cmd, cmdLen, timeout);
+	this->channel->SendATCommand(this->cmdResults, cmd, timeout);
 	UIntOS i = this->cmdResults.GetCount();
 	UIntOS j;
 	NN<Text::String> val;
@@ -106,17 +106,17 @@ Bool IO::ModemController::SendStringCommand(NN<Data::ArrayListStringNN> resList,
 	}
 }
 
-UnsafeArrayOpt<UTF8Char> IO::ModemController::SendStringCommandDirect(UnsafeArray<UTF8Char> buff, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Data::Duration timeout)
+UnsafeArrayOpt<UTF8Char> IO::ModemController::SendStringCommandDirect(UnsafeArray<UTF8Char> buff, Text::CStringNZ cmd, Data::Duration timeout)
 {
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, cmd, cmdLen, timeout);
+	this->channel->SendATCommand(this->cmdResults, cmd, timeout);
 	UIntOS i = this->cmdResults.GetCount();
 	UIntOS j;
 	NN<Text::String> val;
 	j = 0;
 	while (j < i - 1)
 	{
-		if (this->cmdResults.GetItem(j).SetTo(val) && val->StartsWith(cmd, cmdLen))
+		if (this->cmdResults.GetItem(j).SetTo(val) && val->StartsWith(cmd))
 		{
 			if (this->cmdResults.GetItem(j + 1).SetTo(val))
 			{
@@ -139,10 +139,10 @@ UnsafeArrayOpt<UTF8Char> IO::ModemController::SendStringCommandDirect(UnsafeArra
 	return nullptr;
 }
 
-Bool IO::ModemController::SendStringListCommand(NN<Text::StringBuilderUTF8> sb, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen)
+Bool IO::ModemController::SendStringListCommand(NN<Text::StringBuilderUTF8> sb, Text::CStringNZ cmd)
 {
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, cmd, cmdLen, 3000);
+	this->channel->SendATCommand(this->cmdResults, cmd, 3000);
 	UIntOS i = this->cmdResults.GetCount();
 	UIntOS j;
 	NN<Text::String> val;
@@ -177,25 +177,25 @@ Bool IO::ModemController::SendStringListCommand(NN<Text::StringBuilderUTF8> sb, 
 	}
 }
 
-Bool IO::ModemController::SendBoolCommandC(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen)
+Bool IO::ModemController::SendBoolCommandC(Text::CStringNZ cmd)
 {
-	return SendBoolCommandC(cmd, cmdLen, 3000);
+	return SendBoolCommandC(cmd, 3000);
 }
 
-Bool IO::ModemController::SendBoolCommandC(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, Data::Duration timeout)
+Bool IO::ModemController::SendBoolCommandC(Text::CStringNZ cmd, Data::Duration timeout)
 {
 	Bool isSucc;
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, cmd, cmdLen, timeout);
+	this->channel->SendATCommand(this->cmdResults, cmd, timeout);
 	isSucc = this->IsCmdSucceed();
 	ClearCmdResult();
 	return isSucc;
 }
 
-IO::ModemController::DialResult IO::ModemController::SendDialCommand(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen)
+IO::ModemController::DialResult IO::ModemController::SendDialCommand(Text::CStringNZ cmd)
 {
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendDialCommand(this->cmdResults, cmd, cmdLen, 30000);
+	this->channel->SendDialCommand(this->cmdResults, cmd, 30000);
 	UIntOS i = this->cmdResults.GetCount();
 	NN<Text::String> val;
 	if (i >= 1 && this->cmdResults.GetItem(i - 1).SetTo(val))
@@ -254,14 +254,14 @@ NN<IO::ATCommandChannel> IO::ModemController::GetChannel() const
 
 Bool IO::ModemController::HangUp()
 {
-	return this->SendBoolCommandC(UTF8STRC("ATH"));
+	return this->SendBoolCommandC(CSTR("ATH"));
 }
 
 Bool IO::ModemController::ResetModem()
 {
 	Bool isSucc;
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, UTF8STRC("ATZ"), 3000);
+	this->channel->SendATCommand(this->cmdResults, CSTR("ATZ"), 3000);
 	isSucc = this->IsCmdSucceed();
 	ClearCmdResult();
 	return isSucc;
@@ -271,10 +271,10 @@ Bool IO::ModemController::SetEcho(Bool showEcho)
 {
 	if (showEcho)
 	{
-		return this->SendBoolCommandC(UTF8STRC("ATE1"));
+		return this->SendBoolCommandC(CSTR("ATE1"));
 	}
 	else
 	{
-		return this->SendBoolCommandC(UTF8STRC("ATE0"));
+		return this->SendBoolCommandC(CSTR("ATE0"));
 	}
 }

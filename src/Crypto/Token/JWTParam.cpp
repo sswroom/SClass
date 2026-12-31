@@ -48,10 +48,10 @@ Optional<Text::String> Crypto::Token::JWTParam::GetIssuer() const
 	return this->iss;
 }
 
-Bool Crypto::Token::JWTParam::IsIssuerValid(UnsafeArray<const UTF8Char> issuer, UIntOS issuerLen) const
+Bool Crypto::Token::JWTParam::IsIssuerValid(Text::CStringNZ issuer) const
 {
 	NN<Text::String> s;
-	return !this->iss.SetTo(s) || s->Equals(issuer, issuerLen);
+	return !this->iss.SetTo(s) || s->Equals(issuer);
 }
 
 void Crypto::Token::JWTParam::SetSubject(Optional<Text::String> subject)

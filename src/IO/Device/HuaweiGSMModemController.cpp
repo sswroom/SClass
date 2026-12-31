@@ -130,7 +130,7 @@ UnsafeArrayOpt<UTF8Char> IO::Device::HuaweiGSMModemController::HuaweiGetICCID(Un
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT^ICCID?"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT^ICCID?"), 3000).SetTo(sptr))
 	{
 		return nullptr;
 	}
@@ -145,7 +145,7 @@ Bool IO::Device::HuaweiGSMModemController::HuaweiGetCardMode(OutParam<SIMCardTyp
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT^CARDMODE"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT^CARDMODE"), 3000).SetTo(sptr))
 	{
 		simType.Set(SIMCardType::NoCard);
 		return false;
@@ -167,7 +167,7 @@ Bool IO::Device::HuaweiGSMModemController::HuaweiGetSysInfoEx(OutParam<ServiceSt
 	Text::PString sarr[9];
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT^SYSINFOEX"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT^SYSINFOEX"), 3000).SetTo(sptr))
 	{
 		return false;
 	}
@@ -201,7 +201,7 @@ Bool IO::Device::HuaweiGSMModemController::HuaweiGetSignalStrength(NN<SignalStre
 	UIntOS sarrCnt;
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT^HCSQ?"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT^HCSQ?"), 3000).SetTo(sptr))
 	{
 		return false;
 	}
@@ -297,7 +297,7 @@ Bool IO::Device::HuaweiGSMModemController::HuaweiGetDHCP(OutParam<UInt32> client
 	Text::PString sarr[9];
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT^DHCP?"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT^DHCP?"), 3000).SetTo(sptr))
 	{
 		return false;
 	}
@@ -346,7 +346,7 @@ Bool IO::Device::HuaweiGSMModemController::HuaweiGetDHCP(OutParam<UInt32> client
 Bool IO::Device::HuaweiGSMModemController::HuaweiGetVersion(NN<VersionInfo> version)
 {
 	Data::ArrayListStringNN retStrs;
-	if (!this->SendStringCommand(retStrs, UTF8STRC("AT^VERSION?"), 3000))
+	if (!this->SendStringCommand(retStrs, CSTR("AT^VERSION?"), 3000))
 	{
 		return false;
 	}

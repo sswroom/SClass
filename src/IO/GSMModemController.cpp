@@ -9,14 +9,14 @@ Bool IO::GSMModemController::SetSMSFormat(IO::GSMModemController::SMSFormat smsF
 {
 	if (smsFormat == IO::GSMModemController::SMSF_PDU)
 	{
-		Bool succ = this->SendBoolCommandC(UTF8STRC("AT+CMGF=0"));
+		Bool succ = this->SendBoolCommandC(CSTR("AT+CMGF=0"));
 		if (succ)
 			this->smsFormat = 0;
 		return succ;
 	}
 	else if (smsFormat == IO::GSMModemController::SMSF_TEXT)
 	{
-		Bool succ = this->SendBoolCommandC(UTF8STRC("AT+CMGF=1"));
+		Bool succ = this->SendBoolCommandC(CSTR("AT+CMGF=1"));
 		if (succ)
 			this->smsFormat = 1;
 		return succ;
@@ -28,7 +28,7 @@ Bool IO::GSMModemController::GetSMSFormat(OutParam<SMSFormat> smsFormat)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!SendStringCommand(sbuff, UTF8STRC("AT+CMGF?"), 3000).SetTo(sptr))
+	if (!SendStringCommand(sbuff, CSTR("AT+CMGF?"), 3000).SetTo(sptr))
 		return false;
 	if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CMGF: 1")))
 	{
@@ -64,29 +64,29 @@ IO::GSMModemController::~GSMModemController()
 
 UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetManufacturer(UnsafeArray<UTF8Char> manu)
 {
-	return this->SendStringCommand(manu, UTF8STRC("AT+CGMI"), 3000);
+	return this->SendStringCommand(manu, CSTR("AT+CGMI"), 3000);
 }
 
 UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetModelIdent(UnsafeArray<UTF8Char> model)
 {
-	return this->SendStringCommand(model, UTF8STRC("AT+CGMM"), 3000);
+	return this->SendStringCommand(model, CSTR("AT+CGMM"), 3000);
 }
 
 UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetModemVer(UnsafeArray<UTF8Char> ver)
 {
-	return this->SendStringCommand(ver, UTF8STRC("AT+CGMR"), 3000);
+	return this->SendStringCommand(ver, CSTR("AT+CGMR"), 3000);
 }
 
 UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetIMEI(UnsafeArray<UTF8Char> imei)
 {
-	return this->SendStringCommand(imei, UTF8STRC("AT+CGSN"), 3000);
+	return this->SendStringCommand(imei, CSTR("AT+CGSN"), 3000);
 }
 
 UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetTECharset(UnsafeArray<UTF8Char> cs)
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT+CSCS?"), 3000).SetTo(sptr) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CSCS: ")))
+	if (this->SendStringCommand(sbuff, CSTR("AT+CSCS?"), 3000).SetTo(sptr) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CSCS: ")))
 	{
 		if (sbuff[7] == '"' && sptr[-1] == '"')
 		{
@@ -105,7 +105,7 @@ Bool IO::GSMModemController::GSMSetTECharset(const UnsafeArray<UTF8Char> cs)
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr = Text::StrConcatC(sbuff, UTF8STRC("AT+CSCS="));
 	sptr = Text::StrConcat(sptr, cs);
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 Bool IO::GSMModemController::GSMGetTECharsetsSupported(NN<Data::ArrayListStringNN> csList)
@@ -113,7 +113,7 @@ Bool IO::GSMModemController::GSMGetTECharsetsSupported(NN<Data::ArrayListStringN
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr2;
 	UnsafeArray<UTF8Char> sptr;
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT+CSCS=?"), 3000).SetTo(sptr) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CSCS: ")))
+	if (this->SendStringCommand(sbuff, CSTR("AT+CSCS=?"), 3000).SetTo(sptr) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CSCS: ")))
 	{
 		sptr2 = &sbuff[7];
 		if (sptr2[0] == '(' && sptr[-1] == ')')
@@ -144,7 +144,7 @@ Bool IO::GSMModemController::GSMGetTECharsetsSupported(NN<Data::ArrayListStringN
 
 UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetIMSI(UnsafeArray<UTF8Char> imsi)
 {
-	return this->SendStringCommand(imsi, UTF8STRC("AT+CIMI"), 3000);
+	return this->SendStringCommand(imsi, CSTR("AT+CIMI"), 3000);
 }
 
 UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetCurrOperator(UnsafeArray<UTF8Char> oper)
@@ -152,8 +152,8 @@ UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetCurrOperator(UnsafeArray<
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sbuffs[5];
 	UnsafeArray<UTF8Char> sptr;
-	this->SendStringCommand(sbuff, UTF8STRC("AT+COPS=3,0"), 3000);
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+COPS?"), 3000).SetTo(sptr))
+	this->SendStringCommand(sbuff, CSTR("AT+COPS=3,0"), 3000);
+	if (!this->SendStringCommand(sbuff, CSTR("AT+COPS?"), 3000).SetTo(sptr))
 		return nullptr;
 	if (Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+COPS: ")))
 	{
@@ -174,8 +174,8 @@ UnsafeArrayOpt<UTF8Char> IO::GSMModemController::GSMGetCurrPLMN(UnsafeArray<UTF8
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sbuffs[5];
 	UnsafeArray<UTF8Char> sptr;
-	this->SendStringCommand(sbuff, UTF8STRC("AT+COPS=3,2"), 3000);
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+COPS?"), 3000).SetTo(sptr))
+	this->SendStringCommand(sbuff, CSTR("AT+COPS=3,2"), 3000);
+	if (!this->SendStringCommand(sbuff, CSTR("AT+COPS?"), 3000).SetTo(sptr))
 		return nullptr;
 	if (Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+COPS: ")))
 	{
@@ -198,7 +198,7 @@ Bool IO::GSMModemController::GSMConnectPLMN(Int32 plmn)
 	sptr = Text::StrInt32(sptr, plmn);
 	*sptr++ = '"';
 	*sptr = 0;
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff), 300000);
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr), 300000);
 }
 
 Bool IO::GSMModemController::GSMGetAllowedOperators(NN<Data::ArrayListNN<Operator>> operList)
@@ -211,7 +211,7 @@ Bool IO::GSMModemController::GSMGetAllowedOperators(NN<Data::ArrayListNN<Operato
 	UnsafeArray<const UTF8Char> sptr;
 	UTF8Char c;
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, UTF8STRC("AT+COPS=?"), 60000);
+	this->channel->SendATCommand(this->cmdResults, CSTR("AT+COPS=?"), 60000);
 	UIntOS i;
 	UIntOS j = this->cmdResults.GetCount();
 	UIntOS k = 0;
@@ -446,7 +446,7 @@ IO::GSMModemController::SIMStatus IO::GSMModemController::GSMGetSIMStatus()
 	IO::GSMModemController::SIMStatus sims = IO::GSMModemController::SIMS_UNKNOWN;
 
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, UTF8STRC("AT+CPIN?"), 3000);
+	this->channel->SendATCommand(this->cmdResults, CSTR("AT+CPIN?"), 3000);
 	UIntOS i = this->cmdResults.GetCount();
 	NN<Text::String> val;
 	while (i-- > 0)
@@ -479,7 +479,7 @@ Bool IO::GSMModemController::GSMGetSignalQuality(OutParam<RSSI> rssi, OutParam<B
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sbuffs[3];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+CSQ"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT+CSQ"), 3000).SetTo(sptr))
 		return false;
 	if (Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CSQ: ")))
 	{
@@ -499,24 +499,24 @@ Bool IO::GSMModemController::GSMGetSignalQuality(OutParam<RSSI> rssi, OutParam<B
 
 Bool IO::GSMModemController::GSMSetFunctionalityMin()
 {
-	return this->SendBoolCommandC(UTF8STRC("AT+CFUN=0"));
+	return this->SendBoolCommandC(CSTR("AT+CFUN=0"));
 }
 
 Bool IO::GSMModemController::GSMSetFunctionalityFull()
 {
-	return this->SendBoolCommandC(UTF8STRC("AT+CFUN=1"));
+	return this->SendBoolCommandC(CSTR("AT+CFUN=1"));
 }
 
 Bool IO::GSMModemController::GSMSetFunctionalityReset()
 {
-	return this->SendBoolCommandC(UTF8STRC("AT+CFUN=6"));
+	return this->SendBoolCommandC(CSTR("AT+CFUN=6"));
 }
 
 Bool IO::GSMModemController::GSMGetModemTime(NN<Data::DateTime> date)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+CCLK?"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT+CCLK?"), 3000).SetTo(sptr))
 		return false;
 	if (Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CCLK: \"")))
 	{
@@ -581,14 +581,14 @@ Bool IO::GSMModemController::GSMSetModemTime(NN<Data::DateTime> date)
 	sptr = Text::StrInt32(sptr, tz);
 	*sptr++ = '"';
 	*sptr = 0;	
-	return SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 Bool IO::GSMModemController::GSMGetRegisterNetwork(OutParam<NetworkResult> n, OutParam<RegisterStatus> stat, OutParam<UInt16> lac, OutParam<UInt32> ci, OutParam<AccessTech> act)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+CREG?"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT+CREG?"), 3000).SetTo(sptr))
 		return false;
 	if (Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CREG: ")))
 	{
@@ -682,19 +682,19 @@ Int32 IO::GSMModemController::GSMGetSIMPLMN()
 
 Bool IO::GSMModemController::GPRSEPSReg()
 {
-	return this->SendBoolCommandC(UTF8STRC("AT+CEREG=1"));
+	return this->SendBoolCommandC(CSTR("AT+CEREG=1"));
 }
 
 Bool IO::GSMModemController::GPRSNetworkReg()
 {
-	return this->SendBoolCommandC(UTF8STRC("AT+CGREG=1"));
+	return this->SendBoolCommandC(CSTR("AT+CGREG=1"));
 }
 
 Bool IO::GSMModemController::GPRSServiceIsAttached(OutParam<Bool> attached)
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+CGATT?"), 3000).SetTo(sptr) || !Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CGATT: ")))
+	if (!this->SendStringCommand(sbuff, CSTR("AT+CGATT?"), 3000).SetTo(sptr) || !Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CGATT: ")))
 	{
 		return false;
 	}
@@ -706,11 +706,11 @@ Bool IO::GSMModemController::GPRSServiceSetAttached(Bool attached)
 {
 	if (attached)
 	{
-		return SendBoolCommandC(UTF8STRC("AT+CGATT=1"), 300000);
+		return SendBoolCommandC(CSTR("AT+CGATT=1"), 300000);
 	}
 	else
 	{
-		return SendBoolCommandC(UTF8STRC("AT+CGATT=0"), 300000);
+		return SendBoolCommandC(CSTR("AT+CGATT=0"), 300000);
 	}
 }
 
@@ -730,7 +730,7 @@ Bool IO::GSMModemController::GPRSSetPDPContext(UInt32 cid, Text::CStringNZ type,
 	sptr = apn.ConcatTo(sptr);
 	*sptr++ = '"';
 	*sptr = 0;
-	return SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 Bool IO::GSMModemController::GPRSGetPDPContext(NN<Data::ArrayListNN<PDPContext>> ctxList)
@@ -739,7 +739,7 @@ Bool IO::GSMModemController::GPRSGetPDPContext(NN<Data::ArrayListNN<PDPContext>>
 	UnsafeArray<UTF8Char> sptr;
 	Text::PString sarr[5];
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, UTF8STRC("AT+CGDCONT?"), 3000);
+	this->channel->SendATCommand(this->cmdResults, CSTR("AT+CGDCONT?"), 3000);
 	UIntOS i;
 	UIntOS j = this->cmdResults.GetCount();
 	NN<Text::String> val;
@@ -817,11 +817,11 @@ Bool IO::GSMModemController::GPRSSetPDPActive(Bool active)
 {
 	if (active)
 	{
-		return SendBoolCommandC(UTF8STRC("AT+CGACT=1"), 3000);
+		return SendBoolCommandC(CSTR("AT+CGACT=1"), 3000);
 	}
 	else
 	{
-		return SendBoolCommandC(UTF8STRC("AT+CGACT=0"), 3000);
+		return SendBoolCommandC(CSTR("AT+CGACT=0"), 3000);
 	}
 }
 
@@ -838,7 +838,7 @@ Bool IO::GSMModemController::GPRSSetPDPActive(Bool active, UInt32 cid)
 		sptr = Text::StrConcatC(sbuff, UTF8STRC("AT+CGACT=1,"));
 	}
 	sptr = Text::StrUInt32(sptr, cid);
-	return SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff), 3000);
+	return SendBoolCommandC(CSTRZP(sbuff, sptr), 3000);
 }
 
 Bool IO::GSMModemController::GPRSGetPDPActive(NN<Data::ArrayListT<ActiveState>> actList)
@@ -847,7 +847,7 @@ Bool IO::GSMModemController::GPRSGetPDPActive(NN<Data::ArrayListT<ActiveState>> 
 	UnsafeArray<UTF8Char> sptr;
 	Text::PString sarr[5];
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, UTF8STRC("AT+CGACT?"), 3000);
+	this->channel->SendATCommand(this->cmdResults, CSTR("AT+CGACT?"), 3000);
 	UIntOS i;
 	UIntOS j = this->cmdResults.GetCount();
 	NN<Text::String> val;
@@ -901,7 +901,7 @@ Bool IO::GSMModemController::SMSListMessages(NN<Data::ArrayListNN<IO::GSMModemCo
 	}
 	sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("AT+CMGL=")), (Int32)status);
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, sbuff, (UIntOS)(sptr - sbuff), 10000);
+	this->channel->SendATCommand(this->cmdResults, CSTRZP(sbuff, sptr), 10000);
 	UIntOS i;
 	UIntOS j = this->cmdResults.GetCount();
 	Int32 lastIndex = 0;
@@ -995,7 +995,7 @@ Bool IO::GSMModemController::SMSDeleteMessage(Int32 index)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("AT+CMGD=")), index);
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 Bool IO::GSMModemController::SMSSendMessage(NN<Text::SMSMessage> msg)
@@ -1003,10 +1003,11 @@ Bool IO::GSMModemController::SMSSendMessage(NN<Text::SMSMessage> msg)
 	UTF8Char sbuff1[32];
 	UnsafeArray<UTF8Char> sptr1;
 	UTF8Char sbuff2[512];
+	UnsafeArray<UTF8Char> sptr2;
 	UInt8 dataBuff[256];
 	Bool isSucc;
 	UIntOS buffSize = msg->ToSubmitPDU(dataBuff);
-	Text::StrHexBytes(sbuff2, dataBuff, buffSize, 0);
+	sptr2 = Text::StrHexBytes(sbuff2, dataBuff, buffSize, 0);
 	sptr1 = Text::StrInt32(Text::StrConcatC(sbuff1, UTF8STRC("AT+CMGS=")), (Int32)(buffSize - 1));
 
 	if (this->smsFormat != 0)
@@ -1014,7 +1015,7 @@ Bool IO::GSMModemController::SMSSendMessage(NN<Text::SMSMessage> msg)
 		this->SetSMSFormat(IO::GSMModemController::SMSF_PDU);
 	}
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommands(this->cmdResults, sbuff1, (UIntOS)(sptr1 - sbuff1), sbuff2, 10000);
+	this->channel->SendATCommands(this->cmdResults, CSTRZP(sbuff1, sptr1), CSTRZP(sbuff2, sptr2), 10000);
 	isSucc = this->IsCmdSucceed();
 	ClearCmdResult();
 	mutUsage.EndUse();
@@ -1084,7 +1085,7 @@ Bool IO::GSMModemController::SMSSetStorage(SMSStorage reading, SMSStorage writin
 			}
 		}
 	}
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 Bool IO::GSMModemController::SMSGetStorageInfo(Optional<SMSStorageInfo> reading, Optional<SMSStorageInfo> writing, Optional<SMSStorageInfo> store)
@@ -1092,7 +1093,7 @@ Bool IO::GSMModemController::SMSGetStorageInfo(Optional<SMSStorageInfo> reading,
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
 	Text::PString buffs[10];
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+CPMS?"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT+CPMS?"), 3000).SetTo(sptr))
 		return false;
 	if (!Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CPMS: ")))
 		return false;
@@ -1153,7 +1154,7 @@ UnsafeArrayOpt<UTF8Char> IO::GSMModemController::SMSGetSMSC(UnsafeArray<UTF8Char
 	UnsafeArray<UTF8Char> sarr[3];
 	UnsafeArrayOpt<UTF8Char> sptr = nullptr;
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, UTF8STRC("AT+CSCA?"), 3000);
+	this->channel->SendATCommand(this->cmdResults, CSTR("AT+CSCA?"), 3000);
 	UIntOS i = this->cmdResults.GetCount();
 	NN<Text::String> val;
 	while (i-- > 0)
@@ -1175,7 +1176,7 @@ UnsafeArrayOpt<UTF8Char> IO::GSMModemController::PBGetCharset(UnsafeArray<UTF8Ch
 {
 	UTF8Char sbuff[64];
 	UnsafeArray<UTF8Char> sptr;
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT+WPCS?"), 3000).SetTo(sptr) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+WPCS: ")))
+	if (this->SendStringCommand(sbuff, CSTR("AT+WPCS?"), 3000).SetTo(sptr) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+WPCS: ")))
 	{
 		return Text::StrConcatC(cs, &sbuff[7], (UIntOS)(sptr - &sbuff[7]));
 	}
@@ -1188,7 +1189,7 @@ Bool IO::GSMModemController::PBSetCharset(UnsafeArray<const UTF8Char> cs, UIntOS
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr = Text::StrConcatC(sbuff, UTF8STRC("AT+WPCS="));
 	sptr = Text::StrConcatC(sptr, cs, csLen);
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 Bool IO::GSMModemController::PBSetStorage(PBStorage storage)
@@ -1230,7 +1231,7 @@ Bool IO::GSMModemController::PBSetStorage(PBStorage storage)
 	default:
 		return false;
 	}
-	return this->SendBoolCommandC(cmd.v, cmd.leng);
+	return this->SendBoolCommandC(cmd);
 }
 
 Bool IO::GSMModemController::PBGetStorage(OptOut<PBStorage> storage, OptOut<Int32> usedEntry, OptOut<Int32> freeEntry)
@@ -1238,7 +1239,7 @@ Bool IO::GSMModemController::PBGetStorage(OptOut<PBStorage> storage, OptOut<Int3
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
 	Text::PString buffs[4];
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+CPBS?"), 3000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT+CPBS?"), 3000).SetTo(sptr))
 		return false;
 	if (!Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CPBS: ")))
 		return false;
@@ -1287,7 +1288,7 @@ Bool IO::GSMModemController::PBGetStorageStatus(OptOut<Int32> startEntry, OptOut
 	UnsafeArray<UTF8Char> sptr;
 	Text::PString sarr[4];
 	Text::PString sarr2[3];
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT+CPBR=?"), 3000).SetTo(sptr) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CPBR: ")) && Text::StrSplitP(sarr, 4, {&sbuff[7], (UIntOS)(sptr - &sbuff[7])}, ',') == 3)
+	if (this->SendStringCommand(sbuff, CSTR("AT+CPBR=?"), 3000).SetTo(sptr) && Text::StrStartsWithC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("+CPBR: ")) && Text::StrSplitP(sarr, 4, {&sbuff[7], (UIntOS)(sptr - &sbuff[7])}, ',') == 3)
 	{
 		if (sarr[0].v[0] == '(' && sarr[0].EndsWith(')') && Text::StrSplitP(sarr2, 3, sarr[0].Substring(1), '-') == 2)
 		{
@@ -1332,7 +1333,7 @@ Bool IO::GSMModemController::PBReadEntries(NN<Data::ArrayListNN<PBEntry>> phoneL
 		sptr = Text::StrInt32(Text::StrConcatC(Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("AT+CPBR=")), startEntry), UTF8STRC(",")), endEntry);
 	}
 	Sync::MutexUsage mutUsage(this->cmdMut);
-	this->channel->SendATCommand(this->cmdResults, sbuff, (UIntOS)(sptr - sbuff), 10000);
+	this->channel->SendATCommand(this->cmdResults, CSTRZP(sbuff, sptr), 10000);
 	UIntOS i;
 	UIntOS j = this->cmdResults.GetCount();
 	NN<Text::String> val;

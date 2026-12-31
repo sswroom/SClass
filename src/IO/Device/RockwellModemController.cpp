@@ -13,23 +13,23 @@ IO::Device::RockwellModemController::~RockwellModemController()
 
 UnsafeArrayOpt<UTF8Char> IO::Device::RockwellModemController::VoiceGetManufacturer(UnsafeArray<UTF8Char> manu)
 {
-	return this->SendStringCommand(manu, UTF8STRC("AT#MFR?"), 3000);
+	return this->SendStringCommand(manu, CSTR("AT#MFR?"), 3000);
 }
 
 UnsafeArrayOpt<UTF8Char> IO::Device::RockwellModemController::VoiceGetModel(UnsafeArray<UTF8Char> model)
 {
-	return this->SendStringCommand(model, UTF8STRC("AT#MDL?"), 3000);
+	return this->SendStringCommand(model, CSTR("AT#MDL?"), 3000);
 }
 
 UnsafeArrayOpt<UTF8Char> IO::Device::RockwellModemController::VoiceGetRevision(UnsafeArray<UTF8Char> ver)
 {
-	return this->SendStringCommand(ver, UTF8STRC("AT#REV?"), 3000);
+	return this->SendStringCommand(ver, CSTR("AT#REV?"), 3000);
 }
 
 Bool IO::Device::RockwellModemController::VoiceGetBaudRate(OutParam<Int32> baudRate)
 {
 	UTF8Char sbuff[128];
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT#BDR?"), 3000).IsNull())
+	if (this->SendStringCommand(sbuff, CSTR("AT#BDR?"), 3000).IsNull())
 		return false;
 	Int32 v;
 	if (!Text::StrToInt32(sbuff, v))
@@ -43,13 +43,13 @@ Bool IO::Device::RockwellModemController::VoiceSetBaudRate(Int32 baudRate)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("AT#BDR=")), baudRate / 2400);
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 Bool IO::Device::RockwellModemController::VoiceGetCallerIDType(OutParam<CallerIDType> callerIDType)
 {
 	UTF8Char sbuff[128];
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT#CID?"), 3000).IsNull())
+	if (this->SendStringCommand(sbuff, CSTR("AT#CID?"), 3000).IsNull())
 		return false;
 	Int32 v;
 	if (!Text::StrToInt32(sbuff, v))
@@ -63,11 +63,11 @@ Bool IO::Device::RockwellModemController::VoiceSetCallerIDType(CallerIDType call
 	switch (callerIDType)
 	{
 	case CIDT_DISABLE:
-		return this->SendBoolCommandC(UTF8STRC("AT#CID=0"));
+		return this->SendBoolCommandC(CSTR("AT#CID=0"));
 	case CIDT_FORMATED:
-		return this->SendBoolCommandC(UTF8STRC("AT#CID=1"));
+		return this->SendBoolCommandC(CSTR("AT#CID=1"));
 	case CIDT_UNFORMATED:
-		return this->SendBoolCommandC(UTF8STRC("AT#CID=2"));
+		return this->SendBoolCommandC(CSTR("AT#CID=2"));
 	default:
 		return false;
 	}
@@ -76,7 +76,7 @@ Bool IO::Device::RockwellModemController::VoiceSetCallerIDType(CallerIDType call
 Bool IO::Device::RockwellModemController::VoiceGetType(OutParam<VoiceType> voiceType)
 {
 	UTF8Char sbuff[128];
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT#CLS?"), 3000).IsNull())
+	if (this->SendStringCommand(sbuff, CSTR("AT#CLS?"), 3000).IsNull())
 		return false;
 	Int32 v;
 	if (!Text::StrToInt32(sbuff, v))
@@ -90,13 +90,13 @@ Bool IO::Device::RockwellModemController::VoiceSetType(VoiceType voiceType)
 	switch (voiceType)
 	{
 	case VT_DATA:
-		return this->SendBoolCommandC(UTF8STRC("AT#CLS=0"));
+		return this->SendBoolCommandC(CSTR("AT#CLS=0"));
 	case VT_CLASS1FAX:
-		return this->SendBoolCommandC(UTF8STRC("AT#CLS=1"));
+		return this->SendBoolCommandC(CSTR("AT#CLS=1"));
 	case VT_CLASS2FAX:
-		return this->SendBoolCommandC(UTF8STRC("AT#CLS=2"));
+		return this->SendBoolCommandC(CSTR("AT#CLS=2"));
 	case VT_VOICE:
-		return this->SendBoolCommandC(UTF8STRC("AT#CLS=8"));
+		return this->SendBoolCommandC(CSTR("AT#CLS=8"));
 	default:
 		return false;
 	}
@@ -105,7 +105,7 @@ Bool IO::Device::RockwellModemController::VoiceSetType(VoiceType voiceType)
 Bool IO::Device::RockwellModemController::VoiceGetBufferSize(OutParam<Int32> buffSize)
 {
 	UTF8Char sbuff[128];
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT#VBQ?"), 3000).IsNull())
+	if (this->SendStringCommand(sbuff, CSTR("AT#VBQ?"), 3000).IsNull())
 		return false;
 	return Text::StrToInt32(sbuff, buffSize);
 }
@@ -113,7 +113,7 @@ Bool IO::Device::RockwellModemController::VoiceGetBufferSize(OutParam<Int32> buf
 Bool IO::Device::RockwellModemController::VoiceGetBitsPerSample(OutParam<Int32> bps)
 {
 	UTF8Char sbuff[128];
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT#VBS?"), 3000).IsNull())
+	if (this->SendStringCommand(sbuff, CSTR("AT#VBS?"), 3000).IsNull())
 		return false;
 	return Text::StrToInt32(sbuff, bps);
 }
@@ -123,13 +123,13 @@ Bool IO::Device::RockwellModemController::VoiceSetBitsPerSample(Int32 bps)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("AT#VBS=")), bps);
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 Bool IO::Device::RockwellModemController::VoiceGetToneDur(OutParam<Int32> durMS)
 {
 	UTF8Char sbuff[128];
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT#VBS?"), 3000).IsNull())
+	if (this->SendStringCommand(sbuff, CSTR("AT#VBS?"), 3000).IsNull())
 		return false;
 	Int32 v;
 	if (!Text::StrToInt32(sbuff, v))
@@ -143,18 +143,18 @@ Bool IO::Device::RockwellModemController::VoiceSetToneDur(Int32 durMS)
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("AT#VBT=")), durMS / 100);
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 UnsafeArrayOpt<UTF8Char> IO::Device::RockwellModemController::VoiceGetCompression(UnsafeArray<UTF8Char> comp)
 {
-	return this->SendStringCommand(comp, UTF8STRC("AT#VCI?"), 3000);
+	return this->SendStringCommand(comp, CSTR("AT#VCI?"), 3000);
 }
 
 Bool IO::Device::RockwellModemController::VoiceGetVoiceLineType(OutParam<VoiceLineType> voiceLineType)
 {
 	UTF8Char sbuff[128];
-	if (this->SendStringCommand(sbuff, UTF8STRC("AT#VLS?"), 3000).IsNull())
+	if (this->SendStringCommand(sbuff, CSTR("AT#VLS?"), 3000).IsNull())
 		return false;
 	Int32 v;
 	if (!Text::StrToInt32(sbuff, v))
@@ -168,7 +168,7 @@ Bool IO::Device::RockwellModemController::VoiceSetVoiceLineType(VoiceLineType vo
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrInt32(Text::StrConcatC(sbuff, UTF8STRC("AT#VLS=")), (Int32)voiceLineType);
-	return this->SendBoolCommandC(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 
 IO::ModemController::DialResult IO::Device::RockwellModemController::VoiceToneDial(UnsafeArray<const UTF8Char> phoneNum)
@@ -176,7 +176,7 @@ IO::ModemController::DialResult IO::Device::RockwellModemController::VoiceToneDi
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("ATDT")), phoneNum);
-	return this->SendDialCommand(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendDialCommand(CSTRZP(sbuff, sptr));
 }
 
 IO::ModemController::DialResult IO::Device::RockwellModemController::VoicePulseDial(UnsafeArray<const UTF8Char> phoneNum)
@@ -184,7 +184,7 @@ IO::ModemController::DialResult IO::Device::RockwellModemController::VoicePulseD
 	UTF8Char sbuff[32];
 	UnsafeArray<UTF8Char> sptr;
 	sptr = Text::StrConcat(Text::StrConcatC(sbuff, UTF8STRC("ATDP")), phoneNum);
-	return this->SendDialCommand(sbuff, (UIntOS)(sptr - sbuff));
+	return this->SendDialCommand(CSTRZP(sbuff, sptr));
 }
 
 Text::CStringZ IO::Device::RockwellModemController::VoiceTypeGetName(VoiceType voiceType)

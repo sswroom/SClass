@@ -9,9 +9,9 @@
 #include "Text/MyString.h"
 #include "Text/UTF8Writer.h"
 
-DB::DBQueue::SQLCmd::SQLCmd(UnsafeArray<const UTF8Char> sql, UIntOS sqlLen, Int32 progId, DB::DBQueue::DBReadHdlr hdlr, AnyType userData, AnyType userData2)
+DB::DBQueue::SQLCmd::SQLCmd(Text::CStringNZ sql, Int32 progId, DB::DBQueue::DBReadHdlr hdlr, AnyType userData, AnyType userData2)
 {
-	this->str = Text::String::New(sql, sqlLen);
+	this->str = Text::String::New(sql);
 	this->hdlr = hdlr;
 	this->userData = userData;
 	this->userData2 = userData2;
@@ -284,12 +284,12 @@ void DB::DBQueue::ToStop()
 	}
 }
 
-void DB::DBQueue::AddSQL(UnsafeArray<const UTF8Char> sql, UIntOS sqlLen)
+void DB::DBQueue::AddSQL(Text::CStringNZ sql)
 {
-	this->AddSQL(sql, sqlLen, Priority::Lowest, 0, 0, 0, 0);
+	this->AddSQL(sql, Priority::Lowest, 0, 0, 0, 0);
 }
 
-void DB::DBQueue::AddSQL(UnsafeArray<const UTF8Char> sql, UIntOS sqlLen, Priority priority, Int32 progId, DBReadHdlr hdlr, AnyType userData, AnyType userData2)
+void DB::DBQueue::AddSQL(Text::CStringNZ sql, Priority priority, Int32 progId, DBReadHdlr hdlr, AnyType userData, AnyType userData2)
 {
 	if (priority > DB::DBQueue::Priority::Highest)
 		priority = DB::DBQueue::Priority::Highest;
@@ -298,7 +298,7 @@ void DB::DBQueue::AddSQL(UnsafeArray<const UTF8Char> sql, UIntOS sqlLen, Priorit
 	UIntOS ipriority = (UIntOS)priority;
 	Sync::MutexUsage mutUsage(this->mut);
 	NN<SQLCmd> cmd;
-	NEW_CLASSNN(cmd, SQLCmd(sql, sqlLen, progId, hdlr, userData, userData2));
+	NEW_CLASSNN(cmd, SQLCmd(sql, progId, hdlr, userData, userData2));
 	sqlList[ipriority]->Add(cmd);
 	if (sqlList[ipriority]->GetCount() > 4000)
 	{

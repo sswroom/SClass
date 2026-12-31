@@ -556,7 +556,7 @@ void __stdcall Net::MySQLServer::OnClientData(NN<Net::TCPClient> cli, AnyType us
 					#endif
 						
 						NN<DB::DBReader> r;
-						if (me->dbms->ExecuteReader(data->connId, sql->v, sql->leng).SetTo(r))
+						if (me->dbms->ExecuteReader(data->connId, sql->ToCString()).SetTo(r))
 						{
 							if (r->GetRowChanged() != -1)
 							{

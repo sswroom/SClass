@@ -23,8 +23,8 @@ namespace Crypto
 
 			virtual NN<HashValidatorSess> CreateSess();
 			virtual void DeleteSess(NN<HashValidatorSess> sess);
-			virtual Bool SetHash(UnsafeArray<const UTF8Char> hash, UIntOS hashLen);
-			virtual Bool IsMatch(NN<HashValidatorSess> sess, UnsafeArray<const UTF8Char> password, UIntOS pwdLen);
+			virtual Bool SetHash(Text::CStringNZ hash);
+			virtual Bool IsMatch(NN<HashValidatorSess> sess, Text::CStringNZ password);
 		};
 	}
 }

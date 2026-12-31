@@ -42,12 +42,12 @@ namespace IO
 
 		NN<IO::Stream> GetStream() const;
 
-		UIntOS SendATCommand(NN<Data::ArrayListStringNN> retArr, UnsafeArray<const UTF8Char> atCmd, UIntOS atCmdLen, Data::Duration timeout);
-		UIntOS SendATCommands(NN<Data::ArrayListStringNN> retArr, UnsafeArray<const UTF8Char> atCmd, UIntOS atCmdLen, UnsafeArray<const UTF8Char> atCmdSub, Data::Duration timeout);
-		UIntOS SendDialCommand(NN<Data::ArrayListStringNN> retArr, UnsafeArray<const UTF8Char> atCmd, UIntOS atCmdLen, Data::Duration timeout);
+		UIntOS SendATCommand(NN<Data::ArrayListStringNN> retArr, Text::CStringNZ atCmd, Data::Duration timeout);
+		UIntOS SendATCommands(NN<Data::ArrayListStringNN> retArr, Text::CStringNZ atCmd, Text::CStringNZ atCmdSub, Data::Duration timeout);
+		UIntOS SendDialCommand(NN<Data::ArrayListStringNN> retArr, Text::CStringNZ atCmd, Data::Duration timeout);
 
 		Bool UseCmd(NN<Sync::MutexUsage> mutUsage);
-		UIntOS CmdSend(UnsafeArray<const UInt8> data, UIntOS dataSize);
+		UIntOS CmdSend(Data::ByteArrayR data);
 		Optional<Text::String> CmdGetNextResult(Data::Duration timeout);
 
 		void Close();

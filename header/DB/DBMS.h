@@ -134,7 +134,7 @@ namespace DB
 		Bool UserAdd(Int32 userId, Text::CStringZ userName, Text::CStringZ password, Text::CStringZ host);
 		Int32 UserLoginMySQL(Int32 sessId, Text::CStringNZ userName, UnsafeArray<const UInt8> randomData, UnsafeArray<const UInt8> passHash, NN<const Net::SocketUtil::AddressInfo> addr, const SessionParam *param, UnsafeArrayOpt<const UTF8Char> database);
 
-		Optional<DB::DBReader> ExecuteReader(Int32 sessId, UnsafeArray<const UTF8Char> sql, UIntOS sqlLen);
+		Optional<DB::DBReader> ExecuteReader(Int32 sessId, Text::CStringNZ sql);
 		void CloseReader(NN<DB::DBReader> r);
 		UnsafeArray<UTF8Char> GetErrMessage(Int32 sessId, UnsafeArray<UTF8Char> msgBuff);
 

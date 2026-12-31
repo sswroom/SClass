@@ -121,7 +121,7 @@ UnsafeArrayOpt<UTF8Char> IO::Device::QuectelGSMModemController::QuectelGetICCID(
 {
 	UTF8Char sbuff[256];
 	UnsafeArray<UTF8Char> sptr;
-	if (!this->SendStringCommand(sbuff, UTF8STRC("AT+QCCID"), 1000).SetTo(sptr))
+	if (!this->SendStringCommand(sbuff, CSTR("AT+QCCID"), 1000).SetTo(sptr))
 	{
 		return nullptr;
 	}
@@ -135,7 +135,7 @@ UnsafeArrayOpt<UTF8Char> IO::Device::QuectelGSMModemController::QuectelGetICCID(
 UIntOS IO::Device::QuectelGSMModemController::QuectelQueryServingCell(UnsafeArray<ServingCell> cell)
 {
 	Text::StringBuilderUTF8 sb;
-	if (!this->SendStringListCommand(sb, UTF8STRC("AT+QENG=\"servingcell\"")))
+	if (!this->SendStringListCommand(sb, CSTR("AT+QENG=\"servingcell\"")))
 	{
 		return 0;
 	}
@@ -312,7 +312,7 @@ UIntOS IO::Device::QuectelGSMModemController::QuectelQueryServingCell(UnsafeArra
 Bool IO::Device::QuectelGSMModemController::QuectelQueryNeighbourCells(NN<Data::ArrayListNN<NeighbourCell>> cells)
 {
 	Text::StringBuilderUTF8 sb;
-	if (!this->SendStringListCommand(sb, UTF8STRC("AT+QENG=\"neighbourcell\"")))
+	if (!this->SendStringListCommand(sb, CSTR("AT+QENG=\"neighbourcell\"")))
 	{
 		return false;
 	}

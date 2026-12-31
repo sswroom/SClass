@@ -57,7 +57,7 @@ UInt32 __stdcall Crypto::Hash::BruteForceAttack::ProcessThread(AnyType userObj)
 		if (keySize <= 0)
 			break;
 	
-		if (me->validator->IsMatch(sess, keyBuff, keySize))
+		if (me->validator->IsMatch(sess, Text::CStringNZ(keyBuff, keySize)))
 		{
 			Text::StrConcat(me->resultBuff, result);
 			break;
@@ -222,13 +222,13 @@ UnsafeArrayOpt<UTF8Char> Crypto::Hash::BruteForceAttack::GetResult(UnsafeArray<U
 	return nullptr;
 }
 
-Bool Crypto::Hash::BruteForceAttack::Start(UnsafeArray<const UTF8Char> hashStr, UIntOS hashLen, UIntOS minLeng, UIntOS maxLeng)
+Bool Crypto::Hash::BruteForceAttack::Start(Text::CStringNZ hashStr, UIntOS minLeng, UIntOS maxLeng)
 {
 	if (this->threadCnt > 0)
 	{
 		return false;
 	}
-	if (!this->validator->SetHash(hashStr, hashLen))
+	if (!this->validator->SetHash(hashStr))
 		return false;
 	this->maxLeng = maxLeng;
 	switch (this->charLimit)

@@ -65,7 +65,7 @@ void __stdcall SSWR::AVIRead::AVIRBruteForceForm::OnStartClicked(AnyType userObj
 	bforce->SetCharLimit((Crypto::Hash::BruteForceAttack::CharLimit)me->cboCharType->GetSelectedItem().GetIntOS());
 	me->lastCnt = 0;
 	me->lastTime = Data::DateTimeUtil::GetCurrTimeMillis();
-	if (!bforce->Start(sb.ToString(), sb.GetLength(), minLeng, maxLeng))
+	if (!bforce->Start(sb.ToCString(), minLeng, maxLeng))
 	{
 		bforce.Delete();
 		me->ui->ShowMsgOK(CSTR("Hash value is not valid for this Hash Type"), CSTR("Brute Force"), me);

@@ -541,7 +541,7 @@ void __stdcall SSWR::AVIRead::AVIRGSMModemForm::OnATCommandClicked(AnyType userO
 	if (sb.StartsWith(UTF8STRC("AT")))
 	{
 		Data::ArrayListStringNN ret;
-		if (channel->SendATCommand(ret, sb.ToString(), sb.GetLength(), 3000))
+		if (channel->SendATCommand(ret, sb.ToCString(), 3000))
 		{
 			sb.Append(CSTR("\r\n"));
 			sb.AppendJoin(ret.Iterator(), CSTR("\r\n"));

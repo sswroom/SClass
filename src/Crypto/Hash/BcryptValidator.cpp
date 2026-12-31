@@ -49,27 +49,25 @@ void Crypto::Hash::BcryptValidator::DeleteSess(NN<HashValidatorSess> sess)
 {
 }
 
-Bool Crypto::Hash::BcryptValidator::SetHash(UnsafeArray<const UTF8Char> hash, UIntOS hashLen)
+Bool Crypto::Hash::BcryptValidator::SetHash(Text::CStringNZ hash)
 {
-	if (hash[0] != '$' || hashLen > 63)
+	if (hash.leng < 4 || hash.v[0] != '$' || hash.leng > 63)
 	{
 		return false;
 	}
-	UTF8Char hashBuff[64];
-	Text::PString sarr[4];
+	Text::CStringNZ sarr[4];
 	UIntOS sarrCnt; 
-	Text::StrConcatC(hashBuff, hash + 1, hashLen - 1);
-	sarrCnt = Text::StrSplitP(sarr, 4, {hashBuff, hashLen - 1}, '$');
+	sarrCnt = hash.Substring(1).Split(sarr, 4, '$');
 	if (sarrCnt != 3)
 	{
 		return false;
 	}
-	if (sarr[0].v[0] == '2' && sarr[2].leng == 53)
+	if (sarr[0].leng > 0 && sarr[0].v[0] == '2' && sarr[2].leng == 53)
 	{
 		UIntOS saltSize = this->radix64.DecodeBin(Text::CStringNZ(sarr[2].v, 22), this->salt);
 		this->hashCTxt[23] = 0;
 		UIntOS hashSize = this->radix64.DecodeBin(Text::CStringNZ(sarr[2].v + 22, 31), this->hashCTxt);
-		return saltSize == 16 && (hashSize == 24 || hashSize == 23) && Text::StrToUInt32(sarr[1].v, this->cost);
+		return saltSize == 16 && (hashSize == 24 || hashSize == 23) && sarr[1].ToUInt32(this->cost);
 	}
 	else
 	{
@@ -77,9 +75,9 @@ Bool Crypto::Hash::BcryptValidator::SetHash(UnsafeArray<const UTF8Char> hash, UI
 	}
 }
 
-Bool Crypto::Hash::BcryptValidator::IsMatch(NN<HashValidatorSess> sess, UnsafeArray<const UTF8Char> password, UIntOS pwdLen)
+Bool Crypto::Hash::BcryptValidator::IsMatch(NN<HashValidatorSess> sess, Text::CStringNZ password)
 {
 	UInt8 myCTxt[24];
-	this->CalcHash(this->cost, this->salt, Text::CStringNZ(password, pwdLen), myCTxt);
+	this->CalcHash(this->cost, this->salt, password, myCTxt);
 	return Data::BinTool::Equals(hashCTxt, myCTxt, 23);
 }
