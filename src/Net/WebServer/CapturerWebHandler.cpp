@@ -291,6 +291,7 @@ Bool __stdcall Net::WebServer::CapturerWebHandler::WiFiDownloadFunc(NN<Net::WebS
 		return true;
 	}
 	UTF8Char sbuff[64];
+	UnsafeArray<UTF8Char> sptr;
 	UIntOS i;
 	UIntOS j;
 	UIntOS k;
@@ -351,12 +352,12 @@ Bool __stdcall Net::WebServer::CapturerWebHandler::WiFiDownloadFunc(NN<Net::WebS
 
 	Data::DateTime dt;
 	dt.SetCurrTime();
-	Text::StrConcatC(dt.ToString(sbuff, "yyyyMMddHHmmss"), UTF8STRC(".txt"));
+	sptr = Text::StrConcatC(dt.ToString(sbuff, "yyyyMMddHHmmss"), UTF8STRC(".txt"));
 	me->AddResponseHeaders(req, resp);
 	resp->AddHeader(CSTR("Cache-Control"), CSTR("no-cache"));
 	resp->AddContentType(CSTR("text/plain"));
 	resp->AddContentLength(sb.GetLength());
-	resp->AddContentDisposition(true, sbuff, req->GetBrowser());
+	resp->AddContentDisposition(true, CSTRZP(sbuff, sptr), req->GetBrowser());
 	resp->Write(sb.ToByteArray());
 	return true;
 }

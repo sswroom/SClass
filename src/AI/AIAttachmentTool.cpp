@@ -129,7 +129,7 @@ Bool AI::AIAttachmentTool::Invoke(NN<Data::VariObject> input, NN<AISession> sess
 		session->SetDataText(CSTR("Invalid attachment path."));
 		return true;
 	}
-	Text::CStringZ mime = Net::MIME::GetMIMEFromFileName(attachment->v, attachment->leng);
+	Text::CStringZ mime = Net::MIME::GetMIMEFromFileName(attachment->ToCString());
 	Bool image = mime.Equals(UTF8STRC("image/png")) || mime.Equals(UTF8STRC("image/jpeg")) ||
 		mime.Equals(UTF8STRC("image/gif")) || mime.Equals(UTF8STRC("image/webp"));
 	if (!image && !mime.Equals(UTF8STRC("application/pdf")))

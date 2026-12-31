@@ -10,53 +10,53 @@
 #include "Text/StringBuilderUTF8.h"
 #include "Text/UTF8Reader.h"
 
-void IO::GPSNMEA::ParseUnknownCmd(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen)
+void IO::GPSNMEA::ParseUnknownCmd(Text::CStringZ cmd)
 {
 }
 
-IO::GPSNMEA::ParseStatus IO::GPSNMEA::ParseNMEALine(UnsafeArray<UTF8Char> line, UIntOS lineLen, NN<Map::GPSTrack::GPSRecord3> record, NN<SateRecord> sateRec)
+IO::GPSNMEA::ParseStatus IO::GPSNMEA::ParseNMEALine(Text::CStringZ line, NN<Map::GPSTrack::GPSRecord3> record, NN<SateRecord> sateRec)
 {
-	UnsafeArray<UTF8Char> sarr[32];
+	Text::CStringNZ sarr[32];
 	UIntOS scnt;
-	if (lineLen <= 3)
+	if (line.leng <= 3)
 	{
 		return ParseStatus::NotNMEA;
 	}
-	if (line[lineLen - 3] != '*' || line[0] != '$')
+	if (line.v[line.leng - 3] != '*' || line.v[0] != '$')
 	{
 		return ParseStatus::NotNMEA;
 	}
 	else
 	{
 		UTF8Char c = 0;
-		UnsafeArray<UTF8Char> sptr2 = &line[1];
-		while (sptr2 < &line[lineLen - 3])
+		UnsafeArray<const UTF8Char> sptr2 = &line.v[1];
+		while (sptr2 < &line.v[line.leng - 3])
 		{
 			c = c ^ *sptr2++;
 		}
-		if (c != Text::StrHex2UInt8C(&line[lineLen - 2]))
+		if (c != Text::StrHex2UInt8C(&line.v[line.leng - 2]))
 		{
 			return ParseStatus::NotNMEA;
 		}
 	}
 
-	if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GPGGA")))
+	if (line.StartsWith(UTF8STRC("$GPGGA")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 15)
 		{
-			record->valid = (Text::StrToInt32(sarr[6]) != 0);
-			record->nSateUsed = (UInt8)Text::StrToUInt32(sarr[7]);
+			record->valid = sarr[6].ToInt32() != 0;
+			record->nSateUsed = (UInt8)sarr[7].ToUInt32();
 			if (record->valid)
 			{
-				record->altitude = Text::StrToDoubleOr(sarr[9], 0);
+				record->altitude = sarr[9].ToDoubleOr(0);
 			}
 		}
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GPGSA")))
+	else if (line.StartsWith(UTF8STRC("$GPGSA")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 18)
 		{
 			UInt8 nSateGPS = 0;
@@ -66,9 +66,9 @@ IO::GPSNMEA::ParseStatus IO::GPSNMEA::ParseNMEALine(UnsafeArray<UTF8Char> line, 
 			UIntOS i = 15;
 			while (i-- > 3)
 			{
-				if (sarr[i][0] != 0)
+				if (sarr[i].leng != 0)
 				{
-					prn = Text::StrToUInt32(sarr[i]);
+					prn = sarr[i].ToUInt32();
 					if (prn <= 32)
 					{
 						nSateGPS++;
@@ -89,12 +89,12 @@ IO::GPSNMEA::ParseStatus IO::GPSNMEA::ParseNMEALine(UnsafeArray<UTF8Char> line, 
 		}
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GPGSV")))
+	else if (line.StartsWith(UTF8STRC("$GPGSV")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 4)
 		{
-			UInt32 nSateView = Text::StrToUInt32(sarr[3]);
+			UInt32 nSateView = sarr[3].ToUInt32();
 			if (nSateView > record->nSateViewGPS)
 			{
 				record->nSateViewGPS = (UInt8)nSateView;
@@ -107,12 +107,12 @@ IO::GPSNMEA::ParseStatus IO::GPSNMEA::ParseNMEALine(UnsafeArray<UTF8Char> line, 
 				{
 					j = sateRec->sateCnt;
 					sateRec->sates[j].sateType = SateType::GPS;
-					sateRec->sates[j].prn = (UInt8)Text::StrToUInt32(sarr[i]);
-					sateRec->sates[j].elev = (UInt8)Text::StrToUInt32(sarr[i + 1]);
-					Text::StrToUInt16S(sarr[i + 2], sateRec->sates[j].azimuth, 0);
-					if (sarr[i + 3][0])
+					sateRec->sates[j].prn = (UInt8)sarr[i].ToUInt32();
+					sateRec->sates[j].elev = (UInt8)sarr[i + 1].ToUInt32();
+					sarr[i + 2].ToUInt16S(sateRec->sates[j].azimuth, 0);
+					if (sarr[i + 3].leng > 0)
 					{
-						sateRec->sates[j].snr = (Int8)Text::StrToInt32(sarr[i + 3]);
+						sateRec->sates[j].snr = (Int8)sarr[i + 3].ToInt32();
 					}
 					else
 					{
@@ -126,59 +126,59 @@ IO::GPSNMEA::ParseStatus IO::GPSNMEA::ParseNMEALine(UnsafeArray<UTF8Char> line, 
 		}
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GLGSV")))
+	else if (line.StartsWith(UTF8STRC("$GLGSV")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 4)
 		{
-			record->nSateViewGLO = (UInt8)Text::StrToUInt32(sarr[3]);
+			record->nSateViewGLO = (UInt8)sarr[3].ToUInt32();
 		}
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GAGSV")))
+	else if (line.StartsWith(UTF8STRC("$GAGSV")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 4)
 		{
-			record->nSateViewGA = (UInt8)Text::StrToUInt32(sarr[3]);
+			record->nSateViewGA = (UInt8)sarr[3].ToUInt32();
 		}
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GQGSV")))
+	else if (line.StartsWith(UTF8STRC("$GQGSV")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 4)
 		{
-			record->nSateViewQZSS = (UInt8)Text::StrToUInt32(sarr[3]);
+			record->nSateViewQZSS = (UInt8)sarr[3].ToUInt32();
 		}
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GBGSV")))
+	else if (line.StartsWith(UTF8STRC("$GBGSV")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 4)
 		{
-			record->nSateViewBD = (UInt8)Text::StrToUInt32(sarr[3]);
+			record->nSateViewBD = (UInt8)sarr[3].ToUInt32();
 		}
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$BDGSV")))
+	else if (line.StartsWith(UTF8STRC("$BDGSV")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 4)
 		{
-			record->nSateViewBD = (UInt8)Text::StrToUInt32(sarr[3]);
+			record->nSateViewBD = (UInt8)sarr[3].ToUInt32();
 		}
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GPVTG")))
+	else if (line.StartsWith(UTF8STRC("$GPVTG")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		return ParseStatus::Handled;
 	}
-	else if (Text::StrStartsWithC(line, lineLen, UTF8STRC("$GPRMC")))
+	else if (line.StartsWith(UTF8STRC("$GPRMC")))
 	{
-		scnt = Text::StrSplit(sarr, 32, line, ',');
+		scnt = line.Split(sarr, 32, ',');
 		if (scnt >= 12)
 		{
 			Int32 d;
@@ -190,11 +190,11 @@ IO::GPSNMEA::ParseStatus IO::GPSNMEA::ParseNMEALine(UnsafeArray<UTF8Char> line, 
 			Int32 t3;
 			Int32 deg;
 			Double ddeg;
-			record->speed = Text::StrToDoubleOr(sarr[7], 0);
-			record->heading = Text::StrToDoubleOr(sarr[8], 0);
-			record->valid = (sarr[2][0] == 'A');
-			d = Text::StrToInt32(sarr[9]);
-			t = Text::StrToDoubleOr(sarr[1], 0);
+			record->speed = sarr[7].ToDoubleOr(0);
+			record->heading = sarr[8].ToDoubleOr(0);
+			record->valid = (sarr[2].leng > 0 && sarr[2].v[0] == 'A');
+			d = sarr[9].ToInt32();
+			t = sarr[1].ToDoubleOr(0);
 			it = (Int32)t;
 			d2 = d / 100;
 			d3 = d2 / 100;
@@ -220,21 +220,21 @@ IO::GPSNMEA::ParseStatus IO::GPSNMEA::ParseNMEALine(UnsafeArray<UTF8Char> line, 
 				record->recTime.sec -= 619315200; //7168 days
 			}
 
-			if ((sarr[4][0] == 'N' || sarr[4][0] == 'S') && (sarr[6][0] == 'E' || sarr[6][0] == 'W'))
+			if (sarr[4].leng > 0 && (sarr[4].v[0] == 'N' || sarr[4].v[0] == 'S') && sarr[6].leng > 0 && (sarr[6].v[0] == 'E' || sarr[6].v[0] == 'W'))
 			{
-				ddeg = Text::StrToDoubleOrNAN(sarr[3]);
+				ddeg = sarr[3].ToDoubleOrNAN();
 				deg = (Int32)(ddeg / 100);
 				ddeg = deg + (ddeg - deg * 100) / 60;
-				if (sarr[4][0] == 'S')
+				if (sarr[4].v[0] == 'S')
 				{
 					ddeg = -ddeg;
 				}
 				record->pos.SetLat(ddeg);
 
-				ddeg = Text::StrToDoubleOrNAN(sarr[5]);
+				ddeg = sarr[5].ToDoubleOrNAN();
 				deg = (Int32)(ddeg / 100);
 				ddeg = deg + (ddeg - deg * 100) / 60;
-				if (sarr[6][0] == 'W')
+				if (sarr[6].leng > 0 && sarr[6].v[0] == 'W')
 				{
 					ddeg = -ddeg;
 				}
@@ -275,13 +275,13 @@ UInt32 __stdcall IO::GPSNMEA::NMEAThread(AnyType userObj)
 				{
 					me->cmdHdlr(me->cmdHdlrObj, sbuff, (UIntOS)(sptr - sbuff));
 				}
-				ParseStatus ps = ParseNMEALine(sbuff, (UIntOS)(sptr - sbuff), record, sateRec);
+				ParseStatus ps = ParseNMEALine(CSTRZP(sbuff, sptr), record, sateRec);
 				switch (ps)
 				{
 				case ParseStatus::NotNMEA:
 					break;
 				case ParseStatus::Unsupported:
-					me->ParseUnknownCmd(sbuff, (UIntOS)(sptr - sbuff));
+					me->ParseUnknownCmd(CSTRZP(sbuff, sptr));
 					break;
 				case ParseStatus::NewRecord:
 					{
@@ -385,14 +385,14 @@ void IO::GPSNMEA::HandleCommand(CommandHandler cmdHdlr, AnyType userObj)
 	this->cmdHdlr = cmdHdlr;
 }
 
-UIntOS IO::GPSNMEA::GenNMEACommand(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen, UnsafeArray<UInt8> buff)
+UIntOS IO::GPSNMEA::GenNMEACommand(Text::CStringNZ cmd, UnsafeArray<UInt8> buff)
 {
 	UIntOS size;
 	UInt8 chk;
 	UIntOS i;
-	if (cmd[0] != '$')
+	if (cmd.leng == 0 || cmd.v[0] != '$')
 		return 0;
-	size = (UIntOS)(Text::StrConcatC(buff, cmd, cmdLen) - buff);
+	size = (UIntOS)(cmd.ConcatTo(buff) - buff);
 	i = size;
 	chk = 0;
 	while (i-- > 1)
@@ -424,7 +424,7 @@ NN<Map::GPSTrack> IO::GPSNMEA::NMEA2Track(NN<IO::Stream> stm, Text::CStringZ sou
 		{
 			break;
 		}
-		ps = ParseNMEALine(sb.v, sb.GetLength(), record, sateRec);
+		ps = ParseNMEALine(sb.ToCString(), record, sateRec);
 		if (ps == ParseStatus::NewRecord)
 		{
 			trk->AddRecord(record);

@@ -32,7 +32,7 @@ IntOS Data::ArrayListICaseString::Compare(Optional<Text::String> obj1, Optional<
 	return s1->CompareToICase(s2);
 }
 
-IntOS Data::ArrayListICaseString::SortedIndexOfPtr(UnsafeArray<const UTF8Char> val, UIntOS len) const
+IntOS Data::ArrayListICaseString::SortedIndexOfPtr(Text::CStringNZ val) const
 {
 	IntOS i;
 	IntOS j;
@@ -43,7 +43,7 @@ IntOS Data::ArrayListICaseString::SortedIndexOfPtr(UnsafeArray<const UTF8Char> v
 	while (i <= j)
 	{
 		k = (i + j) >> 1;
-		l = Text::String::OrEmpty(this->arr[k])->CompareToICase(Text::CStringZ(val, len));
+		l = Text::String::OrEmpty(this->arr[k])->CompareToICase(val);
 		if (l > 0)
 		{
 			j = k - 1;

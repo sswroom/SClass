@@ -96,7 +96,7 @@ namespace Data
 	template <class T> T StringMapObj<T>::Put(Text::CStringNZ key, T val)
 	{
 		IntOS i;
-		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
+		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key);
 		if (i >= 0)
 		{
 			T oldVal = this->vals.GetItem((UIntOS)i);
@@ -105,7 +105,7 @@ namespace Data
 		}
 		else
 		{
-			this->keys->Insert((UIntOS)~i, Text::String::New(key.v, key.leng));
+			this->keys->Insert((UIntOS)~i, Text::String::New(key));
 			this->vals.Insert((UIntOS)~i, val);
 			return nullptr;
 		}
@@ -142,7 +142,7 @@ namespace Data
 	template <class T> T StringMapObj<T>::Get(Text::CStringNZ key) const
 	{
 		IntOS i;
-		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key.v, key.leng);
+		i = NN<Data::ArrayListString>::ConvertFrom(this->keys)->SortedIndexOfPtr(key);
 		if (i >= 0)
 		{
 			return this->vals.GetItem((UIntOS)i);
@@ -191,7 +191,7 @@ namespace Data
 	{
 		NN<Text::String> s;
 		IntOS i;
-		i = ((Data::ArrayListString*)this->keys)->SortedIndexOfPtr(key.v, key.leng);
+		i = ((Data::ArrayListString*)this->keys)->SortedIndexOfPtr(key);
 		if (i >= 0)
 		{
 			if (this->keys->RemoveAt((UIntOS)i).SetTo(s))

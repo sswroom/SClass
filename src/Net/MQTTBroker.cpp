@@ -687,7 +687,7 @@ void Net::MQTTBroker::DataParsed(NN<IO::Stream> stm, AnyType stmObj, Int32 cmdTy
 				while (i < j)
 				{
 					topicInfo = this->topicMap.GetItemNoCheck(i);
-					if (Net::MQTTUtil::TopicMatch(topicInfo->topic->v, topicInfo->topic->leng, sbTopic.ToString(), sbTopic.GetLength()))
+					if (Net::MQTTUtil::TopicMatch(topicInfo->topic->ToCString(), sbTopic.ToCString()))
 					{
 						this->TopicSend(stm, data->cliData, topicInfo);
 					}
@@ -846,7 +846,7 @@ void Net::MQTTBroker::UpdateTopic(Text::CStringZ topic, UnsafeArray<const UInt8>
 	while (i-- > 0)
 	{
 		subscribe = this->subscribeList.GetItemNoCheck(i);
-		if (Net::MQTTUtil::TopicMatch(topic.v, topic.leng, subscribe->topic->v, subscribe->topic->leng))
+		if (Net::MQTTUtil::TopicMatch(topic, subscribe->topic->ToCString()))
 		{
 			topicMutUsage.BeginUse();
 			this->TopicSend(subscribe->stm, subscribe->cliData.GetNN<ClientData>()->cliData, topicInfo);

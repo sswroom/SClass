@@ -177,7 +177,7 @@ void Net::WebServer::WebStandardHandler::DoWebRequest(NN<Net::WebServer::WebRequ
 		resp->Write(Data::ByteArrayR(sbuff, 0));
 		return;
 	}
-	sptr = Text::URLString::GetURLPathSvr(sbuff, reqURL->v, reqURL->leng);
+	sptr = Text::URLString::GetURLPathSvr(sbuff, reqURL->ToCString());
 	if (!this->ProcessRequest(req, resp, CSTRZP(sbuff, sptr)))
 	{
 		resp->SetStatusCode(Net::WebStatus::SC_NOT_FOUND);

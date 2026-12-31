@@ -6,19 +6,19 @@
 #include "Text/TextBinEnc/URIEncoding.h"
 #include "Text/URLString.h"
 
-UnsafeArrayOpt<UTF8Char> Text::URLString::GetURLFilePath(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen)
+UnsafeArrayOpt<UTF8Char> Text::URLString::GetURLFilePath(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url)
 {
-	if (!Text::StrStartsWithICaseC(url, urlLen, UTF8STRC("FILE:///")))
+	if (!url.StartsWithICase(UTF8STRC("FILE:///")))
 		return nullptr;
 	if (IO::Path::PATH_SEPERATOR == '\\')
 	{
-		UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(sbuff, &url[8]);
+		UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(sbuff, url.Substring(8));
 		Text::StrReplace(sbuff, '/', '\\');
 		return sptr;
 	}
 	else
 	{
-		return Text::TextBinEnc::URIEncoding::URIDecode(sbuff, &url[7]);
+		return Text::TextBinEnc::URIEncoding::URIDecode(sbuff, url.Substring(7));
 	}
 }
 
@@ -99,35 +99,34 @@ UnsafeArray<UTF8Char> Text::URLString::GetURLDomain(UnsafeArray<UTF8Char> sbuff,
 	}
 }
 
-UnsafeArrayOpt<UTF8Char> Text::URLString::GetURIScheme(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen)
+UnsafeArrayOpt<UTF8Char> Text::URLString::GetURIScheme(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url)
 {
-	UIntOS i = Text::StrIndexOfCharC(url, urlLen, ':');
+	UIntOS i = url.IndexOf(':');
 	if (i == INVALID_INDEX)
 	{
 		return nullptr;
 	}
-	return Text::StrToUpperC(sbuff, url, i);
+	return Text::StrToUpperC(sbuff, url.v, i);
 }
 
-UnsafeArray<UTF8Char> Text::URLString::GetURLHost(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen)
+UnsafeArray<UTF8Char> Text::URLString::GetURLHost(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url)
 {
 	UIntOS i;
-	i = Text::StrIndexOfC(url, urlLen, UTF8STRC("://"));
+	i = url.IndexOf(UTF8STRC("://"));
 	if (i != INVALID_INDEX)
 	{
-		url = &url[i + 3];
-		urlLen -= i + 3;
+		url = url.Substring(i + 3);
 	}
-	i = Text::StrIndexOfCharC(url, urlLen, '/');
+	i = url.IndexOf('/');
 	if (i != INVALID_INDEX)
 	{
-		MemCopyNO(sbuff.Ptr(), url.Ptr(), sizeof(UTF8Char) * i);
+		MemCopyNO(sbuff.Ptr(), url.v.Ptr(), sizeof(UTF8Char) * i);
 		sbuff[i] = 0;
 		return &sbuff[i];
 	}
 	else
 	{
-		return Text::StrConcatC(sbuff, url, urlLen);
+		return url.ConcatTo(sbuff);
 	}
 }
 
@@ -167,21 +166,20 @@ UnsafeArray<UTF8Char> Text::URLString::GetURLPath(UnsafeArray<UTF8Char> sbuff, T
 	}
 }
 
-UnsafeArray<UTF8Char> Text::URLString::GetURLPathSvr(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen)
+UnsafeArray<UTF8Char> Text::URLString::GetURLPathSvr(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url)
 {
 	UIntOS i;
-	i = Text::StrIndexOfC(url, urlLen, UTF8STRC("://"));
+	i = url.IndexOf(UTF8STRC("://"));
 	if (i != INVALID_INDEX)
 	{
-		url = &url[i + 3];
-		urlLen -= i + 3;
+		url = url.Substring(i + 3);
 	}
-	i = Text::StrIndexOfCharC(url, urlLen, '/');
+	i = url.IndexOf('/');
 	if (i != INVALID_INDEX)
 	{
-		if (urlLen < 256)
+		if (url.leng < 256)
 		{
-			UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(sbuff, Text::CStringNZ(&url[i], urlLen - i));
+			UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(sbuff, url.Substring(i));
 			i = Text::StrIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '?');
 			if (i != INVALID_INDEX)
 			{
@@ -192,8 +190,8 @@ UnsafeArray<UTF8Char> Text::URLString::GetURLPathSvr(UnsafeArray<UTF8Char> sbuff
 		}
 		else
 		{
-			UnsafeArray<UTF8Char> tmpbuff = MemAllocArr(UTF8Char, urlLen - i + 1);
-			UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(tmpbuff, Text::CStringNZ(&url[i], urlLen - i));
+			UnsafeArray<UTF8Char> tmpbuff = MemAllocArr(UTF8Char, url.leng - i + 1);
+			UnsafeArray<UTF8Char> sptr = Text::TextBinEnc::URIEncoding::URIDecode(tmpbuff, url.Substring(i));
 			i = Text::StrIndexOfCharC(tmpbuff, (UIntOS)(sptr - tmpbuff), '?');
 			if (i != INVALID_INDEX)
 			{

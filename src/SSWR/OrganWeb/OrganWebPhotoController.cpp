@@ -109,7 +109,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebPhotoController::SvcPhotoDown(NN<Net::Web
 			Data::ByteBuffer buff(buffSize);
 			fd.GetRealData(0, buffSize, buff);
 			resp->AddDefHeaders(req);
-			resp->AddContentDisposition(false, UnsafeArray<const UTF8Char>(userFile->oriFileName->v), req->GetBrowser());
+			resp->AddContentDisposition(false, userFile->oriFileName->ToCString(), req->GetBrowser());
 			resp->AddContentLength(buffSize);
 			if (userFile->fileType == FileType::Audio)
 			{
@@ -117,7 +117,7 @@ Bool __stdcall SSWR::OrganWeb::OrganWebPhotoController::SvcPhotoDown(NN<Net::Web
 			}
 			else
 			{
-				resp->AddContentType(Net::MIME::GetMIMEFromFileName(userFile->oriFileName->v, userFile->oriFileName->leng));
+				resp->AddContentType(Net::MIME::GetMIMEFromFileName(userFile->oriFileName->ToCString()));
 			}
 			mutUsage.EndUse();
 			resp->Write(buff);

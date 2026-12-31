@@ -2618,18 +2618,18 @@ void SSWR::SMonitor::SMonitorSvrCore::LogRequest(NN<Net::WebServer::WebRequest> 
 	NN<Text::String> s;
 	if (req->GetSHeader(CSTR("User-Agent")).SetTo(s))
 	{
-		this->UserAgentLog(s->v, s->leng);
+		this->UserAgentLog(s->ToCString());
 	}
 
 	if (req->GetSHeader(CSTR("Referer")).SetTo(s))
 	{
-		this->RefererLog(s->v, s->leng);
+		this->RefererLog(s->ToCString());
 	}
 }
 
-void SSWR::SMonitor::SMonitorSvrCore::UserAgentLog(UnsafeArray<const UTF8Char> userAgent, UIntOS len)
+void SSWR::SMonitor::SMonitorSvrCore::UserAgentLog(Text::CStringNZ userAgent)
 {
-	this->uaLog.LogStr(userAgent, len);
+	this->uaLog.LogStr(userAgent);
 }
 
 void SSWR::SMonitor::SMonitorSvrCore::UserAgentStore()
@@ -2646,17 +2646,17 @@ void SSWR::SMonitor::SMonitorSvrCore::UserAgentStore()
 	}
 }
 
-void SSWR::SMonitor::SMonitorSvrCore::RefererLog(UnsafeArray<const UTF8Char> referer, UIntOS len)
+void SSWR::SMonitor::SMonitorSvrCore::RefererLog(Text::CStringNZ referer)
 {
-	if (Text::StrStartsWithC(referer, len, UTF8STRC("http://sswroom.no-ip.org")))
+	if (referer.StartsWith(UTF8STRC("http://sswroom.no-ip.org")))
 	{
 		return;
 	}
-	else if (Text::StrStartsWithC(referer, len, UTF8STRC("http://192.168.0.15")))
+	else if (referer.StartsWith(UTF8STRC("http://192.168.0.15")))
 	{
 		return;
 	}
-	this->refererLog.LogStr(referer, len);
+	this->refererLog.LogStr(referer);
 }
 
 void SSWR::SMonitor::SMonitorSvrCore::RefererStore()

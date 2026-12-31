@@ -38,11 +38,11 @@ Bool Net::MQTTUtil::TopicValid(UnsafeArray<const UTF8Char> topic)
 	return true;
 }
 
-Bool Net::MQTTUtil::TopicMatch(UnsafeArray<const UTF8Char> topic, UIntOS topicLen, UnsafeArray<const UTF8Char> subscribeTopic, UIntOS subscribeTopicLen)
+Bool Net::MQTTUtil::TopicMatch(Text::CStringNZ topic, Text::CStringNZ subscribeTopic)
 {
-	if (subscribeTopic[0] == '#' && subscribeTopic[1] == 0)
+	if (subscribeTopic.Equals(CSTR("#")))
 	{
-		if (!Text::StrStartsWithC(topic, topicLen, UTF8STRC("$SYS/")))
+		if (!topic.StartsWith(CSTR("$SYS/")))
 		{
 			return true;
 		}
@@ -51,22 +51,20 @@ Bool Net::MQTTUtil::TopicMatch(UnsafeArray<const UTF8Char> topic, UIntOS topicLe
 	UIntOS i;
 	while (true)
 	{
-		i = Text::StrIndexOfCharC(subscribeTopic, subscribeTopicLen, '+');
+		i = subscribeTopic.IndexOf('+');
 		if (i == INVALID_INDEX)
 			break;
 		if (i > 0)
 		{
-			if (!Text::StrStartsWithC(topic, topicLen, subscribeTopic, (UIntOS)i))
+			if (!topic.StartsWith(subscribeTopic.Substring(0, i)))
 			{
 				return false;
 			}
-			topic += i;
-			topicLen -= i;
-			subscribeTopic += i;
-			subscribeTopicLen -= i;
+			topic = topic.Substring(i);
+			subscribeTopic = subscribeTopic.Substring(i);
 		}
-		i = Text::StrIndexOfCharC(topic, topicLen, '/');
-		if (subscribeTopic[1] == 0)
+		i = topic.IndexOf('/');
+		if (subscribeTopic.leng == 1)
 		{
 			return (i == INVALID_INDEX);
 		}
@@ -74,22 +72,20 @@ Bool Net::MQTTUtil::TopicMatch(UnsafeArray<const UTF8Char> topic, UIntOS topicLe
 		{
 			return false;
 		}
-		subscribeTopic++;
-		subscribeTopicLen--;
-		topic += i;
-		topicLen -= i;
+		subscribeTopic = subscribeTopic.Substring(1);
+		topic = topic.Substring(i);
 	}
-	i = Text::StrIndexOfCharC(subscribeTopic, subscribeTopicLen, '#');
+	i = subscribeTopic.IndexOf('#');
 	if (i == INVALID_INDEX)
 	{
-		return Text::StrEqualsC(topic, topicLen, subscribeTopic, subscribeTopicLen);
+		return topic.Equals(subscribeTopic);
 	}
 	else if (i == 0)
 	{
 		return true;
 	}
 
-	if (!Text::StrStartsWithC(topic, topicLen, subscribeTopic, (UIntOS)i))
+	if (!topic.StartsWith(subscribeTopic.Substring(0, i)))
 	{
 		return false;
 	}

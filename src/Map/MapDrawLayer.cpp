@@ -794,10 +794,10 @@ UIntOS Map::MapDrawLayer::SearchString(NN<Data::ArrayListString> outArr, NN<Text
 		{
 			sb.Trim();
 			s = sb;
-			k = strList.SortedIndexOfPtr(s.v, s.leng);
+			k = strList.SortedIndexOfPtr(s.ToCString());
 			if (k < 0)
 			{
-				strList.Insert((UIntOS)~k, Text::String::New(s.v, s.leng).Ptr());
+				strList.Insert((UIntOS)~k, Text::String::New(s.ToCString()).Ptr());
 				if (++resCnt >= maxResult)
 					break;
 			}

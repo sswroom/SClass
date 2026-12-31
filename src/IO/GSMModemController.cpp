@@ -1184,11 +1184,11 @@ UnsafeArrayOpt<UTF8Char> IO::GSMModemController::PBGetCharset(UnsafeArray<UTF8Ch
 }
 
 
-Bool IO::GSMModemController::PBSetCharset(UnsafeArray<const UTF8Char> cs, UIntOS csLen)
+Bool IO::GSMModemController::PBSetCharset(Text::CStringNZ cs)
 {
 	UTF8Char sbuff[16];
 	UnsafeArray<UTF8Char> sptr = Text::StrConcatC(sbuff, UTF8STRC("AT+WPCS="));
-	sptr = Text::StrConcatC(sptr, cs, csLen);
+	sptr = cs.ConcatTo(sptr);
 	return this->SendBoolCommandC(CSTRZP(sbuff, sptr));
 }
 

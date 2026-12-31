@@ -41,14 +41,14 @@ Optional<Text::Cpp::CppParseStatus::FileParseStatus> Text::Cpp::CppParseStatus::
 Bool Text::Cpp::CppParseStatus::BeginParseFile(Text::CStringNZ fileName)
 {
 	NN<Text::String> fname;
-	IntOS i = this->fileNames.SortedIndexOfPtr(fileName.v, fileName.leng);
+	IntOS i = this->fileNames.SortedIndexOfPtr(fileName);
 	if (i >= 0)
 	{
 		fname = Text::String::OrEmpty(this->fileNames.GetItem((UIntOS)i));
 	}
 	else
 	{
-		fname = Text::String::New(fileName.v, fileName.leng);
+		fname = Text::String::New(fileName);
 		this->fileNames.Insert((UIntOS)~i, fname.Ptr());
 	}
 

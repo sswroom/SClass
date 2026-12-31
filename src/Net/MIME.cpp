@@ -176,12 +176,12 @@ Text::CStringZ Net::MIME::GetMIMEFromExt(Text::CStringNZ ext)
 	return CSTR("application/octet-stream");
 }
 
-Text::CStringZ Net::MIME::GetMIMEFromFileName(UnsafeArray<const UTF8Char> fileName, UIntOS nameLen)
+Text::CStringZ Net::MIME::GetMIMEFromFileName(Text::CStringNZ fileName)
 {
-	UIntOS i = Text::StrLastIndexOfCharC(fileName, nameLen, '.');
+	UIntOS i = fileName.LastIndexOf('.');
 	if (i == INVALID_INDEX)
 	{
 		return CSTR("application/octet-stream");
 	}
-	return GetMIMEFromExt(Text::CStringNZ(fileName + i + 1, nameLen - i - 1));
+	return GetMIMEFromExt(fileName.Substring(i + 1));
 }

@@ -923,7 +923,7 @@ void Net::HTTPMyClient::AddHeaderC(Text::CStringNZ name, Text::CStringOptNZ valu
 	UInt8 buff[512];
 	NN<Net::TCPClient> cli;
 	UnsafeArray<UTF8Char> sptr;
-	if (this->reqHeaders.SortedIndexOfPtr(name.v, name.leng) >= 0)
+	if (this->reqHeaders.SortedIndexOfPtr(name) >= 0)
 	{
 #ifdef SHOWDEBUG
 		printf("Add Header Failed(duplicated): %s: %s\r\n", name.v.Ptr(), value.v.Ptr());

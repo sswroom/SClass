@@ -40,7 +40,7 @@ Optional<IO::ParsedObject> Net::URL::OpenObject(Text::CStringNZ url, Text::CStri
 		if (cli->GetRespStatus() == Net::WebStatus::SC_MOVED_TEMPORARILY || cli->GetRespStatus() == Net::WebStatus::SC_MOVED_PERMANENTLY)
 		{
 			Text::CStringNZ newUrl = cli->GetRespHeader(CSTR("Location")).OrEmpty();
-			if (newUrl.leng > 0 && !newUrl.Equals(url.v, url.leng) && (newUrl.StartsWith(UTF8STRC("http://")) || newUrl.StartsWith(UTF8STRC("https://"))))
+			if (newUrl.leng > 0 && !newUrl.Equals(url) && (newUrl.StartsWith(UTF8STRC("http://")) || newUrl.StartsWith(UTF8STRC("https://"))))
 			{
 				pobj = OpenObject(newUrl, userAgent, clif, ssl, timeout, log);
 				cli.Delete();
@@ -52,7 +52,7 @@ Optional<IO::ParsedObject> Net::URL::OpenObject(Text::CStringNZ url, Text::CStri
 	else if (url.StartsWithICase(UTF8STRC("file:///")))
 	{
 		sbuff[0] = 0;
-		sptr = Text::URLString::GetURLFilePath(sbuff, url.v, url.leng).Or(sbuff);
+		sptr = Text::URLString::GetURLFilePath(sbuff, url).Or(sbuff);
 		NEW_CLASSNN(nnpobj, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		return nnpobj;
 	}
@@ -133,7 +133,7 @@ Optional<IO::Stream> Net::URL::OpenStream(Text::CStringNZ url, Text::CString use
 		if (cli->GetRespStatus() == Net::WebStatus::SC_MOVED_TEMPORARILY || cli->GetRespStatus() == Net::WebStatus::SC_MOVED_PERMANENTLY)
 		{
 			Text::CStringNZ newUrl = cli->GetRespHeader(CSTR("Location")).OrEmpty();
-			if (newUrl.leng > 0 && !newUrl.Equals(url.v, url.leng) && (newUrl.StartsWith(UTF8STRC("http://")) || newUrl.StartsWith(UTF8STRC("https://"))))
+			if (newUrl.leng > 0 && !newUrl.Equals(url) && (newUrl.StartsWith(UTF8STRC("http://")) || newUrl.StartsWith(UTF8STRC("https://"))))
 			{
 				stm = OpenStream(newUrl, userAgent, clif, ssl, timeout, log);
 				cli.Delete();
@@ -145,7 +145,7 @@ Optional<IO::Stream> Net::URL::OpenStream(Text::CStringNZ url, Text::CString use
 	else if (url.StartsWithICase(UTF8STRC("file:///")))
 	{
 		sbuff[0] = 0;
-		sptr = Text::URLString::GetURLFilePath(sbuff, url.v, url.leng).Or(sbuff);
+		sptr = Text::URLString::GetURLFilePath(sbuff, url).Or(sbuff);
 		NEW_CLASSOPT(stm, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyNone, IO::FileStream::BufferType::Normal));
 		return stm;
 	}

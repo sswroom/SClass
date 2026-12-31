@@ -506,30 +506,28 @@ Bool Net::ACMEConn::AccountRetr()
 	return succ;
 }
 
-Optional<Net::ACMEConn::Order> Net::ACMEConn::OrderNew(UnsafeArray<const UTF8Char> domainNames, UIntOS namesLen)
+Optional<Net::ACMEConn::Order> Net::ACMEConn::OrderNew(Text::CStringNZ domainNames)
 {
 	NN<Text::String> url;
 	if (!this->urlNewOrder.SetTo(url))
 	{
 		return nullptr;
 	}
-	Text::StringBuilderUTF8 sbNames;
 	Text::StringBuilderUTF8 sb;
 	Net::SocketUtil::AddressInfo addr;
 	UIntOS i;
-	Text::PString sarr[2];
+	Text::CStringNZ sarr[2];
 	Bool found = false;
 	sb.AppendC(UTF8STRC("{\"identifiers\":["));
-	sbNames.AppendC(domainNames, namesLen);
-	sarr[1] = sbNames;
+	sarr[1] = domainNames;
 	i = 2;
 	while (i == 2)
 	{
-		i = Text::StrSplitP(sarr, 2, sarr[1], ',');
+		i = sarr[1].Split(sarr, 2, ',');
 		if (found)
 			sb.AppendUTF8Char(',');
 		sb.AppendC(UTF8STRC("{\"type\":\""));
-		if (Net::SocketUtil::SetAddrInfo(addr, sarr[0].ToCString()))
+		if (Net::SocketUtil::SetAddrInfo(addr, sarr[0]))
 		{
 			sb.AppendC(UTF8STRC("ip"));
 		}

@@ -480,7 +480,7 @@ Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> r
 		sb.Append(CSTR("</WFS_Capabilities>"));
 		resp->AddDefHeaders(req);
 		resp->AddContentType(CSTR("application/xml"));
-		resp->AddContentDisposition(false, U8STR("wfs-GetCapabilities_1.0.0.application"), req->GetBrowser());
+		resp->AddContentDisposition(false, CSTR("wfs-GetCapabilities_1.0.0.application"), req->GetBrowser());
 		svc->AddRespHeaders(req, resp);
 		return Net::WebServer::HTTPServerUtil::SendContent(req, resp, CSTR("application/xml"), sb.ToCString());
 	}
@@ -4607,11 +4607,11 @@ Bool __stdcall Map::WFSHandler::GetCapabilities(NN<Net::WebServer::WebRequest> r
 		resp->AddContentType(CSTR("application/xml"));
 		if (version.StartsWith(CSTR("1.")))
 		{
-			resp->AddContentDisposition(false, U8STR("wfs-GetCapabilities_1.1.0.application"), req->GetBrowser());
+			resp->AddContentDisposition(false, CSTR("wfs-GetCapabilities_1.1.0.application"), req->GetBrowser());
 		}
 		else
 		{
-			resp->AddContentDisposition(false, U8STR("wfs-GetCapabilities_2.0.0.application"), req->GetBrowser());
+			resp->AddContentDisposition(false, CSTR("wfs-GetCapabilities_2.0.0.application"), req->GetBrowser());
 		}
 		svc->AddRespHeaders(req, resp);
 		return Net::WebServer::HTTPServerUtil::SendContent(req, resp, CSTR("application/xml"), sb.ToCString());
@@ -4750,7 +4750,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 		{
 			mime = CSTR("application/gml+xml; version=3.2");
 		}
-		resp->AddContentDisposition(false, U8STR("schema.xsd"), req->GetBrowser());
+		resp->AddContentDisposition(false, CSTR("schema.xsd"), req->GetBrowser());
 		resp->AddContentType(mime);
 		return Net::WebServer::HTTPServerUtil::SendContent(req, resp, mime, sb.ToCString());
 	}
@@ -4862,7 +4862,7 @@ Bool __stdcall Map::WFSHandler::DescribeFeatureType(NN<Net::WebServer::WebReques
 		{
 			mime = CSTR("application/gml+xml; version=3.2");
 		}
-		resp->AddContentDisposition(false, U8STR("schema.xsd"), req->GetBrowser());
+		resp->AddContentDisposition(false, CSTR("schema.xsd"), req->GetBrowser());
 		resp->AddContentType(mime);
 		return Net::WebServer::HTTPServerUtil::SendContent(req, resp, mime, sb.ToCString());
 	}
@@ -5077,7 +5077,7 @@ Bool __stdcall Map::WFSHandler::ResponseGML(NN<Net::WebServer::WebRequest> req, 
 	sb.Append(CSTR("</wfs:FeatureCollection>"));
 	resp->AddDefHeaders(req);
 	sb2.ClearStr()->Append(feature->name)->Append(CSTR(".xml"));
-	resp->AddContentDisposition(false, UnsafeArray<const UInt8>(sb2.v), req->GetBrowser());
+	resp->AddContentDisposition(false, sb2.ToCString(), req->GetBrowser());
 	resp->AddContentType(CSTR("text/xml; subtype=gml/2.1.2"));
 	svc->AddRespHeaders(req, resp);
 	return Net::WebServer::HTTPServerUtil::SendContent(req, resp, CSTR("text/xml"), sb.ToCString());

@@ -146,10 +146,10 @@ namespace SSWR
 
 			virtual void LogRequest(NN<Net::WebServer::WebRequest> req);
 
-			void UserAgentLog(UnsafeArray<const UTF8Char> userAgent, UIntOS len);
+			void UserAgentLog(Text::CStringNZ userAgent);
 			void UserAgentStore();
 			
-			void RefererLog(UnsafeArray<const UTF8Char> referer, UIntOS len);
+			void RefererLog(Text::CStringNZ referer);
 			void RefererStore();
 		};
 	}

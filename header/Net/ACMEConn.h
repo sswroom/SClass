@@ -89,7 +89,7 @@ namespace Net
 		Bool AccountNew();
 		Bool AccountRetr();
 
-		Optional<Order> OrderNew(UnsafeArray<const UTF8Char> domainNames, UIntOS namesLen); //comma seperated
+		Optional<Order> OrderNew(Text::CStringNZ domainNames); //comma seperated
 		Optional<Challenge> OrderAuthorize(NN<Text::String> authorizeURL, AuthorizeType authType);
 		Optional<Order> OrderGetStatus(UnsafeArray<const UTF8Char> orderURL);
 		Optional<Order> OrderFinalize(UnsafeArray<const UTF8Char> finalizeURL, NN<Crypto::Cert::X509CertReq> csr);

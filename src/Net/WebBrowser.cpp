@@ -19,7 +19,7 @@
 #include <stdio.h>
 #endif
 
-UnsafeArrayOpt<UTF8Char> Net::WebBrowser::GetLocalFileName(UnsafeArray<UTF8Char> sbuff, UnsafeArray<const UTF8Char> url, UIntOS urlLen)
+UnsafeArrayOpt<UTF8Char> Net::WebBrowser::GetLocalFileName(UnsafeArray<UTF8Char> sbuff, Text::CStringNZ url)
 {
 	UTF8Char buff[512];
 	UnsafeArray<UTF8Char> sptr;
@@ -30,22 +30,21 @@ UnsafeArrayOpt<UTF8Char> Net::WebBrowser::GetLocalFileName(UnsafeArray<UTF8Char>
 	{
 		*sptr++ = IO::Path::PATH_SEPERATOR;
 	}
-	if (!Text::URLString::GetURIScheme(sptr, url, urlLen).SetTo(sptr2))
+	if (!Text::URLString::GetURIScheme(sptr, url).SetTo(sptr2))
 		return nullptr;
 	if (Text::StrEqualsC(sptr, (UIntOS)(sptr2 - sptr), UTF8STRC("HTTP")) || Text::StrEqualsC(sptr, (UIntOS)(sptr2 - sptr), UTF8STRC("HTTPS")))
 	{
-		UnsafeArray<const UTF8Char> urlEnd = &url[urlLen];
 		sptr = sptr2;
 		*sptr++ = IO::Path::PATH_SEPERATOR;
-		sptr2 = Text::URLString::GetURLHost(sptr, url, urlLen);
+		sptr2 = Text::URLString::GetURLHost(sptr, url);
 		Text::StrReplace(sptr, ':', '+');
 		IO::Path::CreateDirectory(CSTRZP(buff, sptr2));
 		sptr = sptr2;
 		*sptr++ = IO::Path::PATH_SEPERATOR;
-		url = &url[Text::StrIndexOfCharC(url, urlLen, ':') + 3];
-		url = &url[Text::StrIndexOfCharC(url, (UIntOS)(urlEnd - url), '/')];
+		url = url.Substring(url.IndexOf(':') + 3);
+		url = url.Substring(url.IndexOf('/'));
 		this->hash.Clear();
-		this->hash.Calc(url.Ptr(), (UIntOS)(urlEnd - url));
+		this->hash.Calc(url.v, url.leng);
 		this->hash.GetValue(hashResult);
 		Text::StrHexBytes(sptr, hashResult, 4, 0);
 		return Text::StrConcat(sbuff, buff);
@@ -82,29 +81,29 @@ Optional<IO::StreamData> Net::WebBrowser::GetData(Text::CStringZ url, Bool force
 		NEW_CLASSNN(fd, IO::StmData::FileData(url, false));
 		if (contentType.SetTo(nncontentType))
 		{
-			Text::CStringZ mime = Net::MIME::GetMIMEFromFileName(url.v, url.leng);
+			Text::CStringZ mime = Net::MIME::GetMIMEFromFileName(url);
 			Text::StrConcatC(nncontentType, mime.v, mime.leng);
 		}
 		return fd;
 	}
-	if (!Text::URLString::GetURIScheme(sbuff, url.v, url.leng).SetTo(sptr))
+	if (!Text::URLString::GetURIScheme(sbuff, url).SetTo(sptr))
 		return nullptr;
 	if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("FILE")))
 	{
-		if (Text::URLString::GetURLFilePath(sbuff, url.v, url.leng).SetTo(sptr))
+		if (Text::URLString::GetURLFilePath(sbuff, url).SetTo(sptr))
 			return nullptr;
 		NN<IO::StmData::FileData> fd;
 		NEW_CLASSNN(fd, IO::StmData::FileData(CSTRZP(sbuff, sptr), false));
 		if (contentType.SetTo(nncontentType))
 		{
-			Text::CStringZ mime = Net::MIME::GetMIMEFromFileName(url.v, url.leng);
+			Text::CStringZ mime = Net::MIME::GetMIMEFromFileName(url);
 			Text::StrConcatC(nncontentType, mime.v, mime.leng);
 		}
 		return fd;
 	}
 	else if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("HTTP")))
 	{
-		if (!GetLocalFileName(sbuff, url.v, url.leng).SetTo(sptr))
+		if (!GetLocalFileName(sbuff, url).SetTo(sptr))
 			return nullptr;
 		NN<Net::HTTPData> data;
 		NEW_CLASSNN(data, Net::HTTPData(this->clif, this->ssl, &this->queue, url, CSTRZP(sbuff, sptr), forceReload));
@@ -112,7 +111,7 @@ Optional<IO::StreamData> Net::WebBrowser::GetData(Text::CStringZ url, Bool force
 	}
 	else if (Text::StrEqualsC(sbuff, (UIntOS)(sptr - sbuff), UTF8STRC("HTTPS")))
 	{
-		if (!GetLocalFileName(sbuff, url.v, url.leng).SetTo(sptr))
+		if (!GetLocalFileName(sbuff, url).SetTo(sptr))
 			return nullptr;
 		NN<Net::HTTPData> data;
 #if defined(VERBOSE)

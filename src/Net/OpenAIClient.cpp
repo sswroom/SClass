@@ -785,7 +785,7 @@ Bool Net::OpenAIResponse::AddFile(Text::CStringNZ filePath)
 	fs.ReadToEnd(mstm, 10485760);
 	Text::StringBuilderUTF8 sb;
 	sb.Append(CSTR("data:"));
-	sb.Append(Net::MIME::GetMIMEFromFileName(filePath.v, filePath.leng));
+	sb.Append(Net::MIME::GetMIMEFromFileName(filePath));
 	sb.Append(CSTR(";base64,"));
 	Text::TextBinEnc::Base64Enc b64;
 	b64.EncodeBin(sb, UnsafeArray<const UInt8>(mstm.GetBuff()), (UIntOS)mstm.GetLength());

@@ -12,7 +12,7 @@ void __stdcall SSWR::AVIRead::AVIRNetBIOSScannerForm::OnRequestClicked(AnyType u
 	Text::StringBuilderUTF8 sb;
 	Net::SocketUtil::AddressInfo addr;
 	me->txtTargetAddr->GetText(sb);
-	Net::AddressRange range(sb.ToString(), sb.GetLength(), me->chkTargetScan->IsChecked());
+	Net::AddressRange range(sb.ToCString(), me->chkTargetScan->IsChecked());
 	if (range.GetCount() == 0)
 	{
 		me->ui->ShowMsgOK(CSTR("Error in parsing Target Address"), CSTR("NetBIOS Scanner"), me);
@@ -28,7 +28,7 @@ void __stdcall SSWR::AVIRead::AVIRNetBIOSScannerForm::OnRequestClicked(AnyType u
 	UIntOS j = range.GetCount();
 	while (i < j)
 	{
-		if (range.GetItem(i, &addr))
+		if (range.GetItem(i, addr))
 		{
 			me->netbios->SendRequest(ReadNUInt32(addr.addr));
 		}

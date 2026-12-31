@@ -92,7 +92,7 @@ void Net::Email::EmailMessage::GenMultipart(NN<IO::Stream> stm, Text::CStringNZ 
 		stm->Write(CSTR("--").ToByteArray());
 		stm->Write(boundary.ToByteArray());
 		stm->Write(CSTR("\r\nContent-Type: ").ToByteArray());
-		mime = Net::MIME::GetMIMEFromFileName(att->fileName->v, att->fileName->leng);
+		mime = Net::MIME::GetMIMEFromFileName(att->fileName->ToCString());
 		stm->Write(mime.ToByteArray());
 		stm->Write(CSTR("; name=\"").ToByteArray());
 		stm->Write(att->fileName->ToByteArray());

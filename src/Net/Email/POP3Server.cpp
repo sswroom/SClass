@@ -107,8 +107,7 @@ void __stdcall Net::Email::POP3Server::ClientData(NN<Net::TCPClient> cli, AnyTyp
 	{
 		if (cliStatus->buff[i] == '\r')
 		{
-			cliStatus->buff[i] = 0;
-			me->ParseCmd(cli, cliStatus, &cliStatus->buff[j], i - j);
+			me->ParseCmd(cli, cliStatus, Text::CStringNZ(&cliStatus->buff[j], i - j));
 			j = i + 1;
 			if (j < cliStatus->buffSize && cliStatus->buff[j] == '\n')
 			{
@@ -165,25 +164,25 @@ UIntOS Net::Email::POP3Server::WriteMessage(NN<Net::TCPClient> cli, Bool success
 	return buffSize;
 }
 
-UIntOS Net::Email::POP3Server::WriteRAW(NN<Net::TCPClient> cli, UnsafeArray<const UTF8Char> msg, UIntOS msgLen)
+UIntOS Net::Email::POP3Server::WriteRAW(NN<Net::TCPClient> cli, Text::CStringNZ msg)
 {
 	UIntOS buffSize;
-	buffSize = cli->Write(Data::ByteArrayR(msg, msgLen));
+	buffSize = cli->Write(msg.ToByteArray());
 	NN<IO::FileStream> rawLog;
 	if (this->rawLog.SetTo(rawLog))
 	{
-		rawLog->Write(Data::ByteArrayR(msg, buffSize));
+		rawLog->Write(msg.ToByteArray().WithSize(buffSize));
 	}
 	return buffSize;
 }
 
-void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cliStatus, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen)
+void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cliStatus, Text::CStringNZ cmd)
 {
 	NN<IO::FileStream> rawLog;
 #if defined(VERBOSE)
-	printf("%s\r\n", cmd.Ptr());
+	printf("%s\r\n", cmd.v.Ptr());
 #endif
-	if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("CAPA")))
+	if (cmd.Equals(UTF8STRC("CAPA")))
 	{
 		WriteMessage(cli, true, CSTR("Capability list follows"));
 		Text::StringBuilderUTF8 sb;
@@ -196,21 +195,21 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 #if defined(VERBOSE)
 		printf("%s", sb.ToPtr());
 #endif
-		WriteRAW(cli, sb.v, sb.leng);
+		WriteRAW(cli, sb.ToCString());
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("AUTH")))
+	else if (cmd.Equals(UTF8STRC("AUTH")))
 	{
 		if (cliStatus->userId == 0)
 		{
 			WriteMessage(cli, false, CSTR("authorization first"));
 		}
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("QUIT")))
+	else if (cmd.Equals(UTF8STRC("QUIT")))
 	{
 		WriteMessage(cli, true, nullptr);
 		cli->ShutdownSend();
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("STLS")))
+	else if (cmd.Equals(UTF8STRC("STLS")))
 	{
 		NN<Net::SSLEngine> ssl;
 		if (this->sslConn || cli->IsSSL())
@@ -231,7 +230,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			WriteMessage(cli, false, CSTR("Command not supported"));
 		}
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("STAT")))
+	else if (cmd.Equals(UTF8STRC("STAT")))
 	{
 		if (cliStatus->userId == 0)
 		{
@@ -249,7 +248,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			WriteMessage(cli, true, sb.ToCString());
 		}
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("LIST")))
+	else if (cmd.Equals(UTF8STRC("LIST")))
 	{
 		if (cliStatus->userId == 0)
 		{
@@ -281,7 +280,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 					i++;
 				}
 				sb.AppendC(UTF8STRC(".\r\n"));
-				WriteRAW(cli, sb.ToString(), sb.GetLength());
+				WriteRAW(cli, sb.ToCString());
 			}
 			else
 			{
@@ -289,7 +288,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			}
 		}
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("LIST ")))
+	else if (cmd.StartsWith(UTF8STRC("LIST ")))
 	{
 		if (cliStatus->userId == 0)
 		{
@@ -298,7 +297,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 		else
 		{
 			UInt32 msgIndex;
-			msgIndex = Text::StrToUInt32(&cmd[5]);
+			msgIndex = cmd.Substring(5).ToUInt32();
 			if (msgIndex <= 0)
 			{
 				WriteMessage(cli, false, CSTR("authorization first"));
@@ -321,7 +320,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			}
 		}
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("RETR ")))
+	else if (cmd.StartsWith(UTF8STRC("RETR ")))
 	{
 		if (cliStatus->userId == 0)
 		{
@@ -330,7 +329,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 		else
 		{
 			UInt32 msgIndex;
-			msgIndex = Text::StrToUInt32(&cmd[5]);
+			msgIndex = cmd.Substring(5).ToUInt32();
 			if (msgIndex <= 0)
 			{
 				WriteMessage(cli, false, CSTR("authorization first"));
@@ -349,7 +348,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 					{
 						rawLog->Write(Data::ByteArrayR(buff, buffSize));
 					}
-					WriteRAW(cli, UTF8STRC("\r\n.\r\n"));
+					WriteRAW(cli, CSTR("\r\n.\r\n"));
 				}
 				else
 				{
@@ -358,7 +357,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			}
 		}
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("TOP ")))
+	else if (cmd.StartsWith(UTF8STRC("TOP ")))
 	{
 		if (cliStatus->userId == 0)
 		{
@@ -366,15 +365,14 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 		}
 		else
 		{
-			UTF8Char sbuff[32];
 			UInt32 msgIndex;
 			UInt32 lineNum;
-			Text::PString sarr[3];
-			if (cmdLen >= 35)
+			Text::CStringNZ sarr[3];
+			if (cmd.leng >= 35)
 			{
 				WriteMessage(cli, false, CSTR("invalid param"));
 			}
-			else if (Text::StrSplitWSP(sarr, 3, Text::PString(sbuff, (UIntOS)(Text::StrConcatC(sbuff, &cmd[4], cmdLen - 4) - sbuff))) != 2)
+			else if (cmd.Substring(4).SplitWSP(sarr, 3) != 2)
 			{
 				WriteMessage(cli, false, CSTR("invalid param"));
 			}
@@ -417,7 +415,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 						sb.ClearStr();
 						lineNum--;
 					}
-					WriteRAW(cli, UTF8STRC("\r\n.\r\n"));
+					WriteRAW(cli, CSTR("\r\n.\r\n"));
 				}
 				else
 				{
@@ -426,7 +424,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			}
 		}
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("DELE ")))
+	else if (cmd.StartsWith(UTF8STRC("DELE ")))
 	{
 		if (cliStatus->userId == 0)
 		{
@@ -435,7 +433,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 		else
 		{
 			UInt32 msgIndex;
-			msgIndex = Text::StrToUInt32(&cmd[5]);
+			msgIndex = cmd.Substring(5).ToUInt32();
 			if (msgIndex <= 0)
 			{
 				WriteMessage(cli, false, CSTR("authorization first"));
@@ -459,7 +457,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			}
 		}
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("UIDL")))
+	else if (cmd.Equals(UTF8STRC("UIDL")))
 	{
 		if (cliStatus->userId == 0)
 		{
@@ -491,7 +489,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 					i++;
 				}
 				sb.AppendC(UTF8STRC(".\r\n"));
-				WriteRAW(cli, sb.ToString(), sb.GetLength());
+				WriteRAW(cli, sb.ToCString());
 			}
 			else
 			{
@@ -499,7 +497,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			}
 		}
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("UIDL ")))
+	else if (cmd.StartsWith(UTF8STRC("UIDL ")))
 	{
 		if (cliStatus->userId == 0)
 		{
@@ -508,7 +506,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 		else
 		{
 			UInt32 msgIndex;
-			msgIndex = Text::StrToUInt32(&cmd[5]);
+			msgIndex = cmd.Substring(5).ToUInt32();
 			if (msgIndex <= 0)
 			{
 				WriteMessage(cli, false, CSTR("authorization first"));
@@ -531,20 +529,20 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			}
 		}
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("USER ")))
+	else if (cmd.StartsWith(UTF8STRC("USER ")))
 	{
 		OPTSTR_DEL(cliStatus->userName);
-		cliStatus->userName = Text::String::New(&cmd[5], cmdLen - 5).Ptr();
+		cliStatus->userName = Text::String::New(cmd.Substring(5)).Ptr();
 		WriteMessage(cli, true, nullptr);
 	}
-	else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("PASS ")))
+	else if (cmd.StartsWith(UTF8STRC("PASS ")))
 	{
 		NN<Text::String> userName;
 		Bool succ = false;
 		if (cliStatus->userName.SetTo(userName))
 		{
 			Int32 userId;
-			if (this->mailCtrl->Login(userName->ToCString(), Text::CStringNZ(&cmd[5], cmdLen - 5), userId))
+			if (this->mailCtrl->Login(userName->ToCString(), cmd.Substring(5), userId))
 			{
 				succ = true;
 				cliStatus->userId = userId;
@@ -559,7 +557,7 @@ void Net::Email::POP3Server::ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cli
 			WriteMessage(cli, false, CSTR("authorization failed  Check your server settings."));
 		}
 	}
-	else if (Text::StrEqualsC(cmd, cmdLen, UTF8STRC("NOOP")))
+	else if (cmd.Equals(UTF8STRC("NOOP")))
 	{
 		WriteMessage(cli, true, nullptr);
 	}

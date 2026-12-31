@@ -46,9 +46,9 @@ namespace Net
 			static void __stdcall ClientData(NN<Net::TCPClient> cli, AnyType userObj, AnyType cliData, const Data::ByteArrayR &buff);
 			static void __stdcall ClientTimeout(NN<Net::TCPClient> cli, AnyType userObj, AnyType cliData);
 			UIntOS WriteMessage(NN<Net::TCPClient> cli, Bool success, Text::CString msg);
-			UIntOS WriteRAW(NN<Net::TCPClient> cli, UnsafeArray<const UTF8Char> msg, UIntOS msgLen);
+			UIntOS WriteRAW(NN<Net::TCPClient> cli, Text::CStringNZ msg);
 			//static IntOS WriteMessage(NN<Net::TCPClient> cli, Int32 statusCode, UnsafeArray<const Char> msg);
-			void ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cliStatus, UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen);
+			void ParseCmd(NN<Net::TCPClient> cli, NN<MailStatus> cliStatus, Text::CStringNZ cmd);
 		public:
 			POP3Server(NN<Net::SocketFactory> sockf, Optional<Net::SSLEngine> ssl, Bool sslConn, UInt16 port, NN<IO::LogTool> log, Text::CStringNZ greeting, NN<Net::Email::MailController> mailCtrl, Bool autoStart);
 			~POP3Server();

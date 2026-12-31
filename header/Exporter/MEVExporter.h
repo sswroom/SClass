@@ -29,7 +29,7 @@ namespace Exporter
 	private:
 		static void GetMapDirs(NN<Map::MapEnv> env, NN<Data::ArrayListString> dirArr, Optional<Map::MapEnv::GroupItem> group);
 		static UInt32 AddString(NN<Data::StringMapNN<MEVStrRecord>> strArr, Optional<Text::String> strVal, UInt32 fileOfst);
-		static UInt32 AddString(NN<Data::StringMapNN<MEVStrRecord>> strArr, UnsafeArray<const UTF8Char> strVal, UIntOS strLen, UInt32 fileOfst);
+		static UInt32 AddString(NN<Data::StringMapNN<MEVStrRecord>> strArr, Text::CStringNZ strVal, UInt32 fileOfst);
 		static void WriteGroupItems(NN<Map::MapEnv> env, Optional<Map::MapEnv::GroupItem> group, InOutParam<UInt32> stmPos, NN<IO::SeekableStream> stm, NN<Data::StringMapNN<Exporter::MEVExporter::MEVStrRecord>> strArr, NN<Data::ArrayListString> dirArr);
 	};
 }

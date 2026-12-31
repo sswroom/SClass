@@ -219,6 +219,32 @@ namespace Text
 			return count;
 		}
 
+		UIntOS SplitWSP(UnsafeArray<Text::CStringNZ> arr, UIntOS maxCount) const
+		{
+			if (maxCount <= 1)
+			{
+				arr[0] = *this;
+				return 1;
+			}
+			UIntOS i = 0;
+			UIntOS start = 0;
+			UIntOS count = 1;
+			while (i < this->leng)
+			{
+				if (this->v[i] == ' ' || this->v[i] == '\t')
+				{
+					arr[count - 1] = CStringNZ(this->v + start, i - start);
+					start = i + 1;
+					count++;
+					if (count >= maxCount)
+						break;
+				}
+				i++;
+			}
+			arr[count - 1] = CStringNZ(this->v + start, this->leng - start);
+			return count;
+		}
+
 		CStringNZ TrimNZ() const
 		{
 			UIntOS i = 0;

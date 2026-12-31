@@ -24,19 +24,19 @@ void IO::StringLogger::ReadLogs(NN<IO::Reader> reader)
 	Text::StringBuilderUTF8 sb;
 	while (reader->ReadLine(sb, 4096))
 	{
-		this->LogStr(sb.ToString(), sb.GetLength());
+		this->LogStr(sb.ToCString());
 		sb.ClearStr();
 	}
 	this->modified = false;
 }
 
-void IO::StringLogger::LogStr(UnsafeArray<const UTF8Char> s, UIntOS len)
+void IO::StringLogger::LogStr(Text::CStringNZ s)
 {
 	Sync::MutexUsage mutUsage(this->mut);
-	IntOS i = this->strList.SortedIndexOfC(Text::CStringNZ(s, len));
+	IntOS i = this->strList.SortedIndexOfC(s);
 	if (i < 0)
 	{
-		this->strList.Insert((UIntOS)~i, Text::String::New(s, len));
+		this->strList.Insert((UIntOS)~i, Text::String::New(s));
 		this->modified = true;
 	}
 }

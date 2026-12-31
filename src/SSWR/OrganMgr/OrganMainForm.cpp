@@ -883,7 +883,7 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnImageClipboardClicked(AnyType us
 							OrganEnv::FileStatus fs;
 							if (Text::StrStartsWithC(sarr[0].v, sarr[0].leng, UTF8STRC("file://")))
 							{
-								sptr = Text::URLString::GetURLFilePath(sbuff, sarr[0].v, sarr[0].leng).Or(sbuff);
+								sptr = Text::URLString::GetURLFilePath(sbuff, sarr[0].ToCString()).Or(sbuff);
 								sarr[0].v = sbuff;
 								sarr[0].leng = (UIntOS)(sptr - sbuff);
 							}
@@ -893,7 +893,7 @@ void __stdcall SSWR::OrganMgr::OrganMainForm::OnImageClipboardClicked(AnyType us
 								if (!chg)
 								{
 									UIntOS tmp = Text::StrLastIndexOfChar(sarr[0].v, IO::Path::PATH_SEPERATOR);
-									me->initSelImg = Text::String::New(&sarr[0].v[tmp + 1], sarr[0].leng - tmp - 1).Ptr();
+									me->initSelImg = Text::String::New(sarr[0].ToCString().Substring(tmp + 1)).Ptr();
 								}
 								chg = true;
 								firstPhoto = false;
@@ -3414,7 +3414,7 @@ void SSWR::OrganMgr::OrganMainForm::DropData(NN<UI::GUIDropData> data, IntOS x, 
 							OrganEnv::FileStatus fs;
 							if (Text::StrStartsWithC(sarr[0].v, sarr[0].leng, UTF8STRC("file://")))
 							{
-								sptr = Text::URLString::GetURLFilePath(sbuff, sarr[0].v, sarr[0].leng).Or(sbuff);
+								sptr = Text::URLString::GetURLFilePath(sbuff, sarr[0].ToCString()).Or(sbuff);
 								sarr[0].v = sbuff;
 								sarr[0].leng = (UIntOS)(sptr - sbuff);
 							}
@@ -3424,7 +3424,7 @@ void SSWR::OrganMgr::OrganMainForm::DropData(NN<UI::GUIDropData> data, IntOS x, 
 								if (!chg)
 								{
 									UIntOS tmp = Text::StrLastIndexOfChar(sarr[0].v, IO::Path::PATH_SEPERATOR);
-									this->initSelImg = Text::String::New(&sarr[0].v[tmp + 1], sarr[0].leng - tmp - 1).Ptr();
+									this->initSelImg = Text::String::New(sarr[0].ToCString().Substring(tmp + 1)).Ptr();
 								}
 								chg = true;
 								firstPhoto = false;

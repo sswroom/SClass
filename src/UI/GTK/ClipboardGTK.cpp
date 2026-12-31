@@ -197,7 +197,7 @@ UI::Clipboard::FilePasteType UI::Clipboard::GetDataFiles(NN<Data::ArrayListStrin
 								i += j + 1;
 								if (sb.StartsWith(UTF8STRC("file:///")))
 								{
-									sptr = Text::URLString::GetURLFilePath(sbuff, sb.ToString(), sb.GetLength()).Or(sbuff);
+									sptr = Text::URLString::GetURLFilePath(sbuff, sb.ToCString()).Or(sbuff);
 									fileNames->Add(Text::String::NewP(sbuff, sptr));
 								}
 								else
@@ -211,7 +211,7 @@ UI::Clipboard::FilePasteType UI::Clipboard::GetDataFiles(NN<Data::ArrayListStrin
 								sb.AppendC((const UTF8Char*)&rawdata[i], (UInt32)leng - i);
 								if (sb.StartsWith(UTF8STRC("file:///")))
 								{
-									sptr = Text::URLString::GetURLFilePath(sbuff, sb.ToString(), sb.GetLength()).Or(sbuff);
+									sptr = Text::URLString::GetURLFilePath(sbuff, sb.ToCString()).Or(sbuff);
 									fileNames->Add(Text::String::NewP(sbuff, sptr));
 								}
 								else

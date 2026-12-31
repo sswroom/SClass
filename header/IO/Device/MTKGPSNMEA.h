@@ -52,7 +52,7 @@ namespace IO
 			Optional<Text::String> productMode;
 			Optional<Text::String> sdkVer;
 		private:
-			virtual void ParseUnknownCmd(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen);
+			virtual void ParseUnknownCmd(Text::CStringZ cmd);
 		public:
 			MTKGPSNMEA(NN<IO::Stream> stm, Bool relStm);
 			virtual ~MTKGPSNMEA();
@@ -84,7 +84,7 @@ namespace IO
 			UInt32 GetLogSpeed();
 			LogMode GetLogMode();
 			UIntOS GetLogSize(); //Bytes
-			Optional<Text::String> SendMTKCommand(UnsafeArray<const UInt8> cmdBuff, UIntOS cmdSize, UnsafeArray<const UTF8Char> resultStart, UIntOS resultStartLen, Data::Duration timeout);
+			Optional<Text::String> SendMTKCommand(UnsafeArray<const UInt8> cmdBuff, UIntOS cmdSize, Text::CStringNZ resultStart, Data::Duration timeout);
 
 			Optional<Text::String> GetFirmwareRel();
 			Optional<Text::String> GetFirmwareBuild();

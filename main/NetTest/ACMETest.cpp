@@ -8,7 +8,7 @@
 
 Int32 MyMain(NN<Core::ProgControl> progCtrl)
 {
-	Text::CStringNZ domain = CSTR("sswroom.no-ip.org");
+	Text::CStringZ domain = CSTR("sswroom.no-ip.org");
 	UTF8Char sbuff[512];
 	UnsafeArray<UTF8Char> sptr;
 	NN<IO::ConsoleWriter> console;
@@ -23,7 +23,7 @@ Int32 MyMain(NN<Core::ProgControl> progCtrl)
 	NEW_CLASSNN(acme, Net::ACMEClient(clif, CSTR("acme-staging-v02.api.letsencrypt.org"), 0, CSTRZP(sbuff, sptr)));
 	NN<Net::ACMEConn> conn = acme->GetConn();
 	NN<Net::ACMEConn::Order> order;
-	if (conn->OrderNew(domain.v, domain.leng).SetTo(order))
+	if (conn->OrderNew(domain).SetTo(order))
 	{
 		NN<Data::ArrayListStringNN> authURLs;
 		if (order->authURLs.SetTo(authURLs))

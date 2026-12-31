@@ -52,7 +52,7 @@ Optional<IO::Stream> Map::HKTrafficLayer2::OpenURLStream()
 		UTF8Char sbuff[512];
 		UnsafeArray<UTF8Char> sptr;
 		sbuff[0] = 0;
-		sptr = Text::URLString::GetURLFilePath(sbuff, this->url->v, this->url->leng).Or(sbuff);
+		sptr = Text::URLString::GetURLFilePath(sbuff, this->url->ToCString()).Or(sbuff);
 		NEW_CLASSNN(fs, IO::FileStream(CSTRZP(sbuff, sptr), IO::FileMode::ReadOnly, IO::FileShare::DenyAll, IO::FileStream::BufferType::Normal));
 		if (!fs->IsError())
 		{

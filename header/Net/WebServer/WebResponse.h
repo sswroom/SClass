@@ -95,7 +95,7 @@ namespace Net
 				return this->AddHeader(name, CSTRZP(sbuff, sptr));
 			}
 
-			Bool AddContentDisposition(Bool isAttachment, UnsafeArrayOpt<const UTF8Char> attFileName, Net::BrowserInfo::BrowserType browser)
+			Bool AddContentDisposition(Bool isAttachment, Text::CStringOptNZ attFileName, Net::BrowserInfo::BrowserType browser)
 			{
 				UTF8Char sbuff[512];
 				UnsafeArray<UTF8Char> sptr;
@@ -107,7 +107,7 @@ namespace Net
 				{
 					sptr = Text::StrConcatC(sbuff, UTF8STRC("inline"));
 				}
-				UnsafeArray<const UTF8Char> nns;
+				Text::CStringNZ nns;
 				if (attFileName.SetTo(nns))
 				{
 					sptr = Text::StrConcatC(sptr, UTF8STRC("; filename=\""));

@@ -23,11 +23,11 @@ namespace Net
 		AddrType aType;
 
 	public:
-		AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen, Bool scanBoardcast);
+		AddressRange(Text::CStringNZ addr, Bool scanBoardcast);
 		~AddressRange();
 
 		UIntOS GetCount();
-		Bool GetItem(UIntOS index, Net::SocketUtil::AddressInfo *addr);
+		Bool GetItem(UIntOS index, NN<Net::SocketUtil::AddressInfo> addr);
 	};
 }
 #endif

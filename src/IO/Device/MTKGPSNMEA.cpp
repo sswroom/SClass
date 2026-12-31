@@ -10,25 +10,25 @@
 
 #include <stdio.h>
 
-void IO::Device::MTKGPSNMEA::ParseUnknownCmd(UnsafeArray<const UTF8Char> cmd, UIntOS cmdLen)
+void IO::Device::MTKGPSNMEA::ParseUnknownCmd(Text::CStringZ cmd)
 {
-	if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("$PMTK")))
+	if (cmd.StartsWith(UTF8STRC("$PMTK")))
 	{
-		if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("$PMTK011,")))
+		if (cmd.StartsWith(UTF8STRC("$PMTK011,")))
 		{
 		}
-		else if (Text::StrStartsWithC(cmd, cmdLen, UTF8STRC("$PMTK010,")))
+		else if (cmd.StartsWith(UTF8STRC("$PMTK010,")))
 		{
 		}
 		else
 		{
-			this->cmdWResults.Add(Text::String::New(cmd, cmdLen));
+			this->cmdWResults.Add(Text::String::New(cmd));
 			this->cmdEvt.Set();
 		}
 	}
 	else
 	{
-		this->cmdWResults.Add(Text::String::New(cmd, cmdLen));
+		this->cmdWResults.Add(Text::String::New(cmd));
 		this->cmdEvt.Set();
 	}
 }
@@ -59,28 +59,28 @@ Map::LocationService::ServiceType IO::Device::MTKGPSNMEA::GetServiceType()
 void IO::Device::MTKGPSNMEA::HotStart()
 {
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK101"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK101"), buff);
 	this->stm->Write(Data::ByteArrayR(buff, cmdSize));
 }
 
 void IO::Device::MTKGPSNMEA::WarmStart()
 {
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK102"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK102"), buff);
 	this->stm->Write(Data::ByteArrayR(buff, cmdSize));
 }
 
 void IO::Device::MTKGPSNMEA::ColdStart()
 {
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK103"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK103"), buff);
 	this->stm->Write(Data::ByteArrayR(buff, cmdSize));
 }
 
 void IO::Device::MTKGPSNMEA::FactoryReset()
 {
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK104"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK104"), buff);
 	this->stm->Write(Data::ByteArrayR(buff, cmdSize));
 }
 
@@ -88,9 +88,9 @@ Bool IO::Device::MTKGPSNMEA::IsMTKDevice()
 {
 	UInt8 buff[64];
 	Bool succ = false;
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK000"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK000"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK001"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK001"), 2000).SetTo(result))
 		return false;
 	succ = result->StartsWith(UTF8STRC("$PMTK001,0,3*"));
 	result->Release();
@@ -105,9 +105,9 @@ Bool IO::Device::MTKGPSNMEA::QueryFirmware()
 	Text::PString sarr[5];
 	UIntOS i;
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK605"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK605"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK705"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK705"), 2000).SetTo(result))
 		return false;
 	
 	sptr = result->ConcatTo(sbuff);
@@ -136,10 +136,10 @@ Bool IO::Device::MTKGPSNMEA::IsLogEnabled()
 {
 	UInt8 buff[64];
 	UnsafeArray<UTF8Char> sptr;
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,2,7"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,2,7"), buff);
 	UTF8Char sbuff[128];
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK182,3,7,"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK182,3,7,"), 2000).SetTo(result))
 		return false;
 	sptr = result->ConcatTo(sbuff);
 	UIntOS i = Text::StrIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '*');
@@ -158,9 +158,9 @@ Bool IO::Device::MTKGPSNMEA::IsLogEnabled()
 Bool IO::Device::MTKGPSNMEA::DisableLog()
 {
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,5"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,5"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK001,182,5,3"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK001,182,5,3"), 2000).SetTo(result))
 		return false;
 	result->Release();
 	return true;
@@ -169,9 +169,9 @@ Bool IO::Device::MTKGPSNMEA::DisableLog()
 Bool IO::Device::MTKGPSNMEA::EnableLog()
 {
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,4"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,4"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK001,182,4,3"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK001,182,4,3"), 2000).SetTo(result))
 		return false;
 	result->Release();
 	return true;
@@ -207,7 +207,7 @@ Bool IO::Device::MTKGPSNMEA::ReadLogPart(UIntOS addr, UnsafeArray<UInt8> buff)
 	NN<Text::String> nndata;
 	NN<Text::String> nnresp;
 	NN<Text::String> cmdRes;
-	i = GenNMEACommand(sbuff, (UIntOS)(sptr - sbuff), cbuff);
+	i = GenNMEACommand(CSTRZP(sbuff, sptr), cbuff);
 	Sync::MutexUsage mutUsage(this->cmdMut);
 	this->stm->Write(Data::ByteArrayR(cbuff, i));
 	
@@ -329,9 +329,9 @@ Bool IO::Device::MTKGPSNMEA::ParseLog(NN<Map::GPSTrack> gps)
 Bool IO::Device::MTKGPSNMEA::DelLogData()
 {
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,6,1"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,6,1"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK001,182,6,3"), 30000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK001,182,6,3"), 30000).SetTo(result))
 		return false;
 	result->Release();
 	return true;
@@ -343,9 +343,9 @@ Bool IO::Device::MTKGPSNMEA::SetLogFormat(LogFormat lf)
 	UnsafeArray<UTF8Char> sptr;
 	UInt8 buff[64];
 	sptr = Text::StrHexVal32(Text::StrConcatC(sbuff, UTF8STRC("$PMTK182,1,2,")), (UInt32)lf);
-	UIntOS cmdSize = GenNMEACommand(sbuff, (UIntOS)(sptr - sbuff), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTRZP(sbuff, sptr), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK001,182,1,3"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK001,182,1,3"), 2000).SetTo(result))
 		return false;
 	result->Release();
 	return true;
@@ -357,9 +357,9 @@ Bool IO::Device::MTKGPSNMEA::SetLogInterval(UInt32 sec)
 	UnsafeArray<UTF8Char> sptr;
 	UInt8 buff[64];
 	sptr = Text::StrUInt32(Text::StrConcatC(sbuff, UTF8STRC("$PMTK182,1,3,")), sec * 10);
-	UIntOS cmdSize = GenNMEACommand(sbuff, (UIntOS)(sptr - sbuff), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTRZP(sbuff, sptr), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK001,182,1,3"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK001,182,1,3"), 2000).SetTo(result))
 		return false;
 	result->Release();
 	return true;
@@ -371,9 +371,9 @@ Bool IO::Device::MTKGPSNMEA::SetLogDistance(UInt32 meter)
 	UnsafeArray<UTF8Char> sptr;
 	UInt8 buff[64];
 	sptr = Text::StrUInt32(Text::StrConcatC(sbuff, UTF8STRC("$PMTK182,1,4,")), meter * 10);
-	UIntOS cmdSize = GenNMEACommand(sbuff, (UIntOS)(sptr - sbuff), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTRZP(sbuff, sptr), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK001,182,1,3"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK001,182,1,3"), 2000).SetTo(result))
 		return false;
 	result->Release();
 	return true;
@@ -395,9 +395,9 @@ Bool IO::Device::MTKGPSNMEA::SetLogMode(LogMode lm)
 	{
 		return false;
 	}
-	UIntOS cmdSize = GenNMEACommand(cmd.v, cmd.leng, buff);
+	UIntOS cmdSize = GenNMEACommand(cmd, buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK001,182,1,3"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK001,182,1,3"), 2000).SetTo(result))
 		return false;
 	result->Release();
 	return true;
@@ -408,9 +408,9 @@ IO::Device::MTKGPSNMEA::LogFormat IO::Device::MTKGPSNMEA::GetLogFormat()
 	UTF8Char sbuff[128];
 	UnsafeArray<UTF8Char> sptr;
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,2,2"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,2,2"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK182,3,2"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK182,3,2"), 2000).SetTo(result))
 		return LF_UNKNOWN;
 	sptr = result->ConcatTo(sbuff);
 	UIntOS i = Text::StrIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '*');
@@ -430,9 +430,9 @@ UInt32 IO::Device::MTKGPSNMEA::GetLogInterval()
 {
 	UTF8Char sbuff[128];
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,2,3"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,2,3"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK182,3,3"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK182,3,3"), 2000).SetTo(result))
 		return 0;
 	result->ConcatTo(sbuff);
 	UIntOS i = Text::StrIndexOfChar(sbuff, '*');
@@ -452,9 +452,9 @@ UInt32 IO::Device::MTKGPSNMEA::GetLogDistance()
 {
 	UTF8Char sbuff[128];
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,2,4"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,2,4"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK182,3,4"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK182,3,4"), 2000).SetTo(result))
 		return 0;
 	result->ConcatTo(sbuff);
 	UIntOS i = Text::StrIndexOfChar(sbuff, '*');
@@ -475,9 +475,9 @@ IO::Device::MTKGPSNMEA::LogMode IO::Device::MTKGPSNMEA::GetLogMode()
 	UTF8Char sbuff[128];
 	LogMode lm = LM_UNKNOWN;
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,2,6"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,2,6"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK182,3,6"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK182,3,6"), 2000).SetTo(result))
 		return LM_UNKNOWN;
 	result->ConcatTo(sbuff);
 	UIntOS i = Text::StrIndexOfChar(sbuff, '*');
@@ -505,9 +505,9 @@ UIntOS IO::Device::MTKGPSNMEA::GetLogSize()
 {
 	UTF8Char sbuff[128];
 	UInt8 buff[64];
-	UIntOS cmdSize = GenNMEACommand(UTF8STRC("$PMTK182,2,8"), buff);
+	UIntOS cmdSize = GenNMEACommand(CSTR("$PMTK182,2,8"), buff);
 	NN<Text::String> result;
-	if (!SendMTKCommand(buff, cmdSize, UTF8STRC("$PMTK182,3,8"), 2000).SetTo(result))
+	if (!SendMTKCommand(buff, cmdSize, CSTR("$PMTK182,3,8"), 2000).SetTo(result))
 		return 0;
 	result->ConcatTo(sbuff);
 	UIntOS i = Text::StrIndexOfChar(sbuff, '*');
@@ -523,7 +523,7 @@ UIntOS IO::Device::MTKGPSNMEA::GetLogSize()
 	return i;
 }
 
-Optional<Text::String> IO::Device::MTKGPSNMEA::SendMTKCommand(UnsafeArray<const UInt8> cmdBuff, UIntOS cmdSize, UnsafeArray<const UTF8Char> resultStart, UIntOS resultStartLen, Data::Duration timeout)
+Optional<Text::String> IO::Device::MTKGPSNMEA::SendMTKCommand(UnsafeArray<const UInt8> cmdBuff, UIntOS cmdSize, Text::CStringNZ resultStart, Data::Duration timeout)
 {
 	Data::DateTime dt;
 	Data::DateTime dt2;
@@ -542,7 +542,7 @@ Optional<Text::String> IO::Device::MTKGPSNMEA::SendMTKCommand(UnsafeArray<const 
 			dt.SetCurrTimeUTC();
 			if (this->cmdWResults.RemoveAt(0).SetTo(cmdRes))
 			{
-				if (cmdRes->StartsWith(resultStart, resultStartLen))
+				if (cmdRes->StartsWith(resultStart))
 				{
 					resultStr = cmdRes;
 					break;

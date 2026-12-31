@@ -74,8 +74,7 @@ Bool Exporter::MEVExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 		j = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
 		if (j != INVALID_INDEX)
 		{
-			sbuff[j] = 0;
-			si = dirArr.SortedIndexOfPtr(sbuff, j);
+			si = dirArr.SortedIndexOfPtr(Text::CStringNZ(sbuff, j));
 			if (si < 0)
 			{
 				dirArr.Insert((UIntOS)~si, Text::String::New(sbuff, j).Ptr());
@@ -96,7 +95,7 @@ Bool Exporter::MEVExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 	WriteLUInt32(&buff[12], env->GetBGColor());
 	WriteLUInt32(&buff[16], (UInt32)env->GetNString());
 	*(Int32*)&buff[20] = 0;
-	*(UInt32*)&buff[24] = AddString(strArr, fileName.v, fileName.leng, 20);
+	*(UInt32*)&buff[24] = AddString(strArr, fileName, 20);
 	*(Int32*)&buff[28] = (Int32)dirArr.GetCount();
 	*(Int32*)&buff[32] = (Int32)env->GetImageFileCnt();
 	*(Int32*)&buff[36] = (Int32)env->GetFontStyleCount();
@@ -130,9 +129,8 @@ Bool Exporter::MEVExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 		k = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
 
 		*(Int32*)&buff[0] = 0;
-		WriteLUInt32(&buff[4], AddString(strArr, &sbuff[k + 1], imgInfo.fileName->leng - k - 1, stmPos));
-		sbuff[k] = 0;
-		*(Int32*)&buff[8] = (Int32)dirArr.SortedIndexOfPtr(sbuff, k);
+		WriteLUInt32(&buff[4], AddString(strArr, Text::CStringNZ(&sbuff[k + 1], imgInfo.fileName->leng - k - 1), stmPos));
+		*(Int32*)&buff[8] = (Int32)dirArr.SortedIndexOfPtr(Text::CStringNZ(sbuff, k));
 		*(Int32*)&buff[12] = (Int32)imgInfo.index;
 
 		stm->Write(Data::ByteArrayR(buff, 16));
@@ -161,7 +159,7 @@ Bool Exporter::MEVExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 		*(Int32*)&buff[0] = 0;
 		if (optsptr.SetTo(sptr))
 		{
-			WriteLUInt32(&buff[4], AddString(strArr, sbuff, (UIntOS)(sptr - sbuff), stmPos));
+			WriteLUInt32(&buff[4], AddString(strArr, CSTRP(sbuff, sptr), stmPos));
 		}
 		else
 		{
@@ -189,7 +187,7 @@ Bool Exporter::MEVExporter::ExportFile(NN<IO::SeekableStream> stm, Text::CString
 		*(Int32*)&buff[0] = 0;
 		if (optsptr.SetTo(sptr))
 		{
-			*(UInt32*)&buff[4] = AddString(strArr, sbuff, (UIntOS)(sptr - sbuff), stmPos);
+			*(UInt32*)&buff[4] = AddString(strArr, CSTRP(sbuff, sptr), stmPos);
 		}
 		else
 		{
@@ -289,8 +287,7 @@ void Exporter::MEVExporter::GetMapDirs(NN<Map::MapEnv> env, NN<Data::ArrayListSt
 				k = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), '\\');
 				if (k != INVALID_INDEX)
 				{
-					sbuff[k] = 0;
-					si = dirArr->SortedIndexOfPtr(sbuff, k);
+					si = dirArr->SortedIndexOfPtr(Text::CStringNZ(sbuff, k));
 					if (si < 0)
 					{
 						dirArr->Insert((UIntOS)~si, Text::String::New(sbuff, k).Ptr());
@@ -318,16 +315,16 @@ UInt32 Exporter::MEVExporter::AddString(NN<Data::StringMapNN<MEVStrRecord>> strA
 	return strRec->byteSize;
 }
 
-UInt32 Exporter::MEVExporter::AddString(NN<Data::StringMapNN<MEVStrRecord>> strArr, UnsafeArray<const UTF8Char> strVal, UIntOS strLen, UInt32 fileOfst)
+UInt32 Exporter::MEVExporter::AddString(NN<Data::StringMapNN<MEVStrRecord>> strArr, Text::CStringNZ strVal, UInt32 fileOfst)
 {
 	NN<MEVStrRecord> strRec;
-	if (!strArr->GetC({strVal, strLen}).SetTo(strRec))
+	if (!strArr->GetC(strVal).SetTo(strRec))
 	{
 		NEW_CLASSNN(strRec, MEVStrRecord());
-		strRec->byteSize = (UInt32)strLen;
+		strRec->byteSize = (UInt32)strVal.leng;
 		strRec->strBytes = MemAllocArr(UInt8, strRec->byteSize + 1);
-		strRec->strBytes.CopyFromNO(strVal, strRec->byteSize);
-		strArr->PutC({strVal, strLen}, strRec);
+		strRec->strBytes.CopyFromNO(strVal.v, strRec->byteSize);
+		strArr->PutC(strVal, strRec);
 	}
 	strRec->ofstList.Add(fileOfst);
 	return strRec->byteSize;
@@ -353,7 +350,7 @@ void Exporter::MEVExporter::WriteGroupItems(NN<Map::MapEnv> env, Optional<Map::M
 
 				NN<Text::String> groupName = env->GetGroupName(NN<Map::MapEnv::GroupItem>::ConvertFrom(item));
 				*(Int32*)&buff[4] = 0;
-				*(UInt32*)&buff[8] = AddString(strArr, groupName->v, groupName->leng, 4 + stmPos.Get());
+				*(UInt32*)&buff[8] = AddString(strArr, groupName->ToCString(), 4 + stmPos.Get());
 				*(Int32*)&buff[12] = (Int32)env->GetItemCount(NN<Map::MapEnv::GroupItem>::ConvertFrom(item));
 				stm->Write(Data::ByteArrayR(buff, 16));
 				stmPos.Set(16 + stmPos.Get());
@@ -369,11 +366,10 @@ void Exporter::MEVExporter::WriteGroupItems(NN<Map::MapEnv> env, Optional<Map::M
 				sptr = layer->GetSourceName(sbuff);
 				*(Int32*)&buff[4] = 0;
 				k = Text::StrLastIndexOfCharC(sbuff, (UIntOS)(sptr - sbuff), IO::Path::PATH_SEPERATOR);
-				*(UInt32*)&buff[8] = AddString(strArr, &sbuff[k + 1], (UIntOS)(sptr - &sbuff[k + 1]), 4 + stmPos.Get());
+				*(UInt32*)&buff[8] = AddString(strArr, CSTRP(&sbuff[k + 1], sptr), 4 + stmPos.Get());
 				if (k != INVALID_INDEX)
 				{
-					sbuff[k] = 0;
-					*(Int32*)&buff[12] = (Int32)dirArr->SortedIndexOfPtr(sbuff, k);
+					*(Int32*)&buff[12] = (Int32)dirArr->SortedIndexOfPtr(Text::CStringNZ(sbuff, k));
 				}
 				else
 				{

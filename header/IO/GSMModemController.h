@@ -300,7 +300,7 @@ namespace IO
 
 		// Phonebook Commands
 		UnsafeArrayOpt<UTF8Char> PBGetCharset(UnsafeArray<UTF8Char> cs);
-		Bool PBSetCharset(UnsafeArray<const UTF8Char> cs, UIntOS csLen);
+		Bool PBSetCharset(Text::CStringNZ cs);
 		Bool PBSetStorage(PBStorage storage);
 		Bool PBGetStorage(OptOut<PBStorage> storage, OptOut<Int32> usedEntry, OptOut<Int32> freeEntry);
 		Bool PBGetStorageStatus(OptOut<Int32> startEntry, OptOut<Int32> endEntry, OptOut<Int32> maxNumberLen, OptOut<Int32> maxTextLen);

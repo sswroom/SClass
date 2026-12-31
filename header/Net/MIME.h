@@ -17,7 +17,7 @@ namespace Net
 		static MIMEEntry mimeList[];
 	public:
 		static Text::CStringZ GetMIMEFromExt(Text::CStringNZ ext);
-		static Text::CStringZ GetMIMEFromFileName(UnsafeArray<const UTF8Char> fileName, UIntOS nameLen);
+		static Text::CStringZ GetMIMEFromFileName(Text::CStringNZ fileName);
 	};
 }
 #endif

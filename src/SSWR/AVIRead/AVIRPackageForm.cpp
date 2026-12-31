@@ -102,7 +102,7 @@ UInt32 __stdcall SSWR::AVIRead::AVIRPackageForm::ProcessThread(AnyType userObj)
 			if (fname->StartsWith(UTF8STRC("file:///")))
 			{
 				sbuff[0] = 0;
-				sptr = Text::URLString::GetURLFilePath(sbuff, fname->v, fname->leng).Or(sbuff);
+				sptr = Text::URLString::GetURLFilePath(sbuff, fname->ToCString()).Or(sbuff);
 				fileName = CSTRZP(sbuff, sptr);
 			}
 			else

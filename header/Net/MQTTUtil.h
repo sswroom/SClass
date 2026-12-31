@@ -7,7 +7,7 @@ namespace Net
 	{
 	public:
 		static Bool TopicValid(UnsafeArray<const UTF8Char> topic);
-		static Bool TopicMatch(UnsafeArray<const UTF8Char> topic, UIntOS topicLen, UnsafeArray<const UTF8Char> subscribeTopic, UIntOS suibscribeTopicLen);
+		static Bool TopicMatch(Text::CStringNZ topic, Text::CStringNZ subscribeTopic);
 		static Text::CString PacketTypeGetName(UInt8 packetType);
 	};
 }

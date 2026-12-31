@@ -3,15 +3,14 @@
 #include "Net/AddressRange.h"
 #include "Text/MyString.h"
 
-Net::AddressRange::AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen, Bool scanBoardcast)
+Net::AddressRange::AddressRange(Text::CStringNZ addr, Bool scanBoardcast)
 {
 	this->skipFirst = false;
 	this->skipLast = false;
-	UTF8Char sbuff[64];
-	UIntOS i = Text::StrIndexOfChar(addr, '/');
+	UIntOS i = addr.IndexOf('/');
 	if (i != INVALID_INDEX)
 	{
-		if (!Text::StrToUInt8(&addr[i + 1], this->param))
+		if (!addr.Substring(i + 1).ToUInt8(this->param))
 		{
 			this->aType = AT_ERROR;
 		}
@@ -21,8 +20,7 @@ Net::AddressRange::AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen
 		}
 		else
 		{
-			Text::StrConcatC(sbuff, addr, i);
-			if (!Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringZ(sbuff, i)))
+			if (!Net::SocketUtil::SetAddrInfo(this->addr1, addr.Substring(0, i)))
 			{
 				this->aType = AT_ERROR;
 			}
@@ -46,10 +44,10 @@ Net::AddressRange::AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen
 		return;
 	}
 
-	i = Text::StrIndexOfChar(addr, '-');
+	i = addr.IndexOf('-');
 	if (i != INVALID_INDEX)
 	{
-		if (!Text::StrToUInt8(&addr[i + 1], this->param))
+		if (!addr.Substring(i + 1).ToUInt8(this->param))
 		{
 			this->aType = AT_ERROR;
 		}
@@ -59,8 +57,7 @@ Net::AddressRange::AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen
 		}
 		else
 		{
-			Text::StrConcatC(sbuff, addr, i);
-			if (!Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringZ(sbuff, i)))
+			if (!Net::SocketUtil::SetAddrInfo(this->addr1, addr.Substring(0, i)))
 			{
 				this->aType = AT_ERROR;
 			}
@@ -89,7 +86,7 @@ Net::AddressRange::AddressRange(UnsafeArray<const UTF8Char> addr, UIntOS addrLen
 		}
 		return;
 	}
-	if (Net::SocketUtil::SetAddrInfo(this->addr1, Text::CStringNZ(addr, addrLen)))
+	if (Net::SocketUtil::SetAddrInfo(this->addr1, addr))
 	{
 		if (this->addr1.addrType == Net::AddrType::IPv4)
 		{
@@ -189,7 +186,7 @@ UIntOS Net::AddressRange::GetCount()
 	}
 }
 
-Bool Net::AddressRange::GetItem(UIntOS index, Net::SocketUtil::AddressInfo *addr)
+Bool Net::AddressRange::GetItem(UIntOS index, NN<Net::SocketUtil::AddressInfo> addr)
 {
 	UInt32 netMask;
 	UInt32 ip;
@@ -203,7 +200,7 @@ Bool Net::AddressRange::GetItem(UIntOS index, Net::SocketUtil::AddressInfo *addr
 		{
 			return false;
 		}
-		*addr = this->addr1;
+		addr.SetVal(this->addr1);
 		return true;
 	case AT_RANGE:
 		cnt = (UIntOS)this->param - this->addr1.addr[3] + 1;
@@ -219,7 +216,7 @@ Bool Net::AddressRange::GetItem(UIntOS index, Net::SocketUtil::AddressInfo *addr
 		{
 			return false;
 		}
-		*addr = this->addr1;
+		addr.SetVal(this->addr1);
 		if (this->skipFirst)
 		{
 			addr->addr[3] = (UInt8)((UIntOS)addr->addr[3] + 1 + index);
