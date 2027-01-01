@@ -2,17 +2,22 @@
 #define _SM_NET_WEBSERVER_HTTPSERVERUTIL
 #include "Data/Compress/Deflater.h"
 #include "IO/Stream.h"
-#include "Net/WebServer/WebResponse.h"
+#include "Manage/OSInfo.h"
+#include "Net/BrowserInfo.h"
 #include "Text/CString.h"
 
 namespace Net
 {
 	namespace WebServer
 	{
+		class WebRequest;
+		class WebResponse;
+
 		class HTTPServerUtil
 		{
 		private:
 			static Data::Compress::Deflater::CompLevel compLevel;
+
 		public:
 			static Bool MIMEToCompress(Text::CStringNZ mime);
 			static Bool SendContent(NN<Net::WebServer::WebRequest> req, NN<Net::WebServer::WebResponse> resp, Text::CStringNZ mime, UInt64 contLeng, NN<IO::Stream> stm);
@@ -24,6 +29,8 @@ namespace Net
 			static Bool AllowGZip(Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os);
 			static Bool AllowDeflate(Net::BrowserInfo::BrowserType browser, Manage::OSInfo::OSType os);
 			static Bool AllowKA(Net::BrowserInfo::BrowserType browser);
+			static UnsafeArray<UTF8Char> EscapeHeader(UnsafeArray<UTF8Char> sptr, Text::CStringNZ str);
+			static UnsafeArray<UTF8Char> EscapeHeaderQuote(UnsafeArray<UTF8Char> sptr, Text::CStringNZ str);
 		};
 	}
 }

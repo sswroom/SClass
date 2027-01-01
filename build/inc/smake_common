@@ -60,6 +60,7 @@ test:
 @TestWKBReader
 @TestRAWIPv4Stack
 @TestWebServerRequest
+@TestHTTPHeaderEscape
 @TestDAEParser
 @?(NO_UFBX == 0)TestFBXParser
 @TestGLTFParser
@@ -1287,6 +1288,9 @@ TestRAWIPv4Stack:
 TestWebServerRequest:
 @TestWebServerRequest.o
 @ConsoleStartup.o
+TestHTTPHeaderEscape:
+@TestHTTPHeaderEscape.o
+@ConsoleStartup.o
 TestDAEParser:
 @TestDAEParser.o
 @ConsoleStartup.o
@@ -1786,6 +1790,7 @@ TestModel3DViewerPicking.o: ../../main/Test/Math/TestModel3DViewerPicking.cpp
 TestWKBReader.o: ../../main/Test/Math/TestWKBReader.cpp
 TestRAWIPv4Stack.o: ../../main/Test/Net/TestRAWIPv4Stack.cpp
 TestWebServerRequest.o: ../../main/Test/Net/TestWebServerRequest.cpp
+TestHTTPHeaderEscape.o: ../../main/Test/Net/TestHTTPHeaderEscape.cpp
 TestDAEParser.o: ../../main/Test/Parser/TestDAEParser.cpp
 TestFBXParser.o: ../../main/Test/Parser/TestFBXParser.cpp
 TestGLTFParser.o: ../../main/Test/Parser/TestGLTFParser.cpp

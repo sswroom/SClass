@@ -7,6 +7,7 @@
 #include "IO/Path.h"
 #include "Net/MIME.h"
 #include "Net/WebServer/HTTPServerUtil.h"
+#include "Net/WebServer/WebResponse.h"
 #include "Text/StringBuilderUTF8.h"
 
 #define BUFFSIZE 8192
@@ -443,4 +444,57 @@ Bool Net::WebServer::HTTPServerUtil::AllowDeflate(Net::BrowserInfo::BrowserType 
 Bool Net::WebServer::HTTPServerUtil::AllowKA(Net::BrowserInfo::BrowserType browser)
 {
 	return true;//browser == Net::BrowserInfo::BT_UNKNOWN || browser == Net::BrowserInfo::BT_SSWR;
+}
+
+UnsafeArray<UTF8Char> Net::WebServer::HTTPServerUtil::EscapeHeader(UnsafeArray<UTF8Char> sptr, Text::CStringNZ str)
+{
+	static const UTF8Char hex[] = "0123456789ABCDEF";
+	static const UInt32 attrCharBits[] = {0, 0x03FF685A, 0xC7FFFFFE, 0x57FFFFFF, 0, 0, 0, 0};
+	UInt8 c;
+	sptr = Text::StrConcatC(sptr, UTF8STRC("UTF-8''"));
+	while (str.leng > 0)
+	{
+		c = (UInt8)*str.v;
+		if ((attrCharBits[c >> 5] & ((UInt32)1 << (c & 31))) != 0)
+		{
+			*sptr++ = (UTF8Char)c;
+		}
+		else
+		{
+			*sptr++ = '%';
+			*sptr++ = hex[c >> 4];
+			*sptr++ = hex[c & 15];
+		}
+		str.v++;
+		str.leng--;
+	}
+	return sptr;
+}
+
+UnsafeArray<UTF8Char> Net::WebServer::HTTPServerUtil::EscapeHeaderQuote(UnsafeArray<UTF8Char> sptr, Text::CStringNZ str)
+{
+	static const UTF8Char hex[] = "0123456789ABCDEF";
+	UInt8 c;
+	while (str.leng > 0)
+	{
+		c = (UInt8)*str.v;
+		if (c == '"' || c == '\\')
+		{
+			*sptr++ = '\\';
+			*sptr++ = (UTF8Char)c;
+		}
+		else if (c < 0x20 || c == 0x7f)
+		{
+			*sptr++ = '%';
+			*sptr++ = hex[c >> 4];
+			*sptr++ = hex[c & 15];
+		}
+		else
+		{
+			*sptr++ = (UTF8Char)c;
+		}
+		str.v++;
+		str.leng--;
+	}
+	return sptr;
 }

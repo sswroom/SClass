@@ -4,8 +4,10 @@
 #include "Data/DateTime.h"
 #include "IO/Stream.h"
 #include "Net/WebStatus.h"
+#include "Net/WebServer/HTTPServerUtil.h"
 #include "Net/WebServer/WebRequest.h"
 #include "Text/CString.h"
+#include "Text/StringTool.h"
 #include "Text/TextBinEnc/URIEncoding.h"
 
 namespace Net
@@ -110,16 +112,26 @@ namespace Net
 				Text::CStringNZ nns;
 				if (attFileName.SetTo(nns))
 				{
-					sptr = Text::StrConcatC(sptr, UTF8STRC("; filename=\""));
 					if (browser == Net::BrowserInfo::BT_IE)
 					{
-						sptr = Text::TextBinEnc::URIEncoding::URIEncode(sptr, nns);
+						sptr = Text::StrConcatC(sptr, UTF8STRC("; filename=\""));
+						sptr = HTTPServerUtil::EscapeHeaderQuote(sptr, nns);
+						sptr = Text::StrConcatC(sptr, UTF8STRC("\""));
 					}
 					else
 					{
-						sptr = Text::TextBinEnc::URIEncoding::URIEncode(sptr, nns);
+						if (Text::StringTool::IsNonASCII(nns))
+						{
+							sptr = Text::StrConcatC(sptr, UTF8STRC("; filename*="));
+							sptr = HTTPServerUtil::EscapeHeader(sptr, nns);
+						}
+						else
+						{
+							sptr = Text::StrConcatC(sptr, UTF8STRC("; filename=\""));
+							sptr = HTTPServerUtil::EscapeHeaderQuote(sptr, nns);
+							sptr = Text::StrConcatC(sptr, UTF8STRC("\""));
+						}
 					}
-					sptr = Text::StrConcatC(sptr, UTF8STRC("\""));
 				}
 				return this->AddHeader(CSTR("Content-Disposition"), CSTRZP(sbuff, sptr));
 			}
